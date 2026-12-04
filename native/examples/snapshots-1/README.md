@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 49.1 Snapshot reads
+## 52.1 Snapshot reads
 
 A snapshot read chooses versions according to a stable committed-time boundary, not according to the latest value at each statement.
 

@@ -12,7 +12,7 @@ function inventory({baseline=false,mutation=null}={}){
   if(node.tagName==='PRE'){for(const [i,line] of node.textContent.split('\n').entries())add('dist/browser-linux.js',path+'/command/'+i,line,'command');return;}
   [...node.childNodes].forEach((n,i)=>walk(n,path+'/'+n.nodeName.toLowerCase()+'['+i+']'));
  }
- for(const name of ['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','visuals','execution','browser-linux','app','lab-hub','course-presentation'].filter(name=>!(baseline&&name==='part10')))w.eval(read('dist/'+name+'.js'));
+ for(const name of ['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','readings','visuals','execution','browser-linux','app','lab-hub','course-presentation'].filter(name=>!(baseline&&(name==='part10'||name==='part11'))))w.eval(read('dist/'+name+'.js'));
  assert.equal(d.querySelector('#preview-view').hidden,false);
  const root=d.querySelector('#preview-content');walk(root,'#/tools/threadsanitizer');
  add('dist/browser-linux.js','document title',d.title);

@@ -1,6 +1,6 @@
-# Chapter 48: Concurrent readers and isolation
+# Chapter 51: Concurrent readers and isolation
 
-Part 10: Advanced TinyDB. Teaching baseline: C17.
+Part 11: Advanced TinyDB. Teaching baseline: C17.
 
 Test precise isolation guarantees before naming a database isolation level. Use an actual POSIX reader/writer lock for one two-field invariant, then deterministic sequential schedules for stale version rejection and copied snapshots. The examples do not implement a full transactional database.
 
@@ -10,7 +10,7 @@ Test precise isolation guarantees before naming a database isolation level. Use 
 - Detect stale writes rather than losing updates.
 - Distinguish statement visibility from repeatable transaction snapshots.
 
-## 48.1 Reader/writer locking
+## 51.1 Reader/writer locking
 
 Reader/writer locking permits simultaneous readers while excluding a writer from protected state. Every access must follow the same protocol.
 
@@ -150,7 +150,7 @@ make example EXAMPLE=isolation-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 48.2 Lost updates and inconsistent reads
+## 51.2 Lost updates and inconsistent reads
 
 An optimistic update can reject a stale read instead of silently overwriting a newer result. The version comparison and write must share one atomic critical section in concurrent use.
 
@@ -261,13 +261,13 @@ make example EXAMPLE=isolation-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 48.3 Defining and testing an isolation contract
+## 51.3 Defining and testing an isolation contract
 
 An isolation contract states which anomalies are allowed across a transaction’s sequence of operations. Protecting each statement does not automatically provide repeatable reads.
 
 Also editable and runnable inline in the browser course.
 
-This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the [Chapter 22 table API workshop](https://snowch.github.io/c-foundry/#/chapter/tables/practice) for the independent full-row oracle. A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 48.2; a consistency invariant is a required property of the committed state. A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions).
+This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the [Chapter 22 table API workshop](https://snowch.github.io/c-foundry/#/chapter/tables/practice) for the independent full-row oracle. A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 51.2; a consistency invariant is a required property of the committed state. A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions).
 
 ### main.c
 
@@ -374,7 +374,7 @@ Specify exact read/commit observations before naming an isolation level.
 1. Run the native two-account reader/writer example with initial 90,10. Check paired observations, exact final balances and the invariant.
 2. Run the stale-version model, then refresh the second version; compare both fields and the saturation rejection.
 3. Run the statement versus saved-copy schedule with changed value and same value; compare versions separately.
-4. Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome. In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}. In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit. These are model/learner tasks, not a full SQL isolation implementation. Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures.
+4. Use the five fixed anomaly/conflict histories in 51.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome. In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}. In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit. These are model/learner tasks, not a full SQL isolation implementation. Choose Open Browser Linux and run make check-examples PART=11 for the existing actual fixtures.
 
 ### Check your work
 
@@ -385,7 +385,7 @@ Specify exact read/commit observations before naming an isolation level.
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make check-examples PART=10
+make check-examples PART=11
 ```
 
 Chapter workspace command: `make chapter CHAPTER=isolation`.

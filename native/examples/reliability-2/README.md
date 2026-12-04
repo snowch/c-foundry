@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 51.2 Cache behavior and allocation costs
+## 54.2 Cache behavior and allocation costs
 
 Allocation count, object locality, and cache behavior are different measurements. A pool can reduce allocation calls while introducing its own lifetime constraints.
 

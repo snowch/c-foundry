@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check actual Chapter 51.1 POSIX return outcomes on native Linux."""
+"""Check actual Chapter 54.1 POSIX return outcomes on native Linux."""
 import argparse
 import errno
 from pathlib import Path

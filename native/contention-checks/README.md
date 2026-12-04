@@ -7,7 +7,7 @@ python3 tools/check_contention.py --compiler gcc
 python3 tools/check_contention.py --compiler clang
 ```
 
-Compile the actual Chapter 51.1 example with strict shadow/initialization
+Compile the actual Chapter 54.1 example with strict shadow/initialization
 diagnostics. Run the original workload and a temporary single-worker edit.
 The latter has no ordinary competing worker: every ordinary try-lock succeeds
 and the actual busy count must be zero; the separate controlled case still

@@ -9,6 +9,7 @@ window.COURSE = {
     "Writing portable C",
     "Concurrency in C",
     "SIMD programming in C",
+    "Performance engineering",
     "Advanced TinyDB"
   ],
   "chapters": [
@@ -1958,10 +1959,99 @@ window.COURSE = {
       "status": "ready"
     },
     {
-      "id": "richer-queries",
-      "title": "Richer queries",
+      "id": "perf-method",
+      "title": "Performance experiments and correctness",
       "part": 9,
       "number": 46,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Equivalent work before timing",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Verify repeated trials",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Sizes and clock boundaries",
+          "status": "ready"
+        }
+      ],
+      "project": "Design a reproducible scan comparison.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C inline; use a supported native host for actual compiler listings and optional elapsed samples."
+      },
+      "workspace": "native/chapters/perf-method",
+      "command": "make chapter CHAPTER=perf-method",
+      "status": "ready"
+    },
+    {
+      "id": "perf-compiler",
+      "title": "Compiler effects and measurement",
+      "part": 9,
+      "number": 47,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Compare equivalent C reductions",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Keep measured work observable",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare actual compiler choices without changing the result contract.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C inline; use a supported native host for actual compiler listings and optional elapsed samples."
+      },
+      "workspace": "native/chapters/perf-compiler",
+      "command": "make chapter CHAPTER=perf-compiler",
+      "status": "ready"
+    },
+    {
+      "id": "perf-locality",
+      "title": "Locality and bounded traversals",
+      "part": 9,
+      "number": 48,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Row, column and tiled order",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Verify partial tiles and coverage",
+          "status": "ready"
+        }
+      ],
+      "project": "Build an independently checked traversal experiment.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C inline; use a supported native host for actual compiler listings and optional elapsed samples."
+      },
+      "workspace": "native/chapters/perf-locality",
+      "command": "make chapter CHAPTER=perf-locality",
+      "status": "ready"
+    },
+    {
+      "id": "richer-queries",
+      "title": "Richer queries",
+      "part": 10,
+      "number": 49,
       "topics": [
         {
           "id": "1",
@@ -1993,8 +2083,8 @@ window.COURSE = {
     {
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
-      "part": 9,
-      "number": 47,
+      "part": 10,
+      "number": 50,
       "topics": [
         {
           "id": "1",
@@ -2026,8 +2116,8 @@ window.COURSE = {
     {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
-      "part": 9,
-      "number": 48,
+      "part": 10,
+      "number": 51,
       "topics": [
         {
           "id": "1",
@@ -2059,8 +2149,8 @@ window.COURSE = {
     {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
-      "part": 9,
-      "number": 49,
+      "part": 10,
+      "number": 52,
       "topics": [
         {
           "id": "1",
@@ -2092,8 +2182,8 @@ window.COURSE = {
     {
       "id": "maintenance",
       "title": "Recovery and maintenance",
-      "part": 9,
-      "number": 50,
+      "part": 10,
+      "number": 53,
       "topics": [
         {
           "id": "1",
@@ -2125,8 +2215,8 @@ window.COURSE = {
     {
       "id": "reliability",
       "title": "Performance and reliability",
-      "part": 9,
-      "number": 51,
+      "part": 10,
+      "number": 54,
       "topics": [
         {
           "id": "1",

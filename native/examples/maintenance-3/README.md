@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 50.3 Free-page reuse, compaction, and integrity checking
+## 53.3 Free-page reuse, compaction, and integrity checking
 
 Free-page reuse and compaction require a reachability and identity policy. An unlinked physical page may still be needed by a snapshot or recovery log.
 

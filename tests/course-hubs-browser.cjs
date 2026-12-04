@@ -27,7 +27,7 @@ async function layout(page){
    ['xv6 Lab','https://snowch.github.io/xv6-lab/'],
    ['Introduction to Linux Device Drivers in C','https://snowch.github.io/c-linux-device-driver-lab/'],
   ];
-  await expect(page.locator('#hub-count')).toHaveText('0 / 10 parts complete (all readings marked, not mastery)');
+  await expect(page.locator('#hub-count')).toHaveText('0 / 11 parts complete (all readings marked, not mastery)');
   await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-outline-title')).toBeFocused();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
   // Independent prerequisite and boundary oracle for the current curriculum.
@@ -36,15 +36,16 @@ async function layout(page){
    'No previous programming experience required.',
    ...Array.from({length:7},(_,i)=>'Assumes the material in Part '+(i+1)),
    'Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7.',
-   'Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8) and SIMD (Part 9). Start with the copied-column checkpoint.'
+   'Assumes C arrays, defined arithmetic, compiler and machine-model evidence, and SIMD (Part 9). Establish correctness before timing.',
+   'Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8), SIMD (Part 9) and performance experiments (Part 10). Start with the copied-column checkpoint.'
   ];
   assert.deepEqual(parts.slice(8).map(p=>[p.title,p.ids.length,p.ids[0]]),[
-   ['SIMD programming in C',15,'simd-lanes/1'],['Advanced TinyDB',18,'richer-queries/1']
+   ['SIMD programming in C',15,'simd-lanes/1'],['Performance engineering',7,'perf-method/1'],['Advanced TinyDB',18,'richer-queries/1']
   ]);
   const metrics=[];fs.mkdirSync('test-results',{recursive:true});
   for(const theme of ['light','dark'])for(const width of [320,390,768,820,1280,1440]){
    await page.setViewportSize({width,height:width>=820?1000:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
-   await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(10);
+   await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(11);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'landing '+width+' '+theme);
    await expect(page.locator('.companion-link')).toHaveCount(companions.length);
    await expect(page.locator('.course-companions')).toContainText('not included in C Foundry’s offline copy or progress');
@@ -69,7 +70,7 @@ async function layout(page){
     await expect(link).toHaveAccessibleDescription(/lessons.*complete.*reading marks, not mastery/);
     await expect(link).toHaveAttribute('href',`#/part/${i+1}`);
    }
-   for(let i=0;i<10;i++){
+   for(let i=0;i<11;i++){
     const link=page.locator('.compact-part-link').nth(i);
     if(i===0){await link.focus();await expect(link).toBeFocused();await page.keyboard.press('Enter');}
     else await link.locator(i%2?'h3':'.part-scope').tap();
@@ -77,7 +78,7 @@ async function layout(page){
     await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
     await expect(page.locator('.course-companions')).toBeHidden();
     await expect(page.locator('.foundry-lab-intro')).toContainText(requirements[i]);
-    if(i===9){
+    if(i===10){
      const checkpoint=page.locator('.foundry-lab-intro a[href="#/capstone/tinydb-checkpoint-nine"]');
      await expect(checkpoint).toHaveText('Begin Advanced TinyDB: checkpoint 9 — filter copied columns');
      await expect(page.locator('.foundry-lab-intro')).toContainText('The earlier eight checkpoints remain independent of SIMD.');
@@ -88,7 +89,7 @@ async function layout(page){
     await expect(sequence.first()).toHaveAttribute('href',i?'#/part/'+i:'#/course');
     await expect(sequence.last()).toHaveAttribute('href',i<parts.length-1?'#/part/'+(i+2):'#/course');
     await page.goto(url+'#/lab/'+(i+1));await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
-    await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(10);
+    await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(11);
    }
   }
   fs.writeFileSync('test-results/compact-tiles-layout.json',JSON.stringify(metrics,null,2)+'\n');
@@ -101,7 +102,7 @@ async function layout(page){
   const popup=await popupPromise;await popup.waitForURL(companions[0][1]);
   assert.equal(await popup.evaluate(()=>window.opener),null);
   await popup.close();await context.unroute(companions[0][1]);
-  await expect(page.locator('#hub-count')).toHaveText('0 / 10 parts complete (all readings marked, not mastery)');
+  await expect(page.locator('#hub-count')).toHaveText('0 / 11 parts complete (all readings marked, not mastery)');
   // Reflow at 200% CSS zoom (not a physical device/browser setting).
   await page.setViewportSize({width:1440,height:1000});await page.goto(url+'#/course');
   await page.evaluate(()=>document.documentElement.style.zoom='2');
@@ -141,11 +142,11 @@ async function layout(page){
   // Offline reloading the cached reading shell, not a claim that the complete
   // compiler/guest download was tested by this specific test.
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
-  await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(10);
+  await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(11);
   await expect(page.locator('.companion-link')).toHaveCount(5);await expect(page.locator('.course-companions')).toContainText('Online links');
   await page.locator('.compact-part-link').last().tap();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts.at(-1).title);
   await page.reload();await expect(page.locator('.foundry-lab-outline li a')).toHaveCount(parts.at(-1).ids.length);
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS actual landing and all ten parts/aliases at six widths and both themes, compact geometry and accessible names, touch/focus, links, cross-tab marks, draft preservation and offline shell reload');
+  console.log('PASS actual landing and all eleven parts/aliases at six widths and both themes, compact geometry and accessible names, touch/focus, links, cross-tab marks, draft preservation and offline shell reload');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});

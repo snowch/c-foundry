@@ -1,10 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{JSDOM}=require('jsdom');
 const baseline='4186d11b842713696c7d167b53a0a554022db33c';
-const sources=['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','manual-pages','references','concepts','readings'];
+const sources=['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','manual-pages','references','concepts','readings'];
 const currentSource=fs.readFileSync('dist/manuals.js','utf8'),currentHtml=fs.readFileSync('dist/index.html','utf8'),restoreSource=fs.readFileSync('dist/reading-state.js','utf8');
 function inventory(manualSource,html,isBaseline=false,readingSource=restoreSource){
  const dom=new JSDOM(html,{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
- for(const name of sources.filter(name=>!(isBaseline&&name==="part10")))w.eval(isBaseline?execFileSync('git',['show',baseline+':dist/'+name+'.js'],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync('dist/'+name+'.js','utf8'));
+ for(const name of sources.filter(name=>!(isBaseline&&(name==="part10"||name==="part11"))))w.eval(isBaseline?execFileSync('git',['show',baseline+':dist/'+name+'.js'],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync('dist/'+name+'.js','utf8'));
  w.eval(manualSource);
  function add(route,source,field,text,kind='authored'){
   if(!String(text).trim())return;

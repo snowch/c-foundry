@@ -50,6 +50,7 @@ const lines=[
  '',
  '- [Dedicated SIMD foundations](../simd-foundations-coverage.md): chapters 39–42, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.',
  '- [SIMD applications](../simd-applications-coverage.md): chapters 43–45, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.',
+ '- [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): chapters 46–48, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).',
  '- [Machine execution path](architecture-pilot.json): '+machine.items.length+' current items across '+countRoutes(machine.items)+' route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).',
  '- [Manual and reference navigation](shared-manual-navigation.json): '+manualCurrent.length+' current items across '+countRoutes(manualCurrent)+' route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.',
  '',
@@ -73,7 +74,7 @@ const lines=[
  '',
  '- Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
  '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
- '- Complete empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
+ '- Complete performance counters/scaling/intensity (D2), advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',
  'Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.',
  ''

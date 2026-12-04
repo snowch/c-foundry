@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 51.3 Fault injection, fuzzing, and recovery testing
+## 54.3 Fault injection, fuzzing, and recovery testing
 
 A release suite should combine targeted regressions, generated input, and failure-boundary tests while stating what remains untested.
 
@@ -364,7 +364,7 @@ Minimize it and retain it as a deterministic regression. A preserved fixture pre
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/reliability/3). Keep both original recovery fixtures. In test_parser.c change i<=128 to i<=64 to run a smaller independently checked SELECT/incomplete pair family; expect parser_accepted=64 parser_rejected=64 with the other outputs unchanged. Inspect test_recovery.c: predict the first complete prefix for the 42 and 17 fixtures, and explain why a matching COMMIT matters. Add an independently specified fixture rather than replacing existing regressions.
 
-**Extend the example:** In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 50 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.
+**Extend the example:** In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 53 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.
 
 ### References and help
 

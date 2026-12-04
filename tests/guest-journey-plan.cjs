@@ -6,8 +6,8 @@ const {performance}=require('node:perf_hooks');
 
 const plans=Object.freeze({
  c:Object.freeze({
-  all:Object.freeze(['bootstrap','simd-foundations','architecture','tinydb','manual','archive']),
-  architecture:Object.freeze(['bootstrap','simd-foundations','architecture','manual']),
+  all:Object.freeze(['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive']),
+  architecture:Object.freeze(['bootstrap','simd-foundations','performance','architecture','manual']),
   tinydb:Object.freeze(['bootstrap','tinydb','archive']),
   simd:Object.freeze(['bootstrap','simd-foundations'])
  }),

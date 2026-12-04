@@ -2,14 +2,14 @@ const assert=require('node:assert/strict');
 const {createGuestJourney}=require('./guest-journey-plan.cjs');
 (async()=>{
  const full=createGuestJourney('c'),architecture=createGuestJourney('c','architecture'),tinydb=createGuestJourney('c','tinydb');
- assert.deepEqual(full.expected,['bootstrap','simd-foundations','architecture','tinydb','manual','archive']);
- assert.deepEqual(architecture.expected,['bootstrap','simd-foundations','architecture','manual']);
+ assert.deepEqual(full.expected,['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive']);
+ assert.deepEqual(architecture.expected,['bootstrap','simd-foundations','performance','architecture','manual']);
  assert.deepEqual(tinydb.expected,['bootstrap','tinydb','archive']);
  assert.deepEqual([...new Set([...architecture.expected,...tinydb.expected])].sort(),[...full.expected].sort());
  assert.deepEqual(architecture.expected.filter(s=>tinydb.expected.includes(s)),['bootstrap']);
  assert.deepEqual(createGuestJourney('go').expected,['bootstrap','archive']);
  for(const args of [['c','smoke'],['go','tinydb'],['invalid','all'],['c','constructor']])assert.throws(()=>createGuestJourney(...args),/Unknown guest journey/);
- const stages=['bootstrap','simd-foundations','architecture','tinydb','manual','archive'];
+ const stages=['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive'];
  assert.deepEqual(createGuestJourney('c','simd').expected,['bootstrap','simd-foundations']);
  for(const mode of ['all','architecture','tinydb','simd']){
   const calls=[],journey=createGuestJourney('c',mode,()=>123);

@@ -539,7 +539,9 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [38.3 A single writer processing requests](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/3) | Retain | A single writer can own database mutations while callers submit work. |
 | [38.4 Shutdown, cancellation, and concurrency testing](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/4) | Add | What must finish between closing the queue and destroying its locks? |
 
-### Advanced TinyDB (historical Part 9; now Part 10)
+### Advanced TinyDB (historical Part 9; reordered Part 10; current Part 11)
+
+Historical lesson numbers in this decision table identify the original audit; the route links identify the current lessons.
 
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
@@ -629,3 +631,15 @@ rather than reusing a generic architecture animation.
 | [51.1 A guarded x86-64 SSE2 predicate](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/1) | Use the actual conditional source, selected and forced portable results. A drawing cannot prove native instruction execution. |
 | [51.2 NEON, Wasm SIMD and scalable vectors](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/2) | Explain compile-time features, fixed versus scalable width and the separate fallback. No untested target is depicted as executing. |
 | [51.3 Optional AVX2 runtime dispatch](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/3) | Keep the actual full-batch bound, runtime feature gate and independent prefix output. No physical-device or speed claims. |
+
+## Performance engineering — Part 10 (Package D1)
+
+| Reading | Contextual decision |
+|---|---|
+| [46.1 Equivalent work before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1) | Keep the explicit 3×4 value table and both actual C visit counts. No depiction of hardware speed. |
+| [46.2 Verify repeated trials](https://snowch.github.io/c-foundry/#/chapter/perf-method/2) | Use the three literal illustrative records and reject incorrect work before summarizing; a chart could mislabel these as actual timing. |
+| [46.3 Sizes and clock boundaries](https://snowch.github.io/c-foundry/#/chapter/perf-method/3) | Retain observable rejection and preserved outputs, including equal timestamps; no physical timer simulation. |
+| [47.1 Compare equivalent C reductions](https://snowch.github.io/c-foundry/#/chapter/perf-compiler/1) | Use two complete C loops, the tail and actual compiler listings on the host, not a speculative assembly animation. |
+| [47.2 Keep measured work observable](https://snowch.github.io/c-foundry/#/chapter/perf-compiler/2) | Retain the closed-form checksum and separate actual host harness. No generalized speed claim. |
+| [48.1 Row, column and tiled order](https://snowch.github.io/c-foundry/#/chapter/perf-locality/1) | Use the responsive source trace and textual logical tile table; show every partial edge with What/Why and actual printed sequence. Not a hardware cache trace. |
+| [48.2 Verify partial tiles and coverage](https://snowch.github.io/c-foundry/#/chapter/perf-locality/2) | Keep actual uniqueness, empty and invalid-tile checks; no picture suggesting permission to access padding. |

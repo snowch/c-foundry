@@ -4,7 +4,7 @@ function setup(mutateApp=source=>source){
  w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.confirm=()=>true;
  w.Worker=class{postMessage(){}terminate(){}};
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
- for(const name of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','manual-pages','references','concepts','manuals','readings','visuals','execution','browser-linux','app']){
+ for(const name of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','manual-pages','references','concepts','manuals','readings','visuals','execution','browser-linux','app']){
   const source=fs.readFileSync('dist/'+name+'.js','utf8');w.eval(name==='app'?mutateApp(source):source);
  }
  return {dom,w,d};
