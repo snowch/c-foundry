@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1501049,
-  "sha256": "5f4c604cf10fda0a386d8c7f6959d15feef4566128749e89ec2f1270f0e3ef65",
+  "bytes": 1501493,
+  "sha256": "0307154d8ec2e5351c9f1dbadf31544930675b2b7f293fba91b4b3447ab01bf5",
   "files": [
     {
       "path": "LICENSE",
@@ -5441,8 +5441,8 @@
     },
     {
       "path": "tools/check_os_processes.py",
-      "bytes": 2383,
-      "sha256": "83276fd93af0bf31094dc67f3fe5e293e69386625c8acd43d456ce994056d203"
+      "bytes": 3865,
+      "sha256": "9eeb13e9897cd506842589c2942057e3a5f59dcbe4ce213739323847141cb814"
     },
     {
       "path": "tools/check_owned_requests.py",

@@ -24,3 +24,16 @@ preserves prior historical inventories.
   execution is checked in separate native and guest journeys.
 - Remaining E2 chapters (descriptor I/O, mapping and events) are not accepted
   here. Neither #13 nor #104 is closed by this chapter.
+
+
+### Independent review follow-up
+
+The original eight focused checks passed even with both WIFEXITED guards
+removed. The checker now creates a signal-terminated child for each actual
+source in isolated scratch files. In the pipe case the child completes the
+four-byte write and closes its write descriptor first; the parent must reject
+with status 3 and no stdout. In the self-exec case the child terminates after
+replacement; the parent must reject with status 4 and no stdout. Both guard
+removal mutations must fail those contracts, without requiring any particular
+mis-decoded signal status. Existing fixtures remain unchanged. The actual
+guest journey requires both new markers under GCC and Clang.

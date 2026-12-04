@@ -1515,7 +1515,7 @@
       "field": "line20",
       "original": [],
       "replacement": [
-        "        def check(code, expected, status=0):"
+        "        def run(code):"
       ]
     },
     {
@@ -1555,7 +1555,7 @@
       "field": "line24",
       "original": [],
       "replacement": [
-        "            assert (result.returncode, result.stdout.rstrip(\"\\n\"), result.stderr) == (status, expected, \"\")"
+        "            return result.returncode, result.stdout.rstrip(\"\\n\"), result.stderr"
       ]
     },
     {
@@ -1565,7 +1565,7 @@
       "field": "line25",
       "original": [],
       "replacement": [
-        "        first = (ROOT / \"native/examples/os-processes-1/main.c\").read_text()"
+        "        def check(code, expected, status=0):"
       ]
     },
     {
@@ -1575,7 +1575,7 @@
       "field": "line26",
       "original": [],
       "replacement": [
-        "        second = (ROOT / \"native/examples/os-processes-2/main.c\").read_text()"
+        "            assert run(code) == (status, expected, \"\")"
       ]
     },
     {
@@ -1585,7 +1585,7 @@
       "field": "line27",
       "original": [],
       "replacement": [
-        "        check(first, \"parent=3 bytes=4 message=C17! child_status=7\")"
+        "        first = (ROOT / \"native/examples/os-processes-1/main.c\").read_text()"
       ]
     },
     {
@@ -1595,7 +1595,7 @@
       "field": "line28",
       "original": [],
       "replacement": [
-        "        check(first.replace('\"C17!\"', '\"C23?\"').replace(\"? 7 : 4\", \"? 9 : 4\"), \"parent=3 bytes=4 message=C23? child_status=9\")"
+        "        second = (ROOT / \"native/examples/os-processes-2/main.c\").read_text()"
       ]
     },
     {
@@ -1605,7 +1605,7 @@
       "field": "line29",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2 independent original/edit: os-processes-1\")"
+        "        check(first, \"parent=3 bytes=4 message=C17! child_status=7\")"
       ]
     },
     {
@@ -1625,7 +1625,7 @@
       "field": "line30",
       "original": [],
       "replacement": [
-        "        check(second, \"child_status=9 exec_demo_ok=1\")"
+        "        check(first.replace('\"C17!\"', '\"C23?\"').replace(\"? 7 : 4\", \"? 9 : 4\"), \"parent=3 bytes=4 message=C23? child_status=9\")"
       ]
     },
     {
@@ -1635,7 +1635,7 @@
       "field": "line31",
       "original": [],
       "replacement": [
-        "        check(second.replace(\"return 9;\", \"return 6;\").replace(\"result == 9\", \"result == 6\"), \"child_status=6 exec_demo_ok=1\")"
+        "        print(\"PASS E2 independent original/edit: os-processes-1\")"
       ]
     },
     {
@@ -1645,7 +1645,7 @@
       "field": "line32",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2 independent original/edit: os-processes-2\")"
+        "        check(second, \"child_status=9 exec_demo_ok=1\")"
       ]
     },
     {
@@ -1655,7 +1655,7 @@
       "field": "line33",
       "original": [],
       "replacement": [
-        "        # Actual failure: a directory is not an executable program."
+        "        check(second.replace(\"return 9;\", \"return 6;\").replace(\"result == 9\", \"result == 6\"), \"child_status=6 exec_demo_ok=1\")"
       ]
     },
     {
@@ -1665,7 +1665,7 @@
       "field": "line34",
       "original": [],
       "replacement": [
-        "        check(second.replace('execl(argv[0],', 'execl(\"/\",'), \"child_status=127 exec_demo_ok=0\", 5)"
+        "        print(\"PASS E2 independent original/edit: os-processes-2\")"
       ]
     },
     {
@@ -1675,7 +1675,7 @@
       "field": "line35",
       "original": [],
       "replacement": [
-        "        # Controlled fork failure: no child exists; both descriptors close in topic 1."
+        "        # Actual failure: a directory is not an executable program."
       ]
     },
     {
@@ -1685,7 +1685,7 @@
       "field": "line36",
       "original": [],
       "replacement": [
-        "        check(first.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 2)"
+        "        check(second.replace('execl(argv[0],', 'execl(\"/\",'), \"child_status=127 exec_demo_ok=0\", 5)"
       ]
     },
     {
@@ -1695,7 +1695,7 @@
       "field": "line37",
       "original": [],
       "replacement": [
-        "        check(second.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 3)"
+        "        # Controlled fork failure: no child exists; both descriptors close in topic 1."
       ]
     },
     {
@@ -1705,7 +1705,7 @@
       "field": "line38",
       "original": [],
       "replacement": [
-        "        # EOF before the expected four bytes is a failure, not a valid partial result."
+        "        check(first.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 2)"
       ]
     },
     {
@@ -1715,7 +1715,7 @@
       "field": "line39",
       "original": [],
       "replacement": [
-        "        check(first.replace(\"sizeof payload - 1\", \"2\"), \"\", 4)"
+        "        check(second.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 3)"
       ]
     },
     {
@@ -1735,7 +1735,17 @@
       "field": "line40",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2 controlled fork/exec failure and truncated pipe rejection\")"
+        "        # EOF before the expected four bytes is a failure, not a valid partial result."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "        check(first.replace(\"sizeof payload - 1\", \"2\"), \"\", 4)"
       ]
     },
     {
@@ -1745,7 +1755,7 @@
       "field": "line42",
       "original": [],
       "replacement": [
-        "if __name__ == \"__main__\":"
+        "        print(\"PASS E2 controlled fork/exec failure and truncated pipe rejection\")"
       ]
     },
     {
@@ -1755,7 +1765,67 @@
       "field": "line43",
       "original": [],
       "replacement": [
-        "    main()"
+        "        # Terminate only the fixture's own child, after a complete pipe write"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "        # in topic 1. SIGKILL avoids inherited handlers and core dumps."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "        # The unchanged parent must reject without any normal-exit output."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "        def replace_once(code, old, new):"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "            assert code.count(old) == 1, old"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "            return code.replace(old, new)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "        first_signal = replace_once(first, \"#include <errno.h>\", \"#include <errno.h>\\n#include <signal.h>\")"
       ]
     },
     {
@@ -1772,10 +1842,150 @@
       "chapter": "os-processes",
       "route": "#/chapter/os-processes/practice",
       "source": "tools/check_os_processes.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "        first_signal = replace_once(first_signal, \"        _exit(ok && private_value == 8 ? 7 : 4);\","
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "                                    \"        if (ok) { raise(SIGKILL); _exit(99); }\\n        _exit(4);\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "        second_signal = replace_once(second, \"#include <errno.h>\", \"#include <errno.h>\\n#include <signal.h>\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line53",
+      "original": [],
+      "replacement": [
+        "        second_signal = replace_once(second_signal, \"return 9;\", \"{ raise(SIGKILL); return 99; }\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "        for id, fixture, rejected_status in ((1, first_signal, 3), (2, second_signal, 4)):"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "            contract = (rejected_status, \"\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "            assert run(fixture) == contract"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "            # Negative control: removing the normal-exit guard must fail the"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "            # contract. Do not depend on a decoded value for signal status."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line59",
+      "original": [],
+      "replacement": [
+        "            mutant = replace_once(fixture, \" || !WIFEXITED(status)\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
       "field": "line6",
       "original": [],
       "replacement": [
         "import subprocess"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "            assert run(mutant) != contract"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "            print(f\"PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-{id}\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line65",
+      "original": [],
+      "replacement": [
+        "    main()"
       ]
     },
     {

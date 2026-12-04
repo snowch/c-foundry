@@ -17,11 +17,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix="foundry-processes-") as folder:
         folder = pathlib.Path(folder)
         source, exe = folder / "main.c", folder / "example"
-        def check(code, expected, status=0):
+        def run(code):
             source.write_text(code)
             subprocess.run(cc + FLAGS + [str(source), "-o", str(exe)], check=True, timeout=60)
             result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=15)
-            assert (result.returncode, result.stdout.rstrip("\n"), result.stderr) == (status, expected, "")
+            return result.returncode, result.stdout.rstrip("\n"), result.stderr
+        def check(code, expected, status=0):
+            assert run(code) == (status, expected, "")
         first = (ROOT / "native/examples/os-processes-1/main.c").read_text()
         second = (ROOT / "native/examples/os-processes-2/main.c").read_text()
         check(first, "parent=3 bytes=4 message=C17! child_status=7")
@@ -38,6 +40,26 @@ def main():
         # EOF before the expected four bytes is a failure, not a valid partial result.
         check(first.replace("sizeof payload - 1", "2"), "", 4)
         print("PASS E2 controlled fork/exec failure and truncated pipe rejection")
+        # Terminate only the fixture's own child, after a complete pipe write
+        # in topic 1. SIGKILL avoids inherited handlers and core dumps.
+        # The unchanged parent must reject without any normal-exit output.
+        def replace_once(code, old, new):
+            assert code.count(old) == 1, old
+            return code.replace(old, new)
+        first_signal = replace_once(first, "#include <errno.h>", "#include <errno.h>\n#include <signal.h>")
+        first_signal = replace_once(first_signal, "        _exit(ok && private_value == 8 ? 7 : 4);",
+                                    "        if (ok) { raise(SIGKILL); _exit(99); }\n        _exit(4);")
+        second_signal = replace_once(second, "#include <errno.h>", "#include <errno.h>\n#include <signal.h>")
+        second_signal = replace_once(second_signal, "return 9;", "{ raise(SIGKILL); return 99; }")
+        for id, fixture, rejected_status in ((1, first_signal, 3), (2, second_signal, 4)):
+            contract = (rejected_status, "", "")
+            assert run(fixture) == contract
+            # Negative control: removing the normal-exit guard must fail the
+            # contract. Do not depend on a decoded value for signal status.
+            mutant = replace_once(fixture, " || !WIFEXITED(status)", "")
+            assert run(mutant) != contract
+            print(f"PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-{id}")
+
 
 if __name__ == "__main__":
     main()

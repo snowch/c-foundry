@@ -160,7 +160,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      for(const marker of ['PASS E1 controlled allocation failure retains output','PASS E1 separate translation units and opaque caller','PASS E1 static archive link','PASS E1 opaque first/last, rejected indices and zero-length owner','PASS E1 safe wrong-status setter rejected','PASS E1 opaque controlled allocation failure and exact release accounting'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
     await runTinydbStage(send,frame,perfReport,'os_processes_'+cc,'python3 -u tools/check_os_processes.py --compiler '+cc,180000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const marker of ['PASS E2 independent original/edit: os-processes-1','PASS E2 independent original/edit: os-processes-2','PASS E2 controlled fork/exec failure and truncated pipe rejection'])assert.equal(lines.filter(line=>line===marker).length,1);
+     for(const marker of ['PASS E2 independent original/edit: os-processes-1','PASS E2 independent original/edit: os-processes-2','PASS E2 controlled fork/exec failure and truncated pipe rejection','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-1','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-2'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
    }
    await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls','python3 -u tools/check_project_object_reuse.py',420000,{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{
