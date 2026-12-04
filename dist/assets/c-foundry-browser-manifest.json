@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1518758,
-  "sha256": "185611eb5794ac3b9cf4ba270d4663e050fc77969c192235887b4d62a25f6bcb",
+  "bytes": 1519938,
+  "sha256": "73916ed73e7e2889e7631dc4cbc8146502fa39c21ca3ec2c21ae1ead127cb2e0",
   "files": [
     {
       "path": "LICENSE",
@@ -631,8 +631,8 @@
     },
     {
       "path": "docs/code-runner-design.md",
-      "bytes": 2154,
-      "sha256": "339a8349581827c9d6d71229699938540ffb67b31a9b6a897bfc857cf729b447"
+      "bytes": 2917,
+      "sha256": "54ecbb61c32e0f8623d8d9cd20b4c31d6eb97cbebc3f56014fd00e5c59aa8136"
     },
     {
       "path": "docs/concept-diagram-review.md",
@@ -661,8 +661,8 @@
     },
     {
       "path": "docs/course-style.md",
-      "bytes": 3438,
-      "sha256": "22ccf66792d5da0308846ae18ed2e304a6e33f297dcba58aab086db64b957c7a"
+      "bytes": 5448,
+      "sha256": "581526198bdbbe0698aad232bef09d4b6d49b4dbb74b8b0ff11e8e7c766bba7b"
     },
     {
       "path": "docs/lab-series.md",

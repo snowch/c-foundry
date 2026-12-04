@@ -160915,6 +160915,33 @@
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
     {
+      "route": "fallback",
+      "field": "header/nav[3]/button[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Code runner: not initialised",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "fallback",
+      "field": "header/nav[3]/button[1]/span[1]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "fallback",
+      "field": "header/nav[3]/button[1]/span[1]@hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
       "route": "#/course",
       "field": "progress@role",
       "kind": "attribute",
@@ -160922,6 +160949,33 @@
       "replacement": "status",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "active shell",
+      "field": "header/nav[1]/button[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Code runner: not initialised",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "active shell",
+      "field": "header/nav[1]/button[1]/span[1]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "active shell",
+      "field": "header/nav[1]/button[1]/span[1]@hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
       "route": "active shell",
