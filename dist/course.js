@@ -1756,10 +1756,38 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "os-mapping",
+      "title": "Mapped files, visibility and synchronization",
+      "part": 7,
+      "number": 40,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Mapping bounded file bytes",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Private mappings and the durability boundary",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare shared and private file mappings with independently read bytes and explicit bounds.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "linux",
+        "reason": "These examples use POSIX mmap, munmap and file operations in Browser Linux or a supported native POSIX host. The inline ISO C runner does not provide file-backed mappings."
+      },
+      "workspace": "native/chapters/os-mapping",
+      "command": "make chapter CHAPTER=os-mapping",
+      "status": "ready"
+    },
+    {
       "id": "threads",
       "title": "Threads, lifetimes, and shared state",
       "part": 7,
-      "number": 40,
+      "number": 41,
       "topics": [
         {
           "id": "1",
@@ -1792,7 +1820,7 @@ window.COURSE = {
       "id": "coordination",
       "title": "Locks and coordination",
       "part": 7,
-      "number": 41,
+      "number": 42,
       "topics": [
         {
           "id": "1",
@@ -1825,7 +1853,7 @@ window.COURSE = {
       "id": "atomics",
       "title": "Atomics and the C memory model",
       "part": 7,
-      "number": 42,
+      "number": 43,
       "topics": [
         {
           "id": "1",
@@ -1863,7 +1891,7 @@ window.COURSE = {
       "id": "concurrent-storage",
       "title": "Build a concurrent storage service",
       "part": 7,
-      "number": 43,
+      "number": 44,
       "topics": [
         {
           "id": "1",
@@ -1901,7 +1929,7 @@ window.COURSE = {
       "id": "simd-lanes",
       "title": "SIMD lanes and arithmetic",
       "part": 8,
-      "number": 44,
+      "number": 45,
       "topics": [
         {
           "id": "1",
@@ -1929,7 +1957,7 @@ window.COURSE = {
       "id": "simd-compiler",
       "title": "Compiler vectorization evidence",
       "part": 8,
-      "number": 45,
+      "number": 46,
       "topics": [
         {
           "id": "1",
@@ -1957,7 +1985,7 @@ window.COURSE = {
       "id": "simd-memory",
       "title": "Memory bounds, alignment and masks",
       "part": 8,
-      "number": 46,
+      "number": 47,
       "topics": [
         {
           "id": "1",
@@ -1985,7 +2013,7 @@ window.COURSE = {
       "id": "simd-reductions",
       "title": "Reductions and numeric order",
       "part": 8,
-      "number": 47,
+      "number": 48,
       "topics": [
         {
           "id": "1",
@@ -2013,7 +2041,7 @@ window.COURSE = {
       "id": "simd-layout",
       "title": "Data layout and blocks",
       "part": 8,
-      "number": 48,
+      "number": 49,
       "topics": [
         {
           "id": "1",
@@ -2041,7 +2069,7 @@ window.COURSE = {
       "id": "simd-selection",
       "title": "Selection, gather and reduction",
       "part": 8,
-      "number": 49,
+      "number": 50,
       "topics": [
         {
           "id": "1",
@@ -2069,7 +2097,7 @@ window.COURSE = {
       "id": "simd-dispatch",
       "title": "Target-specific SIMD and dispatch",
       "part": 8,
-      "number": 50,
+      "number": 51,
       "topics": [
         {
           "id": "1",
@@ -2102,7 +2130,7 @@ window.COURSE = {
       "id": "perf-method",
       "title": "Performance experiments and correctness",
       "part": 9,
-      "number": 51,
+      "number": 52,
       "topics": [
         {
           "id": "1",
@@ -2135,7 +2163,7 @@ window.COURSE = {
       "id": "perf-compiler",
       "title": "Compiler effects and measurement",
       "part": 9,
-      "number": 52,
+      "number": 53,
       "topics": [
         {
           "id": "1",
@@ -2163,7 +2191,7 @@ window.COURSE = {
       "id": "perf-locality",
       "title": "Locality and bounded traversals",
       "part": 9,
-      "number": 53,
+      "number": 54,
       "topics": [
         {
           "id": "1",
@@ -2191,7 +2219,7 @@ window.COURSE = {
       "id": "perf-counters",
       "title": "Counters and profiling evidence",
       "part": 9,
-      "number": 54,
+      "number": 55,
       "topics": [
         {
           "id": "1",
@@ -2219,7 +2247,7 @@ window.COURSE = {
       "id": "perf-scaling",
       "title": "Parallel scaling and work partitioning",
       "part": 9,
-      "number": 55,
+      "number": 56,
       "topics": [
         {
           "id": "1",
@@ -2247,7 +2275,7 @@ window.COURSE = {
       "id": "perf-intensity",
       "title": "Arithmetic intensity and resource bounds",
       "part": 9,
-      "number": 56,
+      "number": 57,
       "topics": [
         {
           "id": "1",
@@ -2275,7 +2303,7 @@ window.COURSE = {
       "id": "richer-queries",
       "title": "Richer queries",
       "part": 10,
-      "number": 57,
+      "number": 58,
       "topics": [
         {
           "id": "1",
@@ -2308,7 +2336,7 @@ window.COURSE = {
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 58,
+      "number": 59,
       "topics": [
         {
           "id": "1",
@@ -2341,7 +2369,7 @@ window.COURSE = {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 59,
+      "number": 60,
       "topics": [
         {
           "id": "1",
@@ -2374,7 +2402,7 @@ window.COURSE = {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 60,
+      "number": 61,
       "topics": [
         {
           "id": "1",
@@ -2407,7 +2435,7 @@ window.COURSE = {
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 61,
+      "number": 62,
       "topics": [
         {
           "id": "1",
@@ -2440,7 +2468,7 @@ window.COURSE = {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 62,
+      "number": 63,
       "topics": [
         {
           "id": "1",

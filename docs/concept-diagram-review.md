@@ -678,3 +678,10 @@ rather than reusing a generic architecture animation.
 | --- | --- |
 | [39.1 Descriptor ownership, short reads and EOF](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/1) | Retain actual pipe output and accessible read-contract table; no drawing implies a fixed kernel read split. |
 | [39.2 Recoverable interruption and partial writes](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/2) | Keep the finite scripted adapter, exact transferred bytes and remaining/error result; do not depict a simulated interrupt as an observed device event. |
+
+## POSIX mapped files — E2.3
+
+| Lesson | Decision |
+| --- | --- |
+| [40.1 Mapping bounded file bytes](https://snowch.github.io/c-foundry/#/chapter/os-mapping/1) | Use a labeled contract table and actual independent backing-file bytes; avoid implying that rounded page boundaries extend the logical file or that readback proves crash survival. |
+| [40.2 Private mappings and the durability boundary](https://snowch.github.io/c-foundry/#/chapter/os-mapping/2) | Keep the independent private and file observations as exact four-byte strings; no speculative drawing of physical copy counts or durability. |
