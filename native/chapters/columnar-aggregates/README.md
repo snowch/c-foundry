@@ -51,14 +51,15 @@ The first selected row initializes both extrema to 90. Later rows lower the mini
 
 **Watch for:** Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence.
 
-**Check:** What distinguishes a single selected score 0 from no selected scores?
+**Check:** Which complete result represents exactly one selected score of zero?
 
-1. Count and has_rows.
-2. Sum and numeric extrema alone.
+1. count=1 sum=0 min=0 max=0 has_rows=1
+2. count=0 sum=0 min=0 max=0 has_rows=0
+3. count=1 sum=0 min=100 max=0 has_rows=0
 
 <details><summary>Answer</summary>
 
-Count and has_rows.. The explicit presence flag distinguishes empty selection from a valid zero-valued row.
+count=1 sum=0 min=0 max=0 has_rows=1. A selected zero initializes both extrema to zero and makes has_rows true. Empty selection has no rows and uses the explicitly documented zero extrema.
 
 </details>
 
@@ -122,14 +123,15 @@ The earlier copy still stores 20. The new copy stores 88 and adds this row to th
 
 **Watch for:** A borrowed row pointer is not an owned snapshot. A fresh app action must recopy the current table, rather than retain a static snapshot.
 
-**Check:** After editing the table, what should happen to a previous owned snapshot?
+**Check:** After updating ID 10 from score 20 to 88, which [80,90] results should the actual app return?
 
-1. It remains unchanged; a new app action takes a fresh copy.
-2. It changes automatically to refer to the updated live table.
+1. Both retained and fresh count 6, sum 513; the retained copy follows live values.
+2. Both count 5, sum 425; a new action can reuse the old snapshot.
+3. Retained count 5, sum 425; fresh count 6, sum 513.
 
 <details><summary>Answer</summary>
 
-It remains unchanged; a new app action takes a fresh copy.. The snapshot owns copied values independent of the live table.
+Retained count 5, sum 425; fresh count 6, sum 513.. A retained owned snapshot preserves the old score. A fresh snapshot copies the updated app table and adds the score88 row to the range.
 
 </details>
 
@@ -161,7 +163,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Count bounded source-level work before interpreting performance.
 
-The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten).
+The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten). Revisit [equivalent work before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1) and [logical payload versus physical traffic](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/2).
 
 ### main.c
 
@@ -194,14 +196,15 @@ These are source-level counts for the known fixture, not measured instructions. 
 
 **Watch for:** A four-lane mask does not mean the operation runs four times faster. An emulator or tiny working set provides no physical bandwidth or cache conclusion.
 
-**Check:** Can these counts tell you the physical speedup of the composed pipeline?
+**Check:** Changing hi from 90 to 100 makes selected count six. Which logical work changes?
 
-1. No; they omit real work and hardware effects.
-2. Yes; the number of comparisons equals cycles.
+1. All nine lane checks disappear, because every row satisfies the lower bound.
+2. Threshold tests drop from 18 to 9 and reductions rise from 5 to 6; three batch intersections remain.
+3. Physical memory transactions are exactly halved and speed necessarily doubles.
 
 <details><summary>Answer</summary>
 
-No; they omit real work and hardware effects.. The prior performance chapters distinguish correctness, controlled measurement, setup, compiler and physical target. Counts only describe a defined workload.
+Threshold tests drop from 18 to 9 and reductions rise from 5 to 6; three batch intersections remain.. The upper filter is skipped, but lower filtering, valid-lane gathering and selected reductions still run. These counts exclude intermediate validation, compiler behavior and physical traffic.
 
 </details>
 

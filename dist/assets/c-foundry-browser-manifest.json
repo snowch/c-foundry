@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1525628,
-  "sha256": "3458e9b0192a2431c5b79116ced2c00dcad49e89eda723fffd909b35c540d898",
+  "bytes": 1526117,
+  "sha256": "2d91b87658cd3a816dcf56d56e2935ef4d4cccc4faa45861cd4c9e4914db67ae",
   "files": [
     {
       "path": "LICENSE",
@@ -1011,13 +1011,13 @@
     },
     {
       "path": "native/chapters/columnar-aggregates/README.md",
-      "bytes": 13364,
-      "sha256": "d668426dcdce09b9ed434fe0e9baf5b402404316a2525da2153db8649a64dd72"
+      "bytes": 14148,
+      "sha256": "22dcc4c4537aeea3de014704d0a73cc9b60bd5cfa3489393c3e6e590f31c197d"
     },
     {
       "path": "native/chapters/columnar-pipeline/README.md",
-      "bytes": 12943,
-      "sha256": "c015e8d6027860fbf7f412122b1e6a1ba7188a8267deb1883e372be8ada717d1"
+      "bytes": 13722,
+      "sha256": "5e316e19e9d39e91035c6460b1c536ef925b8ddd6b9fe246e3f80f0f8d36010f"
     },
     {
       "path": "native/chapters/concurrent-storage/README.md",
@@ -1251,8 +1251,8 @@
     },
     {
       "path": "native/chapters/richer-queries/README.md",
-      "bytes": 24262,
-      "sha256": "59dec95071bdf4928b0edbdc1de4523b4fd45702ca3ae02baf31c324d6d01f5e"
+      "bytes": 24435,
+      "sha256": "4743c609f8104666e908feaf42b122d23f629bc38a49003249ce2dbb41b44cc4"
     },
     {
       "path": "native/chapters/searching/README.md",
@@ -3711,8 +3711,8 @@
     },
     {
       "path": "native/examples/richer-queries-1/README.md",
-      "bytes": 8275,
-      "sha256": "43b55b88c62ecfeda2450f3f2af01eeba8877aa8ba55891a3d484120d535d37c"
+      "bytes": 8296,
+      "sha256": "4da1aa02989202bccacf3512ff0d6f2eb5b6a19ffa102f8e48e43aee77da0e20"
     },
     {
       "path": "native/examples/richer-queries-1/main.c",

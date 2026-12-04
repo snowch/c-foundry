@@ -283,8 +283,8 @@ function collect(chapterId, revision, overrides = {}) {
         read('editedRun.source', model.querySelector('.memory-source'));
         read('editedRun.description', model.querySelector('.concept-text p'));
       }
-      if (chapter.id.startsWith('simd-')||chapter.id.startsWith('perf-')||chapter.id.startsWith('advanced-')||(chapter.id==='os-processes'||chapter.id==='os-fd-io')) {
-        const kind=(chapter.id.startsWith('advanced-')||(chapter.id==='os-processes'||chapter.id==='os-fd-io'))?'advanced':chapter.id.startsWith('perf-')?'perf':'simd';
+      if (['columnar-pipeline','columnar-aggregates'].includes(chapter.id)||chapter.id.startsWith('simd-')||chapter.id.startsWith('perf-')||chapter.id.startsWith('advanced-')||(chapter.id==='os-processes'||chapter.id==='os-fd-io')) {
+        const kind=['columnar-pipeline','columnar-aggregates'].includes(chapter.id)?'columnar':(chapter.id.startsWith('advanced-')||(chapter.id==='os-processes'||chapter.id==='os-fd-io'))?'advanced':chapter.id.startsWith('perf-')?'perf':'simd';
         const marker=rendered.querySelector('[data-'+kind+'-transfer]');
         assert.ok(marker,route+' transfer status');
         const storageKey='c-foundry:'+kind+'-transfer:v1:'+chapter.id+'/'+topic.id;

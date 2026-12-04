@@ -14,7 +14,7 @@ Compose the existing copied-column threshold operator into an inclusive score ra
 
 An inclusive interval is an intersection of two predicates.
 
-The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80. In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane. For [lo,hi], intersect the lower mask with the complement of >=hi+1. When hi=100, no valid row is above it; set the excluded mask to zero. Both masks refer to the same copied snapshot. This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten).
+The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80. In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane. For [lo,hi], intersect the lower mask with the complement of >=hi+1. When hi=100, no valid row is above it; set the excluded mask to zero. Both masks refer to the same copied snapshot. This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten). Revisit [the SIMD stable mask selection](https://snowch.github.io/c-foundry/#/chapter/simd-selection/1) and [guarded filter dispatch](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/1) before composing calls.
 
 ### main.c
 
@@ -60,14 +60,15 @@ The second batch starts at index 4. Its score 100 (bit 0) satisfies the lower pr
 
 **Watch for:** Using >=hi instead of >=hi+1 loses upper-bound equality. A complement alone has bits for nonexistent lanes.
 
-**Check:** Why is the upper filter skipped when hi=100?
+**Check:** For inclusive [80,100], what supplies the upper-exclusion mask?
 
-1. Every valid score is at most 100; there is no excluded row.
-2. A threshold of 101 is part of the accepted filter domain.
+1. Call the threshold filter with 101, then complement its result.
+2. Use zero; the accepted score domain has no above-100 row.
+3. Use all one bits for above, so every valid lower bit survives.
 
 <details><summary>Answer</summary>
 
-Every valid score is at most 100; there is no excluded row.. The existing filter only accepts thresholds 0..100. The logically empty excluded mask represents the upper condition at the maximum.
+Use zero; the accepted score domain has no above-100 row.. The existing filter accepts 0..100 only. No valid score exceeds 100, so the excluded mask is zero. All one bits would remove every lower bit.
 
 </details>
 
@@ -143,14 +144,15 @@ Mask 10 is binary 1010, so lanes 1 and 3 in the second batch select global indic
 
 **Watch for:** Using lane instead of base+lane repeats the first four positions. Iterating all four lanes in a tail can read past the logical rows.
 
-**Check:** If batch base is 4 and lane is 3, which global index is selected?
+**Check:** Batch base 4 has mask 10, binary 1010. Which two index:ID pairs are selected?
 
-1. 7
-2. 3
+1. 1:10 and 3:20 — use the lane number directly.
+2. 4:40 and 6:70 — read bit positions from the opposite end.
+3. 5:60 and 7:80 — add the batch base to lanes 1 and 3.
 
 <details><summary>Answer</summary>
 
-7. The lane index is relative to this batch, not the start of storage.
+5:60 and 7:80 — add the batch base to lanes 1 and 3.. Bit 0 corresponds to the earliest row in the batch. Bits 1 and 3 select global indices 5 and 7, which contain IDs 60 and 80.
 
 </details>
 
@@ -213,14 +215,15 @@ The loop does not rely on masks or the column filter. The hand-supplied result h
 
 **Watch for:** Comparing sets or total counts would miss reordered IDs. Reusing the mask builder to construct expected masks can reproduce the same bug.
 
-**Check:** What distinguishes this oracle from rerunning the column pipeline?
+**Check:** The observed indices are 2,0,5,7,8, not 0,2,5,7,8. Which independent check detects the error?
 
-1. It visits original rows and evaluates both inequalities directly.
-2. It asks the same mask function to generate expected output.
+1. Count and sum; equal scores can never have distinct row identities.
+2. Compare the complete ordered index sequence to the row-first oracle.
+3. Sort both lists first, then compare only their membership.
 
 <details><summary>Answer</summary>
 
-It visits original rows and evaluates both inequalities directly.. Independent algorithm and input representation reduce shared mistakes.
+Compare the complete ordered index sequence to the row-first oracle.. The observed list has the same membership and sum, but swaps equal-score rows. Only the ordered identity comparison detects that particular error.
 
 </details>
 

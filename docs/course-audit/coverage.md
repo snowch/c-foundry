@@ -14,8 +14,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 8. Concurrency in C | 6 | 18 | 30 | 2046 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 8 | 24 | 40 | 2647 |
-| **Total** | **64** | **271** | **409** | **24640** |
+| 11. Advanced TinyDB | 8 | 24 | 40 | 2721 |
+| **Total** | **64** | **271** | **409** | **24714** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -77,9 +77,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [54. Counters and profiling evidence](chapter-54.json) | 4 | 165 |
 | [55. Parallel scaling and work partitioning](chapter-55.json) | 4 | 359 |
 | [56. Arithmetic intensity and resource bounds](chapter-56.json) | 4 | 141 |
-| [57. Composing columnar operators](chapter-57.json) | 5 | 170 |
-| [58. Filtered column aggregates](chapter-58.json) | 5 | 166 |
-| [59. Richer queries](chapter-59.json) | 5 | 275 |
+| [57. Composing columnar operators](chapter-57.json) | 5 | 208 |
+| [58. Filtered column aggregates](chapter-58.json) | 5 | 200 |
+| [59. Richer queries](chapter-59.json) | 5 | 277 |
 | [60. Multiple clients, one safe writer](chapter-60.json) | 5 | 391 |
 | [61. Concurrent readers and isolation](chapter-61.json) | 5 | 327 |
 | [62. Snapshots and versioned records](chapter-62.json) | 5 | 335 |

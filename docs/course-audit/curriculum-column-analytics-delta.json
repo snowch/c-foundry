@@ -15,30 +15,6 @@
       ]
     },
     {
-      "chapter": "richer-queries",
-      "route": "#/chapter/richer-queries/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.0",
-      "original": [
-        "Chapter 57 · Practice"
-      ],
-      "replacement": [
-        "Chapter 59 · Practice"
-      ]
-    },
-    {
-      "chapter": "richer-queries",
-      "route": "#/chapter/richer-queries/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.31",
-      "original": [
-        "Next lesson · Chapter 58Request scheduling"
-      ],
-      "replacement": [
-        "Next lesson · Chapter 60Request scheduling"
-      ]
-    },
-    {
       "chapter": "multi-client",
       "route": "#/chapter/multi-client/practice",
       "source": "dist/readings.js",
@@ -359,6 +335,1546 @@
       ]
     },
     {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Compose the existing copied-column threshold operator into an inclusive score range.",
+        "Work from actual TinyDB checkpoint 9, not a new database.",
+        "These runnable bounded illustrations isolate individual operator stages; the checkpoint uses the real column.c and assembled application."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Compose two threshold masks without attempting a threshold outside the score domain."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Gather stable row identities from live lanes in their original order."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Use an independent row-first oracle to check the composed result."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 10."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Composing columnar operators"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run the isolated operator illustration inline; use Browser Linux for the actual learner-owned project."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Intersect inclusive range masks"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "An inclusive interval is an intersection of two predicates."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80.",
+        "In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane.",
+        "For [lo,hi], intersect the lower mask with the complement of >=hi+1.",
+        "When hi=100, no valid row is above it; set the excluded mask to zero.",
+        "Both masks refer to the same copied snapshot.",
+        "This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound.",
+        "Implement this stage in the existing learner project at checkpoint 10.",
+        "Revisit the SIMD stable mask selection and guarded filter dispatch before composing calls."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line15",
+      "original": [],
+      "replacement": [
+        "%u & ~%u = %u\\n"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The second batch starts at index 4.",
+        "Its score 100 (bit 0) satisfies the lower predicate but is excluded by the upper bound.",
+        "The final batch has one live lane.",
+        "The lower mask bounds the complement to valid lanes."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Using >=hi instead of >=hi+1 loses upper-bound equality.",
+        "A complement alone has bits for nonexistent lanes."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "For inclusive [80,100], what supplies the upper-exclusion mask?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Call the threshold filter with 101, then complement its result."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Use zero; the accepted score domain has no above-100 row."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Use all one bits for above, so every valid lower bit survives."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The existing filter accepts 0..100 only.",
+        "No valid score exceeds 100, so the excluded mask is zero.",
+        "All one bits would remove every lower bit."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change hi from 90 to 100.",
+        "Expect 5 & ~0 = 5, 11 & ~0 = 11, 1 & ~0 = 1.",
+        "Explain why the 100 row returns."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Which batches have an upper-exclusion bit for [80,90]?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Four logical lanes per batch; the final batch has one lane"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Base"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Scores"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        ">=80"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.3",
+      "original": [],
+      "replacement": [
+        ">=91"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.4",
+      "original": [],
+      "replacement": [
+        "Range"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "90,20,90,0"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "5"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.3",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.4",
+      "original": [],
+      "replacement": [
+        "5"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "4"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "100,80,79,85"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "11"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.3",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.4",
+      "original": [],
+      "replacement": [
+        "10"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "8"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "80"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.3",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.4",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Why can the complement of the above-bound mask alone contain invalid tail bits?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "The bitwise complement flips every bit of the unsigned value, not only active lanes.",
+        "Intersect with the lower mask, which already excludes missing lanes."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The existing filter accepts 0..100 only.",
+        "No valid score exceeds 100, so the excluded mask is zero.",
+        "All one bits would remove every lower bit."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The existing filter accepts 0..100 only.",
+        "No valid score exceeds 100, so the excluded mask is zero.",
+        "All one bits would remove every lower bit."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Gather stable row identities"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "A mask is not yet the selected records."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Each batch mask is relative to its own base.",
+        "Visit live lanes in ascending order, reconstruct base+lane, and copy the ID from that position.",
+        "Equal scores do not combine rows; each ID is distinct.",
+        "The fixed mask fixture here is the preceding lesson’s [80,90] output.",
+        "In the actual checkpoint compute masks rather than hardcoding them.",
+        "Implement this stage in the existing learner project at checkpoint 10."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line11",
+      "original": [],
+      "replacement": [
+        "%s%zu:%d"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line15",
+      "original": [],
+      "replacement": [
+        "\\ncount=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "0:30 2:50 5:60 7:80 8:90\ncount=5"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "Mask 10 is binary 1010, so lanes 1 and 3 in the second batch select global indices 5 and 7.",
+        "The third mask selects index 8.",
+        "These copied IDs retain storage order, not sorted ID order."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Using lane instead of base+lane repeats the first four positions.",
+        "Iterating all four lanes in a tail can read past the logical rows."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Batch base 4 has mask 10, binary 1010.",
+        "Which two index:ID pairs are selected?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "1:10 and 3:20 — use the lane number directly."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "4:40 and 6:70 — read bit positions from the opposite end."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "5:60 and 7:80 — add the batch base to lanes 1 and 3."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "Bit 0 corresponds to the earliest row in the batch.",
+        "Bits 1 and 3 select global indices 5 and 7, which contain IDs 60 and 80."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change masks to {7,10,1}, simulating the fresh update of ID 10 to score 88.",
+        "Expect 0:30 1:10 2:50 5:60 7:80 8:90 and count=6."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict each index and ID before running."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Bit 0 corresponds to the earliest row in the batch.",
+        "Bits 1 and 3 select global indices 5 and 7, which contain IDs 60 and 80."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Bit 0 corresponds to the earliest row in the batch.",
+        "Bits 1 and 3 select global indices 5 and 7, which contain IDs 60 and 80."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Check with an independent row oracle"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "Test the result using a different algorithm, not a second run of the same operator."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "The independent checkpoint caller walks the actual DbTable.rows directly.",
+        "In this small excerpt the copied expected indices are the mask-gather result from the previous example.",
+        "The row-first selection uses the direct inequalities >=lo and <=hi and compares order as well as count.",
+        "A matching sum alone cannot establish correct membership or storage order.",
+        "Implement this stage in the existing learner project at checkpoint 10."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line11",
+      "original": [],
+      "replacement": [
+        "row_count=%zu ordered_match=%d\\n"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "row_count=5 ordered_match=1"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "The loop does not rely on masks or the column filter.",
+        "The hand-supplied result here is compared against independently determined global positions.",
+        "The actual caller observes real collaborator calls and sweeps all 5151 valid range pairs in both modes."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Comparing sets or total counts would miss reordered IDs.",
+        "Reusing the mask builder to construct expected masks can reproduce the same bug."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "The observed indices are 2,0,5,7,8, not 0,2,5,7,8.",
+        "Which independent check detects the error?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "Count and sum; equal scores can never have distinct row identities."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "Compare the complete ordered index sequence to the row-first oracle."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Sort both lists first, then compare only their membership."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "The observed list has the same membership and sum, but swaps equal-score rows.",
+        "Only the ordered identity comparison detects that particular error."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change observed to {2,0,5,7,8}; expect row_count=5 ordered_match=0.",
+        "Membership and sum would still agree, but storage order does not."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Would swapping equal-score positions be detected?"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The observed list has the same membership and sum, but swaps equal-score rows.",
+        "Only the ordered identity comparison detects that particular error."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The observed list has the same membership and sum, but swaps equal-score rows.",
+        "Only the ordered identity comparison detects that particular error."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Design and test ordered range selection before reducing scores."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree.",
+        "Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "The row-first oracle must detect a reordered selection even when count and sum are unchanged."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "columnar-pipeline-3"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 10"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Design and test ordered range selection before reducing scores."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Check with an independent row oracle.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Check with an independent row oracle"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree.",
+        "Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.12",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "The row-first oracle must detect a reordered selection even when count and sum are unchanged."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "original": [],
+      "replacement": [
+        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.16",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.17",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.19.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "PreviousCheck with an independent row oracle"
+      ]
+    },
+    {
+      "chapter": "columnar-pipeline",
+      "route": "#/chapter/columnar-pipeline/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.21",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 58Reduce selected scores"
+      ]
+    },
+    {
       "chapter": "columnar-aggregates",
       "route": "#/chapter/columnar-aggregates",
       "source": "dist/part9.js",
@@ -512,7 +2028,7 @@
       "field": "topics.1.question",
       "original": [],
       "replacement": [
-        "What distinguishes a single selected score 0 from no selected scores?"
+        "Which complete result represents exactly one selected score of zero?"
       ]
     },
     {
@@ -522,7 +2038,7 @@
       "field": "topics.1.choices.0",
       "original": [],
       "replacement": [
-        "Count and has_rows."
+        "count=1 sum=0 min=0 max=0 has_rows=1"
       ]
     },
     {
@@ -532,7 +2048,17 @@
       "field": "topics.1.choices.1",
       "original": [],
       "replacement": [
-        "Sum and numeric extrema alone."
+        "count=0 sum=0 min=0 max=0 has_rows=0"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "count=1 sum=0 min=100 max=0 has_rows=0"
       ]
     },
     {
@@ -542,7 +2068,8 @@
       "field": "topics.1.why",
       "original": [],
       "replacement": [
-        "The explicit presence flag distinguishes empty selection from a valid zero-valued row."
+        "A selected zero initializes both extrema to zero and makes has_rows true.",
+        "Empty selection has no rows and uses the explicitly documented zero extrema."
       ]
     },
     {
@@ -660,6 +2187,60 @@
       "chapter": "columnar-aggregates",
       "route": "#/chapter/columnar-aggregates/1",
       "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "A selected zero initializes both extrema to zero and makes has_rows true.",
+        "Empty selection has no rows and uses the explicitly documented zero extrema."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "A selected zero initializes both extrema to zero and makes has_rows true.",
+        "Empty selection has no rows and uses the explicitly documented zero extrema."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "original": [],
       "replacement": [
@@ -758,7 +2339,7 @@
       "field": "topics.2.question",
       "original": [],
       "replacement": [
-        "After editing the table, what should happen to a previous owned snapshot?"
+        "After updating ID 10 from score 20 to 88, which [80,90] results should the actual app return?"
       ]
     },
     {
@@ -768,7 +2349,7 @@
       "field": "topics.2.choices.0",
       "original": [],
       "replacement": [
-        "It remains unchanged; a new app action takes a fresh copy."
+        "Both retained and fresh count 6, sum 513; the retained copy follows live values."
       ]
     },
     {
@@ -778,7 +2359,17 @@
       "field": "topics.2.choices.1",
       "original": [],
       "replacement": [
-        "It changes automatically to refer to the updated live table."
+        "Both count 5, sum 425; a new action can reuse the old snapshot."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Retained count 5, sum 425; fresh count 6, sum 513."
       ]
     },
     {
@@ -788,7 +2379,8 @@
       "field": "topics.2.why",
       "original": [],
       "replacement": [
-        "The snapshot owns copied values independent of the live table."
+        "A retained owned snapshot preserves the old score.",
+        "A fresh snapshot copies the updated app table and adds the score88 row to the range."
       ]
     },
     {
@@ -907,6 +2499,60 @@
       "chapter": "columnar-aggregates",
       "route": "#/chapter/columnar-aggregates/2",
       "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "A retained owned snapshot preserves the old score.",
+        "A fresh snapshot copies the updated app table and adds the score88 row to the range."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "A retained owned snapshot preserves the old score.",
+        "A fresh snapshot copies the updated app table and adds the score88 row to the range."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/2",
+      "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "original": [],
       "replacement": [
@@ -945,7 +2591,8 @@
         "A row oracle walks rows directly, potentially short-circuiting comparisons.",
         "A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic.",
         "With 16 rows at most, the project cannot establish physical cache or bandwidth improvement.",
-        "Implement this stage in the existing learner project at checkpoint 10."
+        "Implement this stage in the existing learner project at checkpoint 10.",
+        "Revisit equivalent work before timing and logical payload versus physical traffic."
       ]
     },
     {
@@ -1018,7 +2665,8 @@
       "field": "topics.3.question",
       "original": [],
       "replacement": [
-        "Can these counts tell you the physical speedup of the composed pipeline?"
+        "Changing hi from 90 to 100 makes selected count six.",
+        "Which logical work changes?"
       ]
     },
     {
@@ -1028,7 +2676,7 @@
       "field": "topics.3.choices.0",
       "original": [],
       "replacement": [
-        "No; they omit real work and hardware effects."
+        "All nine lane checks disappear, because every row satisfies the lower bound."
       ]
     },
     {
@@ -1038,7 +2686,17 @@
       "field": "topics.3.choices.1",
       "original": [],
       "replacement": [
-        "Yes; the number of comparisons equals cycles."
+        "Threshold tests drop from 18 to 9 and reductions rise from 5 to 6; three batch intersections remain."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Physical memory transactions are exactly halved and speed necessarily doubles."
       ]
     },
     {
@@ -1048,8 +2706,8 @@
       "field": "topics.3.why",
       "original": [],
       "replacement": [
-        "The prior performance chapters distinguish correctness, controlled measurement, setup, compiler and physical target.",
-        "Counts only describe a defined workload."
+        "The upper filter is skipped, but lower filtering, valid-lane gathering and selected reductions still run.",
+        "These counts exclude intermediate validation, compiler behavior and physical traffic."
       ]
     },
     {
@@ -1183,6 +2841,60 @@
       "replacement": [
         "Yes.",
         "C requires UINT_MAX at least 65535; sixteen scores of at most 100 sum to at most 1600."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The upper filter is skipped, but lower filtering, valid-lane gathering and selected reductions still run.",
+        "These counts exclude intermediate validation, compiler behavior and physical traffic."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The upper filter is skipped, but lower filtering, valid-lane gathering and selected reductions still run.",
+        "These counts exclude intermediate validation, compiler behavior and physical traffic."
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
       ]
     },
     {
@@ -1632,1343 +3344,151 @@
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries",
       "source": "dist/part9.js",
       "field": "intro",
-      "original": [],
+      "original": [
+        "Compare richer query operators using full result identities and independently measured work units.",
+        "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons.",
+        "These small in-memory operators do not extend the full SQL grammar.",
+        "Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project."
+      ],
       "replacement": [
-        "Compose the existing copied-column threshold operator into an inclusive score range.",
-        "Work from actual TinyDB checkpoint 9, not a new database.",
-        "These runnable bounded illustrations isolate individual operator stages; the checkpoint uses the real column.c and assembled application."
+        "Compare richer query operators using full result identities and independently measured work units.",
+        "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons.",
+        "These small in-memory operators do not extend the full SQL grammar.",
+        "Before these query experiments, complete your copied column snapshot and inclusive filter at checkpoint 9, then composed range and filtered aggregates at checkpoint 10 of Your TinyDB project."
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/part9.js",
-      "field": "outcomes.0",
-      "original": [],
-      "replacement": [
-        "Compose two threshold masks without attempting a threshold outside the score domain."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/part9.js",
-      "field": "outcomes.1",
-      "original": [],
-      "replacement": [
-        "Gather stable row identities from live lanes in their original order."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/part9.js",
-      "field": "outcomes.2",
-      "original": [],
-      "replacement": [
-        "Use an independent row-first oracle to check the composed result."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/course.js",
-      "field": "project",
-      "original": [],
-      "replacement": [
-        "Extend your existing TinyDB at checkpoint 10."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/course.js",
-      "field": "title",
-      "original": [],
-      "replacement": [
-        "Composing columnar operators"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline",
-      "source": "dist/course.js",
-      "field": "execution.reason",
-      "original": [],
-      "replacement": [
-        "Run the isolated operator illustration inline; use Browser Linux for the actual learner-owned project."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/course.js",
-      "field": "topics.1.title",
-      "original": [],
-      "replacement": [
-        "Intersect inclusive range masks"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.intro",
-      "original": [],
-      "replacement": [
-        "An inclusive interval is an intersection of two predicates."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/1",
       "source": "dist/part9.js",
       "field": "topics.1.explanation",
-      "original": [],
-      "replacement": [
-        "The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80.",
-        "In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane.",
-        "For [lo,hi], intersect the lower mask with the complement of >=hi+1.",
-        "When hi=100, no valid row is above it; set the excluded mask to zero.",
-        "Both masks refer to the same copied snapshot.",
-        "This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound.",
-        "Implement this stage in the existing learner project at checkpoint 10."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.code.output.line15",
-      "original": [],
-      "replacement": [
-        "%u & ~%u = %u\\n"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.expected",
-      "original": [],
-      "replacement": [
-        "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.walkthrough",
-      "original": [],
-      "replacement": [
-        "The second batch starts at index 4.",
-        "Its score 100 (bit 0) satisfies the lower predicate but is excluded by the upper bound.",
-        "The final batch has one live lane.",
-        "The lower mask bounds the complement to valid lanes."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.pitfall",
-      "original": [],
-      "replacement": [
-        "Using >=hi instead of >=hi+1 loses upper-bound equality.",
-        "A complement alone has bits for nonexistent lanes."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.question",
-      "original": [],
-      "replacement": [
-        "Why is the upper filter skipped when hi=100?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.choices.0",
-      "original": [],
-      "replacement": [
-        "Every valid score is at most 100; there is no excluded row."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.choices.1",
-      "original": [],
-      "replacement": [
-        "A threshold of 101 is part of the accepted filter domain."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.why",
-      "original": [],
-      "replacement": [
-        "The existing filter only accepts thresholds 0..100.",
-        "The logically empty excluded mask represents the upper condition at the maximum."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.tryit",
-      "original": [],
-      "replacement": [
-        "Change hi from 90 to 100.",
-        "Expect 5 & ~0 = 5, 11 & ~0 = 11, 1 & ~0 = 1.",
-        "Explain why the 100 row returns."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.prediction",
-      "original": [],
-      "replacement": [
-        "Which batches have an upper-exclusion bit for [80,90]?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.caption",
-      "original": [],
-      "replacement": [
-        "Four logical lanes per batch; the final batch has one lane"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.headings.0",
-      "original": [],
-      "replacement": [
-        "Base"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.headings.1",
-      "original": [],
-      "replacement": [
-        "Scores"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.headings.2",
-      "original": [],
-      "replacement": [
-        ">=80"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.headings.3",
-      "original": [],
-      "replacement": [
-        ">=91"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.headings.4",
-      "original": [],
-      "replacement": [
-        "Range"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.0.0",
-      "original": [],
-      "replacement": [
-        "0"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.0.1",
-      "original": [],
-      "replacement": [
-        "90,20,90,0"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.0.2",
-      "original": [],
-      "replacement": [
-        "5"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.0.3",
-      "original": [],
-      "replacement": [
-        "0"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.0.4",
-      "original": [],
-      "replacement": [
-        "5"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.1.0",
-      "original": [],
-      "replacement": [
-        "4"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.1.1",
-      "original": [],
-      "replacement": [
-        "100,80,79,85"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.1.2",
-      "original": [],
-      "replacement": [
-        "11"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.1.3",
-      "original": [],
-      "replacement": [
-        "1"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.1.4",
-      "original": [],
-      "replacement": [
-        "10"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.2.0",
-      "original": [],
-      "replacement": [
-        "8"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.2.1",
-      "original": [],
-      "replacement": [
-        "80"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.2.2",
-      "original": [],
-      "replacement": [
-        "1"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.2.3",
-      "original": [],
-      "replacement": [
-        "0"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/part9.js",
-      "field": "topics.1.exampleTable.rows.2.4",
-      "original": [],
-      "replacement": [
-        "1"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.operators.title",
-      "original": [],
-      "replacement": [
-        "Course notes: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.operators.note",
-      "original": [],
-      "replacement": [
-        "Use the precedence table, then check the operator’s own semantics."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.arrays.title",
-      "original": [],
-      "replacement": [
-        "Course notes: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.arrays.note",
-      "original": [],
-      "replacement": [
-        "Check array bounds, element types, and array-to-pointer conversion."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.selection.title",
-      "original": [],
-      "replacement": [
-        "Course notes: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "links.selection.note",
-      "original": [],
-      "replacement": [
-        "Read how the controlling expression selects a branch."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "external.operators.title",
-      "original": [],
-      "replacement": [
-        "C reference: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "external.arrays.title",
-      "original": [],
-      "replacement": [
-        "C reference: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "external.selection.title",
-      "original": [],
-      "replacement": [
-        "C reference: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.question",
-      "original": [],
-      "replacement": [
-        "Why can the complement of the above-bound mask alone contain invalid tail bits?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.answer",
-      "original": [],
-      "replacement": [
-        "The bitwise complement flips every bit of the unsigned value, not only active lanes.",
-        "Intersect with the lower mask, which already excludes missing lanes."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/1",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "original": [],
-      "replacement": [
-        "Check your understanding"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/course.js",
-      "field": "topics.2.title",
-      "original": [],
-      "replacement": [
-        "Gather stable row identities"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.intro",
-      "original": [],
-      "replacement": [
-        "A mask is not yet the selected records."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.explanation",
-      "original": [],
-      "replacement": [
-        "Each batch mask is relative to its own base.",
-        "Visit live lanes in ascending order, reconstruct base+lane, and copy the ID from that position.",
-        "Equal scores do not combine rows; each ID is distinct.",
-        "The fixed mask fixture here is the preceding lesson’s [80,90] output.",
-        "In the actual checkpoint compute masks rather than hardcoding them.",
-        "Implement this stage in the existing learner project at checkpoint 10."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.code.output.line11",
-      "original": [],
-      "replacement": [
-        "%s%zu:%d"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.code.output.line15",
-      "original": [],
-      "replacement": [
-        "\\ncount=%zu\\n"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.expected",
-      "original": [],
-      "replacement": [
-        "0:30 2:50 5:60 7:80 8:90\ncount=5"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.walkthrough",
-      "original": [],
-      "replacement": [
-        "Mask 10 is binary 1010, so lanes 1 and 3 in the second batch select global indices 5 and 7.",
-        "The third mask selects index 8.",
-        "These copied IDs retain storage order, not sorted ID order."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.pitfall",
-      "original": [],
-      "replacement": [
-        "Using lane instead of base+lane repeats the first four positions.",
-        "Iterating all four lanes in a tail can read past the logical rows."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.question",
-      "original": [],
-      "replacement": [
-        "If batch base is 4 and lane is 3, which global index is selected?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.choices.0",
-      "original": [],
-      "replacement": [
-        "7"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.choices.1",
-      "original": [],
-      "replacement": [
-        "3"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.why",
-      "original": [],
-      "replacement": [
-        "The lane index is relative to this batch, not the start of storage."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.tryit",
-      "original": [],
-      "replacement": [
-        "Change masks to {7,10,1}, simulating the fresh update of ID 10 to score 88.",
-        "Expect 0:30 1:10 2:50 5:60 7:80 8:90 and count=6."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/part9.js",
-      "field": "topics.2.prediction",
-      "original": [],
-      "replacement": [
-        "Predict each index and ID before running."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.arrays.title",
-      "original": [],
-      "replacement": [
-        "Course notes: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.arrays.note",
-      "original": [],
-      "replacement": [
-        "Check array bounds, element types, and array-to-pointer conversion."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.operators.title",
-      "original": [],
-      "replacement": [
-        "Course notes: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.operators.note",
-      "original": [],
-      "replacement": [
-        "Use the precedence table, then check the operator’s own semantics."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.selection.title",
-      "original": [],
-      "replacement": [
-        "Course notes: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "links.selection.note",
-      "original": [],
-      "replacement": [
-        "Read how the controlling expression selects a branch."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "external.arrays.title",
-      "original": [],
-      "replacement": [
-        "C reference: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "external.operators.title",
-      "original": [],
-      "replacement": [
-        "C reference: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/references.js",
-      "field": "external.selection.title",
-      "original": [],
-      "replacement": [
-        "C reference: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/2",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "original": [],
-      "replacement": [
-        "Check your understanding"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/course.js",
-      "field": "topics.3.title",
-      "original": [],
-      "replacement": [
-        "Check with an independent row oracle"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.intro",
-      "original": [],
-      "replacement": [
-        "Test the result using a different algorithm, not a second run of the same operator."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.explanation",
-      "original": [],
-      "replacement": [
-        "The independent checkpoint caller walks the actual DbTable.rows directly.",
-        "In this small excerpt the copied expected indices are the mask-gather result from the previous example.",
-        "The row-first selection uses the direct inequalities >=lo and <=hi and compares order as well as count.",
-        "A matching sum alone cannot establish correct membership or storage order.",
-        "Implement this stage in the existing learner project at checkpoint 10."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.code.output.line11",
-      "original": [],
-      "replacement": [
-        "row_count=%zu ordered_match=%d\\n"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.expected",
-      "original": [],
-      "replacement": [
-        "row_count=5 ordered_match=1"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.walkthrough",
-      "original": [],
-      "replacement": [
-        "The loop does not rely on masks or the column filter.",
-        "The hand-supplied result here is compared against independently determined global positions.",
-        "The actual caller observes real collaborator calls and sweeps all 5151 valid range pairs in both modes."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.pitfall",
-      "original": [],
-      "replacement": [
-        "Comparing sets or total counts would miss reordered IDs.",
-        "Reusing the mask builder to construct expected masks can reproduce the same bug."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.question",
-      "original": [],
-      "replacement": [
-        "What distinguishes this oracle from rerunning the column pipeline?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.choices.0",
-      "original": [],
-      "replacement": [
-        "It visits original rows and evaluates both inequalities directly."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.choices.1",
-      "original": [],
-      "replacement": [
-        "It asks the same mask function to generate expected output."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.why",
-      "original": [],
-      "replacement": [
-        "Independent algorithm and input representation reduce shared mistakes."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.tryit",
-      "original": [],
-      "replacement": [
-        "Change observed to {2,0,5,7,8}; expect row_count=5 ordered_match=0.",
-        "Membership and sum would still agree, but storage order does not."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/part9.js",
-      "field": "topics.3.prediction",
-      "original": [],
-      "replacement": [
-        "Would swapping equal-score positions be detected?"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.arrays.title",
-      "original": [],
-      "replacement": [
-        "Course notes: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.arrays.note",
-      "original": [],
-      "replacement": [
-        "Check array bounds, element types, and array-to-pointer conversion."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.operators.title",
-      "original": [],
-      "replacement": [
-        "Course notes: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.operators.note",
-      "original": [],
-      "replacement": [
-        "Use the precedence table, then check the operator’s own semantics."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.selection.title",
-      "original": [],
-      "replacement": [
-        "Course notes: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "links.selection.note",
-      "original": [],
-      "replacement": [
-        "Read how the controlling expression selects a branch."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "external.arrays.title",
-      "original": [],
-      "replacement": [
-        "C reference: arrays"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "external.operators.title",
-      "original": [],
-      "replacement": [
-        "C reference: operator precedence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/references.js",
-      "field": "external.selection.title",
-      "original": [],
-      "replacement": [
-        "C reference: if"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/3",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "original": [],
-      "replacement": [
-        "Check your understanding"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.goal",
-      "original": [],
-      "replacement": [
-        "Design and test ordered range selection before reducing scores."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.tasks.0",
-      "original": [],
-      "replacement": [
-        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.tasks.1",
-      "original": [],
-      "replacement": [
-        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.tasks.2",
-      "original": [],
-      "replacement": [
-        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree.",
-        "Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "original": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 52.3 instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ],
+      "replacement": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; The third reading of this chapter instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/part9.js",
       "field": "project.tasks.3",
-      "original": [],
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=11.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ],
       "replacement": [
-        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+        "Choose Open Browser Linux and run make check-examples PART=11.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Retain the preceding checkpoint 9 column.c and checkpoint 10 analytics.c in your existing learner-owned app; rerun make project PROJECT=tinydb-column and make project PROJECT=tinydb-analytics.",
+        "Save all ten modules in your archive and verify in a separate fresh guest."
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.checks.0",
-      "original": [],
-      "replacement": [
-        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/part9.js",
       "field": "project.checks.1",
-      "original": [],
+      "original": [
+        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O.",
+        "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths.",
+        "Check old snapshot versus fresh action and unchanged outputs on rejected input."
+      ],
       "replacement": [
-        "The row-first oracle must detect a reordered selection even when count and sum are unchanged."
+        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O.",
+        "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths.",
+        "Check old snapshot versus fresh action and unchanged outputs on rejected input.",
+        "At checkpoint 10, compare composed range masks and exact filtered count/sum/min/max/presence against the independent row oracle."
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.checks.2",
-      "original": [],
-      "replacement": [
-        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/part9.js",
-      "field": "project.example",
-      "original": [],
-      "replacement": [
-        "columnar-pipeline-3"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
-      "original": [],
-      "replacement": [
+      "original": [
         "Chapter 57 · Practice"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.h1.1",
-      "original": [],
+      ],
       "replacement": [
-        "Extend your existing TinyDB at checkpoint 10"
+        "Chapter 59 · Practice"
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.2",
-      "original": [],
-      "replacement": [
-        "Design and test ordered range selection before reducing scores."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.3",
-      "original": [],
-      "replacement": [
-        "Extend the example from Check with an independent row oracle.",
-        "The tasks below are changes for you to make; the page does not implement them automatically."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.4",
-      "original": [],
-      "replacement": [
-        "Check with an independent row oracle"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.5",
-      "original": [],
-      "replacement": [
-        "Your task"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.6",
-      "original": [],
-      "replacement": [
-        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.7",
-      "original": [],
-      "replacement": [
-        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.8",
-      "original": [],
-      "replacement": [
-        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree.",
-        "Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/readings.js",
       "field": "project.li.9",
-      "original": [],
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=11.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ],
       "replacement": [
-        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+        "Choose Open Browser Linux and run make check-examples PART=11.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Retain the preceding checkpoint 9 column.c and checkpoint 10 analytics.c in your existing learner-owned app; rerun make project PROJECT=tinydb-column and make project PROJECT=tinydb-analytics.",
+        "Save all ten modules in your archive and verify in a separate fresh guest."
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.10",
-      "original": [],
-      "replacement": [
-        "Implement your changes"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.11",
-      "original": [],
-      "replacement": [
-        "The editor continues your saved draft of the chapter example.",
-        "Changes here also appear when you return to that lesson.",
-        "Edit the source, choose Run code, and inspect Console.",
-        "Use Input for any test input your program reads."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.12",
-      "original": [],
-      "replacement": [
-        "Check your work"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.13",
-      "original": [],
-      "replacement": [
-        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/readings.js",
       "field": "project.li.14",
-      "original": [],
+      "original": [
+        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O.",
+        "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths.",
+        "Check old snapshot versus fresh action and unchanged outputs on rejected input."
+      ],
       "replacement": [
-        "The row-first oracle must detect a reordered selection even when count and sum are unchanged."
+        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O.",
+        "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths.",
+        "Check old snapshot versus fresh action and unchanged outputs on rejected input.",
+        "At checkpoint 10, compare composed range masks and exact filtered count/sum/min/max/presence against the independent row oracle."
       ]
     },
     {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
       "source": "dist/readings.js",
-      "field": "project.li.15",
-      "original": [],
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 58Request scheduling"
+      ],
       "replacement": [
-        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.16",
-      "original": [],
-      "replacement": [
-        "The original example’s output is a baseline, not a test of your extension.",
-        "Run the cases above and compare their results with your expectations."
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.label.17",
-      "original": [],
-      "replacement": [
-        "Mark practice complete"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.nav.19.aria-label",
-      "original": [],
-      "replacement": [
-        "Lesson sequence"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.20",
-      "original": [],
-      "replacement": [
-        "PreviousCheck with an independent row oracle"
-      ]
-    },
-    {
-      "chapter": "columnar-pipeline",
-      "route": "#/chapter/columnar-pipeline/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.21",
-      "original": [],
-      "replacement": [
-        "Next lesson · Chapter 58Reduce selected scores"
+        "Next lesson · Chapter 60Request scheduling"
       ]
     }
   ]
