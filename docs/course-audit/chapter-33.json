@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 33,
   "part": 7,
-  "reviewedItems": 847,
+  "reviewedItems": 857,
   "routes": {
     "#/chapter/portable-c": {
       "prerequisites": [],
@@ -66,7 +66,7 @@
       "prerequisites": [
         "Run cross-host fixture and capability checks"
       ],
-      "reviewedItems": 318
+      "reviewedItems": 328
     }
   },
   "rationales": {
@@ -86,7 +86,8 @@
     "part7-recovery-transfer": "Reconcile all Chapter 33 topics and practice with result-first disposition, saved applicable errno and intentional retry after correcting the cause; Chapter 34 shared checker fields reflect the same actual source. Preserve unrelated authored decisions and original examples.",
     "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks.",
     "appMatrix": "Retain all accepted portability checks and add eight-module application assembly on the same actual platform.",
-    "column-portability": "Verify the actual nine-module selected source and strict reference path in both automatic and forced-portable variants without reducing existing portability requirements."
+    "column-portability": "Verify the actual nine-module selected source and strict reference path in both automatic and forced-portable variants without reducing existing portability requirements.",
+    "f1": "Retain the existing portable contract and explicitly include the shared tenth-module actual caller."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -98,7 +99,8 @@
     "part7-recovery-transfer": "The existing portability checker compiles the independent TDB3 fixture with actual table and persistence references; checks missing/truncated input, named unchanged fields and corrected complete load. Browser chapter checks verify source selection and the authored transfer.",
     "recoveryMatrix": "The project targets remain separate. The portability runner compiles and runs the same literal reference recovery caller in an isolated directory.",
     "appMatrix": "Compile all eight reference modules and the independent caller on the supported portability target; require actual assembled contract result.",
-    "column-portability": "tools/check_portability.py compiles and executes the same independent literal column caller on actual supported compiler targets."
+    "column-portability": "tools/check_portability.py compiles and executes the same independent literal column caller on actual supported compiler targets.",
+    "f1": "tools/check_portability.py checks actual reference auto and forced-portable builds."
   },
   "fields": [
     {"route": "#/chapter/portable-c", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "manual-literacy", "evidence": "manual-literacy", "items": [["s1", "rewrite", "Write portable file handling, text processing, and parsing code, and put operating-system services behind explicit interfaces.", "Write a portable C17 data core and explicit host adapters."], ["s2", "rewrite", "State which targets, encodings, and filesystem behaviors the project supports.", "State byte width, encoding, line framing, numeric bounds, file modes and supported guarantees before using operating-system services."], ["a3", "add", null, "Compare the same independently specified fixture across toolchains; portability is a tested contract, not a claim about every C host."], ["a4", "add", null, "Read manual contracts before choosing an API, and separate locale-dependent display from a portable stored representation."]]},
@@ -742,6 +744,16 @@
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line236", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "                             defines=defines, includes=[tinydb])"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line237", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line238", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line239", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "print('PASS TinyDB nine-module copied column journey, auto and forced portable')"]]}
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line239", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "print('PASS TinyDB nine-module copied column journey, auto and forced portable')"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line241", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "analytics_sources = replay_sources + [tinydb / '.reference' / 'app.c',"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line242", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    tinydb / 'analytics-column-observer.c', tinydb / '.reference' / 'analytics.c',"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line243", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    tinydb / 'analytics-tests.c']"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line244", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line245", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "                         ('forced-portable', ('DB_COLUMN_REQUIRE_REFERENCE_PATH', 'DB_COLUMN_FORCE_PORTABLE'))]:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line246", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    analytics = compile_sources('tinydb-ten-module-analytics-'+variant, analytics_sources,"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line247", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "                               defines=defines, includes=[tinydb / '.reference', tinydb])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line248", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry analytics ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line249", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 10' in run(analytics, cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line250", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "print('PASS TinyDB ten-module composed analytics, auto and forced portable')"]]}
   ]
 }

@@ -1,4 +1,4 @@
-# Chapter 57: Richer queries
+# Chapter 59: Richer queries
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Compare richer query operators using full result identities and independently me
 - Bind typed parameters rather than concatenating SQL strings.
 - Compare estimated and measured work without changing query results.
 
-## 57.1 Joins, composite indexes, and prepared statements
+## 59.1 Joins, composite indexes, and prepared statements
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 
@@ -153,7 +153,7 @@ make example EXAMPLE=richer-queries-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 57.2 Better statistics and query planning
+## 59.2 Better statistics and query planning
 
 Better statistics model the distribution that predicates actually encounter. Histograms can represent skew that a uniform estimate misses.
 
@@ -264,7 +264,7 @@ make example EXAMPLE=richer-queries-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 57.3 Explaining and measuring execution choices
+## 59.3 Explaining and measuring execution choices
 
 An optimized plan must first return the same logical result. Instrument matching units when comparing its work with a baseline.
 
