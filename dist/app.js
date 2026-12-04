@@ -354,6 +354,7 @@
   function renderRoute(){
     const raw=location.hash.slice(1)||'/lesson/'+state.selected;
     if(busy){history.replaceState(null,'','#'+currentRoute);toast('Stop the program before leaving this lesson.');return;}
+    if(raw!==currentRoute)clearCheckToast();
     restoreEditor();
     const parts=raw.split('/').filter(Boolean);
     let capstoneHeading=null;
@@ -431,6 +432,7 @@
           // running. A successful check still records historical evidence, but
           // never labels a different adopted draft as current.
           checkPhase=checkSignature===draftSignature()?(allPassed?'passed':'failed'):'stale';
+          if(checkPhase==='stale')$('engine-status').textContent='Previous practice check';
           renderCheckState();consoleTab('tests');
           if(allPassed)toast(checkPhase==='passed'?'Output checks passed. Review your approach with the note below the editor.':'Earlier output checks passed; the current draft changed. Check output again.');
         }

@@ -9,6 +9,44 @@ function learnerEdit(source,task){
  const begin=source.indexOf(task.function),end=source.indexOf('\n}',begin)+3;
  assert.ok(begin>=0&&end>begin);return source.slice(0,begin)+edits[task.id]+source.slice(end);
 }
+// Hold one real compiler asset while a separate tab saves a different
+// draft. The actual returned check may be historical but not current.
+async function checkAdoptedDuringRealCheck(browser,url){
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+ let release,requestSeen;
+ const gate=new Promise(r=>{release=r;}),requested=new Promise(r=>{requestSeen=r;});
+ await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
+ await context.route('**/compiler/*.gz',async route=>{requestSeen();await gate;return route.continue();});
+ try{
+  const page=await context.newPage(),other=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));other.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url+'#/lesson/hello');const editor=page.locator('#editor'),check=page.locator('#check-button');
+  const solution=await page.evaluate(()=>LESSONS.find(l=>l.id==='hello').solution),starter=await editor.inputValue();
+  await editor.fill(solution);await check.click();
+  let timeout;try{await Promise.race([requested,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('No actual compiler request')),120000);})]);}finally{clearTimeout(timeout);}
+  await expect(check).toBeDisabled();
+  await other.goto(url+'#/lesson/hello');await other.locator('#editor').fill(starter);
+  assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem('c-foundry-v1')).drafts.hello),starter);
+  release();
+  await expect(check).toBeEnabled({timeout:120000});await expect(editor).toHaveValue(starter);
+  await expect(page.locator('#lesson-status')).toHaveText('Earlier output check passed · Current draft not checked');
+  await expect(page.locator('#engine-status')).toHaveText('Previous practice check');
+  await expect(page.locator('#test-count')).toHaveText('1/1 previous');
+  await expect(page.locator('#test-context')).toContainText('Previous check results below');
+  await expect(page.locator('#practice-complete')).not.toBeChecked();
+  // A true current pass announces success; ordinary brand and reading links
+  // must dismiss that obsolete check toast on the destination route.
+  await editor.fill(solution);await check.click();await expect(check).toBeEnabled({timeout:120000});
+  await expect(page.locator('#lesson-status')).toHaveText('✓ Current draft output checks passed');
+  await expect(page.locator('#toast')).toBeVisible();await expect(page.locator('#toast')).toContainText('Output checks passed');
+  await page.locator('a.brand[href="#/course"]').click();await expect(page).toHaveURL(/#\/course$/);await expect(page.locator('#toast')).toBeHidden();
+  await page.goto(url+'#/lesson/hello');await expect(page.locator('#editor')).toHaveValue(solution);
+  await page.locator('#check-button').click();await expect(page.locator('#check-button')).toBeEnabled({timeout:120000});
+  await expect(page.locator('#toast')).toBeVisible();
+  await page.locator('#practice-return').click();await expect(page).toHaveURL(/#\/chapter\/first-program\/6$/);await expect(page.locator('#toast')).toBeHidden();
+  assert.deepEqual(errors,[]);console.log('PASS real held compiler, adopted cross-tab draft historical engine/test status, actual brand and reading route dismiss check success toast');
+ }finally{release();await context.close();}
+}
 exports.checkCollectionTransfer=async function(browser,url){
  fs.mkdirSync('test-results/g4a-collection',{recursive:true});
  const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true}),page=await context.newPage(),errors=[];
@@ -110,5 +148,6 @@ exports.checkCollectionTransfer=async function(browser,url){
   await expect(page.locator('#practice-reading-complete')).not.toBeChecked();await context.setOffline(false);
   assert.deepEqual(errors,[]);console.log('PASS actual G4A collection practice in both themes/narrow and desktop, verified current offline download and editable rerun without starting Browser Linux');
  }finally{await context.close();}
+ await checkAdoptedDuringRealCheck(browser,url);
 };
 if(require.main===module)(async()=>{const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});try{await exports.checkCollectionTransfer(browser,url);}finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});
