@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 172,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T14:11:29.112Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T14:11:29.112Z",
-  "heartbeat_at": "2026-12-04T14:28:27.765Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T14:28:27.765Z",
-  "outcome": "Opened and handed off three disjoint work PRs: #138 raw restored-input lineage verifier exact 4f980f81bc3d09dfcdbd0b68f185b4542b271188, #139 E2.3 mapped files exact d2a3946045600cc6b8fddeed6877da2b1e45c0cc, #140 G2 recovery focus/save state exact 711a12ac9d9d7442a5c430c746de7932d39afd6e. Hosted exact-head CI pending; no self-merge. All slots occupied. Prepared local E2.4 readiness/signals feasibility and dependent F handoff; #13/#104 remain open.",
+  "epoch": 173,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T15:16:32.057Z",
+  "role": "review",
+  "started_at": "2026-12-04T15:16:32.057Z",
+  "heartbeat_at": "2026-12-04T15:16:32.057Z",
+  "expires_at": "2026-12-04T15:36:32.057Z",
+  "finished_at": null,
+  "outcome": "Reviewing open exact-head PRs #138–140",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -94,5 +94,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T14:28:27.765Z"
+  "updated_at": "2026-12-04T15:16:32.057Z"
 }
