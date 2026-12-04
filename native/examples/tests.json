@@ -2625,6 +2625,62 @@
       ]
     }
   ],
+  "retained-versions-1": [
+    {
+      "name": "Retain complete generation copies",
+      "input": "",
+      "expected": "g0 sum=170\ng1 sum=179"
+    }
+  ],
+  "retained-versions-2": [
+    {
+      "name": "Compute conservative reclamation horizon",
+      "input": "",
+      "expected": "horizon=0 reclaim=0 allow_next=0"
+    }
+  ],
+  "retained-versions-3": [
+    {
+      "name": "Publish whole owner state only on success",
+      "input": "",
+      "expected": "committed=0 generation=2 log=47"
+    }
+  ],
+  "journal-replay-1": [
+    {
+      "name": "Encode complete typed log records",
+      "input": "",
+      "expected": "54 44 4c 31 01 01 00 03 01 00 2a 00 00 00 47 03 45 76 65 05 01 00\nlength=22"
+    }
+  ],
+  "journal-replay-2": [
+    {
+      "name": "Predict complete and incomplete replay",
+      "input": "",
+      "expected": "length=44 status=OPEN_TAIL commits=1 stop=44"
+    }
+  ],
+  "journal-replay-3": [
+    {
+      "name": "Validate full visible state before checkpoint",
+      "input": "",
+      "expected": "complete commit match=1"
+    }
+  ],
+  "verified-checkpoint-1": [
+    {
+      "name": "Validate fresh candidate before selection",
+      "input": "",
+      "expected": "verified=0 selected=old log=47"
+    }
+  ],
+  "verified-checkpoint-2": [
+    {
+      "name": "Reset only in-memory log and continue generation",
+      "input": "",
+      "expected": "base=2 generation=2 log=4 next_id=1\nlater base=2 generation=3 log=22 next_id=2"
+    }
+  ],
   "reliability-1": [
     {
       "name": "Concurrent workloads and contention measurements",

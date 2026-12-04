@@ -1,4 +1,304 @@
 window.PART_NINE = {
+  "retained-versions": {
+    "intro": "Retain complete versions of the same actual TinyDB, using the earlier typed transaction and one owner. Distinguish owned F3 snapshots from bounded pinned history. These runnable illustrations isolate actual values; the project uses real DbVersionedApp, db_txn_apply, typed queries and the same coordinator.",
+    "outcomes": [
+      "Predict retained generation rows and copied query results.",
+      "Compute conservative horizon and reject full retention or stale pins.",
+      "Stage history and journal together under one owner without publishing partial state."
+    ],
+    "topics": {
+      "1": {
+        "intro": "An earlier owned copy does not refresh after a committed edit.",
+        "explanation": "Complete <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a> and revisit <a href=\"#/chapter/snapshots/1\">generation intervals</a>. The actual F3 fixture starts g0 with 30/Ada90, 10/Lin80, 50/Eve70. After UPDATE30/Ada91, DELETE10, INSERT42/Bo88, g1 owns 30/Ada91,50/Eve70,42/Bo88. The actual F4 history stores complete DbOwnedSnapshot entries, not one-key versions, and real earlier analytics query each copied app. This small illustration uses only the ID and score fields of the two independently expected copies. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fourteen\">checkpoint 14</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id,score; } Row;\nstatic unsigned selected(const Row *rows,size_t n){\n    unsigned sum=0;\n    for(size_t i=0;i<n;++i)if(rows[i].score>=80&&rows[i].score<=100)sum+=(unsigned)rows[i].score;\n    return sum;\n}\nint main(void){\n    const Row old[]={{30,90},{10,80},{50,70}};\n    Row fresh[]={{30,91},{50,70},{42,88}};\n    printf(\"g0 sum=%u\\ng1 sum=%u\\n\",selected(old,3),selected(fresh,3));\n}\n",
+        "expected": "g0 sum=170\ng1 sum=179",
+        "walkthrough": "The old owned copy continues to select 30 and10; fresh selects 30 and42. The actual caller compares IDs, names, scores and generations, not this sum alone.",
+        "pitfall": "A borrowed pointer is not an owned snapshot. A pin protects a retained entry; a fully copied result remains valid after release.",
+        "question": "If fresh ID42 changes to score75, what does the [80,100] sum become?",
+        "choices": [
+          "Old170, fresh166.",
+          "Old170, fresh91.",
+          "Old91, fresh91."
+        ],
+        "answer": 1,
+        "why": "Score75 falls outside the range; the fresh result retains only 30/91, while the old copy is unchanged.",
+        "tryit": "Change {42,88} to {42,75}; expect old170, fresh91. In your actual project use a typed transaction, not an edit to an expected result.",
+        "prediction": "Which selected ID disappeared from the fresh result?",
+        "input": ""
+      },
+      "2": {
+        "intro": "Reclaim only generations strictly older than every active pin.",
+        "explanation": "Three full generation entries g0,g1,g2 fit; pins A g0 and B g1 keep conservative horizon0. A valid transaction for g3 cannot evict g0, so reject retention-full with unchanged state. After releasing A, horizon1; g0 is eligible, while B continues to see g1. No active pins means horizon newest. The actual owner uses checked slot, token and generation; never reuse a token. This small model evaluates the same deterministic horizon, not the actual owner allocator. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fourteen\">checkpoint 14</a>.",
+        "code": "#include <stdio.h>\nint main(void){\n    const unsigned generations[]={0,1,2};\n    const unsigned pin_generation[]={0,1};\n    const int active[]={1,1};\n    unsigned horizon=2;\n    for(size_t i=0;i<2;++i)if(active[i]&&pin_generation[i]<horizon)horizon=pin_generation[i];\n    size_t reclaimed=0;\n    for(size_t i=0;i<2;++i)if(generations[i]<horizon)++reclaimed;\n    printf(\"horizon=%u reclaim=%zu allow_next=%d\\n\",horizon,reclaimed,reclaimed>0);\n}\n",
+        "expected": "horizon=0 reclaim=0 allow_next=0",
+        "walkthrough": "Only strictly older entries are reclaimable; never remove the current generation. With A active horizon0 prevents allocation of another slot.",
+        "pitfall": "Using <= horizon drops the pinned generation. Reusing a slot is not permission to reuse a stale token.",
+        "question": "After releasing only A, what is the conservative state?",
+        "choices": [
+          "Horizon2; reclaim g0 and g1.",
+          "Horizon0; reclaim none.",
+          "Horizon1; reclaim g0 only, then next version fits."
+        ],
+        "answer": 2,
+        "why": "B remains pinned at g1; generation0 alone is strictly older than horizon1.",
+        "tryit": "Change active[]={1,1} to active[]={0,1}. Expect horizon=1 reclaim=1 allow_next=1. Then release both and predict horizon2, reclaim2.",
+        "prediction": "Can a valid transaction fail despite its table operations being valid?",
+        "input": "",
+        "exampleTable": {
+          "caption": "Three retained whole-table copies before the next transaction",
+          "headings": [
+            "Generation",
+            "Pin",
+            "Analytics sum"
+          ],
+          "rows": [
+            [
+              "0",
+              "A",
+              "170"
+            ],
+            [
+              "1",
+              "B",
+              "179"
+            ],
+            [
+              "2",
+              "current",
+              "180"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "A single owner stages all publication, not separate success records.",
+        "explanation": "The same F3 worker and mutex optionally own one DbJournal instead of the earlier plain DbVersionedApp. All typed transaction, history and encoded log staging must succeed before app/generation/history/log publication. Admission reply is separate from journal result. This excerpt is a fixed logical capacity model of that commit boundary: g2 log47, staged 18 additional bytes, limit64. The actual caller uses real queue, pins, transactions and log bytes, proves old/fresh copied results, and rejects checkpoint while the worker is live. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fourteen\">checkpoint 14</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { unsigned generation;size_t bytes; } State;\nint main(void){\n    State current={2,47},candidate={3,65};\n    const size_t limit=64;\n    int committed=candidate.bytes<=limit;\n    if(committed)current=candidate;\n    printf(\"committed=%d generation=%u log=%zu\\n\",committed,current.generation,current.bytes);\n}\n",
+        "expected": "committed=0 generation=2 log=47",
+        "walkthrough": "The whole candidate cannot fit; the earlier values remain. In the actual journal state includes the full history and table, not these two fields alone.",
+        "pitfall": "Publishing the generation before confirming log capacity leaves inconsistent state. Do not mark a queue offer as a successful transaction.",
+        "question": "If limit becomes65, which complete publication is allowed?",
+        "choices": [
+          "committed1 generation3 log65.",
+          "committed0 generation3 log47.",
+          "committed1 generation2 log65."
+        ],
+        "answer": 0,
+        "why": "The exactly fitting complete staged log can publish both values together; the rejected path publishes neither.",
+        "tryit": "Change limit=64 to limit=65; expect committed1 generation3 log65. Then test actual log-full and history-full on your learner coordinator.",
+        "prediction": "Which two earlier values must remain unchanged when capacity rejects?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Complete actual bounded versions.c before adding journal bytes.",
+      "tasks": [
+        "Predict all g0/g1/g2/g3 actual rows and old/fresh selection sums, including retention-full.",
+        "Use actual db_versioned_init, db_txn_apply and db_txn_snapshot. Stage whole history and guard pin handle slot, token and generation.",
+        "Run make project PROJECT=tinydb-versions in the same learner tree, then compare explicit reference only after your attempt."
+      ],
+      "checks": [
+        "A pinned g0/g1 cannot be evicted; capacity failure preserves live state and output.",
+        "Releasing A permits g0 reclaim and g3; B and independent old copied rows remain queryable.",
+        "Scope checked tokens to owner lifetime; no physical or row-level MVCC claim."
+      ],
+      "example": "retained-versions-3",
+      "command": "make project PROJECT=tinydb-versions",
+      "workspace": "native/projects/tinydb"
+    }
+  },
+  "journal-replay": {
+    "intro": "Encode actual typed committed transactions into bounded TDL1 bytes and use the already implemented independent recovery parser. Distinguish complete physical byte boundaries from logical commit and owner generation; no power-loss guarantee.",
+    "outcomes": [
+      "Encode explicit byte lengths and endian fields without casting structs.",
+      "Predict exact accepted recovery statuses, offsets and visible rows.",
+      "Require matching full rows and generation before choosing a checkpoint."
+    ],
+    "topics": {
+      "1": {
+        "intro": "An actual typed transaction becomes complete bounded TDL1 bytes.",
+        "explanation": "Read <a href=\"#/chapter/recovery/1\">transaction log records</a> and native/projects/tinydb/RECOVERY.md. The old base is TDB3 with big-endian row IDs; TDL1 uses little-endian four-byte row IDs, two-byte nonzero per-log transaction ID and explicit score/name length. Never write native struct padding. This excerpt encodes the known single UPDATE42/Eve71 transaction after verified reset; actual journal.c validates all typed operations and bounds, stages BEGIN/ops/COMMIT and only then publishes complete bytes. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fifteen\">checkpoint 15</a>.",
+        "code": "#include <stdio.h>\n#include <stdint.h>\nint main(void){\n    unsigned char log[22]={0x54,0x44,0x4c,0x31,1,1,0,3,1,0};\n    const uint32_t id=42;\n    const unsigned score=71;\n    for(unsigned i=0;i<4;++i)log[10+i]=(unsigned char)(id>>(8*i));\n    log[14]=(unsigned char)score;log[15]=3;\n    log[16]='E';log[17]='v';log[18]='e';log[19]=5;log[20]=1;log[21]=0;\n    for(size_t i=0;i<sizeof log;++i)printf(\"%s%02x\",i?\" \":\"\",(unsigned)log[i]);\n    printf(\"\\nlength=%zu\\n\",sizeof log);\n}\n",
+        "expected": "54 44 4c 31 01 01 00 03 01 00 2a 00 00 00 47 03 45 76 65 05 01 00\nlength=22",
+        "walkthrough": "ID42 becomes bytes 2a 00 00 00; score71 becomes47 hex. Three-byte BEGIN and COMMIT enclose the twelve-byte UPDATE; magic4 plus 18 bytes yields22.",
+        "pitfall": "Wrong endian or missing COMMIT cannot be treated as complete logical publication. Log transaction ID is not total generation.",
+        "question": "Change score71 to72. Which byte changes?",
+        "choices": [
+          "First transaction ID byte 01 becomes02.",
+          "Score byte 47 becomes48; length22 unchanged.",
+          "Row ID 2a becomes2b."
+        ],
+        "answer": 1,
+        "why": "Only the one-byte score changes; length and IDs remain exactly the same.",
+        "tryit": "Change score=71 to score=72 and expect byte 48 in the score position, length22. Then restore and compare actual learner journal caller.",
+        "prediction": "Predict byte order of row ID42 and exact encoded length.",
+        "input": ""
+      },
+      "2": {
+        "intro": "A valid completed prefix and an open or short tail have different outcomes.",
+        "explanation": "The actual independent fixture has base24 with 1/Ada90,7/Lin80, log47 with transaction1 UPDATE1/Ada91 and INSERT42/Eve70 then transaction2 DELETE7. The actual accepted db_recover defines SHORT_TAIL at first incomplete record and OPEN_TAIL when an active transaction remains. This example is a literal expected-outcome table, not a recovery parser; actual project must invoke the existing parser and compare results independently. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fifteen\">checkpoint 15</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { size_t length,commits,stop; const char *status; } Expected;\nint main(void){\n    const Expected cases[]={{4,0,4,\"OK\"},{30,0,19,\"SHORT_TAIL\"},\n        {34,1,34,\"OK\"},{44,1,44,\"OPEN_TAIL\"},\n        {46,1,44,\"SHORT_TAIL\"},{47,2,47,\"OK\"}};\n    const size_t length=44;\n    for(size_t i=0;i<6;++i)if(cases[i].length==length)\n        printf(\"length=%zu status=%s commits=%zu stop=%zu\\n\",length,cases[i].status,cases[i].commits,cases[i].stop);\n}\n",
+        "expected": "length=44 status=OPEN_TAIL commits=1 stop=44",
+        "walkthrough": "At44 transaction2 DELETE is complete but COMMIT absent; only transaction1 visible. At46 COMMIT record is incomplete at44; status differs but same complete commit remains visible.",
+        "pitfall": "Do not expose staged uncommitted DELETE, or claim the already available fixture models actual torn disk writes.",
+        "question": "At length46 which exact result is correct?",
+        "choices": [
+          "OPEN_TAIL, commits2, stop46.",
+          "OK, commits1, stop46.",
+          "SHORT_TAIL, commits1, stop44."
+        ],
+        "answer": 2,
+        "why": "The first incomplete record begins at44 and the only complete commit remains transaction1.",
+        "tryit": "Change length=44 to length=46. Expect SHORT_TAIL commits1 stop44. Then compare the actual native recovery caller for all six lengths.",
+        "prediction": "Which rows remain visible before the second complete COMMIT?",
+        "input": "",
+        "exampleTable": {
+          "caption": "Independent expected replay boundaries",
+          "headings": [
+            "Length",
+            "Status",
+            "Commits",
+            "Stop"
+          ],
+          "rows": [
+            [
+              "4",
+              "OK",
+              "0",
+              "4"
+            ],
+            [
+              "30",
+              "SHORT_TAIL",
+              "0",
+              "19"
+            ],
+            [
+              "34",
+              "OK",
+              "1",
+              "34"
+            ],
+            [
+              "44",
+              "OPEN_TAIL",
+              "1",
+              "44"
+            ],
+            [
+              "46",
+              "SHORT_TAIL",
+              "1",
+              "44"
+            ],
+            [
+              "47",
+              "OK",
+              "2",
+              "47"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "Complete recovery is a necessary but insufficient checkpoint condition.",
+        "explanation": "Checkpoint compares full copied app row identity, name, score and insertion order against actual accepted replay. Complete OK and exact stop offset are required. Check visible generation minus selected base generation equals complete commit count; do not compare independently constructed struct padding. This small direct equality illustration uses the actual final rows of the literal fixture. The real checkpoint performs this comparison after calling db_recover, not a manually constructed expected replay. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fifteen\">checkpoint 15</a>.",
+        "code": "#include <stdio.h>\n#include <string.h>\ntypedef struct { int id; const char *name; int score; } Row;\nint main(void){\n    const Row visible[]={{1,\"Ada\",91},{42,\"Eve\",70}};\n    const Row recovered[]={{1,\"Ada\",91},{42,\"Eve\",70}};\n    const unsigned generation=2,base=0,commits=2;\n    int equal=generation>=base&&generation-base==commits;\n    for(size_t i=0;i<2;++i)\n        equal=equal&&visible[i].id==recovered[i].id&&\n            visible[i].score==recovered[i].score&&!strcmp(visible[i].name,recovered[i].name);\n    printf(\"complete commit match=%d\\n\",equal);\n}\n",
+        "expected": "complete commit match=1",
+        "walkthrough": "Both rows and generation count agree. Changing even one score would fail equality; same count alone proves nothing.",
+        "pitfall": "A matching generation with wrong row fields, or complete prefix with wrong generation, cannot authorize resetting old log.",
+        "question": "Which complete replay can authorize the next candidate step?",
+        "choices": [
+          "Exact full row fields/order and exact generation difference.",
+          "Same row count only.",
+          "Any short tail if at least one commit was complete."
+        ],
+        "answer": 0,
+        "why": "Strict checkpoint eligibility additionally requires complete status/offset and matching live generation and rows.",
+        "tryit": "Change recovered Eve score70 to71, keeping row count and commit count. Expect complete commit match=0. Check actual checkpoint rejects different valid row.",
+        "prediction": "What could equal row count conceal?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Implement actual TDL1 staging and strict replay verification.",
+      "tasks": [
+        "Predict base24 and log47 bytes; encode complete typed transactions only after actual F3 transaction staging succeeds.",
+        "Check exact accepted replay outcomes at all six literal lengths; never duplicate db_recover.",
+        "Use full row field/order and generation difference, reject log-full and mismatched prefixes; finish candidate publication in next chapter."
+      ],
+      "checks": [
+        "Complete47 matches actual g2, shorter prefix34 and open/short tails cannot authorize checkpoint of g2.",
+        "Invalid or rejected transaction preserves entire current app/history/log and generation output.",
+        "No actual disk durability or physical torn-write claim."
+      ],
+      "example": "journal-replay-3"
+    }
+  },
+  "verified-checkpoint": {
+    "intro": "Verify a fresh actual candidate before selecting base metadata and resetting only the in-memory log. The same retained journal owner may be quiesced through the actual POSIX coordinator. Preserve old immutable base/log receipt and all prior learner source.",
+    "outcomes": [
+      "Distinguish candidate failure from selected state publication.",
+      "Check exact reset and subsequent transaction generation without claiming physical truncation."
+    ],
+    "topics": {
+      "1": {
+        "intro": "A successful save acknowledgement is not the verified candidate.",
+        "explanation": "Revisit <a href=\"#/chapter/maintenance/2\">checkpoint publication boundaries</a>. The actual owner reserves a fresh distinct scratch destination with no aliases or competing writers, saves the replayed full rows using db_save and independently reads them using db_load. A failed write may leave candidate bytes; it must not change the selected immutable base or active log. This model compares a known valid candidate row with expected replay; actual native caller deliberately saves a different valid same-count row and rejects it. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fifteen\">checkpoint 15</a>.",
+        "code": "#include <stdio.h>\n#include <string.h>\ntypedef struct { int id,score;const char *name; } Row;\nint main(void){\n    const Row replay={42,70,\"Eve\"};\n    const Row candidate={42,71,\"Eve\"};\n    const int save_ok=1,load_ok=1;\n    int verified=save_ok&&load_ok&&replay.id==candidate.id&&\n        replay.score==candidate.score&&!strcmp(replay.name,candidate.name);\n    printf(\"verified=%d selected=%s log=%d\\n\",verified,verified?\"candidate\":\"old\",verified?4:47);\n}\n",
+        "expected": "verified=0 selected=old log=47",
+        "walkthrough": "Both file operations may report success but the readback row differs. The actual checkpoint also compares every row, generation and complete replay before saving.",
+        "pitfall": "Comparing just file existence or count would permit an incorrect but valid candidate. Never modify original learner files in a negative control.",
+        "question": "After a partial candidate save failure, what must the actual owner retain?",
+        "choices": [
+          "Copy the partial candidate as selected base and reset log.",
+          "Old selected base and active log; leave candidate as failed scratch.",
+          "Drop old log if the candidate file exists."
+        ],
+        "answer": 1,
+        "why": "Save may leave partial bytes. Only complete verified readback authorizes publication; old selected base and log remain intact on any failure.",
+        "tryit": "Change candidate {42,71,\"Eve\"} to {42,70,\"Eve\"}; expect verified1 selected=candidate log4 in the model. Then set load_ok=0 and predict old47. Actual journal caller checks controlled failures.",
+        "prediction": "Does FILE_OK alone prove the intended rows were saved?",
+        "input": ""
+      },
+      "2": {
+        "intro": "Reset in-memory log IDs only after verified base selection; owner generation never resets.",
+        "explanation": "After complete47 is independently replayed and matched, actual db_save/db_load verifies candidate24 for rows 1/Ada91 and42/Eve70. The owner selects new immutable base and sets base_generation2; active in-memory log resets to four magic bytes and next transaction ID1. Old file and copied old log receipt remain available. The next UPDATE42/Eve71 gets total generation3 and suffix22, not persisted generation1. This model isolates metadata transition, not disk operation; on POSIX require actual same-owner closed/drained/joined service before verified checkpoint. TDB3 has no checksum or generation field; no disk log truncation or physical durability claim. Implement this stage in your same learner project at <a href=\"#/capstone/tinydb-checkpoint-fifteen\">checkpoint 15</a>.",
+        "code": "#include <stdio.h>\nint main(void){\n    unsigned generation=2,base_generation=0,next_id=3;\n    size_t log_bytes=47;\n    const int verified=1;\n    if(verified){base_generation=generation;log_bytes=4;next_id=1;}\n    printf(\"base=%u generation=%u log=%zu next_id=%u\\n\",\n        base_generation,generation,log_bytes,next_id);\n    if(verified){++generation;log_bytes+=18;++next_id;}\n    printf(\"later base=%u generation=%u log=%zu next_id=%u\\n\",\n        base_generation,generation,log_bytes,next_id);\n}\n",
+        "expected": "base=2 generation=2 log=4 next_id=1\nlater base=2 generation=3 log=22 next_id=2",
+        "walkthrough": "Checkpoint selects a verified base at generation2, so no logical transaction increments generation during reset. The later transaction appends18 bytes to magic4 and increments total generation to3.",
+        "pitfall": "Resetting total generation reuses identities incorrectly. Physical crash atomicity needs a separate protocol and actual evidence.",
+        "question": "After verified reset followed by one successful transaction, which state is correct?",
+        "choices": [
+          "base0 generation1 log22 next_id2.",
+          "base3 generation3 log4 next_id1.",
+          "base2 generation3 log22 next_id2."
+        ],
+        "answer": 2,
+        "why": "The selected base stays generation2 while a new complete transaction appends bytes and increments owner generation; new per-log ID1 is distinct.",
+        "tryit": "Change verified=1 to verified=0. Both lines retain base0 generation2 log47 next_id3. Then restore and run actual native checkpoint and same-owner tests.",
+        "prediction": "Does selecting a new verified base itself count as a logical table transaction?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Complete actual checkpoint15 with real journal plus optional POSIX same-owner extension.",
+      "tasks": [
+        "Read JOURNAL.md and actual journal/coordinator headers. Finish journal.c, then extend your earlier coordinator.c optional DB_COORDINATOR_JOURNAL mode with one live state and same lock.",
+        "Run make project PROJECT=tinydb-journal and on supported POSIX make project PROJECT=tinydb-journal-owner. Inspect first failure, correct your own source, compare separate reference after attempt.",
+        "Test partial/conflicting candidate and wrong valid row on scratch only; require preserved selected metadata/log then verified reset and suffix replay.",
+        "Export edited versions.c, journal.c, coordinator.c and complete learner archive. Restore in separate matching guest and verify every prior project contract."
+      ],
+      "checks": [
+        "Exact TDL1 log47, independent accepted replay and verified candidate24; failure preserves visible generation, selected base/log and receipt.",
+        "Same F3 worker/lock owns one journal, with version/log-full replay failures not confused with admission status; checkpoint only after drain/join.",
+        "Old base bytes/log receipt retained, in-memory reset4 and suffix22 generation3; no physical crash claim."
+      ],
+      "example": "verified-checkpoint-2",
+      "command": "make project PROJECT=tinydb-journal",
+      "workspace": "native/projects/tinydb"
+    }
+  },
   "typed-transactions": {
     "intro": "Extend your same eleven-module app with a portable C17 staged transaction and owned snapshot. Use actual db_insert, db_update and db_delete on a private copy, publish once and retain an explicit generation. This is in-memory sequential publication, not persistence or a concurrent lock.",
     "outcomes": [

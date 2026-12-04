@@ -439,6 +439,43 @@ make project PROJECT=tinydb-coordinator</pre>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/transaction.c
 export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-fourteen">
+<h2 id="tinydb-checkpoint-fourteen">Checkpoint 14: retain complete generations</h2>
+<p>Complete checkpoint 13 and revisit <a href="#/chapter/snapshots">snapshot ownership</a> and <a href="#/chapter/retained-versions">retained versions and pins</a>. Extend your same learner-owned TinyDB with three retained full generations and two checked pins, not a production MVCC engine.</p>
+<h3>1. Predict retained and current rows</h3>
+<p>Start g0 with 30/Ada90, 10/Lin80, 50/Eve70. Pin reader A. Transaction1 updates30→91, deletes10 and inserts42/Bo88; pin reader B at g1. Transaction2 updates42→89. Predict exact old/fresh rows, [80,100] sums and whether a valid third transaction updating42→90 fits.</p>
+<details><summary>Compare retained versions and horizon</summary><p>A sees g0 sum170; B sees g1 sum179; fresh g2 sum180. All three versions fit; g3 is rejected while both pins remain. Release A, reclaim only g0, then g3 succeeds with sum181 while B remains sum179. Release B and reclaim older entries; independent copied g0 remains unchanged.</p></details>
+<h3>2. Build the actual retained history</h3>
+<p>Open <a href="#/linux/retained-versions/make%20project%20PROJECT%3Dtinydb-versions">Browser Linux</a>. Read <code>native/projects/tinydb/VERSIONS.md</code>, <code>versions.h</code> and independent <code>versions-tests.c</code>. Preserve your earlier modules. Stage real typed transaction and complete history; reject full retention before publishing a new generation. Pin requires exact slot/token/generation; copies never borrow a slot pointer.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/versions.c
+make project PROJECT=tinydb-versions</pre>
+<details><summary>Separate checkpoint 14 reference run</summary><p>Compare only after your attempt; the reference does not replace your learner source.</p><pre>make project PROJECT=tinydb-versions REFERENCE=1</pre></details>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/versions.c</pre>
+<p>Keep your actual edited module and proceed to checkpoint 15 before claiming a journaled owner.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-fifteen">
+<h2 id="tinydb-checkpoint-fifteen">Checkpoint 15: stage complete journal and verify checkpoint</h2>
+<p>Complete checkpoint 14, then read <a href="#/chapter/journal-replay">journal bytes and independent recovery</a> and <a href="#/chapter/verified-checkpoint">verified checkpoint</a>. Reuse actual TDB3 base and TDL1 recovery; no new persistence format or production durability guarantee.</p>
+<h3>1. Predict exact available bytes and recovery</h3>
+<p>Base24 contains 1/Ada90 and7/Lin80. Transaction1 UPDATE1/Ada91 and INSERT42/Eve70, then transaction2 DELETE7. Predict log lengths and independently expected visible rows at incomplete prefixes 30,44,46 and complete 34,47.</p>
+<details><summary>Compare journal boundary and verified reset</summary><p>Complete commits at lengths34 and47. Length30 SHORT_TAIL commits0 stop19; 44 OPEN_TAIL commits1 stop44; 46 SHORT_TAIL commits1 stop44. Require exact complete47, generation2 and full row equality before selecting verified candidate24 (1/Ada91,42/Eve70). In-memory log resets to four magic bytes, old immutable base and retired log47 receipt retained. Next UPDATE42/Eve71 yields generation3, suffix22, transaction ID1.</p></details>
+<h3>2. Implement actual journal and same owner</h3>
+<p>Open <a href="#/linux/verified-checkpoint/make%20project%20PROJECT%3Dtinydb-journal">Browser Linux (portable journal)</a>. Read <code>native/projects/tinydb/JOURNAL.md</code>, <code>journal.h</code> and <code>journal-tests.c</code>. Stage full actual history/transaction and complete log bytes, reject capacity before publication. Reserve a fresh distinct scratch candidate with no aliases or competing writers; verify exact actual recovery and actual save/readback, never overwrite selected base on failure.</p>
+<pre>nano native/projects/tinydb/journal.c
+make project PROJECT=tinydb-journal</pre>
+<p>On POSIX, extend your earlier actual coordinator.c using journal-coordinator.h and the same worker/queue/mutex. One union member owns the live state; no bypass or second master. Use journal-specific replies and verify closed, drained, joined and all replies collected before checkpoint.</p>
+<p><a href="#/linux/verified-checkpoint/make%20project%20PROJECT%3Dtinydb-journal-owner">Browser Linux (actual POSIX journal owner)</a></p>
+<pre>nano native/projects/tinydb/coordinator.c
+make project PROJECT=tinydb-journal-owner</pre>
+<details><summary>Separate checkpoint 15 reference runs</summary><pre>make project PROJECT=tinydb-journal REFERENCE=1
+make project PROJECT=tinydb-journal-owner REFERENCE=1</pre></details>
+<h3>3. Export and verify your own work</h3>
+<p>Export both new edited modules and your extended coordinator, plus full current archive. Restore a separate fresh matching guest; verify all prior learner modules and actual new targets before deleting backups. The portable target does not simulate POSIX threads. Checkpoint resets only in-memory bytes; TDB3 stores no generation/checksum; close is not physical durability.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/versions.c
+export_file ~/work/c-foundry/native/projects/tinydb/journal.c
+export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>

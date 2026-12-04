@@ -2668,10 +2668,104 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "retained-versions",
+      "title": "Retained versions and pin ownership",
+      "part": 10,
+      "number": 69,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Retain complete generation copies",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Compute conservative reclamation horizon",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Publish whole owner state only on success",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoints 14 and 15.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the bounded illustration inline; use Browser Linux for the actual learner-owned retained versions and journal."
+      },
+      "workspace": "native/chapters/retained-versions",
+      "command": "make chapter CHAPTER=retained-versions",
+      "status": "ready"
+    },
+    {
+      "id": "journal-replay",
+      "title": "Journal bytes and independent recovery",
+      "part": 10,
+      "number": 70,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Encode complete typed log records",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Predict complete and incomplete replay",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Validate full visible state before checkpoint",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoints 14 and 15.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the bounded illustration inline; use Browser Linux for the actual learner-owned retained versions and journal."
+      },
+      "workspace": "native/chapters/journal-replay",
+      "command": "make chapter CHAPTER=journal-replay",
+      "status": "ready"
+    },
+    {
+      "id": "verified-checkpoint",
+      "title": "Verified checkpoint and continued replay",
+      "part": 10,
+      "number": 71,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Validate fresh candidate before selection",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Reset only in-memory log and continue generation",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoints 14 and 15.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the bounded illustration inline; use Browser Linux for the actual learner-owned retained versions and journal."
+      },
+      "workspace": "native/chapters/verified-checkpoint",
+      "command": "make chapter CHAPTER=verified-checkpoint",
+      "status": "ready"
+    },
+    {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 69,
+      "number": 72,
       "topics": [
         {
           "id": "1",

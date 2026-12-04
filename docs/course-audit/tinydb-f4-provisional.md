@@ -1,9 +1,8 @@
 # F4 — provisional native retention and journal package
 
 Refs #13. Local F3 predecessor f20aa421446ba576228888d54d4d6412bc7e240e
-is technically reviewed but not accepted main. This contains the actual
-native cumulative checkpoints 14/15, not a completed integrated web
-curriculum acceptance. Reconcile final F3 APIs, routes and all generated
+is technically reviewed but not accepted main. This contains the actual native cumulative checkpoints 14/15 and eight
+authored local learner readings, not an accepted-main or hosted acceptance. Reconcile final F3 APIs, routes and all generated
 audits before any publication.
 
 Actual portable owner retains three full generations, two checked pins,
@@ -29,10 +28,9 @@ same-owner version/log-full failure, old and fresh readers, exact active
 log preservation, reclamation and verified checkpoint. Original F3
 commands remain separate unchanged ordinary mode.
 
-## Durable lesson implementation handoff
+## Authored lesson sequence and remaining accepted-base handoff
 
-Use VERSIONS.md/JOURNAL.md and literal actual independent caller. Author
-seven to nine focused Part 11 readings after the accepted F3 chapter:
+Use VERSIONS.md/JOURNAL.md and literal actual independent caller. The eight local reads after the F3 and earlier snapshot/maintenance examples are:
 
 1. Retained full copies versus earlier owned snapshot: actual g0/g1 rows,
    when each pin is needed and why an owned copy survives reclamation.
@@ -60,10 +58,10 @@ seven to nine focused Part 11 readings after the accepted F3 chapter:
    optional POSIX same-owner target. Separate reference, full transfer,
    verify complete archive and all prior modules in a fresh matching guest.
 
-Use actual bounded C illustrations and independent prediction/edited
-outputs, three meaningful varied answer choices, separate durable transfer
-marks (not lesson completion), actual browser source commands/exports,
-accessible tables and responsive both-theme checks. The history table,
+Actual bounded C illustrations and independent prediction/edited outputs,
+three meaningful varied answer choices, separate durable transfer marks
+(not lesson completion), actual browser source commands/exports, accessible
+tables and responsive both-theme checks are implemented locally. The history table,
 byte ledger and checkpoint validity diagram should show actual logical
 values, not physical hardware claims. Preserve existing snapshots/
 maintenance examples; this extends the learner DB rather than repeating

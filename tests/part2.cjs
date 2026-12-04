@@ -15,7 +15,7 @@ for(const chapter of w.COURSE.chapters.filter(c=>c.part===1)){
   assert.equal($('chapter-jump').value,`/chapter/${chapter.id}/${topic.id}`);
   assert.ok(w.document.querySelector(`#drawer-nav a[aria-current="page"][href="#/chapter/${chapter.id}/${topic.id}"]`));
   assert.equal(w.document.querySelectorAll('#drawer-nav>details').length,11);
-  assert.equal(w.document.querySelectorAll('#drawer-nav .chapter-entry').length,69);
+  assert.equal(w.document.querySelectorAll('#drawer-nav .chapter-entry').length,72);
   assert.ok(!$('drawer-nav').textContent.includes('Available practice'));
   assert.equal(w.document.querySelectorAll('#drawer-nav>details[open]').length,1);
   assert.ok(t.choices.length>=2);assert.ok(t.answer>=0&&t.answer<t.choices.length);

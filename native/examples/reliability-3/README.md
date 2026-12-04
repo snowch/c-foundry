@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 69.3 Fault injection, fuzzing, and recovery testing
+## 72.3 Fault injection, fuzzing, and recovery testing
 
 A release suite should combine targeted regressions, generated input, and failure-boundary tests while stating what remains untested.
 
