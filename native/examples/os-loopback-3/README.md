@@ -330,7 +330,7 @@ Read the first complete frame as owned bytes. The next header declares three byt
 | Complete boundary EOF | All complete frames retained | Reply or close by contract |
 | Incomplete length/payload EOF | Earlier complete only | Report incomplete; stop decoding |
 | Invalid length or extra frame | Earlier complete only | Reject before copy; stop decoding |
-| Timeout / transport error / budget | Earlier complete only | Report failure; no infinite retry |
+| Read timeout/error/budget or frame-loop limit | Earlier complete only | Read failures group as TRANSFER_ERROR; frame-loop bound is LIMIT_REACHED |
 | Setup fails after acquisition | No new complete frames | Release acquired slots only |
 | Cleanup fails | No normal success line | Report failure; do not blindly retry close |
 

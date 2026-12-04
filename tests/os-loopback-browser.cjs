@@ -26,6 +26,17 @@ const cases=[
    const route=url+'#/chapter/os-loopback/'+id;await visit(id);await other.goto(route);
    const root=page.locator('.topic-content');await expect(root).toBeVisible();
    await expect(root.locator('.coding-panel')).toHaveCount(0);
+   if(id==='1'){
+    await expect(root.locator('a[href="#/chapter/os-readiness/2"]')).toBeVisible();
+    await expect(root.locator('a[href="#/chapter/os-readiness/3"]')).toBeVisible();
+    await expect(root).toContainText('not authentication');
+    await expect(root).toContainText('A different local peer causes failure and cleanup');
+   }
+   if(id==='2'){
+    await expect(root).toContainText('local_read reports IO_TIMEOUT, IO_BUDGET and IO_ERROR separately');
+    await expect(root).toContainText('groups those into TRANSFER_ERROR');
+    await expect(root).toContainText('LIMIT_REACHED');
+   }
    await expect(root.locator('.original-output')).not.toHaveAttribute('open','');
    await root.locator('.lesson-references > summary').click();
    await expect(root.locator('.lesson-references a[href="#/reference/'+ref+'"]').first()).toBeVisible();

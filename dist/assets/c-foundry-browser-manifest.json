@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1571517,
-  "sha256": "10b1a9d3bd6c27228d84f8247ef9bf12f7384810cf40d3ab7b249deff926f66c",
+  "bytes": 1571892,
+  "sha256": "fbc400f6987accf7422245a4a5d45ea4a6c37ffe309f4dff0318be9f2e55a674",
   "files": [
     {
       "path": "LICENSE",
@@ -1106,8 +1106,8 @@
     },
     {
       "path": "native/chapters/os-loopback/README.md",
-      "bytes": 49526,
-      "sha256": "1ad13c9f8aa735783eadffd4523b1734efabbf09fc4215f421b2630302a816e1"
+      "bytes": 50222,
+      "sha256": "4bf18b8eddb02d9d25f9d7371116fae58441cbb2a19b048276a8cb2a00936d97"
     },
     {
       "path": "native/chapters/os-mapping/README.md",
@@ -2841,8 +2841,8 @@
     },
     {
       "path": "native/examples/os-loopback-1/README.md",
-      "bytes": 14815,
-      "sha256": "30c2bdc4d93aa49166e7b7573550050f23acb57e83c71d7a6f226a3958b6d539"
+      "bytes": 15293,
+      "sha256": "2f05b4f6b5c98af8ea32c13ad7a4b98dbb1f60c57318e93a54da19f8ac349f5f"
     },
     {
       "path": "native/examples/os-loopback-1/local.c",
@@ -2861,8 +2861,8 @@
     },
     {
       "path": "native/examples/os-loopback-2/README.md",
-      "bytes": 15776,
-      "sha256": "3c6470d15ec593148acdc619bedca3abb40eabeea499d114f36d96e7c7538623"
+      "bytes": 15944,
+      "sha256": "0cfd9cbbddc77faa18336813c4bd2741be4d764d73a67750910c3ca7e1160b61"
     },
     {
       "path": "native/examples/os-loopback-2/frame.h",
@@ -2891,8 +2891,8 @@
     },
     {
       "path": "native/examples/os-loopback-3/README.md",
-      "bytes": 16475,
-      "sha256": "82c7e60e17dc85f56b3f2b82b051845551e4e8ab348366b22d3dbf270b0e35a7"
+      "bytes": 16525,
+      "sha256": "8e7e801fb82230bc0eab93406d81f42fa7d80b876959d318e63d6c1d20c18458"
     },
     {
       "path": "native/examples/os-loopback-3/frame.h",

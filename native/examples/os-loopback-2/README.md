@@ -322,7 +322,7 @@ Output:
 frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3
 ```
 
-The first wire contains 4 followed by C17!, then 2 followed by OK. local_write advances by returned positive counts; a failed write is not a rollback. receive_frames feeds each positive read count into the earlier decoder and distinguishes invalid headers, incomplete EOF, transport error and a clean boundary. No exact receive split is expected. After the request half-close and boundary EOF, the peer sends a separate one-byte payload frame Y, half-closes, and the client drains that direction to EOF. Both published frame arrays own copies. All descriptors close after the bounded exchange, and output is printed only after successful cleanup.
+The first wire contains 4 followed by C17!, then 2 followed by OK. local_write advances by returned positive counts; a failed write is not a rollback. receive_frames feeds each positive read count into the earlier decoder and distinguishes invalid headers, incomplete EOF and a clean boundary. local_read reports IO_TIMEOUT, IO_BUDGET and IO_ERROR separately; the framed adapter deliberately groups those into TRANSFER_ERROR. Its own exhausted frame-loop bound is LIMIT_REACHED. No exact receive split is expected. After the request half-close and boundary EOF, the peer sends a separate one-byte payload frame Y, half-closes, and the client drains that direction to EOF. Both published frame arrays own copies. All descriptors close after the bounded exchange, and output is printed only after successful cleanup.
 
 **TCP bytes and frame boundaries**
 

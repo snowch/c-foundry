@@ -7,7 +7,8 @@ This local provisional chapter follows E2.4 candidate
 - Real POSIX AF_INET SOCK_STREAM: bind fixed INADDR_LOOPBACK in network
   byte order with port zero, discover nonzero assigned port by getsockname,
   nonblocking connection and finite poll, pending SO_ERROR check, bounded
-  accept. Verify accepted source port matches our own client. Listener,
+  accept. Verify accepted source port matches our own client; a different peer fails
+  rather than being trusted. This is fixture identity, not authentication. Listener,
   client and accepted socket independently owned; stop admission closes
   listener only. Exact independent endpoint checks verify actual ports,
   loopback addresses and nonblocking flags. No external address, listener
@@ -15,7 +16,9 @@ This local provisional chapter follows E2.4 candidate
 - Reuse verbatim E2.4 portable 1–16 byte decoder in frame.h; source parity
   checker compares exact prior code. local.c/h common across all three
   lessons, framed.h common receiver across lessons 2–3, checked identical.
-  Real TCP transfer uses bounded read/write requests, actual positive
+  Read timeout/error/attempt-budget results stay distinct at local_read,
+  then group as TRANSFER_ERROR at the framed boundary; LIMIT_REACHED is the
+  separate outer receiver bound. Real TCP transfer uses bounded read/write requests, actual positive
   offset, finite attempts and explicit half-close; no write/packet grouping
   or real-time guarantee. F5 will need its own explicit two-byte/128-byte
   transport contract, not a silently widened copy of this small protocol.
