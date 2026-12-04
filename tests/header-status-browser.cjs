@@ -36,6 +36,50 @@ async function layout(page,width,theme){
  const r=await page.locator('#code-runner-open').boundingBox(),n=await page.locator('header.topbar').boundingBox();
  return {runnerWidth:r.width,runnerHeight:r.height,headerHeight:n.height};
 }
+// Measure the open panel (not just the header): fit the viewport, keep all
+// controls keyboard/scroll reachable, and verify the real themed surface.
+async function panelLayout(page,width,theme,{mustScroll=false,state='ready'}={}){
+ const runner=page.locator('#code-runner-open'),panel=page.locator('#code-runner-dialog');
+ await runner.focus();await page.keyboard.press('Enter');
+ await expect(panel).toBeVisible();await expect(runner).toHaveAttribute('aria-expanded','true');
+ await expect(panel.locator('[data-close]')).toBeFocused();
+ const metrics=await panel.evaluate(el=>{
+  const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+  const swatch=document.createElement('div');swatch.style.backgroundColor='var(--runner-paper)';el.append(swatch);
+  const paper=getComputedStyle(swatch).backgroundColor;swatch.remove();
+  return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,
+   height:innerHeight,client:el.clientHeight,scroll:el.scrollHeight,
+   horizontal:el.scrollWidth-el.clientWidth,background:s.backgroundColor,paper,modal:el.matches(':modal')};
+ });
+ const context=width+' '+theme+': '+JSON.stringify(metrics);
+ assert.ok(metrics.left>=7&&metrics.right<=width-7&&metrics.top>=7&&metrics.bottom<=metrics.height-7,context);
+ assert.ok(metrics.width<=380.5&&metrics.horizontal<=1,context);
+ assert.equal(metrics.modal,false,context);assert.equal(metrics.background,metrics.paper,context);
+ if(mustScroll)assert.ok(metrics.scroll>metrics.client,context);
+ await shot(page,`runner-panel-${width}x${metrics.height}-${theme}-${state}`,'#code-runner-dialog');
+ // Focus traversal must actually scroll each control into the visible panel.
+ const idle=panel.locator('#runner-idle'),action=panel.locator('[data-start]:visible,[data-stop]:visible');
+ for(const control of [idle,action]){
+  await page.keyboard.press('Tab');await expect(control).toBeFocused();
+  const visible=await control.evaluate(e=>{
+   const r=e.getBoundingClientRect(),p=e.closest('dialog'),b=p.getBoundingClientRect();
+   return {hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
+    inPanel:r.top>=b.top&&r.bottom<=b.bottom&&r.left>=b.left&&r.right<=b.right,
+    width:r.width,height:r.height};
+  });
+  assert.ok(visible.hit&&visible.inPanel&&visible.height>=44&&visible.width>=44,JSON.stringify(visible));
+ }
+ if(mustScroll)await shot(page,`runner-panel-${width}x${metrics.height}-${theme}-${state}-scrolled`,'#code-runner-dialog');
+ await page.keyboard.press('Escape');await expect(panel).toBeHidden();
+ await expect(runner).toHaveAttribute('aria-expanded','false');await expect(runner).toBeFocused();
+}
+// A real keyboard activation must transfer focus from Start before hiding it.
+async function keyboardStart(page,panel){
+ const start=panel.locator('[data-start]'),stop=panel.locator('[data-stop]');
+ await start.focus();await page.keyboard.press('Enter');
+ await expect(stop).toBeFocused();await expect(start).toBeHidden();
+ await expect(panel.locator('[data-memory]')).toHaveText('Unavailable');
+}
 exports.runHeaderStatus=async function(browser,url,server){
  const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -84,12 +128,28 @@ exports.runHeaderStatus=async function(browser,url,server){
   await expect(panel.locator('[data-memory]')).toHaveText('0.0 MiB');
   await expect(panel.locator('[data-timing]')).toHaveText('No completed run');
   await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(runner).toBeFocused();
-  await runner.tap();await panel.locator('[data-start]').tap();
+  // Check the longer stopped-state content and Start action as well as the
+  // later Ready panel, before any worker has been created.
+  await page.setViewportSize({width:320,height:350});
+  for(const theme of themes){
+   if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').tap();
+   await panelLayout(page,320,theme,{mustScroll:true,state:'stopped'});
+  }
+  await page.setViewportSize({width:390,height:900});
+  if(await page.locator('html').getAttribute('data-theme')!=='light')await page.locator('#theme').tap();
+  assert.equal(await page.evaluate(()=>cFoundryRunner.boots),0);
+  await runner.tap();await keyboardStart(page,panel);
   await badge(runner,'busy','Code runner: busy');
   assert.equal(await runner.locator('.lab-header-badge svg').evaluate(el=>getComputedStyle(el).animationName),'none');
-  await page.locator('#code-runner-dialog [data-close]').tap();await expect(runner).toBeFocused();
+  const idle=panel.locator('#runner-idle'),startAction=panel.locator('[data-start]'),stopAction=panel.locator('[data-stop]'),timing=panel.locator('[data-timing]'),memory=panel.locator('[data-memory]');
+  await expect(timing).toHaveText('No completed run');await idle.selectOption('15');await idle.focus();
   await shot(page,'initialising-390-light');
-  await badge(runner,'ready','Code runner: ready');
+  await badge(runner,'ready','Code runner: ready');await expect(idle).toBeFocused();
+  await expect(stopAction).toHaveText('Free memory');await expect(memory).toHaveText('Unavailable');
+  await expect(timing).toHaveText('No completed run');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('c-foundry:runner-idle')),'15');
+  await panel.locator('[data-close]').focus();await page.keyboard.press('Enter');
+  await expect(panel).toBeHidden();await expect(runner).toBeFocused();await expect(runner).toHaveAttribute('aria-expanded','false');
   await expect(page.locator('.lab-header-announcement').first()).toHaveText('Code runner: ready');
   assert.deepEqual(await layout(page,390,'light'),initial);
   await shot(page,'ready-390-light');
@@ -99,6 +159,9 @@ exports.runHeaderStatus=async function(browser,url,server){
   await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
   await expect(page.locator('#output')).toContainText('badge transition');
   await badge(runner,'ready','Code runner: ready');
+  await runner.tap();await expect(memory).toHaveText('Unavailable');
+  const retained=await timing.textContent();assert.match(retained,/^\d+\.\d s$/);
+  await panel.locator('[data-close]').tap();
   const history=await page.evaluate(()=>window.headerTransitions);assert.ok(history.filter(s=>s.badge==='busy').length>=2);assert.ok(history.filter(s=>s.badge==='ready').length>=2);
   // A learner compile error does not poison the warm compiler.
   await editor.fill('int main(void) { syntax error }');await page.locator('#run-button').tap();
@@ -107,23 +170,72 @@ exports.runHeaderStatus=async function(browser,url,server){
   await expect(page.locator('#output')).toContainText('badge transition');
   await shot(page,'learner-error-ready-390-light');
   await shot(page,'learner-error-workbench','.coding-panel');
+  await runner.tap();await expect(timing).toHaveText(retained);await panel.locator('[data-close]').tap();
   // Actual running program cancellation frees the worker, not just the program.
   await editor.fill('int main(void){for(;;){} }');await page.locator('#run-button').tap();
   await expect(page.locator('#engine-status')).toHaveText('Running your program…',{timeout:120000});
   await badge(runner,'busy','Code runner: busy');
   await shot(page,'running-390-light');
-  await page.locator('#stop-button').tap();await badge(runner,'neutral','Code runner: not initialised');
+  await runner.tap();await expect(memory).toHaveText('Unavailable');await expect(timing).toHaveText(retained);
+  await expect(stopAction).toHaveText('Stop run');await stopAction.focus();await page.keyboard.press('Enter');
+  await expect(startAction).toBeFocused();await expect(stopAction).toBeHidden();
+  await expect(memory).toHaveText('0.0 MiB');await expect(timing).toHaveText(retained);
+  await badge(runner,'neutral','Code runner: not initialised');
+  await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(runner).toBeFocused();
+  await expect(runner).toHaveAttribute('aria-expanded','false');
   await expect(page.locator('#engine-status')).toContainText('Stopped');
   await expect(page.locator('#output')).toContainText('badge transition');
   assert.deepEqual(await layout(page,390,'light'),initial);await shot(page,'stopped-390-light');
   await shot(page,'stopped-workbench','.coding-panel');
   // Restart genuinely, preserve a ready compiler across route changes, including the unstarted guest.
-  await runner.tap();await page.locator('[data-start]').tap();await badge(runner,'ready','Code runner: ready');
-  await page.locator('#code-runner-dialog [data-close]').tap();
+  await runner.tap();await keyboardStart(page,panel);
+  // A real async startup completion must not steal focus from outside the panel.
+  await runner.focus();await badge(runner,'ready','Code runner: ready');await expect(runner).toBeFocused();
+  await expect(timing).toHaveText(retained);await expect(memory).toHaveText('Unavailable');
+  const boots=await page.evaluate(()=>cFoundryRunner.boots);
+  // Tap exposed page content well outside the panel; keep clear of nearby
+  // controls so mobile touch-target adjustment cannot snap the tap inside.
+  const outside=await page.evaluate(()=>{
+   const r=document.querySelector('#code-runner-dialog').getBoundingClientRect();
+   const x=Math.round(innerWidth/2),y=Math.round(innerHeight-r.bottom>=60?r.bottom+45:r.top-45),target=document.elementFromPoint(x,y);
+   return {x,y,valid:!!target&&!target.closest('#code-runner-dialog,#code-runner-open')};
+  });
+  assert.ok(outside.valid);await page.touchscreen.tap(outside.x,outside.y);await expect(panel).toBeHidden();
+  await expect(runner).toHaveAttribute('aria-expanded','false');
+  await badge(runner,'ready','Code runner: ready');assert.equal(await page.evaluate(()=>cFoundryRunner.boots),boots);
+  // Explicit release from Ready also swaps focus, and retained timing survives
+  // both release and subsequent genuine preparation.
+  await runner.tap();await stopAction.focus();await page.keyboard.press('Enter');
+  await expect(startAction).toBeFocused();await expect(memory).toHaveText('0.0 MiB');await expect(timing).toHaveText(retained);
+  await keyboardStart(page,panel);await badge(runner,'ready','Code runner: ready');
+  await expect(stopAction).toBeFocused();await expect(timing).toHaveText(retained);
+  await panel.locator('[data-close]').tap();
   for(const route of ['#/course','#/workspace','#/linux','#/chapter/first-program/1']){
    await page.goto(url+route);await badge(runner,'ready','Code runner: ready');
    if(route==='#/linux')await expect(page.locator('#linux-session-status')).toContainText('has not been loaded');
+   if(route==='#/workspace'){
+    const command=async text=>{
+     const run=page.locator('#ws-run');await expect(run).toBeEnabled();
+     await page.locator('#ws-command').fill(text);await run.click();await expect(run).toBeEnabled({timeout:120000});
+    };
+    await command('cc hello.c -o hello');await expect(page.locator('#ws-status')).toContainText('Built hello');
+    await runner.tap();await expect(timing).toHaveText(retained);await panel.locator('[data-close]').tap();
+    await command('./hello Ada');await expect(page.locator('#ws-output')).toContainText('Hello, Ada!');
+    await runner.tap();await expect(timing).toHaveText(retained);
+    // Leave the settings open across a real hash navigation.
+   }
+   if(route==='#/linux'){await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');}
   }
+  // Advance only the idle clock to test the saved 15-minute limit; the
+  // released worker is real, and this state change happens with focus outside.
+  await runner.tap();const themeAction=page.locator('#theme');await themeAction.focus();
+  await page.evaluate(()=>{const realNow=Date.now;try{const now=realNow();Date.now=()=>now+16*60000;document.dispatchEvent(new Event('visibilitychange'));}finally{Date.now=realNow;}});
+  await badge(runner,'neutral','Code runner: not initialised');await expect(themeAction).toBeFocused();
+  await expect(memory).toHaveText('0.0 MiB');await expect(timing).toHaveText(retained);
+  await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(themeAction).toBeFocused();
+  await expect(runner).toHaveAttribute('aria-expanded','false');
+  await runner.tap();await keyboardStart(page,panel);await badge(runner,'ready','Code runner: ready');
+  await expect(timing).toHaveText(retained);await panel.locator('[data-close]').tap();
   // Genuine verified current-version offline copy and corrupt-copy repair.
   await offline.tap();await expect(page.locator('#download-update')).toBeVisible({timeout:120000});
   blockGuest=true;
@@ -147,6 +259,8 @@ exports.runHeaderStatus=async function(browser,url,server){
   await context.setOffline(true);const plane=await context.newPage();
   await plane.goto(url+'#/chapter/first-program/1');
   await badge(plane.locator('#app-status-open'),'ready',/current offline copy ready/i);
+  await plane.locator('#code-runner-open').tap();await expect(plane.locator('#runner-idle')).toHaveValue('15');
+  await expect(plane.locator('[data-memory]')).toHaveText('0.0 MiB');await expect(plane.locator('[data-timing]')).toHaveText('No completed run');
   await plane.close();await context.setOffline(false);
   await page.evaluate(async()=>{
    const base=new URL(document.querySelector('meta[name="gpu-base"]').content,location.href),id=document.querySelector('meta[name="gpu-release"]').content;
@@ -163,6 +277,10 @@ exports.runHeaderStatus=async function(browser,url,server){
    await page.setViewportSize({width,height:900});if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').tap();
    await badge(runner,'ready','Code runner: ready');await badge(offline,'ready',/current offline copy ready/i);
    await layout(page,width,theme);await shot(page,`after-${width}-${theme}`);
+   await panelLayout(page,width,theme);
+   if(width===320){
+    await page.setViewportSize({width,height:350});await panelLayout(page,width,theme,{mustScroll:true});
+   }
   }
   // 640 CSS pixels is the effective viewport of a 1280 px window at 200% page zoom.
   await page.setViewportSize({width:640,height:900});await layout(page,640,'dark');await shot(page,'effective-200-percent-zoom-dark');
@@ -170,15 +288,27 @@ exports.runHeaderStatus=async function(browser,url,server){
   await runner.focus();await page.keyboard.press('Tab');await expect(offline).toBeFocused();
   assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(evidence,'runner-transitions.json'),JSON.stringify(await page.evaluate(()=>window.headerTransitions),null,2)+'\n');
-  console.log('PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels, geometry, keyboard/touch and reduced motion');
+  console.log('PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels; open-panel geometry, scroll, keyboard lifecycle focus, retained successful timing, idle persistence, no lifecycle change on dismissal, touch and reduced motion');
  }finally{server.removeListener('request',handler);server.on('request',original);await context.close();}
  // Genuinely fail the compiler's HTTP fetch (not a mock status or successful run), then recover by serving the real asset.
  const broken=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
  try{
   await broken.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
-  const block=route=>route.fulfill({status:503,body:'Compiler asset unavailable'});
+  let releaseResponse;const responseGate=new Promise(resolve=>{releaseResponse=resolve;});
+  const block=async route=>{await responseGate;return route.fulfill({status:503,body:'Compiler asset unavailable'});};
   await broken.route('**/compiler/*.gz',block);
   const p=await broken.newPage();await p.goto(url+'#/chapter/first-program/1');
+  const runner=p.locator('#code-runner-open'),panel=p.locator('#code-runner-dialog');
+  await runner.focus();await p.keyboard.press('Enter');await keyboardStart(p,panel);
+  await expect(panel.locator('[data-stop]')).toHaveText('Stop startup');releaseResponse();
+  await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});
+  await expect(p.getByRole('alertdialog').getByRole('heading')).toBeFocused();
+  await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');
+  await p.keyboard.press('Escape');await expect(runner).toBeFocused();
+  await badge(runner,'unavailable','Code runner: unavailable');
+  await p.keyboard.press('Enter');await expect(panel.locator('[data-start]')).toBeVisible();
+  await expect(panel.locator('[data-memory]')).toHaveText('0.0 MiB');
+  await p.keyboard.press('Escape');await expect(runner).toBeFocused();
   await p.locator('#run-button').click();await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});
   await p.keyboard.press('Escape');
   await badge(p.locator('#code-runner-open'),'unavailable','Code runner: unavailable');
@@ -232,14 +362,23 @@ exports.runHeaderStatus=async function(browser,url,server){
   await badge(runner,'ready','Code runner: ready');assert.ok(assetRequests.length>0);
   await shot(p,'constructor-recovered-390-light');
   // The same synchronous rejection is recoverable from explicit Start runner.
-  await runner.click();await p.locator('[data-stop]').click();await badge(runner,'neutral','Code runner: not initialised');
-  await p.evaluate(()=>window.refuseCompilerWorker=true);await p.locator('[data-start]').click();
-  await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});await p.keyboard.press('Escape');
+  await runner.click();const panel=p.locator('#code-runner-dialog'),timing=panel.locator('[data-timing]');
+  const retained=await timing.textContent();assert.match(retained,/^\d+\.\d s$/);
+  await panel.locator('[data-stop]').focus();await p.keyboard.press('Enter');
+  await expect(panel.locator('[data-start]')).toBeFocused();await badge(runner,'neutral','Code runner: not initialised');
+  await p.evaluate(()=>window.refuseCompilerWorker=true);await p.keyboard.press('Enter');
+  await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});
+  await expect(p.getByRole('alertdialog').getByRole('heading')).toBeFocused();
+  await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');
+  await p.keyboard.press('Escape');await expect(runner).toBeFocused();
   await badge(runner,'unavailable','Code runner: unavailable');
   assert.equal(await p.evaluate(()=>cFoundryRunner.busy),false);
   await expect(p.locator('#output')).toContainText('constructor recovered');
-  await p.evaluate(()=>window.refuseCompilerWorker=false);await runner.click();await p.locator('[data-start]').click();
-  await badge(runner,'ready','Code runner: ready');await p.locator('#code-runner-dialog [data-close]').click();
+  await p.evaluate(()=>window.refuseCompilerWorker=false);await p.keyboard.press('Enter');
+  await expect(timing).toHaveText(retained);await keyboardStart(p,panel);
+  await badge(runner,'ready','Code runner: ready');await expect(panel.locator('[data-stop]')).toBeFocused();
+  await expect(timing).toHaveText(retained);
+  await p.keyboard.press('Escape');await expect(runner).toBeFocused();await expect(runner).toHaveAttribute('aria-expanded','false');
   assert.deepEqual(errors,[]);
   console.log('PASS synchronous Worker constructor refusal from first-use Run and explicit Start: real unavailable/recovery path, no stuck action/assets, successful actual worker retries');
  }finally{await refused.close();}
@@ -284,6 +423,25 @@ exports.runHeaderStatus=async function(browser,url,server){
   assert.deepEqual(errors,[]);
   console.log('PASS actual cold oversized editor source rejects before compiler assets and stays neutral; first real compile diagnostic and warm validation remain ready; valid retry reuses worker');
  }finally{await cold.close();}
+ // Negative control: remove just the lifecycle focus handoff in the script
+ // served to an isolated browser; the same keyboard assertion must fail.
+ // Worker construction and compiler asset loading still use the real runtime.
+ const negative=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+ try{
+  let mutations=0;
+  await negative.route('**/course-controls.js',async route=>{
+   const response=await route.fetch(),source=await response.text(),handoff='if(dialog.open&&document.activeElement===previous)next.focus();';
+   assert.ok(source.includes(handoff),'Focus mutation was not applied');
+   mutations++;await route.fulfill({response,body:source.replace(handoff,'/* negative control: no focus handoff */')});
+  });
+  const p=await negative.newPage();await p.goto(url+'#/chapter/first-program/1');
+  await p.locator('#code-runner-open').focus();await p.keyboard.press('Enter');
+  const panel=p.locator('#code-runner-dialog');
+  await assert.rejects(()=>keyboardStart(p,panel),/toBeFocused/);
+  assert.ok(mutations>0);await expect(panel.locator('[data-start]')).toBeHidden();
+  await expect(panel.locator('[data-stop]')).toBeVisible();
+  console.log('PASS negative control: real Start with handoff removed is rejected by keyboard focus assertion');
+ }finally{await negative.close();}
  // Real browser page zoom, not only a smaller emulated viewport. Use an
  // isolated Chromium profile; this does not alter a maintainer's browser.
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'c-foundry-header-zoom-'));
@@ -298,19 +456,21 @@ exports.runHeaderStatus=async function(browser,url,server){
   await p.bringToFront();await settings.close();
   const geometry=await p.evaluate(()=>({width:innerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth}));
   assert.deepEqual(geometry,{width:720,dpr:2,scroll:720});
-  await p.locator('#code-runner-open').click();await p.locator('[data-start]').click();
+  await p.locator('#code-runner-open').click();await keyboardStart(p,p.locator('#code-runner-dialog'));
   await badge(p.locator('#code-runner-open'),'ready','Code runner: ready');
   await p.locator('#code-runner-dialog [data-close]').click();
   for(const theme of themes){
    if(await p.locator('html').getAttribute('data-theme')!==theme)await p.locator('#theme').click();
-   await layout(p,720,theme);
+   await layout(p,720,theme);await panelLayout(p,720,theme);
+   await p.locator('#code-runner-open').click();await expect(p.locator('#code-runner-dialog')).toBeVisible();
    const cdp=await zoom.newCDPSession(p);
    const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});
    fs.writeFileSync(path.join(evidence,`actual-200-percent-zoom-${theme}.png`),Buffer.from(data,'base64'));
-   await cdp.detach();
+   await cdp.detach();await p.keyboard.press('Escape');await expect(p.locator('#code-runner-dialog')).toBeHidden();
+   await expect(p.locator('#code-runner-open')).toBeFocused();
   }
   fs.writeFileSync(path.join(evidence,'actual-200-percent-zoom.json'),JSON.stringify(geometry,null,2)+'\n');
-  console.log('PASS actual Chromium 200% page zoom: 720 CSS px / DPR 2, both themes, no overflow, non-overlapping 44px targets');
+  console.log('PASS actual Chromium 200% page zoom: 720 CSS px / DPR 2, both themes, open-panel bounds/scroll and keyboard reachability, no overflow, non-overlapping 44px targets');
  }finally{await zoom?.close();fs.rmSync(profile,{recursive:true,force:true});}
 };
 if(require.main===module)(async()=>{

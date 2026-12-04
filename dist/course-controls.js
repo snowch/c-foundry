@@ -15,7 +15,7 @@ function mountRunnerPanel(button,dialog){
  let returnFocus=button;
  const close=(restore=false)=>{if(dialog.open)dialog.close();button.setAttribute('aria-expanded','false');if(restore)(returnFocus?.isConnected?returnFocus:button).focus({preventScroll:true});};
  const open=()=>{if(dialog.open)return;returnFocus=document.activeElement===document.body||document.activeElement.closest('dialog:not([open])')?button:document.activeElement;dialog.show();button.setAttribute('aria-expanded','true');fit();dialog.querySelector('[data-close]').focus({preventScroll:true});};
- dialog.addEventListener('close',()=>button.setAttribute('aria-expanded','false'));
+ dialog.addEventListener('close',()=>{if(!dialog.open)button.setAttribute('aria-expanded','false');});
  document.addEventListener('pointerdown',event=>{if(dialog.open&&!dialog.contains(event.target)&&!button.contains(event.target))close();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open&&!document.querySelector('dialog:modal')){event.preventDefault();close(dialog.contains(document.activeElement));}});
  addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});addEventListener('hashchange',()=>close());
@@ -24,7 +24,7 @@ function mountRunnerPanel(button,dialog){
 }
 const panel=mountRunnerPanel(button,dialog);
 const intro=document.createElement('dialog');intro.id='runner-intro';intro.setAttribute('aria-labelledby','runner-intro-title');intro.innerHTML='<h2 id="runner-intro-title">Code runs on your device</h2><p>The C compiler and your program use this device’s CPU and memory. The runner stays ready between lessons and the C workspace to avoid loading the compiler again.</p><p data-time></p><p>Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code, results and saved workspace files are kept.</p><button class="primary" type="button" data-back>Continue run</button><button type="button" data-settings>Runner settings</button>';document.body.append(intro);
- const recovery=mountRuntimeRecovery({save:()=>window.cFoundryReadingState.save(),beforeOpen(){const focus=intro.open?origin:dialog.open?button:document.activeElement;if(intro.open)intro.close('cancel');if(dialog.open)dialog.close();return focus;},runLabel:'Run code'});
+ const recovery=mountRuntimeRecovery({save:()=>window.cFoundryReadingState.save(),beforeOpen(){const active=document.activeElement,focus=intro.open?origin:dialog.open&&dialog.contains(active)?button:active;if(intro.open)intro.close('cancel');panel.close();return focus;},runLabel:'Run code'});
  function state(value){
   phase=value;summary.textContent=value;
   // The worker, not the program's exit code, determines global availability.
@@ -38,7 +38,15 @@ const intro=document.createElement('dialog');intro.id='runner-intro';intro.setAt
    // keep its text synchronized so it cannot report a stale state on close.
    availability.textContent='Code runner: '+label;
   }
-  dialog.querySelector('[data-state]').textContent=value==='Stopped'?'Click Run in a lesson to start the code runner automatically.':value;dialog.querySelector('[data-start]').hidden=!!worker;dialog.querySelector('[data-stop]').hidden=!worker;dialog.querySelector('[data-stop]').textContent=pending?(pending.preparing?'Stop startup':'Stop run'):'Free memory';dialog.querySelector('[data-memory]').textContent=!worker?'0.0 MiB':'Unavailable';dialog.querySelector('[data-timing]').textContent=lastRunMs==null?'No completed run':(lastRunMs/1000).toFixed(1)+' s';
+  dialog.querySelector('[data-state]').textContent=value==='Stopped'?'Click Run in a lesson to start the code runner automatically.':value;
+  const start=dialog.querySelector('[data-start]'),stop=dialog.querySelector('[data-stop]');
+  const next=worker?stop:start,previous=worker?start:stop;
+  // Make the replacement available before hiding the focused action. Otherwise
+  // native focus can fall back to the body; don't move focus in any other case.
+  next.hidden=false;stop.textContent=pending?(pending.preparing?'Stop startup':'Stop run'):'Free memory';
+  if(dialog.open&&document.activeElement===previous)next.focus();
+  previous.hidden=true;
+  dialog.querySelector('[data-memory]').textContent=!worker?'0.0 MiB':'Unavailable';dialog.querySelector('[data-timing]').textContent=lastRunMs==null?'No completed run':(lastRunMs/1000).toFixed(1)+' s';
  }
  function touch(){lastUsed=Date.now();clearTimeout(expiry);if(worker&&!pending)expiry=setTimeout(checkIdle,minutes*60000);}
  function checkIdle(){if(worker&&!pending&&Date.now()-lastUsed>=minutes*60000)stop('Stopped after inactivity');else if(worker&&!pending)expiry=setTimeout(checkIdle,Math.max(10,minutes*60000-(Date.now()-lastUsed)));}
