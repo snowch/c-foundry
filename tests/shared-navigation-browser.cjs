@@ -7,6 +7,8 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/chapter/first-program/6');
   const draft='// retained navigation draft\nint main(void){return 0;}';
+  await page.getByRole('button',{name:'Open editor'}).click();
+  await expect(page.locator('#editor')).toBeFocused();
   await page.locator('#editor').fill(draft);
   const button=page.locator('#course-menu-button'),panel=page.locator('#course-contents'),part2=panel.locator('[data-outline-part="2"]'),part2Summary=part2.locator(':scope > summary'),progress=page.locator('#course-row-progress');
   await expect(progress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
@@ -78,7 +80,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(original).toHaveAttribute('aria-current','page');await original.click();await expect(panel).toBeHidden();await expect(page.locator('main>section:not([hidden]) h1').first()).toBeFocused();
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});await context.setOffline(true);await page.reload();await expect(page.locator('#editor')).toHaveValue(draft);
   await button.click();await part2Summary.click();await expect(practice).toHaveAttribute('data-completed','true');
-  await page.goto(url+'#/course');await button.click();
+  await page.goto(url+'#/course');await expect(page.locator('#course-open-editor')).toBeHidden();await button.click();
   await expect(part1).toHaveAttribute('open','');await expect(panel.locator('[aria-current=page]')).toHaveCount(0);
   const all=await page.evaluate(()=>COURSE.chapters.filter(c=>c.status==='ready').flatMap(c=>c.topics.map(t=>c.id+'/'+t.id)));
   await page.evaluate(ids=>ids.forEach(id=>localStorage.setItem('c-foundry:lesson-done:v1:'+id,'true')),all);

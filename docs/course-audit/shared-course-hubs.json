@@ -35,8 +35,8 @@
       "field": "cover/div[0]/aside[2]/h2[0]/#text[0]",
       "kind": "interface",
       "original": "C and machine execution",
-      "replacement": "C and machine execution",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -44,8 +44,8 @@
       "field": "cover/div[0]/aside[2]/p[1]/#text[0]",
       "kind": "interface",
       "original": "Connect C operations to registers, memory and control flow with actual compiler listings and independent transfer checks.",
-      "replacement": "Connect C operations to registers, memory and control flow with actual compiler listings and independent transfer checks.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -53,8 +53,8 @@
       "field": "cover/div[0]/aside[2]/a[2]@href",
       "kind": "label/link/state",
       "original": "#/architecture",
-      "replacement": "#/architecture",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -62,8 +62,8 @@
       "field": "cover/div[0]/aside[2]/a[2]/#text[0]",
       "kind": "interface",
       "original": "Explore the machine execution path →",
-      "replacement": "Explore the machine execution path →",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -71,8 +71,8 @@
       "field": "cover/div[0]/div[3]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": "course-start-context",
-      "replacement": "course-start-context",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -80,8 +80,8 @@
       "field": "cover/div[0]/div[3]/a[0]@href",
       "kind": "label/link/state",
       "original": "#/chapter/first-program/1",
-      "replacement": "#/chapter/first-program/1",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -89,8 +89,8 @@
       "field": "cover/div[0]/div[3]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Start: Run your first C program",
-      "replacement": "Start: Run your first C program",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -98,8 +98,8 @@
       "field": "cover/div[0]/div[3]/button[1]/#text[0]",
       "kind": "interface",
       "original": "See contents ↓",
-      "replacement": "See contents ↓",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -107,8 +107,8 @@
       "field": "cover/div[0]/p[4]/#text[0]",
       "kind": "interface",
       "original": "This course has 9 parts. Each part contains chapters; each chapter contains lessons.",
-      "replacement": "Reading marks track progress; practice and machine transfer checks are separate.",
-      "disposition": "revise",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
@@ -19478,6 +19478,87 @@
       "replacement": "#/lesson/hello",
       "disposition": "retain",
       "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/div[2]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "course-start-context",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/div[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/first-program/1",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/div[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Start: Run your first C program",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/div[2]/button[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Browse parts",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Reading marks track progress; practice and machine transfer checks are separate.",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/aside[4]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C and machine execution",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/aside[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Connect C operations to registers, memory and control flow with actual compiler listings and independent transfer checks.",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/aside[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/course",
+      "field": "cover/div[0]/aside[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore the machine execution path →",
+      "disposition": "add",
+      "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
     {
       "route": "#/course",

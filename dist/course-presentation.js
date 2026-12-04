@@ -18,11 +18,16 @@
     row = document.createElement("section");
   row.className = "course-navigation";
   row.innerHTML =
-    '<div class="course-location"><span id="course-control-slot"></span><p id="course-row-progress" role="status"></p><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><div id="course-contents" hidden></div>';
+    '<div class="course-location"><span id="course-control-slot"></span><button type="button" class="quiet-button" id="course-open-editor" hidden>Open editor</button><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><div id="course-contents" hidden></div>';
   document.querySelector("main").before(row);
   $("course-control-slot").append(button);
   button.innerHTML = "Course contents " + materialSymbol("expand_more");
   button.setAttribute("aria-controls", "course-contents");
+  const editorShortcut = $("course-open-editor");
+  editorShortcut.onclick = () => {
+    $("editor").focus({ preventScroll: true });
+    $("editor").scrollIntoView({ block: "center" });
+  };
   const star = document.querySelector(".github-star");
   star.textContent = "Source";
   document.querySelector(".copyright-notice").append(star);
@@ -312,7 +317,7 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      learningPathHtml()+`<div class="course-part-list">${courseParts.map(p=>`
+      `<p id="course-row-progress" role="status"></p><div class="course-part-list">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
           <div class="outline-part-body"><a class="outline-part-overview" href="${p.href}">Part overview ${materialSymbol('chevron_right')}</a>
@@ -320,7 +325,7 @@
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
             return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
           }).join('')}</div></div>
-        </details>`).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+        </details>`).join('')}</div>` + learningPathHtml() + `<details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
     const partNodes = [...contents.querySelectorAll('.outline-part')];
     courseParts.forEach((part,i)=>{
       const node=partNodes[i];
@@ -650,6 +655,8 @@
     document.querySelector("main .chapter-controls")?.remove();
     resources();
     prediction();
+    const editor = $("editor");
+    editorShortcut.hidden = !(current.topic || current.practice) || !editor || !!editor.closest("[hidden]");
     paging(current);
     for (const label of document.querySelectorAll(".completion-control")) {
       const text = [...label.childNodes].find(

@@ -20,6 +20,10 @@ async function layout(page){
   await expect(page.locator('.course-offline-note')).toContainText('App status');
   await expect(page.locator('.course-offline-note a')).toHaveAttribute('href','#/setup');
   await expect(page.locator('#course-start-link')).toHaveAccessibleDescription('Reading marks track progress; practice and machine transfer checks are separate.');
+  const startLink=page.locator('#course-start-link');
+  await expect(startLink).toBeInViewport();
+  assert.ok(await startLink.evaluate(link=>Boolean(link.compareDocumentPosition(document.querySelector('.machine-path-card a')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  await expect(page.getByRole('button',{name:'Browse parts'})).toBeVisible();
   const companions=[
    ['Systems From Scratch','https://snowch.github.io/computer-systems/'],
    ['C Linux Systems Lab','https://snowch.github.io/c-linux-systems-lab/'],
