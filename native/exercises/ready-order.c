@@ -30,7 +30,7 @@ static bool valid_order(unsigned n, const Graph *graph, const unsigned out[]) {
 
 int main(void) {
     int vertices, edges;
-    Graph graph = {0};
+    Graph graph = {.edge = {{false}}};
     unsigned out[MAX_VERTICES] = {90,91,92,93,94,95};
     if (scanf("%d %d", &vertices, &edges) != 2 ||
         vertices < 0 || vertices > MAX_VERTICES ||

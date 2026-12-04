@@ -1,8 +1,8 @@
 const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const edits=require('./fixtures/g4b-tree-graph-edits.json');
 const tasks=[
- {chapter:'trees-heaps',last:'6',workshop:'6',prerequisite:'5',id:'task-choice',function:'bool choose_task',cases:8,starter:2,answer:2,wrong:['candidate->active &&','true &&']},
- {chapter:'graphs',last:'6',workshop:'6',prerequisite:'4',id:'ready-order',function:'bool ready_order',cases:8,starter:2,answer:0,wrong:['if (ready) { chosen=v; break; }','if (ready) { chosen=v; }']}
+ {chapter:'trees-heaps',last:'6',workshop:'6',prerequisite:'5',id:'task-choice',function:'bool choose_task',cases:8,starter:2,answer:2,starterOutput:'found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1',sampleOutput:'found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1',wrong:['candidate->active &&','true &&']},
+ {chapter:'graphs',last:'6',workshop:'6',prerequisite:'4',id:'ready-order',function:'bool ready_order',cases:8,starter:2,answer:0,starterOutput:'ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1',sampleOutput:'ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1',wrong:['if (ready) { chosen=v; break; }','if (ready) { chosen=v; }']}
 ];
 function learnerEdit(source,task){
  const begin=source.indexOf(task.function),end=source.indexOf('\n}',begin)+3;
@@ -18,6 +18,13 @@ exports.checkTreeGraphTransfer=async function(browser,url){
    if(keyboard){await check.focus();await page.keyboard.press('Enter');}else await check.tap();
    await expect(check).toBeEnabled({timeout:120000});
    await expect(count).toHaveText(expected,{timeout:120000});
+  };
+  // A real manual run must show the literal output without warning clutter.
+  const manual=async expected=>{
+   await page.locator('#run-button').tap();
+   await page.waitForFunction(()=>document.querySelector('#engine-status').textContent==='Run finished',null,{timeout:120000});
+   await expect(page.locator('#output')).toHaveText(expected);
+   await expect(page.locator('#run-diagnostics')).toBeHidden();
   };
   const savedEdits=new Map();
   for(const task of tasks){
@@ -42,9 +49,10 @@ exports.checkTreeGraphTransfer=async function(browser,url){
    await page.locator('#prediction-options input').nth(task.answer).check();await page.locator('#prediction-check').tap();
    await expect(page.locator('#prediction-feedback')).toContainText('Correct.');
    await expect(page.locator('.reference-solution')).not.toHaveAttribute('open','');
+   await manual(task.starterOutput);
    await run(task.starter+'/'+task.cases,task.id==='task-choice');await expect(page.locator('.test-row.fail').first()).toBeVisible();
    await expect(page.locator('#run-diagnostics')).toBeHidden();
-   await editor.fill(edited);await run(task.cases+'/'+task.cases);
+   await editor.fill(edited);await manual(task.sampleOutput);await run(task.cases+'/'+task.cases);
    const header=page.locator('#lesson-status'),testContext=page.locator('#test-context'),pane=page.locator('#tests-pane');
    await expect(header).toHaveText('✓ Current draft output checks passed');
    await expect(header).toHaveAttribute('role','status');await expect(testContext).toHaveAttribute('role','status');
