@@ -71,16 +71,22 @@ function render() {
   // Keep the existing update/offline status slots for older pinned clients,
   // but expose one message under Course status in the current interface.
   $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
-  // The badge reports the verified current offline copy, not connectivity or
-  // merely finding an update. Keep update/action detail in App status.
-  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair?'unavailable':downloaded?'ready':'neutral';
-  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
+  // A verified current, earlier, or staged copy remains usable even if an
+  // inactive update failed. A wanted inactive transfer is resumable, whereas
+  // terminal integrity/storage failure without a usable copy is unavailable.
+  // Explicit cancellation with no usable copy returns to neutral.
+  const offlineBadge=active||checkingCopy||cancelling?'busy':
+    downloaded||otherCourseDownloaded||ready?'ready':
+    requested?'paused':job?.error||unavailable||repair?'unavailable':'neutral';
+  const offlineAvailability=offlineBadge==='busy'?(checkingCopy?'Checking saved files':'Download in progress'):
+    offlineBadge==='ready'?(downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline and ready to use':'Update downloaded and checked; restart to use offline'):
+    offlineBadge==='paused'?'Download paused':offlineBadge==='unavailable'?(repair?'Offline copy needs repair':unavailable?'Offline downloads unavailable':'Offline download unavailable; open App status for recovery'):'Not downloaded for offline use';
   const offlineButton=$('app-status-open');
   if(offlineButton.dataset.offlineBadge && offlineButton.dataset.offlineBadge!==offlineBadge){
     // Announce category changes only; the control name/dialog provide detail.
     // Synchronize even behind the inert modal so closing it never reveals
     // a stale live-region state.
-    const signal={busy:'Working on offline files',paused:'Download paused',ready:'Current offline copy ready',unavailable:'Offline copy unavailable',neutral:'Current offline copy not ready'}[offlineBadge];
+    const signal={busy:'Working on offline files',paused:'Download paused',ready:offlineAvailability,unavailable:'Offline copy unavailable',neutral:'Current offline copy not ready'}[offlineBadge];
     offlineAnnouncement.textContent='App status: '+signal;
   }
   offlineButton.dataset.offlineBadge=offlineBadge;

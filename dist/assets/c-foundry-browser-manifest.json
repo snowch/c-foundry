@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1511051,
-  "sha256": "04bd094889fc9b1d60a97b391e6263b377572728799bb7dda5e481312c45e193",
+  "bytes": 1511211,
+  "sha256": "6d6fd52b3b9cb12c7fd61af5d59153fc15e1e0e2615bf9685a7bd9f7e6a9ab58",
   "files": [
     {
       "path": "LICENSE",
@@ -686,8 +686,8 @@
     },
     {
       "path": "docs/offline-update-design.md",
-      "bytes": 8862,
-      "sha256": "445e60d2a2cd8fdcf23374841ca77f754d589e3abfe8d83ba0a12b2db30c3d82"
+      "bytes": 9415,
+      "sha256": "bf731be562aadae347a23d93eba9067f8c19c493553962d36faa2f42a61eadcf"
     },
     {
       "path": "docs/review.md",
