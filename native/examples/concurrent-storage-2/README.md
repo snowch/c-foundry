@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 43.2 A bounded work queue
+## 44.2 A bounded work queue
 
 A queue owns its copied slots, not every object a caller might refer to. Separate the caller's value, the admitted value, and a rejection status.
 

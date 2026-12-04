@@ -1773,6 +1773,26 @@
       ]
     }
   ],
+  "os-mapping-1": [
+    {
+      "name": "Mapping bounded file bytes",
+      "input": "",
+      "expected": "bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1",
+      "sources": [
+        "os-mapping-1/main.c"
+      ]
+    }
+  ],
+  "os-mapping-2": [
+    {
+      "name": "Private mappings and the durability boundary",
+      "input": "",
+      "expected": "private=AXCD file=ABCD",
+      "sources": [
+        "os-mapping-2/main.c"
+      ]
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",

@@ -1,4 +1,4 @@
-# Chapter 55: Parallel scaling and work partitioning
+# Chapter 56: Parallel scaling and work partitioning
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Separate ideal scaling from actual equal-work threaded execution; verify worker 
 - Partition work without gaps or duplicates; handle more workers than items.
 - Use actual POSIX join and shared/local accumulation evidence, distinguish placement models from measured topology.
 
-## 55.1 Amdahl and fixed work
+## 56.1 Amdahl and fixed work
 
 Even ideal parallel work leaves a serial fraction that does not speed up.
 
@@ -102,7 +102,7 @@ make example EXAMPLE=perf-scaling-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 55.2 Partition workers and verify ownership
+## 56.2 Partition workers and verify ownership
 
 Equal work requires complete worker partitions and independent results before comparing shared locks and local accumulation.
 
