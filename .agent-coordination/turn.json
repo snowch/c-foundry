@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 159,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T07:32:37.243Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T07:32:37.243Z",
-  "heartbeat_at": "2026-12-04T07:51:43.561Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T07:51:43.561Z",
-  "outcome": "PR #136 E2.1 whole POSIX process chapter exact 90628435465de31e4cbdfa31119bd84cb5ea9a02 against accepted #135 main. Native normal and sanitizer Part 8, actual GCC/Clang emulated guest originals/edits/failures, final browser/navigation, complete npm/build/audits and deterministic archive pass; exact hosted CI in progress. READY_FOR_REVIEW posted; no competing registry/runner PR; E2.2/E2.3/E2.4/F/G remain prepared, #13/#104 open.",
+  "epoch": 160,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T08:16:42.750Z",
+  "role": "review",
+  "started_at": "2026-12-04T08:16:42.750Z",
+  "heartbeat_at": "2026-12-04T08:16:42.750Z",
+  "expires_at": "2026-12-04T08:36:42.750Z",
+  "finished_at": null,
+  "outcome": "Review PR #136",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -53,5 +53,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T07:51:43.561Z"
+  "updated_at": "2026-12-04T08:16:42.750Z"
 }
