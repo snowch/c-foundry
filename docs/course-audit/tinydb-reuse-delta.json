@@ -2805,185 +2805,9 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 10",
-      "original": null,
-      "replacement": "from project_object_reuse import ENV, compile_project",
-      "disposition": "add",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 11",
-      "original": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
-      "replacement": null,
-      "disposition": "remove",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 12",
-      "original": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
-      "replacement": null,
-      "disposition": "remove",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 13",
-      "original": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
-      "replacement": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 14",
-      "original": "record = {",
-      "replacement": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 15",
-      "original": "\"schema\": 1, \"project\": project, \"reference\": reference,",
-      "replacement": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 16",
-      "original": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
-      "replacement": "record = {",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 17",
-      "original": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
-      "replacement": "\"schema\": 1, \"project\": project, \"reference\": reference,",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 18",
-      "original": "\"test_exit\": None,",
-      "replacement": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 19",
-      "original": "}",
-      "replacement": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 20",
-      "original": "try:",
-      "replacement": "\"test_exit\": None,",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 21",
-      "original": "# Record exact selected translation-unit bytes only for explicit",
-      "replacement": "}",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 22",
-      "original": "# profiling. These are reuse candidates, not a dependency/cache key.",
-      "replacement": "try:",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 23",
-      "original": "if destination:",
-      "replacement": "# Record exact selected translation-unit bytes only for explicit",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 24",
-      "original": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
-      "replacement": "# profiling. These are reuse candidates, not a dependency/cache key.",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 25",
-      "original": "for name, source in zip(inputs, source_paths)}",
-      "replacement": "if destination:",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 26",
-      "original": "# Conservative project header inventory, not a resolved compiler",
-      "replacement": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 27",
-      "original": "# dependency graph (system headers/conditional includes not inferred).",
-      "replacement": "for name, source in zip(inputs, source_paths)}",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 28",
-      "original": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
-      "replacement": "# Conservative project header inventory, not a resolved compiler",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 29",
-      "original": "for header in sorted(project_folder.rglob(\"*.h\"))}",
-      "replacement": "# dependency graph (system headers/conditional includes not inferred).",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 30",
-      "original": "started = time.monotonic_ns()",
-      "replacement": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 31",
-      "original": "try:",
-      "replacement": "for header in sorted(project_folder.rglob(\"*.h\"))}",
-      "disposition": "revise",
-      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
-    },
-    {
-      "source": "tools/project_profile.py",
       "field": "line 32",
       "original": "compiled = subprocess.run(command, check=True)",
-      "replacement": "started = time.monotonic_ns()",
+      "replacement": "if destination and os.environ.get(\"FOUNDRY_RESTORED_OBJECT_DIR\"):",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -2991,7 +2815,7 @@
       "source": "tools/project_profile.py",
       "field": "line 33",
       "original": "record[\"compile_exit\"] = compiled.returncode",
-      "replacement": "try:",
+      "replacement": "# Existing uncached scratch fixtures copy just this helper.",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -2999,7 +2823,7 @@
       "source": "tools/project_profile.py",
       "field": "line 34",
       "original": "except subprocess.CalledProcessError as error:",
-      "replacement": "if destination and os.environ.get(ENV):",
+      "replacement": "# Resolve the optional dependency only for the explicit pilot.",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3007,7 +2831,7 @@
       "source": "tools/project_profile.py",
       "field": "line 35",
       "original": "record[\"compile_exit\"] = error.returncode",
-      "replacement": "record[\"object_reuse\"] = {}",
+      "replacement": "from project_object_reuse import compile_project",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3015,7 +2839,7 @@
       "source": "tools/project_profile.py",
       "field": "line 36",
       "original": "raise",
-      "replacement": "compiled = compile_project(command, binary, project=project, reference=reference,",
+      "replacement": "record[\"object_reuse\"] = {}",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3023,7 +2847,7 @@
       "source": "tools/project_profile.py",
       "field": "line 37",
       "original": "finally:",
-      "replacement": "sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,",
+      "replacement": "compiled = compile_project(command, binary, project=project, reference=reference,",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3031,7 +2855,7 @@
       "source": "tools/project_profile.py",
       "field": "line 38",
       "original": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
-      "replacement": "source_paths=source_paths, evidence=record[\"object_reuse\"])",
+      "replacement": "sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3039,7 +2863,7 @@
       "source": "tools/project_profile.py",
       "field": "line 39",
       "original": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
-      "replacement": "else:",
+      "replacement": "source_paths=source_paths, evidence=record[\"object_reuse\"])",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3047,7 +2871,7 @@
       "source": "tools/project_profile.py",
       "field": "line 40",
       "original": "started = time.monotonic_ns()",
-      "replacement": "compiled = subprocess.run(command, check=True)",
+      "replacement": "else:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3055,7 +2879,7 @@
       "source": "tools/project_profile.py",
       "field": "line 41",
       "original": "try:",
-      "replacement": "record[\"compile_exit\"] = compiled.returncode",
+      "replacement": "compiled = subprocess.run(command, check=True)",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3063,7 +2887,7 @@
       "source": "tools/project_profile.py",
       "field": "line 42",
       "original": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
-      "replacement": "except subprocess.CalledProcessError as error:",
+      "replacement": "record[\"compile_exit\"] = compiled.returncode",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3071,7 +2895,7 @@
       "source": "tools/project_profile.py",
       "field": "line 43",
       "original": "record[\"test_exit\"] = result.returncode",
-      "replacement": "record[\"compile_exit\"] = error.returncode",
+      "replacement": "except subprocess.CalledProcessError as error:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3079,6 +2903,14 @@
       "source": "tools/project_profile.py",
       "field": "line 44",
       "original": "return result",
+      "replacement": "record[\"compile_exit\"] = error.returncode",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 45",
+      "original": "finally:",
       "replacement": "raise",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
@@ -3087,7 +2919,7 @@
       "source": "tools/project_profile.py",
       "field": "line 46",
       "original": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
-      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "finally:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3095,7 +2927,7 @@
       "source": "tools/project_profile.py",
       "field": "line 47",
       "original": "finally:",
-      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
+      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3103,7 +2935,7 @@
       "source": "tools/project_profile.py",
       "field": "line 48",
       "original": "if destination:",
-      "replacement": "started = time.monotonic_ns()",
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3111,7 +2943,7 @@
       "source": "tools/project_profile.py",
       "field": "line 49",
       "original": "# The CI caller chooses a unique /tmp path outside the learner's",
-      "replacement": "try:",
+      "replacement": "started = time.monotonic_ns()",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3119,7 +2951,7 @@
       "source": "tools/project_profile.py",
       "field": "line 50",
       "original": "# work archive. Local opt-in can supply another absolute path.",
-      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "replacement": "try:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3127,7 +2959,7 @@
       "source": "tools/project_profile.py",
       "field": "line 51",
       "original": "path = Path(destination)",
-      "replacement": "record[\"test_exit\"] = result.returncode",
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3135,7 +2967,7 @@
       "source": "tools/project_profile.py",
       "field": "line 52",
       "original": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
-      "replacement": "return result",
+      "replacement": "record[\"test_exit\"] = result.returncode",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3143,7 +2975,7 @@
       "source": "tools/project_profile.py",
       "field": "line 53",
       "original": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
-      "replacement": "finally:",
+      "replacement": "return result",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3151,7 +2983,7 @@
       "source": "tools/project_profile.py",
       "field": "line 54",
       "original": "with path.open(\"a\", encoding=\"utf-8\") as output:",
-      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "finally:",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3159,7 +2991,7 @@
       "source": "tools/project_profile.py",
       "field": "line 55",
       "original": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
-      "replacement": "finally:",
+      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
       "disposition": "revise",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3167,7 +2999,7 @@
       "source": "tools/project_profile.py",
       "field": "line 56",
       "original": null,
-      "replacement": "if destination:",
+      "replacement": "finally:",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3175,7 +3007,7 @@
       "source": "tools/project_profile.py",
       "field": "line 57",
       "original": null,
-      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "replacement": "if destination:",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3183,7 +3015,7 @@
       "source": "tools/project_profile.py",
       "field": "line 58",
       "original": null,
-      "replacement": "# work archive. Local opt-in can supply another absolute path.",
+      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3191,7 +3023,7 @@
       "source": "tools/project_profile.py",
       "field": "line 59",
       "original": null,
-      "replacement": "path = Path(destination)",
+      "replacement": "# work archive. Local opt-in can supply another absolute path.",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3199,7 +3031,7 @@
       "source": "tools/project_profile.py",
       "field": "line 60",
       "original": null,
-      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "replacement": "path = Path(destination)",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3207,7 +3039,7 @@
       "source": "tools/project_profile.py",
       "field": "line 61",
       "original": null,
-      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
@@ -3215,13 +3047,21 @@
       "source": "tools/project_profile.py",
       "field": "line 62",
       "original": null,
-      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
       "disposition": "add",
       "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 63",
+      "original": null,
+      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 64",
       "original": null,
       "replacement": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
       "disposition": "add",

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1493824,
-  "sha256": "c1ada1e072108694557d52002214d13f3d004dcb76c4610ec2a21c75c9971849",
+  "bytes": 1493918,
+  "sha256": "c05c0b5331e6560c539a8f3dfc535904dd04f07d7ef0e1e79e7ac5caeec98dc1",
   "files": [
     {
       "path": "LICENSE",
@@ -616,8 +616,8 @@
     },
     {
       "path": "docs/ci-restored-object-pilot.md",
-      "bytes": 4148,
-      "sha256": "c6b41cd89f19ee9926fd4049d03aaaebab1d558f58a9be5178be383359a083f4"
+      "bytes": 4279,
+      "sha256": "70afcb1754c0576357c23508df48f12fb77526e2ca0c010c5c5df1f63babc5b5"
     },
     {
       "path": "docs/clarity-review-2026-11-27.json",
@@ -5606,8 +5606,8 @@
     },
     {
       "path": "tools/project_profile.py",
-      "bytes": 3299,
-      "sha256": "5e5a33aa8d4b7a044661ad6004c2469702f62892e50fea65faa6113dd9732803"
+      "bytes": 3490,
+      "sha256": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee"
     },
     {
       "path": "tools/report_course_audit.cjs",

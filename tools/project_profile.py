@@ -7,8 +7,6 @@ import subprocess
 import tempfile
 import time
 
-from project_object_reuse import ENV, compile_project
-
 
 def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):
     """Keep the original compile/link and fresh scratch test invocations."""
@@ -31,7 +29,10 @@ def execute_project(command, binary, *, project, reference, compiler, inputs, so
                                                for header in sorted(project_folder.rglob("*.h"))}
         started = time.monotonic_ns()
         try:
-            if destination and os.environ.get(ENV):
+            if destination and os.environ.get("FOUNDRY_RESTORED_OBJECT_DIR"):
+                # Existing uncached scratch fixtures copy just this helper.
+                # Resolve the optional dependency only for the explicit pilot.
+                from project_object_reuse import compile_project
                 record["object_reuse"] = {}
                 compiled = compile_project(command, binary, project=project, reference=reference,
                     sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,

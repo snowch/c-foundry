@@ -13,7 +13,9 @@ restored-phase opt-in variable. No cache is read from or written into the
 learner work archive. The root, scope and profile are private to the current
 trusted CI guest. No files or outcomes are retained between guests or phases.
 Without both the explicit opt-in and profiling destination, the original
-monolithic compiler invocation stays unchanged. The retired experimental
+monolithic compiler invocation stays unchanged. The optional module is
+imported only on that opt-in path, so existing uncached minimal scratch
+fixtures need no additional module. The retired experimental
 object-directory variable remains ignored.
 
 Only the current Linux GCC student project invocation with the exact strict
