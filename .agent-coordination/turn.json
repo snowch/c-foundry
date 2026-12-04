@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 157,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T07:06:25.424Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T07:06:25.424Z",
-  "heartbeat_at": "2026-12-04T07:06:59.821Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T07:06:59.821Z",
-  "outcome": "PR #135 exact 911329aa727db831806fab5d53ef0a601b2dca3c all 16 required CI success. Actual verified artifact SHA matches upload; all 30 hit lineages including raw input hash match earlier admitted miss, 24 physical compiles, 9 fresh links/tests, no reuse in 48 cumulative records. Restored 305.969s vs E1 525.709s, runner variability substantial; 16.4% rough relative reduction; reviewer decision pending. No self-approval/merge or competing changes.",
+  "epoch": 158,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T07:20:00.932Z",
+  "role": "review",
+  "started_at": "2026-12-04T07:20:00.932Z",
+  "heartbeat_at": "2026-12-04T07:20:00.932Z",
+  "expires_at": "2026-12-04T07:40:00.932Z",
+  "finished_at": null,
+  "outcome": "Review PR #135 final hosted evidence",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -46,5 +46,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T07:06:59.821Z"
+  "updated_at": "2026-12-04T07:20:00.932Z"
 }
