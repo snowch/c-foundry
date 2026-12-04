@@ -101,5 +101,6 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goForward();await expect(page).toHaveURL(new RegExp('#/chapter/'+c.id+'$'));await button.click();await expect(chapter).toHaveAttribute('open','');
   await page.goto(url+'#/lab/2');await button.click();await expect(part2).toHaveAttribute('open','');
   assert.deepEqual(errors,[]);await context.close();console.log('PASS actual cross-tab reading/practice marks preserve browse, disclosure and keyboard focus; responsive controls, independent counts and offline draft');
+  await require('./header-status-browser.cjs').runHeaderStatus(browser,url,server);
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

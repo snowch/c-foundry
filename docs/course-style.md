@@ -19,3 +19,35 @@ Verify the homepage and first, middle, final, multi-file and Linux lessons; all 
 The Foundry uses the [part and chapter overview](lab-series.md): numbered part cards, grouped chapter/lesson lists, scoped progress and stable reading links.
 
 The header contains Code runner, App status and Theme. The lesson editor remains the primary interface. Command workspace and Browser Linux remain available through Independent workspaces in the Course contents outline and through quiet footer links. Course overview uses the part overview routes, rather than a second header control. This changes navigation placement only; all existing URLs and saved workspace files remain valid.
+
+## Compact global tool status indicators
+
+Use the Pico Embedded Systems Lab Offline control as the shared reference. The
+existing 24 px icon carries a 15 px circular badge at its lower right (right
+−5 px, bottom −3 px, 2 px header-surface border, 11 px glyph); the tool name
+stays on a single line. Reuse `statusVisual` in `dist/header-controls.mjs` and
+`dist/app-status.css`. Green tick (#176b5b) means available; blue activity
+(#175cd3) means initialization or real work; grey dash (#52616b) means not
+initialized/verified; red exclamation (#b42318) means genuinely unavailable or
+failed; amber pause (#946200) is reserved for an actual paused operation such
+as a pending offline transfer. Each has a white shape, not color alone. Stop
+spinner motion for reduced-motion preferences and retain recognizable
+forced-colors glyphs.
+
+The Code runner badge reports the inline compiler's availability, not learner
+program success or Browser Linux readiness. Normal completion and compile
+diagnostics leave the warm compiler ready; freeing memory, cancellation and
+idle release terminate it and return to not initialized. Linux guest start,
+stop and recovery remain beside its own terminal. App status reports actual
+verified current offline files, not network availability or discovery of an
+update. Keep exact state, update actions and recovery instructions in the
+existing dialogs, code/output panes and terminal, not a persistent second
+header line. No new global controls, legend or separate badge tab stop.
+
+The existing control's accessible name includes its current availability, its
+dialog provides exact details for keyboard/touch, and polite announcements
+report meaningful changes without repeating every stage. Preserve tool hit
+areas and stable dimensions across status changes. Verify 320/360/390 px,
+portrait tablet and desktop in light/dark; confirm 200% zoom/reduced motion,
+keyboard focus and touch, real transitions and local output/diagnostics;
+avoid clipping, overflow and font shrinkage.

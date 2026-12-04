@@ -4,11 +4,26 @@
  let minutes=30,ack=false;try{const value=Number(localStorage.getItem(key));if(choices.includes(value))minutes=value;ack=localStorage.getItem(introKey)==='1';}catch{}
  let worker,pending,expiry,lastUsed=0,boots=0,phase='Stopped',origin;
  const button=document.querySelector('#code-runner-open'),summary=document.querySelector('#runner-summary');
+ const availability=document.createElement('p');availability.className='lab-header-announcement';availability.setAttribute('role','status');document.body.append(availability);
  const dialog=document.createElement('dialog');dialog.id='code-runner-dialog';dialog.setAttribute('aria-labelledby','runner-title');
  dialog.innerHTML=`<div class="status-heading"><h2 id="runner-title">Code runner</h2><button type="button" data-close>Close</button></div><p data-state role="status">Stopped</p><p>The inline C compiler and C workspace use this device’s CPU and memory. Keeping the compiler ready makes later runs faster. Stopping it keeps your code, results and saved workspace files.</p><label for="runner-idle">Stop after this long without a run</label><select id="runner-idle">${choices.map(n=>`<option value="${n}">${n} minutes</option>`).join('')}</select><p class="supporting">Browser Linux has separate controls. Its guest files must be exported before stopping or reloading it.</p><details><summary>Resource measurements</summary><p>Browsers do not expose a reliable per-runner CPU percentage or total memory measurement. A ready compiler keeps memory allocated; CPU use rises while compiling and running.</p></details><div class="status-actions"><button class="primary" type="button" data-start>Start runner</button><button type="button" data-stop hidden>Free memory</button></div>`;document.body.append(dialog);
  const intro=document.createElement('dialog');intro.id='runner-intro';intro.setAttribute('aria-labelledby','runner-intro-title');intro.innerHTML='<h2 id="runner-intro-title">Code runs on your device</h2><p>The C compiler and your program use this device’s CPU and memory. The runner stays ready between lessons and the C workspace to avoid loading the compiler again.</p><p data-time></p><p>Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code, results and saved workspace files are kept.</p><button class="primary" type="button" data-back>Continue run</button><button type="button" data-settings>Runner settings</button>';document.body.append(intro);
  const recovery=mountRuntimeRecovery({save:()=>window.cFoundryReadingState.save(),beforeOpen(){const focus=intro.open?origin:dialog.open?button:document.activeElement;if(intro.open)intro.close('cancel');if(dialog.open)dialog.close();return focus;},runLabel:'Run code'});
- function state(value){phase=value;summary.textContent=value;dialog.querySelector('[data-state]').textContent=value;dialog.querySelector('[data-start]').hidden=!!worker;dialog.querySelector('[data-stop]').hidden=!worker;}
+ function state(value){
+  phase=value;summary.textContent=value;
+  // The worker, not the program's exit code, determines global availability.
+  // Free memory, cancellation and idle release terminate this worker.
+  const status=value==='Ready'?'ready':value==='Could not start'?'unavailable':worker?'busy':'neutral';
+  const label={ready:'ready',unavailable:'unavailable',busy:'busy',neutral:'not initialised'}[status];
+  if(button.dataset.runnerStatus!==status){
+   button.dataset.runnerStatus=status;
+   button.setAttribute('aria-label','Code runner: '+label);
+   // The native modal makes the outside live region inert while open;
+   // keep its text synchronized so it cannot report a stale state on close.
+   availability.textContent='Code runner: '+label;
+  }
+  dialog.querySelector('[data-state]').textContent=value;dialog.querySelector('[data-start]').hidden=!!worker;dialog.querySelector('[data-stop]').hidden=!worker;
+ }
  function touch(){lastUsed=Date.now();clearTimeout(expiry);if(worker&&!pending)expiry=setTimeout(checkIdle,minutes*60000);}
  function checkIdle(){if(worker&&!pending&&Date.now()-lastUsed>=minutes*60000)stop('Stopped after inactivity');else if(worker&&!pending)expiry=setTimeout(checkIdle,Math.max(10,minutes*60000-(Date.now()-lastUsed)));}
  function stop(message='Stopped'){
