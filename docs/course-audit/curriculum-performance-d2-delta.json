@@ -1,0 +1,6152 @@
+{
+  "baseline": "ef751929307c1491907f71ab1cd139901e851aca",
+  "scope": "Three new Performance D2 chapters and exact current order/ordinal changes to existing chapters; D1 and historical reorder retained.",
+  "items": [
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.explanation",
+      "original": [
+        "Each independently initialized run starts a producer and consumer.",
+        "The producer copies eight IDs, closes twice, and returns.",
+        "The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output.",
+        "Only then does it destroy synchronization objects.",
+        "The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1.",
+        "This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules.",
+        "Read the optional ThreadSanitizer note for detector scope and limitations.",
+        "Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure.",
+        "The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown.",
+        "A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner.",
+        "No owner should release an already transferred object.",
+        "That policy and asynchronous cancellation are not implemented here.",
+        "In the owner-log experiment, main joins both producers, closes the queue, then joins the owner before reading its table, replies or stream, checking I/O and destroying the queue.",
+        "Thread safety is not async-signal safety: do not run this formatting/logging sequence or mutex operations in an asynchronous signal handler.",
+        "A stream log is not a transaction log or a durable commit; transaction isolation needs a separate application protocol (introduced in Chapter 50, transaction ownership)."
+      ],
+      "replacement": [
+        "Each independently initialized run starts a producer and consumer.",
+        "The producer copies eight IDs, closes twice, and returns.",
+        "The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output.",
+        "Only then does it destroy synchronization objects.",
+        "The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1.",
+        "This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules.",
+        "Read the optional ThreadSanitizer note for detector scope and limitations.",
+        "Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure.",
+        "The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown.",
+        "A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner.",
+        "No owner should release an already transferred object.",
+        "That policy and asynchronous cancellation are not implemented here.",
+        "In the owner-log experiment, main joins both producers, closes the queue, then joins the owner before reading its table, replies or stream, checking I/O and destroying the queue.",
+        "Thread safety is not async-signal safety: do not run this formatting/logging sequence or mutex operations in an asynchronous signal handler.",
+        "A stream log is not a transaction log or a durable commit; transaction isolation needs a separate application protocol (introduced in Chapter 53, transaction ownership)."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [
+        "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object.",
+        "Its first statement also reads the live value 10 at version 1.",
+        "Another logical session commits 20 at version 2; a second independent statement reads that new committed value.",
+        "The private saved copy remains 10 at version 1, so two reads from it agree.",
+        "Print both value and version; a commit can keep the same numeric value while changing the version.",
+        "This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.",
+        "The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit.",
+        "A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it.",
+        "The following fixed histories are reasoning models, not an implementation of SQL isolation levels.",
+        "Revisit the Chapter 22 table API workshop for the independent full-row oracle.",
+        "A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 51.2; a consistency invariant is a required property of the committed state.",
+        "A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions)."
+      ],
+      "replacement": [
+        "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object.",
+        "Its first statement also reads the live value 10 at version 1.",
+        "Another logical session commits 20 at version 2; a second independent statement reads that new committed value.",
+        "The private saved copy remains 10 at version 1, so two reads from it agree.",
+        "Print both value and version; a commit can keep the same numeric value while changing the version.",
+        "This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.",
+        "The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit.",
+        "A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it.",
+        "The following fixed histories are reasoning models, not an implementation of SQL isolation levels.",
+        "Revisit the Chapter 22 table API workshop for the independent full-row oracle.",
+        "A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 54.2; a consistency invariant is a required property of the committed state.",
+        "A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions)."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Use the five fixed anomaly/conflict histories in 51.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=11 for the existing actual fixtures."
+      ],
+      "replacement": [
+        "Use the five fixed anomaly/conflict histories in 54.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=11 for the existing actual fixtures."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 52Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 55Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Use the five fixed anomaly/conflict histories in 51.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=11 for the existing actual fixtures."
+      ],
+      "replacement": [
+        "Use the five fixed anomaly/conflict histories in 54.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=11 for the existing actual fixtures."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 54 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 54Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 57Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 53 · Practice"
+      ],
+      "replacement": [
+        "Chapter 56 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "native/checkpoint-checks/README.md",
+      "field": "line10",
+      "original": [
+        "The replay driver calls the actual typed Chapter 53.1 function with independent"
+      ],
+      "replacement": [
+        "The replay driver calls the actual typed Chapter 56.1 function with independent"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "native/checkpoint-checks/README.md",
+      "field": "line18",
+      "original": [
+        "The second driver links the actual Chapter 53.2 program with **test-only**"
+      ],
+      "replacement": [
+        "The second driver links the actual Chapter 56.2 program with **test-only**"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/lab.py",
+      "field": "line99",
+      "original": [
+        "    print('make check-examples        Compile and run all 249 authored programs')"
+      ],
+      "replacement": [
+        "    print('make check-examples        Compile and run all 255 authored programs')"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 51Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 54Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 53 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "native/admission-checks/README.md",
+      "field": "line25",
+      "original": [
+        "Compile the actual Chapter 50.3 admission and queue source separately from the"
+      ],
+      "replacement": [
+        "Compile the actual Chapter 53.3 admission and queue source separately from the"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Explain event ratios and sampling."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Counters and profiling evidence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/part11.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Distinguish event ratios and sampling attribution from logical work and time.",
+        "Use only actual supported counters on a native host."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/part11.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Specify counter denominators and unavailable states."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/part11.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Summarize illustrative sampled stacks and distinguish inclusive versus leaf attribution."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters",
+      "source": "dist/part11.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Record capability/error evidence without fabricated samples."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Report IPC zero"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Report unavailable and retain the verified logical result"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Use the modeled cycle count as a physical event"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line11",
+      "original": [],
+      "replacement": [
+        "illustrative IPC=%d value=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line13",
+      "original": [],
+      "replacement": [
+        "events per unit=%d value=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line15",
+      "original": [],
+      "replacement": [
+        "zero denominator=%d retained=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Synthetic count and denominator, not hardware events"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Quantity"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Numerator"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Denominator"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.3",
+      "original": [],
+      "replacement": [
+        "Result"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "IPC"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "120 instructions"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "60 cycles"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.3",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "Event rate"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "45 events"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "3 time units"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.3",
+      "original": [],
+      "replacement": [
+        "15"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "IPC invalid"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "120 instructions"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "0 cycles"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.3",
+      "original": [],
+      "replacement": [
+        "Unavailable"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "illustrative IPC=1 value=2.00\nevents per unit=1 value=15.00\nzero denominator=0 retained=15.00"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Instructions per cycle (IPC) divides retired instruction events by cycle events from the same observation.",
+        "Events per interval divide an event count by a stated duration.",
+        "The following C fixture uses illustrative counts, not a physical counter or a clock.",
+        "A zero denominator makes the ratio unavailable.",
+        "Keep the previous output on rejection so zero is not mistaken for a measured ratio.",
+        "First verify the equivalent C reduction; counters are meaningful only for a correct, identified workload."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.extension",
+      "original": [],
+      "replacement": [
+        "On an actual native Linux host, run python3 tools/check_performance_d2.py --compiler gcc --counters for the optional perf capability probe.",
+        "Record the tool version, events and actual permissions/errors.",
+        "Do not change system permissions or use Browser Linux emulator events as physical measurements."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "An event total is not a rate.",
+        "Before interpreting counters, name the numerator, denominator and observed interval."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "IPC alone does not determine elapsed time, completed useful work or latency.",
+        "Counters may be unavailable, multiplexed across events, or scoped to a different process; never substitute invented values."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict each ratio and the retained value on rejection."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "If the underlying event counter is unavailable, which result is defensible?"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change the first 120 to 150.",
+        "Predict IPC 2.50, unchanged rate and retained value; run and restore."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "120 / 60 is 2; 45 / 3 is 15 events per stated unit.",
+        "Zero cycles cannot yield a meaningful IPC and the earlier 15 remains unchanged."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "A missing or unsupported counter is not an observation of zero."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "A missing or unsupported counter is not an observation of zero."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "A missing or unsupported counter is not an observation of zero."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "Check the denominator before evaluating the ratio; unavailable is not zero."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Can division by a zero event denominator establish a rate?"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Sample attribution and call stacks"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Exactly six function invocations"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Six synthetic stacks contain the root"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Exactly six elapsed clock cycles"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line21",
+      "original": [],
+      "replacement": [
+        "synthetic leaves scan=%u parse=%u plan=%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line23",
+      "original": [],
+      "replacement": [
+        "root inclusive=%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line26",
+      "original": [],
+      "replacement": [
+        "invalid=%d retained=%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Illustrative stack samples (not collected from a process)"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Sample"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Root"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Leaf"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "scan"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "parse"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "3"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "scan"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "4"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "plan"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.4.0",
+      "original": [],
+      "replacement": [
+        "5"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.4.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.4.2",
+      "original": [],
+      "replacement": [
+        "scan"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.5.0",
+      "original": [],
+      "replacement": [
+        "6"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.5.1",
+      "original": [],
+      "replacement": [
+        "query"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.5.2",
+      "original": [],
+      "replacement": [
+        "parse"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "synthetic leaves scan=3 parse=2 plan=1\nroot inclusive=6\ninvalid=0 retained=6"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Imagine six synthetic stack samples taken while a query is active.",
+        "In this fixed fixture each stack has the query root and one leaf: scan, parse or plan.",
+        "A leaf count attributes the sample to its last frame; an inclusive count also credits the root.",
+        "Several samples can cover one call, and a short call may not appear.",
+        "The code summarizes only these explicit synthetic stacks."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Sampling a call stack attributes observations, not an exact count of calls or time in each function."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Sampling can perturb execution; sampling frequency, attribution, stack availability and lost samples matter.",
+        "A synthetic stack table is not a profiler capture, flame chart or exact elapsed distribution."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict leaf and inclusive counts, including the invalid record result."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "What does root inclusive=6 mean here?"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change only PLAN in the samples initializer to SCAN.",
+        "Predict scan=4, parse=2, plan=0 and inclusive=6, then run."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The six samples contain three scan leaves, two parse leaves and one plan leaf.",
+        "All six include the query root.",
+        "The invalid leaf cannot index the counts and rejects without publishing a partial count."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "The fixture contains stacks, not call or time records."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The fixture contains stacks, not call or time records."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The fixture contains stacks, not call or time records."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Check exact rational and sample counts, rejection retention and actual support status."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Never infer physical timing from the browser or illustrative records."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "perf-counters-2"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Explain one count ratio and one sampled profile without confusing either with measured latency."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run both portable fixtures, predict changed input and invalid results."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "On supported native Linux optionally run the counter capability probe; record tool/event/permission status."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "PreviousSample attribution and call stacks"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 50Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Sample attribution and call stacks"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Explain event ratios and sampling"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.14",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [],
+      "replacement": [
+        "Check exact rational and sample counts, rejection retention and actual support status."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "Never infer physical timing from the browser or illustrative records."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run both portable fixtures, predict changed input and invalid results."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "On supported native Linux optionally run the counter capability probe; record tool/event/permission status."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.16.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Explain one count ratio and one sampled profile without confusing either with measured latency."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Sample attribution and call stacks.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Interpret logical work and resource bounds."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Arithmetic intensity and resource bounds"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/part11.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Use explicitly stated operation and payload-byte models to interpret resource limits and connect later TinyDB scans."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/part11.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Compute intensity and a modeled Roofline bound."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/part11.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Separate logical payload from actual traffic and instructions."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity",
+      "source": "dist/part11.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Distinguish different workloads from equivalent benchmark candidates."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "max(peak, bandwidth × intensity)"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "min(peak, bandwidth × intensity)"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "peak + bandwidth"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line14",
+      "original": [],
+      "replacement": [
+        "synthetic low=%d intensity=%.2f bound=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line16",
+      "original": [],
+      "replacement": [
+        "synthetic high=%d intensity=%.2f bound=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line18",
+      "original": [],
+      "replacement": [
+        "zero bytes=%d retained=%.2f/%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Synthetic Roofline inputs and bounds"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Operations"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Bytes"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Intensity"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.3",
+      "original": [],
+      "replacement": [
+        "Memory bound"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.4",
+      "original": [],
+      "replacement": [
+        "Final bound"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "16"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "64"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "1/4"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.3",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.4",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "32"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "64"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "1/2"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.3",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.4",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "128"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "64"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.3",
+      "original": [],
+      "replacement": [
+        "8"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.4",
+      "original": [],
+      "replacement": [
+        "8"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "synthetic low=1 intensity=0.25 bound=1.00\nsynthetic high=1 intensity=2.00 bound=8.00\nzero bytes=0 retained=2.00/8.00"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "For a modeled peak of eight operations per time unit and bandwidth of four bytes per time unit, the Roofline upper bound is min(peak, bandwidth × operations/bytes).",
+        "These fixed values are synthetic, not advertised hardware capacities.",
+        "A zero byte denominator makes this particular intensity model unavailable; do not divide by it.",
+        "The model neither predicts actual cache traffic nor a measured speed."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "Arithmetic intensity describes the amount of modeled work relative to a stated byte count."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not use max of the two bounds, or equate a logical byte count with actual hardware traffic.",
+        "A different operation definition changes intensity; always state it.",
+        "A zero-byte case is not infinite measured performance."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict both intensity values and bounds."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Which expression gives this modeled upper bound?"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change only roof(16,64...) to roof(32,64...).",
+        "Predict intensity 0.50 and bound 2.00."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "16/64=0.25 operations per byte; four bytes/unit times 0.25 is one operation/unit. 128/64=2, so the memory bound is eight and the compute bound is eight.",
+        "The minimum is the modeled upper bound."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "Both capacity constraints must hold at the same time."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Both capacity constraints must hold at the same time."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Both capacity constraints must hold at the same time."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Logical operations and payload bytes"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Measured cache line traffic"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "The stated logical input/output payload model"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "The exact host memory bandwidth"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line18",
+      "original": [],
+      "replacement": [
+        "low sum=%\" PRIu32 \" ops=%zu model bytes=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line19",
+      "original": [],
+      "replacement": [
+        "high sum=%\" PRIu32 \" ops=%zu model bytes=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "low sum=24 ops=8 model bytes=32\nhigh sum=80 ops=16 model bytes=32"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "The two defined C expressions do different work and have different results.",
+        "For each four-octet uint32_t input and output, count eight logical payload bytes (one input and one output).",
+        "Count a multiply and addition as two operations for the first expression, four for the second.",
+        "These are source-level counts, not executed instructions, cache line transfers, or a fair speed comparison between different results.",
+        "Revisit the verified locality traversal; the later richer query scans should count actual payload and useful results before optional hardware evidence."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Count logical operations and requested bytes explicitly before asking a profiler about physical traffic."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "A uint32_t has 32 value bits when supplied; this byte model explicitly uses eight-bit octets, not sizeof or a measured transfer.",
+        "Optimizer choices, register reuse, padding and cache write policies can change actual instruction and memory traffic.",
+        "Different outputs are not equivalent benchmark work."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Calculate both independent sums and intensities before running."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Which byte count is actually established by this C fixture?"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change only the last input 4 to 5.",
+        "Predict low sum 26 and high sum 86, with unchanged operation and model-byte counts."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The low outputs are 3,5,7,9; the high outputs are 11,17,23,29.",
+        "Model intensity is 8/32=1/4 and 16/32=1/2.",
+        "Counts exclude initialization and reporting, and the logical bytes refer to each expression separately."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "The count follows the assumed payload contract, not a hardware event."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The count follows the assumed payload contract, not a hardware event."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The count follows the assumed payload contract, not a hardware event."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "It specifies a value representation when provided, not the number of physical memory transactions."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Does uint32_t imply the actual hardware transfers four octets per expression?"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Check both exact bounds, invalid denominator retention and independent sums."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Keep modeled and measured quantities separate."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "perf-intensity-2"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Explain two intensity cases and state why actual query workload and traffic need independent evidence."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run both complete C fixtures and predict edited results."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Relate the logical byte model to a copied-column scan without claiming measured traffic."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "PreviousLogical operations and payload bytes"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 52Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Logical operations and payload bytes"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Interpret logical work and resource bounds"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.14",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [],
+      "replacement": [
+        "Check both exact bounds, invalid denominator retention and independent sums."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "Keep modeled and measured quantities separate."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run both complete C fixtures and predict edited results."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Relate the logical byte model to a copied-column scan without claiming measured traffic."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.16.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Explain two intensity cases and state why actual query workload and traffic need independent evidence."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Logical operations and payload bytes.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Compare verified equal-work worker results."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Parallel scaling and work partitioning"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/part11.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Separate ideal scaling from actual equal-work threaded execution; verify worker ownership, partial failure and placement limits."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/part11.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Calculate Amdahl speedup as an exact fraction."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/part11.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Partition work without gaps or duplicates; handle more workers than items."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling",
+      "source": "dist/part11.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Use actual POSIX join and shared/local accumulation evidence, distinguish placement models from measured topology."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "The fixed serial fraction remains"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "The C compiler always disables threading"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "The fixed input shrinks"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line14",
+      "original": [],
+      "replacement": [
+        "modeled p=%u speedup=%u/%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.code.output.line17",
+      "original": [],
+      "replacement": [
+        "invalid=%d retained=%u/%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Fixed-work ideal model, not elapsed measurements"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Workers"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Exact speedup"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Approximate"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "4/4"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "1.00"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "8/5"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "1.60"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "4"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "16/7"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "2.29"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "8"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "32/11"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "2.91"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.4.0",
+      "original": [],
+      "replacement": [
+        "16"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.4.1",
+      "original": [],
+      "replacement": [
+        "64/19"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.exampleTable.rows.4.2",
+      "original": [],
+      "replacement": [
+        "3.37"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "modeled p=1 speedup=4/4\nmodeled p=2 speedup=8/5\nmodeled p=4 speedup=16/7\nmodeled p=8 speedup=32/11\ninvalid=0 retained=32/11"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Amdahl's bound assumes fixed total work, a serial fraction s, and perfect parallel scaling of the remaining work over p workers, without overhead.",
+        "The modeled speedup is 1/(s+(1-s)/p).",
+        "For s=1/4, the exact fraction is 4p/(p+3).",
+        "The C example prints rational values for bounded worker counts instead of measured seconds."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "Even ideal parallel work leaves a serial fraction that does not speed up."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Concurrency is not guaranteed physical parallelism.",
+        "Real workers may share execution resources, contend for locks or memory bandwidth, and have setup costs.",
+        "Do not treat modeled ratios as measured speedup or infer topology."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Compute the numerator and denominator for p=2 and p=8 before running."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Why does doubling workers not double the modeled speedup?"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change the last worker count 8 to 16.",
+        "Predict 64/19 and the retained fraction for invalid p=0."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "One worker yields speedup one; two yields 1.6; four about 2.29; eight about 2.91.",
+        "Even as p increases without limit, the ideal model is bounded by 4.",
+        "Rejection leaves both parts of the last fraction unchanged."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/part11.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The serial term remains even in the idealized model."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The serial term remains even in the idealized model."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The serial term remains even in the idealized model."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "external.threads.title",
+      "original": [],
+      "replacement": [
+        "C reference: C11 concurrency"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.threads.note",
+      "original": [],
+      "replacement": [
+        "Check thread creation, joining, mutexes, and optional implementation support."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/1",
+      "source": "dist/references.js",
+      "field": "links.threads.title",
+      "original": [],
+      "replacement": [
+        "Course notes: C11 concurrency"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Partition workers and verify ownership"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Only elapsed time"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Each range, complete results, and total work"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Only the number of workers"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line13",
+      "original": [],
+      "replacement": [
+        "worker=%zu range=%zu..%zu visits=%zu sum=%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line15",
+      "original": [],
+      "replacement": [
+        "total visits=%zu sum=%u\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.code.output.line20",
+      "original": [],
+      "replacement": [
+        "zero workers rejected=%d\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Logical partition, executed sequentially in this portable example"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Worker"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Half-open range"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Visits"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.headings.3",
+      "original": [],
+      "replacement": [
+        "Sum"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "[0,6)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "6"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.0.3",
+      "original": [],
+      "replacement": [
+        "21"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "[6,12)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "6"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.1.3",
+      "original": [],
+      "replacement": [
+        "57"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "[12,18)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "6"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.2.3",
+      "original": [],
+      "replacement": [
+        "93"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "3"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "[18,23)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "5"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.exampleTable.rows.3.3",
+      "original": [],
+      "replacement": [
+        "105"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "worker=0 range=0..6 visits=6 sum=21\nworker=1 range=6..12 visits=6 sum=57\nworker=2 range=12..18 visits=6 sum=93\nworker=3 range=18..23 visits=5 sum=105\ntotal visits=23 sum=276\nzero workers rejected=1"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Split n elements into p half-open ranges [start,end).",
+        "Each gets n/p elements plus one for the first n%p workers.",
+        "The portable C fixture executes these logical ranges sequentially, not concurrently.",
+        "In a real POSIX version each worker owns its result; read it only after a successful join.",
+        "A shared-lock version protects the shared accumulation.",
+        "Compare equal inputs and verify each result, not just an aggregate.",
+        "Review the mutex predicate and ownership and the multicore placement models before interpreting contention or first-touch hypotheses."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.extension",
+      "original": [],
+      "replacement": [
+        "On a native POSIX host run python3 tools/check_performance_d2.py --compiler gcc --threads.",
+        "Inspect actual independent range totals, locked versus local correctness and controlled partial-start cleanup; do not infer physical parallelism from an emulator.",
+        "For optional native elapsed samples, add --measure-threads on the supported host.",
+        "The interval includes mutex setup, thread creation and joins; retain all samples, report median/range, and do not infer physical placement or a speed threshold."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Equal work requires complete worker partitions and independent results before comparing shared locks and local accumulation."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Different objects can still share a hardware cache line.",
+        "False sharing and NUMA first-touch are hypotheses that depend on real layout and platform topology, not a reason to guess a cache-line size.",
+        "Do not deliberately race on shared data.",
+        "An actual thread creation failure must join already started threads before returning."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the last range and whole sum; why does its length differ?"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Before comparing lock-based and local-worker aggregation, what must agree?"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change only run(23,4) to run(23,3).",
+        "Predict [0,8), [8,16), [16,23) and sums 36,100,140; total remains 276."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "Three ranges have six items, one has five.",
+        "The independent inclusive arithmetic sum 1+...+23 is 276; the four half-open ranges exactly cover indices 0 through 22.",
+        "A zero worker count rejects before dividing."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "Equal verified work is necessary; a missed or duplicated range may change apparent performance."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Equal verified work is necessary; a missed or duplicated range may change apparent performance."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Equal verified work is necessary; a missed or duplicated range may change apparent performance."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "Use the start inclusive and end exclusive to partition without overlaps."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Does a half-open range include its end index?"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "external.threads.title",
+      "original": [],
+      "replacement": [
+        "C reference: C11 concurrency"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.threads.note",
+      "original": [],
+      "replacement": [
+        "Check thread creation, joining, mutexes, and optional implementation support."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/2",
+      "source": "dist/references.js",
+      "field": "links.threads.title",
+      "original": [],
+      "replacement": [
+        "Course notes: C11 concurrency"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Verify exact independent ranges and totals including empty/partial cases."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "No physical throughput, cache-line or NUMA claims without supported evidence."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "perf-scaling-2"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Validate equal fixed-work parallel candidates before timing or interpreting placement."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run the fixed rational and partition C fixtures; edit workers and predict novel ranges."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/part11.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "On a POSIX host use the actual threaded checker; inspect each worker result and controlled partial-start cleanup."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "PreviousPartition workers and verify ownership"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 51A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Partition workers and verify ownership"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Compare verified equal-work worker results"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.14",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [],
+      "replacement": [
+        "Verify exact independent ranges and totals including empty/partial cases."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "No physical throughput, cache-line or NUMA claims without supported evidence."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run the fixed rational and partition C fixtures; edit workers and predict novel ranges."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "On a POSIX host use the actual threaded checker; inspect each worker result and controlled partial-start cleanup."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.16.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Validate equal fixed-work parallel candidates before timing or interpreting placement."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Partition workers and verify ownership.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "# D2 native evidence adapters"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "workers first and does not publish incomplete results.",
+        "Real create failures"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "also join already started workers, while an unrecoverable mutex/join"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "failure terminates this disposable test process before stack storage can"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "be abandoned while a worker is still using it."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "Optional --measure-threads on a native POSIX host records every elapsed"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "sample, median/range, actual compiler/target/flags and host.",
+        "The interval"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "covers the whole thread lifecycle, including mutex initialization,"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "creation and joins, not just the kernel.",
+        "Alternating order balances some"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        "position effects, not all; this small experiment has no separate warm-up,"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "Run python3 tools/check_performance_d2.py --compiler gcc (or clang) for"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        "and machine state and scheduling may dominate.",
+        "Never interpret emulator"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "time as physical CPU measurements.",
+        "No timing threshold is an acceptance"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "criterion.",
+        "NUMA placement, line sharing and physical parallelism require"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "actual supported topology/placement evidence and are not inferred here."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "Optional --counters on a native Linux host uses perf stat on the verified"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "portable child process only, without changing permissions.",
+        "Record actual"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "tool version, selected instructions/cycles, raw event availability and"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "running percentage, and nonzero/unsupported/permission failures.",
+        "Process"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "wide counts include startup and output, not an isolated kernel.",
+        "Events"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "strict portable C original/edit samples and the independent model oracle."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "may be scaled when multiplexed; do not compute IPC from absent values."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "The browser fixtures explicitly model ratios, stack samples, and logical"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "payload octets; no fabricated hardware readings or physical timings."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "On an actual supported POSIX host add --threads: create separate local and"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "shared-lock worker candidates on the same deterministic sequence, check"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "each range, sum, visit count and complete result.",
+        "The lock version also"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "accumulates each value within the mutex; this extra synchronized work and"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "final local reduction represent two implementations of the same result,"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/README.md",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "not equal instruction counts.",
+        "An injected partial start joins successful"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.line23",
+      "original": [],
+      "replacement": [
+        "A failed mutex operation cannot publish a result.",
+        "Terminate",
+        "this test process rather than leave other workers blocked."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.line59",
+      "original": [],
+      "replacement": [
+        "Explicit injected stop, separate from a real creation error."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.line64",
+      "original": [],
+      "replacement": [
+        "Join every started worker before destruction or examining its result."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.line91",
+      "original": [],
+      "replacement": [
+        "Whole thread lifecycle, including mutex init/create/join/destroy."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.output.line101",
+      "original": [],
+      "replacement": [
+        "invalid workers rejected; partial result not published"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.output.line68",
+      "original": [],
+      "replacement": [
+        "partial created=%zu joined=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.output.line79",
+      "original": [],
+      "replacement": [
+        "%s n=%zu p=%zu worker=%zu range=%zu..%zu visits=%zu sum=%\" PRIu64 \"\\n"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.output.line82",
+      "original": [],
+      "replacement": [
+        "%s n=%zu p=%zu total visits=%zu sum=%"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "native/performance-d2/thread_driver.c",
+      "field": "project.code.output.line84",
+      "original": [],
+      "replacement": [
+        " elapsed_ns=%"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line100",
+      "original": [],
+      "replacement": [
+        "            for label,old,new in ("
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "                ('wrong partition','b+q+(i<r)','b+q+(i<r)-(i==0&&n>0)'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "                ('duplicate worker','Worker w=workers[i];','Worker w=workers[i==1?0:i];'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "                ('duplicate contribution','total+=workers[i].sum;visits+=workers[i].visits;',"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "                 'total+=workers[!locked&&i==1?0:i].sum;visits+=workers[!locked&&i==1?0:i].visits;')):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "                need(authored.count(old)==1,label+' anchor');source.write_text(authored.replace(old,new))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "                compile_thread(cc,'-O2',source,binary)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "                try:verify_threads(output([binary]))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "                except AssertionError as error:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "                    need(str(error)==('wrong total' if label=='duplicate contribution' else 'wrong worker result'),label+' failure reason')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "import statistics"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "                    print('PASS D2 thread negative control:',label)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "                else:raise AssertionError(label+' survived')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "            print('PASS D2 actual POSIX locked/local ranges, empty/tails, partial join and independent worker results')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line113",
+      "original": [],
+      "replacement": [
+        "            if args.measure_threads:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "                compile_thread(cc,'-O2',THREADS,binary,True)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "                print('Optional native POSIX CLOCK_MONOTONIC whole thread lifecycle: -O2 -pthread -DPERF_THREADS_CLOCK; no physical speed claim')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "                verify_threads(output([binary]),True)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line117",
+      "original": [],
+      "replacement": [
+        "        need(counter_evidence('120,,instructions,1000,100.0\\n60,,cycles,1000,100.0')=={'instructions':(120,100.0),'cycles':(60,100.0)},'counter fixture')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line118",
+      "original": [],
+      "replacement": [
+        "        for bad in ('<not counted>,,instructions,0,0','120,,instructions,1000,100.0','120,,instructions,1000,100.0\\n0,,cycles,1000,100.0'):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line119",
+      "original": [],
+      "replacement": [
+        "            need(counter_evidence(bad) is None,'unavailable counter accepted')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "ROOT=pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line120",
+      "original": [],
+      "replacement": [
+        "        print('PASS D2 counter availability parser negative controls')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line121",
+      "original": [],
+      "replacement": [
+        "        if args.counters:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line122",
+      "original": [],
+      "replacement": [
+        "            if platform.system()!='Linux' or not shutil.which('perf'):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line123",
+      "original": [],
+      "replacement": [
+        "                print('Counter capability unavailable: Linux perf absent');return"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line124",
+      "original": [],
+      "replacement": [
+        "            try:print('perf version:',output(['perf','--version']))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line125",
+      "original": [],
+      "replacement": [
+        "            except (OSError,subprocess.SubprocessError) as error:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line126",
+      "original": [],
+      "replacement": [
+        "                print('Counter capability unavailable:',error);return"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line127",
+      "original": [],
+      "replacement": [
+        "            # Verified existing portable C workload; perf observes only this child."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line128",
+      "original": [],
+      "replacement": [
+        "            run(cc+FLAGS+['-O2',EXAMPLES/'perf-intensity-2.c','-o',binary])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line129",
+      "original": [],
+      "replacement": [
+        "            need(output([binary])==CASES['perf-intensity-2'][0],'counter workload incorrect')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "EXAMPLES=ROOT/'native/examples'"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line130",
+      "original": [],
+      "replacement": [
+        "            try:result=subprocess.run(['perf','stat','-x',',','-e','instructions,cycles','--',str(binary)],capture_output=True,text=True,timeout=30)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line131",
+      "original": [],
+      "replacement": [
+        "            except (OSError,subprocess.SubprocessError) as error:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line132",
+      "original": [],
+      "replacement": [
+        "                print('Counter observation unavailable:',error);return"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line133",
+      "original": [],
+      "replacement": [
+        "            print('Actual perf stderr (event availability / running fraction / errors):')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line134",
+      "original": [],
+      "replacement": [
+        "            print(result.stderr.rstrip())"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "            evidence=counter_evidence(result.stderr)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line136",
+      "original": [],
+      "replacement": [
+        "            if result.returncode==0 and result.stdout.rstrip('\\n')==CASES['perf-intensity-2'][0] and evidence:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line137",
+      "original": [],
+      "replacement": [
+        "                print('Actual process-wide counter records, count and percent running:',evidence)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line138",
+      "original": [],
+      "replacement": [
+        "                print('Counts may be scaled when multiplexed; no isolated kernel or hardware guarantee')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line139",
+      "original": [],
+      "replacement": [
+        "            else:print('Counter observation unavailable or incomplete; do not infer IPC')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "THREADS=ROOT/'native/performance-d2/thread_driver.c'"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line140",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':main()"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "FLAGS=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror']"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "CASES={"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "'perf-counters-1':('illustrative IPC=1 value=2.00\\nevents per unit=1 value=15.00\\nzero denominator=0 retained=15.00','ratio(120,60','ratio(150,60','illustrative IPC=1 value=2.50\\nevents per unit=1 value=15.00\\nzero denominator=0 retained=15.00'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "'perf-counters-2':('synthetic leaves scan=3 parse=2 plan=1\\nroot inclusive=6\\ninvalid=0 retained=6','SCAN,PARSE,SCAN,PLAN,SCAN,PARSE','SCAN,PARSE,SCAN,SCAN,SCAN,PARSE','synthetic leaves scan=4 parse=2 plan=0\\nroot inclusive=6\\ninvalid=0 retained=6'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        "'perf-scaling-1':('modeled p=1 speedup=4/4\\nmodeled p=2 speedup=8/5\\nmodeled p=4 speedup=16/7\\nmodeled p=8 speedup=32/11\\ninvalid=0 retained=32/11','{1,2,4,8}','{1,2,4,16}','modeled p=1 speedup=4/4\\nmodeled p=2 speedup=8/5\\nmodeled p=4 speedup=16/7\\nmodeled p=16 speedup=64/19\\ninvalid=0 retained=64/19'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Independent portable D2 checks; explicitly opt-in native POSIX/counter evidence.\"\"\""
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        "'perf-scaling-2':('worker=0 range=0..6 visits=6 sum=21\\nworker=1 range=6..12 visits=6 sum=57\\nworker=2 range=12..18 visits=6 sum=93\\nworker=3 range=18..23 visits=5 sum=105\\ntotal visits=23 sum=276\\nzero workers rejected=1','run(23,4)','run(23,3)','worker=0 range=0..8 visits=8 sum=36\\nworker=1 range=8..16 visits=8 sum=100\\nworker=2 range=16..23 visits=7 sum=140\\ntotal visits=23 sum=276\\nzero workers rejected=1'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "'perf-intensity-1':('synthetic low=1 intensity=0.25 bound=1.00\\nsynthetic high=1 intensity=2.00 bound=8.00\\nzero bytes=0 retained=2.00/8.00','roof(16,64','roof(32,64','synthetic low=1 intensity=0.50 bound=2.00\\nsynthetic high=1 intensity=2.00 bound=8.00\\nzero bytes=0 retained=2.00/8.00'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "'perf-intensity-2':('low sum=24 ops=8 model bytes=32\\nhigh sum=80 ops=16 model bytes=32','{1,2,3,4}','{1,2,3,5}','low sum=26 ops=8 model bytes=32\\nhigh sum=86 ops=16 model bytes=32'),"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "}"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "def need(ok,msg):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "    if not ok:raise AssertionError(msg)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "def run(args,**kw):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "    return subprocess.run([str(a) for a in args],check=True,timeout=90,**kw)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "def output(args):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "    return run(args,text=True,capture_output=True).stdout.rstrip('\\n')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "RANGES={(23,4):[(0,6),(6,12),(12,18),(18,23)],(3,8):[(0,1),(1,2),(2,3),(3,3),(3,3),(3,3),(3,3),(3,3)],(0,4):[(0,0)]*4,(100000,4):[(0,25000),(25000,50000),(50000,75000),(75000,100000)]}"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "def verify_threads(text,measured=False):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "    lines=text.splitlines();idx=0;samples={'local':[],'locked':[]}"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "    fixtures=[(mode,n,p) for mode in ('local','locked') for n,p in [(23,4),(3,8),(0,4)]]"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "    if measured:fixtures=[(mode,100000,4) for i in range(3) for mode in (('local','locked') if i%2==0 else ('locked','local'))]"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "    for mode,n,p in fixtures:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "        for i,(b,e) in enumerate(RANGES[n,p]):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "            want=f'{mode} n={n} p={p} worker={i} range={b}..{e} visits={e-b} sum={(e*(e+1)-b*(b+1))//2}'"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "            need(idx<len(lines) and lines[idx]==want,'wrong worker result');idx+=1"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "        want=f'{mode} n={n} p={p} total visits={n} sum={n*(n+1)//2}'"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "import pathlib"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "        need(idx<len(lines),'missing total')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "        if measured:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "            found=re.fullmatch(re.escape(want)+r' elapsed_ns=([0-9]+)',lines[idx])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "            need(found,'wrong measured total');samples[mode].append(int(found[1]))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "        else:need(lines[idx]==want,'wrong total')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "        idx+=1"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "    if not measured:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "        need(lines[idx:]==['partial created=2 joined=2','invalid workers rejected; partial result not published'],'partial or invalid result published')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "    else:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "        need(idx==len(lines),'extra measured records')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "import platform"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "        for mode,v in samples.items():print(f'{mode}: whole lifecycle samples_ns={v} median_ns={statistics.median(v)} range_ns={max(v)-min(v)}')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "def compile_thread(cc,level,source,binary,measure=False):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "    run(cc+FLAGS+[level,'-pthread']+(['-DPERF_THREADS_CLOCK'] if measure else [])+[source,'-o',binary])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line53",
+      "original": [],
+      "replacement": [
+        "def counter_evidence(stderr):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "    # perf CSV: count, unit, event, elapsed enabled/running time, percent running."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "    # Unknown formats, missing events, unavailable or duplicate records fail closed."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "    found={}"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "    for line in stderr.splitlines():"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "        parts=line.split(',')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line59",
+      "original": [],
+      "replacement": [
+        "        if len(parts)<5 or parts[2] not in ('instructions','cycles'):continue"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "import re"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "        event=parts[2]"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "        if event in found or not parts[0].isdigit():return None"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line62",
+      "original": [],
+      "replacement": [
+        "        try:running=float(parts[4]);interval=int(parts[3])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line63",
+      "original": [],
+      "replacement": [
+        "        except ValueError:return None"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "        if not (0<running<=100 and interval>0):return None"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line65",
+      "original": [],
+      "replacement": [
+        "        found[event]=(int(parts[0]),running)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line66",
+      "original": [],
+      "replacement": [
+        "    if set(found)!= {'instructions','cycles'} or not found['cycles'][0]:return None"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line67",
+      "original": [],
+      "replacement": [
+        "    return found"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line69",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "import shlex"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "    parser=argparse.ArgumentParser(description=__doc__)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument('--compiler',default='gcc');parser.add_argument('--guest',action='store_true')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line72",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument('--threads',action='store_true');parser.add_argument('--measure-threads',action='store_true')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line73",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument('--counters',action='store_true');args=parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "    need(not(args.guest and (args.measure_threads or args.counters)),'native measurements unavailable in guest')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "    cc=shlex.split(args.compiler);levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "    print('compiler:',output(cc+['--version']).splitlines()[0]);print('target:',output(cc+['-dumpmachine']))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "    print('host:',platform.system(),platform.release(),platform.machine(),'flags:',shlex.join(FLAGS),'levels:',*levels)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line78",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-d2-') as d:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "        work=pathlib.Path(d);source=work/'example.c';binary=work/'example'"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "import shutil"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "        for lesson,(original,old,new,edited) in CASES.items():"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "            authored=(EXAMPLES/(lesson+'.c')).read_text()"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "            need(authored.count(old)==1,lesson+' unique edit')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "            for level in levels:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "                for code,want in ((authored,original),(authored.replace(old,new),edited)):"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "                    source.write_text(code);run(cc+FLAGS+[level,source,'-o',binary])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "                    need(output([binary])==want,lesson+' wrong output')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "            print('PASS D2 independent original/edit:',lesson)"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        # A model that picks max rather than min must fail on the low fixture."
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "        authored=(EXAMPLES/'perf-intensity-1.c').read_text()"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line90",
+      "original": [],
+      "replacement": [
+        "        source.write_text(authored.replace('memory<8?memory:8','memory>8?memory:8'))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "        run(cc+FLAGS+['-O2',source,'-o',binary])"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        need(output([binary])!=CASES['perf-intensity-1'][0],'reversed roof bound survived')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "        print('PASS D2 reversed min/max negative control')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "        if args.threads or args.guest or args.measure_threads:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "            if platform.system() not in ('Linux','Darwin','FreeBSD'):raise SystemExit('POSIX thread adapter unsupported; no result')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "            print('thread flags: -pthread; no clock adapter in count-only build')"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "            for level in levels:"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "                compile_thread(cc,level,THREADS,binary);verify_threads(output([binary]))"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "tools/check_performance_d2.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "            authored=THREADS.read_text()"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.extension",
+      "original": [
+        "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang.",
+        "On native Linux with the supported linker, run the Chapter 53 controlled checkpoint protocol checks separately.",
+        "Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime."
+      ],
+      "replacement": [
+        "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang.",
+        "On native Linux with the supported linker, run the Chapter 56 controlled checkpoint protocol checks separately.",
+        "Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 53 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ],
+      "replacement": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 56 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 53 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ],
+      "replacement": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 56 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 54 · Practice"
+      ],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "native/contention-checks/README.md",
+      "field": "line10",
+      "original": [
+        "Compile the actual Chapter 54.1 example with strict shadow/initialization"
+      ],
+      "replacement": [
+        "Compile the actual Chapter 57.1 example with strict shadow/initialization"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "tools/check_contention.py",
+      "field": "line2",
+      "original": [
+        "\"\"\"Check actual Chapter 54.1 POSIX return outcomes on native Linux.\"\"\""
+      ],
+      "replacement": [
+        "\"\"\"Check actual Chapter 57.1 POSIX return outcomes on native Linux.\"\"\""
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 49.3 instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ],
+      "replacement": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 52.3 instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 50Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 53Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 52 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 53Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 56Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 52 · Practice"
+      ],
+      "replacement": [
+        "Chapter 55 · Practice"
+      ]
+    }
+  ]
+}

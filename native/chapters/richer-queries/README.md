@@ -1,4 +1,4 @@
-# Chapter 49: Richer queries
+# Chapter 52: Richer queries
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,13 +10,13 @@ Compare richer query operators using full result identities and independently me
 - Bind typed parameters rather than concatenating SQL strings.
 - Compare estimated and measured work without changing query results.
 
-## 49.1 Joins, composite indexes, and prepared statements
+## 52.1 Joins, composite indexes, and prepared statements
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 
 Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 49.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See [checkpoint 9](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-nine) after SIMD layout.
+The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 52.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See [checkpoint 9](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-nine) after SIMD layout.
 
 ### main.c
 
@@ -153,7 +153,7 @@ make example EXAMPLE=richer-queries-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 49.2 Better statistics and query planning
+## 52.2 Better statistics and query planning
 
 Better statistics model the distribution that predicates actually encounter. Histograms can represent skew that a uniform estimate misses.
 
@@ -264,7 +264,7 @@ make example EXAMPLE=richer-queries-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 49.3 Explaining and measuring execution choices
+## 52.3 Explaining and measuring execution choices
 
 An optimized plan must first return the same logical result. Instrument matching units when comparing its work with a baseline.
 

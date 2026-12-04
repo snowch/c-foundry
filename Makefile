@@ -76,6 +76,7 @@ check-examples:
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 9,$(PART)),:,python3 tools/check_simd_foundations.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 9,$(PART)),:,python3 tools/check_simd_applications.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_performance.py --compiler '$(CC)'))
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_performance_d2.py --compiler '$(CC)' --threads))
 
 check-structures:
 	python3 tools/check_structures.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)

@@ -220,6 +220,6 @@
     {"route": "#/chapter/perf-locality/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/perf-locality/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/perf-locality/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "PreviousVerify partial tiles and coverage"]]},
-    {"route": "#/chapter/perf-locality/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Next lesson · Chapter 49Joins, composite indexes, and prepared statements"]]}
+    {"route": "#/chapter/perf-locality/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Next lesson · Chapter 49Event totals, rates and IPC"]]}
   ]
 }

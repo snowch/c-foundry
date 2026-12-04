@@ -643,3 +643,13 @@ rather than reusing a generic architecture animation.
 | [47.2 Keep measured work observable](https://snowch.github.io/c-foundry/#/chapter/perf-compiler/2) | Retain the closed-form checksum and separate actual host harness. No generalized speed claim. |
 | [48.1 Row, column and tiled order](https://snowch.github.io/c-foundry/#/chapter/perf-locality/1) | Use the responsive source trace and textual logical tile table; show every partial edge with What/Why and actual printed sequence. Not a hardware cache trace. |
 | [48.2 Verify partial tiles and coverage](https://snowch.github.io/c-foundry/#/chapter/perf-locality/2) | Keep actual uniqueness, empty and invalid-tile checks; no picture suggesting permission to access padding. |
+
+## Performance engineering — D2
+| Lesson | Decision |
+| --- | --- |
+| [49.1 Event totals, rates and IPC](https://snowch.github.io/c-foundry/#/chapter/perf-counters/1) | Use explicitly synthetic denominator table and actual rejection output; no physical counter illustration. |
+| [49.2 Sample attribution and call stacks](https://snowch.github.io/c-foundry/#/chapter/perf-counters/2) | Use six literal stack rows and actual counts; no fabricated profiler capture. |
+| [50.1 Amdahl and fixed work](https://snowch.github.io/c-foundry/#/chapter/perf-scaling/1) | Use labeled exact rational table with ideal model boundary. |
+| [50.2 Partition workers and verify ownership](https://snowch.github.io/c-foundry/#/chapter/perf-scaling/2) | Use actual half-open ranges and independent results; portable example is sequential, native thread adapter is distinct. |
+| [51.1 A synthetic Roofline bound](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/1) | Use literal model inputs and min bound; no measured roof or hardware claim. |
+| [51.2 Logical operations and payload bytes](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/2) | Retain actual C output and stated logical payload definition rather than implying physical byte traffic. |

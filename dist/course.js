@@ -2048,10 +2048,94 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "perf-counters",
+      "title": "Counters and profiling evidence",
+      "part": 9,
+      "number": 49,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Event totals, rates and IPC",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Sample attribution and call stacks",
+          "status": "ready"
+        }
+      ],
+      "project": "Explain event ratios and sampling.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      },
+      "workspace": "native/chapters/perf-counters",
+      "command": "make chapter CHAPTER=perf-counters",
+      "status": "ready"
+    },
+    {
+      "id": "perf-scaling",
+      "title": "Parallel scaling and work partitioning",
+      "part": 9,
+      "number": 50,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Amdahl and fixed work",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Partition workers and verify ownership",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare verified equal-work worker results.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      },
+      "workspace": "native/chapters/perf-scaling",
+      "command": "make chapter CHAPTER=perf-scaling",
+      "status": "ready"
+    },
+    {
+      "id": "perf-intensity",
+      "title": "Arithmetic intensity and resource bounds",
+      "part": 9,
+      "number": 51,
+      "topics": [
+        {
+          "id": "1",
+          "title": "A synthetic Roofline bound",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Logical operations and payload bytes",
+          "status": "ready"
+        }
+      ],
+      "project": "Interpret logical work and resource bounds.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable C examples inline; optional supported native Linux/POSIX probes provide actual capability and thread evidence."
+      },
+      "workspace": "native/chapters/perf-intensity",
+      "command": "make chapter CHAPTER=perf-intensity",
+      "status": "ready"
+    },
+    {
       "id": "richer-queries",
       "title": "Richer queries",
       "part": 10,
-      "number": 49,
+      "number": 52,
       "topics": [
         {
           "id": "1",
@@ -2084,7 +2168,7 @@ window.COURSE = {
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 50,
+      "number": 53,
       "topics": [
         {
           "id": "1",
@@ -2117,7 +2201,7 @@ window.COURSE = {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 51,
+      "number": 54,
       "topics": [
         {
           "id": "1",
@@ -2150,7 +2234,7 @@ window.COURSE = {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 52,
+      "number": 55,
       "topics": [
         {
           "id": "1",
@@ -2183,7 +2267,7 @@ window.COURSE = {
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 53,
+      "number": 56,
       "topics": [
         {
           "id": "1",
@@ -2216,7 +2300,7 @@ window.COURSE = {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 54,
+      "number": 57,
       "topics": [
         {
           "id": "1",
