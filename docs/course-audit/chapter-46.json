@@ -2,39 +2,43 @@
   "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
   "chapter": 46,
   "part": 9,
-  "reviewedItems": 114,
+  "reviewedItems": 164,
   "routes": {
-    "#/chapter/simd-reductions": {
+    "#/chapter/simd-memory": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "#/chapter/simd-compiler",
+        "#/chapter/arrays-strings/1",
+        "#/chapter/structured-data/3"
       ],
       "reviewedItems": 8
     },
-    "#/chapter/simd-reductions/1": {
+    "#/chapter/simd-memory/1": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "#/chapter/simd-compiler",
+        "#/chapter/arrays-strings/1",
+        "#/chapter/structured-data/3"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 40
     },
-    "#/chapter/simd-reductions/2": {
+    "#/chapter/simd-memory/2": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "#/chapter/simd-compiler",
+        "#/chapter/arrays-strings/1",
+        "#/chapter/structured-data/3"
       ],
-      "reviewedItems": 38
+      "reviewedItems": 84
     },
-    "#/chapter/simd-reductions/practice": {
+    "#/chapter/simd-memory/practice": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "#/chapter/simd-compiler",
+        "#/chapter/arrays-strings/1",
+        "#/chapter/structured-data/3"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 32
     }
   },
   "rationales": {
-    "chapter": "Widened integer accumulation, absent extrema, binary32 rounding and grouping scope.",
+    "chapter": "Object bounds vs alignment and stable inclusive mask indices; complete batches and explicit suffix.",
     "navigation": "Register new chapter, readings and practice consistently in the current curriculum.",
     "reference": "The included C references and optional documentation task support the lesson contract.",
     "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits."
@@ -47,7 +51,7 @@
   },
   "fields": [
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/part10.js",
       "field": "intro",
       "severity": "none",
@@ -58,18 +62,18 @@
           "a1",
           "add",
           null,
-          "Unlike elementwise operations, reductions combine values across elements."
+          "Learn how a contiguous batch relates to actual objects and how a predicate creates a mask."
         ],
         [
           "a2",
           "add",
           null,
-          "Establish a scalar oracle and explicit numerical contract before grouping."
+          "Bounds and alignment are distinct requirements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/part10.js",
       "field": "outcomes.0",
       "severity": "none",
@@ -80,12 +84,12 @@
           "a1",
           "add",
           null,
-          "Widen integer inputs before accumulation."
+          "Distinguish element indexes, byte strides and alignment."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/part10.js",
       "field": "outcomes.1",
       "severity": "none",
@@ -96,12 +100,12 @@
           "a1",
           "add",
           null,
-          "Represent empty and nonempty min/max results explicitly."
+          "Partition full batches and scalar tails without overreading."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/part10.js",
       "field": "outcomes.2",
       "severity": "none",
@@ -112,12 +116,12 @@
           "a1",
           "add",
           null,
-          "Explain why floating-point grouping can change a rounded result."
+          "Convert a modeled mask into stable selected indices."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/course.js",
       "field": "project",
       "severity": "none",
@@ -128,12 +132,12 @@
           "a1",
           "add",
           null,
-          "Compare two grouping contracts with independent expected results."
+          "Implement a stable bounded selection oracle."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/course.js",
       "field": "title",
       "severity": "none",
@@ -144,12 +148,12 @@
           "a1",
           "add",
           null,
-          "Reductions and numeric order"
+          "Memory bounds, alignment and masks"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions",
+      "route": "#/chapter/simd-memory",
       "source": "dist/course.js",
       "field": "execution.reason",
       "severity": "none",
@@ -165,7 +169,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/course.js",
       "field": "topics.1.title",
       "severity": "none",
@@ -176,12 +180,12 @@
           "a1",
           "add",
           null,
-          "Wide integer sum, minimum and maximum"
+          "Contiguous elements and safe bounds"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.intro",
       "severity": "none",
@@ -192,12 +196,12 @@
           "a1",
           "add",
           null,
-          "A sum merges several elements into one value; a lane operation does not automatically define the accumulator width."
+          "Adjacent array elements have a known stride; the starting address and object bounds are separate questions."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.explanation",
       "severity": "none",
@@ -208,26 +212,32 @@
           "a1",
           "add",
           null,
-          "For this three-element fixture, uint64_t holds the sum of all uint32_t values."
+          "sizeof a[0] gives the size in C bytes of one element."
         ],
         [
           "a2",
           "add",
           null,
-          "The same guarantee requires a count bound in general."
+          "The difference of two pointers in the same array gives an element count."
         ],
         [
           "a3",
           "add",
           null,
-          "Use a separate boolean result for an empty minimum or maximum instead of a sentinel that is also a valid value."
+          "_Alignof reports a type requirement, not an assertion of 16-byte or 32-byte alignment."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "See array bounds and padding and alignment."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line24",
+      "field": "topics.1.code.output.line10",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "native",
@@ -236,14 +246,14 @@
           "a1",
           "add",
           null,
-          "empty=%d sum=%\" PRIu64 \" unchanged=%d\\n"
+          "batch at %zu:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line26",
+      "field": "topics.1.code.output.line11",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "native",
@@ -252,12 +262,44 @@
           "a1",
           "add",
           null,
-          "sum=%\" PRIu64 \" min=%\" PRIu32 \" max=%\" PRIu32 \"\\n"
+          " %u"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line15",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "tail %zu: %u\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line16",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "stride=%zu distance=%td\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.expected",
       "severity": "none",
@@ -268,12 +310,12 @@
           "a1",
           "add",
           null,
-          "empty=1 sum=0 unchanged=1\nsum=8589934591 min=1 max=4294967295"
+          "batch at 0: 2 4 6 8\ntail 4: 10\nstride=1 distance=3"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.walkthrough",
       "severity": "none",
@@ -284,18 +326,24 @@
           "a1",
           "add",
           null,
-          "The two maxima contribute 8589934590; the middle value contributes 1."
+          "The stride for unsigned char is one C byte by definition."
         ],
         [
           "a2",
           "add",
           null,
-          "The empty path sets sum to zero and leaves the extrema outputs unchanged."
+          "The pointer difference is three elements."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Nothing here dereferences a vector pointer or asserts a larger alignment."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.pitfall",
       "severity": "none",
@@ -306,18 +354,18 @@
           "a1",
           "add",
           null,
-          "Converting a narrow already-wrapped sum to uint64_t cannot recover lost high bits."
+          "An aligned address does not grant access to bytes outside the object."
         ],
         [
           "a2",
           "add",
           null,
-          "For arbitrary lengths, check accumulator range before summing."
+          "A logical array length is not rounded up simply because the modeled width is four."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.prediction",
       "severity": "none",
@@ -328,12 +376,12 @@
           "a1",
           "add",
           null,
-          "Predict the sum and extrema separately, including the empty contract."
+          "Predict whether index 4 is included in a full batch."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.question",
       "severity": "none",
@@ -344,500 +392,14 @@
           "a1",
           "add",
           null,
-          "What should the caller do with extrema when reduce returns false?"
+          "Can a 16-byte aligned address make a five-element object safely readable as 16 bytes?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/1",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Treat them as zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.choices.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Ignore them; no extrema exist"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.choices.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Treat 77 as the minimum"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.tryit",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Change the middle 1 to 2."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict sum=8589934592 min=2 max=4294967295."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.floating.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Find precision, exponent-range, and subnormal-support macros."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.fixed.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check when exact-width types exist and which format macros match them."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "external.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "external.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.empty",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.wrong",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not quite."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.saved",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Transfer checked previously in this browser."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.correct",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Correct."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.cleared",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check your understanding"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/course.js",
-      "field": "topics.2.title",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating-point grouping and rounded results"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.intro",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Two parenthesizations of the same mathematical sum can round differently on real targets."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.explanation",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On an implementation with binary32 float and round-to-nearest ties-to-even, 16777216 is exactly representable but 16777217 rounds to 16777216."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "This example uses volatile float intermediate objects so each grouping stores its intermediate in float."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "It checks the target format and rounding mode indicator before showing a comparison."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "See floating-point rounding."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line6",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "target outside example contract"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line16",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "left=%.0f right=%.0f\\n"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.expected",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "left=0 right=1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.walkthrough",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The left intermediate rounds away the 1 before cancellation."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The right intermediate is -16777215, exactly representable in binary32, so the final cancellation leaves 1."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "The format and rounding-mode guard checks radix, precision and rounding direction; the illustrated values assume ties-to-even, as on the tested targets."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.pitfall",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Do not use fast-math or claim a floating reduction is always associative."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Preserve the accumulator’s stated order or specify a justified numerical tolerance."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.prediction",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On a binary32 ties-to-even target, predict the two displayed sums."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.question",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Can a regrouped floating reduction be assumed bitwise identical?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.choices.0",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -851,9 +413,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
-      "field": "topics.2.choices.1",
+      "field": "topics.1.choices.1",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -867,9 +429,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
-      "field": "topics.2.why",
+      "field": "topics.1.why",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -878,14 +440,14 @@
           "a1",
           "add",
           null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
+          "Alignment says nothing about the object’s available extent."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/part10.js",
-      "field": "topics.2.tryit",
+      "field": "topics.1.tryit",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "native",
@@ -894,26 +456,20 @@
           "a1",
           "add",
           null,
-          "Change x to 8.0f and z to -8.0f."
+          "Change width to 2."
         ],
         [
           "a2",
           "add",
           null,
-          "Predict left=1 right=1."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Restore the original values."
+          "Predict two full batches and a tail at 4."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "links.floating.title",
+      "field": "links.arrays.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -922,14 +478,14 @@
           "a1",
           "add",
           null,
-          "Course notes: floating-point limits"
+          "Course notes: arrays"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "links.floating.note",
+      "field": "links.arrays.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -938,14 +494,14 @@
           "a1",
           "add",
           null,
-          "Find precision, exponent-range, and subnormal-support macros."
+          "Check array bounds, element types, and array-to-pointer conversion."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "links.fixed.title",
+      "field": "links.pointers.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -954,14 +510,14 @@
           "a1",
           "add",
           null,
-          "Course notes: fixed-width integers"
+          "Course notes: pointers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "links.fixed.note",
+      "field": "links.pointers.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -970,14 +526,14 @@
           "a1",
           "add",
           null,
-          "Check when exact-width types exist and which format macros match them."
+          "Check pointer declarations, null pointers, and valid pointer operations."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "external.floating.title",
+      "field": "external.arrays.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -986,14 +542,14 @@
           "a1",
           "add",
           null,
-          "C reference: floating-point limits"
+          "C reference: arrays"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
-      "field": "external.fixed.title",
+      "field": "external.pointers.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1002,12 +558,12 @@
           "a1",
           "add",
           null,
-          "C reference: fixed-width integers"
+          "C reference: pointers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
       "field": "chapter.exercise.question",
       "severity": "none",
@@ -1018,12 +574,12 @@
           "a1",
           "add",
           null,
-          "Why is the mathematical associative law not enough for float operands?"
+          "Can a full batch include an element past the array end?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/references.js",
       "field": "chapter.exercise.answer",
       "severity": "none",
@@ -1034,12 +590,18 @@
           "a1",
           "add",
           null,
-          "Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."
+          "No."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Array indexing must identify an element within the array; a pointer one past the last element may not be dereferenced."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
@@ -1055,7 +617,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
@@ -1072,12 +634,12 @@
           "a2",
           "add",
           null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
+          "Alignment says nothing about the object’s available extent."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
@@ -1093,7 +655,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
@@ -1110,12 +672,12 @@
           "a2",
           "add",
           null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
+          "Alignment says nothing about the object’s available extent."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
@@ -1131,7 +693,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/2",
+      "route": "#/chapter/simd-memory/1",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
@@ -1147,7 +709,1231 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicate masks and stable selection"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A lane comparison creates a yes/no result for each active element."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Model those results as bits of an unsigned mask."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Bit k represents lane k in a complete four-element batch; index i+k is the original position."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Use inclusive greater-than-or-equal selection."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The scalar tail does not acquire fictitious lanes."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Stable output order follows increasing indices."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line6",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=%zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line11",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " mask=0x%x"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line13",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line16",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=0:\nn=1:\nn=2: 1\nn=3: 1\nn=4: mask=0xa 1 3\nn=5: mask=0xa 1 3 4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The full batch selects lanes 1 and 3, so the mask is 2+8=10 (hex a)."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Index 4 is a scalar-tail match."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A mask bit is relative to its batch."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Printing k instead of i+k fails for later batches."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Using > instead of >= drops scores equal to the threshold."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the mask in the first complete batch and the selected original indices for n=5."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A second full batch at base 4 has mask 0x5."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Which original indices does it select?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0,2"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4,6"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "5,7"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Bits 0 and 2 are relative to the batch base; add 4 to each."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict n=5: mask=0x8 3."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Then restore 80."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Follow the inclusive mask in the five-element call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.scope",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The diagram follows the last call in the original scalar C source only; it does not inspect machine lanes."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.stateLabels.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Batch base"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.stateLabels.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mask"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.stateLabels.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Selected indices"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.what",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Start the first complete batch with a clear mask."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Four positions fit inside the five-element input."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.values.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.values.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0x0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.values.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "none"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.0.output",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=5:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.what",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The comparisons select lanes 1 and 3."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "80 and 100 meet the inclusive limit."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.values.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.values.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0xa"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.values.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "none"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.1.output",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=5:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.what",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Print original positions using the base plus lane index."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The set bits have offsets 1 and 3."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.values.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.values.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0xa"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.values.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "1,3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.2.output",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=5: mask=0xa 1 3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.what",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The scalar tail qualifies."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The fifth score is also equal to 80."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.values.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.values.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "not applicable"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.values.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "1,3,4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.sourceTrace.steps.3.output",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=5: mask=0xa 1 3 4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check array bounds, element types, and array-to-pointer conversion."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "links.pointers.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: pointers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "links.pointers.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check pointer declarations, null pointers, and valid pointer operations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/references.js",
+      "field": "external.pointers.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: pointers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Bits 0 and 2 are relative to the batch base; add 4 to each."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Bits 0 and 2 are relative to the batch base; add 4 to each."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Step 1 of 4 · line 8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.1",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Step 2 of 4 · line 10"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.2",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Step 3 of 4 · line 13"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.3",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Step 4 of 4 · line 16"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.sourceLabel.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Original main.c"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.controlsLabel.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Source steps"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.buttons.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Previous step"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.buttons.1",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Next step"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.1",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Why"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.2",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Batch base"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.3",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mask"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.4",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Selected indices"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/2",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.outputLabel.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Modeled output"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.goal",
       "severity": "none",
@@ -1158,12 +1944,12 @@
           "a1",
           "add",
           null,
-          "Compare two grouping contracts with independent expected results."
+          "Implement a stable bounded selection oracle."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.0",
       "severity": "none",
@@ -1174,12 +1960,12 @@
           "a1",
           "add",
           null,
-          "Run the wide integer and grouping examples unchanged."
+          "Run the starter for empty, short, full and odd sizes."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.1",
       "severity": "none",
@@ -1190,12 +1976,12 @@
           "a1",
           "add",
           null,
-          "Add the empty input case to your own reduction tests."
+          "Change the threshold from 80 to 81, then compare inclusive and strict predicates."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.2",
       "severity": "none",
@@ -1206,18 +1992,12 @@
           "a1",
           "add",
           null,
-          "In the floating example change x to 8.0f and z to -8.0f."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict both groupings for the documented binary32 target."
+          "Change only the final score to 79 and verify the full-batch mask stays the same while selection changes."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.checks.0",
       "severity": "none",
@@ -1228,12 +2008,12 @@
           "a1",
           "add",
           null,
-          "The wide unsigned sum is 8589934591."
+          "At threshold 80, five elements yield indices 1,3,4."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.checks.1",
       "severity": "none",
@@ -1244,12 +2024,12 @@
           "a1",
           "add",
           null,
-          "Empty has sum zero and no minimum or maximum."
+          "At threshold 81, only index 3 is selected."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.checks.2",
       "severity": "none",
@@ -1260,12 +2040,12 @@
           "a1",
           "add",
           null,
-          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
+          "No batch reads beyond n; indices retain input order."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/part10.js",
       "field": "project.example",
       "severity": "none",
@@ -1276,12 +2056,12 @@
           "a1",
           "add",
           null,
-          "simd-reductions-2"
+          "simd-memory-2"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
       "severity": "none",
@@ -1297,7 +2077,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.h1.1",
       "severity": "none",
@@ -1308,12 +2088,12 @@
           "a1",
           "add",
           null,
-          "Compare two grouping contracts with independent expected results"
+          "Implement a stable bounded selection oracle"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.p.2",
       "severity": "none",
@@ -1324,7 +2104,7 @@
           "a1",
           "add",
           null,
-          "Extend the example from Floating-point grouping and rounded results."
+          "Extend the example from Predicate masks and stable selection."
         ],
         [
           "a2",
@@ -1335,7 +2115,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.a.3",
       "severity": "none",
@@ -1346,12 +2126,12 @@
           "a1",
           "add",
           null,
-          "Floating-point grouping and rounded results"
+          "Predicate masks and stable selection"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.h2.4",
       "severity": "none",
@@ -1367,7 +2147,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.5",
       "severity": "none",
@@ -1378,12 +2158,12 @@
           "a1",
           "add",
           null,
-          "Run the wide integer and grouping examples unchanged."
+          "Run the starter for empty, short, full and odd sizes."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.6",
       "severity": "none",
@@ -1394,12 +2174,12 @@
           "a1",
           "add",
           null,
-          "Add the empty input case to your own reduction tests."
+          "Change the threshold from 80 to 81, then compare inclusive and strict predicates."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.7",
       "severity": "none",
@@ -1410,18 +2190,12 @@
           "a1",
           "add",
           null,
-          "In the floating example change x to 8.0f and z to -8.0f."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict both groupings for the documented binary32 target."
+          "Change only the final score to 79 and verify the full-batch mask stays the same while selection changes."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.h2.8",
       "severity": "none",
@@ -1437,7 +2211,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.p.9",
       "severity": "none",
@@ -1471,7 +2245,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.h2.10",
       "severity": "none",
@@ -1487,7 +2261,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.11",
       "severity": "none",
@@ -1498,12 +2272,12 @@
           "a1",
           "add",
           null,
-          "The wide unsigned sum is 8589934591."
+          "At threshold 80, five elements yield indices 1,3,4."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.12",
       "severity": "none",
@@ -1514,12 +2288,12 @@
           "a1",
           "add",
           null,
-          "Empty has sum zero and no minimum or maximum."
+          "At threshold 81, only index 3 is selected."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.li.13",
       "severity": "none",
@@ -1530,12 +2304,12 @@
           "a1",
           "add",
           null,
-          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
+          "No batch reads beyond n; indices retain input order."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.p.14",
       "severity": "none",
@@ -1557,7 +2331,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.label.15",
       "severity": "none",
@@ -1573,7 +2347,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.nav.17.aria-label",
       "severity": "none",
@@ -1589,7 +2363,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.a.18",
       "severity": "none",
@@ -1600,12 +2374,12 @@
           "a1",
           "add",
           null,
-          "PreviousFloating-point grouping and rounded results"
+          "PreviousPredicate masks and stable selection"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-reductions/practice",
+      "route": "#/chapter/simd-memory/practice",
       "source": "dist/readings.js",
       "field": "project.a.19",
       "severity": "none",
@@ -1616,7 +2390,7 @@
           "a1",
           "add",
           null,
-          "Next lesson · Chapter 47Rows and contiguous columns"
+          "Next lesson · Chapter 47Wide integer sum, minimum and maximum"
         ]
       ]
     }

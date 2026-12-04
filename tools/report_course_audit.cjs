@@ -50,6 +50,7 @@ const lines=[
  '',
  '- [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).',
  '- [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).',
+ '- [POSIX descriptor I/O](os-fd-io-editorial-decisions.md): chapter 39; actual bounded pipe, short reads and explicit partial/error write adapter. [Exact E2.2 delta](curriculum-os-fd-io-delta.json).',
  '- [Dedicated SIMD foundations](../simd-foundations-coverage.md): current chapters 42–45, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.',
  '- [SIMD applications](../simd-applications-coverage.md): current chapters 46–48, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.',
  '- [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 52–54; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).',

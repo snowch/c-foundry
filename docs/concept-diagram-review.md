@@ -671,3 +671,10 @@ rather than reusing a generic architecture animation.
 | --- | --- |
 | [38.1 Separate process state and pipe bytes](https://snowch.github.io/c-foundry/#/chapter/os-processes/1) | Keep the accessible three-observation table and actual separate state, pipe bytes and collected status. A schedule diagram would suggest an order the OS does not promise. |
 | [38.2 Replacing a child program and collecting status](https://snowch.github.io/c-foundry/#/chapter/os-processes/2) | Use actual fixed local exec and checked failure output; no invented timeline or universal interpretation of an exit code. |
+
+## POSIX descriptor I/O — E2.2
+
+| Lesson | Decision |
+| --- | --- |
+| [39.1 Descriptor ownership, short reads and EOF](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/1) | Retain actual pipe output and accessible read-contract table; no drawing implies a fixed kernel read split. |
+| [39.2 Recoverable interruption and partial writes](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/2) | Keep the finite scripted adapter, exact transferred bytes and remaining/error result; do not depict a simulated interrupt as an observed device event. |

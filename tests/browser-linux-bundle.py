@@ -27,7 +27,7 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
         assert data==(root/relative).read_bytes()
     course=json.loads(archive.extractfile('c-foundry/native/course.json').read())
     part8=[c for c in course['chapters'] if c['part']==7]
-    assert len(part8)==5 and sum(len(c['topics']) for c in part8)==16
+    assert len(part8)==6 and sum(len(c['topics']) for c in part8)==18
     for chapter in part8:
         assert chapter['execution']['mode']=='linux'
         for topic in chapter['topics']:
@@ -46,4 +46,4 @@ assert 'native/projects/tinydb/column.c' in source_index['files']
 for path,code in source_index['files'].items():
     assert path.startswith('native/') and Path(path).suffix in {'.c','.h'}
     assert code==(root/path).read_text()
-print('PASS exact browser bundle provenance, safe archive paths, all sixteen process/concurrency sources, GDB starters/references, projects and editable C source parity')
+print('PASS exact browser bundle provenance, safe archive paths, all eighteen process/concurrency sources, GDB starters/references, projects and editable C source parity')

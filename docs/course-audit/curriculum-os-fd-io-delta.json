@@ -1,0 +1,2934 @@
+{
+  "baseline": "0d1a2417ddcd6b58523ab9d5e9265c7d3fbb472c",
+  "scope": "One new POSIX descriptor I/O chapter and exact current order/ordinal changes; all earlier history retained.",
+  "items": [
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 42C11 threading facilities versus POSIX threads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 43C11 threading facilities versus POSIX threads"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 41 · Practice"
+      ],
+      "replacement": [
+        "Chapter 42 · Practice"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.35",
+      "original": [
+        "Next lesson · Chapter 43Independent lanes and unsigned wrap"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 44Independent lanes and unsigned wrap"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 42 · Practice"
+      ],
+      "replacement": [
+        "Chapter 43 · Practice"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 41Atomic operations and happens-before relationships"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 42Atomic operations and happens-before relationships"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 40 · Practice"
+      ],
+      "replacement": [
+        "Chapter 41 · Practice"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 59Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 60Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 58 · Practice"
+      ],
+      "replacement": [
+        "Chapter 59 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 61Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 62Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 60 · Practice"
+      ],
+      "replacement": [
+        "Chapter 61 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 58Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 59Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 57 · Practice"
+      ],
+      "replacement": [
+        "Chapter 58 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run actual POSIX descriptor operations and a controlled write adapter in Browser Linux or a supported native POSIX host.",
+        "The inline ISO C runner is not a POSIX descriptor environment."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Transfer bounded bytes and preserve exact progress when I/O cannot finish."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "File descriptors and partial I/O"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/part8.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "POSIX descriptors are integer handles for open resources; C stdio streams are library objects that may buffer I/O.",
+        "A successful read or write can transfer fewer bytes than requested.",
+        "Learn to count progress, distinguish EOF from error, and preserve partial results.",
+        "The first example uses a real local pipe; the second uses an explicitly scripted write adapter to exercise results that ordinary small writes may not reliably produce.",
+        "Both use POSIX types and run in Browser Linux or a supported native POSIX host."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/part8.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Track descriptor ownership and distinguish EOF, errors and short reads."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/part8.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Use actual bounded reads and count bytes before interpreting the result."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io",
+      "source": "dist/part8.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Retry interruption without losing progress; report partial transfer and stop on zero write."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Descriptor ownership, short reads and EOF"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Advance by the actual count and continue"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Treat it as EOF"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Advance by the requested size"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.code.output.line42",
+      "original": [],
+      "replacement": [
+        "bytes=%zu message=%.4s at_least_two_reads=%d eof=%d\\n"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Read outcomes for a nonempty pipe request"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Return"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Meaning"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Action"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "Positive"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Bytes transferred"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "Advance by actual count"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "EOF"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "Stop; reject an incomplete frame"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "-1, EINTR"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "Interrupted before transfer"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "Retry with unchanged offset"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "-1, other error"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "Failure"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "Close owned descriptor and report failure"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "bytes=4 message=C17! at_least_two_reads=1 eof=1"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Read read(2) in the bundled manual.",
+        "POSIX read returns a signed count: positive bytes transferred, zero for EOF on this nonempty pipe request, or -1 on error with errno set.",
+        "The requested count here is at most two; four bytes therefore require at least two positive reads.",
+        "A smaller positive result advances by that count, not the requested count.",
+        "The write end is closed after transferring the four bytes; with no other writer, the reader can observe EOF.",
+        "Each descriptor has a clear owner; the program attempts to close acquired descriptors on success and failure, reporting close failure on the normal completion path.",
+        "An ISO C FILE stream is a library object with its own buffering and state; successful POSIX fdopen associates a descriptor with a stream, and fclose closes its associated descriptor on success.",
+        "Do not mix stream and descriptor I/O without handling their coordination rules."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "A descriptor identifies an open resource; a short positive read is not EOF."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not assume one read fills a buffer or that zero means a temporary error.",
+        "Do not interpret a negative ssize_t as size_t before checking it.",
+        "Do not use an uninitialized or closed descriptor.",
+        "The small pipe fixture does not imply every large blocking write can finish before a reader starts."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the four bytes and whether at least two positive reads and final EOF will be observed."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "What should happen after a positive read smaller than the requested count?"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change \"C17!\"",
+        "to \"C23?\"",
+        "and predict bytes=4 message=C23?",
+        "at_least_two_reads=1 eof=1.",
+        "Edit native/examples/os-fd-io-1/main.c in Browser Linux and run make example EXAMPLE=os-fd-io-1 RUN_ONLY=1."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The small bounded write finishes before the first read.",
+        "The reader requests no more than two bytes per call, retries EINTR and checks each positive count.",
+        "EOF before all four bytes is a truncated frame; EOF after the four bytes confirms the exact length.",
+        "This four-byte run demonstrates bounded multiple reads, not necessarily a positive result shorter than its request.",
+        "The printed boolean is stable even if actual positive reads split differently.",
+        "The independent checker also uses a three-byte truncated frame with two-byte requests, observes a short positive return and requires rejection at EOF."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The returned number is the count actually transferred.",
+        "Only zero on this nonempty request indicates EOF."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The returned number is the count actually transferred.",
+        "Only zero on this nonempty request indicates EOF."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The returned number is the count actually transferred.",
+        "Only zero on this nonempty request indicates EOF."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "external.main.title",
+      "original": [],
+      "replacement": [
+        "C reference: main"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "external.strings.title",
+      "original": [],
+      "replacement": [
+        "C reference: byte strings"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.main.note",
+      "original": [],
+      "replacement": [
+        "Check the supported forms of main and what returning a status means."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.main.title",
+      "original": [],
+      "replacement": [
+        "Course notes: main"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.strings.note",
+      "original": [],
+      "replacement": [
+        "strlen - calculate the length of a string"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/1",
+      "source": "dist/references.js",
+      "field": "links.strings.title",
+      "original": [],
+      "replacement": [
+        "Read strlen(3)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Recoverable interruption and partial writes"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "No bytes could have been transferred"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Two bytes were accepted; report partial progress and failure"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "The entire buffer was written"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.code.output.line53",
+      "original": [],
+      "replacement": [
+        "%s done=%zu bytes=%.*s failed=%d calls=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "A real POSIX write may return a positive short count, or -1 with errno such as EINTR before transferring bytes.",
+        "Retry interruption at the same offset; advance only after a positive count.",
+        "Return the completed count on other failures so callers do not blindly repeat bytes that were already transferred.",
+        "A zero result for a nonempty request cannot advance this loop, so the wrapper reports EIO rather than spinning.",
+        "The example uses a finite scripted sink, not an observed physical I/O device: -1 in its script means return -1 with EINTR, -2 means return -1 with EIO, and nonnegative steps are positive byte counts or zero.",
+        "A real sink could call write with its owned descriptor; this adapter copies only the accepted bytes into a bounded array and records call counts.",
+        "The script is finite and rejects excess requests.",
+        "An interrupted call may be retried; indefinite interruption or nonblocking EAGAIN needs a caller policy, not a busy retry loop."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "A partial write accepts some bytes even if a later call fails."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not restart a partial write from byte zero or count an interrupted or zero-progress call as success.",
+        "Do not mistake this finite scripted adapter for an actual kernel interrupt, storage durability or proof of a device performance property."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict completed bytes, calls and failure for all three scripts.",
+        "Which case leaves two bytes accepted?"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "What does a later EIO after two accepted bytes mean to the caller?"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Edit the example payload from \"C17!\"",
+        "to \"C23?\".",
+        "Predict the complete message and partial bytes C2, with the same done/failure/call counts.",
+        "Run only the edited example and compare the three lines."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The first script accepts one byte, reports EINTR without copying anything, then accepts two and one.",
+        "The second accepts two bytes before reporting EIO; the returned offset stays two.",
+        "The third returns zero on its first call, so the result reports zero progress and failure.",
+        "The printed bytes come from the independent bounded sink, not the input pointer or the requested size.",
+        "The failed boolean reports failure, not the exact error identity; the checker separately compares Result.error to symbolic error constants including a distinct non-EINTR error."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "A later failure does not undo positive counts already returned by earlier calls."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "A later failure does not undo positive counts already returned by earlier calls."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "A later failure does not undo positive counts already returned by earlier calls."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "Advance only by the returned positive count; report remaining work and errors."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Can a partial write be counted as a complete transfer?"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "external.main.title",
+      "original": [],
+      "replacement": [
+        "C reference: main"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "external.strings.title",
+      "original": [],
+      "replacement": [
+        "C reference: byte strings"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.main.note",
+      "original": [],
+      "replacement": [
+        "Check the supported forms of main and what returning a status means."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.main.title",
+      "original": [],
+      "replacement": [
+        "Course notes: main"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.strings.note",
+      "original": [],
+      "replacement": [
+        "strlen - calculate the length of a string"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/2",
+      "source": "dist/references.js",
+      "field": "links.strings.title",
+      "original": [],
+      "replacement": [
+        "Read strlen(3)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.15",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.16",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.12",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "Edit the chapter example in Browser Linux and run the command with your changes.",
+        "Keep RUN_ONLY=1 to see changed output instead of checking against the original output."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.19",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.14",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_fd_io.py --compiler gcc"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.10.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "A zero read is EOF for this nonempty request, not a successful byte transfer."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Only positive counts advance the offset; the first error preserves the number already transferred."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "The scripted write adapter models outcomes; it does not demonstrate an actual OS interrupt."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_fd_io.py --compiler gcc"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "os-fd-io-1"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Defend a bounded byte-transfer contract with independent output and failure checks."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict the real pipe output, including the minimum number of positive reads."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Edit the four message bytes and compare the actual result with your independently written line."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Run the scripted write example and explain every return, including the interrupted call, partial error and zero progress."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Use the independent checker for actual short reads, EOF/error and scripted failure cases."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.29",
+      "original": [],
+      "replacement": [
+        "PreviousRecoverable interruption and partial writes"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 40Concurrency versus parallelism"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Descriptor ownership, short reads and EOF"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Transfer bounded bytes and preserve exact progress when I/O cannot finish"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.21",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.26",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.22",
+      "original": [],
+      "replacement": [
+        "A zero read is EOF for this nonempty request, not a successful byte transfer."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.23",
+      "original": [],
+      "replacement": [
+        "Only positive counts advance the offset; the first error preserves the number already transferred."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.24",
+      "original": [],
+      "replacement": [
+        "The scripted write adapter models outcomes; it does not demonstrate an actual OS interrupt."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict the real pipe output, including the minimum number of positive reads."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Edit the four message bytes and compare the actual result with your independently written line."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Run the scripted write example and explain every return, including the interrupted call, partial error and zero progress."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Use the independent checker for actual short reads, EOF/error and scripted failure cases."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.28.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 39 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Defend a bounded byte-transfer contract with independent output and failure checks."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.25",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Descriptor ownership, short reads and EOF.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-O2\"]"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "        mutants = ["
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "            (\"restart\", \"sink(context, data + done, size - done)\", \"sink(context, data, size - done)\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "            (\"interrupt\", \"if (error == EINTR) continue;\", \"if (error == EINTR) return (struct Result){done, error};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "            (\"partial\", \"return (struct Result){done, error};\", \"return (struct Result){0, error};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "            (\"false success\", \"return (struct Result){done, error};\", \"return (struct Result){done, 0};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "            (\"zero progress\", \"if (n == 0 || (size_t)n > size - done)\", \"if ((size_t)n > size - done)\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "        ]"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "        # The finite adapter returns EIO after its script is exhausted; even"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "        # the zero-progress mutant terminates, with a wrong call count."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "        for label, old, new in mutants:"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "            assert run(replace_once(second, old, new)) != (0, original, \"\"), label"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "def replace_once(code, old, new):"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "    assert code.count(old) == 1, old"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "    return code.replace(old, new)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "    parser = argparse.ArgumentParser()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument(\"--compiler\", default=\"gcc\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        "    args = parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Actual POSIX pipe and finite scripted I/O checks in disposable scratch.\"\"\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        "    cc = shlex.split(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-fd-io-\") as name:"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "        folder = pathlib.Path(name)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "        source, exe = folder / \"main.c\", folder / \"example\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "        def run(code):"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "            source.write_text(code)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "            subprocess.run(cc + FLAGS + [str(source), \"-o\", str(exe)], check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "            result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=15)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "            return result.returncode, result.stdout.rstrip(\"\\n\"), result.stderr"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "        def check(code, expected, status=0):"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "            assert run(code) == (status, expected, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "        first = (ROOT / \"native/examples/os-fd-io-1/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "        second = (ROOT / \"native/examples/os-fd-io-2/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "        original = \"bytes=4 message=C17! at_least_two_reads=1 eof=1\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "        check(first, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(first, '\"C17!\"', '\"C23?\"'),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "              \"bytes=4 message=C23? at_least_two_reads=1 eof=1\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "        # Limit the actual request to one byte; still the same four-byte frame."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(first, \"remaining < 2 ? remaining : 2\", \"remaining < 1 ? remaining : 1\"), original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "        # Short EOF and actual invalid-descriptor failure. The owned read end"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "import pathlib"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "        # is still closed by the error branch."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(first, \"sizeof payload - 1\", \"2\"), \"\", 4)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "        # A fifth byte is not EOF after the expected four-byte frame."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(first, \"sizeof payload - 1\", \"sizeof payload\"), \"\", 5)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(first, \"read(ends[0], received + done, request)\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "                           \"read(-1, received + done, request)\"), \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "        # Safe mutant: wrong minimum predicate is false for the bounded reads."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "        assert run(replace_once(first, \"calls >= 2\", \"calls < 2\")) != (0, original, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "        # With exactly three bytes already written, at least one positive"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "import shlex"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "        # read is shorter than its two-byte request. Initialize scratch"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "        # receive storage so the wrong-advance variant cannot read indeterminate bytes."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "        short = replace_once(first, \"sizeof payload - 1\", \"3\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line53",
+      "original": [],
+      "replacement": [
+        "        short = replace_once(short, \"char received[4], extra;\", \"char received[4] = {0}, extra;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "        short = replace_once(short, \"ssize_t n = read(ends[0], received + done, request);\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "                             'ssize_t n = read(ends[0], received + done, request);\\n'"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "                             '        if (n > 0 && (size_t)n < request) fputs(\"short-positive\\\\n\", stderr);')"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "        def short_contract(result):"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "            status, stdout, stderr = result"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line59",
+      "original": [],
+      "replacement": [
+        "            return status == 4 and stdout == \"\" and set(stderr.splitlines()) == {\"short-positive\"}"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "        assert short_contract(run(short))"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "        wrong_advance = replace_once(short, \"done += (size_t)n;\\n        ++calls;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line62",
+      "original": [],
+      "replacement": [
+        "                                     \"done += request;\\n        ++calls;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line63",
+      "original": [],
+      "replacement": [
+        "        assert not short_contract(run(wrong_advance))"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line67",
+      "original": [],
+      "replacement": [
+        "        original = (\"interrupted done=4 bytes=C17! failed=0 calls=4\\n\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line68",
+      "original": [],
+      "replacement": [
+        "                    \"partial done=2 bytes=C1 failed=1 calls=2\\n\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line69",
+      "original": [],
+      "replacement": [
+        "                    \"zero done=0 bytes= failed=1 calls=1\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "        edited = (\"interrupted done=4 bytes=C23? failed=0 calls=4\\n\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "                  \"partial done=2 bytes=C2 failed=1 calls=2\\n\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line72",
+      "original": [],
+      "replacement": [
+        "                  \"zero done=0 bytes= failed=1 calls=1\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line73",
+      "original": [],
+      "replacement": [
+        "        check(second, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(second, '\"C17!\"', '\"C23?\"'), edited)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 scripted write original/edit and literal accepted bytes\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "        # Independent symbolic error oracle: the output boolean alone"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "        # cannot distinguish EIO from a different errno. Add a scratch-only"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line78",
+      "original": [],
+      "replacement": [
+        "        # assertion to the real example after write_all returns."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "        error_oracle = replace_once(second, \"#include <stdio.h>\", \"#include <stdio.h>\\n#include <stdlib.h>\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "        anchor = \"struct Result r = write_all(scripted_write, &s, payload, sizeof payload - 1);\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "        expected = 'int want = strcmp(label, \"interrupted\") == 0 ? 0 : EIO;'"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "        error_oracle = replace_once(error_oracle, anchor, anchor + \"\\n    \" + expected +"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "                                    \"\\n    if (r.error != want) exit(7);\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "        check(error_oracle, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "        wrong_error = replace_once(error_oracle, \"int error = errno;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "                                   \"int error = errno == EINTR ? EINTR : EINVAL;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "        assert run(wrong_error)[0] == 7"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        # A distinct non-EINTR result must propagate EAGAIN rather than"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "        # assuming all failures are EIO. Zero progress still maps to EIO."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line90",
+      "original": [],
+      "replacement": [
+        "        distinct = replace_once(error_oracle, \"errno = step == -1 ? EINTR : EIO;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "                                \"errno = step == -1 ? EINTR : EAGAIN;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        distinct = replace_once(distinct, expected,"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "                                'int want = strcmp(label, \"interrupted\") == 0 ? 0 : '"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "                                'strcmp(label, \"partial\") == 0 ? EAGAIN : EIO;')"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "        check(distinct, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "        hardcoded = replace_once(distinct, \"int error = errno;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "                                 \"int error = errno == EINTR ? EINTR : EIO;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "        assert run(hardcoded)[0] == 7"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.29",
+      "original": [
+        "Next lesson · Chapter 39Concurrency versus parallelism"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 39Descriptor ownership, short reads and EOF"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 52Row, column and tiled order"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 53Row, column and tiled order"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 52 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 54Amdahl and fixed work"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 55Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 53 · Practice"
+      ],
+      "replacement": [
+        "Chapter 54 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 56Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 57Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 55 · Practice"
+      ],
+      "replacement": [
+        "Chapter 56 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 53Event totals, rates and IPC"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 54Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 52 · Practice"
+      ],
+      "replacement": [
+        "Chapter 53 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 51Compare equivalent C reductions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 52Compare equivalent C reductions"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 55A synthetic Roofline bound"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 56A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 54 · Practice"
+      ],
+      "replacement": [
+        "Chapter 55 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 61 · Practice"
+      ],
+      "replacement": [
+        "Chapter 62 · Practice"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 57Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 58Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 56 · Practice"
+      ],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 45Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 46Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 44 · Practice"
+      ],
+      "replacement": [
+        "Chapter 45 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 50Equivalent work before timing"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 51Equivalent work before timing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 44From a scalar loop to target code"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 45From a scalar loop to target code"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 43 · Practice"
+      ],
+      "replacement": [
+        "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 48Masks to stable row positions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49Masks to stable row positions"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 47 · Practice"
+      ],
+      "replacement": [
+        "Chapter 48 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 46Wide integer sum, minimum and maximum"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 47Wide integer sum, minimum and maximum"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 45 · Practice"
+      ],
+      "replacement": [
+        "Chapter 46 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 47Rows and contiguous columns"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 48Rows and contiguous columns"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 46 · Practice"
+      ],
+      "replacement": [
+        "Chapter 47 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 50A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 48 · Practice"
+      ],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 60Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 61Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 59 · Practice"
+      ],
+      "replacement": [
+        "Chapter 60 · Practice"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [
+        "Next lesson · Chapter 40Mutexes and condition variables"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 41Mutexes and condition variables"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 39 · Practice"
+      ],
+      "replacement": [
+        "Chapter 40 · Practice"
+      ]
+    }
+  ]
+}

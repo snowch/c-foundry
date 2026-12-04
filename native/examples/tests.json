@@ -1753,6 +1753,26 @@
       ]
     }
   ],
+  "os-fd-io-1": [
+    {
+      "name": "Descriptor ownership, short reads and EOF",
+      "input": "",
+      "expected": "bytes=4 message=C17! at_least_two_reads=1 eof=1",
+      "sources": [
+        "os-fd-io-1/main.c"
+      ]
+    }
+  ],
+  "os-fd-io-2": [
+    {
+      "name": "Recoverable interruption and partial writes",
+      "input": "",
+      "expected": "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1",
+      "sources": [
+        "os-fd-io-2/main.c"
+      ]
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",

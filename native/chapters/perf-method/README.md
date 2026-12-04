@@ -1,4 +1,4 @@
-# Chapter 50: Performance experiments and correctness
+# Chapter 51: Performance experiments and correctness
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Learn to separate equivalent logical work, synthetic sample models and actual ti
 - Summarize repeated correct trials and variation.
 - Reject invalid sizes and clock readings before publishing results.
 
-## 50.1 Equivalent work before timing
+## 51.1 Equivalent work before timing
 
 Start with a hypothesis and a correctness contract. Two traversals of the same initialized matrix must visit the same elements and compute the same result.
 
@@ -97,7 +97,7 @@ make example EXAMPLE=perf-method-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 50.2 Verify repeated trials
+## 51.2 Verify repeated trials
 
 Check every trial before comparing durations. Repeated trials expose variation instead of turning a single observation into a claim.
 
@@ -188,7 +188,7 @@ make example EXAMPLE=perf-method-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 50.3 Sizes and clock boundaries
+## 51.3 Sizes and clock boundaries
 
 Validate the problem size and the clock contract before any measurement. A zero interval is a resolution limitation, not proof of instant work.
 

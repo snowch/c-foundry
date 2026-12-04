@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 40.3 Lock ordering, deadlocks, and starvation
+## 41.3 Lock ordering, deadlocks, and starvation
 
 Lock ordering prevents circular wait when every path follows the same global order. It does not by itself guarantee fairness or eliminate every blocking failure.
 
