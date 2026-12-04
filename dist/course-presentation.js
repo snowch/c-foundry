@@ -18,7 +18,7 @@
     row = document.createElement("section");
   row.className = "course-navigation";
   row.innerHTML =
-    '<div class="course-location"><span id="course-control-slot"></span><button type="button" class="quiet-button" id="course-open-editor" hidden>Open editor</button><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><div id="course-contents" hidden></div>';
+    '<div class="course-location"><div class="course-position"><span class="location-caption">You are here</span><strong id="location-title" hidden></strong><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><span id="course-control-slot"></span><button type="button" class="quiet-button" id="course-open-editor" hidden>Open editor</button></div><div id="course-contents" hidden></div>';
   document.querySelector("main").before(row);
   $("course-control-slot").append(button);
   button.innerHTML = "Course contents " + materialSymbol("expand_more");
@@ -255,7 +255,7 @@
               : {
                   href: "#/course",
                   label: "Course overview",
-                  title: "All parts",
+                  title: current.segments[0] === "course" ? "Course overview" : "All parts",
                 },
           ) +
           card(
@@ -264,7 +264,7 @@
               : {
                   href: "#/course",
                   label: "Course overview",
-                  title: "All parts",
+                  title: current.segments[0] === "course" ? "Course overview" : "All parts",
                 },
           ) +
           "</nav>",
@@ -317,10 +317,10 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      `<p id="course-row-progress" role="status"></p><div class="course-part-list">${courseParts.map(p=>`
+      `<div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All ${courseParts.length} parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
-          <div class="outline-part-body"><a class="outline-part-overview" href="${p.href}">Part overview ${materialSymbol('chevron_right')}</a>
+          <div class="outline-part-body"><div class="outline-detail-heading"><h3>Part ${p.number} · ${escape(p.title)}</h3><a class="outline-part-overview" href="${p.href}">Part overview</a></div>
           <div class="course-chapter-list">${p.chapters.map(c=>{
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
             return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
@@ -351,19 +351,13 @@
     const current=route();
     if(!outlineParts.length){initializeOutline();reset=true;}
     if(reset) {
-      // An actual route takes precedence. A course/generic overview resumes
-      // the last known part (or Part 1), without labelling it the current page.
-      const resumed=last();
-      const resumePart=courseParts.find(p=>p.lessons.some(l=>l.id===resumed));
-      const part=current.part||resumePart||courseParts[0];
-      const resumeChapter=part.chapters.find(c=>c.lessons.some(l=>l.id===resumed));
-      outlineParts.forEach(entry=>{entry.node.open=entry.part===part;});
-      outlineChapters.forEach(entry=>{
-        const active=entry.part===part
-          ? part.chapters.find(c=>c.id===current.chapter?.id)||(!current.part&&resumeChapter)||part.chapters[0]
-          : entry.part.chapters[0];
-        entry.node.open=entry.chapter===active;
-      });
+      for(const {part,node} of outlineParts){
+        node.open=part===current.part;
+        const summary=node.querySelector('summary');
+        if(part===current.part)summary.setAttribute('aria-current','location');
+        else summary.removeAttribute('aria-current');
+      }
+      for(const {chapter,node} of outlineChapters)node.open=chapter.id===current.chapter?.id;
       contents.querySelector('.outline-workspaces').open=false;
       for(const detail of contents.querySelectorAll('[data-learning-path]')){
         const active=(current.segments[0]==="architecture"&&detail.dataset.learningPath==="architecture")||
@@ -396,11 +390,16 @@
       setCurrent(link,link.getAttribute('href')===location.hash);
 
   }
-  button.onclick = () => {
-    const opening = $("course-contents").hidden;
-    button.setAttribute("aria-expanded", String(opening));
-    $("course-contents").hidden = !opening;
-    if (opening) outline();
+  function openContents() {
+    button.setAttribute("aria-expanded", "true");
+    contents.hidden = false;
+    outline();
+  }
+  button.onclick = () => contents.hidden ? openContents() : close();
+  $("course-outline-button").onclick = () => {
+    openContents();
+    $("parts-map-title").focus({preventScroll:true});
+    row.scrollIntoView({block:"start"});
   };
   $("course-contents").addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
@@ -422,9 +421,12 @@
     }
   });
   function breadcrumbs(current) {
+    const title = $("location-title");
+    title.textContent = current.topic?.title || current.practice?.title || current.chapter?.title || current.part?.title || "";
+    title.hidden = !title.textContent;
     const crumbs = [
       {
-        title: "All parts",
+        title: current.segments[0] === "course" ? "Course overview" : "All parts",
         href: current.segments[0] === "course" ? null : "#/course",
       },
     ];
@@ -559,7 +561,7 @@
             : {
                 href: "#/course",
                 label: "Course overview",
-                title: "All parts",
+                title: current.segments[0] === "course" ? "Course overview" : "All parts",
               },
       );
     if (!next && !nextPractice) {

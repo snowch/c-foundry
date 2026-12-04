@@ -32,7 +32,11 @@ async function layout(page){
    ['Introduction to Linux Device Drivers in C','https://snowch.github.io/c-linux-device-driver-lab/'],
   ];
   await expect(page.locator('#hub-count')).toHaveText('0 / 11 parts complete (all readings marked, not mastery)');
-  await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-outline-title')).toBeFocused();
+  await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#parts-map-title')).toBeFocused();
+  await expect(page.locator('#course-menu-button')).toHaveAttribute('aria-expanded','true');
+  await expect(page.locator('.outline-part > summary:visible')).toHaveCount(11);
+  await expect(page.locator('.outline-part[open]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
   // Independent prerequisite and boundary oracle for the current curriculum.
   // The generic preceding-part rule applies only to Parts 2–8.

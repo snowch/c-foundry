@@ -395,8 +395,8 @@
       "field": "breadcrumbs/span[0]/span[0]/#text[0]",
       "kind": "text",
       "original": "All parts",
-      "replacement": "All parts",
-      "disposition": "retain",
+      "replacement": "Course overview",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -133640,8 +133640,8 @@
       "field": "breadcrumbs/span[0]/span[0]/#text[0]",
       "kind": "text",
       "original": "All parts",
-      "replacement": "All parts",
-      "disposition": "retain",
+      "replacement": "Course overview",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -162526,15 +162526,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/1",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/1",
       "field": "progress@role",
       "kind": "attribute",
@@ -162571,15 +162562,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/1",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/1",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -162603,6 +162585,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/1",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162653,7 +162644,16 @@
     },
     {
       "route": "#/part/1",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 1 · Learn the language",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/1",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -162662,7 +162662,7 @@
     },
     {
       "route": "#/part/1",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/1",
@@ -162671,19 +162671,10 @@
     },
     {
       "route": "#/part/1",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/1",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162702,15 +162693,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-1",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/1",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -165874,15 +165856,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/2",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/2",
       "field": "progress@role",
       "kind": "attribute",
@@ -165919,15 +165892,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/2",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/2",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -165951,6 +165915,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/2",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -166001,7 +165974,16 @@
     },
     {
       "route": "#/part/2",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 2 · Understand memory and practical C",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/2",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -166010,7 +165992,7 @@
     },
     {
       "route": "#/part/2",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/2",
@@ -166019,19 +166001,10 @@
     },
     {
       "route": "#/part/2",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/2",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -166050,15 +166023,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-2",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/2",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -169411,15 +169375,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/3",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/3",
       "field": "progress@role",
       "kind": "attribute",
@@ -169456,15 +169411,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/3",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/3",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -169488,6 +169434,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/3",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -169538,7 +169493,16 @@
     },
     {
       "route": "#/part/3",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 3 · Learn to reason about algorithms",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/3",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -169547,7 +169511,7 @@
     },
     {
       "route": "#/part/3",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/3",
@@ -169556,19 +169520,10 @@
     },
     {
       "route": "#/part/3",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/3",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -169587,15 +169542,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-3",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/3",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -173002,15 +172948,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/4",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/4",
       "field": "progress@role",
       "kind": "attribute",
@@ -173047,15 +172984,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/4",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/4",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -173079,6 +173007,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -173129,7 +173066,16 @@
     },
     {
       "route": "#/part/4",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4 · Build data structures in C",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -173138,7 +173084,7 @@
     },
     {
       "route": "#/part/4",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/4",
@@ -173147,19 +173093,10 @@
     },
     {
       "route": "#/part/4",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/4",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -173178,15 +173115,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-4",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/4",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -176305,15 +176233,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/5",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/5",
       "field": "progress@role",
       "kind": "attribute",
@@ -176350,15 +176269,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/5",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/5",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -176382,6 +176292,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/5",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -176432,7 +176351,16 @@
     },
     {
       "route": "#/part/5",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 5 · Build TinyDB",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/5",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -176441,7 +176369,7 @@
     },
     {
       "route": "#/part/5",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/5",
@@ -176450,19 +176378,10 @@
     },
     {
       "route": "#/part/5",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/5",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -176481,15 +176400,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-5",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/5",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -179671,15 +179581,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/6",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/6",
       "field": "progress@role",
       "kind": "attribute",
@@ -179716,15 +179617,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/6",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/6",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -179748,6 +179640,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/6",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -179798,7 +179699,16 @@
     },
     {
       "route": "#/part/6",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 6 · Make the database faster and more reliable",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/6",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -179807,7 +179717,7 @@
     },
     {
       "route": "#/part/6",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/6",
@@ -179816,19 +179726,10 @@
     },
     {
       "route": "#/part/6",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/6",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -179847,15 +179748,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-6",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/6",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -183262,15 +183154,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/7",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/7",
       "field": "progress@role",
       "kind": "attribute",
@@ -183307,15 +183190,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/7",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/7",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -183339,6 +183213,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/7",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -183389,7 +183272,16 @@
     },
     {
       "route": "#/part/7",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 7 · Writing portable C",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/7",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -183398,7 +183290,7 @@
     },
     {
       "route": "#/part/7",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/7",
@@ -183407,19 +183299,10 @@
     },
     {
       "route": "#/part/7",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/7",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -183438,15 +183321,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-7",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/7",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -191056,15 +190930,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/8",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/8",
       "field": "progress@role",
       "kind": "attribute",
@@ -191101,15 +190966,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/8",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/8",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -191133,6 +190989,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/8",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -191183,7 +191048,16 @@
     },
     {
       "route": "#/part/8",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 8 · Concurrency in C",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/8",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -191192,7 +191066,7 @@
     },
     {
       "route": "#/part/8",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/8",
@@ -191201,19 +191075,10 @@
     },
     {
       "route": "#/part/8",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/8",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -191232,15 +191097,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-8",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/8",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -196375,15 +196231,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/9",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/9",
       "field": "progress@role",
       "kind": "attribute",
@@ -196420,15 +196267,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/9",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/9",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -196452,6 +196290,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/9",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -196502,7 +196349,16 @@
     },
     {
       "route": "#/part/9",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 9 · SIMD programming in C",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/9",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -196511,7 +196367,7 @@
     },
     {
       "route": "#/part/9",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/9",
@@ -196520,19 +196376,10 @@
     },
     {
       "route": "#/part/9",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/9",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -196551,15 +196398,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-9",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/9",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -208003,15 +207841,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/10",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/10",
       "field": "brand@aria-label",
       "kind": "attribute",
@@ -208174,15 +208003,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/10",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/10",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -208206,6 +208026,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/10",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -208256,7 +208085,16 @@
     },
     {
       "route": "#/part/10",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 10 · Performance engineering",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/10",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -208265,7 +208103,7 @@
     },
     {
       "route": "#/part/10",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/10",
@@ -208274,19 +208112,10 @@
     },
     {
       "route": "#/part/10",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/10",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -208305,15 +208134,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-10",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/10",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -218335,15 +218155,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/part/11",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/lab/11",
       "field": "brand@aria-label",
       "kind": "attribute",
@@ -218506,15 +218317,6 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
-      "route": "#/lab/11",
-      "field": "current outline link/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
-      "disposition": "add",
-      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
-    },
-    {
       "route": "#/part/11",
       "field": "outline@data-outline-part",
       "kind": "attribute",
@@ -218538,6 +218340,15 @@
       "kind": "attribute",
       "original": null,
       "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/11",
+      "field": "outline/summary[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "location",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -218588,7 +218399,16 @@
     },
     {
       "route": "#/part/11",
-      "field": "outline/div[3]/a[0]@aria-current",
+      "field": "outline/div[3]/div[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 11 · Advanced TinyDB",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/11",
+      "field": "outline/div[3]/div[0]/a[1]@aria-current",
       "kind": "attribute",
       "original": null,
       "replacement": "page",
@@ -218597,7 +218417,7 @@
     },
     {
       "route": "#/part/11",
-      "field": "outline/div[3]/a[0]@href",
+      "field": "outline/div[3]/div[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/11",
@@ -218606,19 +218426,10 @@
     },
     {
       "route": "#/part/11",
-      "field": "outline/div[3]/a[0]/#text[0]",
+      "field": "outline/div[3]/div[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Part overview",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/11",
-      "field": "outline/div[3]/a[0]/svg[1]@aria-hidden",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -218637,15 +218448,6 @@
       "kind": "attribute",
       "original": null,
       "replacement": "course-chapters-11",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "#/part/11",
-      "field": "outline/div[3]/div[2]/details[0]@open",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "true",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
