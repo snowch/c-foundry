@@ -11,3 +11,9 @@ The first implicit startup opens a persistent native modal before work starts. C
 Browser Linux is outside this runner. Its external VM retains guest files between hash routes and has separate Start/Stop controls. Idle compiler release must not stop it. Restart/reload is vetoed while it is active because the course cannot snapshot or export a cross-origin guest filesystem. Export a Linux work backup, then choose Stop Linux before updating.
 
 Runtime-file failures use the shared persistent recovery dialog. See [offline/update design](offline-update-design.md). Compiler errors, practice comparisons and understanding checks retain their own feedback.
+
+## Anchored runner settings
+
+The Code runner action opens a compact, dismissible nonmodal panel anchored to the header and fitted within the viewport, using the [CUDA Python Lab runner pattern](https://github.com/snowch/cuda-python-lab/blob/main/docs/code-runner-design.md). Close and Escape restore keyboard focus; clicking elsewhere or navigating closes settings without starting or stopping the runtime. The first-use notice and runtime recovery remain native modals. The panel prioritises runtime status, scoped measurements, the saved keep-ready timeout, the applicable lifecycle action, and the saved-work explanation.
+
+The memory row shows zero for a released inline worker and Unavailable when live: it does not estimate the transient compiler and program allocations. The last compile and run is the elapsed successful inline lesson run, including startup; preparations, workspace commands, errors and interruptions do not replace it.

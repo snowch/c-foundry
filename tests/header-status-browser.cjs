@@ -77,8 +77,14 @@ exports.runHeaderStatus=async function(browser,url,server){
   await badge(runner,'neutral','Code runner: not initialised');
   // Actual compiler asset loading, keyboard entry, touch action and stable geometry.
   await runner.focus();await expect(runner).toBeFocused();await page.keyboard.press('Enter');
-  await expect(page.locator('#code-runner-dialog')).toBeVisible();
-  await page.locator('[data-start]').tap();
+  const panel=page.locator('#code-runner-dialog');
+  await expect(panel).toBeVisible();
+  assert.equal(await panel.evaluate(e=>e.matches(':modal')),false);
+  await expect(runner).toHaveAttribute('aria-expanded','true');
+  await expect(panel.locator('[data-memory]')).toHaveText('0.0 MiB');
+  await expect(panel.locator('[data-timing]')).toHaveText('No completed run');
+  await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(runner).toBeFocused();
+  await runner.tap();await panel.locator('[data-start]').tap();
   await badge(runner,'busy','Code runner: busy');
   assert.equal(await runner.locator('.lab-header-badge svg').evaluate(el=>getComputedStyle(el).animationName),'none');
   await page.locator('#code-runner-dialog [data-close]').tap();await expect(runner).toBeFocused();
