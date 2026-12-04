@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 167,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T11:26:12.285Z",
   "role": "implementation",
   "started_at": "2026-12-04T11:26:12.285Z",
-  "heartbeat_at": "2026-12-04T11:38:23.987Z",
-  "expires_at": "2026-12-04T11:58:23.987Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T11:41:33.636Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T11:41:33.636Z",
+  "outcome": "PR #137 E2.2 whole descriptor/partial I/O chapter exact a1a6693d8107a413f4a2244149a60c29891172a1 against accepted #136 main. Native actual short reads/EOF/error and finite scripted write original/edit plus mutations, final actual GCC/Clang guest and browser, full npm/build and exact audit passed. Hosted CI active, READY_FOR_REVIEW posted, no competing registry/runner PR; E2.3/E2.4/F/G and #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -48,7 +48,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47298655781/job/144963044402",
     "https://github.com/snowch/c-foundry/commit/0d1a2417ddcd6b58523ab9d5e9265c7d3fbb472c",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7409965392",
-    "https://github.com/snowch/c-foundry/actions/runs/47324288081"
+    "https://github.com/snowch/c-foundry/actions/runs/47324288081",
+    "https://github.com/snowch/c-foundry/pull/137",
+    "https://github.com/snowch/c-foundry/pull/137#issuecomment-7410427248",
+    "https://github.com/snowch/c-foundry/actions/runs/47326733002"
   ],
   "recovery_history": [
     {
@@ -70,5 +73,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T11:38:23.987Z"
+  "updated_at": "2026-12-04T11:41:33.636Z"
 }
