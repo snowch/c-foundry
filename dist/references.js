@@ -995,6 +995,21 @@
     "refs": ["arrays", "pointers"],
     "exerciseAt": "2",
     "exercise": {"reference":"arrays","question":"Can a tile include a coordinate past the original object boundary?","answer":"No. Only elements within the actual initialized array may be accessed."}
+  },
+  "perf-counters": {
+    "refs": ["behavior", "operators", "limits"],
+    "exerciseAt": "1",
+    "exercise": {"reference":"operators","question":"Can division by a zero event denominator establish a rate?","answer":"No. Check the denominator before evaluating the ratio; unavailable is not zero."}
+  },
+  "perf-scaling": {
+    "refs": ["threads", "arrays", "limits"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"arrays","question":"Does a half-open range include its end index?","answer":"No. Use the start inclusive and end exclusive to partition without overlaps."}
+  },
+  "perf-intensity": {
+    "refs": ["fixed", "operators", "limits"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"fixed","question":"Does uint32_t imply the actual hardware transfers four octets per expression?","answer":"No. It specifies a value representation when provided, not the number of physical memory transactions."}
   }
 
 };

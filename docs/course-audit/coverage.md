@@ -13,9 +13,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2784 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
-| 10. Performance engineering | 3 | 7 | 13 | 868 |
+| 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **54** | **249** | **367** | **22582** |
+| **Total** | **57** | **255** | **379** | **23247** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -69,30 +69,34 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [46. Performance experiments and correctness](chapter-46.json) | 5 | 195 |
 | [47. Compiler effects and measurement](chapter-47.json) | 4 | 454 |
 | [48. Locality and bounded traversals](chapter-48.json) | 4 | 219 |
-| [49. Richer queries](chapter-49.json) | 5 | 275 |
-| [50. Multiple clients, one safe writer](chapter-50.json) | 5 | 391 |
-| [51. Concurrent readers and isolation](chapter-51.json) | 5 | 327 |
-| [52. Snapshots and versioned records](chapter-52.json) | 5 | 335 |
-| [53. Recovery and maintenance](chapter-53.json) | 5 | 657 |
-| [54. Performance and reliability](chapter-54.json) | 5 | 326 |
+| [49. Counters and profiling evidence](chapter-49.json) | 4 | 165 |
+| [50. Parallel scaling and work partitioning](chapter-50.json) | 4 | 359 |
+| [51. Arithmetic intensity and resource bounds](chapter-51.json) | 4 | 141 |
+| [52. Richer queries](chapter-52.json) | 5 | 275 |
+| [53. Multiple clients, one safe writer](chapter-53.json) | 5 | 391 |
+| [54. Concurrent readers and isolation](chapter-54.json) | 5 | 327 |
+| [55. Snapshots and versioned records](chapter-55.json) | 5 | 335 |
+| [56. Recovery and maintenance](chapter-56.json) | 5 | 657 |
+| [57. Performance and reliability](chapter-57.json) | 5 | 326 |
 
 ## Other audited surfaces
 
 - [Dedicated SIMD foundations](../simd-foundations-coverage.md): chapters 39–42, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
 - [SIMD applications](../simd-applications-coverage.md): chapters 43–45, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
+- [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): chapters 49–51; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
 - [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): chapters 46–48, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 6359 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Manual and reference navigation](shared-manual-navigation.json): 6530 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2666 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2726 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
-- [Browser Linux source editor](shared-linux-source.json): 6644 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
+- [Browser Linux source editor](shared-linux-source.json): 6809 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 21358 current fields across 695 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 21964 current fields across 710 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
 - [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): 4770 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
@@ -104,6 +108,6 @@ These counts are separate from the chapter totals because the same reading conte
 
 - Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
-- Complete performance counters/scaling/intensity (D2), advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+- Complete advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 
 Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

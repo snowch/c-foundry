@@ -43,7 +43,7 @@
     "Investigate C standards, numeric limits, compiler differences and portable file formats.",
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
     "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
-    "Verify equivalent C work, inspect compiler effects, and compare bounded locality experiments before optional native timing.",
+    "Verify equivalent C work, inspect compiler effects and locality, then distinguish counters, scaling and intensity models from optional native evidence.",
     "Begin with copied columns in your TinyDB application, then explore multiple clients, isolation, snapshots and storage maintenance.",
   ];
   const compactSummaries = [
@@ -56,7 +56,7 @@
     "C standards, numeric limits and portability.",
     "Threads, locks, condition variables and atomics.",
     "Lanes, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch.",
-    "Correctness, compiler evidence, locality and optional native measurements.",
+    "Correctness, compiler evidence, locality, counters, scaling and modeled resource bounds.",
     "Copied columns, richer queries, isolation, snapshots and storage maintenance.",
   ];
   const companionCourses = [

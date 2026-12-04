@@ -2031,6 +2031,48 @@
       "expected": "odd edges=1 visits=12\none=1 visits=12\nlarge=1 visits=12\nempty=1 visits=0\ninvalid=0 retained=0"
     }
   ],
+  "perf-counters-1": [
+    {
+      "name": "Event totals, rates and IPC",
+      "input": "",
+      "expected": "illustrative IPC=1 value=2.00\nevents per unit=1 value=15.00\nzero denominator=0 retained=15.00"
+    }
+  ],
+  "perf-counters-2": [
+    {
+      "name": "Sample attribution and call stacks",
+      "input": "",
+      "expected": "synthetic leaves scan=3 parse=2 plan=1\nroot inclusive=6\ninvalid=0 retained=6"
+    }
+  ],
+  "perf-scaling-1": [
+    {
+      "name": "Amdahl and fixed work",
+      "input": "",
+      "expected": "modeled p=1 speedup=4/4\nmodeled p=2 speedup=8/5\nmodeled p=4 speedup=16/7\nmodeled p=8 speedup=32/11\ninvalid=0 retained=32/11"
+    }
+  ],
+  "perf-scaling-2": [
+    {
+      "name": "Partition workers and verify ownership",
+      "input": "",
+      "expected": "worker=0 range=0..6 visits=6 sum=21\nworker=1 range=6..12 visits=6 sum=57\nworker=2 range=12..18 visits=6 sum=93\nworker=3 range=18..23 visits=5 sum=105\ntotal visits=23 sum=276\nzero workers rejected=1"
+    }
+  ],
+  "perf-intensity-1": [
+    {
+      "name": "A synthetic Roofline bound",
+      "input": "",
+      "expected": "synthetic low=1 intensity=0.25 bound=1.00\nsynthetic high=1 intensity=2.00 bound=8.00\nzero bytes=0 retained=2.00/8.00"
+    }
+  ],
+  "perf-intensity-2": [
+    {
+      "name": "Logical operations and payload bytes",
+      "input": "",
+      "expected": "low sum=24 ops=8 model bytes=32\nhigh sum=80 ops=16 model bytes=32"
+    }
+  ],
   "richer-queries-1": [
     {
       "name": "Joins, composite indexes, and prepared statements",

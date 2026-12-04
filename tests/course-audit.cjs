@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['simd-lanes','39'], ['simd-compiler','40'], ['simd-memory','41'], ['simd-reductions','42'], ['simd-layout','43'], ['simd-selection','44'], ['simd-dispatch','45'], ['perf-method','46'], ['perf-compiler','47'], ['perf-locality','48'], ['richer-queries','49'], ['multi-client','50'], ['isolation','51'], ['snapshots','52'], ['maintenance','53'], ['reliability','54']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['simd-lanes','39'], ['simd-compiler','40'], ['simd-memory','41'], ['simd-reductions','42'], ['simd-layout','43'], ['simd-selection','44'], ['simd-dispatch','45'], ['perf-method','46'], ['perf-compiler','47'], ['perf-locality','48'], ['perf-counters','49'], ['perf-scaling','50'], ['perf-intensity','51'], ['richer-queries','52'], ['multi-client','53'], ['isolation','54'], ['snapshots','55'], ['maintenance','56'], ['reliability','57']
 ];
 const parts = Array.from({ length: 11 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -366,6 +366,12 @@ function collect(chapterId, revision, overrides = {}) {
         if (chapterId === 'perf-compiler') {
           collectNativeWorkspace(route,'native/performance-checks');
           const tool='tools/check_performance.py';
+          for(const [index,line] of sourceText(tool).split('\n').entries())
+            if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
+        }
+        if (chapterId === 'perf-scaling') {
+          collectNativeWorkspace(route,'native/performance-d2');
+          const tool='tools/check_performance_d2.py';
           for(const [index,line] of sourceText(tool).split('\n').entries())
             if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
         }
@@ -755,6 +761,9 @@ if (mode === '--diff') {
   const keyOf=r=>JSON.stringify([r.chapter,r.route,r.source,r.field]);
   const performanceRows=new Map(performance.items.map(r=>[keyOf(r),r]));
   assert.equal(performanceRows.size,performance.items.length);
+  const d2=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-d2-delta.json','utf8'));
+  const d2Rows=new Map(d2.items.map(r=>[keyOf(r),r]));
+  assert.equal(d2Rows.size,d2.items.length);
   function verifyDelta(original,current,changed,chapterId){
     const expected=[];
     for(const k of new Set([...original.rows.keys(),...current.rows.keys()])){
@@ -774,19 +783,24 @@ if (mode === '--diff') {
     for(const r of changed){
       const later=performanceRows.get(keyOf(r));
       if(later)assert.deepEqual(later.original,r.replacement,'Reorder history chain');
+      else if(d2Rows.has(keyOf(r)))assert.deepEqual(d2Rows.get(keyOf(r)).original,r.replacement,'Reorder to D2 history chain');
       else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
     }
     const next=performance.items.filter(r=>r.chapter===chapterId);
     for(const r of next){
-      assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+      if(d2Rows.has(keyOf(r)))assert.deepEqual(d2Rows.get(keyOf(r)).original,r.replacement,'D1 to D2 history chain');
+      else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
       assert.notDeepEqual(r.original,r.replacement);
     }
+    const more=d2.items.filter(r=>r.chapter===chapterId);
+    for(const r of more){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     if(mode==='--reorder-baseline'||mode==='--baseline'){
       verifyDelta(collect(chapterId,reorder.baseline),collect(chapterId,performance.baseline),changed,chapterId);
     }
     if(mode==='--performance-baseline'||mode==='--baseline'){
-      verifyDelta(collect(chapterId,performance.baseline),chapter,next,chapterId);
+      verifyDelta(collect(chapterId,performance.baseline),collect(chapterId,d2.baseline),next,chapterId);
     }
+    if(mode==='--performance-d2-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,d2.baseline),chapter,more,chapterId);
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
@@ -917,12 +931,12 @@ if (mode === '--diff') {
   const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
   assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
     'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
-  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-50.json','utf8'));
+  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-53.json','utf8'));
   const admissionTool='tools/check_admission.py';
   const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
   assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
     'multi-client',admissionAudit),/tools\/check_admission\.py line/);
-  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-53.json','utf8'));
+  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-56.json','utf8'));
   const checkpointTool='tools/check_checkpoint_fixture.py';
   const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
@@ -930,7 +944,7 @@ if (mode === '--diff') {
   const protocolTool='tools/check_checkpoint_protocol.py';
   const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
-  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-54.json','utf8'));
+  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-57.json','utf8'));
   const contentionTool='tools/check_contention.py';
   const changedContention=mutate(fs.readFileSync(contentionTool,'utf8'),'PASS injected non-EBUSY return','unreviewed error result');
   assert.throws(()=>reconcile(collect('reliability',undefined,{[contentionTool]:changedContention}), 'reliability',reliabilityAudit),/tools\/check_contention\.py line/);

@@ -368,5 +368,359 @@ window.PART_ELEVEN = {
         "extension": "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order."
       }
     }
+  },
+  "perf-counters": {
+    "intro": "Distinguish event ratios and sampling attribution from logical work and time. Use only actual supported counters on a native host.",
+    "outcomes": [
+      "Specify counter denominators and unavailable states.",
+      "Summarize illustrative sampled stacks and distinguish inclusive versus leaf attribution.",
+      "Record capability/error evidence without fabricated samples."
+    ],
+    "practicePlan": {
+      "goal": "Explain one count ratio and one sampled profile without confusing either with measured latency.",
+      "tasks": [
+        "Run both portable fixtures, predict changed input and invalid results.",
+        "On supported native Linux optionally run the counter capability probe; record tool/event/permission status."
+      ],
+      "checks": [
+        "Check exact rational and sample counts, rejection retention and actual support status.",
+        "Never infer physical timing from the browser or illustrative records."
+      ],
+      "example": "perf-counters-2"
+    },
+    "topics": {
+      "1": {
+        "intro": "An event total is not a rate. Before interpreting counters, name the numerator, denominator and observed interval.",
+        "explanation": "Instructions per cycle (IPC) divides retired instruction events by cycle events from the same observation. Events per interval divide an event count by a stated duration. The following C fixture uses illustrative counts, not a physical counter or a clock. A zero denominator makes the ratio unavailable. Keep the previous output on rejection so zero is not mistaken for a measured ratio. First verify the <a href=\"#/chapter/perf-compiler/1\">equivalent C reduction</a>; counters are meaningful only for a correct, identified workload.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\nstatic bool ratio(unsigned count, unsigned denominator, double *out) {\n    if (!denominator) return false;\n    *out = (double)count / denominator;\n    return true;\n}\nint main(void) {\n    double value = 99;\n    bool ok = ratio(120,60,&value);\n    printf(\"illustrative IPC=%d value=%.2f\\n\",ok,value);\n    ok = ratio(45,3,&value);\n    printf(\"events per unit=%d value=%.2f\\n\",ok,value);\n    ok = ratio(120,0,&value);\n    printf(\"zero denominator=%d retained=%.2f\\n\",ok,value);\n    return 0;\n}\n",
+        "expected": "illustrative IPC=1 value=2.00\nevents per unit=1 value=15.00\nzero denominator=0 retained=15.00",
+        "walkthrough": "120 / 60 is 2; 45 / 3 is 15 events per stated unit. Zero cycles cannot yield a meaningful IPC and the earlier 15 remains unchanged.",
+        "pitfall": "IPC alone does not determine elapsed time, completed useful work or latency. Counters may be unavailable, multiplexed across events, or scoped to a different process; never substitute invented values.",
+        "prediction": "Predict each ratio and the retained value on rejection.",
+        "question": "If the underlying event counter is unavailable, which result is defensible?",
+        "choices": [
+          "Report IPC zero",
+          "Report unavailable and retain the verified logical result",
+          "Use the modeled cycle count as a physical event"
+        ],
+        "answer": 1,
+        "why": "A missing or unsupported counter is not an observation of zero.",
+        "tryit": "Change the first 120 to 150. Predict IPC 2.50, unchanged rate and retained value; run and restore.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Synthetic count and denominator, not hardware events",
+          "headings": [
+            "Quantity",
+            "Numerator",
+            "Denominator",
+            "Result"
+          ],
+          "rows": [
+            [
+              "IPC",
+              "120 instructions",
+              "60 cycles",
+              "2"
+            ],
+            [
+              "Event rate",
+              "45 events",
+              "3 time units",
+              "15"
+            ],
+            [
+              "IPC invalid",
+              "120 instructions",
+              "0 cycles",
+              "Unavailable"
+            ]
+          ]
+        },
+        "extension": "On an actual native Linux host, run python3 tools/check_performance_d2.py --compiler gcc --counters for the optional perf capability probe. Record the tool version, events and actual permissions/errors. Do not change system permissions or use Browser Linux emulator events as physical measurements."
+      },
+      "2": {
+        "intro": "Sampling a call stack attributes observations, not an exact count of calls or time in each function.",
+        "explanation": "Imagine six synthetic stack samples taken while a query is active. In this fixed fixture each stack has the query root and one leaf: scan, parse or plan. A leaf count attributes the sample to its last frame; an inclusive count also credits the root. Several samples can cover one call, and a short call may not appear. The code summarizes only these explicit synthetic stacks.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <stddef.h>\nenum { SCAN, PARSE, PLAN, LEAVES };\ntypedef struct { unsigned leaf[LEAVES], inclusive; } Counts;\nstatic bool summarize(const unsigned *samples, size_t n, Counts *out) {\n    Counts c = {{0,0,0},0};\n    if (n > 100) return false;\n    for (size_t i=0;i<n;++i) {\n        if (samples[i]>=LEAVES) return false;\n        ++c.leaf[samples[i]];\n        ++c.inclusive;\n    }\n    *out=c;\n    return true;\n}\nint main(void) {\n    const unsigned samples[]={SCAN,PARSE,SCAN,PLAN,SCAN,PARSE};\n    Counts c;\n    if (!summarize(samples,6,&c)) return 1;\n    printf(\"synthetic leaves scan=%u parse=%u plan=%u\\n\",\n           c.leaf[SCAN],c.leaf[PARSE],c.leaf[PLAN]);\n    printf(\"root inclusive=%u\\n\",c.inclusive);\n    const unsigned bad[]={SCAN,LEAVES};\n    bool ok=summarize(bad,2,&c);\n    printf(\"invalid=%d retained=%u\\n\",ok,c.inclusive);\n    return 0;\n}\n",
+        "expected": "synthetic leaves scan=3 parse=2 plan=1\nroot inclusive=6\ninvalid=0 retained=6",
+        "walkthrough": "The six samples contain three scan leaves, two parse leaves and one plan leaf. All six include the query root. The invalid leaf cannot index the counts and rejects without publishing a partial count.",
+        "pitfall": "Sampling can perturb execution; sampling frequency, attribution, stack availability and lost samples matter. A synthetic stack table is not a profiler capture, flame chart or exact elapsed distribution.",
+        "prediction": "Predict leaf and inclusive counts, including the invalid record result.",
+        "question": "What does root inclusive=6 mean here?",
+        "choices": [
+          "Exactly six function invocations",
+          "Six synthetic stacks contain the root",
+          "Exactly six elapsed clock cycles"
+        ],
+        "answer": 1,
+        "why": "The fixture contains stacks, not call or time records.",
+        "tryit": "Change only PLAN in the samples initializer to SCAN. Predict scan=4, parse=2, plan=0 and inclusive=6, then run.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Illustrative stack samples (not collected from a process)",
+          "headings": [
+            "Sample",
+            "Root",
+            "Leaf"
+          ],
+          "rows": [
+            [
+              "1",
+              "query",
+              "scan"
+            ],
+            [
+              "2",
+              "query",
+              "parse"
+            ],
+            [
+              "3",
+              "query",
+              "scan"
+            ],
+            [
+              "4",
+              "query",
+              "plan"
+            ],
+            [
+              "5",
+              "query",
+              "scan"
+            ],
+            [
+              "6",
+              "query",
+              "parse"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "perf-scaling": {
+    "intro": "Separate ideal scaling from actual equal-work threaded execution; verify worker ownership, partial failure and placement limits.",
+    "outcomes": [
+      "Calculate Amdahl speedup as an exact fraction.",
+      "Partition work without gaps or duplicates; handle more workers than items.",
+      "Use actual POSIX join and shared/local accumulation evidence, distinguish placement models from measured topology."
+    ],
+    "practicePlan": {
+      "goal": "Validate equal fixed-work parallel candidates before timing or interpreting placement.",
+      "tasks": [
+        "Run the fixed rational and partition C fixtures; edit workers and predict novel ranges.",
+        "On a POSIX host use the actual threaded checker; inspect each worker result and controlled partial-start cleanup."
+      ],
+      "checks": [
+        "Verify exact independent ranges and totals including empty/partial cases.",
+        "No physical throughput, cache-line or NUMA claims without supported evidence."
+      ],
+      "example": "perf-scaling-2"
+    },
+    "topics": {
+      "1": {
+        "intro": "Even ideal parallel work leaves a serial fraction that does not speed up.",
+        "explanation": "Amdahl's bound assumes fixed total work, a serial fraction s, and perfect parallel scaling of the remaining work over p workers, without overhead. The modeled speedup is 1/(s+(1-s)/p). For s=1/4, the exact fraction is 4p/(p+3). The C example prints rational values for bounded worker counts instead of measured seconds.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\nstatic bool speed(unsigned p, unsigned *num, unsigned *den) {\n    if (p==0 || p>16) return false;\n    *num=4*p;\n    *den=p+3;\n    return true;\n}\nint main(void) {\n    const unsigned workers[]={1,2,4,8};\n    unsigned num=0,den=0;\n    for (unsigned i=0;i<4;++i) {\n        if (!speed(workers[i],&num,&den)) return 1;\n        printf(\"modeled p=%u speedup=%u/%u\\n\",workers[i],num,den);\n    }\n    bool ok=speed(0,&num,&den);\n    printf(\"invalid=%d retained=%u/%u\\n\",ok,num,den);\n    return 0;\n}\n",
+        "expected": "modeled p=1 speedup=4/4\nmodeled p=2 speedup=8/5\nmodeled p=4 speedup=16/7\nmodeled p=8 speedup=32/11\ninvalid=0 retained=32/11",
+        "walkthrough": "One worker yields speedup one; two yields 1.6; four about 2.29; eight about 2.91. Even as p increases without limit, the ideal model is bounded by 4. Rejection leaves both parts of the last fraction unchanged.",
+        "pitfall": "Concurrency is not guaranteed physical parallelism. Real workers may share execution resources, contend for locks or memory bandwidth, and have setup costs. Do not treat modeled ratios as measured speedup or infer topology.",
+        "prediction": "Compute the numerator and denominator for p=2 and p=8 before running.",
+        "question": "Why does doubling workers not double the modeled speedup?",
+        "choices": [
+          "The fixed serial fraction remains",
+          "The C compiler always disables threading",
+          "The fixed input shrinks"
+        ],
+        "answer": 0,
+        "why": "The serial term remains even in the idealized model.",
+        "tryit": "Change the last worker count 8 to 16. Predict 64/19 and the retained fraction for invalid p=0.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Fixed-work ideal model, not elapsed measurements",
+          "headings": [
+            "Workers",
+            "Exact speedup",
+            "Approximate"
+          ],
+          "rows": [
+            [
+              "1",
+              "4/4",
+              "1.00"
+            ],
+            [
+              "2",
+              "8/5",
+              "1.60"
+            ],
+            [
+              "4",
+              "16/7",
+              "2.29"
+            ],
+            [
+              "8",
+              "32/11",
+              "2.91"
+            ],
+            [
+              "16",
+              "64/19",
+              "3.37"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "Equal work requires complete worker partitions and independent results before comparing shared locks and local accumulation.",
+        "explanation": "Split n elements into p half-open ranges [start,end). Each gets n/p elements plus one for the first n%p workers. The portable C fixture executes these logical ranges sequentially, not concurrently. In a real POSIX version each worker owns its result; read it only after a successful join. A shared-lock version protects the shared accumulation. Compare equal inputs and verify each result, not just an aggregate. Review <a href=\"#/chapter/coordination/1\">the mutex predicate and ownership</a> and the <a href=\"#/architecture/multicore\">multicore placement models</a> before interpreting contention or first-touch hypotheses.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\n#include <stdbool.h>\nstatic bool run(size_t n,size_t p) {\n    if(n>23 || p==0 || p>8)return false;\n    size_t q=n/p,r=n%p,visits=0;\n    unsigned sum=0;\n    for(size_t i=0;i<p;++i){\n        size_t b=i*q+(i<r?i:r), e=b+q+(i<r);\n        unsigned local=0;\n        for(size_t k=b;k<e;++k)local+=(unsigned)(k+1);\n        visits+=e-b;sum+=local;\n        printf(\"worker=%zu range=%zu..%zu visits=%zu sum=%u\\n\",i,b,e,e-b,local);\n    }\n    printf(\"total visits=%zu sum=%u\\n\",visits,sum);\n    return true;\n}\nint main(void){\n    if(!run(23,4))return 1;\n    printf(\"zero workers rejected=%d\\n\",!run(23,0));\n    return 0;\n}\n",
+        "expected": "worker=0 range=0..6 visits=6 sum=21\nworker=1 range=6..12 visits=6 sum=57\nworker=2 range=12..18 visits=6 sum=93\nworker=3 range=18..23 visits=5 sum=105\ntotal visits=23 sum=276\nzero workers rejected=1",
+        "walkthrough": "Three ranges have six items, one has five. The independent inclusive arithmetic sum 1+...+23 is 276; the four half-open ranges exactly cover indices 0 through 22. A zero worker count rejects before dividing.",
+        "pitfall": "Different objects can still share a hardware cache line. False sharing and NUMA first-touch are hypotheses that depend on real layout and platform topology, not a reason to guess a cache-line size. Do not deliberately race on shared data. An actual thread creation failure must join already started threads before returning.",
+        "prediction": "Predict the last range and whole sum; why does its length differ?",
+        "question": "Before comparing lock-based and local-worker aggregation, what must agree?",
+        "choices": [
+          "Only elapsed time",
+          "Each range, complete results, and total work",
+          "Only the number of workers"
+        ],
+        "answer": 1,
+        "why": "Equal verified work is necessary; a missed or duplicated range may change apparent performance.",
+        "tryit": "Change only run(23,4) to run(23,3). Predict [0,8), [8,16), [16,23) and sums 36,100,140; total remains 276.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Logical partition, executed sequentially in this portable example",
+          "headings": [
+            "Worker",
+            "Half-open range",
+            "Visits",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "0",
+              "[0,6)",
+              "6",
+              "21"
+            ],
+            [
+              "1",
+              "[6,12)",
+              "6",
+              "57"
+            ],
+            [
+              "2",
+              "[12,18)",
+              "6",
+              "93"
+            ],
+            [
+              "3",
+              "[18,23)",
+              "5",
+              "105"
+            ]
+          ]
+        },
+        "extension": "On a native POSIX host run python3 tools/check_performance_d2.py --compiler gcc --threads. Inspect actual independent range totals, locked versus local correctness and controlled partial-start cleanup; do not infer physical parallelism from an emulator. For optional native elapsed samples, add --measure-threads on the supported host. The interval includes mutex setup, thread creation and joins; retain all samples, report median/range, and do not infer physical placement or a speed threshold."
+      }
+    }
+  },
+  "perf-intensity": {
+    "intro": "Use explicitly stated operation and payload-byte models to interpret resource limits and connect later TinyDB scans.",
+    "outcomes": [
+      "Compute intensity and a modeled Roofline bound.",
+      "Separate logical payload from actual traffic and instructions.",
+      "Distinguish different workloads from equivalent benchmark candidates."
+    ],
+    "practicePlan": {
+      "goal": "Explain two intensity cases and state why actual query workload and traffic need independent evidence.",
+      "tasks": [
+        "Run both complete C fixtures and predict edited results.",
+        "Relate the logical byte model to a copied-column scan without claiming measured traffic."
+      ],
+      "checks": [
+        "Check both exact bounds, invalid denominator retention and independent sums.",
+        "Keep modeled and measured quantities separate."
+      ],
+      "example": "perf-intensity-2"
+    },
+    "topics": {
+      "1": {
+        "intro": "Arithmetic intensity describes the amount of modeled work relative to a stated byte count.",
+        "explanation": "For a modeled peak of eight operations per time unit and bandwidth of four bytes per time unit, the Roofline upper bound is min(peak, bandwidth × operations/bytes). These fixed values are synthetic, not advertised hardware capacities. A zero byte denominator makes this particular intensity model unavailable; do not divide by it. The model neither predicts actual cache traffic nor a measured speed.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\nstatic bool roof(unsigned ops,unsigned bytes,double *intensity,double *bound) {\n    if(!bytes)return false;\n    double i=(double)ops/bytes;\n    double memory=4*i;\n    *intensity=i;\n    *bound=memory<8?memory:8;\n    return true;\n}\nint main(void){\n    double i=0,b=0;\n    bool ok=roof(16,64,&i,&b);\n    printf(\"synthetic low=%d intensity=%.2f bound=%.2f\\n\",ok,i,b);\n    ok=roof(128,64,&i,&b);\n    printf(\"synthetic high=%d intensity=%.2f bound=%.2f\\n\",ok,i,b);\n    ok=roof(16,0,&i,&b);\n    printf(\"zero bytes=%d retained=%.2f/%.2f\\n\",ok,i,b);\n    return 0;\n}\n",
+        "expected": "synthetic low=1 intensity=0.25 bound=1.00\nsynthetic high=1 intensity=2.00 bound=8.00\nzero bytes=0 retained=2.00/8.00",
+        "walkthrough": "16/64=0.25 operations per byte; four bytes/unit times 0.25 is one operation/unit. 128/64=2, so the memory bound is eight and the compute bound is eight. The minimum is the modeled upper bound.",
+        "pitfall": "Do not use max of the two bounds, or equate a logical byte count with actual hardware traffic. A different operation definition changes intensity; always state it. A zero-byte case is not infinite measured performance.",
+        "prediction": "Predict both intensity values and bounds.",
+        "question": "Which expression gives this modeled upper bound?",
+        "choices": [
+          "max(peak, bandwidth × intensity)",
+          "min(peak, bandwidth × intensity)",
+          "peak + bandwidth"
+        ],
+        "answer": 1,
+        "why": "Both capacity constraints must hold at the same time.",
+        "tryit": "Change only roof(16,64...) to roof(32,64...). Predict intensity 0.50 and bound 2.00.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Synthetic Roofline inputs and bounds",
+          "headings": [
+            "Operations",
+            "Bytes",
+            "Intensity",
+            "Memory bound",
+            "Final bound"
+          ],
+          "rows": [
+            [
+              "16",
+              "64",
+              "1/4",
+              "1",
+              "1"
+            ],
+            [
+              "32",
+              "64",
+              "1/2",
+              "2",
+              "2"
+            ],
+            [
+              "128",
+              "64",
+              "2",
+              "8",
+              "8"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "Count logical operations and requested bytes explicitly before asking a profiler about physical traffic.",
+        "explanation": "The two defined C expressions do different work and have different results. For each four-octet uint32_t input and output, count eight logical payload bytes (one input and one output). Count a multiply and addition as two operations for the first expression, four for the second. These are source-level counts, not executed instructions, cache line transfers, or a fair speed comparison between different results. Revisit <a href=\"#/chapter/perf-locality/1\">the verified locality traversal</a>; the later <a href=\"#/chapter/richer-queries/1\">richer query scans</a> should count actual payload and useful results before optional hardware evidence.",
+        "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stddef.h>\nint main(void){\n    const uint32_t a[]={1,2,3,4};\n    uint32_t low[4],high[4];\n    size_t low_ops=0,high_ops=0,bytes=0;\n    for(size_t i=0;i<4;++i){\n        uint32_t x=a[i];\n        low[i]=x*2+1;\n        high[i]=(x*2+1)*3+2;\n        low_ops+=2;high_ops+=4;\n        bytes+=8;\n    }\n    uint32_t ls=0,hs=0;\n    for(size_t i=0;i<4;++i){ls+=low[i];hs+=high[i];}\n    printf(\"low sum=%\" PRIu32 \" ops=%zu model bytes=%zu\\n\",ls,low_ops,bytes);\n    printf(\"high sum=%\" PRIu32 \" ops=%zu model bytes=%zu\\n\",hs,high_ops,bytes);\n    return 0;\n}\n",
+        "expected": "low sum=24 ops=8 model bytes=32\nhigh sum=80 ops=16 model bytes=32",
+        "walkthrough": "The low outputs are 3,5,7,9; the high outputs are 11,17,23,29. Model intensity is 8/32=1/4 and 16/32=1/2. Counts exclude initialization and reporting, and the logical bytes refer to each expression separately.",
+        "pitfall": "A uint32_t has 32 value bits when supplied; this byte model explicitly uses eight-bit octets, not sizeof or a measured transfer. Optimizer choices, register reuse, padding and cache write policies can change actual instruction and memory traffic. Different outputs are not equivalent benchmark work.",
+        "prediction": "Calculate both independent sums and intensities before running.",
+        "question": "Which byte count is actually established by this C fixture?",
+        "choices": [
+          "Measured cache line traffic",
+          "The stated logical input/output payload model",
+          "The exact host memory bandwidth"
+        ],
+        "answer": 1,
+        "why": "The count follows the assumed payload contract, not a hardware event.",
+        "tryit": "Change only the last input 4 to 5. Predict low sum 26 and high sum 86, with unchanged operation and model-byte counts.",
+        "input": ""
+      }
+    }
   }
 };

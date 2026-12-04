@@ -22,7 +22,7 @@ This checks immediate full, already-expired deadline, available space, closure,
 FIFO and request replay, not controlled future-deadline wakeups. Read the source
 below offline for the native-host test design.
 
-Compile the actual Chapter 50.3 admission and queue source separately from the
+Compile the actual Chapter 53.3 admission and queue source separately from the
 test driver. In this test-only build, a wrapper around the real
 pthread_cond_timedwait posts a semaphore while the queue lock is held. The
 coordinator waits for that signal; its closure or dequeue must acquire the

@@ -149,6 +149,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      assert.equal(lines.filter(line=>line.startsWith('perf-compiler-1 -O2 ')).length,2);
      assert.equal(lines.filter(line=>line.startsWith('Optional elapsed experiment')||line.startsWith('clock=CLOCK_MONOTONIC')||line.includes('samples_ns=')).length,0);
     });
+    await runTinydbStage(send,frame,perfReport,'performance_d2_'+cc,'python3 -u tools/check_performance_d2.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/performance-guest.json',lines=>{
+     for(const id of ['perf-counters-1','perf-counters-2','perf-scaling-1','perf-scaling-2','perf-intensity-1','perf-intensity-2'])assert.equal(lines.filter(line=>line==='PASS D2 independent original/edit: '+id).length,1);
+     for(const marker of ['PASS D2 reversed min/max negative control','PASS D2 thread negative control: wrong partition','PASS D2 thread negative control: duplicate worker','PASS D2 thread negative control: duplicate contribution','PASS D2 actual POSIX locked/local ranges, empty/tails, partial join and independent worker results','PASS D2 counter availability parser negative controls'])assert.equal(lines.filter(line=>line===marker).length,1);
+     assert.equal(lines.filter(line=>line.startsWith('Optional native POSIX')||line.includes('samples_ns=')||line.startsWith('Actual process-wide counter')).length,0);
+    });
    }
    console.log('PASS real guest GCC/Clang count-only performance originals, edits and separate-TU correctness');
    });
