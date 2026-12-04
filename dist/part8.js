@@ -977,5 +977,387 @@ window.PART_EIGHT = {
         "input": ""
       }
     }
+  },
+  "os-readiness": {
+    "intro": "A descriptor may have no bytes yet rather than be finished. Use actual local pipes and bounded readiness checks, then controlled error sequences and a self-directed signal to separate OS observations from retry policy. Browser Linux or a supported native POSIX host is required for these operations, not the inline ISO C sandbox.",
+    "outcomes": [
+      "Interpret readiness, timeouts, buffered data, hangup and read returning EOF.",
+      "Preserve flags, distinguish nonblocking errors and retain partial progress under bounded retries.",
+      "Use sigaction and a signal flag without making timing or automatic restart claims."
+    ],
+    "practicePlan": {
+      "goal": "Predict, edit and verify a finite readiness lifecycle.",
+      "tasks": [
+        "Edit the pipe payload to C23? and compare the actual drained bytes after the writer closes.",
+        "Edit only the actual nonblocking message to NO, leaving scripted=OK; trace the retry offset independently.",
+        "Request SA_RESTART in lesson 3 and check the requested flag; do not claim actual interrupted calls were restarted.",
+        "Run the edited checker after transferring all three edits. The separate maintainer mutation audit requires pristine starters; do not run it on edited work or restore over your drafts."
+      ],
+      "checks": [
+        "POLLIN means potential progress; HUP does not discard buffered bytes.",
+        "Would-block is not EOF. EINTR cannot discard prior progress.",
+        "Self-directed signal flag changes are actual; the interruption script is controlled."
+      ],
+      "example": "os-readiness-1",
+      "command": "python3 tools/check_os_e24.py --compiler gcc --chapter readiness --learner-edited",
+      "reason": "Transfer all three documented source edits to the same Browser Linux session before running the edited checker. It compiles copies and checks literal outputs without modifying your source files."
+    },
+    "topics": {
+      "1": {
+        "intro": "Readiness indicates possible progress on a descriptor, not a whole message.",
+        "explanation": "After <a href=\"#/chapter/os-fd-io/1\">descriptor byte streams</a> and <a href=\"#/chapter/os-mapping/2\">mapped file visibility</a>, return to pipe bytes that arrive asynchronously. POSIX poll takes an array of pollfd records, the count of records, and a timeout in milliseconds; zero asks for an immediate observation, positive values bound the requested wait, and -1 waits indefinitely. A positive return counts descriptors with reported events, zero means timeout, and -1 means error (possibly EINTR). POLLIN means input can be read without blocking in the observed state; POLLHUP reports hangup, not proof that every buffered byte has been consumed. Read the revents bits individually because event combinations vary. In this single-threaded fixture the only writer is ours. Four known bytes fit in the newly created empty pipe; we deliberately reject any unexpected short transfer. Unlike the general partial-I/O loop in chapter 39, this is a tightly controlled readiness fixture.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <poll.h>\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    int p[2];\n    if (pipe(p) == -1) return 1;\n    int rc = 2;\n    int writer = p[1];\n    struct pollfd watch = { .fd = p[0], .events = POLLIN };\n    /* Neither endpoint has another user in this fixture. */\n    int empty = poll(&watch, 1, 0) == 0;\n    const char bytes[] = \"C17!\";\n    char got[4], tail;\n    if (!empty || write(writer, bytes, 4) != 4 ||\n        poll(&watch, 1, 0) != 1 || !(watch.revents & POLLIN))\n        goto done;\n    int ready = 1;\n    int closed = close(writer);\n    writer = -1;\n    if (closed == -1) goto done;\n    /* A hangup may coexist with unread bytes. Read before reporting EOF. */\n    if (poll(&watch, 1, 0) != 1 ||\n        !(watch.revents & POLLIN) ||\n        (watch.revents & (POLLERR | POLLNVAL)) ||\n        read(p[0], got, sizeof got) != 4)\n        goto done;\n    if (poll(&watch, 1, 0) != 1 ||\n        !(watch.revents & POLLHUP) || read(p[0], &tail, 1) != 0)\n        goto done;\n    printf(\"empty_timeout=%d ready=%d drained=%.4s eof=1\\n\",\n           empty, ready, got);\n    rc = 0;\ndone:\n    if (writer != -1 && close(writer) == -1) rc = 3;\n    if (close(p[0]) == -1) rc = 3;\n    return rc;\n}\n",
+        "expected": "empty_timeout=1 ready=1 drained=C17! eof=1",
+        "walkthrough": "The first poll observes a live empty pipe without waiting. The write makes bytes available. Close the only writer, then poll and drain the buffered bytes before the final read returns zero. The code checks required bits rather than whole event masks. Both acquired descriptors are closed exactly once.",
+        "pitfall": "Do not replace a read with a poll result or interpret POLLHUP as permission to discard queued bytes. In concurrent code readiness may change before the next operation; use nonblocking I/O and handle would-block.",
+        "prediction": "Predict the first poll result, the drained bytes, and when EOF becomes observable.",
+        "question": "The writer closes with four unread bytes queued. What should the reader do?",
+        "choices": [
+          "Report EOF immediately and drop all queued bytes",
+          "Read the available bytes, then observe EOF through read returning zero",
+          "Expect poll to return the four-byte message itself"
+        ],
+        "answer": 1,
+        "why": "Hangup and unread data can coexist. Consume the queued bytes before a zero-byte result establishes end of stream.",
+        "tryit": "Change \"C17!\" to \"C23?\" and predict drained=C23? with all flags unchanged. In Browser Linux edit native/examples/os-readiness-1/main.c and run make example EXAMPLE=os-readiness-1 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Pipe readiness and consumption",
+          "headings": [
+            "Pipe state",
+            "Observation",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Live, empty",
+              "poll returns 0",
+              "Wait later or report timeout"
+            ],
+            [
+              "Bytes queued",
+              "POLLIN",
+              "Read actual bytes"
+            ],
+            [
+              "Writer closed, bytes queued",
+              "Readable; HUP may coexist",
+              "Drain bytes"
+            ],
+            [
+              "Writer closed, drained",
+              "POLLHUP; read returns zero",
+              "EOF"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "Keep descriptor flags and distinguish a temporary lack of bytes from EOF.",
+        "explanation": "POSIX fcntl(fd, F_GETFL) retrieves file status flags. Set O_NONBLOCK with F_SETFL and the old flags ORed in; replacing the entire set can drop unrelated status flags. The change applies to the open file description and may affect aliases. Read returning -1 requires checking errno; for nonblocking input EAGAIN or EWOULDBLOCK means try again when ready, not EOF. A zero result means EOF for a nonzero request on this pipe after the last writer closes. EINTR means the operation was interrupted; a positive count must still advance the offset. The actual pipe checks are separated from a deterministic event script: BYTE, INTERRUPT, NOT_READY, TIMEOUT and ERROR. Eight attempts are a finite budget, not a measured deadline. RETRY-like events consume an attempt but no bytes; a real program should return to a bounded readiness wait (lesson 42.3), not poll with zero timeout repeatedly.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <errno.h>\n#include <fcntl.h>\n#include <stdio.h>\n#include <unistd.h>\n\nenum Event { INTERRUPT, NOT_READY, BYTE, TIMEOUT, ERROR };\nenum Result { COMPLETE, EXPIRED, FAILED, BUDGET };\n\nstatic enum Result scripted(const enum Event *events, size_t n,\n                            char out[2]) {\n    char scratch[2];\n    size_t used = 0;\n    for (size_t attempt = 0; attempt < n && attempt < 8; ++attempt) {\n        switch (events[attempt]) {\n        case INTERRUPT: /* simulated EINTR */ continue;\n        case NOT_READY: /* simulated EAGAIN */ continue;\n        case TIMEOUT: return EXPIRED;\n        case ERROR: return FAILED;\n        case BYTE:\n            scratch[used] = \"OK\"[used];\n            if (++used == sizeof scratch) {\n                out[0] = scratch[0];\n                out[1] = scratch[1];\n                return COMPLETE;\n            }\n        }\n    }\n    return BUDGET;\n}\n\nint main(void) {\n    int p[2];\n    if (pipe(p) == -1) return 1;\n    int writer = p[1], rc = 2;\n    int flags = fcntl(p[0], F_GETFL);\n    char got[2], byte;\n    const char message[] = \"OK\";\n    if (flags == -1 || fcntl(p[0], F_SETFL, flags | O_NONBLOCK) == -1)\n        goto done;\n    int after = fcntl(p[0], F_GETFL);\n    if (after == -1 || !(after & O_NONBLOCK) ||\n        (after & flags) != flags) goto done;\n    ssize_t n = read(p[0], &byte, 1);\n    if (n != -1 || (errno != EAGAIN && errno != EWOULDBLOCK))\n        goto done;\n    if (write(writer, message, 2) != 2 || read(p[0], got, 2) != 2)\n        goto done;\n    int closed = close(writer);\n    writer = -1;\n    if (closed == -1 || read(p[0], &byte, 1) != 0) goto done;\n\n    /* Controlled events, not claims about actual interrupted syscalls. */\n    char published[2] = {'-', '-'};\n    const enum Event success[] = {BYTE, INTERRUPT, NOT_READY, BYTE};\n    const enum Event late[] = {BYTE, TIMEOUT};\n    const enum Event error[] = {BYTE, ERROR};\n    const enum Event many[] = {INTERRUPT, INTERRUPT, INTERRUPT, INTERRUPT,\n                               INTERRUPT, INTERRUPT, INTERRUPT, INTERRUPT, BYTE};\n    if (scripted(success, 4, published) != COMPLETE ||\n        published[0] != 'O' || published[1] != 'K' ||\n        scripted(late, 2, published) != EXPIRED ||\n        scripted(error, 2, published) != FAILED ||\n        scripted(many, 9, published) != BUDGET ||\n        published[0] != 'O' || published[1] != 'K') goto done;\n    printf(\"would_block=1 bytes=%.2s eof=1 scripted=%.2s timeout_error_budget=1\\n\",\n           got, published);\n    rc = 0;\ndone:\n    if (writer != -1 && close(writer) == -1) rc = 3;\n    if (close(p[0]) == -1) rc = 3;\n    return rc;\n}\n",
+        "expected": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1",
+        "walkthrough": "The actual empty pipe returns would-block; two written bytes are read before EOF. The script writes bytes to scratch, ignoring interruption and temporary unavailability without resetting used. It publishes only when both bytes arrive; a timeout, error or exhausted budget never overwrites the earlier complete output. The script does not cause an actual kernel interruption.",
+        "pitfall": "Inspect errno only when the operation reports an error. Retrying forever is not a timeout strategy. A readiness loop needs a finite attempt budget or absolute monotonic deadline; a fresh full timeout after each EINTR can extend the total wait.",
+        "prediction": "Predict the actual pipe result before writing and after closing the writer. Trace the scripted offset through BYTE, INTERRUPT, NOT_READY, BYTE.",
+        "question": "An attempt returns EINTR after a prior successful byte. What happens to the prior byte?",
+        "choices": [
+          "Discard it, restart the entire stream",
+          "Count the interrupted call as another byte",
+          "Keep the known offset; only a later positive count advances it"
+        ],
+        "answer": 2,
+        "why": "Previously transferred bytes remain part of the stream; an interrupted attempt supplies no additional count.",
+        "tryit": "Change only the actual message literal \"OK\" to \"NO\", leaving the scripted oracle unchanged. Expect bytes=NO and scripted=OK. In Browser Linux edit native/examples/os-readiness-2/main.c and run make example EXAMPLE=os-readiness-2 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Progress in the event script",
+          "headings": [
+            "Event",
+            "Used bytes",
+            "Published result"
+          ],
+          "rows": [
+            [
+              "BYTE",
+              "1",
+              "Unchanged"
+            ],
+            [
+              "INTERRUPT",
+              "1",
+              "Unchanged"
+            ],
+            [
+              "NOT_READY",
+              "1",
+              "Unchanged"
+            ],
+            [
+              "BYTE",
+              "2",
+              "OK"
+            ],
+            [
+              "TIMEOUT / ERROR before complete",
+              "Incomplete",
+              "Previous result retained"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "A signal is a notification; a handler is not a general-purpose callback.",
+        "explanation": "POSIX sigaction installs a disposition, optionally returning the previous disposition, with an explicit mask and flags. In this single-threaded demonstration the handler only assigns a volatile sig_atomic_t variable. This supports the simple asynchronous flag access; it is not a general thread synchronization primitive. Avoid stdio, malloc and other operations not guaranteed async-signal-safe inside a handler. The program selects SIGUSR1, unblocks it while saving the earlier mask, raises the signal on itself, checks the flag, then restores the mask and prior disposition. SA_RESTART requests restarting certain interrupted operations; some calls still fail with EINTR and some operations restart by default or by platform rules. Do not infer that any particular system call was interrupted: no timing or scheduler dependency is needed here. The prior lesson separately checks retry and termination using a controlled script.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <signal.h>\n#include <stdio.h>\n\nstatic volatile sig_atomic_t observed;\nstatic void note(int signo) {\n    (void)signo;\n    observed = 1;\n}\n\nint main(void) {\n    struct sigaction action = { .sa_flags = 0 }, previous;\n    sigset_t one, old_mask;\n    const int chosen = SIGUSR1;\n    if (sigemptyset(&action.sa_mask) == -1 ||\n        sigemptyset(&one) == -1 || sigaddset(&one, chosen) == -1)\n        return 1;\n    action.sa_handler = note;\n    action.sa_flags = 0; /* No SA_RESTART request. */\n    if (sigaction(chosen, &action, &previous) == -1) return 2;\n    int rc = 3;\n    if (sigprocmask(SIG_UNBLOCK, &one, &old_mask) == 0) {\n        observed = 0;\n        int before = observed == 0;\n        if (raise(chosen) == 0 && observed == 1) {\n            printf(\"before=%d flag_set=1 restart_requested=%d\\n\",\n                   before, !!(action.sa_flags & SA_RESTART));\n            rc = 0;\n        }\n        if (sigprocmask(SIG_SETMASK, &old_mask, NULL) == -1) rc = 4;\n    }\n    if (sigaction(chosen, &previous, NULL) == -1) rc = 4;\n    return rc;\n}\n",
+        "expected": "before=1 flag_set=1 restart_requested=0",
+        "walkthrough": "The signal is self-directed while unblocked. The flag is checked outside the handler. There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored. The output records the requested flag value, not the restart of a syscall.",
+        "pitfall": "Do not use signal delivery as a sleep substitute or use a handler to perform normal I/O work. Even with SA_RESTART, check return values and error codes according to each function contract.",
+        "prediction": "Predict the flag before and after raise, and whether SA_RESTART was requested.",
+        "question": "Which action should this simple signal handler take?",
+        "choices": [
+          "Assign the sig_atomic_t flag only",
+          "Print the signal message using printf",
+          "Assume an interrupted read resumed successfully"
+        ],
+        "answer": 0,
+        "why": "The flag is the handler’s only job. Normal code can inspect it and decide what to do next.",
+        "tryit": "Change action.sa_flags = 0 to action.sa_flags = SA_RESTART. Predict restart_requested=1, with the other values unchanged. In Browser Linux edit native/examples/os-readiness-3/main.c and run make example EXAMPLE=os-readiness-3 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Notification and normal control flow",
+          "headings": [
+            "Stage",
+            "Owner",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Install",
+              "Normal code",
+              "Save old disposition and mask"
+            ],
+            [
+              "Raise",
+              "Normal code",
+              "Deliver self-directed signal"
+            ],
+            [
+              "Handle",
+              "Signal handler",
+              "Set the flag"
+            ],
+            [
+              "Observe and restore",
+              "Normal code",
+              "Check flag; restore state"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "os-ipc": {
+    "intro": "Build a bounded frame protocol above ordered bytes, then use actual local socketpair endpoints and explicit half-close. The last lesson combines the readiness checks and ownership rules into a finite exchange. The decoder is ISO C; the actual local socket operations require POSIX, not the inline compiler sandbox. There is no external network or service.",
+    "outcomes": [
+      "Decode split and coalesced frames, enforce explicit size and frame-count limits, and recognize incomplete EOF.",
+      "Observe actual full-duplex local stream and directional shutdown without assuming message boundaries.",
+      "Track partial progress, bounded attempts and cleanup; publish complete validated output only."
+    ],
+    "practicePlan": {
+      "goal": "Carry one framing contract through portable and actual local-stream examples.",
+      "tasks": [
+        "Change both stream literals in lessons 1 and 2 to the eight-byte C23?,NO fixture, keeping lengths 4 and 2. Compare both complete outputs and boundary flags. Inline drafts and Linux source drafts are separate: copy the edited literal into the Linux editor for lesson 1 too.",
+        "Change the lesson 3 two-byte payload to NO. Compare the actual result and all deterministic failure flags.",
+        "Run the edited checker after transferring all three edits. The separate maintainer mutation audit requires pristine starters; do not run it on edited work or restore over your drafts.",
+        "Explain why a partly read frame cannot be published and why half-close is not descriptor cleanup."
+      ],
+      "checks": [
+        "Length 0 and 17 are rejected before payload; length 16 accepts binary bytes.",
+        "Check actual EOF in both directions and EPIPE without default signal termination.",
+        "Timeout, error, early EOF and exhausted attempts must retain the earlier complete result and close acquired descriptors."
+      ],
+      "example": "os-ipc-1",
+      "command": "python3 tools/check_os_e24.py --compiler gcc --chapter ipc --learner-edited",
+      "reason": "Transfer all three documented source edits to the same Browser Linux session before running the edited checker. It compiles copies and checks literal outputs without modifying your source files."
+    },
+    "topics": {
+      "1": {
+        "intro": "Define frames above a byte stream; publish a frame only when its declared bytes are complete.",
+        "explanation": "Build on <a href=\"#/chapter/os-readiness/2\">retained partial progress</a>. Our intentionally small protocol encodes one unsigned length byte (1–16) followed by precisely that many payload bytes. Zero and lengths above 16 are rejected before copying payload. It accepts at most two complete frames in this fixed-size result object. The Decoder separates a pending Frame, count of completed frames, a body flag and a used offset. feed receives a pointer and explicit byte count and processes only those bytes; no C-string sentinel is used. The pending bytes are owned by the decoder, not borrowed from the caller input. Complete frames are copied into stable slots. At EOF, end checks that no malformed header or unfinished payload remains. A truncated later frame must never overwrite an earlier complete frame. This regular ISO C17 example also runs inline; unlike the next two, it does not open a POSIX descriptor.",
+        "code": "#include <stdio.h>\n#include <string.h>\n\nenum { LIMIT = 16, FRAMES = 2 };\nstruct Frame { size_t length; unsigned char data[LIMIT]; };\nstruct Decoder {\n    struct Frame frames[FRAMES], pending;\n    size_t count, used;\n    int body, failed;\n};\n\n/* Zero-length frames are rejected by this protocol. */\nstatic int feed(struct Decoder *d, const unsigned char *in, size_t n) {\n    if (d->failed) return 0;\n    for (size_t i = 0; i < n; ++i) {\n        if (!d->body) {\n            if (!in[i] || in[i] > LIMIT || d->count == FRAMES) {\n                d->failed = 1;\n                return 0;\n            }\n            d->pending.length = in[i];\n            d->used = 0;\n            d->body = 1;\n        } else {\n            d->pending.data[d->used++] = in[i];\n            if (d->used == d->pending.length) {\n                d->frames[d->count++] = d->pending;\n                d->body = 0;\n            }\n        }\n    }\n    return 1;\n}\nstatic int end(const struct Decoder *d) {\n    return !d->failed && !d->body;\n}\n\nint main(void) {\n    const unsigned char stream[] = {4,'C','1','7','!',2,'O','K'};\n    struct Decoder split = { .count = 0 }, together = { .count = 0 };\n    if (!feed(&split, stream, 1) || split.count ||\n        !feed(&split, stream+1, 2) || split.count || end(&split) ||\n        !feed(&split, stream+3, sizeof stream-3) || !end(&split) ||\n        !feed(&together, stream, sizeof stream) || !end(&together) ||\n        split.count != 2 || together.count != 2) return 1;\n    for (size_t i = 0; i < split.count; ++i)\n        if (split.frames[i].length != together.frames[i].length ||\n            memcmp(split.frames[i].data, together.frames[i].data,\n                   split.frames[i].length)) return 2;\n\n    const unsigned char maximum[] = {16,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};\n    const unsigned char bad[] = {17}, zero[] = {0}, partial[] = {3,'X'};\n    struct Decoder bounds = { .count = 0 }, empty = { .count = 0 }, short_frame = { .count = 0 };\n    if (!feed(&bounds, maximum, sizeof maximum) || !end(&bounds) ||\n        bounds.frames[0].length != 16 ||\n        memcmp(bounds.frames[0].data, maximum+1, 16) ||\n        feed(&bounds, bad, 1) || end(&bounds) || bounds.count != 1 ||\n        memcmp(bounds.frames[0].data, maximum+1, 16) ||\n        feed(&empty, zero, 1) || end(&empty) ||\n        !feed(&short_frame, stream, 5) ||\n        !feed(&short_frame, partial, sizeof partial) ||\n        end(&short_frame) || short_frame.count != 1 ||\n        memcmp(short_frame.frames[0].data, stream+1, 4)) return 3;\n\n    printf(\"frames=%.*s,%.*s max16=1 zero_rejected=1 overlong=1 truncated=1\\n\",\n           (int)split.frames[0].length, (char *)split.frames[0].data,\n           (int)split.frames[1].length, (char *)split.frames[1].data);\n    return 0;\n}\n",
+        "expected": "frames=C17!,OK max16=1 zero_rejected=1 overlong=1 truncated=1",
+        "walkthrough": "The first feed supplies only the length, the second only two payload bytes, and the third completes the first frame and delivers the second. Feeding all eight bytes at once yields equal frames. Independent boundary checks include a binary payload containing zero at length 16, invalid headers and a truncated second frame. The final printf is display only for the chosen printable fixture; arbitrary binary payloads are compared with explicit lengths and memcmp.",
+        "pitfall": "Do not assume one read equals one message. Never copy a payload until its length and available buffer are validated. EOF between frames is valid; EOF in a frame is incomplete, not a shorter successful message.",
+        "prediction": "Predict every state after input chunks [4], [C,1], [7,!,2,O,K]. When does count increment?",
+        "question": "The second frame’s header is 3, but only one payload byte arrives before EOF. What survives?",
+        "choices": [
+          "An automatically shortened second frame",
+          "The earlier complete frame only; end reports incomplete",
+          "No previously published frames"
+        ],
+        "answer": 1,
+        "why": "The pending slot never becomes complete, so the earlier complete slot is not changed.",
+        "tryit": "Change the stream literal to {4,'C','2','3','?',2,'N','O'}. Predict frames=C23?,NO and the same four boundary flags. For the inline run edit the source editor; for chapter practice also transfer that edit to Linux. In Browser Linux edit native/examples/os-ipc-1/main.c and run make example EXAMPLE=os-ipc-1 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Frame decoder state by chunk",
+          "headings": [
+            "Consumed input",
+            "Pending bytes",
+            "Published count"
+          ],
+          "rows": [
+            [
+              "4",
+              "0 of 4",
+              "0"
+            ],
+            [
+              "C 1",
+              "2 of 4",
+              "0"
+            ],
+            [
+              "7 !",
+              "None",
+              "1"
+            ],
+            [
+              "2 O K",
+              "None",
+              "2"
+            ],
+            [
+              "EOF",
+              "None",
+              "2; valid boundary"
+            ]
+          ]
+        },
+        "browser": {
+          "note": "This decoder uses only ISO C. The socketpair lesson uses POSIX and requires Browser Linux or native POSIX."
+        }
+      },
+      "2": {
+        "intro": "Use the same framing rule on a real connected local stream and distinguish the two directions.",
+        "explanation": "POSIX socketpair(AF_UNIX, SOCK_STREAM, 0, s) creates two already connected local stream endpoints without a listener, network address or external service. They carry ordered bytes, not message boundaries. This fixture writes eight known bytes into an empty socket, treats unexpected short writes as failure, and shuts down the sending half with shutdown(s[0], SHUT_WR). Unlike close, SHUT_WR ends sending while leaving reception available. The peer requests at most three bytes at a time, keeping decoder state across whatever positive counts it receives. Read returning zero means the other sending half is finished after buffered bytes drain. The peer then sends a one-byte reply and half-closes in the other direction. A write after the local sending half shuts down returns EPIPE; the program temporarily ignores SIGPIPE so it can observe that error instead of default termination. Restore its previous disposition on cleanup. These are actual POSIX calls with no external connection or schedule assumptions.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <errno.h>\n#include <signal.h>\n#include <stdio.h>\n#include <sys/socket.h>\n#include <unistd.h>\n\nenum { LIMIT = 16, FRAMES = 2 };\nstruct Frame { size_t length; unsigned char data[LIMIT]; };\nstruct Decoder {\n    struct Frame frames[FRAMES], pending;\n    size_t count, used;\n    int body, failed;\n};\n\n/* Zero-length frames are rejected by this protocol. */\nstatic int feed(struct Decoder *d, const unsigned char *in, size_t n) {\n    if (d->failed) return 0;\n    for (size_t i = 0; i < n; ++i) {\n        if (!d->body) {\n            if (!in[i] || in[i] > LIMIT || d->count == FRAMES) {\n                d->failed = 1;\n                return 0;\n            }\n            d->pending.length = in[i];\n            d->used = 0;\n            d->body = 1;\n        } else {\n            d->pending.data[d->used++] = in[i];\n            if (d->used == d->pending.length) {\n                d->frames[d->count++] = d->pending;\n                d->body = 0;\n            }\n        }\n    }\n    return 1;\n}\nstatic int end(const struct Decoder *d) {\n    return !d->failed && !d->body;\n}\n\nint main(void) {\n    int s[2], rc = 2;\n    struct sigaction ignore = { .sa_flags = 0 }, previous;\n    ignore.sa_handler = SIG_IGN;\n    if (sigemptyset(&ignore.sa_mask) == -1 ||\n        sigaction(SIGPIPE, &ignore, &previous) == -1) return 1;\n    if (socketpair(AF_UNIX, SOCK_STREAM, 0, s) == -1) {\n        sigaction(SIGPIPE, &previous, NULL);\n        return 1;\n    }\n    const unsigned char stream[] = {4,'C','1','7','!',2,'O','K'};\n    if (write(s[0], stream, sizeof stream) != (ssize_t)sizeof stream ||\n        shutdown(s[0], SHUT_WR) == -1) goto done;\n    struct Decoder d = { .count = 0 };\n    unsigned char buf[3];\n    int eof = 0;\n    for (unsigned i = 0; i < 16; ++i) {\n        ssize_t n = read(s[1], buf, sizeof buf);\n        if (n == -1 && errno == EINTR) continue;\n        if (n < 0) goto done;\n        if (n == 0) { eof = end(&d); break; }\n        if (!feed(&d, buf, (size_t)n)) goto done;\n    }\n    if (!eof || d.count != 2) goto done;\n    /* Peer can still send the response after seeing request EOF. */\n    if (write(s[1], \"Y\", 1) != 1 || shutdown(s[1], SHUT_WR) == -1 ||\n        read(s[0], buf, 1) != 1 || buf[0] != 'Y' ||\n        read(s[0], buf, 1) != 0) goto done;\n    /* The local sending half is shut down: EPIPE without termination. */\n    ssize_t failed = write(s[0], \"N\", 1);\n    if (failed != -1 || errno != EPIPE) goto done;\n    printf(\"frames=%.*s,%.*s request_eof=1 reply=Y reply_eof=1 epipe=1\\n\",\n           (int)d.frames[0].length, (char *)d.frames[0].data,\n           (int)d.frames[1].length, (char *)d.frames[1].data);\n    rc = 0;\ndone:\n    if (close(s[0]) == -1) rc = 3;\n    if (close(s[1]) == -1) rc = 3;\n    if (sigaction(SIGPIPE, &previous, NULL) == -1) rc = 3;\n    return rc;\n}\n",
+        "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1",
+        "walkthrough": "The defined C decoder is the same mechanism as lesson 1; it receives bounded chunks from a real local socket this time. The loop limits attempts including interruptions. After draining request EOF, the other direction still works. The fixture checks known reply bytes, reply EOF and EPIPE and closes both endpoints. No exact read chunk sizes or cross-process scheduling are assumed.",
+        "pitfall": "Do not model a stream as packets corresponding to writes, or assume half-close releases the descriptor. A write can raise SIGPIPE; check the error after adopting a deliberate signal policy. The fixture is not a network service.",
+        "prediction": "Predict the two decoded frames, whether the peer can reply after request EOF, and the post-shutdown write result.",
+        "question": "After endpoint A uses SHUT_WR, what is true?",
+        "choices": [
+          "A may still read replies from B until that direction ends",
+          "A has already closed its descriptor",
+          "All bytes queued for B are discarded"
+        ],
+        "answer": 0,
+        "why": "Shutdown affects a direction; close releases the descriptor. The other endpoint can still send a reply.",
+        "tryit": "Make the same stream literal change as in lesson 1, then predict frames=C23?,NO with all reply and EOF flags unchanged. In Browser Linux edit native/examples/os-ipc-2/main.c and run make example EXAMPLE=os-ipc-2 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Half-close preserves the opposite direction",
+          "headings": [
+            "Stage",
+            "A → B",
+            "B → A"
+          ],
+          "rows": [
+            [
+              "Connected",
+              "Frame bytes",
+              "Open"
+            ],
+            [
+              "A SHUT_WR",
+              "Drain then EOF",
+              "Open"
+            ],
+            [
+              "B reply",
+              "Ended",
+              "Y"
+            ],
+            [
+              "B SHUT_WR",
+              "Ended",
+              "Drain then EOF"
+            ],
+            [
+              "A write attempt",
+              "EPIPE (SIGPIPE ignored here)",
+              "Ended"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "Compose readiness, bounded progress, completion and resource ownership in one local lifecycle.",
+        "explanation": "Combine the last five lessons. This final bounded fixture sends exactly one length-two frame over a local socketpair; it has no other process or thread using either endpoint. Use F_GETFL and F_SETFL with O_NONBLOCK, then poll for read or write readiness. A one-byte request makes offsets visible; return PROGRESS only for a returned count of one, RETRY for EINTR or would-block, TIMEOUT for a zero poll result, ERROR for other failures, and EOF_SEEN only for read returning zero. Write is safe in this fixture because the peer stays open until cleanup; the prior lesson explains the SIGPIPE policy for possible peer closure. Up to twelve attempts with a ten-millisecond requested poll wait bound opportunities for progress (not a real-time guarantee). Each retry returns to poll rather than spinning on a raw I/O call. After all bytes are written, half-close. Collect the declared header and payload in a local candidate and require EOF at exactly that boundary. The driver publishes only after successful acquisition, transfer and cleanup. Separate scripted adapters drive would-block/interruption (RETRY), timeout during partial data, error, early EOF and budget exhaustion without predicting actual kernel timing.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <errno.h>\n#include <fcntl.h>\n#include <poll.h>\n#include <stdio.h>\n#include <sys/socket.h>\n#include <unistd.h>\n\nenum Step { PROGRESS, RETRY, TIMEOUT, ERROR, EOF_SEEN };\nenum Result { OK, EXPIRED, FAILED, BUDGET };\ntypedef enum Step (*Transfer)(int, int, unsigned char *, void *);\n\nstatic enum Step actual(int fd, int sending, unsigned char *byte, void *ctx) {\n    (void)ctx;\n    struct pollfd p = { .fd = fd, .events = sending ? POLLOUT : POLLIN };\n    int ready = poll(&p, 1, 10); /* Finite wait, even after an interrupted call. */\n    if (ready == -1) return errno == EINTR ? RETRY : ERROR;\n    if (!ready) return TIMEOUT;\n    if (p.revents & (POLLERR | POLLNVAL)) return ERROR;\n    if (!(p.revents & (sending ? POLLOUT : (POLLIN | POLLHUP)))) return ERROR;\n    ssize_t n = sending ? write(fd, byte, 1) : read(fd, byte, 1);\n    if (n == 1) return PROGRESS;\n    if (n == 0) return sending ? ERROR : EOF_SEEN;\n    return errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK\n        ? RETRY : ERROR;\n}\n\n/* Send one frame (length two), drain to EOF, then publish. */\nstatic enum Result exchange(int s[2], Transfer step, void *ctx,\n                            unsigned char out[2]) {\n    unsigned char wire[] = {2,'O','K'}, received[3];\n    size_t sent = 0, used = 0;\n    for (unsigned i = 0; i < 12; ++i) {\n        int sending = sent < sizeof wire;\n        unsigned char byte = sending ? wire[sent] : 0;\n        enum Step e = step(s[sending ? 0 : 1], sending, &byte, ctx);\n        if (e == RETRY) continue;\n        if (e == TIMEOUT) return EXPIRED;\n        if (e == ERROR) return FAILED;\n        if (sending) {\n            if (e != PROGRESS) return FAILED;\n            if (++sent == sizeof wire && shutdown(s[0], SHUT_WR) == -1)\n                return FAILED;\n        } else if (e == PROGRESS) {\n            if (used == sizeof received) return FAILED;\n            received[used++] = byte;\n        } else if (e == EOF_SEEN) {\n            if (used != sizeof received || received[0] != 2) return FAILED;\n            out[0] = received[1];\n            out[1] = received[2];\n            return OK;\n        }\n    }\n    return BUDGET;\n}\n\nstruct Script { const enum Step *events; size_t n, at; };\nstatic enum Step scripted(int fd, int sending, unsigned char *byte, void *ctx) {\n    (void)fd;\n    (void)sending;\n    struct Script *script = ctx;\n    if (script->at == script->n) return ERROR;\n    *byte = script->at <= 4 ? 2 : 'X';\n    return script->events[script->at++];\n}\n\nstatic enum Result run(Transfer step, void *ctx, unsigned char out[2],\n                       unsigned *closed) {\n    int s[2];\n    if (socketpair(AF_UNIX, SOCK_STREAM, 0, s) == -1) return FAILED;\n    enum Result result = FAILED;\n    unsigned char candidate[2] = {'-','-'};\n    int flags0 = fcntl(s[0], F_GETFL), flags1 = fcntl(s[1], F_GETFL);\n    if (flags0 != -1 && flags1 != -1 &&\n        fcntl(s[0], F_SETFL, flags0 | O_NONBLOCK) == 0 &&\n        fcntl(s[1], F_SETFL, flags1 | O_NONBLOCK) == 0)\n        result = exchange(s, step, ctx, candidate);\n    if (close(s[0]) == 0) ++*closed;\n    else result = FAILED;\n    if (close(s[1]) == 0) ++*closed;\n    else result = FAILED;\n    if (result == OK) { out[0] = candidate[0]; out[1] = candidate[1]; }\n    return result;\n}\n\nint main(void) {\n    unsigned char out[2] = {'-','-'};\n    unsigned closed = 0;\n    if (run(actual, NULL, out, &closed) != OK || closed != 2)\n        return 1;\n    const enum Step timeout[] = {PROGRESS, RETRY, PROGRESS, PROGRESS,\n                                 PROGRESS, PROGRESS, TIMEOUT};\n    const enum Step error[] = {PROGRESS, ERROR};\n    const enum Step early_eof[] = {PROGRESS, PROGRESS, PROGRESS, PROGRESS, EOF_SEEN};\n    const enum Step stalled[] = {RETRY, RETRY, RETRY, RETRY, RETRY, RETRY,\n                                 RETRY, RETRY, RETRY, RETRY, RETRY, RETRY};\n    struct Script t = {timeout, sizeof timeout/sizeof *timeout, 0};\n    struct Script e = {error, sizeof error/sizeof *error, 0};\n    struct Script f = {early_eof, sizeof early_eof/sizeof *early_eof, 0};\n    struct Script b = {stalled, sizeof stalled/sizeof *stalled, 0};\n    unsigned char before[] = {out[0],out[1]};\n    if (run(scripted, &t, out, &closed) != EXPIRED || closed != 4 ||\n        run(scripted, &e, out, &closed) != FAILED || closed != 6 ||\n        run(scripted, &f, out, &closed) != FAILED || closed != 8 ||\n        run(scripted, &b, out, &closed) != BUDGET || closed != 10 ||\n        out[0] != before[0] || out[1] != before[1]) return 2;\n    printf(\"actual=%.2s timeout=1 error=1 short_eof=1 budget=1 closed=%u\\n\",\n           (char *)out, closed);\n    return 0;\n}\n",
+        "expected": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10",
+        "walkthrough": "The real adapter uses poll and one-byte read/write requests. The scripted adapter returns designed outcomes instead of calling poll/read/write. Each run creates its own socketpair and the same owner closes both descriptors, including failed or expired runs. The real exchange returns the published result; each scripted failure leaves it unchanged. Five runs close ten acquired descriptors total. The timeouts and error sequences are controlled fixture evidence, not observed backpressure rates.",
+        "pitfall": "Do not restart an unbounded timeout after each interruption or report completion from a partially received frame. Release only acquired descriptors; do not retry close blindly. On real multi-peer designs use an application deadline, a deliberate SIGPIPE policy and a more general framed reader.",
+        "prediction": "Predict the result after the actual exchange and each scripted failure. How many descriptors must be closed?",
+        "question": "The header and first payload byte arrive, then the readiness wait expires. What is the valid result?",
+        "choices": [
+          "Publish the partial payload as success",
+          "Retry without limit until more bytes arrive",
+          "Report timeout, retain earlier complete output and clean up"
+        ],
+        "answer": 2,
+        "why": "The candidate is incomplete; the owner releases resources no matter how the transfer ends.",
+        "tryit": "Change the wire literal {2,'O','K'} to {2,'N','O'}. Predict actual=NO and all failure flags and closed=10 unchanged. In Browser Linux edit native/examples/os-ipc-3/main.c and run make example EXAMPLE=os-ipc-3 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Bounded lifecycle outcome table",
+          "headings": [
+            "Event",
+            "Offset or decision",
+            "Published output"
+          ],
+          "rows": [
+            [
+              "PROGRESS",
+              "Advance by returned count",
+              "Unchanged until verified EOF"
+            ],
+            [
+              "RETRY",
+              "Retain offsets; consume attempt",
+              "Unchanged"
+            ],
+            [
+              "TIMEOUT / ERROR",
+              "Terminate and clean up",
+              "Previous result"
+            ],
+            [
+              "EOF with incomplete frame",
+              "Reject and clean up",
+              "Previous result"
+            ],
+            [
+              "Complete frame + EOF + cleanup",
+              "Return OK",
+              "Whole new result"
+            ],
+            [
+              "Attempt budget exhausted",
+              "Terminate and clean up",
+              "Previous result"
+            ]
+          ]
+        }
+      }
+    }
   }
 };

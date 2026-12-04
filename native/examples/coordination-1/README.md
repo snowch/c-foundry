@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 42.1 Mutexes and condition variables
+## 44.1 Mutexes and condition variables
 
 Start with one item and one condition variable instead of a full queue. The protected ready flag, not a notification itself, says when the item is available.
 

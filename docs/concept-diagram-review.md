@@ -685,3 +685,14 @@ rather than reusing a generic architecture animation.
 | --- | --- |
 | [40.1 Mapping bounded file bytes](https://snowch.github.io/c-foundry/#/chapter/os-mapping/1) | Use a labeled contract table and actual independent backing-file bytes; avoid implying that rounded page boundaries extend the logical file or that readback proves crash survival. |
 | [40.2 Private mappings and the durability boundary](https://snowch.github.io/c-foundry/#/chapter/os-mapping/2) | Keep the independent private and file observations as exact four-byte strings; no speculative drawing of physical copy counts or durability. |
+
+## E2.4 readiness and local framed streams
+
+The six adjacent readings use custom, accessible HTML state tables instead of
+a decorative network diagram. Each table maps observed or explicitly scripted
+state to the next action: pipe queue/hangup/EOF, retry offsets, signal handler
+and normal code, frame publication by chunk, directional shutdown, and bounded
+lifecycle cleanup. The frame decoder is ISO C; actual readiness, signal and
+socketpair behavior is POSIX-only. No timing or external-network behavior is
+inferred from a controlled adapter. The E2.4 regression checks the tables and
+transfer status over responsive emulated viewports and both themes.

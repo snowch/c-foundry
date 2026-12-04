@@ -41,7 +41,7 @@
     "Build bounded TinyDB components for rows, parsing, query execution and persistence.",
     "Extend the database models with pages, indexes, query planning and recovery checks.",
     "Investigate C standards, numeric limits, portable formats, advanced declarations, owned objects and typed interfaces.",
-    "Use Browser Linux to observe real POSIX processes, descriptor I/O and mapped files, and coordinate C threads with locks, condition variables and atomic operations.",
+    "Use Browser Linux to observe real POSIX processes, descriptor I/O, mapped files, readiness, signals and bounded local streams, and coordinate C threads with locks, condition variables and atomic operations.",
     "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
     "Verify equivalent C work, inspect compiler effects and locality, then distinguish counters, scaling and intensity models from optional native evidence.",
     "Begin with copied columns in your TinyDB application, then explore multiple clients, isolation, snapshots and storage maintenance.",

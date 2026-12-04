@@ -11,11 +11,11 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
-| 8. Concurrency in C | 7 | 20 | 34 | 2376 |
+| 8. Concurrency in C | 9 | 26 | 44 | 3503 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **63** | **267** | **403** | **24614** |
+| **Total** | **65** | **273** | **413** | **25741** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -61,52 +61,55 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [38. Processes, pipes, and child status](chapter-38.json) | 4 | 230 |
 | [39. File descriptors and partial I/O](chapter-39.json) | 4 | 288 |
 | [40. Mapped files, visibility and synchronization](chapter-40.json) | 4 | 330 |
-| [41. Threads, lifetimes, and shared state](chapter-41.json) | 5 | 259 |
-| [42. Locks and coordination](chapter-42.json) | 5 | 376 |
-| [43. Atomics and the C memory model](chapter-43.json) | 6 | 317 |
-| [44. Build a concurrent storage service](chapter-44.json) | 6 | 576 |
-| [45. SIMD lanes and arithmetic](chapter-45.json) | 4 | 211 |
-| [46. Compiler vectorization evidence](chapter-46.json) | 4 | 138 |
-| [47. Memory bounds, alignment and masks](chapter-47.json) | 4 | 164 |
-| [48. Reductions and numeric order](chapter-48.json) | 4 | 114 |
-| [49. Data layout and blocks](chapter-49.json) | 4 | 122 |
-| [50. Selection, gather and reduction](chapter-50.json) | 4 | 171 |
-| [51. Target-specific SIMD and dispatch](chapter-51.json) | 5 | 188 |
-| [52. Performance experiments and correctness](chapter-52.json) | 5 | 195 |
-| [53. Compiler effects and measurement](chapter-53.json) | 4 | 454 |
-| [54. Locality and bounded traversals](chapter-54.json) | 4 | 219 |
-| [55. Counters and profiling evidence](chapter-55.json) | 4 | 165 |
-| [56. Parallel scaling and work partitioning](chapter-56.json) | 4 | 359 |
-| [57. Arithmetic intensity and resource bounds](chapter-57.json) | 4 | 141 |
-| [58. Richer queries](chapter-58.json) | 5 | 275 |
-| [59. Multiple clients, one safe writer](chapter-59.json) | 5 | 391 |
-| [60. Concurrent readers and isolation](chapter-60.json) | 5 | 327 |
-| [61. Snapshots and versioned records](chapter-61.json) | 5 | 335 |
-| [62. Recovery and maintenance](chapter-62.json) | 5 | 657 |
-| [63. Performance and reliability](chapter-63.json) | 5 | 326 |
+| [41. Readiness, nonblocking I/O and signals](chapter-41.json) | 5 | 546 |
+| [42. Local streams, framing and bounded exchanges](chapter-42.json) | 5 | 581 |
+| [43. Threads, lifetimes, and shared state](chapter-43.json) | 5 | 259 |
+| [44. Locks and coordination](chapter-44.json) | 5 | 376 |
+| [45. Atomics and the C memory model](chapter-45.json) | 6 | 317 |
+| [46. Build a concurrent storage service](chapter-46.json) | 6 | 576 |
+| [47. SIMD lanes and arithmetic](chapter-47.json) | 4 | 211 |
+| [48. Compiler vectorization evidence](chapter-48.json) | 4 | 138 |
+| [49. Memory bounds, alignment and masks](chapter-49.json) | 4 | 164 |
+| [50. Reductions and numeric order](chapter-50.json) | 4 | 114 |
+| [51. Data layout and blocks](chapter-51.json) | 4 | 122 |
+| [52. Selection, gather and reduction](chapter-52.json) | 4 | 171 |
+| [53. Target-specific SIMD and dispatch](chapter-53.json) | 5 | 188 |
+| [54. Performance experiments and correctness](chapter-54.json) | 5 | 195 |
+| [55. Compiler effects and measurement](chapter-55.json) | 4 | 454 |
+| [56. Locality and bounded traversals](chapter-56.json) | 4 | 219 |
+| [57. Counters and profiling evidence](chapter-57.json) | 4 | 165 |
+| [58. Parallel scaling and work partitioning](chapter-58.json) | 4 | 359 |
+| [59. Arithmetic intensity and resource bounds](chapter-59.json) | 4 | 141 |
+| [60. Richer queries](chapter-60.json) | 5 | 275 |
+| [61. Multiple clients, one safe writer](chapter-61.json) | 5 | 391 |
+| [62. Concurrent readers and isolation](chapter-62.json) | 5 | 327 |
+| [63. Snapshots and versioned records](chapter-63.json) | 5 | 335 |
+| [64. Recovery and maintenance](chapter-64.json) | 5 | 657 |
+| [65. Performance and reliability](chapter-65.json) | 5 | 326 |
 
 ## Other audited surfaces
 
 - [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).
 - [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).
 - [POSIX mapped files](os-mapping-editorial-decisions.md): chapter 40; bounded shared and private mapping, independent file bytes and synchronization scope. [Exact E2.3 delta](curriculum-os-mapping-delta.json).
+- [POSIX readiness and local IPC](os-e24-editorial-decisions.md): chapters 41–42; actual local pipes, nonblocking flags, signals, socketpair directional shutdown, portable bounded framing, finite lifecycle and controlled errors. [Exact E2.4 delta](curriculum-os-e24-delta.json).
 - [POSIX descriptor I/O](os-fd-io-editorial-decisions.md): chapter 39; actual bounded pipe, short reads and explicit partial/error write adapter. [Exact E2.2 delta](curriculum-os-fd-io-delta.json).
-- [Dedicated SIMD foundations](../simd-foundations-coverage.md): current chapters 42–45, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
-- [SIMD applications](../simd-applications-coverage.md): current chapters 46–48, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
-- [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 52–54; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
-- [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 49–51, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
+- [Dedicated SIMD foundations](../simd-foundations-coverage.md): current chapters 47–50, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
+- [SIMD applications](../simd-applications-coverage.md): current chapters 51–53, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
+- [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 57–59; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
+- [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 54–56, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 6762 current items across 187 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Manual and reference navigation](shared-manual-navigation.json): 6891 current items across 192 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2846 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2898 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
-- [Browser Linux source editor](shared-linux-source.json): 7172 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
+- [Browser Linux source editor](shared-linux-source.json): 7348 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 23196 current fields across 742 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 23737 current fields across 759 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
 - [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): 5128 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
