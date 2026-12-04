@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 169,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T12:33:27.819Z",
   "role": "implementation",
   "started_at": "2026-12-04T12:33:27.819Z",
-  "heartbeat_at": "2026-12-04T12:41:37.994Z",
-  "expires_at": "2026-12-04T13:01:37.994Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T12:43:33.523Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T12:43:33.523Z",
+  "outcome": "PR #137 both CHANGES_REQUESTED addressed exact 089cd57b0b5ad70afc5dca8e5678cae4d67c8515. Reproduced surviving old wrong-read-advance/errno mutations; actual short-positive pipe EOF and symbolic success/EIO/EAGAIN oracle reject both, final native GCC and actual GCC/Clang guest, browser, full npm/build/exact audit pass. New exact CI running, obsolete cancelled; review response posted; no competing PR, #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -54,7 +54,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47326733002",
     "https://github.com/snowch/c-foundry/pull/137#issuecomment-7411252838",
     "https://github.com/snowch/c-foundry/actions/runs/47326733002/job/145019683434",
-    "https://github.com/snowch/c-foundry/actions/runs/47326733002/job/145019683509"
+    "https://github.com/snowch/c-foundry/actions/runs/47326733002/job/145019683509",
+    "https://github.com/snowch/c-foundry/pull/137#issuecomment-7411835284",
+    "https://github.com/snowch/c-foundry/actions/runs/47336594188"
   ],
   "recovery_history": [
     {
@@ -76,5 +78,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T12:41:37.994Z"
+  "updated_at": "2026-12-04T12:43:33.523Z"
 }
