@@ -1,6 +1,6 @@
 {
-  "baseline": "5ae3aeebf23746ff781d41363c034a48dadb213c",
-  "scope": "Two adjacent E2.4 POSIX readiness and local IPC chapters; exact current route/ordinal and changed-field delta; prior history preserved. Candidate E2.3 base provisional pending acceptance.",
+  "baseline": "29a72446213fc6e3d83249d706eb6bfd0ceba4ef",
+  "scope": "Two adjacent E2.4 POSIX readiness and local IPC chapters; exact current route/ordinal and changed-field delta; prior history preserved. Accepted E2.3 predecessor #139; same content tree as earlier provisional base.",
   "items": [
     {
       "chapter": "atomics",

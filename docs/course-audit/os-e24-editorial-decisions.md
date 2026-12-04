@@ -1,8 +1,8 @@
 # E2.4 — readiness, signals, local streams and bounded framing
 
-Refs #13. Local provisional integration on #139 candidate
-`5ae3aeebf23746ff781d41363c034a48dadb213c`. This baseline will be
-reconciled against the accepted main before publication.
+Refs #13. Reconciled locally against accepted #139 main
+`29a72446213fc6e3d83249d706eb6bfd0ceba4ef` (identical content tree to the earlier provisional base).
+The combined E2.4 and E3 candidate remains local and unpublished.
 
 ## Sequence and decisions
 
