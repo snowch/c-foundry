@@ -73,6 +73,52 @@ async function panelLayout(page,width,theme,{mustScroll=false,state='ready'}={})
  await page.keyboard.press('Escape');await expect(panel).toBeHidden();
  await expect(runner).toHaveAttribute('aria-expanded','false');await expect(runner).toBeFocused();
 }
+// The panel stays usable when the page (rather than its own scrollbar)
+// moves past the header; explicit dismissal reveals the focus destination.
+async function checkScrolledPanel(page,theme,{viewport,touch=false}={}){
+ const runner=page.locator('#code-runner-open'),panel=page.locator('#code-runner-dialog'),close=panel.locator('[data-close]');
+ if(viewport)await page.setViewportSize(viewport);
+ if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await runner.focus();await page.keyboard.press('Enter');await expect(close).toBeFocused();
+ const metrics=()=>page.evaluate(()=>{
+  const panel=document.querySelector('#code-runner-dialog'),anchor=document.querySelector('#code-runner-open'),
+   p=panel.getBoundingClientRect(),a=anchor.getBoundingClientRect(),f=document.activeElement.getBoundingClientRect();
+  return {scrollY,anchorBottom:a.bottom,anchorTop:a.top,top:p.top,bottom:p.bottom,left:p.left,right:p.right,
+   panelHeight:p.height,height:innerHeight,width:innerWidth,
+   focusVisible:f.top>=0&&f.bottom<=innerHeight&&document.activeElement.contains(document.elementFromPoint(f.x+f.width/2,f.y+f.height/2))};
+ });
+ const runtime=()=>page.evaluate(()=>({state:cFoundryRunner.state,boots:cFoundryRunner.boots,timing:document.querySelector('#code-runner-dialog [data-timing]').textContent}));
+ const beforeRuntime=await runtime(),initial=await metrics();
+ // Real wheel input on an exposed page margin, not on the panel's scrollbar.
+ const wheel=async()=>{await page.mouse.move(5,initial.height-10);await page.mouse.wheel(0,900);};
+ const scrolled=async()=>{await expect.poll(async()=>{const m=await metrics();return m.scrollY>=700&&m.anchorBottom<0&&m.top>=7&&m.bottom<=m.height-7&&m.focusVisible;}).toBe(true);};
+ await wheel();await scrolled();
+ await expect(panel).toBeVisible();await expect(runner).toHaveAttribute('aria-expanded','true');await expect(close).toBeFocused();
+ await page.screenshot({path:path.join(evidence,`runner-panel-page-scrolled-${initial.width}x${initial.height}-${theme}.png`)});
+ // Returning to the header re-anchors the open panel where space permits;
+ // the top margin remains correct when zoom leaves only a full-height panel.
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await expect.poll(async()=>{const m=await metrics(),wanted=Math.max(8,Math.min(m.anchorBottom+8,m.height-m.panelHeight-8));return m.anchorBottom>0&&Math.abs(m.top-wanted)<=1.5;}).toBe(true);
+ await wheel();await scrolled();
+ if(theme==='light')await page.keyboard.press('Escape');else await close.click();
+ await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');await expect(runner).toBeFocused();
+ const restored=await metrics();assert.ok(restored.focusVisible&&restored.anchorTop>=0&&restored.anchorBottom<=restored.height,JSON.stringify(restored));
+ // An outside pointer action instead closes without pulling the reading
+ // position back to the header. Keep clear of touch-target adjustment.
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await page.keyboard.press('Enter');await expect(panel).toBeVisible();
+ await wheel();await scrolled();
+ const before=await metrics();
+ const point=before.height-before.bottom>=60?{x:Math.round(before.width/2),y:Math.round(before.bottom+45)}:
+  {x:Math.max(2,Math.round(before.left-45)),y:Math.round(before.height/2)};
+ assert.ok(point.y<before.height-10);
+ if(touch)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
+ await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');
+ assert.ok(Math.abs((await metrics()).scrollY-before.scrollY)<=1,'outside dismissal changed reading position');
+ assert.deepEqual(await runtime(),beforeRuntime,'page scrolling/dismissal changed runtime or retained timing');
+ await runner.focus();
+}
 // A real keyboard activation must transfer focus from Start before hiding it.
 async function keyboardStart(page,panel){
  const start=panel.locator('[data-start]'),stop=panel.locator('[data-stop]');
@@ -226,6 +272,17 @@ exports.runHeaderStatus=async function(browser,url,server){
    }
    if(route==='#/linux'){await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');}
   }
+  // Real in-app keyboard navigation uses the router's pushState and route
+  // event, unlike page.goto/hashchange. Preserve its destination heading focus.
+  await page.setViewportSize({width:1440,height:900});
+  await runner.focus();await page.keyboard.press('Enter');await expect(panel).toBeVisible();
+  const routeBoots=await page.evaluate(()=>cFoundryRunner.boots);
+  await page.locator('a.brand[href="#/course"]').focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/course$/);await expect(panel).toBeHidden();
+  await expect(runner).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('main > section:not([hidden]) h1:visible').first()).toBeFocused();
+  await badge(runner,'ready','Code runner: ready');assert.equal(await page.evaluate(()=>cFoundryRunner.boots),routeBoots);
+  await page.goto(url+'#/chapter/first-program/1');await page.setViewportSize({width:390,height:900});
   // Advance only the idle clock to test the saved 15-minute limit; the
   // released worker is real, and this state change happens with focus outside.
   await runner.tap();const themeAction=page.locator('#theme');await themeAction.focus();
@@ -282,13 +339,14 @@ exports.runHeaderStatus=async function(browser,url,server){
     await page.setViewportSize({width,height:350});await panelLayout(page,width,theme,{mustScroll:true});
    }
   }
+  for(const viewport of [{width:390,height:800},{width:1440,height:900}])for(const theme of themes){await checkScrolledPanel(page,theme,{viewport,touch:true});await badge(runner,'ready','Code runner: ready');}
   // 640 CSS pixels is the effective viewport of a 1280 px window at 200% page zoom.
   await page.setViewportSize({width:640,height:900});await layout(page,640,'dark');await shot(page,'effective-200-percent-zoom-dark');
   // The badge itself is not an extra tab stop.
   await runner.focus();await page.keyboard.press('Tab');await expect(offline).toBeFocused();
   assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(evidence,'runner-transitions.json'),JSON.stringify(await page.evaluate(()=>window.headerTransitions),null,2)+'\n');
-  console.log('PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels; open-panel geometry, scroll, keyboard lifecycle focus, retained successful timing, idle persistence, no lifecycle change on dismissal, touch and reduced motion');
+  console.log('PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels; open-panel geometry, panel/page scroll, keyboard lifecycle focus, retained successful timing, idle persistence, no lifecycle change on dismissal or in-app keyboard route, destination heading focus, touch and reduced motion');
  }finally{server.removeListener('request',handler);server.on('request',original);await context.close();}
  // Genuinely fail the compiler's HTTP fetch (not a mock status or successful run), then recover by serving the real asset.
  const broken=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
@@ -300,11 +358,20 @@ exports.runHeaderStatus=async function(browser,url,server){
   const p=await broken.newPage();await p.goto(url+'#/chapter/first-program/1');
   const runner=p.locator('#code-runner-open'),panel=p.locator('#code-runner-dialog');
   await runner.focus();await p.keyboard.press('Enter');await keyboardStart(p,panel);
-  await expect(panel.locator('[data-stop]')).toHaveText('Stop startup');releaseResponse();
+  await expect(panel.locator('[data-stop]')).toHaveText('Stop startup');
+  // Genuine async failure while the header is scrolled offscreen must recover
+  // to a visible focus destination, not leave focus on the invisible trigger.
+  await p.evaluate(()=>window.scrollTo({top:900,behavior:'instant'}));
+  await expect.poll(()=>p.evaluate(()=>{
+   const a=document.querySelector('#code-runner-open').getBoundingClientRect(),panel=document.querySelector('#code-runner-dialog').getBoundingClientRect();
+   return a.bottom<0&&panel.top>=7&&panel.bottom<=innerHeight-7;
+  })).toBe(true);
+  releaseResponse();
   await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});
   await expect(p.getByRole('alertdialog').getByRole('heading')).toBeFocused();
   await expect(panel).toBeHidden();await expect(runner).toHaveAttribute('aria-expanded','false');
   await p.keyboard.press('Escape');await expect(runner).toBeFocused();
+  assert.ok(await runner.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));
   await badge(runner,'unavailable','Code runner: unavailable');
   await p.keyboard.press('Enter');await expect(panel.locator('[data-start]')).toBeVisible();
   await expect(panel.locator('[data-memory]')).toHaveText('0.0 MiB');
@@ -461,7 +528,7 @@ exports.runHeaderStatus=async function(browser,url,server){
   await p.locator('#code-runner-dialog [data-close]').click();
   for(const theme of themes){
    if(await p.locator('html').getAttribute('data-theme')!==theme)await p.locator('#theme').click();
-   await layout(p,720,theme);await panelLayout(p,720,theme);
+   await layout(p,720,theme);await panelLayout(p,720,theme);await checkScrolledPanel(p,theme);
    await p.locator('#code-runner-open').click();await expect(p.locator('#code-runner-dialog')).toBeVisible();
    const cdp=await zoom.newCDPSession(p);
    const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});

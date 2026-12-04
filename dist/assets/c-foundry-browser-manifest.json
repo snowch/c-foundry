@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1511928,
-  "sha256": "097247411e124185b8547801b1e033249e9d352542324007a017883e2e6d3b01",
+  "bytes": 1512080,
+  "sha256": "6e80123764fbc6d0623533d74eebd7a631abd65b98efbc671c37570978343224",
   "files": [
     {
       "path": "LICENSE",
@@ -631,8 +631,8 @@
     },
     {
       "path": "docs/code-runner-design.md",
-      "bytes": 4142,
-      "sha256": "3ec1c51ef50b2e8852e4c4ca2d3d562d0ef34b6683e468932ad06b1dd8848ad1"
+      "bytes": 4349,
+      "sha256": "6f85e8efd53a4e6fb17df1302a04ed782b93daa390b27dc11721bf91eca05cac"
     },
     {
       "path": "docs/concept-diagram-review.md",
@@ -691,8 +691,8 @@
     },
     {
       "path": "docs/review.md",
-      "bytes": 11247,
-      "sha256": "93df415648582b26a8847bf979a8cc668a85dcc60c99447376bd72088ef1e484"
+      "bytes": 11406,
+      "sha256": "34bb31405f62a889f767a7628eccf6a62aaf046f7ede3e77b18ff8edc7570675"
     },
     {
       "path": "docs/self-hosted-linux-validation.json",

@@ -11,20 +11,53 @@
 function mountRunnerPanel(button,dialog){
  dialog.classList.add('code-runner-panel');
  button.setAttribute('aria-controls',dialog.id);button.setAttribute('aria-expanded','false');
- const fit=()=>{if(!dialog.open)return;const anchor=button.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;dialog.style.top=Math.min(anchor.bottom+8,Math.max(8,height-dialog.offsetHeight-8))+'px';dialog.style.left=Math.max(8,Math.min(anchor.right-dialog.offsetWidth,innerWidth-dialog.offsetWidth-8))+'px';};
+ const fit=()=>{
+  if(!dialog.open)return;
+  const anchor=button.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;
+  // The header may scroll offscreen while settings are open. Keep the panel
+  // reachable at the viewport edge, re-anchoring when the header returns.
+  dialog.style.top=Math.max(8,Math.min(anchor.bottom+8,height-dialog.offsetHeight-8))+'px';
+  dialog.style.left=Math.max(8,Math.min(anchor.right-dialog.offsetWidth,innerWidth-dialog.offsetWidth-8))+'px';
+ };
  let returnFocus=button;
- const close=(restore=false)=>{if(dialog.open)dialog.close();button.setAttribute('aria-expanded','false');if(restore)(returnFocus?.isConnected?returnFocus:button).focus({preventScroll:true});};
+ const reveal=target=>{
+  const r=target.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;
+  if(r.top<0||r.bottom>height||r.left<0||r.right>innerWidth)target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ };
+ const close=(restore=false)=>{
+  if(dialog.open)dialog.close();
+  button.setAttribute('aria-expanded','false');
+  if(restore){
+   let target=returnFocus?.isConnected?returnFocus:button;
+   target.focus({preventScroll:true});
+   if(document.activeElement!==target){target=button;target.focus({preventScroll:true});}
+   // Close/Escape from inside the panel must return visible keyboard focus.
+   // Outside dismissal does not change the learner's scroll position.
+   reveal(target);
+  }
+ };
  const open=()=>{if(dialog.open)return;returnFocus=document.activeElement===document.body||document.activeElement.closest('dialog:not([open])')?button:document.activeElement;dialog.show();button.setAttribute('aria-expanded','true');fit();dialog.querySelector('[data-close]').focus({preventScroll:true});};
  dialog.addEventListener('close',()=>{if(!dialog.open)button.setAttribute('aria-expanded','false');});
  document.addEventListener('pointerdown',event=>{if(dialog.open&&!dialog.contains(event.target)&&!button.contains(event.target))close();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open&&!document.querySelector('dialog:modal')){event.preventDefault();close(dialog.contains(document.activeElement));}});
- addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});addEventListener('hashchange',()=>close());
+ addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});
+ // The in-app router uses history.pushState, which does not fire hashchange.
+ // It owns destination heading focus; closing settings must not restore focus.
+ addEventListener('c-foundry:route',()=>close());addEventListener('hashchange',()=>close());
  if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(dialog);
- return {open,close,toggle:()=>dialog.open?close(true):open()};
+ return {open,close,reveal,toggle:()=>dialog.open?close(true):open()};
 }
 const panel=mountRunnerPanel(button,dialog);
 const intro=document.createElement('dialog');intro.id='runner-intro';intro.setAttribute('aria-labelledby','runner-intro-title');intro.innerHTML='<h2 id="runner-intro-title">Code runs on your device</h2><p>The C compiler and your program use this device’s CPU and memory. The runner stays ready between lessons and the C workspace to avoid loading the compiler again.</p><p data-time></p><p>Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code, results and saved workspace files are kept.</p><button class="primary" type="button" data-back>Continue run</button><button type="button" data-settings>Runner settings</button>';document.body.append(intro);
- const recovery=mountRuntimeRecovery({save:()=>window.cFoundryReadingState.save(),beforeOpen(){const active=document.activeElement,focus=intro.open?origin:dialog.open&&dialog.contains(active)?button:active;if(intro.open)intro.close('cancel');panel.close();return focus;},runLabel:'Run code'});
+ const recovery=mountRuntimeRecovery({save:()=>window.cFoundryReadingState.save(),beforeOpen(){
+  const active=document.activeElement,fromPanel=dialog.open&&dialog.contains(active),focus=intro.open?origin:fromPanel?button:active;
+  if(intro.open)intro.close('cancel');
+  panel.close();
+  // Recovery is modal. If it replaces settings, make its eventual focus
+  // destination visible even when the page was scrolled past the header.
+  if(fromPanel)panel.reveal(button);
+  return focus;
+ },runLabel:'Run code'});
  function state(value){
   phase=value;summary.textContent=value;
   // The worker, not the program's exit code, determines global availability.
