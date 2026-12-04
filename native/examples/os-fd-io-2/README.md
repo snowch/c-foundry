@@ -87,7 +87,7 @@ partial done=2 bytes=C1 failed=1 calls=2
 zero done=0 bytes= failed=1 calls=1
 ```
 
-The first script accepts one byte, reports EINTR without copying anything, then accepts two and one. The second accepts two bytes before reporting EIO; the returned offset stays two. The third returns zero on its first call, so the result reports zero progress and failure. The printed bytes come from the independent bounded sink, not the input pointer or the requested size.
+The first script accepts one byte, reports EINTR without copying anything, then accepts two and one. The second accepts two bytes before reporting EIO; the returned offset stays two. The third returns zero on its first call, so the result reports zero progress and failure. The printed bytes come from the independent bounded sink, not the input pointer or the requested size. The failed boolean reports failure, not the exact error identity; the checker separately compares Result.error to symbolic error constants including a distinct non-EINTR error.
 
 **Watch for:** Do not restart a partial write from byte zero or count an interrupted or zero-progress call as success. Do not mistake this finite scripted adapter for an actual kernel interrupt, storage durability or proof of a device performance property.
 

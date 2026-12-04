@@ -21,3 +21,18 @@ reading mirrors are regenerated. Preserve prior exact histories.
   read-contract table and independent transfer separate from completion,
   source/command parity and current offline practice.
 - Mapping and events remain subsequent chapters. No closure of #13 or #104.
+
+
+### Independent review follow-up
+
+The former checker accepted both wrong-read-advance and wrong-errno
+mutations. The actual three-byte pipe fixture now observes a positive count
+shorter than its request, rejects truncated EOF, and rejects advancing by the
+requested count. Scratch receive bytes are initialized for the mutant; no
+uninitialized access or scheduling assumption. The learner walkthrough
+distinguishes the bounded four-byte example from this observed short return.
+A separate scratch assertion compares the actual Result.error to symbolic
+success, partial EIO and zero-progress EIO; a distinct scripted EAGAIN
+requires propagation without retry or hardcoding EIO. Both wrong-error
+variants fail explicitly; existing independent bytes, offsets and call
+counts remain checked. The guest journey requires both added markers.

@@ -74,7 +74,7 @@ Output:
 bytes=4 message=C17! at_least_two_reads=1 eof=1
 ```
 
-The small bounded write finishes before the first read. The reader requests no more than two bytes per call, retries EINTR and checks each positive count. EOF before all four bytes is a truncated frame; EOF after the four bytes confirms the exact length. The printed boolean is stable even if actual positive reads split differently.
+The small bounded write finishes before the first read. The reader requests no more than two bytes per call, retries EINTR and checks each positive count. EOF before all four bytes is a truncated frame; EOF after the four bytes confirms the exact length. This four-byte run demonstrates bounded multiple reads, not necessarily a positive result shorter than its request. The printed boolean is stable even if actual positive reads split differently. The independent checker also uses a three-byte truncated frame with two-byte requests, observes a short positive return and requires rejection at EOF.
 
 **Read outcomes for a nonempty pipe request**
 
@@ -208,7 +208,7 @@ partial done=2 bytes=C1 failed=1 calls=2
 zero done=0 bytes= failed=1 calls=1
 ```
 
-The first script accepts one byte, reports EINTR without copying anything, then accepts two and one. The second accepts two bytes before reporting EIO; the returned offset stays two. The third returns zero on its first call, so the result reports zero progress and failure. The printed bytes come from the independent bounded sink, not the input pointer or the requested size.
+The first script accepts one byte, reports EINTR without copying anything, then accepts two and one. The second accepts two bytes before reporting EIO; the returned offset stays two. The third returns zero on its first call, so the result reports zero progress and failure. The printed bytes come from the independent bounded sink, not the input pointer or the requested size. The failed boolean reports failure, not the exact error identity; the checker separately compares Result.error to symbolic error constants including a distinct non-EINTR error.
 
 **Watch for:** Do not restart a partial write from byte zero or count an interrupted or zero-progress call as success. Do not mistake this finite scripted adapter for an actual kernel interrupt, storage durability or proof of a device performance property.
 

@@ -11,11 +11,11 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
-| 8. Concurrency in C | 6 | 18 | 30 | 2003 |
+| 8. Concurrency in C | 6 | 18 | 30 | 2046 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **62** | **265** | **399** | **24241** |
+| **Total** | **62** | **265** | **399** | **24284** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -59,7 +59,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 115 |
 | [37. Typed interfaces and composition](chapter-37.json) | 4 | 257 |
 | [38. Processes, pipes, and child status](chapter-38.json) | 4 | 230 |
-| [39. File descriptors and partial I/O](chapter-39.json) | 4 | 245 |
+| [39. File descriptors and partial I/O](chapter-39.json) | 4 | 288 |
 | [40. Threads, lifetimes, and shared state](chapter-40.json) | 5 | 259 |
 | [41. Locks and coordination](chapter-41.json) | 5 | 376 |
 | [42. Atomics and the C memory model](chapter-42.json) | 6 | 317 |

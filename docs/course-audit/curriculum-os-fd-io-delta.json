@@ -535,7 +535,9 @@
         "The small bounded write finishes before the first read.",
         "The reader requests no more than two bytes per call, retries EINTR and checks each positive count.",
         "EOF before all four bytes is a truncated frame; EOF after the four bytes confirms the exact length.",
-        "The printed boolean is stable even if actual positive reads split differently."
+        "This four-byte run demonstrates bounded multiple reads, not necessarily a positive result shorter than its request.",
+        "The printed boolean is stable even if actual positive reads split differently.",
+        "The independent checker also uses a three-byte truncated frame with two-byte requests, observes a short positive return and requires rejection at EOF."
       ]
     },
     {
@@ -855,7 +857,8 @@
         "The first script accepts one byte, reports EINTR without copying anything, then accepts two and one.",
         "The second accepts two bytes before reporting EIO; the returned offset stays two.",
         "The third returns zero on its first call, so the result reports zero progress and failure.",
-        "The printed bytes come from the independent bounded sink, not the input pointer or the requested size."
+        "The printed bytes come from the independent bounded sink, not the input pointer or the requested size.",
+        "The failed boolean reports failure, not the exact error identity; the checker separately compares Result.error to symbolic error constants including a distinct non-EINTR error."
       ]
     },
     {
@@ -1463,6 +1466,146 @@
       "chapter": "os-fd-io",
       "route": "#/chapter/os-fd-io/practice",
       "source": "tools/check_os_fd_io.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "        mutants = ["
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "            (\"restart\", \"sink(context, data + done, size - done)\", \"sink(context, data, size - done)\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "            (\"interrupt\", \"if (error == EINTR) continue;\", \"if (error == EINTR) return (struct Result){done, error};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "            (\"partial\", \"return (struct Result){done, error};\", \"return (struct Result){0, error};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "            (\"false success\", \"return (struct Result){done, error};\", \"return (struct Result){done, 0};\"),"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "            (\"zero progress\", \"if (n == 0 || (size_t)n > size - done)\", \"if ((size_t)n > size - done)\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "        ]"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "        # The finite adapter returns EIO after its script is exhausted; even"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "        # the zero-progress mutant terminates, with a wrong call count."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "        for label, old, new in mutants:"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "            assert run(replace_once(second, old, new)) != (0, original, \"\"), label"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
       "field": "line12",
       "original": [],
       "replacement": [
@@ -1853,6 +1996,16 @@
       "chapter": "os-fd-io",
       "route": "#/chapter/os-fd-io/practice",
       "source": "tools/check_os_fd_io.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "        # With exactly three bytes already written, at least one positive"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
       "field": "line5",
       "original": [],
       "replacement": [
@@ -1866,7 +2019,7 @@
       "field": "line50",
       "original": [],
       "replacement": [
-        "        original = (\"interrupted done=4 bytes=C17! failed=0 calls=4\\n\""
+        "        # read is shorter than its two-byte request. Initialize scratch"
       ]
     },
     {
@@ -1876,7 +2029,7 @@
       "field": "line51",
       "original": [],
       "replacement": [
-        "                    \"partial done=2 bytes=C1 failed=1 calls=2\\n\""
+        "        # receive storage so the wrong-advance variant cannot read indeterminate bytes."
       ]
     },
     {
@@ -1886,7 +2039,7 @@
       "field": "line52",
       "original": [],
       "replacement": [
-        "                    \"zero done=0 bytes= failed=1 calls=1\")"
+        "        short = replace_once(first, \"sizeof payload - 1\", \"3\")"
       ]
     },
     {
@@ -1896,7 +2049,7 @@
       "field": "line53",
       "original": [],
       "replacement": [
-        "        edited = (\"interrupted done=4 bytes=C23? failed=0 calls=4\\n\""
+        "        short = replace_once(short, \"char received[4], extra;\", \"char received[4] = {0}, extra;\")"
       ]
     },
     {
@@ -1906,7 +2059,7 @@
       "field": "line54",
       "original": [],
       "replacement": [
-        "                  \"partial done=2 bytes=C2 failed=1 calls=2\\n\""
+        "        short = replace_once(short, \"ssize_t n = read(ends[0], received + done, request);\","
       ]
     },
     {
@@ -1916,7 +2069,7 @@
       "field": "line55",
       "original": [],
       "replacement": [
-        "                  \"zero done=0 bytes= failed=1 calls=1\")"
+        "                             'ssize_t n = read(ends[0], received + done, request);\\n'"
       ]
     },
     {
@@ -1926,7 +2079,7 @@
       "field": "line56",
       "original": [],
       "replacement": [
-        "        check(second, original)"
+        "                             '        if (n > 0 && (size_t)n < request) fputs(\"short-positive\\\\n\", stderr);')"
       ]
     },
     {
@@ -1936,7 +2089,7 @@
       "field": "line57",
       "original": [],
       "replacement": [
-        "        check(replace_once(second, '\"C17!\"', '\"C23?\"'), edited)"
+        "        def short_contract(result):"
       ]
     },
     {
@@ -1946,7 +2099,7 @@
       "field": "line58",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2.2 scripted write original/edit and literal accepted bytes\")"
+        "            status, stdout, stderr = result"
       ]
     },
     {
@@ -1956,7 +2109,7 @@
       "field": "line59",
       "original": [],
       "replacement": [
-        "        mutants = ["
+        "            return status == 4 and stdout == \"\" and set(stderr.splitlines()) == {\"short-positive\"}"
       ]
     },
     {
@@ -1976,7 +2129,7 @@
       "field": "line60",
       "original": [],
       "replacement": [
-        "            (\"restart\", \"sink(context, data + done, size - done)\", \"sink(context, data, size - done)\"),"
+        "        assert short_contract(run(short))"
       ]
     },
     {
@@ -1986,7 +2139,7 @@
       "field": "line61",
       "original": [],
       "replacement": [
-        "            (\"interrupt\", \"if (error == EINTR) continue;\", \"if (error == EINTR) return (struct Result){done, error};\"),"
+        "        wrong_advance = replace_once(short, \"done += (size_t)n;\\n        ++calls;\","
       ]
     },
     {
@@ -1996,7 +2149,7 @@
       "field": "line62",
       "original": [],
       "replacement": [
-        "            (\"partial\", \"return (struct Result){done, error};\", \"return (struct Result){0, error};\"),"
+        "                                     \"done += request;\\n        ++calls;\")"
       ]
     },
     {
@@ -2006,7 +2159,7 @@
       "field": "line63",
       "original": [],
       "replacement": [
-        "            (\"false success\", \"return (struct Result){done, error};\", \"return (struct Result){done, 0};\"),"
+        "        assert not short_contract(run(wrong_advance))"
       ]
     },
     {
@@ -2016,27 +2169,7 @@
       "field": "line64",
       "original": [],
       "replacement": [
-        "            (\"zero progress\", \"if (n == 0 || (size_t)n > size - done)\", \"if ((size_t)n > size - done)\")"
-      ]
-    },
-    {
-      "chapter": "os-fd-io",
-      "route": "#/chapter/os-fd-io/practice",
-      "source": "tools/check_os_fd_io.py",
-      "field": "line65",
-      "original": [],
-      "replacement": [
-        "        ]"
-      ]
-    },
-    {
-      "chapter": "os-fd-io",
-      "route": "#/chapter/os-fd-io/practice",
-      "source": "tools/check_os_fd_io.py",
-      "field": "line66",
-      "original": [],
-      "replacement": [
-        "        # The finite adapter returns EIO after its script is exhausted; even"
+        "        print(\"PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection\")"
       ]
     },
     {
@@ -2046,7 +2179,7 @@
       "field": "line67",
       "original": [],
       "replacement": [
-        "        # the zero-progress mutant terminates, with a wrong call count."
+        "        original = (\"interrupted done=4 bytes=C17! failed=0 calls=4\\n\""
       ]
     },
     {
@@ -2056,7 +2189,7 @@
       "field": "line68",
       "original": [],
       "replacement": [
-        "        for label, old, new in mutants:"
+        "                    \"partial done=2 bytes=C1 failed=1 calls=2\\n\""
       ]
     },
     {
@@ -2066,7 +2199,7 @@
       "field": "line69",
       "original": [],
       "replacement": [
-        "            assert run(replace_once(second, old, new)) != (0, original, \"\"), label"
+        "                    \"zero done=0 bytes= failed=1 calls=1\")"
       ]
     },
     {
@@ -2086,7 +2219,17 @@
       "field": "line70",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected\")"
+        "        edited = (\"interrupted done=4 bytes=C23? failed=0 calls=4\\n\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "                  \"partial done=2 bytes=C2 failed=1 calls=2\\n\""
       ]
     },
     {
@@ -2096,7 +2239,7 @@
       "field": "line72",
       "original": [],
       "replacement": [
-        "if __name__ == \"__main__\":"
+        "                  \"zero done=0 bytes= failed=1 calls=1\")"
       ]
     },
     {
@@ -2106,7 +2249,167 @@
       "field": "line73",
       "original": [],
       "replacement": [
-        "    main()"
+        "        check(second, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(second, '\"C17!\"', '\"C23?\"'), edited)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 scripted write original/edit and literal accepted bytes\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "        # Independent symbolic error oracle: the output boolean alone"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "        # cannot distinguish EIO from a different errno. Add a scratch-only"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line78",
+      "original": [],
+      "replacement": [
+        "        # assertion to the real example after write_all returns."
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "        error_oracle = replace_once(second, \"#include <stdio.h>\", \"#include <stdio.h>\\n#include <stdlib.h>\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "        anchor = \"struct Result r = write_all(scripted_write, &s, payload, sizeof payload - 1);\""
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "        expected = 'int want = strcmp(label, \"interrupted\") == 0 ? 0 : EIO;'"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "        error_oracle = replace_once(error_oracle, anchor, anchor + \"\\n    \" + expected +"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "                                    \"\\n    if (r.error != want) exit(7);\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "        check(error_oracle, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "        wrong_error = replace_once(error_oracle, \"int error = errno;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "                                   \"int error = errno == EINTR ? EINTR : EINVAL;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "        assert run(wrong_error)[0] == 7"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        # A distinct non-EINTR result must propagate EAGAIN rather than"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "        # assuming all failures are EIO. Zero progress still maps to EIO."
       ]
     },
     {
@@ -2117,6 +2420,106 @@
       "original": [],
       "replacement": [
         "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line90",
+      "original": [],
+      "replacement": [
+        "        distinct = replace_once(error_oracle, \"errno = step == -1 ? EINTR : EIO;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "                                \"errno = step == -1 ? EINTR : EAGAIN;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        distinct = replace_once(distinct, expected,"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "                                'int want = strcmp(label, \"interrupted\") == 0 ? 0 : '"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "                                'strcmp(label, \"partial\") == 0 ? EAGAIN : EIO;')"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "        check(distinct, original)"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "        hardcoded = replace_once(distinct, \"int error = errno;\","
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "                                 \"int error = errno == EINTR ? EINTR : EIO;\")"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "        assert run(hardcoded)[0] == 7"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "tools/check_os_fd_io.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection\")"
       ]
     },
     {

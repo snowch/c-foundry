@@ -46,6 +46,23 @@ def main():
         # Safe mutant: wrong minimum predicate is false for the bounded reads.
         assert run(replace_once(first, "calls >= 2", "calls < 2")) != (0, original, "")
         print("PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor")
+        # With exactly three bytes already written, at least one positive
+        # read is shorter than its two-byte request. Initialize scratch
+        # receive storage so the wrong-advance variant cannot read indeterminate bytes.
+        short = replace_once(first, "sizeof payload - 1", "3")
+        short = replace_once(short, "char received[4], extra;", "char received[4] = {0}, extra;")
+        short = replace_once(short, "ssize_t n = read(ends[0], received + done, request);",
+                             'ssize_t n = read(ends[0], received + done, request);\n'
+                             '        if (n > 0 && (size_t)n < request) fputs("short-positive\\n", stderr);')
+        def short_contract(result):
+            status, stdout, stderr = result
+            return status == 4 and stdout == "" and set(stderr.splitlines()) == {"short-positive"}
+        assert short_contract(run(short))
+        wrong_advance = replace_once(short, "done += (size_t)n;\n        ++calls;",
+                                     "done += request;\n        ++calls;")
+        assert not short_contract(run(wrong_advance))
+        print("PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection")
+
 
         original = ("interrupted done=4 bytes=C17! failed=0 calls=4\n"
                     "partial done=2 bytes=C1 failed=1 calls=2\n"
@@ -56,6 +73,31 @@ def main():
         check(second, original)
         check(replace_once(second, '"C17!"', '"C23?"'), edited)
         print("PASS E2.2 scripted write original/edit and literal accepted bytes")
+        # Independent symbolic error oracle: the output boolean alone
+        # cannot distinguish EIO from a different errno. Add a scratch-only
+        # assertion to the real example after write_all returns.
+        error_oracle = replace_once(second, "#include <stdio.h>", "#include <stdio.h>\n#include <stdlib.h>")
+        anchor = "struct Result r = write_all(scripted_write, &s, payload, sizeof payload - 1);"
+        expected = 'int want = strcmp(label, "interrupted") == 0 ? 0 : EIO;'
+        error_oracle = replace_once(error_oracle, anchor, anchor + "\n    " + expected +
+                                    "\n    if (r.error != want) exit(7);")
+        check(error_oracle, original)
+        wrong_error = replace_once(error_oracle, "int error = errno;",
+                                   "int error = errno == EINTR ? EINTR : EINVAL;")
+        assert run(wrong_error)[0] == 7
+        # A distinct non-EINTR result must propagate EAGAIN rather than
+        # assuming all failures are EIO. Zero progress still maps to EIO.
+        distinct = replace_once(error_oracle, "errno = step == -1 ? EINTR : EIO;",
+                                "errno = step == -1 ? EINTR : EAGAIN;")
+        distinct = replace_once(distinct, expected,
+                                'int want = strcmp(label, "interrupted") == 0 ? 0 : '
+                                'strcmp(label, "partial") == 0 ? EAGAIN : EIO;')
+        check(distinct, original)
+        hardcoded = replace_once(distinct, "int error = errno;",
+                                 "int error = errno == EINTR ? EINTR : EIO;")
+        assert run(hardcoded)[0] == 7
+        print("PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection")
+
         mutants = [
             ("restart", "sink(context, data + done, size - done)", "sink(context, data, size - done)"),
             ("interrupt", "if (error == EINTR) continue;", "if (error == EINTR) return (struct Result){done, error};"),
