@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 149,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T03:28:46.216Z",
   "role": "implementation",
   "started_at": "2026-12-04T03:28:46.216Z",
-  "heartbeat_at": "2026-12-04T03:36:52.670Z",
-  "expires_at": "2026-12-04T03:56:52.670Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T03:40:52.202Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T03:40:52.202Z",
+  "outcome": "PR #134 exact 409be696f1fa5e2865ea7c35cf578a27ca1b9bac fixes both numbered independent review findings; old safe setter mutant accepted by prior caller now rejected exit 4, actual separate library bounds/zero/controlled calloc failure/exact release accounting; precision prose and mirrors/audits corrected. Native GCC, ASan+UBSan, actual emulated GCC/Clang, focused browser, full npm test and deterministic build passed. Exact new CI pending behind prior active run; no current cancellation/retry. READY_FOR_REVIEW posted.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
@@ -33,7 +33,9 @@
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399528666",
     "https://github.com/snowch/c-foundry/actions/runs/47252931105",
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399944470",
-    "https://github.com/snowch/c-foundry/actions/runs/47253061438/job/144781796847"
+    "https://github.com/snowch/c-foundry/actions/runs/47253061438/job/144781796847",
+    "https://github.com/snowch/c-foundry/pull/134#issuecomment-7400334310",
+    "https://github.com/snowch/c-foundry/actions/runs/47260359050"
   ],
   "recovery_history": [
     {
@@ -55,5 +57,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T03:36:52.670Z"
+  "updated_at": "2026-12-04T03:40:52.202Z"
 }
