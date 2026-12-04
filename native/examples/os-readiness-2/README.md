@@ -149,4 +149,3 @@ make example EXAMPLE=os-readiness-2 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

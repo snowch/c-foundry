@@ -104,4 +104,3 @@ make example EXAMPLE=os-readiness-1 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

@@ -2,7 +2,7 @@
   "baseline": "5ae3aeebf23746ff781d41363c034a48dadb213c",
   "chapter": 41,
   "part": 8,
-  "reviewedItems": 546,
+  "reviewedItems": 549,
   "routes": {
     "#/chapter/os-readiness": {
       "prerequisites": [
@@ -26,7 +26,7 @@
       "prerequisites": [
         "Complete process and descriptor I/O; distinguish positive byte count, error and EOF."
       ],
-      "reviewedItems": 60
+      "reviewedItems": 63
     },
     "#/chapter/os-readiness/practice": {
       "prerequisites": [
@@ -148,9 +148,9 @@
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.code.line19", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "No SA_RESTART request."]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.code.output.line26", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "before=%d flag_set=1 restart_requested=%d\\n"]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.expected", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "before=1 flag_set=1 restart_requested=0"]]},
-    {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.walkthrough", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "The signal is self-directed while unblocked."], ["a2", "add", null, "The flag is checked outside the handler."], ["a3", "add", null, "There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored."], ["a4", "add", null, "The output records the requested flag value, not the restart of a syscall."]]},
+    {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.walkthrough", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "The signal is self-directed while unblocked."], ["a2", "add", null, "The raw observed flag starts at zero and is one after raise."], ["a3", "add", null, "The output before=1 is the Boolean check observed == 0 before raising, whereas flag_set=1 confirms the raw flag became one."], ["a4", "add", null, "The flag is checked outside the handler."], ["a5", "add", null, "There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored."], ["a6", "add", null, "The output records the requested SA_RESTART policy, not the restart of a syscall."]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.pitfall", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Do not use signal delivery as a sleep substitute or use a handler to perform normal I/O work."], ["a2", "add", null, "Even with SA_RESTART, check return values and error codes according to each function contract."]]},
-    {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.prediction", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Predict the flag before and after raise, and whether SA_RESTART was requested."]]},
+    {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.prediction", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Predict the raw observed flag before and after raise."], ["a2", "add", null, "Then predict before (the Boolean check observed == 0 before raising), flag_set, and whether SA_RESTART was requested."]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.question", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Which action should this simple signal handler take?"]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.choices.0", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Assign the sig_atomic_t flag only"]]},
     {"route": "#/chapter/os-readiness/3", "source": "dist/part8.js", "field": "topics.3.choices.1", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Print the signal message using printf"]]},

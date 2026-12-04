@@ -47,7 +47,7 @@ int main(void) {
 }
 ```
 
-**Predict before running:** Predict the flag before and after raise, and whether SA_RESTART was requested.
+**Predict before running:** Predict the raw observed flag before and after raise. Then predict before (the Boolean check observed == 0 before raising), flag_set, and whether SA_RESTART was requested.
 
 Output:
 
@@ -55,7 +55,7 @@ Output:
 before=1 flag_set=1 restart_requested=0
 ```
 
-The signal is self-directed while unblocked. The flag is checked outside the handler. There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored. The output records the requested flag value, not the restart of a syscall.
+The signal is self-directed while unblocked. The raw observed flag starts at zero and is one after raise. The output before=1 is the Boolean check observed == 0 before raising, whereas flag_set=1 confirms the raw flag became one. The flag is checked outside the handler. There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored. The output records the requested SA_RESTART policy, not the restart of a syscall.
 
 **Notification and normal control flow**
 
@@ -99,4 +99,3 @@ make example EXAMPLE=os-readiness-3 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

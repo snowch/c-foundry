@@ -123,6 +123,288 @@
       ]
     },
     {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line34",
+      "original": [
+        "  if(native){const dir='native/examples/'+id;fs.mkdirSync(dir,{recursive:true});for(const [name,code] of Object.entries(files))fs.writeFileSync(path.join(dir,name),code);tests[id][0].sources=Object.keys(files).filter(f=>f.endsWith('.c')).map(f=>id+'/'+f);fs.writeFileSync(dir+'/README.md',`# ${topic.title}\\n\\nComplete Linux example, ready to edit and run in the browser terminal.\\n\\n${reading}`);}"
+      ],
+      "replacement": [
+        "  if(native){const dir='native/examples/'+id;fs.mkdirSync(dir,{recursive:true});for(const [name,code] of Object.entries(files))fs.writeFileSync(path.join(dir,name),code);tests[id][0].sources=Object.keys(files).filter(f=>f.endsWith('.c')).map(f=>id+'/'+f);const exampleReadme=`# ${topic.title}\\n\\nComplete Linux example, ready to edit and run in the browser terminal.\\n\\n${reading}`;"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line35",
+      "original": [
+        "  else fs.writeFileSync('native/examples/'+id+'.c',t.code);"
+      ],
+      "replacement": [
+        "   // New E2.4 mirrors use a single terminal newline. Preserve historical"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line36",
+      "original": [
+        "  markdown+=reading;"
+      ],
+      "replacement": [
+        "   // export formatting for the existing examples."
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line37",
+      "original": [
+        " }"
+      ],
+      "replacement": [
+        "   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc'].includes(chapter.id)?exampleReadme.trimEnd()+'\\n':exampleReadme);}"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line38",
+      "original": [
+        " if(content.practice){"
+      ],
+      "replacement": [
+        "  else fs.writeFileSync('native/examples/'+id+'.c',t.code);"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line39",
+      "original": [
+        "  const practices=context.authoredLessons.practices(chapter).filter(practice=>!practice.project);"
+      ],
+      "replacement": [
+        "  markdown+=reading;"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line40",
+      "original": [
+        "  markdown+='## Chapter practice\\n\\n'+(content.practiceIntro?content.practiceIntro+'\\n\\n':'');"
+      ],
+      "replacement": [
+        " }"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line41",
+      "original": [
+        "  for(const exercise of content.practiceIntro?practices:[{id:content.practice}]) {"
+      ],
+      "replacement": [
+        " if(content.practice){"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line42",
+      "original": [
+        "   if(content.practiceIntro)markdown+=`### ${exercise.title}\\n\\n`;"
+      ],
+      "replacement": [
+        "  const practices=context.authoredLessons.practices(chapter).filter(practice=>!practice.project);"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line43",
+      "original": [
+        "   markdown+=`Edit \\`native/exercises/${exercise.id}.c\\`, then run:\\n\\n\\`\\`\\`sh\\nmake exercise EXERCISE=${exercise.id}\\n\\`\\`\\`\\n\\n`;"
+      ],
+      "replacement": [
+        "  markdown+='## Chapter practice\\n\\n'+(content.practiceIntro?content.practiceIntro+'\\n\\n':'');"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line44",
+      "original": [
+        "  }"
+      ],
+      "replacement": [
+        "  for(const exercise of content.practiceIntro?practices:[{id:content.practice}]) {"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line45",
+      "original": [
+        " }"
+      ],
+      "replacement": [
+        "   if(content.practiceIntro)markdown+=`### ${exercise.title}\\n\\n`;"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line46",
+      "original": [
+        " else if(content.nativePractice){markdown+=`## Chapter practice\\n\\nComplete the TODOs in \\`native/projects/${content.nativePractice.id}\\`. Initial failure is expected; see the project README.\\n\\n\\`\\`\\`sh\\nmake project PROJECT=${content.nativePractice.id}\\n\\`\\`\\`\\n\\n`;}"
+      ],
+      "replacement": [
+        "   markdown+=`Edit \\`native/exercises/${exercise.id}.c\\`, then run:\\n\\n\\`\\`\\`sh\\nmake exercise EXERCISE=${exercise.id}\\n\\`\\`\\`\\n\\n`;"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line47",
+      "original": [
+        " if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\\n\\n${p.goal}\\n\\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\\n')+'\\n\\n### Check your work\\n\\n'+p.checks.map(x=>'- '+x).join('\\n')+`\\n\\n${p.command?'Audit command (checks the documented portable target, not every extension)':'Baseline command (checks original output, not every extension)'}:\\n\\n\\`\\`\\`sh\\n${p.command||`make example EXAMPLE=${p.example}`}\\n\\`\\`\\`\\n\\n`;}"
+      ],
+      "replacement": [
+        "  }"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line48",
+      "original": [
+        " markdown+=`Chapter workspace command: \\`${chapter.command}\\`.\\n\\nGenerated from dist/part${context.authoredLessons.sourcePart(chapter)}.js by tools/sync_readings.cjs. Full reading: https://snowch.github.io/c-foundry/#/chapter/${chapter.id}\\n`;"
+      ],
+      "replacement": [
+        " }"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line49",
+      "original": [
+        " fs.writeFileSync(path.join(chapter.workspace,'README.md'),markdown);"
+      ],
+      "replacement": [
+        " else if(content.nativePractice){markdown+=`## Chapter practice\\n\\nComplete the TODOs in \\`native/projects/${content.nativePractice.id}\\`. Initial failure is expected; see the project README.\\n\\n\\`\\`\\`sh\\nmake project PROJECT=${content.nativePractice.id}\\n\\`\\`\\`\\n\\n`;}"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line50",
+      "original": [
+        "}"
+      ],
+      "replacement": [
+        " if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\\n\\n${p.goal}\\n\\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\\n')+'\\n\\n### Check your work\\n\\n'+p.checks.map(x=>'- '+x).join('\\n')+`\\n\\n${p.command?'Audit command (checks the documented portable target, not every extension)':'Baseline command (checks original output, not every extension)'}:\\n\\n\\`\\`\\`sh\\n${p.command||`make example EXAMPLE=${p.example}`}\\n\\`\\`\\`\\n\\n`;}"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line51",
+      "original": [
+        "fs.writeFileSync('native/course.json',JSON.stringify(context.COURSE,null,2)+'\\n');"
+      ],
+      "replacement": [
+        " markdown+=`Chapter workspace command: \\`${chapter.command}\\`.\\n\\nGenerated from dist/part${context.authoredLessons.sourcePart(chapter)}.js by tools/sync_readings.cjs. Full reading: https://snowch.github.io/c-foundry/#/chapter/${chapter.id}\\n`;"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line52",
+      "original": [
+        "fs.writeFileSync('native/examples/tests.json',JSON.stringify(tests,null,2)+'\\n');"
+      ],
+      "replacement": [
+        " fs.writeFileSync(path.join(chapter.workspace,'README.md'),markdown);"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line53",
+      "original": [
+        "console.log(`Exported ${Object.keys(tests).length} complete examples and ${context.COURSE.chapters.length} chapter readings.`);"
+      ],
+      "replacement": [
+        "}"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "fs.writeFileSync('native/course.json',JSON.stringify(context.COURSE,null,2)+'\\n');"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line55",
+      "original": [
+        "fs.mkdirSync('dist/assets',{recursive:true});const sample=Buffer.alloc(88);Buffer.from([0x54,0x44,0x42,0x31,1,40,2,0]).copy(sample);for(const [i,id,name,score] of [[0,1,'Ada',90],[1,2,'Grace',80]]){const at=8+i*40;sample.writeUInt32LE(id,at);sample.write(name,at+4,'ascii');sample.writeUInt32LE(score,at+36);}fs.writeFileSync('dist/assets/tinydb-sample.tdb',sample);"
+      ],
+      "replacement": [
+        "fs.writeFileSync('native/examples/tests.json',JSON.stringify(tests,null,2)+'\\n');"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "console.log(`Exported ${Object.keys(tests).length} complete examples and ${context.COURSE.chapters.length} chapter readings.`);"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "fs.mkdirSync('dist/assets',{recursive:true});const sample=Buffer.alloc(88);Buffer.from([0x54,0x44,0x42,0x31,1,40,2,0]).copy(sample);for(const [i,id,name,score] of [[0,1,'Ada',90],[1,2,'Grace',80]]){const at=8+i*40;sample.writeUInt32LE(id,at);sample.write(name,at+4,'ascii');sample.writeUInt32LE(score,at+36);}fs.writeFileSync('dist/assets/tinydb-sample.tdb',sample);"
+      ]
+    },
+    {
       "chapter": "multi-client",
       "route": "#/chapter/multi-client/practice",
       "source": "dist/readings.js",
@@ -6403,7 +6685,8 @@
       "field": "topics.3.prediction",
       "original": [],
       "replacement": [
-        "Predict the flag before and after raise, and whether SA_RESTART was requested."
+        "Predict the raw observed flag before and after raise.",
+        "Then predict before (the Boolean check observed == 0 before raising), flag_set, and whether SA_RESTART was requested."
       ]
     },
     {
@@ -6446,9 +6729,11 @@
       "original": [],
       "replacement": [
         "The signal is self-directed while unblocked.",
+        "The raw observed flag starts at zero and is one after raise.",
+        "The output before=1 is the Boolean check observed == 0 before raising, whereas flag_set=1 confirms the raw flag became one.",
         "The flag is checked outside the handler.",
         "There is no formatted output or dynamic allocation in the handler, and the old disposition and mask are restored.",
-        "The output records the requested flag value, not the restart of a syscall."
+        "The output records the requested SA_RESTART policy, not the restart of a syscall."
       ]
     },
     {

@@ -51,3 +51,8 @@ Native/guest/compiler/browser evidence must be recorded at the exact
 integrated head. Local responsive viewport emulation is not physical mobile
 testing. The independent review and cumulative restored nine-module guest
 contracts remain required; authored coverage is not acceptance or epic closure.
+
+The signal walkthrough explicitly distinguishes the raw sig_atomic_t flag
+(0 before raise, 1 afterward) from the printed Boolean before=1 check.
+The native mirror generator gives all six new example READMEs one final
+newline while preserving existing historical mirror formatting.
