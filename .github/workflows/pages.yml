@@ -12,7 +12,10 @@ permissions:
 
 concurrency:
   group: c-foundry-${{ github.ref }}
-  cancel-in-progress: false
+  # A newly scheduled first-attempt same-ref PR run may cancel running work.
+  # Scheduling order is not SHA order: never retry an obsolete PR head.
+  # Push, manual dispatch and retry events cannot request this cancellation.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
 
 jobs:
   static-checks:
