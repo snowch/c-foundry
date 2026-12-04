@@ -2,43 +2,39 @@
   "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 47,
   "part": 9,
-  "reviewedItems": 171,
+  "reviewedItems": 122,
   "routes": {
-    "#/chapter/simd-selection": {
+    "#/chapter/simd-layout": {
       "prerequisites": [
-        "#/chapter/simd-layout",
-        "#/chapter/simd-memory/2",
-        "#/chapter/execution/2"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
       "reviewedItems": 7
     },
-    "#/chapter/simd-selection/1": {
+    "#/chapter/simd-layout/1": {
       "prerequisites": [
-        "#/chapter/simd-layout",
-        "#/chapter/simd-memory/2",
-        "#/chapter/execution/2"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 91
+      "reviewedItems": 45
     },
-    "#/chapter/simd-selection/2": {
+    "#/chapter/simd-layout/2": {
       "prerequisites": [
-        "#/chapter/simd-layout",
-        "#/chapter/simd-memory/2",
-        "#/chapter/execution/2"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 41
+      "reviewedItems": 38
     },
-    "#/chapter/simd-selection/practice": {
+    "#/chapter/simd-layout/practice": {
       "prerequisites": [
-        "#/chapter/simd-layout",
-        "#/chapter/simd-memory/2",
-        "#/chapter/execution/2"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
       "reviewedItems": 32
     }
   },
   "rationales": {
-    "chapter": "Inclusive relative masks, original indices, stable gather, independent sum and invalid-position rejection.",
+    "chapter": "Actual row/object layout, copied initialized columns, safe block width and exact tail.",
     "navigation": "Register the complete chapter, lesson order and practice in the current registry.",
     "reference": "Use the included C reference plan and separate optional reference task.",
     "interaction": "Rendered model, question feedback, prediction and source draft distinguish the original example from learner edits."
@@ -52,7 +48,7 @@
   },
   "fields": [
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/part10.js",
       "field": "intro",
       "severity": "none",
@@ -63,12 +59,12 @@
           "a1",
           "add",
           null,
-          "Translate a predicate mask into stable row positions and independently check the resulting data."
+          "Keep row identity while changing how fields occupy memory."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/part10.js",
       "field": "outcomes.0",
       "severity": "none",
@@ -79,12 +75,12 @@
           "a1",
           "add",
           null,
-          "Map bits relative to their own batch base."
+          "Compare actual object sizes and member stride."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/part10.js",
       "field": "outcomes.1",
       "severity": "none",
@@ -95,12 +91,12 @@
           "a1",
           "add",
           null,
-          "Gather only valid positions and preserve stable order."
+          "Copy initialized rows into separate contiguous columns."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/part10.js",
       "field": "outcomes.2",
       "severity": "none",
@@ -111,12 +107,12 @@
           "a1",
           "add",
           null,
-          "Accumulate selected scores with explicit bounds."
+          "Partition a count into blocks and an exact tail."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/course.js",
       "field": "project",
       "severity": "none",
@@ -127,12 +123,12 @@
           "a1",
           "add",
           null,
-          "Build and check a stable selection over a column."
+          "Transform row storage into columns and compare both results."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/course.js",
       "field": "title",
       "severity": "none",
@@ -143,12 +139,12 @@
           "a1",
           "add",
           null,
-          "Selection, gather and reduction"
+          "Data layout and blocks"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection",
+      "route": "#/chapter/simd-layout",
       "source": "dist/course.js",
       "field": "execution.reason",
       "severity": "none",
@@ -164,7 +160,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/course.js",
       "field": "topics.1.title",
       "severity": "none",
@@ -175,12 +171,12 @@
           "a1",
           "add",
           null,
-          "Masks to stable row positions"
+          "Rows and contiguous columns"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.intro",
       "severity": "none",
@@ -191,12 +187,12 @@
           "a1",
           "add",
           null,
-          "For each full group, form a mask; translate each set bit to a position in the original column."
+          "A row stores its fields together; columns store each field in its own array."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.explanation",
       "severity": "none",
@@ -207,32 +203,44 @@
           "a1",
           "add",
           null,
-          "This portable model uses four-bit masks."
+          "Use sizeof and offsetof to ask the implementation about actual object representation."
         ],
         [
           "a2",
           "add",
           null,
-          "Iterate the lanes in increasing order so selected rows remain stable."
+          "The native and browser targets may differ."
         ],
         [
           "a3",
           "add",
           null,
-          "The final partial group uses scalar comparisons."
+          "A struct array advances by sizeof(struct row), including padding."
         ],
         [
           "a4",
           "add",
           null,
-          "The logical predicate is inclusive, as in WHERE."
+          "Separate arrays advance by sizeof their element."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Neither arrangement guarantees speed."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "See struct padding."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line9",
+      "field": "topics.1.code.output.line16",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -241,14 +249,14 @@
           "a1",
           "add",
           null,
-          "mask %zu=0x%x:"
+          "row=%zu score offset=%zu column stride=%zu\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line11",
+      "field": "topics.1.code.output.line20",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -257,14 +265,14 @@
           "a1",
           "add",
           null,
-          " %zu"
+          "%\" PRId32 \":%u%s"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line14",
+      "field": "topics.1.code.output.line21",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -273,28 +281,12 @@
           "a1",
           "add",
           null,
-          "tail:"
+          "row stride equals sizeof row: %d\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.code.output.line15",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          " %zu"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.expected",
       "severity": "none",
@@ -305,12 +297,12 @@
           "a1",
           "add",
           null,
-          "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8\ntail:"
+          "30:90 10:20 50:90\nrow stride equals sizeof row: 1"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.walkthrough",
       "severity": "none",
@@ -321,18 +313,24 @@
           "a1",
           "add",
           null,
-          "The first mask is 1+4, the second is 1+2+8; their bases differ."
+          "The pair at position 1 remains ID 10 and score 20."
         ],
         [
           "a2",
           "add",
           null,
-          "Score 80 in the tail must still be selected."
+          "The separate score array has contiguous unsigned char elements, whereas adjacent row scores are separated by the full row size."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Define REPORT_LAYOUT in a native build to print actual byte counts."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.pitfall",
       "severity": "none",
@@ -343,18 +341,18 @@
           "a1",
           "add",
           null,
-          "Do not confuse a lane index with the row index."
+          "Never assume rows have no padding or reinterpret a struct array as a score array."
         ],
         [
           "a2",
           "add",
           null,
-          "Do not interpret a mask as the number of matching rows."
+          "A C byte is not universally eight bits."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.prediction",
       "severity": "none",
@@ -365,12 +363,12 @@
           "a1",
           "add",
           null,
-          "Predict both masks and all selected indices."
+          "Predict the copied pairs before compiling."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.question",
       "severity": "none",
@@ -381,12 +379,12 @@
           "a1",
           "add",
           null,
-          "Which original row does bit zero of the second mask identify?"
+          "What is the stride between adjacent row scores?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.0",
       "severity": "none",
@@ -397,12 +395,12 @@
           "a1",
           "add",
           null,
-          "0"
+          "sizeof(struct row)"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.1",
       "severity": "none",
@@ -413,12 +411,12 @@
           "a1",
           "add",
           null,
-          "4"
+          "sizeof(unsigned char)"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.2",
       "severity": "none",
@@ -429,12 +427,12 @@
           "a1",
           "add",
           null,
-          "8"
+          "Always five bytes"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.why",
       "severity": "none",
@@ -445,12 +443,12 @@
           "a1",
           "add",
           null,
-          "Its batch starts at original index four."
+          "Each score is at the same member offset in consecutive struct objects."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
       "field": "topics.1.tryit",
       "severity": "none",
@@ -461,14 +459,20 @@
           "a1",
           "add",
           null,
-          "Change limit to 81; predict masks 0x5 and 0x9 and no tail match."
+          "Change {10,20} to {10,80}."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict 30:90 10:80 50:90."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.title",
+      "field": "topics.1.guide.0.title",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -477,14 +481,14 @@
           "a1",
           "add",
           null,
-          "Trace two complete masks and the selected tail"
+          "Inspect actual representation"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.scope",
+      "field": "topics.1.guide.0.body",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -493,14 +497,20 @@
           "a1",
           "add",
           null,
-          "This diagram follows the original nine-element scalar call; it is a model of positions, not a hardware inspection or the current edited source."
+          "In Browser Linux, from the repository root, observe the compiler target, row size, member offset and column element size."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The copied starter is not your unsaved inline draft."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.stateLabels.0",
+      "field": "topics.1.guide.0.command",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -509,588 +519,44 @@
           "a1",
           "add",
           null,
-          "Batch base"
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -DREPORT_LAYOUT native/examples/simd-layout-1.c -o \"$d/layout\"\n\"$d/layout\""
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.stateLabels.1",
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.structs.title",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Mask"
+          "Course notes: structures"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.stateLabels.2",
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.structs.note",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Selected indices"
+          "Find member access, layout constraints, and padding rules."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.0.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Start with a clear first mask."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.0.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Four initialized scores fit."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.0.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.0.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0x0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.0.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "none"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.1.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Select relative lanes 0 and 2."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.1.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Both scores are 90."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.1.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.1.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0x5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.1.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "none"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Translate both lanes to original indices."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The original batch base is zero."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0x5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.2.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "mask 0=0x5: 0 2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Form a separate mask for the second complete batch."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Scores 100, 80 and 85 meet the inclusive limit."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0xb"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.3.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "mask 0=0x5: 0 2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Translate relative lanes 0, 1 and 3 using base four."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The original row positions are 4, 5 and 7."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0xb"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,2,4,5,7"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.4.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check the scalar tail at index eight."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Its score equals 80, so it is selected."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "not applicable"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,2,4,5,7,8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.sourceTrace.steps.5.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/references.js",
       "field": "links.arrays.title",
       "severity": "none",
@@ -1106,7 +572,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/references.js",
       "field": "links.arrays.note",
       "severity": "none",
@@ -1122,9 +588,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/references.js",
-      "field": "links.selection.title",
+      "field": "external.structs.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1133,28 +599,12 @@
           "a1",
           "add",
           null,
-          "Course notes: if"
+          "C reference: structures"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/references.js",
-      "field": "links.selection.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Read how the controlling expression selects a branch."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/references.js",
       "field": "external.arrays.title",
       "severity": "none",
@@ -1170,9 +620,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/references.js",
-      "field": "external.selection.title",
+      "field": "chapter.exercise.question",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1181,12 +631,28 @@
           "a1",
           "add",
           null,
-          "C reference: if"
+          "What determines the stride of adjacent structures in an array?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The size of a complete structure includes any padding; consecutive array elements are separated by that size."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
@@ -1202,7 +668,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
@@ -1219,12 +685,12 @@
           "a2",
           "add",
           null,
-          "Its batch starts at original index four."
+          "Each score is at the same member offset in consecutive struct objects."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
@@ -1240,7 +706,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
@@ -1257,12 +723,12 @@
           "a2",
           "add",
           null,
-          "Its batch starts at original index four."
+          "Each score is at the same member offset in consecutive struct objects."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
@@ -1278,103 +744,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 1 of 6 · line 6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.1",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 2 of 6 · line 8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.2",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 3 of 6 · line 11"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.3",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 4 of 6 · line 8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.4",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 5 of 6 · line 11"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.5",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 6 of 6 · line 15"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
+      "route": "#/chapter/simd-layout/1",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
@@ -1390,167 +760,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.sourceLabel.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Original main.c"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.controlsLabel.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Source steps"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Previous step"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.1",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Next step"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "What"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.1",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Why"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.2",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Batch base"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.3",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Mask"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.4",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Selected indices"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/1",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.outputLabel.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Modeled output"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/course.js",
       "field": "topics.2.title",
       "severity": "none",
@@ -1561,12 +771,12 @@
           "a1",
           "add",
           null,
-          "Gather selected IDs and aggregate"
+          "Blocking without padding reads"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.intro",
       "severity": "none",
@@ -1577,12 +787,12 @@
           "a1",
           "add",
           null,
-          "Gather reads fields from selected original positions; selection and reduction answer different questions."
+          "Partition contiguous fields into blocks, then process just the remaining initialized elements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.explanation",
       "severity": "none",
@@ -1593,32 +803,32 @@
           "a1",
           "add",
           null,
-          "Use an initialized position list in increasing order."
+          "Blocking changes visitation boundaries but not row identities."
         ],
         [
           "a2",
           "add",
           null,
-          "Validate every position before gathering; then read exactly those scores and IDs."
+          "Here four is a modeled block width, not an instruction width."
         ],
         [
           "a3",
           "add",
           null,
-          "A bounded nine-element fixture uses scores from 0 to 100, so the sum fits in int."
+          "The bound test uses n - i; a separate tail never assumes extra storage."
         ],
         [
           "a4",
           "add",
           null,
-          "A shuffle rearranges elements already in a group, while a gather reads by index; a scatter writes by index and would need a separate duplicate-index policy."
+          "Compare mask and tail handling."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line14",
+      "field": "topics.2.code.output.line4",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1627,14 +837,30 @@
           "a1",
           "add",
           null,
-          "ids:"
+          "width must be positive"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line16",
+      "field": "topics.2.code.output.line7",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "block %zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line8",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1648,9 +874,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line19",
+      "field": "topics.2.code.output.line12",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1659,14 +885,14 @@
           "a1",
           "add",
           null,
-          " count=%zu sum=%d\\n"
+          "tail %zu:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line31",
+      "field": "topics.2.code.output.line13",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1675,12 +901,12 @@
           "a1",
           "add",
           null,
-          "invalid rejected=%d\\n"
+          " %d"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.expected",
       "severity": "none",
@@ -1691,12 +917,12 @@
           "a1",
           "add",
           null,
-          "ids: 30 50 40 60 80 90 count=6 sum=525\nids: count=0 sum=0\ninvalid rejected=1"
+          "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.walkthrough",
       "severity": "none",
@@ -1707,30 +933,18 @@
           "a1",
           "add",
           null,
-          "The IDs are data, not positions."
+          "Two complete blocks fit in nine elements; the tail starts at position eight."
         ],
         [
           "a2",
           "add",
           null,
-          "The selected scores are 90,90,100,80,85,80 and their sum is 525."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Empty selection has no reads."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Validation rejects position 9 before displaying any gathered row."
+          "An empty input visits no array element."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.pitfall",
       "severity": "none",
@@ -1741,18 +955,18 @@
           "a1",
           "add",
           null,
-          "The caller must allocate position capacity for n elements."
+          "Zero width would prevent progress; the function rejects it before entering the loop."
         ],
         [
           "a2",
           "add",
           null,
-          "Never gather using unvalidated arbitrary positions or treat a duplicate as a unique row unless that is the contract."
+          "A block base is an array index, not a row identifier."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.prediction",
       "severity": "none",
@@ -1763,12 +977,12 @@
           "a1",
           "add",
           null,
-          "Predict selected IDs, count and sum independently."
+          "Predict the second block and tail."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.question",
       "severity": "none",
@@ -1779,12 +993,12 @@
           "a1",
           "add",
           null,
-          "If position 5 is selected, which ID is gathered?"
+          "Where does the scalar tail start for nine elements and width four?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.0",
       "severity": "none",
@@ -1795,12 +1009,12 @@
           "a1",
           "add",
           null,
-          "5"
+          "4"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.1",
       "severity": "none",
@@ -1811,12 +1025,12 @@
           "a1",
           "add",
           null,
-          "60"
+          "8"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.2",
       "severity": "none",
@@ -1827,12 +1041,12 @@
           "a1",
           "add",
           null,
-          "80"
+          "9"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.why",
       "severity": "none",
@@ -1843,12 +1057,12 @@
           "a1",
           "add",
           null,
-          "The ID array at index 5 contains 60."
+          "Two complete four-element blocks consume eight elements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
       "field": "topics.2.tryit",
       "severity": "none",
@@ -1859,18 +1073,50 @@
           "a1",
           "add",
           null,
-          "Change limit to 81."
+          "Change width to 2; predict four complete blocks and tail at 8."
         ],
         [
           "a2",
           "add",
           null,
-          "Predict IDs 30 50 40 80, count 4, sum 365."
+          "Then try width 0: both calls report width must be positive and return without visiting elements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.structs.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: structures"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.structs.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find member access, layout constraints, and padding rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/references.js",
       "field": "links.arrays.title",
       "severity": "none",
@@ -1886,7 +1132,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/references.js",
       "field": "links.arrays.note",
       "severity": "none",
@@ -1902,9 +1148,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/references.js",
-      "field": "links.selection.title",
+      "field": "external.structs.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1913,28 +1159,12 @@
           "a1",
           "add",
           null,
-          "Course notes: if"
+          "C reference: structures"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
-      "source": "dist/references.js",
-      "field": "links.selection.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Read how the controlling expression selects a branch."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/references.js",
       "field": "external.arrays.title",
       "severity": "none",
@@ -1950,55 +1180,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
-      "source": "dist/references.js",
-      "field": "external.selection.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: if"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/2",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.question",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Which positions may a gather read?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/2",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.answer",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Only valid positions of initialized elements within the specified array bounds."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
@@ -2014,7 +1196,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
@@ -2031,12 +1213,12 @@
           "a2",
           "add",
           null,
-          "The ID array at index 5 contains 60."
+          "Two complete four-element blocks consume eight elements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
@@ -2052,7 +1234,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
@@ -2069,12 +1251,12 @@
           "a2",
           "add",
           null,
-          "The ID array at index 5 contains 60."
+          "Two complete four-element blocks consume eight elements."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
@@ -2090,7 +1272,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/2",
+      "route": "#/chapter/simd-layout/2",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
@@ -2106,7 +1288,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.goal",
       "severity": "none",
@@ -2117,12 +1299,12 @@
           "a1",
           "add",
           null,
-          "Build and check a stable selection over a column."
+          "Transform row storage into columns and compare both results."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.0",
       "severity": "none",
@@ -2133,12 +1315,12 @@
           "a1",
           "add",
           null,
-          "Predict the masks, original positions, IDs and sum."
+          "Run both examples."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.1",
       "severity": "none",
@@ -2149,12 +1331,12 @@
           "a1",
           "add",
           null,
-          "Change the inclusive threshold from 80 to 81."
+          "Edit the score in row 1 from 20 to 80."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.2",
       "severity": "none",
@@ -2165,12 +1347,12 @@
           "a1",
           "add",
           null,
-          "Check empty, exact-width, all-selected and none-selected inputs."
+          "Change the block width to 2 and verify all rows are visited."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.checks.0",
       "severity": "none",
@@ -2181,12 +1363,12 @@
           "a1",
           "add",
           null,
-          "The original selected positions are 0,2,4,5,7,8."
+          "The same values and row order survive the transformation."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.checks.1",
       "severity": "none",
@@ -2197,12 +1379,12 @@
           "a1",
           "add",
           null,
-          "The original IDs and sum match the independent expected result."
+          "Actual layout is implementation dependent."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.checks.2",
       "severity": "none",
@@ -2213,12 +1395,12 @@
           "a1",
           "add",
           null,
-          "A missing tail or wrong batch base changes the independent outcome."
+          "No incomplete block is read as a complete vector."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/part10.js",
       "field": "project.example",
       "severity": "none",
@@ -2229,12 +1411,12 @@
           "a1",
           "add",
           null,
-          "simd-selection-2"
+          "simd-layout-2"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
       "severity": "none",
@@ -2250,7 +1432,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.h1.1",
       "severity": "none",
@@ -2261,12 +1443,12 @@
           "a1",
           "add",
           null,
-          "Build and check a stable selection over a column"
+          "Transform row storage into columns and compare both results"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.p.2",
       "severity": "none",
@@ -2277,7 +1459,7 @@
           "a1",
           "add",
           null,
-          "Extend the example from Gather selected IDs and aggregate."
+          "Extend the example from Blocking without padding reads."
         ],
         [
           "a2",
@@ -2288,7 +1470,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.a.3",
       "severity": "none",
@@ -2299,12 +1481,12 @@
           "a1",
           "add",
           null,
-          "Gather selected IDs and aggregate"
+          "Blocking without padding reads"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.h2.4",
       "severity": "none",
@@ -2320,7 +1502,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.5",
       "severity": "none",
@@ -2331,12 +1513,12 @@
           "a1",
           "add",
           null,
-          "Predict the masks, original positions, IDs and sum."
+          "Run both examples."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.6",
       "severity": "none",
@@ -2347,12 +1529,12 @@
           "a1",
           "add",
           null,
-          "Change the inclusive threshold from 80 to 81."
+          "Edit the score in row 1 from 20 to 80."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.7",
       "severity": "none",
@@ -2363,12 +1545,12 @@
           "a1",
           "add",
           null,
-          "Check empty, exact-width, all-selected and none-selected inputs."
+          "Change the block width to 2 and verify all rows are visited."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.h2.8",
       "severity": "none",
@@ -2384,7 +1566,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.p.9",
       "severity": "none",
@@ -2418,7 +1600,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.h2.10",
       "severity": "none",
@@ -2434,7 +1616,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.11",
       "severity": "none",
@@ -2445,12 +1627,12 @@
           "a1",
           "add",
           null,
-          "The original selected positions are 0,2,4,5,7,8."
+          "The same values and row order survive the transformation."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.12",
       "severity": "none",
@@ -2461,12 +1643,12 @@
           "a1",
           "add",
           null,
-          "The original IDs and sum match the independent expected result."
+          "Actual layout is implementation dependent."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.li.13",
       "severity": "none",
@@ -2477,12 +1659,12 @@
           "a1",
           "add",
           null,
-          "A missing tail or wrong batch base changes the independent outcome."
+          "No incomplete block is read as a complete vector."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.p.14",
       "severity": "none",
@@ -2504,7 +1686,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.label.15",
       "severity": "none",
@@ -2520,7 +1702,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.nav.17.aria-label",
       "severity": "none",
@@ -2536,7 +1718,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.a.18",
       "severity": "none",
@@ -2547,12 +1729,12 @@
           "a1",
           "add",
           null,
-          "PreviousGather selected IDs and aggregate"
+          "PreviousBlocking without padding reads"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-selection/practice",
+      "route": "#/chapter/simd-layout/practice",
       "source": "dist/readings.js",
       "field": "project.a.19",
       "severity": "none",
@@ -2563,7 +1745,7 @@
           "a1",
           "add",
           null,
-          "Next lesson · Chapter 48A guarded x86-64 SSE2 predicate"
+          "Next lesson · Chapter 48Masks to stable row positions"
         ]
       ]
     }

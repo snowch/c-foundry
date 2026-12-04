@@ -1,4 +1,4 @@
-# Chapter 56: Multiple clients, one safe writer
+# Chapter 57: Multiple clients, one safe writer
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Serialize requests from distinct client sessions through a bounded copied-value 
 - Bind transaction state to a session.
 - Bound pending requests and define backpressure.
 
-## 56.1 Request scheduling
+## 57.1 Request scheduling
 
 Multiple clients need a request order that storage can enforce and responses can identify. Arrival time is not necessarily admission order.
 
@@ -228,7 +228,7 @@ make example EXAMPLE=multi-client-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 56.2 Transaction boundaries
+## 57.2 Transaction boundaries
 
 A transaction boundary must belong to a session, not merely to whichever request arrives next. Other clients cannot commit or mutate another client’s working state.
 
@@ -346,7 +346,7 @@ make example EXAMPLE=multi-client-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 56.3 Contention and backpressure
+## 57.3 Contention and backpressure
 
 Backpressure makes overload behavior explicit. A system must decide whether a full queue blocks, rejects, or sheds work under a documented policy.
 

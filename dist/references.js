@@ -803,6 +803,7 @@
       "answer": "No. Integer promotions and the usual arithmetic conversions depend on rank and representable range. Work through the types and values before deciding how the comparison is evaluated."
     }
   },
+  "os-processes": {"refs":["main","lifetime","behavior"],"exerciseAt":"2","exercise":{"reference":"main","question":"Does a collected child status prove all exec calls succeeded?","answer":"No. Check the expected status and explicit failure path; the POSIX wait contract is separate from ISO C main."}},
   "advanced-declarations": {"refs":["arrays","pointers","behavior"],"exerciseAt":"1","exercise":{"reference":"arrays","question":"What type does the outer array parameter adjust to?","answer":"A pointer to its first row, not a pointer to a pointer."}},
   "advanced-objects": {"refs":["malloc","memcpy","behavior"],"exerciseAt":"1","exercise":{"reference":"memcpy","question":"Which copy operation permits overlap?","answer":"memmove permits overlap; memcpy requires disjoint regions."}},
   "advanced-interfaces": {"refs":["behavior","operators"],"exerciseAt":"2","exercise":{"reference":"behavior","question":"May a variadic function read an absent argument to reject it?","answer":"No. Validate the caller contract before the variadic call."}},

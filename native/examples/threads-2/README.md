@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 38.2 Thread lifetimes and shared memory
+## 39.2 Thread lifetimes and shared memory
 
 Worker arguments and result storage must outlive every access. Returning from a scope can invalidate pointers even when the thread still runs.
 

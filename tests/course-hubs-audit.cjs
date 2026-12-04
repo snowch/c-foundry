@@ -138,7 +138,7 @@ if(process.argv.includes('--write')){
   ['dist/index.html','Going offline?','Unreviewed offline statement'],
   ['dist/course-presentation.js','https://snowch.github.io/computer-systems/','https://example.test/unreviewed-companion/'],
   ['dist/course-presentation.js','Online · new tab','Unreviewed link destination'],
-  ['dist/course-presentation.js','Use Browser Linux to coordinate real C threads','Unreviewed Part 8 scope'],
+  ['dist/course-presentation.js','Use Browser Linux to observe real POSIX processes','Unreviewed Part 8 scope'],
   ['dist/course-presentation.js','Pointers, allocation, structs and files.','Unreviewed compact summary'],
   ['dist/lab-hub.js','reading marks, not mastery','Unreviewed progress context'],
   ['dist/lab-hub.js','lessons marked complete in this part','Unreviewed dynamic count'],
