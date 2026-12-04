@@ -1,4 +1,242 @@
 window.PART_NINE = {
+  "typed-selection": {
+    "intro": "Compose typed ID and score predicates on actual TinyDB tables. Use the existing planner, assembled app and checkpoint-10 analytics: the SQL grammar is unchanged. These runnable illustrations expose individual stages and the independent oracle; your project invokes the real collaborators.",
+    "outcomes": [
+      "Bind two inclusive intervals without changing the parser.",
+      "Compare both actual access orders and retain full copied rows.",
+      "Choose an estimated first predicate while reporting actual candidates."
+    ],
+    "topics": {
+      "1": {
+        "intro": "A typed query shape has four bounds and two inclusive predicates.",
+        "explanation": "Read <a href=\"#/chapter/richer-queries/1\">prepared query shape</a> first. The fixture has the same nine rows as the preceding analytics checkpoint, with ID, name, score and insertion order. A direct independent caller applies both predicates and sorts full copied records by ID. This illustration is the oracle, not a replacement for db_app_range or db_app_analytics. In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct { int id; const char *name; int score; } Row;\nstatic int by_id(const void *a,const void *b) {\n    int x=((const Row *)a)->id,y=((const Row *)b)->id;\n    return (x>y)-(x<y);\n}\nint main(void) {\n    const Row rows[]={{30,\"Ada\",90},{10,\"Lin\",20},{50,\"Eve\",90},\n        {20,\"Bo\",0},{40,\"Mia\",100},{60,\"Kai\",80},{70,\"Jan\",79},\n        {80,\"Ali\",85},{90,\"Rae\",80}};\n    Row result[9];size_t count=0;\n    const int id_lo=20,id_hi=80,score_lo=80,score_hi=90;\n    for(size_t i=0;i<9;++i) {\n        Row r=rows[i];\n        if(r.id>=id_lo&&r.id<=id_hi&&r.score>=score_lo&&r.score<=score_hi)\n            result[count++]=r;\n    }\n    qsort(result,count,sizeof *result,by_id);\n    for(size_t i=0;i<count;++i)\n        printf(\"%d %s %d\\n\",result[i].id,result[i].name,result[i].score);\n    printf(\"count=%zu\\n\",count);\n}\n",
+        "expected": "30 Ada 90\n50 Eve 90\n60 Kai 80\n80 Ali 85\ncount=4",
+        "walkthrough": "ID 90 passes the score range but fails ID bound. ID 40 passes the ID range but fails score bound. The four remaining records agree exactly, with both endpoints included. This compact oracle uses literal name pointers only; actual DbRow owns its inline name bytes.",
+        "pitfall": "Comparing only result counts would allow wrong IDs, stale name or score fields. Return full owned rows in canonical ascending ID order; do not subtract integer IDs in a sort comparator.",
+        "question": "What must remain unchanged when switching the first predicate?",
+        "choices": [
+          "Every selected row identity and field in canonical ID order.",
+          "Only the number of returned rows."
+        ],
+        "answer": 0,
+        "why": "Conjunction membership is independent of access order, and the API fixes the output order.",
+        "tryit": "Change score_hi=90 to score_hi=100. Expect ID 40 Mia 100 between 30 and 50; count becomes 5. Then restore the original interval and compare the actual full project caller.",
+        "prediction": "Predict the exact four names, IDs and scores.",
+        "input": ""
+      },
+      "2": {
+        "intro": "First-predicate candidates differ even when the conjunction agrees.",
+        "explanation": "An ID-first action calls actual db_app_range with the requested plan mode, then filters its sorted copied rows by score. The score-first action calls actual db_app_analytics, checks returned indices and IDs against the same unchanged app, copies complete DbRow values, then filters ID and sorts. This row-first illustration calculates independent candidate counts from the same fixture. The existing range method and counts only apply on ID-first. No cached row index or borrowed pointer may survive an app mutation. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    size_t id=0,score=0,both=0;\n    const int id_lo=20,id_hi=80,score_lo=80,score_hi=90;\n    for(size_t i=0;i<9;++i) {\n        int a=ids[i]>=id_lo&&ids[i]<=id_hi;\n        int b=scores[i]>=score_lo&&scores[i]<=score_hi;\n        id+=(size_t)a;score+=(size_t)b;both+=(size_t)(a&&b);\n    }\n    printf(\"ID first=%zu score first=%zu final=%zu\\n\",id,score,both);\n}\n",
+        "expected": "ID first=7 score first=5 final=4",
+        "walkthrough": "ID-first candidates include 20,40,70 even though their scores are out of range. Score-first includes ID 90 even though its key is outside. The final four IDs are independent of the first predicate.",
+        "pitfall": "These counts are first-predicate survivors, not the number of low-level comparisons. A range call rebuilds its packed pages and index; analytics also validates and copies.",
+        "question": "Why check a gathered score-first index and its ID?",
+        "choices": [
+          "They must describe the same unchanged source row before copying all fields.",
+          "An index is a permanent locator for a row after any edit."
+        ],
+        "answer": 0,
+        "why": "The analytics output belongs to a fresh snapshot of the current table in storage order, not a persistent locator.",
+        "tryit": "Change score_hi=90 to score_hi=100. Expect ID first=7 score first=6 final=5; explain which row becomes selected.",
+        "prediction": "Which access order sends fewer actual candidates to the second predicate?",
+        "input": "",
+        "exampleTable": {
+          "caption": "Independent candidate sets, not timing measurements",
+          "headings": [
+            "First predicate",
+            "Candidate IDs",
+            "Count"
+          ],
+          "rows": [
+            [
+              "ID interval",
+              "30,50,20,40,60,70,80",
+              "7"
+            ],
+            [
+              "Score interval",
+              "30,50,60,80,90",
+              "5"
+            ],
+            [
+              "Both (canonical)",
+              "30,50,60,80",
+              "4"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "A bounded estimate can choose a useful order without claiming measured cost.",
+        "explanation": "Review <a href=\"#/chapter/richer-queries/2\">statistics and planning</a>. Estimate ID candidates as min(n, inclusive ID width). Widen positive IDs before subtraction and addition. Estimate score candidates as ceil(n times inclusive score width / 101); it assumes uniform values 0 through 100. AUTO chooses smaller estimate and ID-first on tie. These are proxy candidate rows, not instructions, actual selectivity or elapsed time. Force either mode to test equality; actual ID-first may independently choose its range method. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\n#include <stdint.h>\n#include <limits.h>\nint main(void) {\n    const size_t n=9;\n    const int id_lo=20,id_hi=80,score_lo=80,score_hi=90;\n    uintmax_t width=(uintmax_t)id_hi-(uintmax_t)id_lo+1;\n    size_t id=width<n?(size_t)width:n;\n    size_t score=(n*(size_t)(score_hi-score_lo+1)+100)/101;\n    printf(\"ID estimate=%zu score estimate=%zu AUTO=%s\\n\",\n        id,score,id<=score?\"ID\":\"score\");\n    /* Positive full ID range is representable in uintmax_t. */\n    width=(uintmax_t)INT_MAX-1+1;\n    id=width<n?(size_t)width:n;\n    printf(\"full domains: ID=%zu score=%zu AUTO=%s\\n\",id,n,id<=n?\"ID\":\"score\");\n}\n",
+        "expected": "ID estimate=9 score estimate=1 AUTO=score\nfull domains: ID=9 score=9 AUTO=ID",
+        "walkthrough": "Width 61 saturates at n=9. Eleven of 101 scores gives ceil(99/101)=1, but the skewed fixture actually has five score candidates. Full domains both estimate nine. The tie rule makes the decision deterministic even though the estimate may be wrong.",
+        "pitfall": "Subtracting arbitrary signed keys can overflow; validate positive bounds before widening. Do not report the estimate as the number of actual candidates.",
+        "question": "Does AUTO score-first prove that the score path is faster?",
+        "choices": [
+          "No. The proxy estimates candidate count, not total preparation or time.",
+          "Yes. Smaller estimated count is measured latency."
+        ],
+        "answer": 0,
+        "why": "Pack/index, validation, copying, sorting and hardware behavior are outside this proxy.",
+        "tryit": "Change id_lo=20,id_hi=80 to id_lo=30,id_hi=30. Expect both estimates 1 and AUTO=ID; full domains remain 9,9. Design a skewed score fixture in the real project.",
+        "prediction": "Predict the choice for point ID and for both full domains.",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Build a real conjunction action over the actual assembled app and prior analytics.",
+      "tasks": [
+        "Predict the literal four full rows and run the row oracle. Edit the upper score bound to 100 and explain the new row.",
+        "Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes.",
+        "Implement AUTO with widened ID bounds and deterministic tie rule. Record actual candidate counts and copy full owned rows.",
+        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+      ],
+      "checks": [
+        "Equal full row identities and fields in ascending ID order for both access orders.",
+        "Distinguish estimates 9 and 1 from actual candidate counts 7 and 5.",
+        "Reject invalid/failed inputs without changing the prior result or app."
+      ],
+      "example": "typed-selection-3"
+    }
+  },
+  "typed-joins": {
+    "intro": "Join the full typed-selected rows from two independent actual TinyDB applications. Nested, sorted-run merge and bounded hash actions implement the same owned score equijoin. Preserve duplicate score runs, exact pair identities, bounded capacity and canonical order; count named work separately from timing.",
+    "outcomes": [
+      "Predict all matching score pairs across two bounded tables.",
+      "Preserve repeated score runs and resolve hash collisions with actual equality.",
+      "Measure controlled bounded actions after correctness and preserve the learner archive."
+    ],
+    "topics": {
+      "1": {
+        "intro": "Join by equality of score, not by equality of unique IDs.",
+        "explanation": "The left typed conjunction selected 30/90, 50/90, 60/80, 80/85. The independent right app has IDs/scores 7/90, 2/80, 9/90, 4/70, 6/85. Its unrestricted typed result is ordered by ID. This excerpt starts with those actual expected selected rows and enumerates the baseline nested pair order. In the real project both sides must call the typed selection, retain side-specific failure status and stage a complete join result. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id, score; } Key;\nint main(void) {\n    const Key left[]={{30,90},{50,90},{60,80},{80,85}};\n    const Key right[]={{2,80},{4,70},{6,85},{7,90},{9,90}};\n    size_t pairs=0,comparisons=0;\n    for(size_t i=0;i<4;++i)\n        for(size_t j=0;j<5;++j) {\n            ++comparisons;\n            if(left[i].score==right[j].score) {\n                printf(\"%d,%d:%d\\n\",left[i].id,right[j].id,left[i].score);\n                ++pairs;\n            }\n        }\n    printf(\"pairs=%zu comparisons=%zu\\n\",pairs,comparisons);\n}\n",
+        "expected": "30,7:90\n30,9:90\n50,7:90\n50,9:90\n60,2:80\n80,6:85\npairs=6 comparisons=20",
+        "walkthrough": "Both left IDs 30 and 50 match both right IDs 7 and 9. There are four such pairs, plus one for score 80 and one for score 85. Four left rows times five right rows gives twenty pair comparisons.",
+        "pitfall": "Grouping repeated scores into one row loses pair multiplicity. Compare exact left ID, right ID and score in canonical order, not just six matches.",
+        "question": "How many pairs arise from two matching rows on each side with the same score?",
+        "choices": [
+          "Four.",
+          "Two."
+        ],
+        "answer": 0,
+        "why": "The equality join emits every matching combination, even when scores repeat.",
+        "tryit": "Change only {30,90} to {30,88}. Expect 50,7:90; 50,9:90; 60,2:80; 80,6:85, pairs=4 comparisons=20. In the actual app update ID 30 instead of editing output.",
+        "prediction": "List all six pairs before running.",
+        "input": ""
+      },
+      "2": {
+        "intro": "Sorted equal-score runs produce a Cartesian product within each matching run.",
+        "explanation": "Sort owned selected row copies by (score, ID). Compare run heads, advance the entire lower run, or emit the cross-product of both equal runs before advancing both. This excerpt starts with the sorted copies and prints their merge emission order; the real action subsequently sorts pairs by (left ID,right ID), so its observable output matches nested order. Sort work, run-head comparisons, membership tests and pair emission are distinct. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id, score; } Key;\nstatic size_t end(const Key *r,size_t n,size_t first) {\n    size_t i=first+1;\n    while(i<n&&r[i].score==r[first].score)++i;\n    return i;\n}\nint main(void) {\n    const Key left[]={{60,80},{80,85},{30,90},{50,90}};\n    const Key right[]={{4,70},{2,80},{6,85},{7,90},{9,90}};\n    size_t i=0,j=0,pairs=0,heads=0;\n    while(i<4&&j<5) {\n        ++heads;\n        if(left[i].score<right[j].score)i=end(left,4,i);\n        else if(left[i].score>right[j].score)j=end(right,5,j);\n        else {\n            size_t xend=end(left,4,i),yend=end(right,5,j);\n            for(size_t x=i;x<xend;++x)\n                for(size_t y=j;y<yend;++y) {\n                    printf(\"%d,%d:%d\\n\",left[x].id,right[y].id,left[x].score);++pairs;\n                }\n            i=xend;j=yend;\n        }\n    }\n    printf(\"pairs=%zu run heads=%zu\\n\",pairs,heads);\n}\n",
+        "expected": "60,2:80\n80,6:85\n30,7:90\n30,9:90\n50,7:90\n50,9:90\npairs=6 run heads=4",
+        "walkthrough": "The initial right 70 run is skipped; 80 and 85 each produce one pair. The equal 90 runs each have two rows, giving four pairs. This emission order differs from ID order. The actual operator canonicalizes all emitted pairs before successful publication.",
+        "pitfall": "Advancing only one row on equality may omit the other matches. Binary search or a merge on unique key alone does not solve repeated score runs.",
+        "question": "What should happen after emitting the equal-score run product?",
+        "choices": [
+          "Advance both complete runs and later canonicalize pair output.",
+          "Advance only the two head rows and treat the next equal scores as duplicates to discard."
+        ],
+        "answer": 0,
+        "why": "Each equal-score run is consumed once after all its row combinations are emitted.",
+        "tryit": "Change right {7,90} to {7,88}; the score order remains sorted. Expect pairs 60,2:80; 80,6:85; 30,9:90; 50,9:90; pairs=4 run heads=5.",
+        "prediction": "Which side advances first, and how many combinations does the final run emit?",
+        "input": ""
+      },
+      "3": {
+        "intro": "A hash bucket narrows candidates; only actual score equality establishes a match.",
+        "explanation": "The actual right selection is owned, sorted by ID and has at most sixteen rows. Build four bucket heads and sixteen next-index slots; use a separate absent-index marker. Place each right row into score modulo four and retain each index even when scores repeat or collide. Probe matching buckets from the left selection and check actual scores before emitting each pair. Here the compact fixture uses the same design with five right rows and prints raw chain order; the actual checkpoint sorts pairs canonically. Scores 80,84,88 and100 collide in bucket zero, so a same-bucket candidate is not a successful join. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id, score; } Key;\nenum { BUCKETS=4, CAPACITY=16 };\nint main(void) {\n    const Key left[]={{10,84},{20,100},{30,80},{40,80}};\n    const Key right[]={{2,80},{4,81},{6,100},{7,84},{9,88}};\n    size_t head[BUCKETS],next[CAPACITY];\n    const size_t none=CAPACITY;\n    size_t probes=0,pairs=0;\n    for(size_t i=0;i<BUCKETS;++i)head[i]=none;\n    for(size_t i=0;i<5;++i) {\n        size_t b=(size_t)right[i].score%BUCKETS;\n        next[i]=head[b];head[b]=i;\n    }\n    for(size_t i=0;i<4;++i) {\n        size_t b=(size_t)left[i].score%BUCKETS;\n        for(size_t k=head[b];k!=none;k=next[k]) {\n            ++probes;\n            if(left[i].score==right[k].score) {\n                printf(\"%d,%d:%d\\n\",left[i].id,right[k].id,left[i].score);\n                ++pairs;\n            }\n        }\n    }\n    printf(\"build=5 probes=%zu pairs=%zu index_slots=%d\\n\",probes,pairs,BUCKETS+CAPACITY);\n}\n",
+        "expected": "10,7:84\n20,6:100\n30,2:80\n40,2:80\nbuild=5 probes=16 pairs=4 index_slots=20",
+        "walkthrough": "All four left rows map to bucket zero. Four of five right rows are in that chain, so sixteen candidate score comparisons produce four matches. The right score 88 collides with 80 but does not match. A new 80 row can add a pair for each matching left row; the actual join retains every matching right row then sorts pairs by ID. Its hash workspace is twenty size_t slots, not total memory.",
+        "pitfall": "Overwriting one bucket head without linking its previous row loses duplicates and collisions. Accepting bucket equality alone emits false pairs; distinct scores share the bucket.",
+        "question": "When does a same-bucket candidate become a join result?",
+        "choices": [
+          "Only when the actual scores equal.",
+          "Immediately on hash bucket equality."
+        ],
+        "answer": 0,
+        "why": "A bounded bucket partitions possible scores; equality must still be tested.",
+        "tryit": "Change {9,88} to {9,80}. Expect two additional pairs, 30,9:80 and 40,9:80, each before its ID-2 match in raw chain order. Build and probe counts stay 5 and 16; pairs=6. The actual join canonicalizes the pairs.",
+        "prediction": "Predict candidate probes and exact matching pairs, including collision-only score 88.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Four-bucket hash illustration; bucket zero contains distinct scores",
+          "headings": [
+            "Right ID",
+            "Score",
+            "Bucket"
+          ],
+          "rows": [
+            [
+              "2",
+              "80",
+              "0"
+            ],
+            [
+              "4",
+              "81",
+              "1"
+            ],
+            [
+              "6",
+              "100",
+              "0"
+            ],
+            [
+              "7",
+              "84",
+              "0"
+            ],
+            [
+              "9",
+              "88",
+              "0"
+            ]
+          ]
+        }
+      },
+      "4": {
+        "intro": "Named work counters identify different stages, not a common unit of time.",
+        "explanation": "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const size_t left=4,right=5,pairs=6;\n    const size_t heads=4,row_sort=10,pair_sort=12;\n    printf(\"selected=%zu,%zu pairs=%zu nested=%zu\\n\",\n        left,right,pairs,left*right);\n    printf(\"merge heads=%zu row sort=%zu pair sort=%zu\\n\",\n        heads,row_sort,pair_sort);\n    printf(\"maximum bounded pairs=%zu\\n\",(size_t)16*16);\n}\n",
+        "expected": "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256",
+        "walkthrough": "The values are named observed logical counts from the known project fixture. Even though merge heads is 4 rather than 20, additional sorting work and output costs remain. The optional native benchmark uses C process CPU time, prints flags/target and repeat variation, not emulator hardware speed.",
+        "pitfall": "A low run-head count alone cannot establish a faster path. A 16-row result is too small to justify a cache or bandwidth claim; the all-matching output itself has 256 pairs.",
+        "question": "Before comparing actual native actions, what must agree?",
+        "choices": [
+          "All exact row and pair identities for the same input and bounds.",
+          "Only the advertised number of run-head comparisons."
+        ],
+        "answer": 0,
+        "why": "Correctness and workload equality precede timing. Distinct counters describe different work.",
+        "tryit": "Use the observed full-match native fixture: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255. Predict nested=256. Explain why this still cannot prove a cache speedup.",
+        "prediction": "What is the maximum number of pairs from two completely matching 16-row results?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Complete actual TinyDB checkpoint 11 with both access orders and nested, sorted-run merge and hash joins.",
+      "tasks": [
+        "Predict and run the nested, sorted-run and collision hash excerpts; apply each transfer and compare every pair identity.",
+        "Read operators.h and OPERATORS.md; implement all three joins using typed selection of each actual app, repeated runs, collision equality and canonical pairs.",
+        "In Browser Linux run make project PROJECT=tinydb-operators in the same ten-module learner tree. Read the failure, fix your source and rerun. The separate REFERENCE=1 command never modifies your code.",
+        "After success, optionally run python3 tools/bench_tinydb_operators.py --compiler gcc on a native host. Export operators.c and the full eleven-module archive; restore a separate fresh matching guest."
+      ],
+      "checks": [
+        "Both actual access orders, named estimates/candidates and exact all row fields agree with the independent oracle.",
+        "All three joins preserve exact ordered pairs, reject hash collision-only nonmatches, cover empty/full 256 pairs and preserve previous output on failed selection.",
+        "Rerun all eleven learner project commands after restoring verified work; timing is supplementary and proves no hardware speedup."
+      ],
+      "example": "typed-joins-4",
+      "command": "make project PROJECT=tinydb-operators",
+      "workspace": "native/projects/tinydb"
+    }
+  },
   "columnar-pipeline": {
     "intro": "Compose the existing copied-column threshold operator into an inclusive score range. Work from actual TinyDB checkpoint 9, not a new database. These runnable bounded illustrations isolate individual operator stages; the checkpoint uses the real column.c and assembled application.",
     "outcomes": [

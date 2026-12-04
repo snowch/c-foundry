@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1525628,
-  "sha256": "3458e9b0192a2431c5b79116ced2c00dcad49e89eda723fffd909b35c540d898",
+  "bytes": 1552163,
+  "sha256": "69a572a9af57b65c063bea53b322fe3c9cc9651bdcf7c06b0add520db45501eb",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 5654,
-      "sha256": "b6b95ed7eb6c3927a740847b1c3ca25efc80523b5f8746637a31a65c3d9d2966"
+      "bytes": 5810,
+      "sha256": "beabb679d0c576e794cc3fbb072fd1e2d881b60202a60dfb53c6e03e7273c2a5"
     },
     {
       "path": "README.md",
-      "bytes": 15918,
-      "sha256": "273ee75f6cabe768e5524861cf84d3c37ee1db3228a9198c3e7540b4b801f73a"
+      "bytes": 16000,
+      "sha256": "0e9780683a2a16cb16b47492e45d1911fa6d5c35a562b142dff0ba459a196808"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -636,8 +636,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 99114,
-      "sha256": "3947831d366024ed0a83dcc33633e8cbb88524db96f7ef944335fa03cb71c8f4"
+      "bytes": 100347,
+      "sha256": "1094c48e26f348a348ad4aa5ae308f1cdb5d6edd2c22142baa633fde1dc6b884"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -1082,7 +1082,7 @@
     {
       "path": "native/chapters/isolation/README.md",
       "bytes": 23976,
-      "sha256": "4ad8c4af12150b34a54000618130ff1385757bab2efa390bfafe695e1294a249"
+      "sha256": "728058b97ebf0c5fb6c1549ae7501be59c424e804b2b8ad400066189d2908c67"
     },
     {
       "path": "native/chapters/larger-programs/README.md",
@@ -1097,12 +1097,12 @@
     {
       "path": "native/chapters/maintenance/README.md",
       "bytes": 31079,
-      "sha256": "42dea913b06ade1349c4e89ff375964d167a5dd54211305ac5c0ab3d3f4e2d2d"
+      "sha256": "ef8c42f5b29ac196eac60c5b0b867f65b0c0ba2b81f901ac02100651027d63b7"
     },
     {
       "path": "native/chapters/multi-client/README.md",
       "bytes": 31264,
-      "sha256": "96a262526833836027a2c13fdb30be72589869ab9e308e5e7f012d17f5368bd8"
+      "sha256": "99cc26785d0e4f4317348f1b6cd556f8d3b818517f3beb9db989838fc0bad5ed"
     },
     {
       "path": "native/chapters/os-fd-io/README.md",
@@ -1247,7 +1247,7 @@
     {
       "path": "native/chapters/reliability/README.md",
       "bytes": 33251,
-      "sha256": "074a000866163aa8c8ee7c4026eb011b2a7422df390db8b5ce71927e4e334a1d"
+      "sha256": "ded30787ee439e3a9d9f1dda4cb403ae19d5504902b05007e12207136063970d"
     },
     {
       "path": "native/chapters/richer-queries/README.md",
@@ -1312,7 +1312,7 @@
     {
       "path": "native/chapters/snapshots/README.md",
       "bytes": 27888,
-      "sha256": "aea2295cc0e940799b6bd64ea76ed1b57e551150a0fa71229a7408641e5f57bd"
+      "sha256": "1d717db4c0e36a57c2cf61aa0f5f05c33fa71f3d4d4b15ee056c61d2cd7e7739"
     },
     {
       "path": "native/chapters/sorting/README.md",
@@ -1348,6 +1348,16 @@
       "path": "native/chapters/trees-heaps/README.md",
       "bytes": 30667,
       "sha256": "d359d91d81d90e256f50e81ae086add37d3854d7ba3f4a7b30f7026b9f79563d"
+    },
+    {
+      "path": "native/chapters/typed-joins/README.md",
+      "bytes": 18953,
+      "sha256": "2df723ccfed8dc8593ae4be90382f0b91ccb2033e19730b5901bc07d103a4516"
+    },
+    {
+      "path": "native/chapters/typed-selection/README.md",
+      "bytes": 14311,
+      "sha256": "ba6d56de9a798f019b01f917746690db82c961d6e378bc609855dbeb5a0e3d60"
     },
     {
       "path": "native/chapters/values/README.md",
@@ -1401,8 +1411,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 72782,
-      "sha256": "330ed9af56bf4b22e41b54eade858b10b001a163e4abaddd00bbb3c2d5b39a9d"
+      "bytes": 74844,
+      "sha256": "27485fe06ee523d9372f1a3f15736f2702b06cd858b5a215bbb2d4fbb32875a5"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -2572,7 +2582,7 @@
     {
       "path": "native/examples/isolation-1/README.md",
       "bytes": 7599,
-      "sha256": "3589b99fc318e25f2fe84f528fe0cb17def39bf8132f4f3c761ecbae2a5ca037"
+      "sha256": "7e89fc3e3aa790f321a9407485fcb4cd4c4799534cb2439e185b3feaa9d39cb0"
     },
     {
       "path": "native/examples/isolation-1/main.c",
@@ -2582,7 +2592,7 @@
     {
       "path": "native/examples/isolation-2/README.md",
       "bytes": 7228,
-      "sha256": "66f39ea9b315e586b741a6279932d4ffa627b02b49c8a813765234ceb061c557"
+      "sha256": "c7051414243d35592345ca488ae6838c774c4bf62efc2b0172bb5134f4f77e32"
     },
     {
       "path": "native/examples/isolation-2/main.c",
@@ -2592,7 +2602,7 @@
     {
       "path": "native/examples/isolation-3/README.md",
       "bytes": 6925,
-      "sha256": "44620586351b3603ad27cb94571d455935740beeb23c2268303f1481a9a05764"
+      "sha256": "ab4464776ec272c7f329b50d2ec06bf558abda8ed055292858f89a8467834f9c"
     },
     {
       "path": "native/examples/isolation-3/main.c",
@@ -2702,7 +2712,7 @@
     {
       "path": "native/examples/maintenance-1/README.md",
       "bytes": 6796,
-      "sha256": "92db66ed0e35b672a9afabca7730b20040b264fcd7cd2b92fcc99bc2e9baf900"
+      "sha256": "11253216026010dfaa277323a38aecbf742e0304e1a3826681d0bc8d5954e0a1"
     },
     {
       "path": "native/examples/maintenance-1/main.c",
@@ -2712,7 +2722,7 @@
     {
       "path": "native/examples/maintenance-2/README.md",
       "bytes": 8955,
-      "sha256": "24ad0d65a1f8aab8592ee6873c750a67ea4dd728f15b9970521b47b02d60b28a"
+      "sha256": "81af2da2c821a3ad80c3d4e5cab350a85836b1f393b78cc114129ad52d819ead"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -2722,7 +2732,7 @@
     {
       "path": "native/examples/maintenance-3/README.md",
       "bytes": 12667,
-      "sha256": "b577e1d08c9375efb3b77fa5e517b1b6724305ce66e038c924a9c406d85c6f8c"
+      "sha256": "50182c2f9e75355779fc86197550b988913336471cf710a69a0e5edec7232a3a"
     },
     {
       "path": "native/examples/maintenance-3/main.c",
@@ -2752,7 +2762,7 @@
     {
       "path": "native/examples/multi-client-1/README.md",
       "bytes": 8844,
-      "sha256": "bc5cb6d29ee46ab1123cfa99b004fd3e1ec579807bf5dcd358702319bedbc77c"
+      "sha256": "b33dbc67cbba574954a28fa75f7c1c2f2b6f7ac9653a79d778555cc865291213"
     },
     {
       "path": "native/examples/multi-client-1/main.c",
@@ -2772,7 +2782,7 @@
     {
       "path": "native/examples/multi-client-2/README.md",
       "bytes": 6218,
-      "sha256": "129941b14161c8b355c922a5e56c68ef2d0d593ff0c40ef7a9360cfb8725e99f"
+      "sha256": "535db644a82899b9721b354ff185e392460ca5e771d9bf296f3f3f5967e691c7"
     },
     {
       "path": "native/examples/multi-client-2/main.c",
@@ -2782,7 +2792,7 @@
     {
       "path": "native/examples/multi-client-3/README.md",
       "bytes": 13103,
-      "sha256": "e326a1e8e8a58a08807beb9b1045631da3bd221d195bf41712eccd07c7c65dbf"
+      "sha256": "cb5d5048839dfceaa597a50c6059b38b1e0c873e0f33032946ce5cd461204ae7"
     },
     {
       "path": "native/examples/multi-client-3/admission.c",
@@ -3642,7 +3652,7 @@
     {
       "path": "native/examples/reliability-1/README.md",
       "bytes": 6981,
-      "sha256": "9c0a5c7a3f4c45e24fe35bc38c5c5ee7f32c80b140ae2d2b7f55b29939ab863f"
+      "sha256": "5e4b65e98ec5ac09192974522fb6dd5e7986dd43851ac89bf39aa797977d0c4c"
     },
     {
       "path": "native/examples/reliability-1/main.c",
@@ -3652,7 +3662,7 @@
     {
       "path": "native/examples/reliability-2/README.md",
       "bytes": 9396,
-      "sha256": "1b042a11f2551a5a7172ca5d618a5948e7b1647e467edfab1b0a99fb73b58df7"
+      "sha256": "54b20a021cb97cd0a2074d6981e1c857337f833a8edc5247e44907f60ceb4e08"
     },
     {
       "path": "native/examples/reliability-2/cache.c",
@@ -3682,7 +3692,7 @@
     {
       "path": "native/examples/reliability-3/README.md",
       "bytes": 14349,
-      "sha256": "60575c55c0f74155d19b4fe77aafd0db391b60614b6497fc4e6828a80abd28af"
+      "sha256": "42585f13c31ef1187af69483855daaf5756ea7958d79c713c78077a58b0ab5cc"
     },
     {
       "path": "native/examples/reliability-3/checks.h",
@@ -4002,7 +4012,7 @@
     {
       "path": "native/examples/snapshots-1/README.md",
       "bytes": 5164,
-      "sha256": "7186050c95bebf50f10d3b8394dc276b6ffd1c34715bbc6ad381210dd9ceccee"
+      "sha256": "3fb8ddfa48a788d7d14a92c75d9e86b01f2b36e93465aba3dd46e03c5d2c3209"
     },
     {
       "path": "native/examples/snapshots-1/main.c",
@@ -4022,7 +4032,7 @@
     {
       "path": "native/examples/snapshots-2/README.md",
       "bytes": 6898,
-      "sha256": "e8e1dfe736ac93259cae1655a94c70596ed583f534b1a07263675e75baa6733e"
+      "sha256": "d526589f93e8712d10d98a3e02c2e4cff8fd059758f5f607869e58a11a405a59"
     },
     {
       "path": "native/examples/snapshots-2/main.c",
@@ -4042,7 +4052,7 @@
     {
       "path": "native/examples/snapshots-3/README.md",
       "bytes": 13987,
-      "sha256": "3d0247adbdd89dd67690832c9acd0731e67901d97c916eb06bd359b83748cc1f"
+      "sha256": "7359ea4c64dba0ab80c295ef102db39b56466ab2b78e45a0d5a560189157679d"
     },
     {
       "path": "native/examples/snapshots-3/main.c",
@@ -4206,8 +4216,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 61235,
-      "sha256": "67d98205e11b8366afa4ca6cebdd9a9207bb850ee97db641ccda62f60cc78aff"
+      "bytes": 62663,
+      "sha256": "b95029b11ef0f78249a2a65af694822f674f5c2a19f88ceab29361d618888297"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4268,6 +4278,41 @@
       "path": "native/examples/trees-heaps-6.c",
       "bytes": 1369,
       "sha256": "abe3cd01c26eedf65d95038f043d6c85fb1e00643546cdb05e2fe1888c1950cf"
+    },
+    {
+      "path": "native/examples/typed-joins-1.c",
+      "bytes": 549,
+      "sha256": "369f60473f70a53a0332ecd5ab8c72e5e1296bb4da06746e3409e9611c7caa08"
+    },
+    {
+      "path": "native/examples/typed-joins-2.c",
+      "bytes": 888,
+      "sha256": "9c0dc0a3bb8b54a6fcf2a42b0df6c3118020b4f0348964c07f8fbff745d75d8a"
+    },
+    {
+      "path": "native/examples/typed-joins-3.c",
+      "bytes": 916,
+      "sha256": "7e66737d42efce01d8b22c5f216e450627cb1c1ffe05d29cc615be9089aca625"
+    },
+    {
+      "path": "native/examples/typed-joins-4.c",
+      "bytes": 373,
+      "sha256": "c7460a67936537195f1e4cfac1aee3c60a043a43f9b1c8514d946964bbbf0597"
+    },
+    {
+      "path": "native/examples/typed-selection-1.c",
+      "bytes": 856,
+      "sha256": "a2f086f4e4c1fc6519c51749f6f041ff7d45ba9e34e2e3c3650844013cc44889"
+    },
+    {
+      "path": "native/examples/typed-selection-2.c",
+      "bytes": 497,
+      "sha256": "617420b4acc2b6fb59babafe254fea78d87d290833d7d5bc584eb2714227207c"
+    },
+    {
+      "path": "native/examples/typed-selection-3.c",
+      "bytes": 624,
+      "sha256": "f4e91e44c76d2d47536b3be2bb759ecf6477f4f0dff6a05998c16ca87264fc36"
     },
     {
       "path": "native/examples/values-1.c",
@@ -5105,6 +5150,11 @@
       "sha256": "9b970a69cf880bb196831ee49b807336719ed11498ee3f923d4c4cc6a322ea97"
     },
     {
+      "path": "native/projects/tinydb/.reference/operators.c",
+      "bytes": 8252,
+      "sha256": "dbe523e8aa30c6548d2e35a829dbab5c3eb7177a69b73587493d71cde64d88b3"
+    },
+    {
       "path": "native/projects/tinydb/.reference/pager.c",
       "bytes": 5372,
       "sha256": "9ce9af171a7cbad415d40caa8eab6abd7ba3592ab9a0f803918f5544adbd2b7d"
@@ -5136,8 +5186,8 @@
     },
     {
       "path": "native/projects/tinydb/ANALYTICS.md",
-      "bytes": 4863,
-      "sha256": "58a3d1575b5753d26786af4056e3597b795223f1a2ec798401d8a05577e0f34f"
+      "bytes": 5070,
+      "sha256": "545830d33a110fea4a2129e67404b32cb1330ea077849985b2e2f5cd0286de9d"
     },
     {
       "path": "native/projects/tinydb/APP.md",
@@ -5153,6 +5203,11 @@
       "path": "native/projects/tinydb/INDEX.md",
       "bytes": 6447,
       "sha256": "0f121dc7c9550ef5aebed50c8f9cd98772d90159097dce97be23a8e51eee065a"
+    },
+    {
+      "path": "native/projects/tinydb/OPERATORS.md",
+      "bytes": 9546,
+      "sha256": "96ce856d026d7cf4ecb7b96e8f76e46eea9ae6f7c2142573290db4707e5b51b1"
     },
     {
       "path": "native/projects/tinydb/PAGER.md",
@@ -5255,6 +5310,41 @@
       "sha256": "d08748fa4948e609e86b17efced70d84284395d4c51906ddc9c799c6ef58b570"
     },
     {
+      "path": "native/projects/tinydb/operators-analytics-adapter.c",
+      "bytes": 171,
+      "sha256": "cab962da5df57ead57685047a82c2ba0c175515c00fd7737ee710e5a3eea7c75"
+    },
+    {
+      "path": "native/projects/tinydb/operators-app-observer.c",
+      "bytes": 1711,
+      "sha256": "7a30cac8ebd9573d1bf416d57d9f7c6e5f0c98b6f4c248a4108a63ed47ddfccc"
+    },
+    {
+      "path": "native/projects/tinydb/operators-app-observer.h",
+      "bytes": 602,
+      "sha256": "038a040cf13128c1002d3c3a3ed24a8d4870ae3f10a5a7f972496262ba077f29"
+    },
+    {
+      "path": "native/projects/tinydb/operators-bench.c",
+      "bytes": 5840,
+      "sha256": "5ffcb7c8baa1e50fbc3318b6ec6ef13fb9776539eab947e3a090a26ace80a31d"
+    },
+    {
+      "path": "native/projects/tinydb/operators-tests.c",
+      "bytes": 17847,
+      "sha256": "a1c6d95c3c4027dfc079489c2207b63aa78d84a7fbc85fcdc96e37b7fe768696"
+    },
+    {
+      "path": "native/projects/tinydb/operators.c",
+      "bytes": 938,
+      "sha256": "c1cbf5ab27877f4edf8ea7a8882f119deaf6a358c14d4ba4967d4c8bf1b8030a"
+    },
+    {
+      "path": "native/projects/tinydb/operators.h",
+      "bytes": 3784,
+      "sha256": "4c19a03d1726d073f9d1af5fcc81659e2489b1fd0c89070940a7f902da54123a"
+    },
+    {
       "path": "native/projects/tinydb/pager-tests.c",
       "bytes": 11913,
       "sha256": "a246e4f87a1104214f1f61442ca80ff83deb1f68620784c6864bbe70a36f85eb"
@@ -5353,6 +5443,11 @@
       "path": "native/projects/tinydb/tests.c",
       "bytes": 4783,
       "sha256": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7"
+    },
+    {
+      "path": "tools/bench_tinydb_operators.py",
+      "bytes": 1401,
+      "sha256": "9626edde342bbed19230ccb0c23d39d16acdd04055118a90aa08ad9a24ca0e15"
     },
     {
       "path": "tools/build_browser_linux.py",
@@ -5571,8 +5666,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 13690,
-      "sha256": "3e6c282a8e5f7b92c60f2ac8c0d5575567a0a148457af87aecf98ca09a736a49"
+      "bytes": 14428,
+      "sha256": "11208b988cfb63959008b303829dabfa2ded9b512598f9aeeec9ce10b81d62c6"
     },
     {
       "path": "tools/check_project_object_reuse.py",
@@ -5633,6 +5728,11 @@
       "path": "tools/check_tinydb_index.py",
       "bytes": 4465,
       "sha256": "5e0f8a95fb544194d2a31307caa94fec33606af081d9cff2a4233cfe6d29e27f"
+    },
+    {
+      "path": "tools/check_tinydb_operators.py",
+      "bytes": 6427,
+      "sha256": "c1c83495a62f26130dcd3304b9c610cd00dbc95c3a7775b2184e53ecedf3234f"
     },
     {
       "path": "tools/check_tinydb_pager.py",
@@ -5736,8 +5836,8 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 4008,
-      "sha256": "3a225c8109a33d3eb5ff3505f4242a962f96e1b778de3e49786cd5b76e5d4ef5"
+      "bytes": 4483,
+      "sha256": "70f8484b630ca0ad912b89f7b8e1afca93925f884c91d12809cd62571e0e3119"
     },
     {
       "path": "tools/project_object_reuse.py",
@@ -5751,8 +5851,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 10251,
-      "sha256": "c35fbaeabe4d1e17debaa038cfbe651dfe21b69931943d7a45bcba2b11a2fa4a"
+      "bytes": 10514,
+      "sha256": "ea0a9f6d6d4ef774c229071ebb38be3425a86fba6c3c742a53e3332237870da0"
     },
     {
       "path": "tools/standards.py",

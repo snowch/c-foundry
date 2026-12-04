@@ -91,3 +91,7 @@ Export analytics.c and the current full archive containing all ten edited
 modules. Restore in a separate fresh guest. Rerun all ten project contracts
 without selecting references, verifying your actual edits first. Keep the
 backup until you've confirmed recovery.
+
+After checkpoint 10 passes, continue to [OPERATORS.md](OPERATORS.md).
+Keep all ten modules; checkpoint 11 composes real ID and score actions
+and joins selected row copies without expanding the SQL grammar.

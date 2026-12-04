@@ -40,7 +40,8 @@
     "chapter2": "Validate histogram domain before access, compare actual stale and refreshed counts, preserve all bins.",
     "chapter3": "Build actual sorted copy and compare complete duplicate pair identities, separate query and construction comparisons.",
     "chapter4": "Run actual edits and independent results before interpreting logical counters.",
-    "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity."
+    "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity.",
+    "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -48,7 +49,8 @@
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
-    "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately."
+    "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately.",
+    "f2": "Provisional F1 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory."
   },
   "fields": [
     {"route": "#/chapter/richer-queries", "source": "dist/part9.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Add query capabilities with explicit key ordering, typed parameters, and evidence that optimized execution preserves results.", "Compare richer query operators using full result identities and independently measured work units."], ["a2", "add", null, "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons."], ["a3", "add", null, "These small in-memory operators do not extend the full SQL grammar."], ["a4", "add", null, "Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project."]]},
@@ -226,7 +228,7 @@
     {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.label.27", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.nav.29.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousExplaining and measuring execution choices"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Next lesson · Chapter 60Request scheduling"]]},
+    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "Next lesson · Chapter 60Bind inclusive ID and score predicates"]]},
     {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line64", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "prepared=%s\\n", null]]},
     {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line71", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "join=%s:%u\\n", null]]},
     {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line16", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "uniform=%.2f histogram=%u actual=%u\\n", null]]},

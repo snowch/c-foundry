@@ -929,6 +929,8 @@
   },
   "columnar-pipeline": { "refs": ["arrays", "operators", "selection"], "exerciseAt": "1", "exercise": {"reference":"operators","question":"Why can the complement of the above-bound mask alone contain invalid tail bits?","answer":"The bitwise complement flips every bit of the unsigned value, not only active lanes. Intersect with the lower mask, which already excludes missing lanes."} },
   "columnar-aggregates": { "refs": ["limits", "fixed", "behavior"], "exerciseAt": "3", "exercise": {"reference":"limits","question":"Can an unsigned int represent the largest valid selected score sum?","answer":"Yes. C requires UINT_MAX at least 65535; sixteen scores of at most 100 sum to at most 1600."} },
+  "typed-selection": {"refs":["operators","selection","limits"],"exerciseAt":"3","exercise":{"reference":"limits","question":"Why validate positive bounds before widening and computing the inclusive width?","answer":"The validated positive values fit uintmax_t and their nonnegative difference plus one cannot overflow that type; arbitrary signed subtraction can overflow."}},
+  "typed-joins": {"refs":["arrays","selection","operators"],"exerciseAt":"2","exercise":{"reference":"arrays","question":"Why is the maximum pair capacity 16*16?","answer":"Each selected row on one side can match each selected row on the other; neither input exceeds 16."}},
   "richer-queries": {
     "refs": [
       "planner",

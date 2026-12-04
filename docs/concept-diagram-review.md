@@ -689,3 +689,15 @@ rather than reusing a generic architecture animation.
 | [58.1 Reduce selected scores](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/1) | Retain the exact count/sum/min/max/presence output and separate empty versus selected-zero transfer. A bar chart would hide the empty distinction because both can have zero numeric fields. |
 | [58.2 Retain a snapshot, refresh an app action](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/2) | Keep the before/after copied value output and literal full-project old/fresh result. This bounded example copies values, not a concurrently shared row pointer; no fabricated concurrency timeline. |
 | [58.3 Count work without claiming hardware speed](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/3) | Show the exact logical calls, comparisons, mask intersections, lane checks, reductions and payload elements. No throughput plot for a sixteen-row bound or inference about physical cache or instruction behavior. |
+
+## F2 typed operators (provisional F1-dependent chapter pair)
+
+- typed-selection/1: explicit full-row listing is the identity/field oracle; extra artwork would obscure canonical ID order.
+- typed-selection/2: actual candidate-set table shows intersecting predicates and distinguishes first candidates from final rows.
+- typed-selection/3: numeric estimate and exact candidate comparison show the skew error and tie; no made-up cost chart.
+- typed-joins/1: ordered printed pair listing shows repeated-score Cartesian multiplicity; each pair remains visible.
+- typed-joins/2: trace the sorted run heads in the displayed code and raw emission listing; canonical output is explicitly separate.
+- typed-joins/3: bucket table uses actual five right rows with four distinct scores colliding in bucket zero; edited output demonstrates repeated matches.
+- typed-joins/4: separately named work quantities and optional measured native trials; unlike counters must not share an invented unit or speed chart.
+
+The seven examples are intermediate illustrations tied to the actual learner-owned operators.c contract. No physical cache claim. Responsive browser viewport and source-transfer checks are separate from real device or guest execution.

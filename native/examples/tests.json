@@ -2227,6 +2227,55 @@
       ]
     }
   ],
+  "typed-selection-1": [
+    {
+      "name": "Bind inclusive ID and score predicates",
+      "input": "",
+      "expected": "30 Ada 90\n50 Eve 90\n60 Kai 80\n80 Ali 85\ncount=4"
+    }
+  ],
+  "typed-selection-2": [
+    {
+      "name": "Compose ID-first and score-first access",
+      "input": "",
+      "expected": "ID first=7 score first=5 final=4"
+    }
+  ],
+  "typed-selection-3": [
+    {
+      "name": "Estimate and choose the first predicate",
+      "input": "",
+      "expected": "ID estimate=9 score estimate=1 AUTO=score\nfull domains: ID=9 score=9 AUTO=ID"
+    }
+  ],
+  "typed-joins-1": [
+    {
+      "name": "Enumerate repeated-score pairs",
+      "input": "",
+      "expected": "30,7:90\n30,9:90\n50,7:90\n50,9:90\n60,2:80\n80,6:85\npairs=6 comparisons=20"
+    }
+  ],
+  "typed-joins-2": [
+    {
+      "name": "Merge complete equal-score runs",
+      "input": "",
+      "expected": "60,2:80\n80,6:85\n30,7:90\n30,9:90\n50,7:90\n50,9:90\npairs=6 run heads=4"
+    }
+  ],
+  "typed-joins-3": [
+    {
+      "name": "Resolve hash collisions and repeated matches",
+      "input": "",
+      "expected": "10,7:84\n20,6:100\n30,2:80\n40,2:80\nbuild=5 probes=16 pairs=4 index_slots=20"
+    }
+  ],
+  "typed-joins-4": [
+    {
+      "name": "Compare controlled bounded operator work",
+      "input": "",
+      "expected": "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256"
+    }
+  ],
   "multi-client-1": [
     {
       "name": "Request scheduling",

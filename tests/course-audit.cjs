@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['advanced-declarations','35'], ['advanced-objects','36'], ['advanced-interfaces','37'], ['os-processes','38'], ['os-fd-io','39'], ['threads','40'], ['coordination','41'], ['atomics','42'], ['concurrent-storage','43'], ['simd-lanes','44'], ['simd-compiler','45'], ['simd-memory','46'], ['simd-reductions','47'], ['simd-layout','48'], ['simd-selection','49'], ['simd-dispatch','50'], ['perf-method','51'], ['perf-compiler','52'], ['perf-locality','53'], ['perf-counters','54'], ['perf-scaling','55'], ['perf-intensity','56'], ['columnar-pipeline','57'], ['columnar-aggregates','58'], ['richer-queries','59'], ['multi-client','60'], ['isolation','61'], ['snapshots','62'], ['maintenance','63'], ['reliability','64']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['advanced-declarations','35'], ['advanced-objects','36'], ['advanced-interfaces','37'], ['os-processes','38'], ['os-fd-io','39'], ['threads','40'], ['coordination','41'], ['atomics','42'], ['concurrent-storage','43'], ['simd-lanes','44'], ['simd-compiler','45'], ['simd-memory','46'], ['simd-reductions','47'], ['simd-layout','48'], ['simd-selection','49'], ['simd-dispatch','50'], ['perf-method','51'], ['perf-compiler','52'], ['perf-locality','53'], ['perf-counters','54'], ['perf-scaling','55'], ['perf-intensity','56'], ['columnar-pipeline','57'], ['columnar-aggregates','58'], ['richer-queries','59'], ['typed-selection','60'], ['typed-joins','61'], ['multi-client','62'], ['isolation','63'], ['snapshots','64'], ['maintenance','65'], ['reliability','66']
 ];
 const parts = Array.from({ length: 11 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -792,6 +792,9 @@ if (mode === '--diff') {
   const f1=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-column-analytics-delta.json','utf8'));
   const f1Rows=new Map(f1.items.map(r=>[keyOf(r),r]));
   assert.equal(f1Rows.size,f1.items.length);
+  const f2=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-typed-operators-delta.json','utf8'));
+  const f2Rows=new Map(f2.items.map(r=>[keyOf(r),r]));
+  assert.equal(f2Rows.size,f2.items.length);
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -815,23 +818,23 @@ if (mode === '--diff') {
       if(later)assert.deepEqual(later.original,r.replacement,'Reorder history chain');
       else if(d2Rows.has(keyOf(r)))assert.deepEqual(d2Rows.get(keyOf(r)).original,r.replacement,'Reorder to D2 history chain');
       else if(e1Rows.has(keyOf(r)))assert.deepEqual(e1Rows.get(keyOf(r)).original,r.replacement,'Historical to E1 chain');
-      else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+      else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
     }
     const next=performance.items.filter(r=>r.chapter===chapterId);
     for(const r of next){
       if(d2Rows.has(keyOf(r)))assert.deepEqual(d2Rows.get(keyOf(r)).original,r.replacement,'D1 to D2 history chain');
       else if(e1Rows.has(keyOf(r)))assert.deepEqual(e1Rows.get(keyOf(r)).original,r.replacement,'Historical to E1 chain');
-      else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+      else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
       assert.notDeepEqual(r.original,r.replacement);
     }
     const more=d2.items.filter(r=>r.chapter===chapterId);
-    for(const r of more){if(e1Rows.has(keyOf(r)))assert.deepEqual(e1Rows.get(keyOf(r)).original,r.replacement,'D2 to E1 chain');else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    for(const r of more){if(e1Rows.has(keyOf(r)))assert.deepEqual(e1Rows.get(keyOf(r)).original,r.replacement,'D2 to E1 chain');else if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'Historical to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const latest=e1.items.filter(r=>r.chapter===chapterId);
-    for(const r of latest){if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'E1 to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    for(const r of latest){if(e2Rows.has(keyOf(r)))assert.deepEqual(e2Rows.get(keyOf(r)).original,r.replacement,'E1 to E2 chain');else if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const os=e2.items.filter(r=>r.chapter===chapterId);
-    for(const r of os){if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'E2.1 to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    for(const r of os){if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'E2.1 to E2.2 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'Pre-F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const fd=e22.items.filter(r=>r.chapter===chapterId);
-    for(const r of fd){if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'E2.2 to F1 history chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    for(const r of fd){if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'E2.2 to F1 history chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
 
 
     if(mode==='--reorder-baseline'||mode==='--baseline'){
@@ -847,9 +850,12 @@ if (mode === '--diff') {
     const analytics=f1.items.filter(r=>r.chapter===chapterId);
     for(const r of analytics){
       assert.notDeepEqual(r.original,r.replacement);
-      assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+      if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement);else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
     }
-    if(mode==='--column-analytics-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f1.baseline),chapter,analytics,chapterId);
+    if(mode==='--column-analytics-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f1.baseline),collect(chapterId,f2.baseline),analytics,chapterId);
+    const operators=f2.items.filter(r=>r.chapter===chapterId);
+    for(const r of operators){assert.notDeepEqual(r.original,r.replacement);assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);}
+    if(mode==='--typed-operators-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f2.baseline),chapter,operators,chapterId);
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
@@ -980,12 +986,12 @@ if (mode === '--diff') {
   const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
   assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
     'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
-  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-60.json','utf8'));
+  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-62.json','utf8'));
   const admissionTool='tools/check_admission.py';
   const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
   assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
     'multi-client',admissionAudit),/tools\/check_admission\.py line/);
-  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-63.json','utf8'));
+  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-65.json','utf8'));
   const checkpointTool='tools/check_checkpoint_fixture.py';
   const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
@@ -993,7 +999,7 @@ if (mode === '--diff') {
   const protocolTool='tools/check_checkpoint_protocol.py';
   const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
-  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-64.json','utf8'));
+  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-66.json','utf8'));
   const contentionTool='tools/check_contention.py';
   const changedContention=mutate(fs.readFileSync(contentionTool,'utf8'),'PASS injected non-EBUSY return','unreviewed error result');
   assert.throws(()=>reconcile(collect('reliability',undefined,{[contentionTool]:changedContention}), 'reliability',reliabilityAudit),/tools\/check_contention\.py line/);

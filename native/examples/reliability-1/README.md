@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 64.1 Concurrent workloads and contention measurements
+## 66.1 Concurrent workloads and contention measurements
 
 A contention workload should preserve correctness while collecting schedule-dependent metrics. Do not require one exact interleaving to pass.
 
