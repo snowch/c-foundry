@@ -407,6 +407,8 @@ window.PART_FOUR = {
         "extension": "Add printf(\"node=%zu int=%zu\\n\", sizeof(Node), sizeof(int)); before return 0;. Compare sizes on the active target. The link field and any padding contribute to sizeof(Node); individual heap allocator overhead is outside that object size."
       }
     },
+    "practice": "list-extract",
+    "practiceIntro": "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.",
     "practicePlan": {
       "goal": "Implement list operations and compare them with a dynamic array.",
       "tasks": [
@@ -821,6 +823,8 @@ window.PART_FOUR = {
         }
       }
     },
+    "practice": "queue-move",
+    "practiceIntro": "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.",
     "practicePlan": {
       "goal": "Verify a circular queue and a postfix evaluator.",
       "tasks": [
@@ -1195,6 +1199,8 @@ window.PART_FOUR = {
         }
       }
     },
+    "practice": "probe-lookup",
+    "practiceIntro": "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.",
     "practicePlan": {
       "goal": "Verify owned-word lookup, deletion and rehash through collisions.",
       "tasks": [

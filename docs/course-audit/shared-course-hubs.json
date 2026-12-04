@@ -4400,8 +4400,8 @@
       "field": "part/section[1]/section[1]/p[3]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/chapter/lists/practice",
-      "replacement": "#/chapter/lists/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/list-extract",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4418,8 +4418,8 @@
       "field": "part/section[1]/section[1]/p[3]/a[1]/#text[0]",
       "kind": "interface",
       "original": "Implement list operations and compare them with a dynamic array",
-      "replacement": "Implement list operations and compare them with a dynamic array",
-      "disposition": "retain",
+      "replacement": "Detach one matching list node",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4553,8 +4553,8 @@
       "field": "part/section[1]/section[2]/p[3]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/chapter/queues/practice",
-      "replacement": "#/chapter/queues/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/queue-move",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4571,8 +4571,8 @@
       "field": "part/section[1]/section[2]/p[3]/a[1]/#text[0]",
       "kind": "interface",
       "original": "Build a circular queue and use a stack to evaluate expressions",
-      "replacement": "Build a circular queue and use a stack to evaluate expressions",
-      "disposition": "retain",
+      "replacement": "Move one item between bounded rings",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4724,8 +4724,8 @@
       "field": "part/section[1]/section[3]/p[3]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/chapter/hash-tables/practice",
-      "replacement": "#/chapter/hash-tables/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/probe-lookup",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4742,8 +4742,8 @@
       "field": "part/section[1]/section[3]/p[3]/a[1]/#text[0]",
       "kind": "interface",
       "original": "Build a hash table that remains correct through collisions and resizing",
-      "replacement": "Build a hash table that remains correct through collisions and resizing",
-      "disposition": "retain",
+      "replacement": "Find a key past a tombstone",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -22018,6 +22018,114 @@
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[1]/p[3]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[1]/p[3]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/lists/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[1]/p[3]/a[3]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[1]/p[3]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Implement list operations and compare them with a dynamic array",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[2]/p[3]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[2]/p[3]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/queues/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[2]/p[3]/a[3]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[2]/p[3]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Build a circular queue and use a stack to evaluate expressions",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[3]/p[3]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[3]/p[3]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/hash-tables/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[3]/p[3]/a[3]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[3]/p[3]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Build a hash table that remains correct through collisions and resizing",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
       "route": "#/part/5",
       "field": "part/section[0]/p[6]/a[0]@href",
       "kind": "label/link/state",
@@ -24581,6 +24689,33 @@
       "replacement": "Part 11: Advanced TinyDB · C Foundry — identical content and links to #/part/11",
       "disposition": "add",
       "rationale": "Preserve old shareable lab route as the same part hub."
+    },
+    {
+      "route": "#/part/4",
+      "field": "practice/list-extract/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Detach one matching list node · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/4",
+      "field": "practice/queue-move/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Move one item between bounded rings · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/4",
+      "field": "practice/probe-lookup/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Find a key past a tombstone · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
     {
       "route": "#/part/7",

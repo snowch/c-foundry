@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1511051,
-  "sha256": "04bd094889fc9b1d60a97b391e6263b377572728799bb7dda5e481312c45e193",
+  "bytes": 1523842,
+  "sha256": "70757ef58d3d35263b54df8ea21e41ac1b62d398bb004fd30eefb04fe07778f4",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 5498,
-      "sha256": "f18610a59f997024d99474b97d2e9ff37850aeedfe1bf4361f6d46f43c287bf0"
+      "bytes": 5603,
+      "sha256": "67f97f447ec8ac8da5303f21b628d0992bcdd0b6e10a715a863df73afc52d568"
     },
     {
       "path": "README.md",
-      "bytes": 15918,
-      "sha256": "5c981c5f1f9eba5278665ef0ba4c2e09bc3b71bd236076c9634d8588e1a2c4b1"
+      "bytes": 15916,
+      "sha256": "d8c0045f270147cb792bcd44fa8dc8680c53312df42c3599d1a9f6e5bbeddc47"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 63002,
-      "sha256": "e2720a906f33ff8c504626ebc26b74d75bbe99685ccbb1498416e93f804f7815"
+      "bytes": 86696,
+      "sha256": "bba6d5d7e1012f1f44c3ab122a05c4f6e136813e262c03ff23e644cd5320346d"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -635,6 +635,11 @@
       "sha256": "54ecbb61c32e0f8623d8d9cd20b4c31d6eb97cbebc3f56014fd00e5c59aa8136"
     },
     {
+      "path": "docs/collection-transfer-design.md",
+      "bytes": 3340,
+      "sha256": "14200bf58414cd03a9eaad6fe935c5d2c34fd2265170821506a6682655d38af8"
+    },
+    {
       "path": "docs/concept-diagram-review.md",
       "bytes": 97125,
       "sha256": "ea2f1fd9aba28705e94920ce1d56ef813682bb1038c24393a9f635a3bba9667b"
@@ -1066,8 +1071,8 @@
     },
     {
       "path": "native/chapters/hash-tables/README.md",
-      "bytes": 33757,
-      "sha256": "a8d772794a998951157f07a73630573fc3efabd276bf1a4cf80d1c69b3283697"
+      "bytes": 34084,
+      "sha256": "73705b61ec7b7c7624758f07347af045eebfd27656830baffab27b22b6289aae"
     },
     {
       "path": "native/chapters/isolation/README.md",
@@ -1081,8 +1086,8 @@
     },
     {
       "path": "native/chapters/lists/README.md",
-      "bytes": 25626,
-      "sha256": "fc1285f83f263452403251a6a3078f425dd51476a6ce36b8d23930f56d6e7176"
+      "bytes": 25955,
+      "sha256": "6e305685fbc7ae590e5bff0205ae99646376532e13d2b1964395a7f41bd0e31b"
     },
     {
       "path": "native/chapters/maintenance/README.md",
@@ -1206,8 +1211,8 @@
     },
     {
       "path": "native/chapters/queues/README.md",
-      "bytes": 22920,
-      "sha256": "fae825d49c78cc91ff64f14209f986d26d0b538d451631fd8b7c1e8f178c2978"
+      "bytes": 23251,
+      "sha256": "38930d11ad737c4a254320d1e84ab89c27c4888fa0a64c876dde1bfe6743eaa3"
     },
     {
       "path": "native/chapters/recovery/README.md",
@@ -1370,6 +1375,21 @@
       "sha256": "17d3636f3c4bdba37356b1d43e14bb0a828163d1cdff2965f4c6a18b2c73482d"
     },
     {
+      "path": "native/collection-transfer-checks/list-extract.c",
+      "bytes": 1685,
+      "sha256": "67af8b6deda262cc4648f082ba35b664251a1360400ab44ab44d16432c1de5da"
+    },
+    {
+      "path": "native/collection-transfer-checks/probe-lookup.c",
+      "bytes": 1699,
+      "sha256": "c157e25285e5167eaa0ae20cf1b4804561fff429c5804603f3cc7699c5863a60"
+    },
+    {
+      "path": "native/collection-transfer-checks/queue-move.c",
+      "bytes": 1995,
+      "sha256": "e0df550228470fc0a34a6d5434687a7fc6aefc6c0f12bbfde0df8a62559a6ec2"
+    },
+    {
       "path": "native/contention-checks/README.md",
       "bytes": 1029,
       "sha256": "a263e69871c99861f3a4b9cb0ebc4bd809c2868ba8438c4bcb3fd6edee1e0367"
@@ -1391,8 +1411,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 70847,
-      "sha256": "51ddf958f4f3838aba1b33f94094a2e0a2e41a687f7ee799c044052290aed1a8"
+      "bytes": 70935,
+      "sha256": "3ceaedaf61e17aa27e89927f1bc986890b5f94afad549e3197a9c467c0ded827"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -4285,6 +4305,11 @@
       "sha256": "815f864bad23859b7993da2029ecb0ab056c0d6422dee87121dfc243425c83d9"
     },
     {
+      "path": "native/exercises/list-extract.c",
+      "bytes": 2016,
+      "sha256": "2ac7aaf505455d2695f264c582cafa51969d267fe53e4810ae56ef2a08e129af"
+    },
+    {
       "path": "native/exercises/loops.c",
       "bytes": 238,
       "sha256": "d908ed7d596855152aa994220e4c934023ff20d769f97592ba4f784d007f8e1d"
@@ -4310,9 +4335,19 @@
       "sha256": "c223e933c4a4e3a3d29105e2ebc4a9ac26c03b47912c9df7ad31ca0d5a56d25c"
     },
     {
+      "path": "native/exercises/probe-lookup.c",
+      "bytes": 1378,
+      "sha256": "5f830260baf94fe3adf7368789d6fa819e9feaf2ed93803439ffe54aafed811b"
+    },
+    {
       "path": "native/exercises/query.c",
       "bytes": 941,
       "sha256": "5d97f064a3261cedffc758ee72c2563d9e7d03f865e8df1848cb45c0322154a7"
+    },
+    {
+      "path": "native/exercises/queue-move.c",
+      "bytes": 2162,
+      "sha256": "0b04f262f5defe0ea55a7c8ad4dd79128723e57a60ac52c98ccf2e9e9e93f4a6"
     },
     {
       "path": "native/exercises/records.c",
@@ -4336,8 +4371,8 @@
     },
     {
       "path": "native/exercises/tests.json",
-      "bytes": 11821,
-      "sha256": "7f91f035afa35d9b6246703249bbefad660a1c63d0941d907379ccbe726ad060"
+      "bytes": 15619,
+      "sha256": "b14b0c228b7a3ff76690215379e09685df31175bbb1a3682dd019c411b713443"
     },
     {
       "path": "native/exercises/textstats.c",
@@ -5315,6 +5350,11 @@
       "sha256": "d775b4001a20da21984421231211cafa681f267d72eb5b16694b6fe7d80aa638"
     },
     {
+      "path": "tools/check_collection_transfer.py",
+      "bytes": 7453,
+      "sha256": "1c9f70fec3f04b8bf90a5767c46d8c4e6818efc9d1ab86a9d846775d55498880"
+    },
+    {
       "path": "tools/check_contention.py",
       "bytes": 2134,
       "sha256": "6fd07a5fe8be44a5b08f1b6ad166d55fb958420ce5dd61730c7c7135b0f3c4a1"
@@ -5671,8 +5711,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 9938,
-      "sha256": "4b107bcd70922c70d485f2c67b846a230b1051622e257e62c05f5a9d305da6ff"
+      "bytes": 10228,
+      "sha256": "a86f1f53d607ce536f380c7337a034126306c8240741451c500ddaaec7b1a1e8"
     },
     {
       "path": "tools/standards.py",

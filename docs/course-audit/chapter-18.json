@@ -2,11 +2,11 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 18,
   "part": 4,
-  "reviewedItems": 434,
+  "reviewedItems": 496,
   "routes": {
     "#/chapter/hash-tables": {
       "prerequisites": [],
-      "reviewedItems": 8
+      "reviewedItems": 10
     },
     "#/chapter/hash-tables/1": {
       "prerequisites": [
@@ -45,6 +45,13 @@
       ],
       "reviewedItems": 99
     },
+    "#/lesson/probe-lookup": {
+      "prerequisites": [
+        "Understand open addressing and tombstones",
+        "Revisit collisions, deletion and bounded worst-case work (lessons 2, 4–5)"
+      ],
+      "reviewedItems": 60
+    },
     "#/chapter/hash-tables/practice": {
       "prerequisites": [
         "Check owner and allocation failure paths"
@@ -61,14 +68,16 @@
     "chapter4": "Keep tombstones distinct from never-used slots and test update before reuse.",
     "chapter5": "Count actual absent-key probes and distinguish clustering from expected complexity.",
     "chapter6": "Own terminated string copies, check count bounds and preserve them across rehash.",
-    "chapter7": "Verify copied key identity, deletion, tombstones, rehash, allocation failure and full-table update."
+    "chapter7": "Verify copied key identity, deletion, tombstones, rehash, allocation failure and full-table update.",
+    "g4a": "Add independent bounded collection transfer on unfamiliar caller-owned fixtures; keep explicit practice marks and output checks separate and preserve the existing workshop."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=4 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "g4a": "Actual browser C TODO starter, variant edit, wrong-result, draft/export/offline checks in tests/collection-transfer-browser.cjs; separate native caller linked to selected source in tools/check_collection_transfer.py."
   },
   "fields": [
     {"route": "#/chapter/hash-tables", "source": "dist/part4.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Resolve collisions explicitly, preserve probe chains on deletion, and connect expected costs to load and hashing assumptions.", "Choose a starting bucket with a hash and resolve collisions by comparing actual keys."], ["a2", "add", null, "Follow probe sequences during lookup, insertion and deletion, then reinsert live entries when capacity changes."]]},
@@ -394,7 +403,7 @@
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.p.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.label.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.nav.18.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "PreviousA word-frequency index"]]},
+    {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "PreviousFind a key past a tombstone"]]},
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.20", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 19Binary trees and traversals"]]},
     {"route": "#/chapter/hash-tables/1", "source": "dist/part4.js", "field": "topics.1.code.output.line57", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "bucket1=%zu bucket9=%zu same_text=%d\\n", null]]},
     {"route": "#/chapter/hash-tables/2", "source": "dist/part4.js", "field": "topics.2.code.output.line60", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "one=%d nine=%d missing=%d\\n", null]]},
@@ -444,6 +453,51 @@
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.label.12", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.nav.14.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
     {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "PreviousA word-frequency index", null]]},
-    {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 19Binary trees and traversals", null]]}
+    {"route": "#/chapter/hash-tables/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 19Binary trees and traversals", null]]},
+    {"route": "#/chapter/hash-tables", "source": "dist/part4.js", "field": "practiceIntro", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop."], ["a2", "add", null, "Output checks and your explicit practice mark remain separate."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.title", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Find a key past a tombstone"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.time", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "20 min"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tag", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Independent collection transfer"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.concept", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Look up a positive integer in a fixed eight-slot open-addressed table."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.body", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Review open addressing, tombstones and bounded worst-case work."], ["a2", "add", null, "No new insertion, allocation or resize is needed."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.detail", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The input table is caller-owned and unchanged."], ["a2", "add", null, "The home index is key modulo eight."], ["a3", "add", null, "Inspect at most eight slots in wraparound order."], ["a4", "add", null, "EMPTY terminates a missing search; DELETED is a tombstone with possibly stale key bytes, not a live match and not a stopping condition."], ["a5", "add", null, "Set probes to the number of actual examined slots on both outcomes."], ["a6", "add", null, "Copy the matching live slot index only on success; preserve it on failure."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.task", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Predict the unfamiliar lookup below before checking."], ["a2", "add", null, "Fill only probe_lookup."], ["a3", "add", null, "Input is a positive target then eight state/key pairs in physical order: E empty, L live, D deleted."], ["a4", "add", null, "Run the sample and try a stale deleted key and a full-table miss."], ["a5", "add", null, "Choose Check output; the starter deliberately fails probe counts/matches."], ["a6", "add", null, "Inspect the optional reference after attempting."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.hint", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "For step 0 through seven, derive the index from home plus step modulo capacity. Count the probe before deciding whether to stop or match; only LIVE keys match."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.code.line11", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "TODO: inspect at most CAPACITY slots, wrapping after the last slot."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.code.output.line35", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=%d index=%u probes=%u table_unchanged=%d\\n"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.solution.output.line43", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=%d index=%u probes=%u table_unchanged=%d\\n"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.0.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Wrapped match beyond tombstone"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.0.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.0.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=1 index=0 probes=3 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.1.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Missing collision stops on empty"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.1.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "30 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.1.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=0 index=99 probes=4 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.2.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Home match"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.2.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "6 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.2.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=1 index=6 probes=1 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.3.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Stale deleted key not a hit"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.3.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "14 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.3.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=0 index=99 probes=4 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.4.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "All deleted slots"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.4.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "5 D 8 D 9 D 10 D 11 D 12 D 13 D 14 D 15"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.4.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=0 index=99 probes=8 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.5.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Full occupied miss"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.5.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "24 L 8 L 9 L 10 L 11 L 12 L 13 L 14 L 15"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.5.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=0 index=99 probes=8 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.6.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Wrap from last physical slot"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.6.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "23 L 23 E 0 E 0 E 0 E 0 E 0 E 0 L 15"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.6.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=1 index=0 probes=2 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.7.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Empty home immediately"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.7.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "3 E 0 E 0 E 0 E 0 E 0 E 0 E 0 E 0"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.tests.7.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "found=0 index=99 probes=1 table_unchanged=1"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.assessment", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Probe counts are logical slot examinations, not hardware memory/cache events or measured complexity."], ["a2", "add", null, "The fixture compares literal results and unchanged table fields; an independent native caller checks full missing/wrapped cases."], ["a3", "add", null, "Output checks are not proof of a specific algorithm or memory safety."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.code.line1", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Find key 17; home = 17 % 8 = 1."]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.html", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Physical slot 0  1  2  3  4  5  6  7"], ["a2", "add", null, "State         E  D  L  E  E  E  E  E"], ["a3", "add", null, "Key           0 17 17  0  0  0  0  0"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.question", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "What does the lookup report when slot 1 is deleted and slot 2 is live?"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.choices.0", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Found slot 2 after two probes"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.choices.1", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Missing after one probe"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.choices.2", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Found slot 1 after one probe"]]},
+    {"route": "#/lesson/probe-lookup", "source": "dist/lessons.js", "field": "probe-lookup.example.why", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The stale key in the tombstone is not a live entry."], ["a2", "add", null, "Continue to slot 2, count both examinations and publish only the live matching index."]]}
   ]
 }

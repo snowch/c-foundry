@@ -7,7 +7,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 1. Learn the language | 5 | 26 | 37 | 2550 |
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
-| 4. Build data structures in C | 5 | 28 | 38 | 2372 |
+| 4. Build data structures in C | 5 | 28 | 41 | 2566 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
@@ -15,7 +15,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **62** | **265** | **399** | **24284** |
+| **Total** | **62** | **265** | **402** | **24478** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -36,9 +36,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [13. Sorting](chapter-13.json) | 11 | 645 |
 | [14. Recursion and divide and conquer](chapter-14.json) | 7 | 355 |
 | [15. Problem-solving strategies](chapter-15.json) | 7 | 399 |
-| [16. Dynamic arrays and linked lists](chapter-16.json) | 7 | 438 |
-| [17. Stacks and queues](chapter-17.json) | 7 | 431 |
-| [18. Hash tables](chapter-18.json) | 8 | 434 |
+| [16. Dynamic arrays and linked lists](chapter-16.json) | 8 | 505 |
+| [17. Stacks and queues](chapter-17.json) | 8 | 496 |
+| [18. Hash tables](chapter-18.json) | 9 | 496 |
 | [19. Trees, heaps, and ordered data](chapter-19.json) | 8 | 487 |
 | [20. Graphs](chapter-20.json) | 8 | 582 |
 | [21. A database from first principles](chapter-21.json) | 7 | 366 |
@@ -86,6 +86,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 ## Other audited surfaces
 
+- [G4A independent collection transfer](../collection-transfer-design.md): three actual graded TODO exercises across lists, queues and hash tables, literal output/identity and rejection controls; original workshops retained. [Exact accepted-predecessor delta](g4a-transfer-delta.json).
 - [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).
 - [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).
 - [POSIX descriptor I/O](os-fd-io-editorial-decisions.md): chapter 39; actual bounded pipe, short reads and explicit partial/error write adapter. [Exact E2.2 delta](curriculum-os-fd-io-delta.json).
@@ -96,7 +97,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 6726 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2826 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2841 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
@@ -104,7 +105,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 22980 current fields across 735 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 23130 current fields across 738 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
 - [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): 5128 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 

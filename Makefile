@@ -83,6 +83,7 @@ check-examples:
 
 check-structures:
 	python3 tools/check_structures.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
+	python3 tools/check_collection_transfer.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
 
 check-numeric:
 	python3 tools/check_numeric.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)

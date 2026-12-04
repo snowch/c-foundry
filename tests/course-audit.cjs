@@ -789,6 +789,8 @@ if (mode === '--diff') {
   const e22=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-os-fd-io-delta.json','utf8'));
   const e22Rows=new Map(e22.items.map(r=>[keyOf(r),r]));
   assert.equal(e22Rows.size,e22.items.length);
+  const g4a=JSON.parse(fs.readFileSync('docs/course-audit/g4a-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -829,6 +831,9 @@ if (mode === '--diff') {
     for(const r of os){if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'E2.1 to E2.2 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const fd=e22.items.filter(r=>r.chapter===chapterId);
     for(const r of fd){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    const transfer=g4a.items.filter(r=>r.chapter===chapterId);
+    for(const r of transfer){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    if((mode==='--g4a-baseline'||mode==='--baseline')&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),chapter,transfer,chapterId);
 
 
     if(mode==='--reorder-baseline'||mode==='--baseline'){
