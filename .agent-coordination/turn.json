@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 179,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T18:04:00.442Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T18:04:00.442Z",
-  "heartbeat_at": "2026-12-04T18:04:29.700Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T18:04:29.700Z",
-  "outcome": "#140 exact integrated 02a66207887927640e5d9cc0c710dc7fe72d7454 attempt 1 completed failure solely zero-step macOS exchange cancellation; other 15 required contexts success; requested one targeted job retry after exact head and no prior retry, verified attempt 2 queued. #139 retry architecture active; #141 first attempt guest active. No source changes, premature retries or merges. Three slots occupied; #13/#104 open.",
+  "epoch": 180,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T18:11:26.523Z",
+  "role": "review",
+  "started_at": "2026-12-04T18:11:26.523Z",
+  "heartbeat_at": "2026-12-04T18:11:26.523Z",
+  "expires_at": "2026-12-04T18:31:26.523Z",
+  "finished_at": null,
+  "outcome": null,
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -126,5 +126,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T18:04:29.700Z"
+  "updated_at": "2026-12-04T18:11:26.523Z"
 }
