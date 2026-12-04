@@ -25,7 +25,7 @@
       "source": "dist/course-presentation.js",
       "field": "part 5 project link",
       "original": "Your TinyDB project: checkpoints 1–9 — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application and copied column filtering.",
-      "replacement": "Your TinyDB project: checkpoints 1–10 — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application copied column filtering and composed range aggregates.",
+      "replacement": "Your TinyDB project: checkpoints 1–10 — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application, copied column filtering and composed range aggregates.",
       "disposition": "revise",
       "rationale": "Reconcile exact tenth module, actual source runner, independent row and column composition contracts, predictions and export while retaining all prior checkpoints."
     },

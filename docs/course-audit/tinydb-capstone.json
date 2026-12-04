@@ -6866,7 +6866,7 @@
       "field": "part 5 project link",
       "kind": "text",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoints 1–10 — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application copied column filtering and composed range aggregates.",
+      "replacement": "Your TinyDB project: checkpoints 1–10 — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application, copied column filtering and composed range aggregates.",
       "disposition": "add",
       "rationale": "Provide a real entry to the available checkpoint without presenting planned integration as already implemented."
     },

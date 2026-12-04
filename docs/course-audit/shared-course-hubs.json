@@ -22058,7 +22058,7 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application copied column filtering and composed range aggregates.",
+      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application, copied column filtering and composed range aggregates.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
