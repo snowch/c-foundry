@@ -32,9 +32,9 @@ for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
   const reading=`## ${chapter.number}.${topic.id} ${topic.title}\n\n${t.intro}\n\n${t.browser?'Also editable and runnable inline in the browser course.'+(t.browser.note?' '+t.browser.note:'')+'\n\n':''}${t.orientation?text(t.orientation)+'\n\n':''}${text(t.explanation)}\n\n${t.keyPoint?'**'+t.keyPoint.title+'**\n\n'+text(t.keyPoint.body)+'\n\n':''}${diagram?.placement==='after-example'?'':concept}${guide}${lab}${listing}${prediction}`+(t.input?`Input: \`${t.input.trim()}\`\n\n`:'')+`Output:\n\n\`\`\`text\n${t.expected}\n\`\`\`\n\n${text(t.walkthrough)}\n\n${exampleTable}${afterRun}${diagram?.placement==='after-example'?concept:''}${trace}**Watch for:** ${text(t.pitfall)}\n\n**Check:** ${t.question}\n\n`+t.choices.map((s,i)=>`${i+1}. ${s}`).join('\n')+`\n\n<details><summary>Answer</summary>\n\n${t.choices[t.answer]}. ${t.why}\n\n</details>\n\n**Try:** ${browser}${t.tryit}\n\n${extension}${references}Native source: \`${location}\`. The command below builds that source and prints its output in the terminal. Run from the repository root:\n\n\`\`\`sh\n${command} RUN_ONLY=1\n\`\`\`\n\nRemove RUN_ONLY=1 to compare the starter with its original output.\n\n`;
   tests[id]=[{name:topic.title,input:t.input,expected:t.expected}];if(t.flags)tests[id][0].flags=t.flags;if(t.isolatedFiles)tests[id][0].isolated_files=true;
   if(native){const dir='native/examples/'+id;fs.mkdirSync(dir,{recursive:true});for(const [name,code] of Object.entries(files))fs.writeFileSync(path.join(dir,name),code);tests[id][0].sources=Object.keys(files).filter(f=>f.endsWith('.c')).map(f=>id+'/'+f);const exampleReadme=`# ${topic.title}\n\nComplete Linux example, ready to edit and run in the browser terminal.\n\n${reading}`;
-   // New E2.4 mirrors use a single terminal newline. Preserve historical
+   // New E2.4/E3 mirrors use a single terminal newline. Preserve historical
    // export formatting for the existing examples.
-   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
+   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
   else fs.writeFileSync('native/examples/'+id+'.c',t.code);
   markdown+=reading;
  }
