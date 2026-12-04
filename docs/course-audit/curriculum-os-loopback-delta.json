@@ -1,6 +1,6 @@
 {
-  "baseline": "bb94c2494ef1a63e1c812b55a946230bef36ec15",
-  "scope": "One E3 loopback TCP prerequisite chapter; exact current route/ordinal and changed-field delta, prior history preserved. Local E2.4 predecessor provisional pending acceptance.",
+  "baseline": "71bbbd9620f47867954d58214f4e735f6cc5e24c",
+  "scope": "One E3 loopback TCP prerequisite chapter; exact current route/ordinal and changed-field delta, prior history preserved. Exact internal E2.4 predecessor of combined local E2.4/E3 candidate; prior accepted #139 base verified.",
   "items": [
     {
       "chapter": "atomics",

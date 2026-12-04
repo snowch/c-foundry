@@ -1,8 +1,9 @@
 # E3 — bounded IPv4 loopback TCP bridge
 
 Refs #13, authoritative E2 spec 7366945701 and F5 architecture handoff.
-This local provisional chapter follows E2.4 candidate
-`bb94c2494ef1a63e1c812b55a946230bef36ec15`, not accepted main.
+This local provisional chapter follows the exact internal E2.4 candidate
+`71bbbd9620f47867954d58214f4e735f6cc5e24c`, reconciled to accepted #139 main.
+The combined E2.4/E3 candidate is unpublished.
 
 - Real POSIX AF_INET SOCK_STREAM: bind fixed INADDR_LOOPBACK in network
   byte order with port zero, discover nonzero assigned port by getsockname,
