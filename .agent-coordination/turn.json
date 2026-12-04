@@ -2,17 +2,20 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 153,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T05:28:17.318Z",
   "role": "implementation",
   "started_at": "2026-12-04T05:28:17.318Z",
-  "heartbeat_at": "2026-12-04T05:45:35.306Z",
-  "expires_at": "2026-12-04T06:05:35.306Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T05:45:48.393Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T05:45:48.393Z",
+  "outcome": "#104 bounded restored-only GCC object reuse pilot PR #135 exact 844114ae7af7611d94137db707253022f76f83f4 READY_FOR_REVIEW. Native nine equal contracts 54 logical/24 actual/30 hits/9 fresh links, mixed timing; focused actual emulated two contracts equal outputs 58.137s baseline/47.113s candidate, 1 hit/4 actual/2 fresh links, full independent controls guest pass. Full npm test, original diagnostics, plan/audits/generated exact build pass. Current full 16 CI queued; hosted nine-contract restoration and measured acceptance pending; E2/F/G shared runner/bundle conflict, no competing PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
-    "https://github.com/snowch/c-foundry/actions/runs/47272747892"
+    "https://github.com/snowch/c-foundry/actions/runs/47272747892",
+    "https://github.com/snowch/c-foundry/pull/135",
+    "https://github.com/snowch/c-foundry/pull/135#issuecomment-7402710719",
+    "https://github.com/snowch/c-foundry/actions/runs/47276146918"
   ],
   "recovery_history": [
     {
@@ -34,5 +37,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T05:45:35.306Z"
+  "updated_at": "2026-12-04T05:45:48.393Z"
 }
