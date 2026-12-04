@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-04T21:32:14.906Z",
   "role": "implementation",
   "started_at": "2026-12-04T21:32:14.906Z",
-  "heartbeat_at": "2026-12-04T21:41:02.346Z",
-  "expires_at": "2026-12-04T22:01:02.346Z",
+  "heartbeat_at": "2026-12-04T21:51:23.579Z",
+  "expires_at": "2026-12-04T22:11:23.579Z",
   "finished_at": null,
-  "outcome": "#139 integrated, dual independent exact approvals; fresh CI. #145 corrected staged availability, new exact CI + independent re-review underway. #144 correction and local E2/F1/#104 work continuing.",
+  "outcome": "#139/#145 dual independent current head approvals, CI in progress. #144 first corrections passed but independent scroll/actual route failures; second local correction testing. E2/F1 and G/#104 local preparations; obsolete #144/#145 runs cancelled, exact current gates retained.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -154,7 +154,14 @@
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7424958783",
     "https://github.com/snowch/c-foundry/pull/145#issuecomment-7424987199",
     "https://github.com/snowch/c-foundry/actions/runs/47430764519",
-    "https://github.com/snowch/c-foundry/pull/145#issuecomment-7424999127"
+    "https://github.com/snowch/c-foundry/pull/145#issuecomment-7424999127",
+    "https://github.com/snowch/c-foundry/pull/145#issuecomment-7425053364",
+    "https://github.com/snowch/c-foundry/pull/145#issuecomment-7425069675",
+    "https://github.com/snowch/c-foundry/pull/144#issuecomment-7425060002",
+    "https://github.com/snowch/c-foundry/actions/runs/47431294729",
+    "https://github.com/snowch/c-foundry/pull/144#issuecomment-7425069733",
+    "https://github.com/snowch/c-foundry/pull/144#issuecomment-7425147916",
+    "https://github.com/snowch/c-foundry/pull/144#issuecomment-7425165779"
   ],
   "recovery_history": [
     {
@@ -176,5 +183,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T21:41:02.346Z"
+  "updated_at": "2026-12-04T21:51:23.579Z"
 }
