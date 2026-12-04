@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 178,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T17:45:16.987Z",
   "role": "implementation",
   "started_at": "2026-12-04T17:45:16.987Z",
-  "heartbeat_at": "2026-12-04T17:45:16.987Z",
-  "expires_at": "2026-12-04T18:05:16.987Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T17:45:53.608Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T17:45:53.608Z",
+  "outcome": "#139 exact integrated 0dc6729d329b522ef27973f642d43dd0b9143fd7 attempt 1 settled failed (unchanged SIMD Clang timeout before mapping, zero-step macOS exchange cancellation, aggregate failure); after exact head and no prior retry verification requested one failed-job retry, attempt 2 confirmed queued. #140/#141 exact first runs still active; no premature retry, no source changes or merges. All 3 PR slots occupied, #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -100,7 +100,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47377334350/job/145199961011",
     "https://github.com/snowch/c-foundry/actions/runs/47379843610/job/145204667241",
     "https://github.com/snowch/c-foundry/actions/runs/47373758920/job/145183292081",
-    "https://github.com/snowch/c-foundry/actions/runs/47373758920/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47373758920/attempts/2",
+    "https://github.com/snowch/c-foundry/pull/139#issuecomment-7419417729",
+    "https://github.com/snowch/c-foundry/actions/runs/47377334350/attempts/2"
   ],
   "recovery_history": [
     {
@@ -122,5 +124,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T17:45:16.987Z"
+  "updated_at": "2026-12-04T17:45:53.608Z"
 }
