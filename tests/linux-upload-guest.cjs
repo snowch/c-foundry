@@ -1,5 +1,8 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const {execFileSync} = require('node:child_process');
 const {randomBytes} = require('node:crypto');
 const {chromium} = require('playwright');
 const {start} = require('./server.cjs');
@@ -52,7 +55,7 @@ function checkOracle() {
 async function main() {
  checkOracle();
  const {server, url} = await start({root: path.resolve('.build/site')});
- let browser;
+ let browser, archiveDir;
  try {
   browser = await chromium.launch({
    headless: true,
@@ -193,6 +196,30 @@ async function main() {
   await upload(file('linked.txt', [7]), 'Could not upload /root/linked.txt. Check the destination in Linux.');
   await guestCheck("test -L /root/linked.txt && test \"$(cat /root/first.txt)\" = B");
 
+  // Actual learner-owned binary and edited C bytes, not an inferred
+  // success from a download event. Only read named members on the host;
+  // never extract an archive onto the host filesystem.
+  const markerBytes = Buffer.from([65,0,66,255,10]);
+  const editedBytes = Buffer.from('#include <stdio.h>\nint main(void){puts("archive proof");return 0;}\n');
+  await upload(file('archive-marker.bin', markerBytes), success);
+  await upload(file('archive-example.c', editedBytes), success);
+  await guestCheck('cp /root/archive-marker.bin /root/work/c-foundry/archive-marker.bin && cp /root/archive-example.c /root/work/c-foundry/archive-example.c');
+  archiveDir = await fs.mkdtemp(path.join(os.tmpdir(), 'foundry-upload-archive-'));
+  const savedPath = path.join(archiveDir, 'c-foundry-work.tar.gz');
+  const downloaded = page.waitForEvent('download', {timeout: 90000});
+  await page.locator('[data-linux-copy="linux-save"]').click();
+  const save = await downloaded;
+  assert.equal(save.suggestedFilename(), 'c-foundry-work.tar.gz');
+  await save.saveAs(savedPath);
+  const readMember = name => execFileSync('python3', ['-c',
+   'import sys,tarfile; a=tarfile.open(sys.argv[1],"r:gz"); m=a.getmember(sys.argv[2]); assert m.isfile(); sys.stdout.buffer.write(a.extractfile(m).read())',
+   savedPath, 'c-foundry/' + name]);
+  assert.deepEqual(readMember('archive-marker.bin'), markerBytes);
+  assert.deepEqual(readMember('archive-example.c'), editedBytes);
+  const wrong = Buffer.from(markerBytes); wrong[1] = 1;
+  assert.throws(() => assert.deepEqual(readMember('archive-marker.bin'), wrong), {code:'ERR_ASSERTION'});
+  console.log('PASS actual downloaded work archive: independent binary and edited-C member bytes, wrong-byte negative control');
+
   await guestCheck("kill -STOP " + worker);
   await input.setInputFiles(file('cancelled.txt', [5]));
   await frame.waitForFunction(pending => document.querySelector('#status').textContent === pending, pending);
@@ -205,11 +232,36 @@ async function main() {
   await page.locator('#linux-start').click();
   frame = await guest.elementHandle().then(handle => handle.contentFrame());
   await frame.waitForFunction(() => document.querySelector('#status').textContent === 'Linux is ready.', null, {timeout: 300000});
-  await guestCheck('test ! -e /root/cancelled.txt');
+  await guestCheck('test ! -e /root/cancelled.txt && test ! -e /root/work/c-foundry/archive-marker.bin && test ! -e /root/work/c-foundry/archive-example.c');
+  // Test cancelled restoration while fresh guest work exists; a confirm
+  // is the only authorization to replace these isolated scratch files.
+  const freshInput = frame.locator('#upload');
+  await frame.getByText('Upload and save files', {exact: true}).press('Enter');
+  assert.equal(await freshInput.isVisible(), true);
+  await freshInput.setInputFiles(savedPath);
+  await waitForUpload(success);
+  await guestCheck('test -s /root/c-foundry-work.tar.gz && printf keep > /root/work/c-foundry/archive-marker.bin && printf draft > /root/work/c-foundry/archive-example.c');
+  await page.locator('#linux-view .linux-backup > details > summary').click();
+  async function restoreWithDecision(confirmed) {
+   let matched = false;
+   page.once('dialog', dialog => {
+    matched = dialog.type() === 'confirm' && dialog.message().includes('Restore the uploaded work archive?');
+    return confirmed && matched ? dialog.accept() : dialog.dismiss();
+   });
+   await page.locator('[data-linux-copy="linux-restore"]').click();
+   assert.equal(matched, true, 'Restore must ask for explicit confirmation');
+  }
+  await restoreWithDecision(false);
+  await guestCheck('test "$(cat /root/work/c-foundry/archive-marker.bin)" = keep && test "$(cat /root/work/c-foundry/archive-example.c)" = draft');
+  await restoreWithDecision(true);
+  const digest = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  await guestCheck("sha256sum /root/work/c-foundry/archive-marker.bin | grep -q '^" + digest(markerBytes) + " ' && sha256sum /root/work/c-foundry/archive-example.c | grep -q '^" + digest(editedBytes) + " '");
+  console.log('PASS fresh guest confirmed restore: cancelled restore preserved existing scratch work; actual binary and edited-C bytes restored');
   console.log('PASS Browser Linux upload readiness, foreground and typed input isolation, delayed and stale results, manual access, offline copy, partial batch and session cancellation');
  } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
+  if (archiveDir) await fs.rm(archiveDir, {recursive: true, force: true});
  }
 }
 
