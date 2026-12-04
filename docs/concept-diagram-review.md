@@ -653,3 +653,14 @@ rather than reusing a generic architecture animation.
 | [50.2 Partition workers and verify ownership](https://snowch.github.io/c-foundry/#/chapter/perf-scaling/2) | Use actual half-open ranges and independent results; portable example is sequential, native thread adapter is distinct. |
 | [51.1 A synthetic Roofline bound](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/1) | Use literal model inputs and min bound; no measured roof or hardware claim. |
 | [51.2 Logical operations and payload bytes](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/2) | Retain actual C output and stated logical payload definition rather than implying physical byte traffic. |
+
+## Advanced declarations, objects and interfaces — Part 7 (E1)
+
+| Reading | Contextual decision |
+|---|---|
+| [35.1 Pointers to rows and arrays of pointers](https://snowch.github.io/c-foundry/#/chapter/advanced-declarations/1) | Use a labeled declarator/target table plus actual row and indirect values, no assumed byte size. |
+| [35.2 Read-only access and pointer qualifiers](https://snowch.github.io/c-foundry/#/chapter/advanced-declarations/2) | Use the three-row qualifier matrix and actual mutated/suffix values rather than a misleading ownership diagram. |
+| [36.1 Flexible array ownership and overlap](https://snowch.github.io/c-foundry/#/chapter/advanced-objects/1) | Keep the literal before/after bytes, overflow retention and empty payload contract; no host-layout drawing. |
+| [36.2 Bit-fields, initialization and byte encoding](https://snowch.github.io/c-foundry/#/chapter/advanced-objects/2) | Compare explicit encoded field values and copies; a raw bit-field layout image would imply a portable allocation order. |
+| [37.1 Generic selection and macro tokens](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/1) | Use exact single-evaluation output and preprocessing token text; no speculative instruction sequence. |
+| [37.2 Variadic promotions and typed contracts](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/2) | Keep the typed wrapper, actual accepted and rejected result and linker probe; no diagram that implies missing arguments can be inspected safely. |

@@ -105,11 +105,11 @@ const checkpoints=[
   await go('#/chapter/pointers/1');await open();await expand(arch);
   const group=arch.locator('[data-path-group="fundamentals"]');await expand(group);await group.locator('summary').focus();
   const before=await page.evaluate(()=>({reading:lessonCompletion.total(),practice:practiceCompletion.total()}));
-  assert.equal(before.reading.available,255);assert.equal(before.practice.available,66);
+  assert.equal(before.reading.available,261);assert.equal(before.practice.available,69);
   await other.goto(url+'#/chapter/pointers/1');await other.locator('[data-lesson-complete]').check();
   await expect.poll(()=>page.evaluate(()=>lessonCompletion.total().done)).toBe(before.reading.done+1);
   await expect(group).toHaveAttribute('open','');await expect(group.locator('summary')).toBeFocused();
-  assert.equal(await page.evaluate(()=>lessonCompletion.total().available),255);
+  assert.equal(await page.evaluate(()=>lessonCompletion.total().available),261);
   assert.equal(await page.evaluate(()=>practiceCompletion.total().done),before.practice.done);
   await page.keyboard.press('Escape');
   console.log('PASS independent completion and cross-tab disclosure/focus retention');

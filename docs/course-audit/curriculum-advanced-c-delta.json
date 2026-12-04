@@ -1,0 +1,4682 @@
+{
+  "baseline": "97fa4cf514cee82fafdee4cd909a79261e8983b8",
+  "scope": "Three new advanced C chapters and exact current order/ordinal changes; D1/D2 and historical reorder retained.",
+  "items": [
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run defined C17 examples inline; use Browser Linux or a native compiler for separate translation units and diagnostic probes."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Trace array shape and qualifiers."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Advanced declarations and qualifiers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/part7.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Read complex declarators, actual row types and qualifier contracts before composing interfaces."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/part7.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Distinguish an array of pointers from a pointer to a row."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/part7.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Supply truthful extents and separate pointer const from pointee const."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations",
+      "source": "dist/part7.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Reject incompatible declarations before running."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Pointers to rows and arrays of pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "int **"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "int (*)[3]"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "int *[3]"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line14",
+      "original": [],
+      "replacement": [
+        "row=%d indirect=%d result=%d ok=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line15",
+      "original": [],
+      "replacement": [
+        "row stride equals row size=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line18",
+      "original": [],
+      "replacement": [
+        "empty=%d retained=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Declarator and target shapes"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Declaration"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Meaning"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Element selected"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "int (*row)[3]"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Pointer to whole row"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "row[1][2] → 6"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "int *items[3]"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "Array of three pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "*items[1] → 4"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "row=6 indirect=4 result=6 ok=1\nrow stride equals row size=1\nempty=0 retained=6"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "An array of three int values is a row type. int (*row)[3] is a pointer to a row; int *items[3] is an array of three pointers to int.",
+        "In a function parameter, int a[][3] adjusts to int (*a)[3]; the first extent is not carried by the pointer.",
+        "Supply the actual row count separately.",
+        "Each row in a real multidimensional array is contiguous; moving one row advances sizeof a[0], not a fixed number of host bytes.",
+        "Compare the pointer prerequisite."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.extension",
+      "original": [],
+      "replacement": [
+        "Compile the separate invalid-type diagnostic probe with python3 tools/check_advanced_c.py --compiler gcc.",
+        "It is rejected at compile time; do not cast to suppress the diagnostic or execute the invalid access."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "Read a C declarator from its identifier outward.",
+        "Parentheses change what a pointer points to."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not flatten a multidimensional object by indexing past an inner row; do not pass an array of pointers as if it were a pointer to a contiguous row.",
+        "The caller must supply a truthful extent.",
+        "No specific int or pointer size is assumed."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Which value comes from the pointer array and which from the contiguous row?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Which type can receive a in this example without a cast?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change the second row to {8,9,10}.",
+        "Predict row=10, indirect=8 and result=10; empty retains 10.",
+        "Run both versions."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The pointer-to-row selects the second row then the third element, 6.",
+        "The pointer array selects its second stored pointer, whose target is the first element of the second row, 4.",
+        "An empty count returns without reading or changing result."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The outer array converts to a pointer to its first element, a three-int row."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The outer array converts to a pointer to its first element, a three-int row."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The outer array converts to a pointer to its first element, a three-int row."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "A pointer to its first row, not a pointer to a pointer."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "What type does the outer array parameter adjust to?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "external.pointers.title",
+      "original": [],
+      "replacement": [
+        "C reference: pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.pointers.note",
+      "original": [],
+      "replacement": [
+        "Check pointer declarations, null pointers, and valid pointer operations."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/1",
+      "source": "dist/references.js",
+      "field": "links.pointers.title",
+      "original": [],
+      "replacement": [
+        "Course notes: pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Read-only access and pointer qualifiers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Reassign q to another element"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Write to the int q points to"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Write through p"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line12",
+      "original": [],
+      "replacement": [
+        "before=%d first=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line15",
+      "original": [],
+      "replacement": [
+        "after=%d suffix=%d q=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Qualifiers on different parts of a declaration"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Type"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "May change pointer?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "May write through pointer?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "const int *"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Yes"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "No"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "int *const"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "No"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "Yes"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "const int *const"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "No"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "No"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "before=12 first=2\nafter=16 suffix=14 q=8"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "const int *p permits p to change but disallows writing to *p through that access path. int *const q keeps q bound to the same target but permits changing that int.",
+        "Neither creates ownership; a const-qualified access does not make an originally mutable object immutable through all aliases.",
+        "The read-only function receives an explicit length.",
+        "The non-overlapping output contract matters for restrict: compare the verified restrict example and never call it with conflicting accesses."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Const on a pointed-to type and const on a pointer protect different things."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not cast away const to write into a genuinely const object.",
+        "A pointer does not prove an object's lifetime or length; const is not a thread synchronization mechanism.",
+        "The small fixture keeps all sums representable."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the suffix sum after q changes its target value."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Which action is permitted through q?"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change *q=8 to *q=10.",
+        "Predict after=18 suffix=16 q=10; the initial result is unchanged."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "Initially 2+4+6=12.",
+        "Mutating the second element through q changes the original object.",
+        "After advancing p, its two-element suffix is 8+6=14; the full sum is 16."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "q is a const pointer to mutable int, whereas p points to const int."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct. q is a const pointer to mutable int, whereas p points to const int."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite. q is a const pointer to mutable int, whereas p points to const int."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "external.pointers.title",
+      "original": [],
+      "replacement": [
+        "C reference: pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.pointers.note",
+      "original": [],
+      "replacement": [
+        "Check pointer declarations, null pointers, and valid pointer operations."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/2",
+      "source": "dist/references.js",
+      "field": "links.pointers.title",
+      "original": [],
+      "replacement": [
+        "Course notes: pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Exact changed row values, unchanged empty result and explicit ownership contract."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "No out-of-bounds or invalid restrict access."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "advanced-declarations-1"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Explain the type and bounds of a caller's data without casting away a mismatch."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run both original and edited examples."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Explain where the second row begins and trace the qualifier changes."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Run the independent invalid-declaration diagnostic checker."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "PreviousRead-only access and pointer qualifiers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 36Flexible array ownership and overlap"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Pointers to rows and arrays of pointers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Trace array shape and qualifiers"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.9",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "Exact changed row values, unchanged empty result and explicit ownership contract."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "No out-of-bounds or invalid restrict access."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run both original and edited examples."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Explain where the second row begins and trace the qualifier changes."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Run the independent invalid-declaration diagnostic checker."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 35 · Practice"
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.10",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Explain the type and bounds of a caller's data without casting away a mismatch."
+      ]
+    },
+    {
+      "chapter": "advanced-declarations",
+      "route": "#/chapter/advanced-declarations/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Pointers to rows and arrays of pointers.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run defined C17 examples inline; use Browser Linux or a native compiler for separate translation units and diagnostic probes."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Compose a checked interface."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Typed interfaces and composition"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/part7.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Choose typed public interfaces and hide implementation details while inspecting language facilities."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/part7.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Use type-generic selection with single evaluation."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/part7.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Explain preprocessing tokens and default argument promotions."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces",
+      "source": "dist/part7.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Use a typed wrapper and actual separate translation units."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Generic selection and macro tokens"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Zero"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "One"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Two"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line11",
+      "original": [],
+      "replacement": [
+        "generic=%d i=%d double=%.1f\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line12",
+      "original": [],
+      "replacement": [
+        "token=%s value=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "generic=6 i=4 double=2.5\ntoken=row2 value=7"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "_Generic selects an association based on the controlling expression's type, which is not evaluated.",
+        "Select a function designator, then call with a parenthesized argument exactly once.",
+        "Function-like macros require care with precedence and repeated evaluation; stringification with # and token pasting with ## operate on preprocessing tokens, not runtime strings."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "A type-generic selection can choose a typed function without evaluating its controlling expression."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not assume a macro's arguments are evaluated once unless its expansion establishes that.",
+        "The arithmetic is safe only for the small demonstrated values.",
+        "Unsupported types have no matching association here; diagnose rather than silently cast."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict result and i after the single call."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "How many times does i++ execute here?"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change i=3 to i=5.",
+        "Predict generic=10 i=6 while the double and token results stay unchanged."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The controlling expression i++ selects int without executing the increment.",
+        "The function call evaluates it once, passing the old 3 and incrementing i to 4.",
+        "Token pasting forms the identifier row2; stringification forms the literal text."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The controlling expression is unevaluated; the selected call receives the evaluated argument once."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The controlling expression is unevaluated; the selected call receives the evaluated argument once."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The controlling expression is unevaluated; the selected call receives the evaluated argument once."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Variadic promotions and typed contracts"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "A variadic reader cannot safely discover missing arguments"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "va_arg always returns zero for missing values"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "A compiler automatically checks runtime count"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line20",
+      "original": [],
+      "replacement": [
+        "ok=%d total=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line22",
+      "original": [],
+      "replacement": [
+        "wrong count=%d retained=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line24",
+      "original": [],
+      "replacement": [
+        "promoted float total=%.2f\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 total=3.75\nwrong count=0 retained=3.75\npromoted float total=3.75"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "A variadic function uses va_start, va_arg and va_end with the types actually passed after default argument promotions.",
+        "A float promotes to double, and a signed char normally promotes to int because int can represent its range.",
+        "Reading a missing or incompatible argument is not a valid rejection strategy.",
+        "Prefer a typed array interface when the input count or types are not known at compile time.",
+        "The bounded wrapper below validates the array length before using the private variadic helper."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.extension",
+      "original": [],
+      "replacement": [
+        "Run the separate translation-unit/library checker in the terminal.",
+        "Inspect the public opaque declaration, private definition and archive linkage; the optional shared-library check identifies only actual supported toolchain output."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Variadic interfaces need an explicit agreement about argument count and promoted types."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not attempt to discover a variadic argument's type or count by reading past a declared contract.",
+        "A real public library should expose a typed API, hide private helpers, and validate inputs before handing them off."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the accepted and rejected results and explain the promotion."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Why must the typed wrapper reject n=1 before the private call?"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change the second array value from 2.5 to 3.5.",
+        "Predict total=4.75 and retained=4.75; the separate promotion example is unchanged."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The helper receives exactly two doubles in each valid call; the second call's float is promoted to double.",
+        "The wrapper rejects an incompatible length before calling the helper and retains the prior answer."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "The caller and callee must agree on the actual supplied arguments; the wrapper establishes that precondition."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The caller and callee must agree on the actual supplied arguments; the wrapper establishes that precondition."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The caller and callee must agree on the actual supplied arguments; the wrapper establishes that precondition."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "Validate the caller contract before the variadic call."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "May a variadic function read an absent argument to reject it?"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Check increment and numeric outputs exactly."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Never execute an invalid variadic call; no unverified shared-library availability."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "advanced-interfaces-1"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Defend the argument and ownership contract of a small C library."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run the generic and variadic original and edited fixtures."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Explain rejection before a mismatched call."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Build the opaque library and inspect actual link results."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "PreviousVariadic promotions and typed contracts"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 38Concurrency versus parallelism"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Generic selection and macro tokens"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Compose a checked interface"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.9",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "Check increment and numeric outputs exactly."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "Never execute an invalid variadic call; no unverified shared-library availability."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run the generic and variadic original and edited fixtures."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Explain rejection before a mismatched call."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Build the opaque library and inspect actual link results."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 37 · Practice"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.10",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Defend the argument and ownership contract of a small C library."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Generic selection and macro tokens.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "# Opaque C library, actual compiler and linker"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "The course inline runner builds the independent single-file readings, not the"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "library archive.",
+        "Browser Linux can run the checker with its actual guest tools."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "On success, donate the new handle to an empty output slot; do not overwrite"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "an existing live owner.",
+        "A rejected size leaves the existing slot unchanged."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "The caller owns exactly one successful handle and calls sample_free once."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "sample_get rejects invalid indices before changing its output; sample_set"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "rejects them before modifying the object.",
+        "These are API contracts, not"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "claims about the allocator or exported symbol ABI."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        "To inspect the native build yourself on a host with the corresponding tools,"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "from a fresh temporary directory use the actual sources:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "cc -std=c17 -Wall -Wextra -Wpedantic -c /path/to/c-foundry/native/advanced-c/sample.c -o sample.o"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "cc -std=c17 -Wall -Wextra -Wpedantic -c /path/to/c-foundry/native/advanced-c/client.c -o client.o"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "ar rcs libsample.a sample.o"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "cc client.o libsample.a -o sample-client"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "./sample-client"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "nm -g sample.o"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "The public header declares an incomplete type.",
+        "The separate implementation owns"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "Replace /path/to/c-foundry with your actual repository location.",
+        "The archive"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "and symbol command are native toolchain interfaces, not ISO C.",
+        "The symbol"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "listing should contain the public accessor definitions; the structure tag"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "is a type declaration, not an exported runtime object.",
+        "The linker resolves"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "caller references to definitions, but successful linkage alone is not an"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "ownership or API-correctness check.",
+        "The exact caller output is"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "`values=0,9 invalid=0 overflow=0 retained=1`."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "the flexible tail; the caller uses only checked accessors and releases the handle."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "Use `python3 tools/check_advanced_c.py --compiler gcc` or replace gcc with clang."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "The checker compiles actual separate translation units, links a static archive"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "when an archive tool is available, and optionally probes shared"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "linking on supported hosts.",
+        "It checks the exact caller outputs and rejects"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "incompatible declarations at compile time; no invalid accesses are executed."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/client.c",
+      "field": "project.code.output.line13",
+      "original": [],
+      "replacement": [
+        "values=%u,%u invalid=%d overflow=%d retained=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "'advanced-objects-2':('encoded=1,5 copy_equal=1 zero=0,0\\nafter_edit_equal=0','.level=5','.level=3','encoded=1,3 copy_equal=1 zero=0,0\\nafter_edit_equal=0'),"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "'advanced-interfaces-1':('generic=6 i=4 double=2.5\\ntoken=row2 value=7','int i=3','int i=5','generic=10 i=6 double=2.5\\ntoken=row2 value=7'),"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "'advanced-interfaces-2':('ok=1 total=3.75\\nwrong count=0 retained=3.75\\npromoted float total=3.75','1.25,2.5','1.25,3.5','ok=1 total=4.75\\nwrong count=0 retained=4.75\\npromoted float total=3.75')}"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "def run(args,check=True):"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        " return subprocess.run([str(x) for x in args],text=True,capture_output=True,timeout=60,check=check)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "def output(args):return run(args).stdout.rstrip('\\n')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "def require(ok,message):"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        " if not ok:raise AssertionError(message)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        " p=argparse.ArgumentParser();p.add_argument('--compiler',default='gcc');p.add_argument('--guest',action='store_true');args=p.parse_args()"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Strict C17 advanced declaration, representation and interface fixtures.\"\"\""
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        " cc=shlex.split(args.compiler);print(output(cc+['--version']).splitlines()[0])"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        " with tempfile.TemporaryDirectory(prefix='advanced-c-') as path:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "  d=pathlib.Path(path);src=d/'test.c';exe=d/'test'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "  for id,(want,old,new,edited) in CASES.items():"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "   original=(ROOT/'native/examples'/f'{id}.c').read_text();require(original.count(old)==1,id+' edit anchor')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "   for opt in (('-O2',) if args.guest else ('-O0','-O2','-O3')):"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "    for code,expected in [(original,want),(original.replace(old,new),edited)]:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "     src.write_text(code);run(cc+FLAGS+[opt,src,'-o',exe]);require(output([exe])==expected,id+' wrong output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "   print('PASS E1 independent original/edit: '+id)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "  negatives={"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse, pathlib, shlex, subprocess, tempfile, shutil, sys"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "   'pointer shape':'int main(void){int a[2][3]={{0}};int **p=a;return p!=0;}',"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "   'pointee const':'int main(void){int a=0;const int *p=&a;*p=1;return a;}',"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "   'pointer const':'int main(void){int a=0,b=1;int *const p=&a;p=&b;return *p;}',"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "   'unsupported generic':'int main(void){return _Generic(1L,int:1,double:2);}',"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "   'opaque type':'#include \"sample.h\"\\nint main(void){return sizeof(Sample);}'}"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "  lib=ROOT/'native/advanced-c'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "  for name,code in negatives.items():"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "   src.write_text(code);r=run(cc+FLAGS+['-I',lib,'-c',src,'-o',d/'negative.o'],False);require(r.returncode!=0 and r.stderr.strip(),name+' not diagnosed')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "   print('PASS E1 compile-only diagnostic: '+name)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "  # Controlled allocation-failure adapter, with the exact owned-source function."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "ROOT=pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "  original=(ROOT/'native/examples/advanced-objects-1.c').read_text()"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "  marker='struct Sample *p=malloc(sizeof *p+n);'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "  require(original.count(marker)==1,'allocation anchor')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "  isolated=original.split('int main(void){')[0].replace(marker,'struct Sample *p=NULL;')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "  src.write_text(isolated+'int main(void){struct Sample old={.n=0}; struct Sample *s=&old; return make_sample(4,&s)!=0 || s!=&old;}\\n')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "  run(cc+FLAGS+['-O2',src,'-o',exe]);require(output([exe])=='','allocation failure output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "  print('PASS E1 controlled allocation failure retains output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "  run(cc+FLAGS+['-O2','-c',lib/'sample.c','-o',d/'sample.o'])"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "  run(cc+FLAGS+['-O2','-c',lib/'client.c','-o',d/'client.o'])"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "  want='values=0,9 invalid=0 overflow=0 retained=1'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "FLAGS=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror']"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "  run(cc+[d/'client.o',d/'sample.o','-o',exe]);require(output([exe])==want,'separate object result')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "  print('PASS E1 separate translation units and opaque caller')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "  ar=shutil.which('ar')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line53",
+      "original": [],
+      "replacement": [
+        "  if ar:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "   run([ar,'rcs',d/'libsample.a',d/'sample.o']);run(cc+[d/'client.o',d/'libsample.a','-o',exe]);require(output([exe])==want,'static archive output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "   print('PASS E1 static archive link')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "  else:print('Static archive unavailable: ar not found')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "  if args.guest:print('Shared-library probe not requested in guest; separate objects and static archive tested')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "  elif sys.platform.startswith('linux') or sys.platform=='darwin':"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line59",
+      "original": [],
+      "replacement": [
+        "   shared=d/('libsample.dylib' if sys.platform=='darwin' else 'libsample.so')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "CASES={"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "   flag='-dynamiclib' if sys.platform=='darwin' else '-shared'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "   probe=run(cc+FLAGS+['-O2','-fPIC',flag,lib/'sample.c','-o',shared],False)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line62",
+      "original": [],
+      "replacement": [
+        "   if probe.returncode:print('Shared-library probe unavailable: '+probe.stderr.strip())"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line63",
+      "original": [],
+      "replacement": [
+        "   else:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "    run(cc+[d/'client.o',shared,'-Wl,-rpath,'+str(d),'-o',exe]);require(output([exe])==want,'shared library output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line65",
+      "original": [],
+      "replacement": [
+        "    print('PASS E1 actual shared-library link and run')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line66",
+      "original": [],
+      "replacement": [
+        "  else:print('Shared-library probe unavailable on this checker platform')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line67",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':main()"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "'advanced-declarations-1':('row=6 indirect=4 result=6 ok=1\\nrow stride equals row size=1\\nempty=0 retained=6','{4,5,6}','{8,9,10}','row=10 indirect=8 result=10 ok=1\\nrow stride equals row size=1\\nempty=0 retained=10'),"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "'advanced-declarations-2':('before=12 first=2\\nafter=16 suffix=14 q=8','*q=8','*q=10','before=12 first=2\\nafter=18 suffix=16 q=10'),"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "'advanced-objects-1':('len=4 bytes=aabc\\noverflow=1 retained=1\\nempty=0','\"abcd\"','\"wxyz\"','len=4 bytes=wwxy\\noverflow=1 retained=1\\nempty=0'),"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run defined C17 examples inline; use Browser Linux or a native compiler for separate translation units and diagnostic probes."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Preserve ownership and encode fields."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Owned flexible objects and explicit representations"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/part7.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Compose checked dynamically sized objects and explicit representations rather than assuming host packing."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/part7.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Allocate a flexible tail with overflow and failure handling."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/part7.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Use memmove for overlap and memcpy for disjoint ranges."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects",
+      "source": "dist/part7.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Encode logical fields explicitly; distinguish byte comparison from object equality."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Flexible array ownership and overlap"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Because it accepts overlapping regions"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Because memcpy always allocates a second array"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Because it creates a null terminator"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line20",
+      "original": [],
+      "replacement": [
+        "len=%zu bytes=%.*s\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line23",
+      "original": [],
+      "replacement": [
+        "overflow=%d retained=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.code.output.line27",
+      "original": [],
+      "replacement": [
+        "empty=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "len=4 bytes=aabc\noverflow=1 retained=1\nempty=0"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "A struct with a final flexible array member can store variable-length data. sizeof the struct may include padding and excludes the flexible elements; allocate sizeof *sample plus the requested payload only after checking addition.",
+        "Track the logical length separately.",
+        "An opaque handle in a public header can conceal this representation so callers use checked operations instead of guessing offsets."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.extension",
+      "original": [],
+      "replacement": [
+        "The independent native checker also tests an injected allocation failure without requiring the host to run out of memory."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "A flexible array member is a tail owned by the surrounding allocation."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not assume padding or flexible-array offsets are file-layout constants.",
+        "Do not read the empty tail or treat the four bytes as a null-terminated string.",
+        "The bounded precision prints only initialized characters.",
+        "A failed allocation must not overwrite a live handle."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Name the bytes after the overlapping move and the state of s after the rejected size."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Why use memmove for shifting this payload?"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change the four input bytes to \"wxyz\".",
+        "Predict wwxy, retained handle, and empty=0."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "Only the requested four bytes are initialized, then memmove shifts the first three one position to the right.",
+        "The overflow check runs before malloc and leaves the old handle untouched.",
+        "An empty handle has no accessible payload."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/part7.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "memmove has defined overlapping-copy semantics; memcpy requires nonoverlap."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct. memmove has defined overlapping-copy semantics; memcpy requires nonoverlap."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite. memmove has defined overlapping-copy semantics; memcpy requires nonoverlap."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "memmove permits overlap; memcpy requires disjoint regions."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Which copy operation permits overlap?"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.malloc.note",
+      "original": [],
+      "replacement": [
+        "Check allocation failure and which values in newly allocated storage are initialized."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.malloc.title",
+      "original": [],
+      "replacement": [
+        "Read malloc(3)"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.note",
+      "original": [],
+      "replacement": [
+        "Check byte counts, valid object ranges, and the non-overlap requirement."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.title",
+      "original": [],
+      "replacement": [
+        "Read memcpy(3)"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Bit-fields, initialization and byte encoding"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Raw struct bytes including padding"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Two explicit unsigned-char values"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "The compiler's bit-field packing"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line14",
+      "original": [],
+      "replacement": [
+        "encoded=%u,%u copy_equal=%d zero=%u,%u\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.code.output.line18",
+      "original": [],
+      "replacement": [
+        "after_edit_equal=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "encoded=1,5 copy_equal=1 zero=0,0\nafter_edit_equal=0"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Designated initializers name the fields.",
+        "Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation.",
+        "Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares bytes lexicographically, not C field values or initialized padding."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Object representation and logical field equality are different contracts."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not compare uninitialized padding or persist bit-field storage as a portable protocol.",
+        "A zero-filled byte array is useful for this explicit encoding; do not assume an all-zero object representation is a null pointer or a floating-point zero."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the encoded values and the two equality results."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Which representation is suitable for this documented two-field encoding?"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change .level=5 to .level=3.",
+        "Predict encoded=1,3; both equality results remain the same."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The encoded representation contains exactly two unsigned-char values; the copied array matches those two values.",
+        "Setting b[1] to zero changes the copy, not the original.",
+        "No byte of the struct representation is inspected."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/part7.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "Explicit values make the data contract independent of struct packing."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Explicit values make the data contract independent of struct packing."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Explicit values make the data contract independent of struct packing."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.malloc.note",
+      "original": [],
+      "replacement": [
+        "Check allocation failure and which values in newly allocated storage are initialized."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.malloc.title",
+      "original": [],
+      "replacement": [
+        "Read malloc(3)"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.memcpy.note",
+      "original": [],
+      "replacement": [
+        "Check byte counts, valid object ranges, and the non-overlap requirement."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/2",
+      "source": "dist/references.js",
+      "field": "links.memcpy.title",
+      "original": [],
+      "replacement": [
+        "Read memcpy(3)"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "No invalid access or allocation-size overflow."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "The oracle checks each byte, not raw struct padding."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "advanced-objects-1"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Keep an owned payload and its portable representation consistent across success/rejection."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Run both original and edited examples."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Trace overflow retention and zero-length ownership."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/part7.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Compare explicit encoded values and copy equality."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [],
+      "replacement": [
+        "PreviousBit-fields, initialization and byte encoding"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 37Generic selection and macro tokens"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Flexible array ownership and overlap"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Preserve ownership and encode fields"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.9",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [],
+      "replacement": [
+        "No invalid access or allocation-size overflow."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "The oracle checks each byte, not raw struct padding."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Run both original and edited examples."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Trace overflow retention and zero-length ownership."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Compare explicit encoded values and copy equality."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 36 · Practice"
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.10",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Keep an owned payload and its portable representation consistent across success/rejection."
+      ]
+    },
+    {
+      "chapter": "advanced-objects",
+      "route": "#/chapter/advanced-objects/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Flexible array ownership and overlap.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 38C11 threading facilities versus POSIX threads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 41C11 threading facilities versus POSIX threads"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 37 · Practice"
+      ],
+      "replacement": [
+        "Chapter 40 · Practice"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.35",
+      "original": [
+        "Next lesson · Chapter 39Independent lanes and unsigned wrap"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 42Independent lanes and unsigned wrap"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 38 · Practice"
+      ],
+      "replacement": [
+        "Chapter 41 · Practice"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 37Atomic operations and happens-before relationships"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 40Atomic operations and happens-before relationships"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 36 · Practice"
+      ],
+      "replacement": [
+        "Chapter 39 · Practice"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 35Concurrency versus parallelism"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 35Pointers to rows and arrays of pointers"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 55Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 58Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 54 · Practice"
+      ],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 57Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 60Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 56 · Practice"
+      ],
+      "replacement": [
+        "Chapter 59 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/lab.py",
+      "field": "line99",
+      "original": [
+        "    print('make check-examples        Compile and run all 255 authored programs')"
+      ],
+      "replacement": [
+        "    print('make check-examples        Compile and run all 261 authored programs')"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 54Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 57Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 53 · Practice"
+      ],
+      "replacement": [
+        "Chapter 56 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 48Row, column and tiled order"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 51Row, column and tiled order"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 47 · Practice"
+      ],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 50Amdahl and fixed work"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 53Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 52 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 52Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 55Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 54 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49Event totals, rates and IPC"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 52Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 48 · Practice"
+      ],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 47Compare equivalent C reductions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 50Compare equivalent C reductions"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 46 · Practice"
+      ],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 51A synthetic Roofline bound"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 54A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 53 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 57 · Practice"
+      ],
+      "replacement": [
+        "Chapter 60 · Practice"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 53Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 56Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 52 · Practice"
+      ],
+      "replacement": [
+        "Chapter 55 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 41Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 44Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 40 · Practice"
+      ],
+      "replacement": [
+        "Chapter 43 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 46Equivalent work before timing"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49Equivalent work before timing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 45 · Practice"
+      ],
+      "replacement": [
+        "Chapter 48 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 40From a scalar loop to target code"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 43From a scalar loop to target code"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 39 · Practice"
+      ],
+      "replacement": [
+        "Chapter 42 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 44Masks to stable row positions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 47Masks to stable row positions"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 43 · Practice"
+      ],
+      "replacement": [
+        "Chapter 46 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 42Wide integer sum, minimum and maximum"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 45Wide integer sum, minimum and maximum"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 41 · Practice"
+      ],
+      "replacement": [
+        "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 43Rows and contiguous columns"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 46Rows and contiguous columns"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 42 · Practice"
+      ],
+      "replacement": [
+        "Chapter 45 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 45A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 48A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 44 · Practice"
+      ],
+      "replacement": [
+        "Chapter 47 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 56Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 59Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 55 · Practice"
+      ],
+      "replacement": [
+        "Chapter 58 · Practice"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [
+        "Next lesson · Chapter 36Mutexes and condition variables"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 39Mutexes and condition variables"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 35 · Practice"
+      ],
+      "replacement": [
+        "Chapter 38 · Practice"
+      ]
+    }
+  ]
+}

@@ -320,9 +320,9 @@
     {
       "field": "fetch failure/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "fetch failure/linux-command",
@@ -397,9 +397,9 @@
     {
       "field": "invalid index/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "invalid index/linux-command",
@@ -474,9 +474,9 @@
     {
       "field": "retry success/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "retry success/linux-command",
@@ -565,9 +565,9 @@
     {
       "field": "saved draft/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "saved draft/linux-command",
@@ -642,9 +642,9 @@
     {
       "field": "restored draft/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "restored draft/linux-command",
@@ -719,9 +719,9 @@
     {
       "field": "reset remove failure/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "reset remove failure/linux-command",
@@ -803,9 +803,9 @@
     {
       "field": "reset cancelled/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "reset cancelled/linux-command",
@@ -887,9 +887,9 @@
     {
       "field": "reset success/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "reset success/linux-command",
@@ -964,9 +964,9 @@
     {
       "field": "import write failure/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "import write failure/linux-command",
@@ -1055,9 +1055,9 @@
     {
       "field": "session-only draft on return/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "session-only draft on return/linux-command",
@@ -1132,9 +1132,9 @@
     {
       "field": "import saved/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "import saved/linux-command",
@@ -1209,9 +1209,9 @@
     {
       "field": "oversize import/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "oversize import/linux-command",
@@ -1286,9 +1286,9 @@
     {
       "field": "invalid extension/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "invalid extension/linux-command",
@@ -1363,9 +1363,9 @@
     {
       "field": "invalid UTF-8/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "invalid UTF-8/linux-command",
@@ -1440,9 +1440,9 @@
     {
       "field": "read error/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "read error/linux-command",
@@ -1517,9 +1517,9 @@
     {
       "field": "selection changed while importing/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "selection changed while importing/linux-command",
@@ -1594,9 +1594,9 @@
     {
       "field": "newer text while importing/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "newer text while importing/linux-command",
@@ -1671,9 +1671,9 @@
     {
       "field": "draft read failure/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
-      "rationale": "Retain observed current-version state."
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
+      "rationale": "Review actual persistence, import, reset, retry and selection feedback."
     },
     {
       "field": "draft read failure/linux-command",
@@ -35628,8 +35628,8 @@
     {
       "field": "launch/threads/make chapter CHAPTER=threads/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -35705,8 +35705,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-1/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -35782,8 +35782,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -35859,8 +35859,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-2/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -35936,8 +35936,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36013,8 +36013,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-3/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36090,8 +36090,8 @@
     {
       "field": "launch/threads/make example EXAMPLE=threads-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36167,8 +36167,8 @@
     {
       "field": "launch/threads/make check-examples PART=8/linux-context",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "decision": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36244,8 +36244,8 @@
     {
       "field": "launch/coordination/make chapter CHAPTER=coordination/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36321,8 +36321,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-1/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36398,8 +36398,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36475,8 +36475,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-2/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36552,8 +36552,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36629,8 +36629,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-3/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36706,8 +36706,8 @@
     {
       "field": "launch/coordination/make example EXAMPLE=coordination-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36783,8 +36783,8 @@
     {
       "field": "launch/coordination/make check-examples PART=8/linux-context",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "decision": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36860,8 +36860,8 @@
     {
       "field": "launch/atomics/make chapter CHAPTER=atomics/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -36937,8 +36937,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-1/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37014,8 +37014,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37091,8 +37091,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-2/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37168,8 +37168,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37245,8 +37245,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-3/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37322,8 +37322,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37399,8 +37399,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-4/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37476,8 +37476,8 @@
     {
       "field": "launch/atomics/make example EXAMPLE=atomics-4 RUN_ONLY=1/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37553,8 +37553,8 @@
     {
       "field": "launch/atomics/make check-examples PART=8/linux-context",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "decision": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37630,8 +37630,8 @@
     {
       "field": "launch/concurrent-storage/make chapter CHAPTER=concurrent-storage/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37707,8 +37707,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-1/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37784,8 +37784,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37861,8 +37861,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-2/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -37938,8 +37938,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38015,8 +38015,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-3/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38092,8 +38092,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38169,8 +38169,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-4/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38246,8 +38246,8 @@
     {
       "field": "launch/concurrent-storage/make example EXAMPLE=concurrent-storage-4 RUN_ONLY=1/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38323,8 +38323,8 @@
     {
       "field": "launch/concurrent-storage/make check-examples PART=8/linux-context",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "decision": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38400,7 +38400,7 @@
     {
       "field": "launch/multi-client/make chapter CHAPTER=multi-client/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38477,7 +38477,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38554,7 +38554,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38631,7 +38631,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38708,7 +38708,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38785,7 +38785,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38862,7 +38862,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39016,7 +39016,7 @@
     {
       "field": "launch/isolation/make chapter CHAPTER=isolation/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39093,7 +39093,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39170,7 +39170,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39247,7 +39247,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39324,7 +39324,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39401,7 +39401,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39478,7 +39478,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39632,7 +39632,7 @@
     {
       "field": "launch/snapshots/make chapter CHAPTER=snapshots/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39709,7 +39709,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39786,7 +39786,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39863,7 +39863,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39940,7 +39940,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40017,7 +40017,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40094,7 +40094,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40248,7 +40248,7 @@
     {
       "field": "launch/maintenance/make chapter CHAPTER=maintenance/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40325,7 +40325,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40402,7 +40402,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40479,7 +40479,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40556,7 +40556,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40633,7 +40633,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40710,7 +40710,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40864,7 +40864,7 @@
     {
       "field": "launch/richer-queries/make chapter CHAPTER=richer-queries/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40941,7 +40941,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41018,7 +41018,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41095,7 +41095,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41172,7 +41172,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41249,7 +41249,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41326,7 +41326,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41480,7 +41480,7 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41557,7 +41557,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41634,7 +41634,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41711,7 +41711,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41788,7 +41788,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41865,7 +41865,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41942,7 +41942,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42528,6 +42528,1161 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-context",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=advanced-declarations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-return",
+      "original": null,
+      "replacement": "← Return to Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-declarations-1.c ~/work/c-foundry/native/examples/advanced-declarations-1.c && cd ~/work/c-foundry && make chapter CHAPTER=advanced-declarations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make chapter CHAPTER=advanced-declarations/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-declarations-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Pointers to rows and arrays of pointers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-declarations-1.c ~/work/c-foundry/native/examples/advanced-declarations-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-declarations-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Pointers to rows and arrays of pointers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-declarations-1.c ~/work/c-foundry/native/examples/advanced-declarations-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-declarations-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-declarations-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Read-only access and pointer qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-declarations-2.c ~/work/c-foundry/native/examples/advanced-declarations-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-declarations-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-declarations-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-declarations-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Read-only access and pointer qualifiers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-declarations-2.c ~/work/c-foundry/native/examples/advanced-declarations-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-declarations-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-declarations-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-declarations/make example EXAMPLE=advanced-declarations-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-context",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=advanced-objects",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-return",
+      "original": null,
+      "replacement": "← Return to Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-objects-1.c ~/work/c-foundry/native/examples/advanced-objects-1.c && cd ~/work/c-foundry && make chapter CHAPTER=advanced-objects",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make chapter CHAPTER=advanced-objects/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-objects-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Flexible array ownership and overlap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-objects-1.c ~/work/c-foundry/native/examples/advanced-objects-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-objects-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-objects-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Flexible array ownership and overlap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-objects-1.c ~/work/c-foundry/native/examples/advanced-objects-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-objects-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-objects-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-objects-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Bit-fields, initialization and byte encoding",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-objects-2.c ~/work/c-foundry/native/examples/advanced-objects-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-objects-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-objects-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-objects-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-objects-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Bit-fields, initialization and byte encoding",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-objects-2.c ~/work/c-foundry/native/examples/advanced-objects-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-objects-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-objects-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-objects-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-objects/make example EXAMPLE=advanced-objects-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-context",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=advanced-interfaces",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-return",
+      "original": null,
+      "replacement": "← Return to Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-interfaces-1.c ~/work/c-foundry/native/examples/advanced-interfaces-1.c && cd ~/work/c-foundry && make chapter CHAPTER=advanced-interfaces",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make chapter CHAPTER=advanced-interfaces/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-interfaces-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Generic selection and macro tokens",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-interfaces-1.c ~/work/c-foundry/native/examples/advanced-interfaces-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-interfaces-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Generic selection and macro tokens",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-interfaces-1.c ~/work/c-foundry/native/examples/advanced-interfaces-1.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-interfaces-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-interfaces-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Variadic promotions and typed contracts",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-interfaces-2.c ~/work/c-foundry/native/examples/advanced-interfaces-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-interfaces-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-interfaces-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-interfaces-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Variadic promotions and typed contracts",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__advanced-interfaces-2.c ~/work/c-foundry/native/examples/advanced-interfaces-2.c && cd ~/work/c-foundry && make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/advanced-interfaces-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/advanced-interfaces-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/advanced-interfaces/make example EXAMPLE=advanced-interfaces-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
       "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-source-status",
       "original": null,
       "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
@@ -42537,7 +43692,7 @@
     {
       "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-context",
       "original": null,
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42614,7 +43769,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-context",
       "original": null,
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42691,7 +43846,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42768,7 +43923,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-context",
       "original": null,
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42845,7 +44000,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42922,7 +44077,7 @@
     {
       "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-context",
       "original": null,
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42999,7 +44154,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-context",
       "original": null,
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43076,7 +44231,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43153,7 +44308,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-context",
       "original": null,
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43230,7 +44385,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43307,7 +44462,7 @@
     {
       "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-context",
       "original": null,
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43384,7 +44539,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-context",
       "original": null,
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43461,7 +44616,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43538,7 +44693,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-context",
       "original": null,
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43615,7 +44770,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43692,7 +44847,7 @@
     {
       "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-context",
       "original": null,
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43769,7 +44924,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-context",
       "original": null,
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43846,7 +45001,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43923,7 +45078,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-context",
       "original": null,
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44000,7 +45155,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44077,7 +45232,7 @@
     {
       "field": "launch/simd-layout/make chapter CHAPTER=simd-layout/linux-context",
       "original": null,
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44154,7 +45309,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-1/linux-context",
       "original": null,
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44231,7 +45386,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44308,7 +45463,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-2/linux-context",
       "original": null,
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44385,7 +45540,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44462,7 +45617,7 @@
     {
       "field": "launch/simd-selection/make chapter CHAPTER=simd-selection/linux-context",
       "original": null,
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44539,7 +45694,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-1/linux-context",
       "original": null,
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44616,7 +45771,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44693,7 +45848,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-2/linux-context",
       "original": null,
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44770,7 +45925,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44847,7 +46002,7 @@
     {
       "field": "launch/simd-dispatch/make chapter CHAPTER=simd-dispatch/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44924,7 +46079,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45001,7 +46156,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45078,7 +46233,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-2/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45155,7 +46310,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45232,7 +46387,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-3/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45309,7 +46464,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-3 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45386,7 +46541,7 @@
     {
       "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45463,7 +46618,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45540,7 +46695,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45617,7 +46772,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45694,7 +46849,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45771,7 +46926,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45848,7 +47003,7 @@
     {
       "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45925,7 +47080,7 @@
     {
       "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46002,7 +47157,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46079,7 +47234,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46156,7 +47311,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46233,7 +47388,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46310,7 +47465,7 @@
     {
       "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46387,7 +47542,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46464,7 +47619,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46541,7 +47696,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46618,7 +47773,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46695,7 +47850,7 @@
     {
       "field": "launch/perf-counters/make chapter CHAPTER=perf-counters/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46772,7 +47927,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46849,7 +48004,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -46926,7 +48081,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-2/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47003,7 +48158,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47080,7 +48235,7 @@
     {
       "field": "launch/perf-scaling/make chapter CHAPTER=perf-scaling/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47157,7 +48312,7 @@
     {
       "field": "launch/perf-scaling/make example EXAMPLE=perf-scaling-1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47234,7 +48389,7 @@
     {
       "field": "launch/perf-scaling/make example EXAMPLE=perf-scaling-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47311,7 +48466,7 @@
     {
       "field": "launch/perf-scaling/make example EXAMPLE=perf-scaling-2/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47388,7 +48543,7 @@
     {
       "field": "launch/perf-scaling/make example EXAMPLE=perf-scaling-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47465,7 +48620,7 @@
     {
       "field": "launch/perf-intensity/make chapter CHAPTER=perf-intensity/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47542,7 +48697,7 @@
     {
       "field": "launch/perf-intensity/make example EXAMPLE=perf-intensity-1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47619,7 +48774,7 @@
     {
       "field": "launch/perf-intensity/make example EXAMPLE=perf-intensity-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47696,7 +48851,7 @@
     {
       "field": "launch/perf-intensity/make example EXAMPLE=perf-intensity-2/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47773,7 +48928,7 @@
     {
       "field": "launch/perf-intensity/make example EXAMPLE=perf-intensity-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47850,7 +49005,7 @@
     {
       "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-context",
       "original": null,
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -47927,7 +49082,7 @@
     {
       "field": "launch/richer-queries/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -48004,7 +49159,7 @@
     {
       "field": "launch/multi-client/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -48081,7 +49236,7 @@
     {
       "field": "launch/isolation/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -48158,7 +49313,7 @@
     {
       "field": "launch/snapshots/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -48235,7 +49390,7 @@
     {
       "field": "launch/maintenance/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -48312,7 +49467,7 @@
     {
       "field": "launch/reliability/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },

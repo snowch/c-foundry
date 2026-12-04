@@ -1,4 +1,4 @@
-# Chapter 44: Selection, gather and reduction
+# Chapter 47: Selection, gather and reduction
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Translate a predicate mask into stable row positions and independently check the
 - Gather only valid positions and preserve stable order.
 - Accumulate selected scores with explicit bounds.
 
-## 44.1 Masks to stable row positions
+## 47.1 Masks to stable row positions
 
 For each full group, form a mask; translate each set bit to a position in the original column.
 
@@ -103,7 +103,7 @@ make example EXAMPLE=simd-selection-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.2 Gather selected IDs and aggregate
+## 47.2 Gather selected IDs and aggregate
 
 Gather reads fields from selected original positions; selection and reduction answer different questions.
 

@@ -1691,6 +1691,48 @@
       ]
     }
   ],
+  "advanced-declarations-1": [
+    {
+      "name": "Pointers to rows and arrays of pointers",
+      "input": "",
+      "expected": "row=6 indirect=4 result=6 ok=1\nrow stride equals row size=1\nempty=0 retained=6"
+    }
+  ],
+  "advanced-declarations-2": [
+    {
+      "name": "Read-only access and pointer qualifiers",
+      "input": "",
+      "expected": "before=12 first=2\nafter=16 suffix=14 q=8"
+    }
+  ],
+  "advanced-objects-1": [
+    {
+      "name": "Flexible array ownership and overlap",
+      "input": "",
+      "expected": "len=4 bytes=aabc\noverflow=1 retained=1\nempty=0"
+    }
+  ],
+  "advanced-objects-2": [
+    {
+      "name": "Bit-fields, initialization and byte encoding",
+      "input": "",
+      "expected": "encoded=1,5 copy_equal=1 zero=0,0\nafter_edit_equal=0"
+    }
+  ],
+  "advanced-interfaces-1": [
+    {
+      "name": "Generic selection and macro tokens",
+      "input": "",
+      "expected": "generic=6 i=4 double=2.5\ntoken=row2 value=7"
+    }
+  ],
+  "advanced-interfaces-2": [
+    {
+      "name": "Variadic promotions and typed contracts",
+      "input": "",
+      "expected": "ok=1 total=3.75\nwrong count=0 retained=3.75\npromoted float total=3.75"
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",
