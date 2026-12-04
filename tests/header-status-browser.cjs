@@ -184,6 +184,100 @@ exports.runHeaderStatus=async function(browser,url,server){
   await badge(p.locator('#code-runner-open'),'ready','Code runner: ready');await shot(p,'recovered-390-light');
   console.log('PASS actual HTTP503 runtime failure, local recovery text, successful real compiler retry');
  }finally{await broken.close();}
+ // A real constructor can synchronously reject before onerror exists. The
+ // fixture changes only that browser API outcome, never a header status.
+ const refused=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+ try{
+  await refused.addInitScript(()=>{
+   const NativeWorker=window.Worker;
+   window.refuseCompilerWorker=true;
+   window.Worker=new Proxy(NativeWorker,{construct(target,args){
+    if(window.refuseCompilerWorker&&new URL(args[0],location.href).pathname.endsWith('/compiler/worker.js'))
+     throw new DOMException('Browser refused the compiler worker (test fixture)','SecurityError');
+    return Reflect.construct(target,args);
+   }});
+  });
+  const assetRequests=[],errors=[];
+  await refused.route('**/compiler/*.gz',route=>{assetRequests.push(route.request().url());return route.continue();});
+  const p=await refused.newPage();p.on('pageerror',error=>errors.push(error.message));
+  await p.goto(url+'#/chapter/first-program/1');
+  const runner=p.locator('#code-runner-open'),editor=p.locator('#editor');
+  const source='#include <stdio.h>\nint main(void){puts("constructor recovered");return 0;}';
+  await editor.fill(source);
+  await badge(runner,'neutral','Code runner: not initialised');
+  await p.locator('#run-button').click();
+  await expect(p.locator('#runner-intro')).toBeVisible();
+  await p.locator('#runner-intro [data-back]').click();
+  await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});await p.keyboard.press('Escape');
+  await badge(runner,'unavailable','Code runner: unavailable');
+  await expect(p.locator('#run-warning')).toContainText('compiler files could not be loaded');
+  await p.locator('#run-diagnostics summary').click();
+  await expect(p.locator('#run-diagnostics pre')).toContainText('Browser refused the compiler worker');
+  await expect(editor).toHaveValue(source);
+  await expect(editor).not.toHaveJSProperty('readOnly',true);await expect(p.locator('#run-button')).toBeEnabled();
+  assert.deepEqual(await p.evaluate(()=>({busy:cFoundryRunner.busy,boots:cFoundryRunner.boots})),{busy:false,boots:0});
+  assert.deepEqual(assetRequests,[]);
+  await shot(p,'constructor-refusal-390-light');
+  await shot(p,'constructor-refusal-workbench','.coding-panel');
+  // Permit the original constructor and actually load/run the compiler.
+  await p.evaluate(()=>window.refuseCompilerWorker=false);await p.locator('#run-button').click();
+  await expect(p.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
+  await expect(p.locator('#output')).toContainText('constructor recovered');
+  await badge(runner,'ready','Code runner: ready');assert.ok(assetRequests.length>0);
+  await shot(p,'constructor-recovered-390-light');
+  // The same synchronous rejection is recoverable from explicit Start runner.
+  await runner.click();await p.locator('[data-stop]').click();await badge(runner,'neutral','Code runner: not initialised');
+  await p.evaluate(()=>window.refuseCompilerWorker=true);await p.locator('[data-start]').click();
+  await expect(p.getByRole('alertdialog')).toBeVisible({timeout:120000});await p.keyboard.press('Escape');
+  await badge(runner,'unavailable','Code runner: unavailable');
+  assert.equal(await p.evaluate(()=>cFoundryRunner.busy),false);
+  await expect(p.locator('#output')).toContainText('constructor recovered');
+  await p.evaluate(()=>window.refuseCompilerWorker=false);await runner.click();await p.locator('[data-start]').click();
+  await badge(runner,'ready','Code runner: ready');await p.locator('#code-runner-dialog [data-close]').click();
+  assert.deepEqual(errors,[]);
+  console.log('PASS synchronous Worker constructor refusal from first-use Run and explicit Start: real unavailable/recovery path, no stuck action/assets, successful actual worker retries');
+ }finally{await refused.close();}
+ // A reachable cold source validation error must not claim a warm compiler.
+ // Observe actual asset requests and real worker diagnostics, not status mocks.
+ const cold=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+ try{
+  await cold.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
+  const assetRequests=[],errors=[];
+  await cold.route('**/compiler/*.gz',route=>{assetRequests.push(route.request().url());return route.continue();});
+  const p=await cold.newPage();p.on('pageerror',error=>errors.push(error.message));
+  await p.goto(url+'#/chapter/first-program/1');
+  const runner=p.locator('#code-runner-open'),editor=p.locator('#editor');
+  const oversized='/*'+ 'x'.repeat(256*1024) +'*/\nint main(void){return 0;}';
+  await editor.fill(oversized);await p.locator('#run-button').click();
+  await expect(p.locator('#run-diagnostics')).toContainText('at most 256 KB each',{timeout:120000});
+  await expect(p.locator('#run-warning')).toContainText('This attempt failed');
+  await badge(runner,'neutral','Code runner: not initialised');
+  await expect(p.getByRole('alertdialog')).toBeHidden();
+  await expect(p.locator('#run-button')).toBeEnabled();
+  assert.deepEqual(assetRequests,[]);
+  assert.deepEqual(await p.evaluate(()=>({busy:cFoundryRunner.busy,boots:cFoundryRunner.boots})),{busy:false,boots:1});
+  await shot(p,'cold-validation-neutral-390-light');await shot(p,'cold-validation-workbench','.coding-panel');
+  await runner.click();await expect(p.locator('[data-start]')).toBeVisible();await p.locator('#code-runner-dialog [data-close]').click();
+  // The first ordinary compile error occurs after real toolchain initialization.
+  await editor.fill('int main(void) { syntax error }');await p.locator('#run-button').click();
+  await expect(p.locator('#run-diagnostics')).toContainText('error:',{timeout:120000});
+  await badge(runner,'ready','Code runner: ready');assert.ok(assetRequests.length>0);
+  await expect(p.getByRole('alertdialog')).toBeHidden();
+  await shot(p,'cold-first-compile-diagnostic-ready-390-light');
+  await editor.fill('#include <stdio.h>\nint main(void){puts("cold validation recovered");return 0;}');
+  await p.locator('#run-button').click();await expect(p.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
+  await expect(p.locator('#output')).toContainText('cold validation recovered');
+  await badge(runner,'ready','Code runner: ready');
+  const warmedAssets=assetRequests.length;
+  await editor.fill(oversized);await p.locator('#run-button').click();
+  await expect(p.locator('#run-diagnostics')).toContainText('at most 256 KB each',{timeout:120000});
+  // A warm worker stays ready even for the same ordinary validation rejection.
+  await badge(runner,'ready','Code runner: ready');await expect(p.locator('#output')).toContainText('cold validation recovered');
+  assert.equal(assetRequests.length,warmedAssets);
+  assert.deepEqual(await p.evaluate(()=>({busy:cFoundryRunner.busy,boots:cFoundryRunner.boots})),{busy:false,boots:2});
+  assert.deepEqual(errors,[]);
+  console.log('PASS actual cold oversized editor source rejects before compiler assets and stays neutral; first real compile diagnostic and warm validation remain ready; valid retry reuses worker');
+ }finally{await cold.close();}
  // Real browser page zoom, not only a smaller emulated viewport. Use an
  // isolated Chromium profile; this does not alter a maintainer's browser.
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'c-foundry-header-zoom-'));

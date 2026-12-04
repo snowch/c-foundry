@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1510959,
-  "sha256": "9697dcfde613186e1bfcb50e670bbdb5297316d39bf6952be7d9a97bc7d7f6d3",
+  "bytes": 1511051,
+  "sha256": "04bd094889fc9b1d60a97b391e6263b377572728799bb7dda5e481312c45e193",
   "files": [
     {
       "path": "LICENSE",
@@ -631,8 +631,8 @@
     },
     {
       "path": "docs/code-runner-design.md",
-      "bytes": 2551,
-      "sha256": "f858e82bc6892a36434d3207d31f920b1ade859b4ded8aab3da790a2a41cb1d8"
+      "bytes": 2917,
+      "sha256": "54ecbb61c32e0f8623d8d9cd20b4c31d6eb97cbebc3f56014fd00e5c59aa8136"
     },
     {
       "path": "docs/concept-diagram-review.md",
