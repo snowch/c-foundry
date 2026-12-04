@@ -1,0 +1,5 @@
+PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels, geometry, keyboard/touch and reduced motion
+PASS actual HTTP503 runtime failure, local recovery text, successful real compiler retry
+PASS synchronous Worker constructor refusal from first-use Run and explicit Start: real unavailable/recovery path, no stuck action/assets, successful actual worker retries
+PASS actual cold oversized editor source rejects before compiler assets and stays neutral; first real compile diagnostic and warm validation remain ready; valid retry reuses worker
+PASS actual Chromium 200% page zoom: 720 CSS px / DPR 2, both themes, no overflow, non-overlapping 44px targets

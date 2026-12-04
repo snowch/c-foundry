@@ -1,0 +1,13 @@
+PASS same-version restart and independent reading: refresh-session
+PASS same-version restart and independent reading: blocked-session
+PASS same-version restart and independent reading: blocked-both
+PASS same-version restart and independent reading: blocked-read
+PASS unreadable session at startup: untouched raw records, truthful warning, blocked restart, current export and explicit reload recovery
+PASS session read failure during editing and after durable write: no destructive session mutation, verified in-place retry
+PASS active same-layout adoption: synced editor/input, actual compiler B:b, byte-exact export, unsaved active edit and caret preserved
+PASS offline manual links/search, readable compiler errors, and complete long output at phone/tablet widths
+PASS reconnect, fresh saved-copy verification, corruption detection and repair
+PASS one warm worker across inline/multifile/workspace, explicit startup, outline keyboard, saved work, workspace/Linux restart guards and real fresh-tab offline compilation
+PASS all 265 reading routes retain references and explicit completion
+PASS runtime HTTP503 modal, Escape and storage-blocked safe reload
+PASS first-use explanation precedes execution; Escape starts no compiler; idle release preserves results
