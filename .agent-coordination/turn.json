@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 189,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T20:43:53.003Z",
   "role": "implementation",
   "started_at": "2026-12-04T20:43:53.003Z",
-  "heartbeat_at": "2026-12-04T20:47:59.919Z",
-  "expires_at": "2026-12-04T21:07:59.919Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T20:52:02.525Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T20:52:02.525Z",
+  "outcome": "Reproduced #144 original deterministic artifact failure locally, regenerated only archive and manifest for two authored docs, non-force exact new head 6157b55f6ba75766461d5f1c663f1f48066565f3. Full npm test, derived negative controls, current build, Chromium runner and recovery focus tests passed. READY_FOR_REVIEW posted; exact CI pending. #139/#141 independently approved, remaining guest gates running. All three slots occupied; no competing PR or redundant retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -133,7 +133,9 @@
     "https://github.com/snowch/c-foundry/pull/141#issuecomment-7422927060",
     "https://github.com/snowch/c-foundry/actions/runs/47415740984",
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7423053021",
-    "https://github.com/snowch/c-foundry/pull/141#issuecomment-7423057977"
+    "https://github.com/snowch/c-foundry/pull/141#issuecomment-7423057977",
+    "https://github.com/snowch/c-foundry/pull/144#issuecomment-7423913888",
+    "https://github.com/snowch/c-foundry/actions/runs/47421956451"
   ],
   "recovery_history": [
     {
@@ -155,5 +157,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T20:47:59.919Z"
+  "updated_at": "2026-12-04T20:52:02.525Z"
 }
