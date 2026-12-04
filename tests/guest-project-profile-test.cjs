@@ -62,6 +62,15 @@ assert.equal(report.totals.objectReuse.physicalCompiledUnits+report.totals.objec
 const fail=mutate=>{const copy=structuredClone(reused);mutate(copy);assert.throws(()=>verifyProfile(jsonl(copy),modules,'restored',{expectedScope:scope}));};
 fail(c=>c[0].object_reuse.units[0].status='hit');
 fail(c=>c[1].object_reuse.units[0].dependency_sha256='a'.repeat(64));
+// Same key/preprocessed/dependency/object evidence, but the raw source digest
+// is different. This must not be accepted as a hit on the earlier miss.
+const mismatchedRaw=structuredClone(reused);
+const hit=mismatchedRaw[1].object_reuse.units[0];
+assert.equal(hit.status,'hit');
+mismatchedRaw[1].input_sha256[hit.input]='f'.repeat(64);
+assert.throws(()=>verifyProfile(jsonl(mismatchedRaw),modules,'restored',{expectedScope:scope}),
+ /Hit without an earlier identical verified miss/);
+
 fail(c=>c[1].object_reuse.units[0].object_sha256='b'.repeat(64));
 fail(c=>c[0].object_reuse.units[0].admitted=false);
 fail(c=>c[1].object_reuse.scope='foundry-restored-objects-'+'2'.repeat(32));
