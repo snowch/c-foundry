@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 166,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T11:19:19.454Z",
   "role": "review",
   "started_at": "2026-12-04T11:19:19.454Z",
-  "heartbeat_at": "2026-12-04T11:19:19.454Z",
-  "expires_at": "2026-12-04T11:39:19.454Z",
-  "finished_at": null,
-  "outcome": "Independent review of current queue",
+  "heartbeat_at": "2026-12-04T11:20:42.192Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T11:20:42.192Z",
+  "outcome": "PR #136 independently approved exact head 8c9820f6ac09bd4b9d9e87f83199514dbc81461f, 16/16 exact-head gates passed including selective GDB retry, guarded squash merged and verified at 0d1a2417ddcd6b58523ab9d5e9265c7d3fbb472c. E2.2 next handoff posted; push deploy queued; original timeout cause unknown.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -45,7 +45,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47298655781/artifacts/15827862467",
     "https://github.com/snowch/c-foundry/pull/136#issuecomment-7408368488",
     "https://github.com/snowch/c-foundry/pull/136#issuecomment-7409142410",
-    "https://github.com/snowch/c-foundry/actions/runs/47298655781/job/144963044402"
+    "https://github.com/snowch/c-foundry/actions/runs/47298655781/job/144963044402",
+    "https://github.com/snowch/c-foundry/commit/0d1a2417ddcd6b58523ab9d5e9265c7d3fbb472c",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7409965392",
+    "https://github.com/snowch/c-foundry/actions/runs/47324288081"
   ],
   "recovery_history": [
     {
@@ -67,5 +70,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T11:19:19.454Z"
+  "updated_at": "2026-12-04T11:20:42.192Z"
 }
