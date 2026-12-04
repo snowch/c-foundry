@@ -2219,7 +2219,7 @@
       "field": "topics.2.code.output.line11",
       "original": [],
       "replacement": [
-        "%zu:%d "
+        "%s%zu:%d"
       ]
     },
     {
@@ -2239,7 +2239,7 @@
       "field": "topics.2.expected",
       "original": [],
       "replacement": [
-        "0:30 2:50 5:60 7:80 8:90 \ncount=5"
+        "0:30 2:50 5:60 7:80 8:90\ncount=5"
       ]
     },
     {

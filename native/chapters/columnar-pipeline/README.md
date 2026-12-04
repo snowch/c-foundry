@@ -122,7 +122,7 @@ int main(void) {
         for(size_t lane=0;lane<lanes;++lane) {
             if(!(masks[base/4] & (1u<<lane))) continue;
             size_t index=base+lane;
-            printf("%zu:%d ",index,ids[index]);
+            printf("%s%zu:%d",count?" ":"",index,ids[index]);
             ++count;
         }
     }
@@ -135,7 +135,7 @@ int main(void) {
 Output:
 
 ```text
-0:30 2:50 5:60 7:80 8:90 
+0:30 2:50 5:60 7:80 8:90
 count=5
 ```
 

@@ -3,7 +3,7 @@
 const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
 const cases={
  'columnar-pipeline/1':['5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1',[['hi=90','hi=100']],'5 & ~0 = 5\n11 & ~0 = 11\n1 & ~0 = 1'],
- 'columnar-pipeline/2':['0:30 2:50 5:60 7:80 8:90 \ncount=5',[['{5,10,1}','{7,10,1}']],'0:30 1:10 2:50 5:60 7:80 8:90 \ncount=6'],
+ 'columnar-pipeline/2':['0:30 2:50 5:60 7:80 8:90\ncount=5',[['{5,10,1}','{7,10,1}']],'0:30 1:10 2:50 5:60 7:80 8:90\ncount=6'],
  'columnar-pipeline/3':['row_count=5 ordered_match=1',[['{0,2,5,7,8}','{2,0,5,7,8}']],'row_count=5 ordered_match=0'],
  'columnar-aggregates/1':['count=5 sum=425 min=80 max=90 has_rows=1',[['count=5','count=0']],'count=0 sum=0 min=0 max=0 has_rows=0'],
  'columnar-aggregates/2':['retained 10:20 selected=0\nfresh 10:88 selected=1',[['live.score=88','live.score=100']],'retained 10:20 selected=0\nfresh 10:100 selected=0'],

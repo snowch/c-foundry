@@ -8,7 +8,7 @@ int main(void) {
         for(size_t lane=0;lane<lanes;++lane) {
             if(!(masks[base/4] & (1u<<lane))) continue;
             size_t index=base+lane;
-            printf("%zu:%d ",index,ids[index]);
+            printf("%s%zu:%d",count?" ":"",index,ids[index]);
             ++count;
         }
     }

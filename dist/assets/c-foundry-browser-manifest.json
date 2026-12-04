@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1524984,
-  "sha256": "79335ee6400cedc1b742f2236690f793c210d271ef712ced38176d73963ba822",
+  "bytes": 1524999,
+  "sha256": "2541dd4abb94932c24ba3e7e1d22f782caf5354f8cf0cba76d936342035a352c",
   "files": [
     {
       "path": "LICENSE",
@@ -1016,8 +1016,8 @@
     },
     {
       "path": "native/chapters/columnar-pipeline/README.md",
-      "bytes": 12930,
-      "sha256": "3c265b74cf5d52e7646980a171d539a93d06f73361b093a8b4514f4d72dfceef"
+      "bytes": 12943,
+      "sha256": "c015e8d6027860fbf7f412122b1e6a1ba7188a8267deb1883e372be8ada717d1"
     },
     {
       "path": "native/chapters/concurrent-storage/README.md",
@@ -1971,8 +1971,8 @@
     },
     {
       "path": "native/examples/columnar-pipeline-2.c",
-      "bytes": 484,
-      "sha256": "d6c633cca8122f02f16a1815e63d566e3d2c677a45541690963ae1e6204242ec"
+      "bytes": 498,
+      "sha256": "0c44f5cc04a58c1f9e4b464d0ca3d02de877941bd2e050b8d95742de21bcc55b"
     },
     {
       "path": "native/examples/columnar-pipeline-3.c",
@@ -4206,8 +4206,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 61236,
-      "sha256": "ebebfef7cf5886472b232bae973d016525f859eb778e43d7a6d23e2d2f61e994"
+      "bytes": 61235,
+      "sha256": "67d98205e11b8366afa4ca6cebdd9a9207bb850ee97db641ccda62f60cc78aff"
     },
     {
       "path": "native/examples/threads-1/README.md",

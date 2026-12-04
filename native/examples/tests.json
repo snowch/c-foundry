@@ -2166,7 +2166,7 @@
     {
       "name": "Gather stable row identities",
       "input": "",
-      "expected": "0:30 2:50 5:60 7:80 8:90 \ncount=5"
+      "expected": "0:30 2:50 5:60 7:80 8:90\ncount=5"
     }
   ],
   "columnar-pipeline-3": [
