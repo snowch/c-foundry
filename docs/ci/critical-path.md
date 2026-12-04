@@ -175,3 +175,43 @@ Pages artifact bytes, and end-to-end required-gate finish. The maximum
 of the three independent shards should replace the former serial
 package path when runner capacity permits. No post-change timing or
 percentage is claimed until those runs actually finish.
+
+## Superseded PR revision scheduling (local candidate)
+
+The full Pages gate remains mandatory on every exact integrated PR
+revision. A newly scheduled first-attempt pull-request run on the same
+ref may cancel running verification, intended to stop obsolete work when
+the PR is updated. The documented [github context][github-context] uses
+a string-valued attempt number starting at 1 and increasing on reruns;
+both the PR event and first-attempt conditions must match. This excludes
+retries from requesting running-job cancellation, as well as push-to-main
+and manual dispatch. GitHub [concurrency][github-concurrency] does not
+compare SHA ancestry or chronological newness; even a stale/reordered
+first-attempt event could cancel the current run. Separate PR merge refs
+do not share the main concurrency group. GitHub can still replace pending
+runs, including via a retry, under its concurrency policy. No check,
+artifact identity check, or publication dependency changes; the advisory
+workflow remains independent.
+
+[github-context]: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context
+[github-concurrency]: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+
+Operational guard: before requesting any retry, re-read the live PR
+head, current integrated base/merge identity and the run identity. Never
+retry an obsolete head/base, including a failed or cancelled old run.
+On a stale event or reordered cancellation, inspect the latest exact
+integrated head and its gates; if required verification is incomplete,
+only request an authorized run or retry for that exact current integration.
+No cancelled, skipped, stale, or advisory result is merge clearance.
+Do not treat this scheduling change as a latest-SHA guarantee.
+
+Observed 4 December 2026: #144 corrected run 47421956451 was pending
+with no jobs while obsolete run 47419122674 on the same ref continued
+guest execution after its static derived-artifact check had failed at
+20:29:56 UTC. This is wasted obsolete work, not a measured acceleration
+of successful current-head coverage. Do not deliberately trigger a
+redundant hosted run to test cancellation; observe a normal subsequent
+PR revision, verify cancellation/skips cannot satisfy the full required
+gate, and preserve main-only exact artifact publication. Local tests
+check the exact workflow expression and gate mapping; hosted behavior
+remains to be independently verified.
