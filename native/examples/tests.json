@@ -2348,6 +2348,216 @@
       ]
     }
   ],
+  "typed-transactions-1": [
+    {
+      "name": "Stage ordered typed operations",
+      "input": "",
+      "expected": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=88",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-1/main.c",
+        "typed-transactions-1/reference_table.c",
+        "typed-transactions-1/reference_query.c",
+        "typed-transactions-1/reference_persistence.c",
+        "typed-transactions-1/reference_pager.c",
+        "typed-transactions-1/reference_index.c",
+        "typed-transactions-1/reference_planner.c",
+        "typed-transactions-1/reference_recovery.c",
+        "typed-transactions-1/reference_app.c",
+        "typed-transactions-1/reference_column.c",
+        "typed-transactions-1/reference_analytics.c",
+        "typed-transactions-1/reference_operators.c",
+        "typed-transactions-1/reference_transaction.c"
+      ]
+    }
+  ],
+  "typed-transactions-2": [
+    {
+      "name": "Discard the entire failed candidate",
+      "input": "",
+      "expected": "duplicate=1 success=0 generation=0 score30=90 count=3 output=77",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-2/main.c",
+        "typed-transactions-2/reference_table.c",
+        "typed-transactions-2/reference_query.c",
+        "typed-transactions-2/reference_persistence.c",
+        "typed-transactions-2/reference_pager.c",
+        "typed-transactions-2/reference_index.c",
+        "typed-transactions-2/reference_planner.c",
+        "typed-transactions-2/reference_recovery.c",
+        "typed-transactions-2/reference_app.c",
+        "typed-transactions-2/reference_column.c",
+        "typed-transactions-2/reference_analytics.c",
+        "typed-transactions-2/reference_operators.c",
+        "typed-transactions-2/reference_transaction.c"
+      ]
+    }
+  ],
+  "typed-transactions-3": [
+    {
+      "name": "Query retained and fresh owned snapshots",
+      "input": "",
+      "expected": "generation=0 sum=170 sorted=10,30\ngeneration=1 sum=179 sorted=30,42",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-3/main.c",
+        "typed-transactions-3/reference_table.c",
+        "typed-transactions-3/reference_query.c",
+        "typed-transactions-3/reference_persistence.c",
+        "typed-transactions-3/reference_pager.c",
+        "typed-transactions-3/reference_index.c",
+        "typed-transactions-3/reference_planner.c",
+        "typed-transactions-3/reference_recovery.c",
+        "typed-transactions-3/reference_app.c",
+        "typed-transactions-3/reference_column.c",
+        "typed-transactions-3/reference_analytics.c",
+        "typed-transactions-3/reference_operators.c",
+        "typed-transactions-3/reference_transaction.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-1": [
+    {
+      "name": "Publish with one POSIX writer",
+      "input": "",
+      "expected": "ticket=1 success=1 old=0/170 fresh=1/179",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-1/main.c",
+        "bounded-coordinator-1/reference_table.c",
+        "bounded-coordinator-1/reference_query.c",
+        "bounded-coordinator-1/reference_persistence.c",
+        "bounded-coordinator-1/reference_pager.c",
+        "bounded-coordinator-1/reference_index.c",
+        "bounded-coordinator-1/reference_planner.c",
+        "bounded-coordinator-1/reference_recovery.c",
+        "bounded-coordinator-1/reference_app.c",
+        "bounded-coordinator-1/reference_column.c",
+        "bounded-coordinator-1/reference_analytics.c",
+        "bounded-coordinator-1/reference_operators.c",
+        "bounded-coordinator-1/reference_transaction.c",
+        "bounded-coordinator-1/reference_coordinator.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-2": [
+    {
+      "name": "Reserve request and response slots",
+      "input": "",
+      "expected": "admitted=4 full=1 final_generation=4",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-2/main.c",
+        "bounded-coordinator-2/reference_table.c",
+        "bounded-coordinator-2/reference_query.c",
+        "bounded-coordinator-2/reference_persistence.c",
+        "bounded-coordinator-2/reference_pager.c",
+        "bounded-coordinator-2/reference_index.c",
+        "bounded-coordinator-2/reference_planner.c",
+        "bounded-coordinator-2/reference_recovery.c",
+        "bounded-coordinator-2/reference_app.c",
+        "bounded-coordinator-2/reference_column.c",
+        "bounded-coordinator-2/reference_analytics.c",
+        "bounded-coordinator-2/reference_operators.c",
+        "bounded-coordinator-2/reference_transaction.c",
+        "bounded-coordinator-2/reference_coordinator.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-3": [
+    {
+      "name": "Collect unique tickets and close safely",
+      "input": "",
+      "expected": "admitted=2 exhausted=1 stale_rejected=1 generation=2",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-3/main.c",
+        "bounded-coordinator-3/reference_table.c",
+        "bounded-coordinator-3/reference_query.c",
+        "bounded-coordinator-3/reference_persistence.c",
+        "bounded-coordinator-3/reference_pager.c",
+        "bounded-coordinator-3/reference_index.c",
+        "bounded-coordinator-3/reference_planner.c",
+        "bounded-coordinator-3/reference_recovery.c",
+        "bounded-coordinator-3/reference_app.c",
+        "bounded-coordinator-3/reference_column.c",
+        "bounded-coordinator-3/reference_analytics.c",
+        "bounded-coordinator-3/reference_operators.c",
+        "bounded-coordinator-3/reference_transaction.c",
+        "bounded-coordinator-3/reference_coordinator.c"
+      ]
+    }
+  ],
+  "snapshot-workers-1": [
+    {
+      "name": "Split aligned column slices and reassemble",
+      "input": "",
+      "expected": "generation=0 cut=4 two_jobs=1 masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "snapshot-workers-1/main.c",
+        "snapshot-workers-1/reference_table.c",
+        "snapshot-workers-1/reference_query.c",
+        "snapshot-workers-1/reference_persistence.c",
+        "snapshot-workers-1/reference_pager.c",
+        "snapshot-workers-1/reference_index.c",
+        "snapshot-workers-1/reference_planner.c",
+        "snapshot-workers-1/reference_recovery.c",
+        "snapshot-workers-1/reference_app.c",
+        "snapshot-workers-1/reference_column.c",
+        "snapshot-workers-1/reference_analytics.c",
+        "snapshot-workers-1/reference_operators.c",
+        "snapshot-workers-1/reference_transaction.c",
+        "snapshot-workers-1/reference_coordinator.c"
+      ]
+    }
+  ],
+  "snapshot-workers-2": [
+    {
+      "name": "Verify ordinary fallback and joined results",
+      "input": "",
+      "expected": "rows=7 cut=0 two_jobs=0 selected=3 sum=260 oracle=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "snapshot-workers-2/main.c",
+        "snapshot-workers-2/reference_table.c",
+        "snapshot-workers-2/reference_query.c",
+        "snapshot-workers-2/reference_persistence.c",
+        "snapshot-workers-2/reference_pager.c",
+        "snapshot-workers-2/reference_index.c",
+        "snapshot-workers-2/reference_planner.c",
+        "snapshot-workers-2/reference_recovery.c",
+        "snapshot-workers-2/reference_app.c",
+        "snapshot-workers-2/reference_column.c",
+        "snapshot-workers-2/reference_analytics.c",
+        "snapshot-workers-2/reference_operators.c",
+        "snapshot-workers-2/reference_transaction.c",
+        "snapshot-workers-2/reference_coordinator.c"
+      ]
+    }
+  ],
   "snapshots-1": [
     {
       "name": "Snapshot reads",

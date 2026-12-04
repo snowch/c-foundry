@@ -27,7 +27,7 @@ build.mkdir(parents=True, exist_ok=True)
 
 probe_report = {}
 
-def compile_sources(label, sources, defines=(), probe=False, includes=()):
+def compile_sources(label, sources, defines=(), probe=False, includes=(), extra_flags=()):
     folder = build / label
     folder.mkdir(parents=True, exist_ok=True)
     binary = folder / ('program.exe' if os.name == 'nt' else 'program')
@@ -40,6 +40,7 @@ def compile_sources(label, sources, defines=(), probe=False, includes=()):
         flags += ['-D' + item for item in defines]
         if args.sanitize:
             flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+    flags += list(extra_flags)
     flags += [("/I" if msvc else "-I") + str(Path(include).resolve()) for include in includes]
     result = subprocess.run(compiler + flags + sources, cwd=folder, capture_output=True, text=True, timeout=120, check=False)
     if probe:
@@ -258,3 +259,23 @@ for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORC
     with tempfile.TemporaryDirectory(prefix='c foundry operators ') as work:
         assert 'PASS TinyDB checkpoint 11' in run(operators, cwd=work)
 print('PASS TinyDB eleven-module typed operators, auto and forced portable')
+
+# The portable transaction core is required on all existing C17 targets.
+transaction_sources = replay_sources + [tinydb / '.reference' / (name + '.c') for name in (
+    'app', 'column', 'analytics', 'operators', 'transaction'
+)]
+transaction = compile_sources('tinydb-twelve-module-transaction', transaction_sources + [
+    tinydb / 'transaction-tests.c'], includes=[tinydb])
+with tempfile.TemporaryDirectory(prefix='c foundry transaction ') as work:
+    assert 'PASS TinyDB checkpoint 12' in run(transaction, cwd=work)
+print('PASS TinyDB twelve-module portable transaction and snapshots')
+# Actual pthread service on supported native POSIX targets, not a fake
+# portable emulation. Non-POSIX retains the full portable core above.
+if not msvc and sys.platform in ('linux','darwin'):
+    coordinator = compile_sources('tinydb-thirteen-module-coordinator', transaction_sources + [
+        tinydb / 'coordinator-test-adapter.c', tinydb / 'coordinator-tests.c'],
+        includes=[tinydb / '.reference', tinydb], extra_flags=['-pthread'])
+    assert 'PASS TinyDB checkpoint 13' in run(coordinator)
+    print('PASS TinyDB thirteen-module POSIX coordinator and joined analytics')
+else:
+    print('POSIX coordinator unavailable on this portability target; portable transaction/analytics tested')

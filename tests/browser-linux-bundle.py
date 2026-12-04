@@ -42,6 +42,7 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
     assert 'c-foundry/tools/check_tinydb_column.py' in names
     assert 'c-foundry/tools/check_tinydb_analytics.py' in names
     assert 'c-foundry/tools/check_tinydb_operators.py' in names
+    assert 'c-foundry/tools/check_tinydb_f3.py' in names
     assert 'c-foundry/tools/bench_tinydb_operators.py' in names
 source_index=json.loads((root/'dist/assets/browser-linux-sources.json').read_text())
 assert source_index['format']==1

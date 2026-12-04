@@ -2508,10 +2508,104 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "typed-transactions",
+      "title": "Typed staged transactions",
+      "part": 10,
+      "number": 64,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Stage ordered typed operations",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Discard the entire failed candidate",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Query retained and fresh owned snapshots",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your actual TinyDB at checkpoint 12.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "linux",
+        "reason": "Run the explicitly reference-linked comparison in Browser Linux; edit and test your own cumulative project separately."
+      },
+      "workspace": "native/chapters/typed-transactions",
+      "command": "make chapter CHAPTER=typed-transactions",
+      "status": "ready"
+    },
+    {
+      "id": "bounded-coordinator",
+      "title": "Bounded copied request coordinator",
+      "part": 10,
+      "number": 65,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Publish with one POSIX writer",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Reserve request and response slots",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Collect unique tickets and close safely",
+          "status": "ready"
+        }
+      ],
+      "project": "Build your actual POSIX owner at checkpoint 13.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "linux",
+        "reason": "Run the explicitly reference-linked comparison in Browser Linux; edit and test your own cumulative project separately."
+      },
+      "workspace": "native/chapters/bounded-coordinator",
+      "command": "make chapter CHAPTER=bounded-coordinator",
+      "status": "ready"
+    },
+    {
+      "id": "snapshot-workers",
+      "title": "Joined analytics on immutable snapshots",
+      "part": 10,
+      "number": 66,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Split aligned column slices and reassemble",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Verify ordinary fallback and joined results",
+          "status": "ready"
+        }
+      ],
+      "project": "Finish actual joined analytics at checkpoint 13.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "linux",
+        "reason": "Run the explicitly reference-linked comparison in Browser Linux; edit and test your own cumulative project separately."
+      },
+      "workspace": "native/chapters/snapshot-workers",
+      "command": "make chapter CHAPTER=snapshot-workers",
+      "status": "ready"
+    },
+    {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 64,
+      "number": 67,
       "topics": [
         {
           "id": "1",
@@ -2544,7 +2638,7 @@ window.COURSE = {
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 65,
+      "number": 68,
       "topics": [
         {
           "id": "1",
@@ -2577,7 +2671,7 @@ window.COURSE = {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 66,
+      "number": 69,
       "topics": [
         {
           "id": "1",

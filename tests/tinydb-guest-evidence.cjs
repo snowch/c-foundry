@@ -18,6 +18,8 @@ const restoredModules = [
  ['tinydb-column', 'column.c', 'column verification edit'],
  ['tinydb-analytics', 'analytics.c', 'analytics verification edit'],
  ['tinydb-operators', 'operators.c', 'operators verification edit'],
+ ['tinydb-transaction', 'transaction.c', 'transaction verification edit'],
+ ['tinydb-coordinator', 'coordinator.c', 'coordinator verification edit'],
 ];
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
@@ -238,8 +240,60 @@ async function verifyCheckpoint11(send,frame,report,file='test-results/tinydb-ch
    240000,{project:'tinydb-operators',phase:'edited',compiler:cc},file,assertOperatorsJourney);
  }
 }
+const transactionOutput=[
+ 'transaction snapshots: generation0 ids=30,10,50 sum=170; generation1 ids=30,50,42 sum=179',
+ 'transaction rejection: late duplicate/missing/invalid, empty/oversize and saturated generation preserve state',
+ 'PASS TinyDB checkpoint 12: staged typed transaction, generation, copied snapshots and prior queries'
+];
+const coordinatorOutput=[
+ 'coordinator FIFO: tickets=1,2,3,4 outcomes=OK,DUPLICATE,OK,NOT_FOUND generations=1,1,2,2',
+ 'coordinator snapshots: old generation=0 sum=170; fresh generation=2 ids=30,50,42 sum=180',
+ 'coordinator reply ownership: exactly one collector; reuse ticket=2; stale and exhausted rejected',
+ 'coordinator capacity: completed uncollected replies reserve slots; invalid operation receives DB_INVALID',
+ 'parallel analytics: cut=4 masks=5,10,1 count=5 sum=425 min=80 max=90 generation=7',
+ 'parallel oracle: all counts 0..16, both modes, empty shards and checked create/analytics failures',
+ 'coordinator failures: allocation/init/create/lock cleanup and retry verified',
+ 'PASS TinyDB checkpoint 13: bounded copied queue, single writer, coherent snapshots and joined analytics'
+];
+function assertTransactionJourney(lines){
+ assert.deepEqual(lines.filter(line=>/^(transaction snapshots:|transaction rejection:|PASS TinyDB checkpoint 12)/.test(line)),transactionOutput,'Exact transaction and copied snapshot outcomes');
+}
+function assertCoordinatorJourney(lines){
+ assert.deepEqual(lines.filter(line=>/^(coordinator FIFO:|coordinator snapshots:|coordinator reply ownership:|coordinator capacity:|parallel analytics:|parallel oracle:|coordinator failures:|PASS TinyDB checkpoint 13)/.test(line)),coordinatorOutput,'Exact owner, response identity and joined analytics outcomes');
+}
+function assertTransactionStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_versioned_init(&initial,&state)==DB_OK')),'Transaction starter must fail intended initialization contract');
+}
+function assertCoordinatorStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_coordinator_create(&app,UINTMAX_MAX,&service).code==COORD_OK')),'Coordinator starter must fail intended owner creation contract');
+}
+async function verifyF3Checkpoint(send,frame,report,number,module,assertStarter,assertJourney,file){
+ const project='tinydb-'+module,label='checkpoint'+number;
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,label+'_starter_'+cc,
+   `(make project PROJECT=${project} CC=${cc} >/tmp/tinydb${number}-starter.log 2>&1; result=$?; cat /tmp/tinydb${number}-starter.log; test "$result" -ne 0)`,
+   240000,{project,phase:'starter',compiler:cc},file,assertStarter);
+  await runTinydbStage(send,frame,report,label+'_reference_'+cc,
+   `make project PROJECT=${project} REFERENCE=1 CC=${cc}`,
+   240000,{project,phase:'reference',compiler:cc},file,assertJourney);
+ }
+ await runTinydbStage(send,frame,report,label+'_edit_source',
+  `cp native/projects/tinydb/.reference/${module}.c native/projects/tinydb/${module}.c && printf '\\n/* ${module} verification edit */\\n' >> native/projects/tinydb/${module}.c`,
+  30000,{project,phase:'edit-source'},file);
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,label+'_edited_'+cc,
+   `make project PROJECT=${project} CC=${cc}`,
+   240000,{project,phase:'edited',compiler:cc},file,assertJourney);
+ }
+}
+async function verifyCheckpoint12(send,frame,report,file='test-results/tinydb-checkpoint12-framed-guest.json'){
+ return verifyF3Checkpoint(send,frame,report,12,'transaction',assertTransactionStarter,assertTransactionJourney,file);
+}
+async function verifyCheckpoint13(send,frame,report,file='test-results/tinydb-checkpoint13-framed-guest.json'){
+ return verifyF3Checkpoint(send,frame,report,13,'coordinator',assertCoordinatorStarter,assertCoordinatorJourney,file);
+}
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
- // Preserve existing per-stage bounds and the full eleven-module sequence.
+ // Preserve existing per-stage bounds and the full thirteen-module sequence.
  for (const [project, source, edit] of restoredModules) {
   const reference=source==='column.c'?'column-portable.c':source;
   const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
@@ -248,8 +302,8 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:undefined);
+  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:project==='tinydb-transaction'?assertTransactionJourney:project==='tinydb-coordinator'?assertCoordinatorJourney:undefined);
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter,assertTransactionJourney,assertTransactionStarter,assertCoordinatorJourney,assertCoordinatorStarter};
