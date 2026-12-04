@@ -1,0 +1,1165 @@
+{
+  "issue": 13,
+  "baseline": "d0c439b72374bb819e10d0182fafe821d687473a",
+  "scope": "Two new standalone Part 4 graded transfer routes and their actual overview/workshop navigation; predecessor readings/workshop plans preserved.",
+  "items": [
+    {
+      "chapter": "trees-heaps",
+      "route": "#/chapter/trees-heaps/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousA task scheduler"
+      ],
+      "replacement": [
+        "PreviousChoose the next active task"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/chapter/trees-heaps",
+      "source": "dist/part4.js",
+      "field": "practiceIntro",
+      "original": [],
+      "replacement": [
+        "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop.",
+        "Output checks and your explicit practice mark remain separate."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.title",
+      "original": [],
+      "replacement": [
+        "Choose the next active task"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.time",
+      "original": [],
+      "replacement": [
+        "20 min"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tag",
+      "original": [],
+      "replacement": [
+        "Independent tree/graph transfer"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.concept",
+      "original": [],
+      "replacement": [
+        "Select one pending task with a stable priority rule from a copied bounded record set."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.body",
+      "original": [],
+      "replacement": [
+        "Review trees and heaps and priority selection with admission order and the task scheduler.",
+        "This independent scalar task can help check a priority queue; it does not require implementing another heap."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.detail",
+      "original": [],
+      "replacement": [
+        "The caller supplies zero to six immutable Task records with distinct positive IDs and unique admission sequences from 0 through 100.",
+        "Input numbers fit int; active is 0 or 1.",
+        "Smaller numeric priority comes first, then smaller (older) sequence, never physical array order.",
+        "Output is a separate caller-owned Task disjoint from the input.",
+        "Copy the entire selected active record only on success; if none are active, return false and preserve the output sentinel.",
+        "Do not remove or change input records.",
+        "Compare priorities relationally, not by subtraction."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.task",
+      "original": [],
+      "replacement": [
+        "Predict the unfamiliar fixture above before checking the answer.",
+        "Complete only choose_task.",
+        "Input is count, then count rows of id priority sequence active.",
+        "Run the sample, try cancelling the selected task and an all-cancelled set, then choose Check output.",
+        "The starter compiles but deliberately fails successful selections.",
+        "Compare the optional reference after attempting the TODO."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.hint",
+      "original": [],
+      "replacement": [
+        "Keep the index of the best active candidate seen so far, with a separate no-candidate state. A smaller priority wins; for equal priority compare the unique sequence. Copy once, after the scan."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.code.line13",
+      "original": [],
+      "replacement": [
+        "TODO: select among active tasks; copy only the winning record."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.code.output.line41",
+      "original": [],
+      "replacement": [
+        "found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.solution.output.line48",
+      "original": [],
+      "replacement": [
+        "found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.input",
+      "original": [],
+      "replacement": [
+        "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.0.name",
+      "original": [],
+      "replacement": [
+        "Cancelled higher-priority record"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.0.input",
+      "original": [],
+      "replacement": [
+        "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.0.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.1.name",
+      "original": [],
+      "replacement": [
+        "After cancelling the selected task"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.1.input",
+      "original": [],
+      "replacement": [
+        "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 0"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.1.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=10 priority=2 sequence=0 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.2.name",
+      "original": [],
+      "replacement": [
+        "Equal priority, reversed physical order"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.2.input",
+      "original": [],
+      "replacement": [
+        "3 61 3 9 1 42 3 2 1 17 3 6 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.2.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=42 priority=3 sequence=2 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.3.name",
+      "original": [],
+      "replacement": [
+        "Negative and positive priorities"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.3.input",
+      "original": [],
+      "replacement": [
+        "4 5 30000 2 1 6 -30000 3 1 7 -30000 1 0 8 0 0 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.3.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=6 priority=-30000 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.4.name",
+      "original": [],
+      "replacement": [
+        "Singleton active"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.4.input",
+      "original": [],
+      "replacement": [
+        "1 77 -5 100 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.4.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=77 priority=-5 sequence=100 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.5.name",
+      "original": [],
+      "replacement": [
+        "All cancelled"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.5.input",
+      "original": [],
+      "replacement": [
+        "3 11 -2 0 0 12 0 1 0 13 3 2 0"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.5.expected",
+      "original": [],
+      "replacement": [
+        "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.6.name",
+      "original": [],
+      "replacement": [
+        "Empty copied set"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.6.input",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.6.expected",
+      "original": [],
+      "replacement": [
+        "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.7.name",
+      "original": [],
+      "replacement": [
+        "Six rows with sequence tie-break"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.7.input",
+      "original": [],
+      "replacement": [
+        "6 51 0 9 1 52 -1 8 1 53 -1 4 1 54 -2 0 0 55 -1 1 1 56 1 3 1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.tests.7.expected",
+      "original": [],
+      "replacement": [
+        "found=1 id=55 priority=-1 sequence=1 active=1 input_unchanged=1 rejected_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.assessment",
+      "original": [],
+      "replacement": [
+        "Literal checks compare the full copied record, unchanged input and rejected output.",
+        "Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft.",
+        "This scalar selection checks the declared ordering, not use of a heap, thread synchronization, fairness or memory safety."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.code.line1",
+      "original": [],
+      "replacement": [
+        "Smaller priority, then oldest sequence."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.code.line2",
+      "original": [],
+      "replacement": [
+        "Choose only an active record."
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.html",
+      "original": [],
+      "replacement": [
+        "ID  priority  sequence  active",
+        "71      1         8       yes",
+        "22      0         1       no",
+        "43      1         2       yes",
+        "94      2         0       yes"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.question",
+      "original": [],
+      "replacement": [
+        "Which record should be copied and why?"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.choices.0",
+      "original": [],
+      "replacement": [
+        "ID 22, because priority 0 is smallest"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.choices.1",
+      "original": [],
+      "replacement": [
+        "ID 71, because it appears before ID 43"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.choices.2",
+      "original": [],
+      "replacement": [
+        "ID 43, because active priority 1 ties and sequence 2 is older"
+      ]
+    },
+    {
+      "chapter": "trees-heaps",
+      "route": "#/lesson/task-choice",
+      "source": "dist/lessons.js",
+      "field": "task-choice.example.why",
+      "original": [],
+      "replacement": [
+        "Ignore cancelled ID 22.",
+        "IDs 71 and 43 tie on the smallest active priority; sequence 2 precedes sequence 8 even though ID 43 appears later.",
+        "Copy the entire winning record without changing the set."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/chapter/graphs/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "PreviousRoute finding with a priority queue"
+      ],
+      "replacement": [
+        "PreviousPublish a canonical prerequisite order"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/chapter/graphs",
+      "source": "dist/part4.js",
+      "field": "practiceIntro",
+      "original": [],
+      "replacement": [
+        "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop.",
+        "Output checks and your explicit practice mark remain separate."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.title",
+      "original": [],
+      "replacement": [
+        "Publish a canonical prerequisite order"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.time",
+      "original": [],
+      "replacement": [
+        "25 min"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tag",
+      "original": [],
+      "replacement": [
+        "Independent tree/graph transfer"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.concept",
+      "original": [],
+      "replacement": [
+        "Produce the smallest-ready-first topological order for a bounded directed graph, or reject a cycle without partial publication."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.body",
+      "original": [],
+      "replacement": [
+        "Review graph representations, topological ordering and the distinction between a directed cycle and a traversed component.",
+        "This task checks prerequisite readiness, not another shortest-path example."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.detail",
+      "original": [],
+      "replacement": [
+        "The caller provides a validated adjacency matrix for zero to six vertices numbered 0 through n−1, with unique directed edges u→v (self-edges are allowed and are cycles).",
+        "Input integers fit int.",
+        "The output array of six unsigned slots is disjoint from the graph.",
+        "Emit the smallest numbered not-yet-emitted vertex with indegree zero; removing an emitted vertex removes its outgoing edges from the remaining indegrees.",
+        "If all vertices emit, copy the whole order into the first n output slots; preserve unused slots.",
+        "The empty graph is valid and changes no slots.",
+        "If no vertex is ready before n emissions, reject and leave every output slot unchanged.",
+        "Do not alter the input graph."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.task",
+      "original": [],
+      "replacement": [
+        "Predict the unfamiliar ready set above.",
+        "Complete only ready_order.",
+        "Input is vertex count, edge count, then directed u v pairs in physical input order.",
+        "Run the sample, try a reversed chain, a disconnected graph and a cycle with some initially ready vertices.",
+        "Choose Check output; the compiled starter deliberately fails acyclic cases.",
+        "Compare the optional reference after an attempt."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.hint",
+      "original": [],
+      "replacement": [
+        "Count incoming edges, keep an emitted flag and a local temporary order. At each step scan vertices from zero for the first not-yet-emitted zero indegree. If none exists, return false before publishing any output. Otherwise emit and decrement outgoing neighbors, then copy only the complete order."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.line11",
+      "original": [],
+      "replacement": [
+        "TODO: compute indegrees, choose the smallest ready vertex, and"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.line12",
+      "original": [],
+      "replacement": [
+        "publish the temporary complete order only when all vertices emit."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.line16",
+      "original": [],
+      "replacement": [
+        "Check the full permutation and edge order, independent of ready selection."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.line48",
+      "original": [],
+      "replacement": [
+        "The unused output suffix on success, or every slot on failure,"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.line49",
+      "original": [],
+      "replacement": [
+        "must retain the sentinel."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.output.line55",
+      "original": [],
+      "replacement": [
+        "ok=%d order="
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.output.line56",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.output.line58",
+      "original": [],
+      "replacement": [
+        "%s%u"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.code.output.line59",
+      "original": [],
+      "replacement": [
+        " order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.line30",
+      "original": [],
+      "replacement": [
+        "Check the full permutation and edge order, independent of ready selection."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.line62",
+      "original": [],
+      "replacement": [
+        "The unused output suffix on success, or every slot on failure,"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.line63",
+      "original": [],
+      "replacement": [
+        "must retain the sentinel."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.output.line69",
+      "original": [],
+      "replacement": [
+        "ok=%d order="
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.output.line70",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.output.line72",
+      "original": [],
+      "replacement": [
+        "%s%u"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.solution.output.line73",
+      "original": [],
+      "replacement": [
+        " order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.input",
+      "original": [],
+      "replacement": [
+        "5 3 0 2 1 2 1 3"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.0.name",
+      "original": [],
+      "replacement": [
+        "Canonical ready tie and isolated vertex"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.0.input",
+      "original": [],
+      "replacement": [
+        "5 3 0 2 1 2 1 3"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.0.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.1.name",
+      "original": [],
+      "replacement": [
+        "Reverse prerequisite chain"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.1.input",
+      "original": [],
+      "replacement": [
+        "3 2 2 1 1 0"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.1.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=2,1,0 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.2.name",
+      "original": [],
+      "replacement": [
+        "Disconnected graph with new smaller ready vertex"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.2.input",
+      "original": [],
+      "replacement": [
+        "6 3 4 1 2 3 0 5"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.2.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=0,2,3,4,1,5 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.3.name",
+      "original": [],
+      "replacement": [
+        "All vertices initially ready"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.3.input",
+      "original": [],
+      "replacement": [
+        "4 0"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.3.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=0,1,2,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.4.name",
+      "original": [],
+      "replacement": [
+        "Empty DAG"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.4.input",
+      "original": [],
+      "replacement": [
+        "0 0"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.4.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=- order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.5.name",
+      "original": [],
+      "replacement": [
+        "Self-cycle"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.5.input",
+      "original": [],
+      "replacement": [
+        "1 1 0 0"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.5.expected",
+      "original": [],
+      "replacement": [
+        "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.6.name",
+      "original": [],
+      "replacement": [
+        "Cycle after partial ready prefix"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.6.input",
+      "original": [],
+      "replacement": [
+        "4 3 0 1 1 2 2 1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.6.expected",
+      "original": [],
+      "replacement": [
+        "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.7.name",
+      "original": [],
+      "replacement": [
+        "Six vertices, multiple incoming edges"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.7.input",
+      "original": [],
+      "replacement": [
+        "6 5 5 0 4 0 2 3 0 3 1 3"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.tests.7.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 order=1,2,4,5,0,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.assessment",
+      "original": [],
+      "replacement": [
+        "The fixture compares literal canonical orders, independently verifies a permutation and every directed edge, and checks untouched output guards/input.",
+        "Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft.",
+        "Finite bounded cases are not a proof of every graph algorithm or memory safety."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.code.line1",
+      "original": [],
+      "replacement": [
+        "Initially ready: vertices with no incoming edges."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.code.line2",
+      "original": [],
+      "replacement": [
+        "Choose the smallest ready vertex each time."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.html",
+      "original": [],
+      "replacement": [
+        "Vertices: 0, 1, 2, 3",
+        "Edges: 2 → 0, 1 → 0",
+        "Vertex 3 has no edges."
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.question",
+      "original": [],
+      "replacement": [
+        "Which complete canonical order should be published?"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.choices.0",
+      "original": [],
+      "replacement": [
+        "1,2,0,3"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.choices.1",
+      "original": [],
+      "replacement": [
+        "1,2,3,0"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.choices.2",
+      "original": [],
+      "replacement": [
+        "0,1,2,3"
+      ]
+    },
+    {
+      "chapter": "graphs",
+      "route": "#/lesson/ready-order",
+      "source": "dist/lessons.js",
+      "field": "ready-order.example.why",
+      "original": [],
+      "replacement": [
+        "Initially ready are 1, 2 and 3.",
+        "Emit 1 then 2; both prerequisites of 0 are now emitted.",
+        "Vertex 0 becomes ready and is smaller than 3, so choose 0 before 3.",
+        "An isolated vertex still belongs to the order."
+      ]
+    }
+  ]
+}

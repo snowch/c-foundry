@@ -791,6 +791,8 @@ if (mode === '--diff') {
   assert.equal(e22Rows.size,e22.items.length);
   const g4a=JSON.parse(fs.readFileSync('docs/course-audit/g4a-transfer-delta.json','utf8'));
   assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
+  const g4b=JSON.parse(fs.readFileSync('docs/course-audit/g4b-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4b.items.map(r=>[keyOf(r),r])).size,g4b.items.length);
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -834,6 +836,9 @@ if (mode === '--diff') {
     const transfer=g4a.items.filter(r=>r.chapter===chapterId);
     for(const r of transfer){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     if((mode==='--g4a-baseline'||mode==='--baseline')&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),chapter,transfer,chapterId);
+    const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);
+    for(const r of treeGraph){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    if((mode==='--g4b-baseline'||mode==='--baseline')&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),chapter,treeGraph,chapterId);
 
 
     if(mode==='--reorder-baseline'||mode==='--baseline'){

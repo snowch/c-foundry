@@ -1642,6 +1642,8 @@ window.PART_FOUR = {
         }
       }
     },
+    "practice": "task-choice",
+    "practiceIntro": "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.",
     "practicePlan": {
       "goal": "Verify AVL invariants and priority selection with a stable tie-break.",
       "tasks": [
@@ -2193,6 +2195,8 @@ window.PART_FOUR = {
         }
       }
     },
+    "practice": "ready-order",
+    "practiceIntro": "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.",
     "practicePlan": {
       "goal": "Verify route finding with an independent bounded reference.",
       "tasks": [

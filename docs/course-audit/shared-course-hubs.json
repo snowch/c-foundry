@@ -4895,8 +4895,8 @@
       "field": "part/section[1]/section[4]/p[3]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/chapter/trees-heaps/practice",
-      "replacement": "#/chapter/trees-heaps/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/task-choice",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -4913,8 +4913,8 @@
       "field": "part/section[1]/section[4]/p[3]/a[1]/#text[0]",
       "kind": "interface",
       "original": "Schedule tasks with a priority queue and investigate tree balance",
-      "replacement": "Schedule tasks with a priority queue and investigate tree balance",
-      "disposition": "retain",
+      "replacement": "Choose the next active task",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -5066,8 +5066,8 @@
       "field": "part/section[1]/section[5]/p[3]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/chapter/graphs/practice",
-      "replacement": "#/chapter/graphs/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/ready-order",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -5084,8 +5084,8 @@
       "field": "part/section[1]/section[5]/p[3]/a[1]/#text[0]",
       "kind": "interface",
       "original": "Find routes in a graph and explain the cost of its representation",
-      "replacement": "Find routes in a graph and explain the cost of its representation",
-      "disposition": "retain",
+      "replacement": "Publish a canonical prerequisite order",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -22126,6 +22126,78 @@
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[4]/p[3]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[4]/p[3]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/trees-heaps/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[4]/p[3]/a[3]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[4]/p[3]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Schedule tasks with a priority queue and investigate tree balance",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[5]/p[3]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[5]/p[3]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/graphs/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[5]/p[3]/a[3]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/4",
+      "field": "part/section[1]/section[5]/p[3]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Find routes in a graph and explain the cost of its representation",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
       "route": "#/part/5",
       "field": "part/section[0]/p[6]/a[0]@href",
       "kind": "label/link/state",
@@ -24714,6 +24786,24 @@
       "kind": "status",
       "original": null,
       "replacement": "Find a key past a tombstone · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/4",
+      "field": "practice/task-choice/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Choose the next active task · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/4",
+      "field": "practice/ready-order/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Publish a canonical prerequisite order · ✓ Practice marked complete",
       "disposition": "add",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },

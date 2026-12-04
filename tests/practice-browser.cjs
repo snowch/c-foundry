@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{fs.mkdirSync('test-results',{recursive:true});const{server,url}=await start({root:process.env.PRACTICE_SITE||'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});try{
- await require('./collection-transfer-browser.cjs').checkCollectionTransfer(browser,url);
+ await require('./collection-transfer-browser.cjs').checkCollectionTransfer(browser,url); await require('./tree-graph-transfer-browser.cjs').checkTreeGraphTransfer(browser,url);
  const context=await browser.newContext({viewport:{width:390,height:920},hasTouch:true}),page=await context.newPage(),errors=[];let workers=0;page.on('pageerror',e=>errors.push(e.message));page.on('worker',()=>workers++);
  await page.goto(url+'#/chapter/first-program/6');await page.locator('[data-lesson-complete]').waitFor();await page.locator('#editor').fill('// my reading draft');
  assert.equal(await page.locator('#preview-content .chapter-practice').count(),0);

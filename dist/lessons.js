@@ -1088,6 +1088,150 @@ window.LESSONS = [
         "expected": "found=0 index=99 probes=1 table_unchanged=1"
       }
     ]
+  },
+  {
+    "id": "task-choice",
+    "section": 3,
+    "title": "Choose the next active task",
+    "time": "20 min",
+    "tag": "Independent tree/graph transfer",
+    "concept": "Select one pending task with a stable priority rule from a copied bounded record set.",
+    "body": "Review <a href=\"#/chapter/trees-heaps\">trees and heaps</a> and <a href=\"#/chapter/trees-heaps/5\">priority selection with admission order</a> and the <a href=\"#/chapter/trees-heaps/6\">task scheduler</a>. This independent scalar task can help check a priority queue; it does not require implementing another heap.",
+    "detail": "The caller supplies zero to six immutable Task records with distinct positive IDs and unique admission sequences from 0 through 100. Input numbers fit int; active is 0 or 1. Smaller numeric priority comes first, then smaller (older) sequence, never physical array order. Output is a separate caller-owned Task disjoint from the input. Copy the entire selected active record only on success; if none are active, return false and preserve the output sentinel. Do not remove or change input records. Compare priorities relationally, not by subtraction.",
+    "task": "Predict the unfamiliar fixture above before checking the answer. Complete only choose_task. Input is count, then count rows of id priority sequence active. Run the sample, try cancelling the selected task and an all-cancelled set, then choose Check output. The starter compiles but deliberately fails successful selections. Compare the optional reference after attempting the TODO.",
+    "hint": "Keep the index of the best active candidate seen so far, with a separate no-candidate state. A smaller priority wins; for equal priority compare the unique sequence. Copy once, after the scan.",
+    "assessment": "Literal checks compare the full copied record, unchanged input and rejected output. Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft. This scalar selection checks the declared ordering, not use of a heap, thread synchronization, fairness or memory safety.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Smaller priority, then oldest sequence.\n// Choose only an active record.",
+      "html": "<pre>ID  priority  sequence  active\n71      1         8       yes\n22      0         1       no\n43      1         2       yes\n94      2         0       yes</pre>",
+      "question": "Which record should be copied and why?",
+      "choices": [
+        "ID 22, because priority 0 is smallest",
+        "ID 71, because it appears before ID 43",
+        "ID 43, because active priority 1 ties and sequence 2 is older"
+      ],
+      "answer": 2,
+      "why": "Ignore cancelled ID 22. IDs 71 and 43 tie on the smallest active priority; sequence 2 precedes sequence 8 even though ID 43 appears later. Copy the entire winning record without changing the set."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_TASKS = 6 };\ntypedef struct {\n    int id, priority;\n    unsigned sequence;\n    bool active;\n} Task;\n\nbool choose_task(const Task tasks[], unsigned count, Task *out) {\n    (void)tasks; (void)count; (void)out;\n    // TODO: select among active tasks; copy only the winning record.\n    return false;\n}\n\nstatic bool same(Task a, Task b) {\n    return a.id == b.id && a.priority == b.priority &&\n           a.sequence == b.sequence && a.active == b.active;\n}\n\nint main(void) {\n    int n;\n    Task tasks[MAX_TASKS] = {0}, saved[MAX_TASKS] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > MAX_TASKS) return 1;\n    for (int i = 0; i < n; ++i) {\n        int id, priority, sequence, active;\n        if (scanf(\"%d %d %d %d\", &id, &priority, &sequence, &active) != 4 ||\n            id <= 0 || sequence < 0 || sequence > 100 ||\n            (active != 0 && active != 1)) return 1;\n        for (int j = 0; j < i; ++j)\n            if (tasks[j].id == id || tasks[j].sequence == (unsigned)sequence) return 1;\n        tasks[i] = (Task){id, priority, (unsigned)sequence, active != 0};\n        saved[i] = tasks[i];\n    }\n    Task out = {-999, 999, 101, false}, sentinel = out;\n    bool found = choose_task(tasks, (unsigned)n, &out);\n    bool unchanged = true;\n    for (int i = 0; i < n; ++i)\n        if (!same(tasks[i], saved[i])) unchanged = false;\n    printf(\"found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n\",\n           found, out.id, out.priority, out.sequence, out.active, unchanged,\n           found || same(out, sentinel));\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_TASKS = 6 };\ntypedef struct {\n    int id, priority;\n    unsigned sequence;\n    bool active;\n} Task;\n\nbool choose_task(const Task tasks[], unsigned count, Task *out) {\n    unsigned best = count;\n    for (unsigned i = 0; i < count; ++i) {\n        if (!tasks[i].active) continue;\n        if (best == count || tasks[i].priority < tasks[best].priority ||\n            (tasks[i].priority == tasks[best].priority &&\n             tasks[i].sequence < tasks[best].sequence)) best = i;\n    }\n    if (best == count) return false;\n    *out = tasks[best];\n    return true;\n}\n\nstatic bool same(Task a, Task b) {\n    return a.id == b.id && a.priority == b.priority &&\n           a.sequence == b.sequence && a.active == b.active;\n}\n\nint main(void) {\n    int n;\n    Task tasks[MAX_TASKS] = {0}, saved[MAX_TASKS] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > MAX_TASKS) return 1;\n    for (int i = 0; i < n; ++i) {\n        int id, priority, sequence, active;\n        if (scanf(\"%d %d %d %d\", &id, &priority, &sequence, &active) != 4 ||\n            id <= 0 || sequence < 0 || sequence > 100 ||\n            (active != 0 && active != 1)) return 1;\n        for (int j = 0; j < i; ++j)\n            if (tasks[j].id == id || tasks[j].sequence == (unsigned)sequence) return 1;\n        tasks[i] = (Task){id, priority, (unsigned)sequence, active != 0};\n        saved[i] = tasks[i];\n    }\n    Task out = {-999, 999, 101, false}, sentinel = out;\n    bool found = choose_task(tasks, (unsigned)n, &out);\n    bool unchanged = true;\n    for (int i = 0; i < n; ++i)\n        if (!same(tasks[i], saved[i])) unchanged = false;\n    printf(\"found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n\",\n           found, out.id, out.priority, out.sequence, out.active, unchanged,\n           found || same(out, sentinel));\n    return 0;\n}\n",
+    "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1",
+    "tests": [
+      {
+        "name": "Cancelled higher-priority record",
+        "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1",
+        "expected": "found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "After cancelling the selected task",
+        "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 0",
+        "expected": "found=1 id=10 priority=2 sequence=0 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Equal priority, reversed physical order",
+        "input": "3 61 3 9 1 42 3 2 1 17 3 6 1",
+        "expected": "found=1 id=42 priority=3 sequence=2 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Negative and positive priorities",
+        "input": "4 5 30000 2 1 6 -30000 3 1 7 -30000 1 0 8 0 0 1",
+        "expected": "found=1 id=6 priority=-30000 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Singleton active",
+        "input": "1 77 -5 100 1",
+        "expected": "found=1 id=77 priority=-5 sequence=100 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "All cancelled",
+        "input": "3 11 -2 0 0 12 0 1 0 13 3 2 0",
+        "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Empty copied set",
+        "input": "0",
+        "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Six rows with sequence tie-break",
+        "input": "6 51 0 9 1 52 -1 8 1 53 -1 4 1 54 -2 0 0 55 -1 1 1 56 1 3 1",
+        "expected": "found=1 id=55 priority=-1 sequence=1 active=1 input_unchanged=1 rejected_unchanged=1"
+      }
+    ]
+  },
+  {
+    "id": "ready-order",
+    "section": 3,
+    "title": "Publish a canonical prerequisite order",
+    "time": "25 min",
+    "tag": "Independent tree/graph transfer",
+    "concept": "Produce the smallest-ready-first topological order for a bounded directed graph, or reject a cycle without partial publication.",
+    "body": "Review <a href=\"#/chapter/graphs/1\">graph representations</a>, <a href=\"#/chapter/graphs/4\">topological ordering</a> and the distinction between a directed cycle and a traversed component. This task checks prerequisite readiness, not another shortest-path example.",
+    "detail": "The caller provides a validated adjacency matrix for zero to six vertices numbered 0 through n−1, with unique directed edges u→v (self-edges are allowed and are cycles). Input integers fit int. The output array of six unsigned slots is disjoint from the graph. Emit the smallest numbered not-yet-emitted vertex with indegree zero; removing an emitted vertex removes its outgoing edges from the remaining indegrees. If all vertices emit, copy the whole order into the first n output slots; preserve unused slots. The empty graph is valid and changes no slots. If no vertex is ready before n emissions, reject and leave every output slot unchanged. Do not alter the input graph.",
+    "task": "Predict the unfamiliar ready set above. Complete only ready_order. Input is vertex count, edge count, then directed u v pairs in physical input order. Run the sample, try a reversed chain, a disconnected graph and a cycle with some initially ready vertices. Choose Check output; the compiled starter deliberately fails acyclic cases. Compare the optional reference after an attempt.",
+    "hint": "Count incoming edges, keep an emitted flag and a local temporary order. At each step scan vertices from zero for the first not-yet-emitted zero indegree. If none exists, return false before publishing any output. Otherwise emit and decrement outgoing neighbors, then copy only the complete order.",
+    "assessment": "The fixture compares literal canonical orders, independently verifies a permutation and every directed edge, and checks untouched output guards/input. Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft. Finite bounded cases are not a proof of every graph algorithm or memory safety.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Initially ready: vertices with no incoming edges.\n// Choose the smallest ready vertex each time.",
+      "html": "<pre>Vertices: 0, 1, 2, 3\nEdges: 2 → 0, 1 → 0\nVertex 3 has no edges.</pre>",
+      "question": "Which complete canonical order should be published?",
+      "choices": [
+        "1,2,0,3",
+        "1,2,3,0",
+        "0,1,2,3"
+      ],
+      "answer": 0,
+      "why": "Initially ready are 1, 2 and 3. Emit 1 then 2; both prerequisites of 0 are now emitted. Vertex 0 becomes ready and is smaller than 3, so choose 0 before 3. An isolated vertex still belongs to the order."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_VERTICES = 6 };\ntypedef struct {\n    bool edge[MAX_VERTICES][MAX_VERTICES];\n} Graph;\n\nbool ready_order(unsigned n, const Graph *graph, unsigned out[MAX_VERTICES]) {\n    (void)n; (void)graph; (void)out;\n    // TODO: compute indegrees, choose the smallest ready vertex, and\n    // publish the temporary complete order only when all vertices emit.\n    return false;\n}\n\n// Check the full permutation and edge order, independent of ready selection.\nstatic bool valid_order(unsigned n, const Graph *graph, const unsigned out[]) {\n    bool seen[MAX_VERTICES] = {false};\n    unsigned position[MAX_VERTICES] = {0};\n    for (unsigned i = 0; i < n; ++i) {\n        if (out[i] >= n || seen[out[i]]) return false;\n        seen[out[i]] = true;\n        position[out[i]] = i;\n    }\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v] && position[u] >= position[v]) return false;\n    return true;\n}\n\nint main(void) {\n    int vertices, edges;\n    Graph graph = {0};\n    unsigned out[MAX_VERTICES] = {90,91,92,93,94,95};\n    if (scanf(\"%d %d\", &vertices, &edges) != 2 ||\n        vertices < 0 || vertices > MAX_VERTICES ||\n        edges < 0 || edges > vertices * vertices) return 1;\n    for (int i = 0; i < edges; ++i) {\n        int u, v;\n        if (scanf(\"%d %d\", &u, &v) != 2 || u < 0 || u >= vertices ||\n            v < 0 || v >= vertices || graph.edge[u][v]) return 1;\n        graph.edge[u][v] = true;\n    }\n    Graph saved = graph;\n    unsigned n = (unsigned)vertices;\n    bool ok = ready_order(n, &graph, out);\n    bool guard = true, unchanged = true;\n    // The unused output suffix on success, or every slot on failure,\n    // must retain the sentinel.\n    for (unsigned i = ok ? n : 0; i < MAX_VERTICES; ++i)\n        if (out[i] != 90 + i) guard = false;\n    for (unsigned u = 0; u < MAX_VERTICES; ++u)\n        for (unsigned v = 0; v < MAX_VERTICES; ++v)\n            if (graph.edge[u][v] != saved.edge[u][v]) unchanged = false;\n    printf(\"ok=%d order=\", ok);\n    if (!ok || n == 0) printf(\"-\");\n    else for (unsigned i = 0; i < n; ++i)\n        printf(\"%s%u\", i ? \",\" : \"\", out[i]);\n    printf(\" order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n\",\n           ok && valid_order(n, &saved, out), guard, unchanged);\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_VERTICES = 6 };\ntypedef struct {\n    bool edge[MAX_VERTICES][MAX_VERTICES];\n} Graph;\n\nbool ready_order(unsigned n, const Graph *graph, unsigned out[MAX_VERTICES]) {\n    unsigned indegree[MAX_VERTICES] = {0}, order[MAX_VERTICES];\n    bool emitted[MAX_VERTICES] = {false};\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v]) ++indegree[v];\n    for (unsigned pos = 0; pos < n; ++pos) {\n        unsigned next = n;\n        for (unsigned v = 0; v < n; ++v) {\n            if (!emitted[v] && indegree[v] == 0) { next = v; break; }\n        }\n        if (next == n) return false;\n        order[pos] = next;\n        emitted[next] = true;\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[next][v]) --indegree[v];\n    }\n    for (unsigned i = 0; i < n; ++i) out[i] = order[i];\n    return true;\n}\n\n// Check the full permutation and edge order, independent of ready selection.\nstatic bool valid_order(unsigned n, const Graph *graph, const unsigned out[]) {\n    bool seen[MAX_VERTICES] = {false};\n    unsigned position[MAX_VERTICES] = {0};\n    for (unsigned i = 0; i < n; ++i) {\n        if (out[i] >= n || seen[out[i]]) return false;\n        seen[out[i]] = true;\n        position[out[i]] = i;\n    }\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v] && position[u] >= position[v]) return false;\n    return true;\n}\n\nint main(void) {\n    int vertices, edges;\n    Graph graph = {0};\n    unsigned out[MAX_VERTICES] = {90,91,92,93,94,95};\n    if (scanf(\"%d %d\", &vertices, &edges) != 2 ||\n        vertices < 0 || vertices > MAX_VERTICES ||\n        edges < 0 || edges > vertices * vertices) return 1;\n    for (int i = 0; i < edges; ++i) {\n        int u, v;\n        if (scanf(\"%d %d\", &u, &v) != 2 || u < 0 || u >= vertices ||\n            v < 0 || v >= vertices || graph.edge[u][v]) return 1;\n        graph.edge[u][v] = true;\n    }\n    Graph saved = graph;\n    unsigned n = (unsigned)vertices;\n    bool ok = ready_order(n, &graph, out);\n    bool guard = true, unchanged = true;\n    // The unused output suffix on success, or every slot on failure,\n    // must retain the sentinel.\n    for (unsigned i = ok ? n : 0; i < MAX_VERTICES; ++i)\n        if (out[i] != 90 + i) guard = false;\n    for (unsigned u = 0; u < MAX_VERTICES; ++u)\n        for (unsigned v = 0; v < MAX_VERTICES; ++v)\n            if (graph.edge[u][v] != saved.edge[u][v]) unchanged = false;\n    printf(\"ok=%d order=\", ok);\n    if (!ok || n == 0) printf(\"-\");\n    else for (unsigned i = 0; i < n; ++i)\n        printf(\"%s%u\", i ? \",\" : \"\", out[i]);\n    printf(\" order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n\",\n           ok && valid_order(n, &saved, out), guard, unchanged);\n    return 0;\n}\n",
+    "input": "5 3 0 2 1 2 1 3",
+    "tests": [
+      {
+        "name": "Canonical ready tie and isolated vertex",
+        "input": "5 3 0 2 1 2 1 3",
+        "expected": "ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Reverse prerequisite chain",
+        "input": "3 2 2 1 1 0",
+        "expected": "ok=1 order=2,1,0 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Disconnected graph with new smaller ready vertex",
+        "input": "6 3 4 1 2 3 0 5",
+        "expected": "ok=1 order=0,2,3,4,1,5 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "All vertices initially ready",
+        "input": "4 0",
+        "expected": "ok=1 order=0,1,2,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Empty DAG",
+        "input": "0 0",
+        "expected": "ok=1 order=- order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Self-cycle",
+        "input": "1 1 0 0",
+        "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Cycle after partial ready prefix",
+        "input": "4 3 0 1 1 2 2 1",
+        "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Six vertices, multiple incoming edges",
+        "input": "6 5 5 0 4 0 2 3 0 3 1 3",
+        "expected": "ok=1 order=1,2,4,5,0,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      }
+    ]
   }
 ];
 

@@ -754,6 +754,18 @@ make example EXAMPLE=graphs-6 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
+## Chapter practice
+
+First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.
+
+### Publish a canonical prerequisite order
+
+Edit `native/exercises/ready-order.c`, then run:
+
+```sh
+make exercise EXERCISE=ready-order
+```
+
 ## Build it yourself
 
 Verify route finding with an independent bounded reference.

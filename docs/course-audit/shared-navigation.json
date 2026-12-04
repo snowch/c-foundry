@@ -146303,7 +146303,7 @@
       "field": "rendered drawer/p[1]/#text[0]",
       "kind": "text",
       "original": "0 of 17 available exercises checked",
-      "replacement": "0 of 20 available exercises checked previously",
+      "replacement": "0 of 22 available exercises checked previously",
       "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
@@ -154340,8 +154340,8 @@
       "field": "active legacy chapter/div[1]/a[7]@href",
       "kind": "attribute",
       "original": "#/chapter/trees-heaps/practice",
-      "replacement": "#/chapter/trees-heaps/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/task-choice",
+      "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
     {
@@ -154358,8 +154358,8 @@
       "field": "active legacy chapter/div[1]/a[7]/#text[0]",
       "kind": "text",
       "original": "Practice: Schedule tasks with a priority queue and investigate tree balance",
-      "replacement": "Practice: Schedule tasks with a priority queue and investigate tree balance",
-      "disposition": "retain",
+      "replacement": "Practice: Choose the next active task",
+      "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
     {
@@ -154628,8 +154628,8 @@
       "field": "active legacy chapter/div[1]/a[7]@href",
       "kind": "attribute",
       "original": "#/chapter/graphs/practice",
-      "replacement": "#/chapter/graphs/practice",
-      "disposition": "retain",
+      "replacement": "#/lesson/ready-order",
+      "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
     {
@@ -154646,8 +154646,8 @@
       "field": "active legacy chapter/div[1]/a[7]/#text[0]",
       "kind": "text",
       "original": "Practice: Find routes in a graph and explain the cost of its representation",
-      "replacement": "Practice: Find routes in a graph and explain the cost of its representation",
-      "disposition": "retain",
+      "replacement": "Practice: Publish a canonical prerequisite order",
+      "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
     {
@@ -175076,7 +175076,7 @@
       "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[6]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Practice: Schedule tasks with a priority queue and investigate tree balance",
+      "replacement": "Practice: Choose the next active task",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -175085,7 +175085,7 @@
       "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[6]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/trees-heaps/practice",
+      "replacement": "#/lesson/task-choice",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -175121,13 +175121,76 @@
       "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[6]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Schedule tasks with a priority queue and investigate tree balance",
+      "replacement": "Choose the next active task",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
       "route": "#/part/4",
       "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[6]/a[0]/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Schedule tasks with a priority queue and investigate tree balance",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/trees-heaps/practice",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Schedule tasks with a priority queue and investigate tree balance",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[3]/div[1]/ol[0]/li[7]/a[0]/span[1]/small[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Practice",
@@ -175553,7 +175616,7 @@
       "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[6]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Practice: Find routes in a graph and explain the cost of its representation",
+      "replacement": "Practice: Publish a canonical prerequisite order",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -175562,7 +175625,7 @@
       "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[6]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/graphs/practice",
+      "replacement": "#/lesson/ready-order",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -175598,13 +175661,76 @@
       "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[6]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Find routes in a graph and explain the cost of its representation",
+      "replacement": "Publish a canonical prerequisite order",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
       "route": "#/part/4",
       "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[6]/a[0]/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Find routes in a graph and explain the cost of its representation",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/graphs/practice",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find routes in a graph and explain the cost of its representation",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/part/4",
+      "field": "outline/div[3]/div[2]/details[4]/div[1]/ol[0]/li[7]/a[0]/span[1]/small[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Practice",
@@ -176926,6 +177052,285 @@
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
     {
+      "route": "#/lesson/task-choice",
+      "field": "brand@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "C Foundry home",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "brand@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "brand/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "brand/span[0]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "_",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "brand/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C Foundry",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "brand/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4 · Build data structures in C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Course location",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[1]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/part/4",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[1]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4: Build data structures in C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[2]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[2]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/trees-heaps",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[2]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter 19: Trees, heaps, and ordered data",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[3]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[3]/span[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "breadcrumbs/span[3]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice: Choose the next active task",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "progress@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "progress/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4 progress: 0 / 28 lessons marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Choose the next active task",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/lesson/task-choice",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Choose the next active task",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/task-choice",
+      "field": "current outline link/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
       "route": "#/chapter/trees-heaps/practice",
       "field": "progress@role",
       "kind": "attribute",
@@ -177030,6 +177435,285 @@
       "kind": "attribute",
       "original": null,
       "replacement": "status",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "C Foundry home",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand/span[0]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "_",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C Foundry",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "brand/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4 · Build data structures in C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Course location",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[1]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/part/4",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[1]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4: Build data structures in C",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[2]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[2]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/graphs",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[2]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter 20: Graphs",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[3]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[3]/span[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "breadcrumbs/span[3]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice: Publish a canonical prerequisite order",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "progress@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "progress/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Part 4 progress: 0 / 28 lessons marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Publish a canonical prerequisite order",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/lesson/ready-order",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Publish a canonical prerequisite order",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/lesson/ready-order",
+      "field": "current outline link/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -177531,6 +178215,168 @@
     {
       "route": "#/part/4",
       "field": "marked practice/probe-lookup/span[2]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Choose the next active task, marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/lesson/task-choice",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Choose the next active task",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[2]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/task-choice/span[2]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Practice: Publish a canonical prerequisite order, marked complete",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/lesson/ready-order",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[0]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Publish a canonical prerequisite order",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[1]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[2]/svg[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
+    },
+    {
+      "route": "#/part/4",
+      "field": "marked practice/ready-order/span[2]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Practice marked complete",
@@ -229905,6 +230751,60 @@
       "kind": "text",
       "original": null,
       "replacement": "Practice: Build a hash table that remains correct through collisions and resizing",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/trees-heaps fallback",
+      "field": "active legacy chapter/div[1]/a[8]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/trees-heaps/practice",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/trees-heaps fallback",
+      "field": "active legacy chapter/div[1]/a[8]@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/trees-heaps fallback",
+      "field": "active legacy chapter/div[1]/a[8]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice: Schedule tasks with a priority queue and investigate tree balance",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/graphs fallback",
+      "field": "active legacy chapter/div[1]/a[8]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/graphs/practice",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/graphs fallback",
+      "field": "active legacy chapter/div[1]/a[8]@data-completed",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
+    },
+    {
+      "route": "#/chapter/graphs fallback",
+      "field": "active legacy chapter/div[1]/a[8]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice: Find routes in a graph and explain the cost of its representation",
       "disposition": "add",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },

@@ -878,7 +878,9 @@ window.COURSE = {
         }
       ],
       "project": "Schedule tasks with a priority queue and investigate tree balance.",
-      "labs": [],
+      "labs": [
+        "task-choice"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."
@@ -925,7 +927,9 @@ window.COURSE = {
         }
       ],
       "project": "Find routes in a graph and explain the cost of its representation.",
-      "labs": [],
+      "labs": [
+        "ready-order"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."

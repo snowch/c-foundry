@@ -49,6 +49,7 @@ const lines=[
  '## Other audited surfaces',
  '',
  '- [G4A independent collection transfer](../collection-transfer-design.md): three actual graded TODO exercises across lists, queues and hash tables, literal output/identity and rejection controls; original workshops retained. [Exact accepted-predecessor delta](g4a-transfer-delta.json).',
+ '- [G4B independent tree/graph transfer](../tree-graph-transfer-design.md): two additional actual graded TODO exercises, full record selection and canonical dependency order under bounded inputs; original workshops retained. [Exact G4A-predecessor delta](g4b-transfer-delta.json).',
  '- [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).',
  '- [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).',
  '- [POSIX descriptor I/O](os-fd-io-editorial-decisions.md): chapter 39; actual bounded pipe, short reads and explicit partial/error write adapter. [Exact E2.2 delta](curriculum-os-fd-io-delta.json).',
