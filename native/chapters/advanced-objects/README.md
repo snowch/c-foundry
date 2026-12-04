@@ -113,7 +113,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Object representation and logical field equality are different contracts.
 
-Designated initializers name the fields. Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation. Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares bytes lexicographically, not C field values or initialized padding.
+Designated initializers name the fields. Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation. Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares the supplied bytes lexicographically as unsigned-char values, including padding if the supplied range contains it. This is not logical field equality; avoid relying on padding.
 
 ### main.c
 

@@ -86,7 +86,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Variadic interfaces need an explicit agreement about argument count and promoted types.
 
-A variadic function uses va_start, va_arg and va_end with the types actually passed after default argument promotions. A float promotes to double, and a signed char normally promotes to int because int can represent its range. Reading a missing or incompatible argument is not a valid rejection strategy. Prefer a typed array interface when the input count or types are not known at compile time. The bounded wrapper below validates the array length before using the private variadic helper.
+A variadic function uses va_start, va_arg and va_end with the types actually passed after default argument promotions. A float promotes to double, and signed char promotes to int because int can represent its range. An unsigned integer type subject to integer promotion promotes to int if every value fits, otherwise to unsigned int. Reading a missing or incompatible argument is not a valid rejection strategy. Prefer a typed array interface when the input count or types are not known at compile time. The bounded wrapper below validates the array length before using the private variadic helper.
 
 ### main.c
 

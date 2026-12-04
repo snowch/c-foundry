@@ -24,3 +24,19 @@ current offline save, reload, draft export, and storage state.
 
 Prior course audit histories and their accepted baseline ordinals remain
 historical evidence; current chapter numbers appear in the regenerated coverage.
+
+### Independent review follow-up
+
+The opaque-library caller now sets and reads both valid endpoints, verifies
+initial zero values, rejects the first index beyond the logical extent and
+checks both payload values and getter output remain unchanged. A zero-length
+opaque handle is valid but has no valid index. An independent allocation
+adapter is linked to the real library translation unit, forces failure for
+both an existing output and an empty output, checks the overflow/null-output
+requests never call the allocator, and accounts for two successful allocations
+and two corresponding releases. A safe wrong-status setter regression changes
+only the rejection return value and is required to fail the caller; no invalid
+memory access is executed. Native and emulated guest markers require all of
+these checks. Byte comparison is stated in terms of the supplied unsigned-char
+values (including any supplied padding), not logical field equality; signed
+char always promotes to int, distinct from the conditional unsigned promotion.

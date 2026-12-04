@@ -46,9 +46,27 @@ def main():
   print('PASS E1 controlled allocation failure retains output')
   run(cc+FLAGS+['-O2','-c',lib/'sample.c','-o',d/'sample.o'])
   run(cc+FLAGS+['-O2','-c',lib/'client.c','-o',d/'client.o'])
-  want='values=0,9 invalid=0 overflow=0 retained=1'
+  want='initial=0,0 values=4,9 invalid_set=0 invalid_get=0 retained=1\noverflow=0 owner=1 empty_set=0 empty_get=0 empty_retained=1'
   run(cc+[d/'client.o',d/'sample.o','-o',exe]);require(output([exe])==want,'separate object result')
   print('PASS E1 separate translation units and opaque caller')
+  print('PASS E1 opaque first/last, rejected indices and zero-length owner')
+  # Deliberately change only the safe invalid-index status, not bounds or data.
+  library=(lib/'sample.c').read_text()
+  setter='if(!s || i>=s->n)return 0;'
+  require(library.count(setter)==1,'setter guard anchor')
+  mutant=d/'sample_wrong_status.c'
+  mutant.write_text(library.replace(setter,'if(!s || i>=s->n)return 1;'))
+  run(cc+FLAGS+['-O2','-I',lib,'-c',mutant,'-o',d/'mutant.o'])
+  run(cc+[d/'client.o',d/'mutant.o','-o',exe])
+  require(run([exe],False).returncode==4,'wrong-status setter was not rejected')
+  print('PASS E1 safe wrong-status setter rejected')
+  # Rename allocation calls only in the actual library translation unit.
+  run(cc+FLAGS+['-O2','-Dcalloc=probe_calloc','-Dfree=probe_free','-c',lib/'sample.c','-o',d/'adapted.o'])
+  run(cc+FLAGS+['-O2','-c',lib/'ownership_probe.c','-o',d/'ownership_probe.o'])
+  run(cc+[d/'ownership_probe.o',d/'adapted.o','-o',exe])
+  require(output([exe])=='attempts=4 allocations=2 releases=2 live=0','library allocation/ownership contract')
+  print('PASS E1 opaque controlled allocation failure and exact release accounting')
+
   ar=shutil.which('ar')
   if ar:
    run([ar,'rcs',d/'libsample.a',d/'sample.o']);run(cc+[d/'client.o',d/'libsample.a','-o',exe]);require(output([exe])==want,'static archive output')

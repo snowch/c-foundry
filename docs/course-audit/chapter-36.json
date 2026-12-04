@@ -2,7 +2,7 @@
   "baseline": "97fa4cf514cee82fafdee4cd909a79261e8983b8",
   "chapter": 36,
   "part": 7,
-  "reviewedItems": 114,
+  "reviewedItems": 115,
   "routes": {
     "#/chapter/advanced-objects": {
       "prerequisites": [
@@ -20,7 +20,7 @@
       "prerequisites": [
         "Complete allocation and checked ownership, structured data and byte representations."
       ],
-      "reviewedItems": 36
+      "reviewedItems": 37
     },
     "#/chapter/advanced-objects/practice": {
       "prerequisites": [
@@ -79,7 +79,7 @@
     {"route": "#/chapter/advanced-objects/1", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "moderate", "rationale": "advanced", "evidence": "browser", "items": [["a1", "add", null, "Check your understanding"]]},
     {"route": "#/chapter/advanced-objects/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "Bit-fields, initialization and byte encoding"]]},
     {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.intro", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "Object representation and logical field equality are different contracts."]]},
-    {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "Designated initializers name the fields."], ["a2", "add", null, "Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation."], ["a3", "add", null, "Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares bytes lexicographically, not C field values or initialized padding."]]},
+    {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "Designated initializers name the fields."], ["a2", "add", null, "Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation."], ["a3", "add", null, "Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares the supplied bytes lexicographically as unsigned-char values, including padding if the supplied range contains it."], ["a4", "add", null, "This is not logical field equality; avoid relying on padding."]]},
     {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.code.output.line14", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "encoded=%u,%u copy_equal=%d zero=%u,%u\\n"]]},
     {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.code.output.line18", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "after_edit_equal=%d\\n"]]},
     {"route": "#/chapter/advanced-objects/2", "source": "dist/part7.js", "field": "topics.2.expected", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "encoded=1,5 copy_equal=1 zero=0,0\nafter_edit_equal=0"]]},

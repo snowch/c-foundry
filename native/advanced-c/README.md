@@ -12,7 +12,7 @@ library archive. Browser Linux can run the checker with its actual guest tools.
 
 On success, donate the new handle to an empty output slot; do not overwrite
 an existing live owner. A rejected size leaves the existing slot unchanged.
-The caller owns exactly one successful handle and calls sample_free once.
+Each successful handle has exactly one owner and receives one sample_free call.
 sample_get rejects invalid indices before changing its output; sample_set
 rejects them before modifying the object. These are API contracts, not
 claims about the allocator or exported symbol ABI.
@@ -34,5 +34,16 @@ and symbol command are native toolchain interfaces, not ISO C. The symbol
 listing should contain the public accessor definitions; the structure tag
 is a type declaration, not an exported runtime object. The linker resolves
 caller references to definitions, but successful linkage alone is not an
-ownership or API-correctness check. The exact caller output is
-`values=0,9 invalid=0 overflow=0 retained=1`.
+ownership or API-correctness check. The exact caller output is:
+
+```text
+initial=0,0 values=4,9 invalid_set=0 invalid_get=0 retained=1
+overflow=0 owner=1 empty_set=0 empty_get=0 empty_retained=1
+```
+
+The independent checker also compiles ownership_probe.c with allocator calls
+renamed only in sample.c. The adapter rejects controlled allocation attempts
+without exhausting host memory and checks each allocated handle is released
+exactly once. Its expected accounting is attempts=4 allocations=2 releases=2
+live=0. A safe wrong-status guard variant is compiled separately and must fail
+the caller without accessing any out-of-bounds byte.

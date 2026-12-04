@@ -1666,7 +1666,8 @@
       "original": [],
       "replacement": [
         "A variadic function uses va_start, va_arg and va_end with the types actually passed after default argument promotions.",
-        "A float promotes to double, and a signed char normally promotes to int because int can represent its range.",
+        "A float promotes to double, and signed char promotes to int because int can represent its range.",
+        "An unsigned integer type subject to integer promotion promotes to int if every value fits, otherwise to unsigned int.",
         "Reading a missing or incompatible argument is not a valid rejection strategy.",
         "Prefer a typed array interface when the input count or types are not known at compile time.",
         "The bounded wrapper below validates the array length before using the private variadic helper."
@@ -2223,7 +2224,7 @@
       "field": "line15",
       "original": [],
       "replacement": [
-        "The caller owns exactly one successful handle and calls sample_free once."
+        "Each successful handle has exactly one owner and receives one sample_free call."
       ]
     },
     {
@@ -2409,17 +2410,7 @@
       "original": [],
       "replacement": [
         "ownership or API-correctness check.",
-        "The exact caller output is"
-      ]
-    },
-    {
-      "chapter": "advanced-interfaces",
-      "route": "#/chapter/advanced-interfaces/practice",
-      "source": "native/advanced-c/README.md",
-      "field": "line38",
-      "original": [],
-      "replacement": [
-        "`values=0,9 invalid=0 overflow=0 retained=1`."
+        "The exact caller output is:"
       ]
     },
     {
@@ -2430,6 +2421,89 @@
       "original": [],
       "replacement": [
         "the flexible tail; the caller uses only checked accessors and releases the handle."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "initial=0,0 values=4,9 invalid_set=0 invalid_get=0 retained=1"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "overflow=0 owner=1 empty_set=0 empty_get=0 empty_retained=1"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "The independent checker also compiles ownership_probe.c with allocator calls"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "renamed only in sample.c.",
+        "The adapter rejects controlled allocation attempts"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "without exhausting host memory and checks each allocated handle is released"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "exactly once.",
+        "Its expected accounting is attempts=4 allocations=2 releases=2"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "live=0.",
+        "A safe wrong-status guard variant is compiled separately and must fail"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/README.md",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "the caller without accessing any out-of-bounds byte."
       ]
     },
     {
@@ -2487,10 +2561,51 @@
       "chapter": "advanced-interfaces",
       "route": "#/chapter/advanced-interfaces/practice",
       "source": "native/advanced-c/client.c",
-      "field": "project.code.output.line13",
+      "field": "project.code.output.line27",
       "original": [],
       "replacement": [
-        "values=%u,%u invalid=%d overflow=%d retained=%d\\n"
+        "initial=%u,%u values=%u,%u invalid_set=%d invalid_get=%d retained=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/client.c",
+      "field": "project.code.output.line30",
+      "original": [],
+      "replacement": [
+        "overflow=%d owner=%d empty_set=%d empty_get=%d empty_retained=%d\\n"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/ownership_probe.c",
+      "field": "project.code.line1",
+      "original": [],
+      "replacement": [
+        "Independent caller and allocator adapter for sample.c only."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/ownership_probe.c",
+      "field": "project.code.line11",
+      "original": [],
+      "replacement": [
+        "sample.c is compiled with calloc/free renamed to these two interfaces.",
+        "This translation unit itself uses the real allocation functions."
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "native/advanced-c/ownership_probe.c",
+      "field": "project.code.output.line63",
+      "original": [],
+      "replacement": [
+        "attempts=%u allocations=%u releases=%u live=0\\n"
       ]
     },
     {
@@ -2930,7 +3045,7 @@
       "field": "line49",
       "original": [],
       "replacement": [
-        "  want='values=0,9 invalid=0 overflow=0 retained=1'"
+        "  want='initial=0,0 values=4,9 invalid_set=0 invalid_get=0 retained=1\\noverflow=0 owner=1 empty_set=0 empty_get=0 empty_retained=1'"
       ]
     },
     {
@@ -2970,7 +3085,7 @@
       "field": "line52",
       "original": [],
       "replacement": [
-        "  ar=shutil.which('ar')"
+        "  print('PASS E1 opaque first/last, rejected indices and zero-length owner')"
       ]
     },
     {
@@ -2980,7 +3095,7 @@
       "field": "line53",
       "original": [],
       "replacement": [
-        "  if ar:"
+        "  # Deliberately change only the safe invalid-index status, not bounds or data."
       ]
     },
     {
@@ -2990,7 +3105,7 @@
       "field": "line54",
       "original": [],
       "replacement": [
-        "   run([ar,'rcs',d/'libsample.a',d/'sample.o']);run(cc+[d/'client.o',d/'libsample.a','-o',exe]);require(output([exe])==want,'static archive output')"
+        "  library=(lib/'sample.c').read_text()"
       ]
     },
     {
@@ -3000,7 +3115,7 @@
       "field": "line55",
       "original": [],
       "replacement": [
-        "   print('PASS E1 static archive link')"
+        "  setter='if(!s || i>=s->n)return 0;'"
       ]
     },
     {
@@ -3010,7 +3125,7 @@
       "field": "line56",
       "original": [],
       "replacement": [
-        "  else:print('Static archive unavailable: ar not found')"
+        "  require(library.count(setter)==1,'setter guard anchor')"
       ]
     },
     {
@@ -3020,7 +3135,7 @@
       "field": "line57",
       "original": [],
       "replacement": [
-        "  if args.guest:print('Shared-library probe not requested in guest; separate objects and static archive tested')"
+        "  mutant=d/'sample_wrong_status.c'"
       ]
     },
     {
@@ -3030,7 +3145,7 @@
       "field": "line58",
       "original": [],
       "replacement": [
-        "  elif sys.platform.startswith('linux') or sys.platform=='darwin':"
+        "  mutant.write_text(library.replace(setter,'if(!s || i>=s->n)return 1;'))"
       ]
     },
     {
@@ -3040,7 +3155,7 @@
       "field": "line59",
       "original": [],
       "replacement": [
-        "   shared=d/('libsample.dylib' if sys.platform=='darwin' else 'libsample.so')"
+        "  run(cc+FLAGS+['-O2','-I',lib,'-c',mutant,'-o',d/'mutant.o'])"
       ]
     },
     {
@@ -3060,7 +3175,7 @@
       "field": "line60",
       "original": [],
       "replacement": [
-        "   flag='-dynamiclib' if sys.platform=='darwin' else '-shared'"
+        "  run(cc+[d/'client.o',d/'mutant.o','-o',exe])"
       ]
     },
     {
@@ -3070,7 +3185,7 @@
       "field": "line61",
       "original": [],
       "replacement": [
-        "   probe=run(cc+FLAGS+['-O2','-fPIC',flag,lib/'sample.c','-o',shared],False)"
+        "  require(run([exe],False).returncode==4,'wrong-status setter was not rejected')"
       ]
     },
     {
@@ -3080,7 +3195,7 @@
       "field": "line62",
       "original": [],
       "replacement": [
-        "   if probe.returncode:print('Shared-library probe unavailable: '+probe.stderr.strip())"
+        "  print('PASS E1 safe wrong-status setter rejected')"
       ]
     },
     {
@@ -3090,7 +3205,7 @@
       "field": "line63",
       "original": [],
       "replacement": [
-        "   else:"
+        "  # Rename allocation calls only in the actual library translation unit."
       ]
     },
     {
@@ -3100,7 +3215,7 @@
       "field": "line64",
       "original": [],
       "replacement": [
-        "    run(cc+[d/'client.o',shared,'-Wl,-rpath,'+str(d),'-o',exe]);require(output([exe])==want,'shared library output')"
+        "  run(cc+FLAGS+['-O2','-Dcalloc=probe_calloc','-Dfree=probe_free','-c',lib/'sample.c','-o',d/'adapted.o'])"
       ]
     },
     {
@@ -3110,7 +3225,7 @@
       "field": "line65",
       "original": [],
       "replacement": [
-        "    print('PASS E1 actual shared-library link and run')"
+        "  run(cc+FLAGS+['-O2','-c',lib/'ownership_probe.c','-o',d/'ownership_probe.o'])"
       ]
     },
     {
@@ -3120,7 +3235,7 @@
       "field": "line66",
       "original": [],
       "replacement": [
-        "  else:print('Shared-library probe unavailable on this checker platform')"
+        "  run(cc+[d/'ownership_probe.o',d/'adapted.o','-o',exe])"
       ]
     },
     {
@@ -3130,7 +3245,17 @@
       "field": "line67",
       "original": [],
       "replacement": [
-        "if __name__=='__main__':main()"
+        "  require(output([exe])=='attempts=4 allocations=2 releases=2 live=0','library allocation/ownership contract')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line68",
+      "original": [],
+      "replacement": [
+        "  print('PASS E1 opaque controlled allocation failure and exact release accounting')"
       ]
     },
     {
@@ -3147,10 +3272,170 @@
       "chapter": "advanced-interfaces",
       "route": "#/chapter/advanced-interfaces/practice",
       "source": "tools/check_advanced_c.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "  ar=shutil.which('ar')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "  if ar:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line72",
+      "original": [],
+      "replacement": [
+        "   run([ar,'rcs',d/'libsample.a',d/'sample.o']);run(cc+[d/'client.o',d/'libsample.a','-o',exe]);require(output([exe])==want,'static archive output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line73",
+      "original": [],
+      "replacement": [
+        "   print('PASS E1 static archive link')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "  else:print('Static archive unavailable: ar not found')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "  if args.guest:print('Shared-library probe not requested in guest; separate objects and static archive tested')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "  elif sys.platform.startswith('linux') or sys.platform=='darwin':"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "   shared=d/('libsample.dylib' if sys.platform=='darwin' else 'libsample.so')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line78",
+      "original": [],
+      "replacement": [
+        "   flag='-dynamiclib' if sys.platform=='darwin' else '-shared'"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "   probe=run(cc+FLAGS+['-O2','-fPIC',flag,lib/'sample.c','-o',shared],False)"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
       "field": "line8",
       "original": [],
       "replacement": [
         "'advanced-declarations-2':('before=12 first=2\\nafter=16 suffix=14 q=8','*q=8','*q=10','before=12 first=2\\nafter=18 suffix=16 q=10'),"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "   if probe.returncode:print('Shared-library probe unavailable: '+probe.stderr.strip())"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "   else:"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "    run(cc+[d/'client.o',shared,'-Wl,-rpath,'+str(d),'-o',exe]);require(output([exe])==want,'shared library output')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "    print('PASS E1 actual shared-library link and run')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "  else:print('Shared-library probe unavailable on this checker platform')"
+      ]
+    },
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "tools/check_advanced_c.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':main()"
       ]
     },
     {
@@ -3640,7 +3925,8 @@
       "replacement": [
         "Designated initializers name the fields.",
         "Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation.",
-        "Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares bytes lexicographically, not C field values or initialized padding."
+        "Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares the supplied bytes lexicographically as unsigned-char values, including padding if the supplied range contains it.",
+        "This is not logical field equality; avoid relying on padding."
       ]
     },
     {

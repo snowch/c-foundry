@@ -10,12 +10,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
-| 7. Writing portable C | 7 | 33 | 48 | 3269 |
+| 7. Writing portable C | 7 | 33 | 48 | 3303 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **60** | **261** | **391** | **23732** |
+| **Total** | **60** | **261** | **391** | **23766** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -56,8 +56,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 847 |
 | [34. TinyDB portability audit](chapter-34.json) | 7 | 775 |
 | [35. Advanced declarations and qualifiers](chapter-35.json) | 4 | 147 |
-| [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 114 |
-| [37. Typed interfaces and composition](chapter-37.json) | 4 | 224 |
+| [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 115 |
+| [37. Typed interfaces and composition](chapter-37.json) | 4 | 257 |
 | [38. Threads, lifetimes, and shared state](chapter-38.json) | 5 | 259 |
 | [39. Locks and coordination](chapter-39.json) | 5 | 376 |
 | [40. Atomics and the C memory model](chapter-40.json) | 6 | 317 |

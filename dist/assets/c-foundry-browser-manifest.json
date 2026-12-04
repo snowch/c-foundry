@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1485377,
-  "sha256": "ab9d06c8e4af5d7a7b8a9c1197215286618470c81672594132810432fc9d546d",
+  "bytes": 1486911,
+  "sha256": "6cd59b37c84dbe6ca9b68f1817857f1d060489064996f9e25dd992f941a8511c",
   "files": [
     {
       "path": "LICENSE",
@@ -736,13 +736,18 @@
     },
     {
       "path": "native/advanced-c/README.md",
-      "bytes": 2094,
-      "sha256": "0934d0e798eb44fe6ca93dc9a6c2c176ace2be0ecf9889e72bc8c2c0dc087fbf"
+      "bytes": 2630,
+      "sha256": "fb8208c03abcf758efa50a5f4bb48246997bc7e238cc11c8793bed8415962283"
     },
     {
       "path": "native/advanced-c/client.c",
-      "bytes": 552,
-      "sha256": "e3ecffc4049c7d73a3c96c8fe91a8217eb881332fc9f87af00113cb577ef45fd"
+      "bytes": 1447,
+      "sha256": "25e36136c293bc4a5c9de171cbb52aeeb6dd6688a89944eda49e985c71f089ff"
+    },
+    {
+      "path": "native/advanced-c/ownership_probe.c",
+      "bytes": 2088,
+      "sha256": "8a465675b48e715481b1fd1294a95a8ddf556b64a9e1f53b493a2d59b85bc076"
     },
     {
       "path": "native/advanced-c/sample.c",
@@ -956,13 +961,13 @@
     },
     {
       "path": "native/chapters/advanced-interfaces/README.md",
-      "bytes": 8486,
-      "sha256": "2ce969d9ae2613f477c6094c7b814db58d532567e91dfeb20222316927b114ca"
+      "bytes": 8593,
+      "sha256": "a403acddfe76124a202545b23ce100bf6fd1813993a0940a782206d391636e3d"
     },
     {
       "path": "native/chapters/advanced-objects/README.md",
-      "bytes": 8717,
-      "sha256": "2603a36f23970d47dcb9398492f6d81274aace6c9d9b9b427c4b044357d81ce8"
+      "bytes": 8826,
+      "sha256": "3c45c41741a321e844d5715c37b6755e8890c05adb956d5a1660ebefb24c1354"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -5236,8 +5241,8 @@
     },
     {
       "path": "tools/check_advanced_c.py",
-      "bytes": 5052,
-      "sha256": "de47f483f3cd5aff5bdecc67348c3788ae9fcb09ad4a20a32075b0d122d46e3f"
+      "bytes": 6291,
+      "sha256": "19f025ccf527fdeca812dc3116fdc44ff4e3bf19e5d2de3d2d0ecb327597180c"
     },
     {
       "path": "tools/check_checkpoint_fixture.py",
