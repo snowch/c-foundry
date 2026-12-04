@@ -19,6 +19,7 @@ const { chromium } = require("playwright"),
       headless: true,
     });
   try {
+    await require("./runtime-recovery-focus-browser.cjs").checkRecoveryFocus(browser);
     const context = await browser.newContext();
     await context.addInitScript(() => {
       let job;

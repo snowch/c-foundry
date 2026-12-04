@@ -3,3 +3,5 @@
 .runtime-recovery-dialog p{margin:0 0 20px;font-size:16px;line-height:1.55}.runtime-recovery-actions{display:flex;flex-wrap:wrap;gap:12px}
 .runtime-recovery-dialog button{min-height:44px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--paper,var(--panel));border:1px solid var(--line);border-radius:6px;cursor:pointer}
 .runtime-recovery-dialog button.primary{background:var(--accent);color:var(--on-accent,var(--bg));border-color:var(--accent);font-weight:600}.runtime-recovery-dialog button:disabled{opacity:.6;cursor:wait}
+
+#runtime-recovery-progress:empty{margin:0}
