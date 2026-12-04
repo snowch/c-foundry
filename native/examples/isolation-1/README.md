@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 54.1 Reader/writer locking
+## 57.1 Reader/writer locking
 
 Reader/writer locking permits simultaneous readers while excluding a writer from protected state. Every access must follow the same protocol.
 

@@ -925,5 +925,236 @@ window.PART_SEVEN = {
       "command": "make check-portability",
       "workspace": "native/portability"
     }
+  },
+  "advanced-declarations": {
+    "intro": "Read complex declarators, actual row types and qualifier contracts before composing interfaces.",
+    "outcomes": [
+      "Distinguish an array of pointers from a pointer to a row.",
+      "Supply truthful extents and separate pointer const from pointee const.",
+      "Reject incompatible declarations before running."
+    ],
+    "practicePlan": {
+      "goal": "Explain the type and bounds of a caller's data without casting away a mismatch.",
+      "tasks": [
+        "Run both original and edited examples.",
+        "Explain where the second row begins and trace the qualifier changes.",
+        "Run the independent invalid-declaration diagnostic checker."
+      ],
+      "checks": [
+        "Exact changed row values, unchanged empty result and explicit ownership contract.",
+        "No out-of-bounds or invalid restrict access."
+      ],
+      "example": "advanced-declarations-1"
+    },
+    "topics": {
+      "1": {
+        "intro": "Read a C declarator from its identifier outward. Parentheses change what a pointer points to.",
+        "explanation": "An array of three int values is a row type. int (*row)[3] is a pointer to a row; int *items[3] is an array of three pointers to int. In a function parameter, int a[][3] adjusts to int (*a)[3]; the first extent is not carried by the pointer. Supply the actual row count separately. Each row in a real multidimensional array is contiguous; moving one row advances sizeof a[0], not a fixed number of host bytes. Compare the <a href=\"#/chapter/pointers/3\">pointer prerequisite</a>.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\nstatic int last(size_t rows,int a[][3],int *out){\n    if(!rows)return 0;\n    *out=a[rows-1][2];\n    return 1;\n}\nint main(void){\n    int a[2][3]={{1,2,3},{4,5,6}};\n    int (*row)[3]=a;\n    int *items[3]={&a[0][0],&a[1][0],&a[1][2]};\n    int result=-1;\n    int ok=last(2,row,&result);\n    printf(\"row=%d indirect=%d result=%d ok=%d\\n\",row[1][2],*items[1],result,ok);\n    printf(\"row stride equals row size=%d\\n\",\n           sizeof *row==sizeof a[0] && (row+1)==&a[1]);\n    ok=last(0,row,&result);\n    printf(\"empty=%d retained=%d\\n\",ok,result);\n    return 0;\n}\n",
+        "expected": "row=6 indirect=4 result=6 ok=1\nrow stride equals row size=1\nempty=0 retained=6",
+        "walkthrough": "The pointer-to-row selects the second row then the third element, 6. The pointer array selects its second stored pointer, whose target is the first element of the second row, 4. An empty count returns without reading or changing result.",
+        "pitfall": "Do not flatten a multidimensional object by indexing past an inner row; do not pass an array of pointers as if it were a pointer to a contiguous row. The caller must supply a truthful extent. No specific int or pointer size is assumed.",
+        "prediction": "Which value comes from the pointer array and which from the contiguous row?",
+        "question": "Which type can receive a in this example without a cast?",
+        "choices": [
+          "int **",
+          "int (*)[3]",
+          "int *[3]"
+        ],
+        "answer": 1,
+        "why": "The outer array converts to a pointer to its first element, a three-int row.",
+        "tryit": "Change the second row to {8,9,10}. Predict row=10, indirect=8 and result=10; empty retains 10. Run both versions.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Declarator and target shapes",
+          "headings": [
+            "Declaration",
+            "Meaning",
+            "Element selected"
+          ],
+          "rows": [
+            [
+              "int (*row)[3]",
+              "Pointer to whole row",
+              "row[1][2] → 6"
+            ],
+            [
+              "int *items[3]",
+              "Array of three pointers",
+              "*items[1] → 4"
+            ]
+          ]
+        },
+        "extension": "Compile the separate invalid-type diagnostic probe with python3 tools/check_advanced_c.py --compiler gcc. It is rejected at compile time; do not cast to suppress the diagnostic or execute the invalid access."
+      },
+      "2": {
+        "intro": "Const on a pointed-to type and const on a pointer protect different things.",
+        "explanation": "const int *p permits p to change but disallows writing to *p through that access path. int *const q keeps q bound to the same target but permits changing that int. Neither creates ownership; a const-qualified access does not make an originally mutable object immutable through all aliases. The read-only function receives an explicit length. The non-overlapping output contract matters for restrict: compare the <a href=\"#/chapter/simd-compiler/2\">verified restrict example</a> and never call it with conflicting accesses.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\nstatic int sum(const int *p,size_t n){\n    int total=0;\n    for(size_t i=0;i<n;++i)total+=p[i];\n    return total;\n}\nint main(void){\n    int a[]={2,4,6};\n    const int *p=a;\n    int *const q=&a[1];\n    printf(\"before=%d first=%d\\n\",sum(p,3),*p);\n    *q=8;\n    ++p;\n    printf(\"after=%d suffix=%d q=%d\\n\",sum(a,3),sum(p,2),*q);\n    return 0;\n}\n",
+        "expected": "before=12 first=2\nafter=16 suffix=14 q=8",
+        "walkthrough": "Initially 2+4+6=12. Mutating the second element through q changes the original object. After advancing p, its two-element suffix is 8+6=14; the full sum is 16.",
+        "pitfall": "Do not cast away const to write into a genuinely const object. A pointer does not prove an object's lifetime or length; const is not a thread synchronization mechanism. The small fixture keeps all sums representable.",
+        "prediction": "Predict the suffix sum after q changes its target value.",
+        "question": "Which action is permitted through q?",
+        "choices": [
+          "Reassign q to another element",
+          "Write to the int q points to",
+          "Write through p"
+        ],
+        "answer": 1,
+        "why": "q is a const pointer to mutable int, whereas p points to const int.",
+        "tryit": "Change *q=8 to *q=10. Predict after=18 suffix=16 q=10; the initial result is unchanged.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Qualifiers on different parts of a declaration",
+          "headings": [
+            "Type",
+            "May change pointer?",
+            "May write through pointer?"
+          ],
+          "rows": [
+            [
+              "const int *",
+              "Yes",
+              "No"
+            ],
+            [
+              "int *const",
+              "No",
+              "Yes"
+            ],
+            [
+              "const int *const",
+              "No",
+              "No"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "advanced-objects": {
+    "intro": "Compose checked dynamically sized objects and explicit representations rather than assuming host packing.",
+    "outcomes": [
+      "Allocate a flexible tail with overflow and failure handling.",
+      "Use memmove for overlap and memcpy for disjoint ranges.",
+      "Encode logical fields explicitly; distinguish byte comparison from object equality."
+    ],
+    "practicePlan": {
+      "goal": "Keep an owned payload and its portable representation consistent across success/rejection.",
+      "tasks": [
+        "Run both original and edited examples.",
+        "Trace overflow retention and zero-length ownership.",
+        "Compare explicit encoded values and copy equality."
+      ],
+      "checks": [
+        "No invalid access or allocation-size overflow.",
+        "The oracle checks each byte, not raw struct padding."
+      ],
+      "example": "advanced-objects-1"
+    },
+    "topics": {
+      "1": {
+        "intro": "A flexible array member is a tail owned by the surrounding allocation.",
+        "explanation": "A struct with a final flexible array member can store variable-length data. sizeof the struct may include padding and excludes the flexible elements; allocate sizeof *sample plus the requested payload only after checking addition. Track the logical length separately. An opaque handle in a public header can conceal this representation so callers use checked operations instead of guessing offsets.",
+        "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Sample { size_t n; unsigned char data[]; };\nstatic int make_sample(size_t n,struct Sample **out){\n    if(n>SIZE_MAX-sizeof(struct Sample))return 0;\n    struct Sample *p=malloc(sizeof *p+n);\n    if(!p)return 0;\n    p->n=n;\n    *out=p;\n    return 1;\n}\nint main(void){\n    struct Sample *s=NULL;\n    if(!make_sample(4,&s))return 1;\n    memcpy(s->data,\"abcd\",4);\n    memmove(s->data+1,s->data,3);\n    printf(\"len=%zu bytes=%.*s\\n\",s->n,(int)s->n,(const char *)s->data);\n    struct Sample *old=s;\n    int ok=make_sample(SIZE_MAX,&s);\n    printf(\"overflow=%d retained=%d\\n\",!ok,s==old);\n    free(s);\n    s=NULL;\n    if(!make_sample(0,&s))return 2;\n    printf(\"empty=%zu\\n\",s->n);\n    free(s);\n    return 0;\n}\n",
+        "expected": "len=4 bytes=aabc\noverflow=1 retained=1\nempty=0",
+        "walkthrough": "Only the requested four bytes are initialized, then memmove shifts the first three one position to the right. The overflow check runs before malloc and leaves the old handle untouched. An empty handle has no accessible payload.",
+        "pitfall": "Do not assume padding or flexible-array offsets are file-layout constants. Do not read the empty tail or treat the four bytes as a null-terminated string. The bounded precision prints only initialized characters. A failed allocation must not overwrite a live handle.",
+        "prediction": "Name the bytes after the overlapping move and the state of s after the rejected size.",
+        "question": "Why use memmove for shifting this payload?",
+        "choices": [
+          "Because it accepts overlapping regions",
+          "Because memcpy always allocates a second array",
+          "Because it creates a null terminator"
+        ],
+        "answer": 0,
+        "why": "memmove has defined overlapping-copy semantics; memcpy requires nonoverlap.",
+        "tryit": "Change the four input bytes to \"wxyz\". Predict wwxy, retained handle, and empty=0.",
+        "input": "",
+        "extension": "The independent native checker also tests an injected allocation failure without requiring the host to run out of memory."
+      },
+      "2": {
+        "intro": "Object representation and logical field equality are different contracts.",
+        "explanation": "Designated initializers name the fields. Bit-fields may save space but the allocation order, padding and signed plain-int bit-field behavior depend on implementation. Serialize explicit, bounded byte values instead of copying the raw struct. memset assigns a byte pattern; it is not general numeric assignment. memcmp compares the supplied bytes lexicographically as unsigned-char values, including padding if the supplied range contains it. This is not logical field equality; avoid relying on padding.",
+        "code": "#include <stdio.h>\n#include <string.h>\nstruct Flags { unsigned ready:1; unsigned level:3; };\nstatic void encode(struct Flags f,unsigned char bytes[2]){\n    bytes[0]=(unsigned char)f.ready;\n    bytes[1]=(unsigned char)f.level;\n}\nint main(void){\n    struct Flags f={.level=5,.ready=1};\n    unsigned char a[2],b[2],blank[2];\n    encode(f,a);\n    memcpy(b,a,sizeof b);\n    memset(blank,0,sizeof blank);\n    printf(\"encoded=%u,%u copy_equal=%d zero=%u,%u\\n\",\n           (unsigned)a[0],(unsigned)a[1],memcmp(a,b,2)==0,\n           (unsigned)blank[0],(unsigned)blank[1]);\n    b[1]=0;\n    printf(\"after_edit_equal=%d\\n\",memcmp(a,b,2)==0);\n    return 0;\n}\n",
+        "expected": "encoded=1,5 copy_equal=1 zero=0,0\nafter_edit_equal=0",
+        "walkthrough": "The encoded representation contains exactly two unsigned-char values; the copied array matches those two values. Setting b[1] to zero changes the copy, not the original. No byte of the struct representation is inspected.",
+        "pitfall": "Do not compare uninitialized padding or persist bit-field storage as a portable protocol. A zero-filled byte array is useful for this explicit encoding; do not assume an all-zero object representation is a null pointer or a floating-point zero.",
+        "prediction": "Predict the encoded values and the two equality results.",
+        "question": "Which representation is suitable for this documented two-field encoding?",
+        "choices": [
+          "Raw struct bytes including padding",
+          "Two explicit unsigned-char values",
+          "The compiler's bit-field packing"
+        ],
+        "answer": 1,
+        "why": "Explicit values make the data contract independent of struct packing.",
+        "tryit": "Change .level=5 to .level=3. Predict encoded=1,3; both equality results remain the same.",
+        "input": ""
+      }
+    }
+  },
+  "advanced-interfaces": {
+    "intro": "Choose typed public interfaces and hide implementation details while inspecting language facilities.",
+    "outcomes": [
+      "Use type-generic selection with single evaluation.",
+      "Explain preprocessing tokens and default argument promotions.",
+      "Use a typed wrapper and actual separate translation units."
+    ],
+    "practicePlan": {
+      "goal": "Defend the argument and ownership contract of a small C library.",
+      "tasks": [
+        "Run the generic and variadic original and edited fixtures.",
+        "Explain rejection before a mismatched call.",
+        "Build the opaque library and inspect actual link results."
+      ],
+      "checks": [
+        "Check increment and numeric outputs exactly.",
+        "Never execute an invalid variadic call; no unverified shared-library availability."
+      ],
+      "example": "advanced-interfaces-1"
+    },
+    "topics": {
+      "1": {
+        "intro": "A type-generic selection can choose a typed function without evaluating its controlling expression.",
+        "explanation": "_Generic selects an association based on the controlling expression's type, which is not evaluated. Select a function designator, then call with a parenthesized argument exactly once. Function-like macros require care with precedence and repeated evaluation; stringification with # and token pasting with ## operate on preprocessing tokens, not runtime strings.",
+        "code": "#include <stdio.h>\nstatic int twice_int(int x){return x*2;}\nstatic double twice_double(double x){return x*2.0;}\n#define TWICE(x) _Generic((x),int:twice_int,double:twice_double)(x)\n#define SPELL(x) #x\n#define JOIN(a,b) a##b\nint main(void){\n    int i=3;\n    int result=TWICE(i++);\n    int JOIN(row,2)=7;\n    printf(\"generic=%d i=%d double=%.1f\\n\",result,i,TWICE(1.25));\n    printf(\"token=%s value=%d\\n\",SPELL(row2),row2);\n    return 0;\n}\n",
+        "expected": "generic=6 i=4 double=2.5\ntoken=row2 value=7",
+        "walkthrough": "The controlling expression i++ selects int without executing the increment. The function call evaluates it once, passing the old 3 and incrementing i to 4. Token pasting forms the identifier row2; stringification forms the literal text.",
+        "pitfall": "Do not assume a macro's arguments are evaluated once unless its expansion establishes that. The arithmetic is safe only for the small demonstrated values. Unsupported types have no matching association here; diagnose rather than silently cast.",
+        "prediction": "Predict result and i after the single call.",
+        "question": "How many times does i++ execute here?",
+        "choices": [
+          "Zero",
+          "One",
+          "Two"
+        ],
+        "answer": 1,
+        "why": "The controlling expression is unevaluated; the selected call receives the evaluated argument once.",
+        "tryit": "Change i=3 to i=5. Predict generic=10 i=6 while the double and token results stay unchanged.",
+        "input": ""
+      },
+      "2": {
+        "intro": "Variadic interfaces need an explicit agreement about argument count and promoted types.",
+        "explanation": "A variadic function uses va_start, va_arg and va_end with the types actually passed after default argument promotions. A float promotes to double, and signed char promotes to int because int can represent its range. An unsigned integer type subject to integer promotion promotes to int if every value fits, otherwise to unsigned int. Reading a missing or incompatible argument is not a valid rejection strategy. Prefer a typed array interface when the input count or types are not known at compile time. The bounded wrapper below validates the array length before using the private variadic helper.",
+        "code": "#include <stdio.h>\n#include <stdarg.h>\n#include <stddef.h>\nstatic double total_two(int count,...){\n    va_list ap;\n    va_start(ap,count);\n    double sum=0;\n    for(int i=0;i<count;++i)sum+=va_arg(ap,double);\n    va_end(ap);\n    return sum;\n}\nstatic int total(const double *a,size_t n,double *out){\n    if(n!=2)return 0;\n    *out=total_two(2,a[0],a[1]);\n    return 1;\n}\nint main(void){\n    double a[]={1.25,2.5},answer=99;\n    int ok=total(a,2,&answer);\n    printf(\"ok=%d total=%.2f\\n\",ok,answer);\n    ok=total(a,1,&answer);\n    printf(\"wrong count=%d retained=%.2f\\n\",ok,answer);\n    float x=1.25f;\n    printf(\"promoted float total=%.2f\\n\",total_two(2,x,2.5));\n    return 0;\n}\n",
+        "expected": "ok=1 total=3.75\nwrong count=0 retained=3.75\npromoted float total=3.75",
+        "walkthrough": "The helper receives exactly two doubles in each valid call; the second call's float is promoted to double. The wrapper rejects an incompatible length before calling the helper and retains the prior answer.",
+        "pitfall": "Do not attempt to discover a variadic argument's type or count by reading past a declared contract. A real public library should expose a typed API, hide private helpers, and validate inputs before handing them off.",
+        "prediction": "Predict the accepted and rejected results and explain the promotion.",
+        "question": "Why must the typed wrapper reject n=1 before the private call?",
+        "choices": [
+          "A variadic reader cannot safely discover missing arguments",
+          "va_arg always returns zero for missing values",
+          "A compiler automatically checks runtime count"
+        ],
+        "answer": 0,
+        "why": "The caller and callee must agree on the actual supplied arguments; the wrapper establishes that precondition.",
+        "tryit": "Change the second array value from 2.5 to 3.5. Predict total=4.75 and retained=4.75; the separate promotion example is unchanged.",
+        "input": "",
+        "extension": "Run the separate translation-unit/library checker in the terminal. Inspect the public opaque declaration, private definition and archive linkage; the optional shared-library check identifies only actual supported toolchain output."
+      }
+    }
   }
 };

@@ -1,4 +1,4 @@
-# Chapter 43: Data layout and blocks
+# Chapter 46: Data layout and blocks
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Keep row identity while changing how fields occupy memory.
 - Copy initialized rows into separate contiguous columns.
 - Partition a count into blocks and an exact tail.
 
-## 43.1 Rows and contiguous columns
+## 46.1 Rows and contiguous columns
 
 A row stores its fields together; columns store each field in its own array.
 
@@ -111,7 +111,7 @@ make example EXAMPLE=simd-layout-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.2 Blocking without padding reads
+## 46.2 Blocking without padding reads
 
 Partition contiguous fields into blocks, then process just the remaining initialized elements.
 

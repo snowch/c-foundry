@@ -6,7 +6,7 @@ for(const f of ['lessons','course','completion','part1','part2','part3','part4',
 const $=id=>w.document.getElementById(id),go=route=>{w.history.pushState(null,'','#'+route);w.dispatchEvent(new w.HashChangeEvent('hashchange'));};
 const chapters=w.COURSE.chapters.filter(c=>c.part===0);assert.equal(chapters.length,5);assert.ok(chapters.every(c=>c.part===0));assert.equal(w.LESSONS.filter(l=>l.isExample&&chapters.some(c=>c.id===l.chapterId)).length,26);assert.equal(w.LESSONS.filter(l=>!l.isExample).length,17);
 const originalPanel=w.document.querySelector('.coding-panel');
-const fixtures=JSON.parse(fs.readFileSync('native/examples/tests.json','utf8'));assert.equal(Object.keys(fixtures).length,255);
+const fixtures=JSON.parse(fs.readFileSync('native/examples/tests.json','utf8'));assert.equal(Object.keys(fixtures).length,261);
 for(const c of chapters){
  go('/chapter/'+c.id);assert.match($('preview-content').textContent,/What you will learn/);assert.ok(!$('preview-content').textContent.includes('Preview page.'));
  for(const t of c.topics){
@@ -27,5 +27,5 @@ $('reset-button').click();assert.equal(w.location.hash,'#/chapter/control-flow/1
 $('run-button').click();go('/course');assert.equal(w.location.hash,'#/chapter/control-flow/1');assert.ok($('editor').readOnly);worker.emit({type:'error',message:'syntax error',diagnostics:'expected semicolon'});assert.ok(!$('output').classList.contains('error'));assert.match($('run-diagnostics').textContent,/expected semicolon/);assert.match($('output-context').textContent,/Previous successful output/);assert.equal($('editor').readOnly,false);
 $('run-button').click();$('stop-button').click();assert.match($('engine-status').textContent,/Stopped/);assert.match($('output-context').textContent,/stopped|cancelled/);assert.equal(w.location.hash,'#/chapter/control-flow/1');assert.equal($('editor').readOnly,false);
 go('/lesson/hello');$('next-button').click();assert.equal(w.location.hash,'#/chapter/values/1');go('/lesson/functions');$('next-button').click();assert.equal(w.location.hash,'#/lesson/loops');$('next-button').click();assert.equal(w.location.hash,'#/chapter/arrays-strings/1');
-go('/course');assert.equal(w.document.querySelectorAll('.course-part li').length,57);assert.equal(w.document.querySelectorAll('.course-part')[0].textContent.includes('planned topics'),false);go('/chapter/searching');assert.match($('preview-content').textContent,/What you will learn/);
+go('/course');assert.equal(w.document.querySelectorAll('.course-part li').length,60);assert.equal(w.document.querySelectorAll('.course-part')[0].textContent.includes('planned topics'),false);go('/chapter/searching');assert.match($('preview-content').textContent,/What you will learn/);
 console.log('PASS all 26 authored topics, quiz feedback, native parity, inline run/error/stop/reset, drafts and legacy links, ungraded progress, chapter order, and authored later chapters');dom.window.close();

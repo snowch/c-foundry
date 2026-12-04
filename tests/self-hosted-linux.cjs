@@ -154,6 +154,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      for(const marker of ['PASS D2 reversed min/max negative control','PASS D2 thread negative control: wrong partition','PASS D2 thread negative control: duplicate worker','PASS D2 thread negative control: duplicate contribution','PASS D2 actual POSIX locked/local ranges, empty/tails, partial join and independent worker results','PASS D2 counter availability parser negative controls'])assert.equal(lines.filter(line=>line===marker).length,1);
      assert.equal(lines.filter(line=>line.startsWith('Optional native POSIX')||line.includes('samples_ns=')||line.startsWith('Actual process-wide counter')).length,0);
     });
+    await runTinydbStage(send,frame,perfReport,'advanced_c_'+cc,'python3 -u tools/check_advanced_c.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/performance-guest.json',lines=>{
+     for(const id of ['advanced-declarations-1','advanced-declarations-2','advanced-objects-1','advanced-objects-2','advanced-interfaces-1','advanced-interfaces-2'])assert.equal(lines.filter(line=>line==='PASS E1 independent original/edit: '+id).length,1);
+     for(const name of ['pointer shape','pointee const','pointer const','unsupported generic','opaque type'])assert.equal(lines.filter(line=>line==='PASS E1 compile-only diagnostic: '+name).length,1);
+     for(const marker of ['PASS E1 controlled allocation failure retains output','PASS E1 separate translation units and opaque caller','PASS E1 static archive link','PASS E1 opaque first/last, rejected indices and zero-length owner','PASS E1 safe wrong-status setter rejected','PASS E1 opaque controlled allocation failure and exact release accounting'])assert.equal(lines.filter(line=>line===marker).length,1);
+    });
    }
    console.log('PASS real guest GCC/Clang count-only performance originals, edits and separate-TU correctness');
    });

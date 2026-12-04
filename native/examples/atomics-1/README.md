@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 37.1 Atomic operations and happens-before relationships
+## 40.1 Atomic operations and happens-before relationships
 
 An atomic read-modify-write updates one atomic object without lost increments. Ordering other objects is a separate requirement.
 

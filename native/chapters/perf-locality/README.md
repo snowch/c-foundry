@@ -1,4 +1,4 @@
-# Chapter 48: Locality and bounded traversals
+# Chapter 51: Locality and bounded traversals
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Relate actual C access order to locality hypotheses, then check every coordinate
 - Prove coverage for partial tiles and empty dimensions.
 - Distinguish logical visits and native timings from modeled cache or hardware events.
 
-## 48.1 Row, column and tiled order
+## 51.1 Row, column and tiled order
 
 Traverse identical initialized elements in row-major, column-major and tiled order. The output shows logical access order, not physical cache transactions.
 
@@ -116,7 +116,7 @@ make example EXAMPLE=perf-locality-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 48.2 Verify partial tiles and coverage
+## 51.2 Verify partial tiles and coverage
 
 Check the full coordinate coverage of every tile size before interpreting performance. A sum alone can hide a missed or repeated position.
 

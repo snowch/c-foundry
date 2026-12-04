@@ -7226,8 +7226,8 @@
       "field": "part/section[0]/p[0]/#text[0]",
       "kind": "interface",
       "original": "4 chapters · 27 lessons",
-      "replacement": "4 chapters · 27 lessons",
-      "disposition": "retain",
+      "replacement": "7 chapters · 33 lessons",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -7244,7 +7244,7 @@
       "field": "part/section[0]/p[2]/#text[0]",
       "kind": "interface",
       "original": "Make C programs and stored formats portable across compilers and platforms.",
-      "replacement": "Investigate C standards, numeric limits, compiler differences and portable file formats.",
+      "replacement": "Investigate C standards, numeric limits, portable formats, advanced declarations, owned objects and typed interfaces.",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -7262,7 +7262,7 @@
       "field": "part/section[0]/p[4]/#text[0]",
       "kind": "interface",
       "original": "0 / 27 lessons complete in this part",
-      "replacement": "0 / 27 lessons marked complete in this part",
+      "replacement": "0 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -8252,8 +8252,8 @@
       "field": "part/section[1]/section[1]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 35: Threads, lifetimes, and shared state",
-      "replacement": "Chapter 35: Threads, lifetimes, and shared state",
-      "disposition": "retain",
+      "replacement": "Chapter 38: Threads, lifetimes, and shared state",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -8369,8 +8369,8 @@
       "field": "part/section[1]/section[2]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 36: Locks and coordination",
-      "replacement": "Chapter 36: Locks and coordination",
-      "disposition": "retain",
+      "replacement": "Chapter 39: Locks and coordination",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -8486,8 +8486,8 @@
       "field": "part/section[1]/section[3]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 37: Atomics and the C memory model",
-      "replacement": "Chapter 37: Atomics and the C memory model",
-      "disposition": "retain",
+      "replacement": "Chapter 40: Atomics and the C memory model",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -8621,8 +8621,8 @@
       "field": "part/section[1]/section[4]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 38: Build a concurrent storage service",
-      "replacement": "Chapter 38: Build a concurrent storage service",
-      "disposition": "retain",
+      "replacement": "Chapter 41: Build a concurrent storage service",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -8918,7 +8918,7 @@
       "field": "part/section[1]/section[1]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: SIMD lanes and arithmetic",
+      "replacement": "Chapter 42: SIMD lanes and arithmetic",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -9035,7 +9035,7 @@
       "field": "part/section[1]/section[2]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Compiler vectorization evidence",
+      "replacement": "Chapter 43: Compiler vectorization evidence",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -9152,7 +9152,7 @@
       "field": "part/section[1]/section[3]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Memory bounds, alignment and masks",
+      "replacement": "Chapter 44: Memory bounds, alignment and masks",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -9269,7 +9269,7 @@
       "field": "part/section[1]/section[4]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Reductions and numeric order",
+      "replacement": "Chapter 45: Reductions and numeric order",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -9386,7 +9386,7 @@
       "field": "part/section[1]/section[5]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Data layout and blocks",
+      "replacement": "Chapter 46: Data layout and blocks",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -9503,7 +9503,7 @@
       "field": "part/section[1]/section[6]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Selection, gather and reduction",
+      "replacement": "Chapter 47: Selection, gather and reduction",
       "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -16856,7 +16856,7 @@
       "field": "progress/0",
       "kind": "count",
       "original": "0 / 27 lessons complete in this part",
-      "replacement": "0 / 27 lessons marked complete in this part",
+      "replacement": "0 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16865,7 +16865,7 @@
       "field": "part/7/progress/0",
       "kind": "count",
       "original": "0 / 27 lessons complete",
-      "replacement": "0 / 27 complete (reading marks, not mastery)",
+      "replacement": "0 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16874,7 +16874,7 @@
       "field": "progress/1",
       "kind": "count",
       "original": "1 / 27 lessons complete in this part",
-      "replacement": "1 / 27 lessons marked complete in this part",
+      "replacement": "1 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16901,7 +16901,7 @@
       "field": "part/7/progress/1",
       "kind": "count",
       "original": "1 / 27 lessons complete",
-      "replacement": "1 / 27 complete (reading marks, not mastery)",
+      "replacement": "1 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16910,7 +16910,7 @@
       "field": "progress/2",
       "kind": "count",
       "original": "2 / 27 lessons complete in this part",
-      "replacement": "2 / 27 lessons marked complete in this part",
+      "replacement": "2 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16937,7 +16937,7 @@
       "field": "part/7/progress/2",
       "kind": "count",
       "original": "2 / 27 lessons complete",
-      "replacement": "2 / 27 complete (reading marks, not mastery)",
+      "replacement": "2 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16946,7 +16946,7 @@
       "field": "progress/3",
       "kind": "count",
       "original": "3 / 27 lessons complete in this part",
-      "replacement": "3 / 27 lessons marked complete in this part",
+      "replacement": "3 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16973,7 +16973,7 @@
       "field": "part/7/progress/3",
       "kind": "count",
       "original": "3 / 27 lessons complete",
-      "replacement": "3 / 27 complete (reading marks, not mastery)",
+      "replacement": "3 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16982,7 +16982,7 @@
       "field": "progress/4",
       "kind": "count",
       "original": "4 / 27 lessons complete in this part",
-      "replacement": "4 / 27 lessons marked complete in this part",
+      "replacement": "4 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17009,7 +17009,7 @@
       "field": "part/7/progress/4",
       "kind": "count",
       "original": "4 / 27 lessons complete",
-      "replacement": "4 / 27 complete (reading marks, not mastery)",
+      "replacement": "4 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17018,7 +17018,7 @@
       "field": "progress/5",
       "kind": "count",
       "original": "5 / 27 lessons complete in this part",
-      "replacement": "5 / 27 lessons marked complete in this part",
+      "replacement": "5 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17045,7 +17045,7 @@
       "field": "part/7/progress/5",
       "kind": "count",
       "original": "5 / 27 lessons complete",
-      "replacement": "5 / 27 complete (reading marks, not mastery)",
+      "replacement": "5 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17054,7 +17054,7 @@
       "field": "progress/6",
       "kind": "count",
       "original": "6 / 27 lessons complete in this part",
-      "replacement": "6 / 27 lessons marked complete in this part",
+      "replacement": "6 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17081,7 +17081,7 @@
       "field": "part/7/progress/6",
       "kind": "count",
       "original": "6 / 27 lessons complete",
-      "replacement": "6 / 27 complete (reading marks, not mastery)",
+      "replacement": "6 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17090,7 +17090,7 @@
       "field": "progress/7",
       "kind": "count",
       "original": "7 / 27 lessons complete in this part",
-      "replacement": "7 / 27 lessons marked complete in this part",
+      "replacement": "7 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17117,7 +17117,7 @@
       "field": "part/7/progress/7",
       "kind": "count",
       "original": "7 / 27 lessons complete",
-      "replacement": "7 / 27 complete (reading marks, not mastery)",
+      "replacement": "7 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17126,7 +17126,7 @@
       "field": "progress/8",
       "kind": "count",
       "original": "8 / 27 lessons complete in this part",
-      "replacement": "8 / 27 lessons marked complete in this part",
+      "replacement": "8 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17153,7 +17153,7 @@
       "field": "part/7/progress/8",
       "kind": "count",
       "original": "8 / 27 lessons complete",
-      "replacement": "8 / 27 complete (reading marks, not mastery)",
+      "replacement": "8 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17162,7 +17162,7 @@
       "field": "progress/9",
       "kind": "count",
       "original": "9 / 27 lessons complete in this part",
-      "replacement": "9 / 27 lessons marked complete in this part",
+      "replacement": "9 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17189,7 +17189,7 @@
       "field": "part/7/progress/9",
       "kind": "count",
       "original": "9 / 27 lessons complete",
-      "replacement": "9 / 27 complete (reading marks, not mastery)",
+      "replacement": "9 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17198,7 +17198,7 @@
       "field": "progress/10",
       "kind": "count",
       "original": "10 / 27 lessons complete in this part",
-      "replacement": "10 / 27 lessons marked complete in this part",
+      "replacement": "10 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17225,7 +17225,7 @@
       "field": "part/7/progress/10",
       "kind": "count",
       "original": "10 / 27 lessons complete",
-      "replacement": "10 / 27 complete (reading marks, not mastery)",
+      "replacement": "10 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17234,7 +17234,7 @@
       "field": "progress/11",
       "kind": "count",
       "original": "11 / 27 lessons complete in this part",
-      "replacement": "11 / 27 lessons marked complete in this part",
+      "replacement": "11 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17261,7 +17261,7 @@
       "field": "part/7/progress/11",
       "kind": "count",
       "original": "11 / 27 lessons complete",
-      "replacement": "11 / 27 complete (reading marks, not mastery)",
+      "replacement": "11 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17270,7 +17270,7 @@
       "field": "progress/12",
       "kind": "count",
       "original": "12 / 27 lessons complete in this part",
-      "replacement": "12 / 27 lessons marked complete in this part",
+      "replacement": "12 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17297,7 +17297,7 @@
       "field": "part/7/progress/12",
       "kind": "count",
       "original": "12 / 27 lessons complete",
-      "replacement": "12 / 27 complete (reading marks, not mastery)",
+      "replacement": "12 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17306,7 +17306,7 @@
       "field": "progress/13",
       "kind": "count",
       "original": "13 / 27 lessons complete in this part",
-      "replacement": "13 / 27 lessons marked complete in this part",
+      "replacement": "13 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17333,7 +17333,7 @@
       "field": "part/7/progress/13",
       "kind": "count",
       "original": "13 / 27 lessons complete",
-      "replacement": "13 / 27 complete (reading marks, not mastery)",
+      "replacement": "13 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17342,7 +17342,7 @@
       "field": "progress/14",
       "kind": "count",
       "original": "14 / 27 lessons complete in this part",
-      "replacement": "14 / 27 lessons marked complete in this part",
+      "replacement": "14 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17369,7 +17369,7 @@
       "field": "part/7/progress/14",
       "kind": "count",
       "original": "14 / 27 lessons complete",
-      "replacement": "14 / 27 complete (reading marks, not mastery)",
+      "replacement": "14 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17378,7 +17378,7 @@
       "field": "progress/15",
       "kind": "count",
       "original": "15 / 27 lessons complete in this part",
-      "replacement": "15 / 27 lessons marked complete in this part",
+      "replacement": "15 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17405,7 +17405,7 @@
       "field": "part/7/progress/15",
       "kind": "count",
       "original": "15 / 27 lessons complete",
-      "replacement": "15 / 27 complete (reading marks, not mastery)",
+      "replacement": "15 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17414,7 +17414,7 @@
       "field": "progress/16",
       "kind": "count",
       "original": "16 / 27 lessons complete in this part",
-      "replacement": "16 / 27 lessons marked complete in this part",
+      "replacement": "16 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17441,7 +17441,7 @@
       "field": "part/7/progress/16",
       "kind": "count",
       "original": "16 / 27 lessons complete",
-      "replacement": "16 / 27 complete (reading marks, not mastery)",
+      "replacement": "16 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17450,7 +17450,7 @@
       "field": "progress/17",
       "kind": "count",
       "original": "17 / 27 lessons complete in this part",
-      "replacement": "17 / 27 lessons marked complete in this part",
+      "replacement": "17 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17477,7 +17477,7 @@
       "field": "part/7/progress/17",
       "kind": "count",
       "original": "17 / 27 lessons complete",
-      "replacement": "17 / 27 complete (reading marks, not mastery)",
+      "replacement": "17 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17486,7 +17486,7 @@
       "field": "progress/18",
       "kind": "count",
       "original": "18 / 27 lessons complete in this part",
-      "replacement": "18 / 27 lessons marked complete in this part",
+      "replacement": "18 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17513,7 +17513,7 @@
       "field": "part/7/progress/18",
       "kind": "count",
       "original": "18 / 27 lessons complete",
-      "replacement": "18 / 27 complete (reading marks, not mastery)",
+      "replacement": "18 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17522,7 +17522,7 @@
       "field": "progress/19",
       "kind": "count",
       "original": "19 / 27 lessons complete in this part",
-      "replacement": "19 / 27 lessons marked complete in this part",
+      "replacement": "19 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17549,7 +17549,7 @@
       "field": "part/7/progress/19",
       "kind": "count",
       "original": "19 / 27 lessons complete",
-      "replacement": "19 / 27 complete (reading marks, not mastery)",
+      "replacement": "19 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17558,7 +17558,7 @@
       "field": "progress/20",
       "kind": "count",
       "original": "20 / 27 lessons complete in this part",
-      "replacement": "20 / 27 lessons marked complete in this part",
+      "replacement": "20 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17585,7 +17585,7 @@
       "field": "part/7/progress/20",
       "kind": "count",
       "original": "20 / 27 lessons complete",
-      "replacement": "20 / 27 complete (reading marks, not mastery)",
+      "replacement": "20 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17594,7 +17594,7 @@
       "field": "progress/21",
       "kind": "count",
       "original": "21 / 27 lessons complete in this part",
-      "replacement": "21 / 27 lessons marked complete in this part",
+      "replacement": "21 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17621,7 +17621,7 @@
       "field": "part/7/progress/21",
       "kind": "count",
       "original": "21 / 27 lessons complete",
-      "replacement": "21 / 27 complete (reading marks, not mastery)",
+      "replacement": "21 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17630,7 +17630,7 @@
       "field": "progress/22",
       "kind": "count",
       "original": "22 / 27 lessons complete in this part",
-      "replacement": "22 / 27 lessons marked complete in this part",
+      "replacement": "22 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17657,7 +17657,7 @@
       "field": "part/7/progress/22",
       "kind": "count",
       "original": "22 / 27 lessons complete",
-      "replacement": "22 / 27 complete (reading marks, not mastery)",
+      "replacement": "22 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17666,7 +17666,7 @@
       "field": "progress/23",
       "kind": "count",
       "original": "23 / 27 lessons complete in this part",
-      "replacement": "23 / 27 lessons marked complete in this part",
+      "replacement": "23 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17693,7 +17693,7 @@
       "field": "part/7/progress/23",
       "kind": "count",
       "original": "23 / 27 lessons complete",
-      "replacement": "23 / 27 complete (reading marks, not mastery)",
+      "replacement": "23 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17702,7 +17702,7 @@
       "field": "progress/24",
       "kind": "count",
       "original": "24 / 27 lessons complete in this part",
-      "replacement": "24 / 27 lessons marked complete in this part",
+      "replacement": "24 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17729,7 +17729,7 @@
       "field": "part/7/progress/24",
       "kind": "count",
       "original": "24 / 27 lessons complete",
-      "replacement": "24 / 27 complete (reading marks, not mastery)",
+      "replacement": "24 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17738,7 +17738,7 @@
       "field": "progress/25",
       "kind": "count",
       "original": "25 / 27 lessons complete in this part",
-      "replacement": "25 / 27 lessons marked complete in this part",
+      "replacement": "25 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17765,7 +17765,7 @@
       "field": "part/7/progress/25",
       "kind": "count",
       "original": "25 / 27 lessons complete",
-      "replacement": "25 / 27 complete (reading marks, not mastery)",
+      "replacement": "25 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17774,7 +17774,7 @@
       "field": "progress/26",
       "kind": "count",
       "original": "26 / 27 lessons complete in this part",
-      "replacement": "26 / 27 lessons marked complete in this part",
+      "replacement": "26 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17801,7 +17801,7 @@
       "field": "part/7/progress/26",
       "kind": "count",
       "original": "26 / 27 lessons complete",
-      "replacement": "26 / 27 complete (reading marks, not mastery)",
+      "replacement": "26 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17810,7 +17810,7 @@
       "field": "progress/27",
       "kind": "count",
       "original": "27 / 27 lessons complete in this part",
-      "replacement": "27 / 27 lessons marked complete in this part",
+      "replacement": "27 / 33 lessons marked complete in this part",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17837,7 +17837,7 @@
       "field": "part/7/progress/27",
       "kind": "count",
       "original": "27 / 27 lessons complete",
-      "replacement": "27 / 27 complete (reading marks, not mastery)",
+      "replacement": "27 / 33 complete (reading marks, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -20042,7 +20042,7 @@
       "field": "outline/div[2]/article[6]/a[0]/p[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "C standards, numeric limits and portability.",
+      "replacement": "C standards, numeric limits, portability and advanced interfaces.",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20051,7 +20051,7 @@
       "field": "outline/div[2]/article[6]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapters 31–34 · 27 lessons",
+      "replacement": "Chapters 31–37 · 33 lessons",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20060,7 +20060,7 @@
       "field": "outline/div[2]/article[6]/a[0]/p[4]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "0 / 27 complete",
+      "replacement": "0 / 33 complete",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20132,7 +20132,7 @@
       "field": "outline/div[2]/article[7]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapters 35–38 · 14 lessons",
+      "replacement": "Chapters 38–41 · 14 lessons",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20213,7 +20213,7 @@
       "field": "outline/div[2]/article[8]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapters 39–45 · 15 lessons",
+      "replacement": "Chapters 42–48 · 15 lessons",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20294,7 +20294,7 @@
       "field": "outline/div[2]/article[9]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapters 46–51 · 13 lessons",
+      "replacement": "Chapters 49–54 · 13 lessons",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20375,7 +20375,7 @@
       "field": "outline/div[2]/article[10]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapters 52–57 · 18 lessons",
+      "replacement": "Chapters 55–60 · 18 lessons",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -22135,6 +22135,303 @@
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 35: Advanced declarations and qualifiers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Pointers to rows and arrays of pointers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Read-only access and pointer qualifiers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-declarations/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[5]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Trace array shape and qualifiers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 36: Owned flexible objects and explicit representations",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Flexible array ownership and overlap",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Bit-fields, initialization and byte encoding",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-objects/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[6]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Preserve ownership and encode fields",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 37: Typed interfaces and composition",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Generic selection and macro tokens",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Variadic promotions and typed contracts",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/advanced-interfaces/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/7",
+      "field": "part/section[1]/section[7]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Compose a checked interface",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
       "route": "#/part/8",
       "field": "part/section[1]/section[1]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
@@ -22247,7 +22544,7 @@
       "field": "part/section[1]/section[7]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 48: Target-specific SIMD and dispatch",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22445,7 +22742,7 @@
       "field": "part/section[1]/section[1]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 46: Performance experiments and correctness",
+      "replacement": "Chapter 49: Performance experiments and correctness",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22562,7 +22859,7 @@
       "field": "part/section[1]/section[2]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 47: Compiler effects and measurement",
+      "replacement": "Chapter 50: Compiler effects and measurement",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22661,7 +22958,7 @@
       "field": "part/section[1]/section[3]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 48: Locality and bounded traversals",
+      "replacement": "Chapter 51: Locality and bounded traversals",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22760,7 +23057,7 @@
       "field": "part/section[1]/section[4]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 49: Counters and profiling evidence",
+      "replacement": "Chapter 52: Counters and profiling evidence",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22859,7 +23156,7 @@
       "field": "part/section[1]/section[5]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 50: Parallel scaling and work partitioning",
+      "replacement": "Chapter 53: Parallel scaling and work partitioning",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22958,7 +23255,7 @@
       "field": "part/section[1]/section[6]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 51: Arithmetic intensity and resource bounds",
+      "replacement": "Chapter 54: Arithmetic intensity and resource bounds",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23246,7 +23543,7 @@
       "field": "part/section[1]/section[1]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 52: Richer queries",
+      "replacement": "Chapter 55: Richer queries",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23363,7 +23660,7 @@
       "field": "part/section[1]/section[2]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 53: Multiple clients, one safe writer",
+      "replacement": "Chapter 56: Multiple clients, one safe writer",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23480,7 +23777,7 @@
       "field": "part/section[1]/section[3]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 54: Concurrent readers and isolation",
+      "replacement": "Chapter 57: Concurrent readers and isolation",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23597,7 +23894,7 @@
       "field": "part/section[1]/section[4]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 55: Snapshots and versioned records",
+      "replacement": "Chapter 58: Snapshots and versioned records",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23714,7 +24011,7 @@
       "field": "part/section[1]/section[5]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 56: Recovery and maintenance",
+      "replacement": "Chapter 59: Recovery and maintenance",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23831,7 +24128,7 @@
       "field": "part/section[1]/section[6]/h3[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Chapter 57: Performance and reliability",
+      "replacement": "Chapter 60: Performance and reliability",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -24014,6 +24311,249 @@
       "replacement": "Part 11: Advanced TinyDB · C Foundry — identical content and links to #/part/11",
       "disposition": "add",
       "rationale": "Preserve old shareable lab route as the same part hub."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/28",
+      "kind": "count",
+      "original": null,
+      "replacement": "28 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-declarations/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-declarations/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/28",
+      "kind": "count",
+      "original": null,
+      "replacement": "28 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/29",
+      "kind": "count",
+      "original": null,
+      "replacement": "29 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-declarations/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-declarations/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/29",
+      "kind": "count",
+      "original": null,
+      "replacement": "29 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/30",
+      "kind": "count",
+      "original": null,
+      "replacement": "30 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-objects/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-objects/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/30",
+      "kind": "count",
+      "original": null,
+      "replacement": "30 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/31",
+      "kind": "count",
+      "original": null,
+      "replacement": "31 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-objects/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-objects/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/31",
+      "kind": "count",
+      "original": null,
+      "replacement": "31 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/32",
+      "kind": "count",
+      "original": null,
+      "replacement": "32 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-interfaces/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-interfaces/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/32",
+      "kind": "count",
+      "original": null,
+      "replacement": "32 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "progress/33",
+      "kind": "count",
+      "original": null,
+      "replacement": "33 / 33 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "chapter-progress/advanced-interfaces/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "reading-mark/advanced-interfaces/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/7/progress/33",
+      "kind": "count",
+      "original": null,
+      "replacement": "33 / 33 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "practice/project-advanced-declarations/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Trace array shape and qualifiers · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "practice/project-advanced-objects/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Preserve ownership and encode fields · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/7",
+      "field": "practice/project-advanced-interfaces/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Compose a checked interface · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
     {
       "route": "#/part/9",
