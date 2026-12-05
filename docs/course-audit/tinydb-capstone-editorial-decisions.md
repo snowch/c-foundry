@@ -260,3 +260,7 @@ practice draft. The full current-version offline guest restore is wired to
 all eleven module identities and contracts; actual emulated execution
 remains mandatory after final accepted-base integration. No physical
 hardware or epic-completion claim.
+
+## Checkpoints 12–13 — staged typed transactions and bounded copied owner (provisional F2 dependency)
+
+Retain the actual eleven preceding learner modules. A portable staged C17 transaction publishes one complete candidate and increments its generation once; rejection preserves the previous rows and output. An owned copy is independent, not concurrent hardware atomicity or durable storage. The POSIX coordinator serializes one writer, counts all reserved requests and uncollected replies, and keeps unique ticket identity distinct from successful generation. It joins immutable disjoint column work before reading and combining complete results; the ordinary path handles fewer than eight rows. Learners edit their own transaction.c and coordinator.c, with reference-linked worked comparisons explicitly separated. Exact native contract and negative controls verify copied request/reply, saturation, ordered publication, lifecycle, joined masks/row identities/aggregates, and failure preservation; the browser checks independent transfer state and draft/export without launching a guest. [Exact provisional capstone delta](tinydb-f3-delta.json). Full accepted-base guest and platform gates remain required; no physical speed, production isolation or durability claim.

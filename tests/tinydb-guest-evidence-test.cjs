@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
 const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators']);
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all eleven restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all thirteen restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -101,3 +101,27 @@ assert.throws(()=>assertOperatorsJourney(operatorLines.map(s=>s.replace('16 cand
 assertOperatorsStarter(['FAIL line 74: db_app_select(app,&spec,&actual).phase==SELECT_DONE']);
 assert.throws(()=>assertOperatorsStarter(['FAIL line 75: wrong check']));
 console.log('PASS exact operators frame and intentional-starter controls');
+
+const {assertTransactionJourney,assertTransactionStarter,assertCoordinatorJourney,assertCoordinatorStarter}=require('./tinydb-guest-evidence.cjs');
+const transactionLines=[
+ 'transaction snapshots: generation0 ids=30,10,50 sum=170; generation1 ids=30,50,42 sum=179',
+ 'transaction rejection: late duplicate/missing/invalid, empty/oversize and saturated generation preserve state',
+ 'PASS TinyDB checkpoint 12: staged typed transaction, generation, copied snapshots and prior queries'
+];
+const ownerLines=[
+ 'coordinator FIFO: tickets=1,2,3,4 outcomes=OK,DUPLICATE,OK,NOT_FOUND generations=1,1,2,2',
+ 'coordinator snapshots: old generation=0 sum=170; fresh generation=2 ids=30,50,42 sum=180',
+ 'coordinator reply ownership: exactly one collector; reuse ticket=2; stale and exhausted rejected',
+ 'coordinator capacity: completed uncollected replies reserve slots; invalid operation receives DB_INVALID',
+ 'parallel analytics: cut=4 masks=5,10,1 count=5 sum=425 min=80 max=90 generation=7',
+ 'parallel oracle: all counts 0..16, both modes, empty shards and checked create/analytics failures',
+ 'coordinator failures: allocation/init/create/lock cleanup and retry verified',
+ 'PASS TinyDB checkpoint 13: bounded copied queue, single writer, coherent snapshots and joined analytics'
+];
+assertTransactionJourney(transactionLines);assertCoordinatorJourney(ownerLines);
+assert.throws(()=>assertTransactionJourney(transactionLines.map(s=>s.replace('sum=179','sum=178'))));
+assert.throws(()=>assertCoordinatorJourney(ownerLines.slice(1)));assert.throws(()=>assertCoordinatorJourney(ownerLines.map(s=>s.replace('generations=1,1,2,2','generations=1,2,3,4'))));
+assertTransactionStarter(['FAIL line 32: db_versioned_init(&initial,&state)==DB_OK']);
+assertCoordinatorStarter(['FAIL line 64: db_coordinator_create(&app,UINTMAX_MAX,&service).code==COORD_OK']);
+assert.throws(()=>assertTransactionStarter(['Build failed.']));assert.throws(()=>assertCoordinatorStarter(['Build failed.']));
+console.log('PASS exact transaction and coordinator frame controls, not completion labels alone');
