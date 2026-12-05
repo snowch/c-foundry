@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 198,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-05T13:27:27.409Z",
-  "role": "implementation",
-  "started_at": "2026-12-05T13:27:27.409Z",
-  "heartbeat_at": "2026-12-05T13:50:15.954Z",
-  "expires_at": null,
-  "finished_at": "2026-12-05T13:50:15.954Z",
-  "outcome": "#148 exact dual approvals, 11 hosted success/6 active, aggregate pending; #147 deploy active. E2/E3+links, F1, G1/G2 portability durable local verified checkpoints; performance depth scoped. Release implementation lease; goal remains active, no merge until exact checks/prior publication.",
+  "epoch": 199,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-05T15:13:26.263Z",
+  "role": "review",
+  "started_at": "2026-12-05T15:13:26.263Z",
+  "heartbeat_at": "2026-12-05T15:13:26.263Z",
+  "expires_at": "2026-12-05T15:33:26.263Z",
+  "finished_at": null,
+  "outcome": "Diagnose #147 publication timeout on exact accepted main; #148 all18 successful independent merge HOLD until predecessor publication. Targeted CI recovery only.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -242,5 +242,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T13:50:15.954Z"
+  "updated_at": "2026-12-05T15:13:26.263Z"
 }
