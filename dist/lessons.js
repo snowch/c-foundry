@@ -887,6 +887,351 @@ window.LESSONS = [
       "answer": 0,
       "why": "The documented interface preserves its caller’s output on rejection."
     }
+  },
+  {
+    "id": "list-extract",
+    "section": 3,
+    "title": "Detach one matching list node",
+    "time": "20 min",
+    "tag": "Independent collection transfer",
+    "concept": "Detach the first matching borrowed node without replacing its identity or freeing it.",
+    "body": "Review <a href=\"#/chapter/lists/2\">linked node structure</a>, <a href=\"#/chapter/lists/3\">pointer-slot removal</a> and <a href=\"#/chapter/lists/4\">ownership and lifetime</a>. These nodes belong to the caller, not the detach function.",
+    "detail": "The caller supplies a valid acyclic chain of zero to six live local nodes. Input integers must be representable as int; the fixture is not an arbitrary-number parser. The head slot and every predecessor next slot are possible links to redirect. Return the actual first matching Node pointer and clear only its next link; do not allocate, free, copy or change node values or labels. On missing value, return NULL and leave the list unchanged.",
+    "task": "Predict the labelled sequence in the box before checking the answer. Complete only detach_first. Input is n, target, then n integer values; labels 1…n identify the actual caller-owned nodes. Run the sample, then try a missing value and a singleton. Choose Check output; the compiled starter intentionally fails matching cases. Review the optional reference after attempting the TODO.",
+    "hint": "Track a pointer to the slot that points at the current node, starting with head. If it matches, save that node, replace the slot with its successor, then clear the detached next.",
+    "assessment": "The fixture compares the returned and traversed pointers with known live nodes, bounds traversal and checks unchanged labels/values. Finite output cases and the maintainer native caller audit of pristine/reference/sample edits (not your arbitrary draft) do not prove all memory safety or algorithm properties; never free the local fixture nodes.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Before: caller owns all four nodes.\n// target = 8; values may repeat.",
+      "html": "<pre>head → [1:5] → [2:8] → [3:8] → [4:0] → NULL</pre>",
+      "question": "Which detached label and remaining labels should target 8 produce?",
+      "choices": [
+        "Return label 3; keep 1,2,4",
+        "Return label 2; keep 1,3,4",
+        "Return a copied node and keep 1,2,3,4"
+      ],
+      "answer": 1,
+      "why": "The contract selects the first matching object, not all equal values or a copy. Redirect the predecessor slot and clear label 2’s next; every caller-owned node stays alive."
+    },
+    "code": "#include <stdio.h>\n#include <stddef.h>\n\nenum { MAX_NODES = 6 };\ntypedef struct Node {\n    int value;\n    unsigned label;\n    struct Node *next;\n} Node;\n\nNode *detach_first(Node **head, int target) {\n    (void)head; (void)target;\n    // TODO: reconnect the slot that points to the first matching node.\n    return NULL;\n}\n\n// Identify a returned/traversed pointer by its actual live object, not\n// by a copied label. Never dereference a pointer outside this fixture.\nstatic int identity(Node nodes[], int n, const Node *p) {\n    if (p == NULL) return 0;\n    for (int i = 0; i < n; ++i)\n        if (p == &nodes[i]) return i + 1;\n    return -1;\n}\n\nint main(void) {\n    int n, target, original[MAX_NODES];\n    Node nodes[MAX_NODES] = {0};\n    if (scanf(\"%d %d\", &n, &target) != 2 || n < 0 || n > MAX_NODES) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &original[i]) != 1) return 1;\n        nodes[i].value = original[i];\n        nodes[i].label = (unsigned)i + 1;\n        nodes[i].next = i + 1 < n ? &nodes[i + 1] : NULL;\n    }\n    Node *head = n ? &nodes[0] : NULL;\n    Node *detached = detach_first(&head, target);\n    int id = identity(nodes, n, detached);\n    int valid = id >= 0, unchanged = 1, seen[MAX_NODES] = {0};\n    int next_null = id == 0 || (id > 0 && nodes[id - 1].next == NULL);\n    printf(\"detached=%d remaining=\", id);\n    int count = 0;\n    for (Node *p = head; p != NULL;) {\n        int at = identity(nodes, n, p);\n        if (at <= 0 || seen[at - 1] || at == id || count >= n) {\n            valid = 0;\n            break;\n        }\n        seen[at - 1] = 1;\n        printf(\"%s%d\", count ? \",\" : \"\", at);\n        ++count;\n        p = nodes[at - 1].next;\n    }\n    if (!count) printf(\"-\");\n    for (int i = 0; i < n; ++i) {\n        if (nodes[i].value != original[i] || nodes[i].label != (unsigned)i + 1)\n            unchanged = 0;\n        if (!seen[i] && i + 1 != id) valid = 0;\n    }\n    printf(\" next_null=%d unchanged=%d valid=%d\\n\", next_null, unchanged, valid);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <stddef.h>\n\nenum { MAX_NODES = 6 };\ntypedef struct Node {\n    int value;\n    unsigned label;\n    struct Node *next;\n} Node;\n\nNode *detach_first(Node **head, int target) {\n    Node **link = head;\n    while (*link != NULL && (*link)->value != target)\n        link = &(*link)->next;\n    Node *detached = *link;\n    if (detached != NULL) {\n        *link = detached->next;\n        detached->next = NULL;\n    }\n    return detached;\n}\n\n// Identify a returned/traversed pointer by its actual live object, not\n// by a copied label. Never dereference a pointer outside this fixture.\nstatic int identity(Node nodes[], int n, const Node *p) {\n    if (p == NULL) return 0;\n    for (int i = 0; i < n; ++i)\n        if (p == &nodes[i]) return i + 1;\n    return -1;\n}\n\nint main(void) {\n    int n, target, original[MAX_NODES];\n    Node nodes[MAX_NODES] = {0};\n    if (scanf(\"%d %d\", &n, &target) != 2 || n < 0 || n > MAX_NODES) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &original[i]) != 1) return 1;\n        nodes[i].value = original[i];\n        nodes[i].label = (unsigned)i + 1;\n        nodes[i].next = i + 1 < n ? &nodes[i + 1] : NULL;\n    }\n    Node *head = n ? &nodes[0] : NULL;\n    Node *detached = detach_first(&head, target);\n    int id = identity(nodes, n, detached);\n    int valid = id >= 0, unchanged = 1, seen[MAX_NODES] = {0};\n    int next_null = id == 0 || (id > 0 && nodes[id - 1].next == NULL);\n    printf(\"detached=%d remaining=\", id);\n    int count = 0;\n    for (Node *p = head; p != NULL;) {\n        int at = identity(nodes, n, p);\n        if (at <= 0 || seen[at - 1] || at == id || count >= n) {\n            valid = 0;\n            break;\n        }\n        seen[at - 1] = 1;\n        printf(\"%s%d\", count ? \",\" : \"\", at);\n        ++count;\n        p = nodes[at - 1].next;\n    }\n    if (!count) printf(\"-\");\n    for (int i = 0; i < n; ++i) {\n        if (nodes[i].value != original[i] || nodes[i].label != (unsigned)i + 1)\n            unchanged = 0;\n        if (!seen[i] && i + 1 != id) valid = 0;\n    }\n    printf(\" next_null=%d unchanged=%d valid=%d\\n\", next_null, unchanged, valid);\n    return 0;\n}\n",
+    "input": "5 9 7 9 9 2 9",
+    "tests": [
+      {
+        "name": "Duplicate first match",
+        "input": "5 9 7 9 9 2 9",
+        "expected": "detached=2 remaining=1,3,4,5 next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Head removal",
+        "input": "5 7 7 9 9 2 9",
+        "expected": "detached=1 remaining=2,3,4,5 next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Tail removal",
+        "input": "3 2 7 9 2",
+        "expected": "detached=3 remaining=1,2 next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Singleton",
+        "input": "1 -4 -4",
+        "expected": "detached=1 remaining=- next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Missing value",
+        "input": "3 9 1 2 3",
+        "expected": "detached=0 remaining=1,2,3 next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Empty list",
+        "input": "0 9",
+        "expected": "detached=0 remaining=- next_null=1 unchanged=1 valid=1"
+      },
+      {
+        "name": "Six nodes, zero and negative values",
+        "input": "6 0 0 -1 0 2 0 -1",
+        "expected": "detached=1 remaining=2,3,4,5,6 next_null=1 unchanged=1 valid=1"
+      }
+    ]
+  },
+  {
+    "id": "queue-move",
+    "section": 3,
+    "title": "Move one item between bounded rings",
+    "time": "20 min",
+    "tag": "Independent collection transfer",
+    "concept": "Move the source front to the destination tail in one all-or-none sequential operation.",
+    "body": "Review <a href=\"#/chapter/queues/2\">circular buffers</a> and <a href=\"#/chapter/queues/3\">bounded rejection</a>. Two separate caller-owned rings have initialized slots, head and count.",
+    "detail": "Each ring has capacity four. The moved output designates a separate caller-owned int, disjoint from both rings; all input integers fit int. Count controls logical membership; the next destination slot is (head + count) modulo capacity. Move only when the source is nonempty and the destination has room. On success copy the moved int to the output, advance source head/count and increment destination count. On rejection leave both complete rings and the output sentinel unchanged. This is a single-threaded contract, not synchronization or hardware atomicity.",
+    "task": "Predict the unfamiliar state below. Fill only move_front. Input is source head/count, destination head/count, then each ring’s logical values in FIFO order. Run the sample and inspect both full sequences, then try full destination or empty source. Check output on all cases; the starter intentionally fails moves but correctly rejects some cases. Read the optional reference after attempting.",
+    "hint": "Reject before removing anything. Read the source front and compute the destination tail while both counts are valid, then publish the two updates and output.",
+    "assessment": "The harness compares full logical sequences, head/count and all named fields/slots on rejection, not struct padding. The maintainer native caller audits pristine/reference/sample-edit variants, not your arbitrary draft; no concurrency or memory-safety proof follows from the finite checks.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// capacity = 4; move_front(&source, &destination, &out);",
+      "html": "<pre>source: head=2 count=2 [8, 9]\ndestination: head=1 count=4 [1, 2, 3, 4]\nout = -999</pre>",
+      "question": "What should happen in this unfamiliar full-destination case?",
+      "choices": [
+        "Remove 8, return false, keep output",
+        "Replace destination’s front with 8",
+        "Return false; leave both rings and out unchanged"
+      ],
+      "answer": 2,
+      "why": "The destination is full. Both preconditions must be checked before popping source; a rejected move cannot lose a caller-owned value or overwrite its sentinel."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { CAPACITY = 4 };\ntypedef struct {\n    int values[CAPACITY];\n    unsigned head, count;\n} Ring;\n\nbool move_front(Ring *source, Ring *destination, int *moved) {\n    (void)source; (void)destination; (void)moved;\n    // TODO: check both preconditions before changing either ring or output.\n    return false;\n}\n\nstatic bool read_ring(Ring *ring, int head, int count) {\n    if (head < 0 || head >= CAPACITY || count < 0 || count > CAPACITY) return false;\n    ring->head = (unsigned)head;\n    ring->count = (unsigned)count;\n    for (unsigned i = 0; i < ring->count; ++i)\n        if (scanf(\"%d\", &ring->values[(ring->head + i) % CAPACITY]) != 1) return false;\n    return true;\n}\n\nstatic bool same(const Ring *a, const Ring *b) {\n    if (a->head != b->head || a->count != b->count) return false;\n    for (unsigned i = 0; i < CAPACITY; ++i)\n        if (a->values[i] != b->values[i]) return false;\n    return true;\n}\n\nstatic bool valid(const Ring *ring) {\n    return ring->head < CAPACITY && ring->count <= CAPACITY;\n}\n\nstatic void print_ring(const char *name, const Ring *ring) {\n    printf(\" %s_head=%u %s_count=%u %s=\", name, ring->head, name, ring->count, name);\n    if (!valid(ring)) { printf(\"invalid\"); return; }\n    if (!ring->count) printf(\"-\");\n    for (unsigned i = 0; i < ring->count; ++i)\n        printf(\"%s%d\", i ? \",\" : \"\", ring->values[(ring->head + i) % CAPACITY]);\n}\n\nint main(void) {\n    int sh, sc, dh, dc, moved = -999;\n    Ring source = {0}, destination = {0};\n    if (scanf(\"%d %d %d %d\", &sh, &sc, &dh, &dc) != 4 ||\n        !read_ring(&source, sh, sc) || !read_ring(&destination, dh, dc)) return 1;\n    Ring saved_source = source, saved_destination = destination;\n    bool ok = move_front(&source, &destination, &moved);\n    bool preserved = ok || (moved == -999 && same(&source, &saved_source) &&\n                            same(&destination, &saved_destination));\n    printf(\"ok=%d moved=%d\", ok, moved);\n    print_ring(\"src\", &source);\n    print_ring(\"dst\", &destination);\n    printf(\" rejected_unchanged=%d valid=%d\\n\", preserved,\n           valid(&source) && valid(&destination));\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { CAPACITY = 4 };\ntypedef struct {\n    int values[CAPACITY];\n    unsigned head, count;\n} Ring;\n\nbool move_front(Ring *source, Ring *destination, int *moved) {\n    if (source->count == 0 || destination->count == CAPACITY) return false;\n    int value = source->values[source->head];\n    unsigned tail = (destination->head + destination->count) % CAPACITY;\n    destination->values[tail] = value;\n    ++destination->count;\n    source->head = (source->head + 1) % CAPACITY;\n    --source->count;\n    *moved = value;\n    return true;\n}\n\nstatic bool read_ring(Ring *ring, int head, int count) {\n    if (head < 0 || head >= CAPACITY || count < 0 || count > CAPACITY) return false;\n    ring->head = (unsigned)head;\n    ring->count = (unsigned)count;\n    for (unsigned i = 0; i < ring->count; ++i)\n        if (scanf(\"%d\", &ring->values[(ring->head + i) % CAPACITY]) != 1) return false;\n    return true;\n}\n\nstatic bool same(const Ring *a, const Ring *b) {\n    if (a->head != b->head || a->count != b->count) return false;\n    for (unsigned i = 0; i < CAPACITY; ++i)\n        if (a->values[i] != b->values[i]) return false;\n    return true;\n}\n\nstatic bool valid(const Ring *ring) {\n    return ring->head < CAPACITY && ring->count <= CAPACITY;\n}\n\nstatic void print_ring(const char *name, const Ring *ring) {\n    printf(\" %s_head=%u %s_count=%u %s=\", name, ring->head, name, ring->count, name);\n    if (!valid(ring)) { printf(\"invalid\"); return; }\n    if (!ring->count) printf(\"-\");\n    for (unsigned i = 0; i < ring->count; ++i)\n        printf(\"%s%d\", i ? \",\" : \"\", ring->values[(ring->head + i) % CAPACITY]);\n}\n\nint main(void) {\n    int sh, sc, dh, dc, moved = -999;\n    Ring source = {0}, destination = {0};\n    if (scanf(\"%d %d %d %d\", &sh, &sc, &dh, &dc) != 4 ||\n        !read_ring(&source, sh, sc) || !read_ring(&destination, dh, dc)) return 1;\n    Ring saved_source = source, saved_destination = destination;\n    bool ok = move_front(&source, &destination, &moved);\n    bool preserved = ok || (moved == -999 && same(&source, &saved_source) &&\n                            same(&destination, &saved_destination));\n    printf(\"ok=%d moved=%d\", ok, moved);\n    print_ring(\"src\", &source);\n    print_ring(\"dst\", &destination);\n    printf(\" rejected_unchanged=%d valid=%d\\n\", preserved,\n           valid(&source) && valid(&destination));\n    return 0;\n}\n",
+    "input": "3 3 2 2 10 20 30 4 5",
+    "tests": [
+      {
+        "name": "Wrapped source and destination",
+        "input": "3 3 2 2 10 20 30 4 5",
+        "expected": "ok=1 moved=10 src_head=0 src_count=2 src=20,30 dst_head=2 dst_count=3 dst=4,5,10 rejected_unchanged=1 valid=1"
+      },
+      {
+        "name": "Destination full",
+        "input": "1 2 3 4 -8 0 1 2 3 4",
+        "expected": "ok=0 moved=-999 src_head=1 src_count=2 src=-8,0 dst_head=3 dst_count=4 dst=1,2,3,4 rejected_unchanged=1 valid=1"
+      },
+      {
+        "name": "Source empty",
+        "input": "2 0 0 2 5 6",
+        "expected": "ok=0 moved=-999 src_head=2 src_count=0 src=- dst_head=0 dst_count=2 dst=5,6 rejected_unchanged=1 valid=1"
+      },
+      {
+        "name": "Both empty",
+        "input": "3 0 1 0",
+        "expected": "ok=0 moved=-999 src_head=3 src_count=0 src=- dst_head=1 dst_count=0 dst=- rejected_unchanged=1 valid=1"
+      },
+      {
+        "name": "Singleton into last free slot",
+        "input": "3 1 1 3 -7 2 2 0",
+        "expected": "ok=1 moved=-7 src_head=0 src_count=0 src=- dst_head=1 dst_count=4 dst=2,2,0,-7 rejected_unchanged=1 valid=1"
+      },
+      {
+        "name": "Repeated zeros",
+        "input": "0 2 3 1 0 0 -1",
+        "expected": "ok=1 moved=0 src_head=1 src_count=1 src=0 dst_head=3 dst_count=2 dst=-1,0 rejected_unchanged=1 valid=1"
+      }
+    ]
+  },
+  {
+    "id": "probe-lookup",
+    "section": 3,
+    "title": "Find a key past a tombstone",
+    "time": "20 min",
+    "tag": "Independent collection transfer",
+    "concept": "Look up a positive integer in a fixed eight-slot open-addressed table.",
+    "body": "Review <a href=\"#/chapter/hash-tables/2\">open addressing</a>, <a href=\"#/chapter/hash-tables/4\">tombstones</a> and <a href=\"#/chapter/hash-tables/5\">bounded worst-case work</a>. No new insertion, allocation or resize is needed.",
+    "detail": "The input table is caller-owned and unchanged. The index and probes outputs designate separate unsigned objects, disjoint from the table and each other. Input target and slot keys fit int; the fixture does not parse arbitrary-sized numbers. The home index is key modulo eight. Inspect at most eight slots in wraparound order. EMPTY terminates a missing search; DELETED is a tombstone with possibly stale key bytes, not a live match and not a stopping condition. Set probes to the number of actual examined slots on both outcomes. Copy the matching live slot index only on success; preserve it on failure.",
+    "task": "Predict the unfamiliar lookup below before checking. Fill only probe_lookup. Input is a positive target then eight state/key pairs in physical order: E empty, L live, D deleted. Run the sample and try a stale deleted key and a full-table miss. Choose Check output; the starter deliberately fails probe counts/matches. Inspect the optional reference after attempting.",
+    "hint": "For step 0 through seven, derive the index from home plus step modulo capacity. Count the probe before deciding whether to stop or match; only LIVE keys match.",
+    "assessment": "Probe counts are logical slot examinations, not hardware memory/cache events or measured complexity. The fixture compares literal results and unchanged table fields; a maintainer native caller audits full missing/wrapped cases on pristine/reference/sample-edit variants, not your arbitrary draft. Output checks are not proof of a specific algorithm or memory safety.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Find key 17; home = 17 % 8 = 1.",
+      "html": "<pre>Physical slot 0  1  2  3  4  5  6  7\nState         E  D  L  E  E  E  E  E\nKey           0 17 17  0  0  0  0  0</pre>",
+      "question": "What does the lookup report when slot 1 is deleted and slot 2 is live?",
+      "choices": [
+        "Found slot 2 after two probes",
+        "Missing after one probe",
+        "Found slot 1 after one probe"
+      ],
+      "answer": 0,
+      "why": "The stale key in the tombstone is not a live entry. Continue to slot 2, count both examinations and publish only the live matching index."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { CAPACITY = 8 };\ntypedef enum { EMPTY, LIVE, DELETED } State;\ntypedef struct { State state; unsigned key; } Slot;\n\nbool probe_lookup(const Slot table[CAPACITY], unsigned key,\n                  unsigned *index, unsigned *probes) {\n    (void)table; (void)key; (void)index;\n    // TODO: inspect at most CAPACITY slots, wrapping after the last slot.\n    *probes = 0;\n    return false;\n}\n\nint main(void) {\n    int target;\n    Slot table[CAPACITY], saved[CAPACITY];\n    if (scanf(\"%d\", &target) != 1 || target <= 0) return 1;\n    for (unsigned i = 0; i < CAPACITY; ++i) {\n        char state;\n        int key;\n        if (scanf(\" %c %d\", &state, &key) != 2 || key < 0 ||\n            (state != 'E' && state != 'L' && state != 'D') ||\n            (state != 'E' && key == 0)) return 1;\n        table[i].state = state == 'E' ? EMPTY : state == 'L' ? LIVE : DELETED;\n        table[i].key = (unsigned)key;\n        saved[i] = table[i];\n    }\n    unsigned index = 99, probes = 99;\n    bool found = probe_lookup(table, (unsigned)target, &index, &probes);\n    bool unchanged = true;\n    for (unsigned i = 0; i < CAPACITY; ++i)\n        if (table[i].state != saved[i].state || table[i].key != saved[i].key) unchanged = false;\n    printf(\"found=%d index=%u probes=%u table_unchanged=%d\\n\",\n           found, index, probes, unchanged);\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { CAPACITY = 8 };\ntypedef enum { EMPTY, LIVE, DELETED } State;\ntypedef struct { State state; unsigned key; } Slot;\n\nbool probe_lookup(const Slot table[CAPACITY], unsigned key,\n                  unsigned *index, unsigned *probes) {\n    *probes = 0;\n    unsigned home = key % CAPACITY;\n    for (unsigned step = 0; step < CAPACITY; ++step) {\n        unsigned at = (home + step) % CAPACITY;\n        ++*probes;\n        if (table[at].state == EMPTY) return false;\n        if (table[at].state == LIVE && table[at].key == key) {\n            *index = at;\n            return true;\n        }\n    }\n    return false;\n}\n\nint main(void) {\n    int target;\n    Slot table[CAPACITY], saved[CAPACITY];\n    if (scanf(\"%d\", &target) != 1 || target <= 0) return 1;\n    for (unsigned i = 0; i < CAPACITY; ++i) {\n        char state;\n        int key;\n        if (scanf(\" %c %d\", &state, &key) != 2 || key < 0 ||\n            (state != 'E' && state != 'L' && state != 'D') ||\n            (state != 'E' && key == 0)) return 1;\n        table[i].state = state == 'E' ? EMPTY : state == 'L' ? LIVE : DELETED;\n        table[i].key = (unsigned)key;\n        saved[i] = table[i];\n    }\n    unsigned index = 99, probes = 99;\n    bool found = probe_lookup(table, (unsigned)target, &index, &probes);\n    bool unchanged = true;\n    for (unsigned i = 0; i < CAPACITY; ++i)\n        if (table[i].state != saved[i].state || table[i].key != saved[i].key) unchanged = false;\n    printf(\"found=%d index=%u probes=%u table_unchanged=%d\\n\",\n           found, index, probes, unchanged);\n    return 0;\n}\n",
+    "input": "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+    "tests": [
+      {
+        "name": "Wrapped match beyond tombstone",
+        "input": "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+        "expected": "found=1 index=0 probes=3 table_unchanged=1"
+      },
+      {
+        "name": "Missing collision stops on empty",
+        "input": "30 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+        "expected": "found=0 index=99 probes=4 table_unchanged=1"
+      },
+      {
+        "name": "Home match",
+        "input": "6 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+        "expected": "found=1 index=6 probes=1 table_unchanged=1"
+      },
+      {
+        "name": "Stale deleted key not a hit",
+        "input": "14 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+        "expected": "found=0 index=99 probes=4 table_unchanged=1"
+      },
+      {
+        "name": "All deleted slots",
+        "input": "5 D 8 D 9 D 10 D 11 D 12 D 13 D 14 D 15",
+        "expected": "found=0 index=99 probes=8 table_unchanged=1"
+      },
+      {
+        "name": "Full occupied miss",
+        "input": "24 L 8 L 9 L 10 L 11 L 12 L 13 L 14 L 15",
+        "expected": "found=0 index=99 probes=8 table_unchanged=1"
+      },
+      {
+        "name": "Wrap from last physical slot",
+        "input": "23 L 23 E 0 E 0 E 0 E 0 E 0 E 0 L 15",
+        "expected": "found=1 index=0 probes=2 table_unchanged=1"
+      },
+      {
+        "name": "Empty home immediately",
+        "input": "3 E 0 E 0 E 0 E 0 E 0 E 0 E 0 E 0",
+        "expected": "found=0 index=99 probes=1 table_unchanged=1"
+      }
+    ]
+  },
+  {
+    "id": "task-choice",
+    "section": 3,
+    "title": "Choose the next active task",
+    "time": "20 min",
+    "tag": "Independent tree/graph transfer",
+    "concept": "Select one pending task with a stable priority rule from a copied bounded record set.",
+    "body": "Review <a href=\"#/chapter/trees-heaps\">trees and heaps</a> and <a href=\"#/chapter/trees-heaps/5\">priority selection with admission order</a> and the <a href=\"#/chapter/trees-heaps/6\">task scheduler</a>. This independent scalar task can help check a priority queue; it does not require implementing another heap.",
+    "detail": "The caller supplies zero to six immutable Task records with distinct positive IDs and unique admission sequences from 0 through 100. Input numbers fit int; active is 0 or 1. Smaller numeric priority comes first, then smaller (older) sequence, never physical array order. Output is a separate caller-owned Task disjoint from the input. Copy the entire selected active record only on success; if none are active, return false and preserve the output sentinel. Do not remove or change input records. Compare priorities relationally, not by subtraction.",
+    "task": "Predict the unfamiliar fixture above before checking the answer. Complete only choose_task. Input is count, then count rows of id priority sequence active. Run the sample, try cancelling the selected task and an all-cancelled set, then choose Check output. The starter compiles but deliberately fails successful selections. Compare the optional reference after attempting the TODO.",
+    "hint": "Keep the index of the best active candidate seen so far, with a separate no-candidate state. A smaller priority wins; for equal priority compare the unique sequence. Copy once, after the scan.",
+    "assessment": "Literal checks compare the full copied record, unchanged input and rejected output. Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft. This scalar selection checks the declared ordering, not use of a heap, thread synchronization, fairness or memory safety.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Smaller priority, then oldest sequence.\n// Choose only an active record.",
+      "html": "<pre>ID  priority  sequence  active\n71      1         8       yes\n22      0         1       no\n43      1         2       yes\n94      2         0       yes</pre>",
+      "question": "Which record should be copied and why?",
+      "choices": [
+        "ID 22, because priority 0 is smallest",
+        "ID 71, because it appears before ID 43",
+        "ID 43, because active priority 1 ties and sequence 2 is older"
+      ],
+      "answer": 2,
+      "why": "Ignore cancelled ID 22. IDs 71 and 43 tie on the smallest active priority; sequence 2 precedes sequence 8 even though ID 43 appears later. Copy the entire winning record without changing the set."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_TASKS = 6 };\ntypedef struct {\n    int id, priority;\n    unsigned sequence;\n    bool active;\n} Task;\n\nbool choose_task(const Task tasks[], unsigned count, Task *out) {\n    (void)tasks; (void)count; (void)out;\n    // TODO: select among active tasks; copy only the winning record.\n    return false;\n}\n\nstatic bool same(Task a, Task b) {\n    return a.id == b.id && a.priority == b.priority &&\n           a.sequence == b.sequence && a.active == b.active;\n}\n\nint main(void) {\n    int n;\n    Task tasks[MAX_TASKS] = {0}, saved[MAX_TASKS] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > MAX_TASKS) return 1;\n    for (int i = 0; i < n; ++i) {\n        int id, priority, sequence, active;\n        if (scanf(\"%d %d %d %d\", &id, &priority, &sequence, &active) != 4 ||\n            id <= 0 || sequence < 0 || sequence > 100 ||\n            (active != 0 && active != 1)) return 1;\n        for (int j = 0; j < i; ++j)\n            if (tasks[j].id == id || tasks[j].sequence == (unsigned)sequence) return 1;\n        tasks[i] = (Task){id, priority, (unsigned)sequence, active != 0};\n        saved[i] = tasks[i];\n    }\n    Task out = {-999, 999, 101, false}, sentinel = out;\n    bool found = choose_task(tasks, (unsigned)n, &out);\n    bool unchanged = true;\n    for (int i = 0; i < n; ++i)\n        if (!same(tasks[i], saved[i])) unchanged = false;\n    printf(\"found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n\",\n           found, out.id, out.priority, out.sequence, out.active, unchanged,\n           found || same(out, sentinel));\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_TASKS = 6 };\ntypedef struct {\n    int id, priority;\n    unsigned sequence;\n    bool active;\n} Task;\n\nbool choose_task(const Task tasks[], unsigned count, Task *out) {\n    unsigned best = count;\n    for (unsigned i = 0; i < count; ++i) {\n        if (!tasks[i].active) continue;\n        if (best == count || tasks[i].priority < tasks[best].priority ||\n            (tasks[i].priority == tasks[best].priority &&\n             tasks[i].sequence < tasks[best].sequence)) best = i;\n    }\n    if (best == count) return false;\n    *out = tasks[best];\n    return true;\n}\n\nstatic bool same(Task a, Task b) {\n    return a.id == b.id && a.priority == b.priority &&\n           a.sequence == b.sequence && a.active == b.active;\n}\n\nint main(void) {\n    int n;\n    Task tasks[MAX_TASKS] = {0}, saved[MAX_TASKS] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > MAX_TASKS) return 1;\n    for (int i = 0; i < n; ++i) {\n        int id, priority, sequence, active;\n        if (scanf(\"%d %d %d %d\", &id, &priority, &sequence, &active) != 4 ||\n            id <= 0 || sequence < 0 || sequence > 100 ||\n            (active != 0 && active != 1)) return 1;\n        for (int j = 0; j < i; ++j)\n            if (tasks[j].id == id || tasks[j].sequence == (unsigned)sequence) return 1;\n        tasks[i] = (Task){id, priority, (unsigned)sequence, active != 0};\n        saved[i] = tasks[i];\n    }\n    Task out = {-999, 999, 101, false}, sentinel = out;\n    bool found = choose_task(tasks, (unsigned)n, &out);\n    bool unchanged = true;\n    for (int i = 0; i < n; ++i)\n        if (!same(tasks[i], saved[i])) unchanged = false;\n    printf(\"found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n\",\n           found, out.id, out.priority, out.sequence, out.active, unchanged,\n           found || same(out, sentinel));\n    return 0;\n}\n",
+    "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1",
+    "tests": [
+      {
+        "name": "Cancelled higher-priority record",
+        "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1",
+        "expected": "found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "After cancelling the selected task",
+        "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 0",
+        "expected": "found=1 id=10 priority=2 sequence=0 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Equal priority, reversed physical order",
+        "input": "3 61 3 9 1 42 3 2 1 17 3 6 1",
+        "expected": "found=1 id=42 priority=3 sequence=2 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Negative and positive priorities",
+        "input": "4 5 30000 2 1 6 -30000 3 1 7 -30000 1 0 8 0 0 1",
+        "expected": "found=1 id=6 priority=-30000 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Singleton active",
+        "input": "1 77 -5 100 1",
+        "expected": "found=1 id=77 priority=-5 sequence=100 active=1 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "All cancelled",
+        "input": "3 11 -2 0 0 12 0 1 0 13 3 2 0",
+        "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Empty copied set",
+        "input": "0",
+        "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+      },
+      {
+        "name": "Six rows with sequence tie-break",
+        "input": "6 51 0 9 1 52 -1 8 1 53 -1 4 1 54 -2 0 0 55 -1 1 1 56 1 3 1",
+        "expected": "found=1 id=55 priority=-1 sequence=1 active=1 input_unchanged=1 rejected_unchanged=1"
+      }
+    ]
+  },
+  {
+    "id": "ready-order",
+    "section": 3,
+    "title": "Publish a canonical prerequisite order",
+    "time": "25 min",
+    "tag": "Independent tree/graph transfer",
+    "concept": "Produce the smallest-ready-first topological order for a bounded directed graph, or reject a cycle without partial publication.",
+    "body": "Review <a href=\"#/chapter/graphs/1\">graph representations</a>, <a href=\"#/chapter/graphs/4\">topological ordering</a> and the distinction between a directed cycle and a traversed component. This task checks prerequisite readiness, not another shortest-path example.",
+    "detail": "The caller provides a validated adjacency matrix for zero to six vertices numbered 0 through n−1, with unique directed edges u→v (self-edges are allowed and are cycles). Input integers fit int. The output array of six unsigned slots is disjoint from the graph. Emit the smallest numbered not-yet-emitted vertex with indegree zero; removing an emitted vertex removes its outgoing edges from the remaining indegrees. If all vertices emit, copy the whole order into the first n output slots; preserve unused slots. The empty graph is valid and changes no slots. If no vertex is ready before n emissions, reject and leave every output slot unchanged. Do not alter the input graph.",
+    "task": "Predict the unfamiliar ready set above. Complete only ready_order. Input is vertex count, edge count, then directed u v pairs in physical input order. Run the sample, try a reversed chain, a disconnected graph and a cycle with some initially ready vertices. Choose Check output; the compiled starter deliberately fails acyclic cases. Compare the optional reference after an attempt.",
+    "hint": "Count incoming edges, keep an emitted flag and a local temporary order. At each step scan vertices from zero for the first not-yet-emitted zero indegree. If none exists, return false before publishing any output. Otherwise emit and decrement outgoing neighbors, then copy only the complete order.",
+    "assessment": "The fixture compares literal canonical orders, independently verifies a permutation and every directed edge, and checks untouched output guards/input. Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft. Finite bounded cases are not a proof of every graph algorithm or memory safety.",
+    "example": {
+      "title": "Prediction fixture",
+      "note": "Unfamiliar input, different from the graded sample below. Predict before checking the answer.",
+      "code": "// Initially ready: vertices with no incoming edges.\n// Choose the smallest ready vertex each time.",
+      "html": "<pre>Vertices: 0, 1, 2, 3\nEdges: 2 → 0, 1 → 0\nVertex 3 has no edges.</pre>",
+      "question": "Which complete canonical order should be published?",
+      "choices": [
+        "1,2,0,3",
+        "1,2,3,0",
+        "0,1,2,3"
+      ],
+      "answer": 0,
+      "why": "Initially ready are 1, 2 and 3. Emit 1 then 2; both prerequisites of 0 are now emitted. Vertex 0 becomes ready and is smaller than 3, so choose 0 before 3. An isolated vertex still belongs to the order."
+    },
+    "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_VERTICES = 6 };\ntypedef struct {\n    bool edge[MAX_VERTICES][MAX_VERTICES];\n} Graph;\n\nbool ready_order(unsigned n, const Graph *graph, unsigned out[MAX_VERTICES]) {\n    (void)n; (void)graph; (void)out;\n    // TODO: compute indegrees, choose the smallest ready vertex, and\n    // publish the temporary complete order only when all vertices emit.\n    return false;\n}\n\n// Check the full permutation and edge order, independent of ready selection.\nstatic bool valid_order(unsigned n, const Graph *graph, const unsigned out[]) {\n    bool seen[MAX_VERTICES] = {false};\n    unsigned position[MAX_VERTICES] = {0};\n    for (unsigned i = 0; i < n; ++i) {\n        if (out[i] >= n || seen[out[i]]) return false;\n        seen[out[i]] = true;\n        position[out[i]] = i;\n    }\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v] && position[u] >= position[v]) return false;\n    return true;\n}\n\nint main(void) {\n    int vertices, edges;\n    Graph graph = {.edge = {{false}}};\n    unsigned out[MAX_VERTICES] = {90,91,92,93,94,95};\n    if (scanf(\"%d %d\", &vertices, &edges) != 2 ||\n        vertices < 0 || vertices > MAX_VERTICES ||\n        edges < 0 || edges > vertices * vertices) return 1;\n    for (int i = 0; i < edges; ++i) {\n        int u, v;\n        if (scanf(\"%d %d\", &u, &v) != 2 || u < 0 || u >= vertices ||\n            v < 0 || v >= vertices || graph.edge[u][v]) return 1;\n        graph.edge[u][v] = true;\n    }\n    Graph saved = graph;\n    unsigned n = (unsigned)vertices;\n    bool ok = ready_order(n, &graph, out);\n    bool guard = true, unchanged = true;\n    // The unused output suffix on success, or every slot on failure,\n    // must retain the sentinel.\n    for (unsigned i = ok ? n : 0; i < MAX_VERTICES; ++i)\n        if (out[i] != 90 + i) guard = false;\n    for (unsigned u = 0; u < MAX_VERTICES; ++u)\n        for (unsigned v = 0; v < MAX_VERTICES; ++v)\n            if (graph.edge[u][v] != saved.edge[u][v]) unchanged = false;\n    printf(\"ok=%d order=\", ok);\n    if (!ok || n == 0) printf(\"-\");\n    else for (unsigned i = 0; i < n; ++i)\n        printf(\"%s%u\", i ? \",\" : \"\", out[i]);\n    printf(\" order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n\",\n           ok && valid_order(n, &saved, out), guard, unchanged);\n    return 0;\n}\n",
+    "solution": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { MAX_VERTICES = 6 };\ntypedef struct {\n    bool edge[MAX_VERTICES][MAX_VERTICES];\n} Graph;\n\nbool ready_order(unsigned n, const Graph *graph, unsigned out[MAX_VERTICES]) {\n    unsigned indegree[MAX_VERTICES] = {0}, order[MAX_VERTICES];\n    bool emitted[MAX_VERTICES] = {false};\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v]) ++indegree[v];\n    for (unsigned pos = 0; pos < n; ++pos) {\n        unsigned next = n;\n        for (unsigned v = 0; v < n; ++v) {\n            if (!emitted[v] && indegree[v] == 0) { next = v; break; }\n        }\n        if (next == n) return false;\n        order[pos] = next;\n        emitted[next] = true;\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[next][v]) --indegree[v];\n    }\n    for (unsigned i = 0; i < n; ++i) out[i] = order[i];\n    return true;\n}\n\n// Check the full permutation and edge order, independent of ready selection.\nstatic bool valid_order(unsigned n, const Graph *graph, const unsigned out[]) {\n    bool seen[MAX_VERTICES] = {false};\n    unsigned position[MAX_VERTICES] = {0};\n    for (unsigned i = 0; i < n; ++i) {\n        if (out[i] >= n || seen[out[i]]) return false;\n        seen[out[i]] = true;\n        position[out[i]] = i;\n    }\n    for (unsigned u = 0; u < n; ++u)\n        for (unsigned v = 0; v < n; ++v)\n            if (graph->edge[u][v] && position[u] >= position[v]) return false;\n    return true;\n}\n\nint main(void) {\n    int vertices, edges;\n    Graph graph = {.edge = {{false}}};\n    unsigned out[MAX_VERTICES] = {90,91,92,93,94,95};\n    if (scanf(\"%d %d\", &vertices, &edges) != 2 ||\n        vertices < 0 || vertices > MAX_VERTICES ||\n        edges < 0 || edges > vertices * vertices) return 1;\n    for (int i = 0; i < edges; ++i) {\n        int u, v;\n        if (scanf(\"%d %d\", &u, &v) != 2 || u < 0 || u >= vertices ||\n            v < 0 || v >= vertices || graph.edge[u][v]) return 1;\n        graph.edge[u][v] = true;\n    }\n    Graph saved = graph;\n    unsigned n = (unsigned)vertices;\n    bool ok = ready_order(n, &graph, out);\n    bool guard = true, unchanged = true;\n    // The unused output suffix on success, or every slot on failure,\n    // must retain the sentinel.\n    for (unsigned i = ok ? n : 0; i < MAX_VERTICES; ++i)\n        if (out[i] != 90 + i) guard = false;\n    for (unsigned u = 0; u < MAX_VERTICES; ++u)\n        for (unsigned v = 0; v < MAX_VERTICES; ++v)\n            if (graph.edge[u][v] != saved.edge[u][v]) unchanged = false;\n    printf(\"ok=%d order=\", ok);\n    if (!ok || n == 0) printf(\"-\");\n    else for (unsigned i = 0; i < n; ++i)\n        printf(\"%s%u\", i ? \",\" : \"\", out[i]);\n    printf(\" order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n\",\n           ok && valid_order(n, &saved, out), guard, unchanged);\n    return 0;\n}\n",
+    "input": "5 3 0 2 1 2 1 3",
+    "tests": [
+      {
+        "name": "Canonical ready tie and isolated vertex",
+        "input": "5 3 0 2 1 2 1 3",
+        "expected": "ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Reverse prerequisite chain",
+        "input": "3 2 2 1 1 0",
+        "expected": "ok=1 order=2,1,0 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Disconnected graph with new smaller ready vertex",
+        "input": "6 3 4 1 2 3 0 5",
+        "expected": "ok=1 order=0,2,3,4,1,5 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "All vertices initially ready",
+        "input": "4 0",
+        "expected": "ok=1 order=0,1,2,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Empty DAG",
+        "input": "0 0",
+        "expected": "ok=1 order=- order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Self-cycle",
+        "input": "1 1 0 0",
+        "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Cycle after partial ready prefix",
+        "input": "4 3 0 1 1 2 2 1",
+        "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+      },
+      {
+        "name": "Six vertices, multiple incoming edges",
+        "input": "6 5 5 0 4 0 2 3 0 3 1 3",
+        "expected": "ok=1 order=1,2,4,5,0,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+      }
+    ]
   }
 ];
 

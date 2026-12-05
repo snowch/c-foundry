@@ -202,7 +202,11 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .contents-full-link{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;border:1px solid #cae3d6;border-radius:5px;color:#cae3d6;font-weight:600;line-height:1.2;text-decoration:none}
 .contents-full-link:hover,.contents-resume:hover{text-decoration:underline}
 .contents-cover a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.contents-search-row{margin:1.2rem 0 .5rem}
+.contents-search-row{display:flex;align-items:stretch;gap:.5rem;margin:1.2rem 0 .5rem}
+.contents-search{flex:1;min-width:0}
+#contents-search-clear{flex:none;min-height:44px;padding:.45rem .8rem}
+#contents-search-status{margin:.25rem 0;color:var(--muted);overflow-wrap:anywhere}
+#contents-search-status:empty{margin:0}
 .contents-search input{width:100%;min-height:44px;padding:.6rem .85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit}
 .parts-map-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;margin:.75rem 0}
 .parts-map-heading h2,.contents-kicker{color:var(--muted);font:600 .85rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0}
@@ -232,6 +236,9 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .contents-all-parts{display:none}
 #contents-results a{display:block;min-height:44px;padding:.65rem;border-bottom:1px solid var(--line)}
 #contents-results small{display:block;color:var(--muted)}
+.contents-result-row{min-width:0;overflow-wrap:anywhere}
+#contents-results .contents-result-review{padding:0 .65rem .4rem;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
+#contents-results .contents-result-review a{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:.25rem .1rem;border:0}
 #course-contents:has(#contents-results:not([hidden])) .parts-map-heading{display:none}
 @media(min-width:681px){
  @supports selector(details::details-content){

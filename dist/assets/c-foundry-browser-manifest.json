@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1725889,
-  "sha256": "2d2c217d836fc2e4368ff2ff1650c183caeafd4ebad9b277077d677689afcea3",
+  "bytes": 1750475,
+  "sha256": "e024f1d910de1fa791ea6722c91f864a644c0b72e4b873fb63f0e7a2b4204565",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 6813,
-      "sha256": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733"
+      "bytes": 7023,
+      "sha256": "b33192665c018a9737c53f4022dd47411b8af40cbdaa46b1c6758970e297fbfc"
     },
     {
       "path": "README.md",
-      "bytes": 16227,
-      "sha256": "95779dcda7cc1187f90d8fa3276800d3f79a5a46bfa7d3b66ba55657972de839"
+      "bytes": 16230,
+      "sha256": "01cf3649dd617ebc34a375884c7d1b838421bfe07d87e7b0767f833a30076d72"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 63002,
-      "sha256": "e2720a906f33ff8c504626ebc26b74d75bbe99685ccbb1498416e93f804f7815"
+      "bytes": 106398,
+      "sha256": "2edd423d4d834bf67653125f7e0f754904dcf957176c884559b31427c69571df"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -635,6 +635,11 @@
       "sha256": "6f85e8efd53a4e6fb17df1302a04ed782b93daa390b27dc11721bf91eca05cac"
     },
     {
+      "path": "docs/collection-transfer-design.md",
+      "bytes": 3953,
+      "sha256": "b3e4936eb98acd3588a268b313e1c12d2fa0385cddf24f2e08768741e8c56014"
+    },
+    {
       "path": "docs/concept-diagram-review.md",
       "bytes": 110185,
       "sha256": "6e0af6574b7351a2bae5b42ae06557ef0a0090006f7982e283be09920cac3228"
@@ -658,6 +663,11 @@
       "path": "docs/content-review-2026-11.md",
       "bytes": 11900,
       "sha256": "40cb1286925e6273ce9f4ff71771d7b97357b00c7086f36bcc3745b5bc618ea9"
+    },
+    {
+      "path": "docs/course-discovery-design.md",
+      "bytes": 2780,
+      "sha256": "87db07028c6032a5cc221dab9167328da0b825ce1e90be559c7c8ae67c19604d"
     },
     {
       "path": "docs/course-style.md",
@@ -713,6 +723,11 @@
       "path": "docs/simd-foundations-coverage.md",
       "bytes": 6888,
       "sha256": "8ce0dbf6f74dbd4cddb6be50a0e1e8e3f5475baefb6f5ba4b7cf211de97a1b04"
+    },
+    {
+      "path": "docs/tree-graph-transfer-design.md",
+      "bytes": 3344,
+      "sha256": "ace1acbbc4fc81ef3e8c2072eb2f44172f44ac725835f2379bb4e286b135e744"
     },
     {
       "path": "docs/visual-design-review.md",
@@ -1071,8 +1086,8 @@
     },
     {
       "path": "native/chapters/graphs/README.md",
-      "bytes": 36003,
-      "sha256": "63c466709fd5a3c52ee59d2853ddedd3903d938ca1c74841d63e0619de5f9256"
+      "bytes": 36339,
+      "sha256": "7e2d7d8e9b8741eb52d787c48c62541548830729dd9c3a3c36ee5cc7263a5796"
     },
     {
       "path": "native/chapters/hardening-tinydb/README.md",
@@ -1081,8 +1096,8 @@
     },
     {
       "path": "native/chapters/hash-tables/README.md",
-      "bytes": 33757,
-      "sha256": "a8d772794a998951157f07a73630573fc3efabd276bf1a4cf80d1c69b3283697"
+      "bytes": 34084,
+      "sha256": "73705b61ec7b7c7624758f07347af045eebfd27656830baffab27b22b6289aae"
     },
     {
       "path": "native/chapters/isolation/README.md",
@@ -1101,8 +1116,8 @@
     },
     {
       "path": "native/chapters/lists/README.md",
-      "bytes": 25626,
-      "sha256": "fc1285f83f263452403251a6a3078f425dd51476a6ce36b8d23930f56d6e7176"
+      "bytes": 25955,
+      "sha256": "6e305685fbc7ae590e5bff0205ae99646376532e13d2b1964395a7f41bd0e31b"
     },
     {
       "path": "native/chapters/local-db-service/README.md",
@@ -1251,8 +1266,8 @@
     },
     {
       "path": "native/chapters/queues/README.md",
-      "bytes": 22920,
-      "sha256": "fae825d49c78cc91ff64f14209f986d26d0b538d451631fd8b7c1e8f178c2978"
+      "bytes": 23251,
+      "sha256": "38930d11ad737c4a254320d1e84ab89c27c4888fa0a64c876dde1bfe6743eaa3"
     },
     {
       "path": "native/chapters/recovery/README.md",
@@ -1396,8 +1411,8 @@
     },
     {
       "path": "native/chapters/trees-heaps/README.md",
-      "bytes": 30667,
-      "sha256": "d359d91d81d90e256f50e81ae086add37d3854d7ba3f4a7b30f7026b9f79563d"
+      "bytes": 30992,
+      "sha256": "32b35412e9a19e9448a70e2a21c10831638ab6404c8a3427536cd81e2d7580a5"
     },
     {
       "path": "native/chapters/typed-joins/README.md",
@@ -1450,6 +1465,21 @@
       "sha256": "17d3636f3c4bdba37356b1d43e14bb0a828163d1cdff2965f4c6a18b2c73482d"
     },
     {
+      "path": "native/collection-transfer-checks/list-extract.c",
+      "bytes": 1685,
+      "sha256": "67af8b6deda262cc4648f082ba35b664251a1360400ab44ab44d16432c1de5da"
+    },
+    {
+      "path": "native/collection-transfer-checks/probe-lookup.c",
+      "bytes": 1699,
+      "sha256": "c157e25285e5167eaa0ae20cf1b4804561fff429c5804603f3cc7699c5863a60"
+    },
+    {
+      "path": "native/collection-transfer-checks/queue-move.c",
+      "bytes": 1995,
+      "sha256": "e0df550228470fc0a34a6d5434687a7fc6aefc6c0f12bbfde0df8a62559a6ec2"
+    },
+    {
       "path": "native/contention-checks/README.md",
       "bytes": 1029,
       "sha256": "a263e69871c99861f3a4b9cb0ebc4bd809c2868ba8438c4bcb3fd6edee1e0367"
@@ -1471,8 +1501,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 86969,
-      "sha256": "317579f3a6046979cc2a5df6ffb492f01043e8f351b345d3517abbcb614c1a7d"
+      "bytes": 87115,
+      "sha256": "0bf0e452c529995a503f2cb23a8bf9b34fc7c3b3bb0abb21a49f598c7ef3342f"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -5620,6 +5650,11 @@
       "sha256": "815f864bad23859b7993da2029ecb0ab056c0d6422dee87121dfc243425c83d9"
     },
     {
+      "path": "native/exercises/list-extract.c",
+      "bytes": 2016,
+      "sha256": "2ac7aaf505455d2695f264c582cafa51969d267fe53e4810ae56ef2a08e129af"
+    },
+    {
       "path": "native/exercises/loops.c",
       "bytes": 238,
       "sha256": "d908ed7d596855152aa994220e4c934023ff20d769f97592ba4f784d007f8e1d"
@@ -5645,9 +5680,24 @@
       "sha256": "c223e933c4a4e3a3d29105e2ebc4a9ac26c03b47912c9df7ad31ca0d5a56d25c"
     },
     {
+      "path": "native/exercises/probe-lookup.c",
+      "bytes": 1378,
+      "sha256": "5f830260baf94fe3adf7368789d6fa819e9feaf2ed93803439ffe54aafed811b"
+    },
+    {
       "path": "native/exercises/query.c",
       "bytes": 941,
       "sha256": "5d97f064a3261cedffc758ee72c2563d9e7d03f865e8df1848cb45c0322154a7"
+    },
+    {
+      "path": "native/exercises/queue-move.c",
+      "bytes": 2162,
+      "sha256": "0b04f262f5defe0ea55a7c8ad4dd79128723e57a60ac52c98ccf2e9e9e93f4a6"
+    },
+    {
+      "path": "native/exercises/ready-order.c",
+      "bytes": 2351,
+      "sha256": "91ef9cce67f6ef579260d92656806948d1b10f4ef765ce7f4382d89d392b446a"
     },
     {
       "path": "native/exercises/records.c",
@@ -5670,9 +5720,14 @@
       "sha256": "10142aa668951ae5af26462261a5a8eaad8db85e44d3e946f519711f685c380f"
     },
     {
+      "path": "native/exercises/task-choice.c",
+      "bytes": 1623,
+      "sha256": "eb449ad80c62c4ccf88c8e2315e7a54da27f68bcd3b099ecf7a45624546a1301"
+    },
+    {
       "path": "native/exercises/tests.json",
-      "bytes": 11821,
-      "sha256": "7f91f035afa35d9b6246703249bbefad660a1c63d0941d907379ccbe726ad060"
+      "bytes": 18805,
+      "sha256": "6c09df569d9875dbbcd3e00c5a6e4cdd6115dd0c5d61a5e20489b046076c4fbd"
     },
     {
       "path": "native/exercises/textstats.c",
@@ -6860,6 +6915,16 @@
       "sha256": "771fd35788e2199e5ae0c92a62f70ad4707d8b3905ff5f76ee47c8dc7952bac3"
     },
     {
+      "path": "native/tree-graph-transfer-checks/ready-order.c",
+      "bytes": 2356,
+      "sha256": "f781950a2735b122dbfffebc86dd8bdb8c19637515b1b616e6449a91c43e9cc9"
+    },
+    {
+      "path": "native/tree-graph-transfer-checks/task-choice.c",
+      "bytes": 1986,
+      "sha256": "824edb7690f2723ff1ffa075118a90f6722d1809825ab595458ef87179a7d3e3"
+    },
+    {
       "path": "tools/bench_tinydb_operators.py",
       "bytes": 1401,
       "sha256": "9626edde342bbed19230ccb0c23d39d16acdd04055118a90aa08ad9a24ca0e15"
@@ -6898,6 +6963,11 @@
       "path": "tools/check_cli.py",
       "bytes": 1934,
       "sha256": "d775b4001a20da21984421231211cafa681f267d72eb5b16694b6fe7d80aa638"
+    },
+    {
+      "path": "tools/check_collection_transfer.py",
+      "bytes": 7458,
+      "sha256": "d5552a7043ab360d3d1427f72d45fdae3a572762aa6966fedf1701bf0e566993"
     },
     {
       "path": "tools/check_contention.py",
@@ -7220,6 +7290,11 @@
       "sha256": "d996688e09bc3a48c997f68037ef12285826fe1ccc7fd2ba9529689935d05964"
     },
     {
+      "path": "tools/check_tree_graph_transfer.py",
+      "bytes": 6777,
+      "sha256": "7ebc36024bb2de6b0f9fb7a444bdbe9d1d6842f11c41796097bec75efe14ea89"
+    },
+    {
       "path": "tools/check_variadic_contract.py",
       "bytes": 2699,
       "sha256": "65dbd57ef2e9d3cc37db4734a12272431a6628da997eee2bdc6f98bcbebe9b67"
@@ -7311,8 +7386,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 12219,
-      "sha256": "23af6c51103e0a8fb583a5fdb8cfdf3cb4b61f199b55b27241828d0933bc4c34"
+      "bytes": 12917,
+      "sha256": "e94f287519d61fd010011febe6182193b2a3b5b70d013fbfe81470ed5f9950fe"
     },
     {
       "path": "tools/standards.py",

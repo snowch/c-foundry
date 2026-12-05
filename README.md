@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 312 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 312 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Twenty-two separate practice exercises provide 134 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
@@ -110,7 +110,7 @@ The optional developer targets `make sanitize` and `make tsan` require suitable 
 
 Run `node tools/sync_readings.cjs` after content changes to regenerate the native reading mirrors, example sources, manifest, and fixture. This preserves student TODO modules. Then run `python3 tools/build_browser_linux.py` to rebuild the deterministic browser course archive. `npm test` verifies both the bundled Wasm program and Linux archive reproducibility.
 
-GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 247 inline examples and 97 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
+GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 247 inline examples and 134 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
 
 Finite green suites do not prove complexity, correctness for every input, race freedom for every schedule, physical storage durability, or production readiness. Physical tablets and browser versions still require ongoing device testing.
 

@@ -48,7 +48,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.deepEqual(parts.slice(8),['SIMD programming in C','Performance engineering','Advanced TinyDB']);
     assert.deepEqual(chapters.slice(47).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,48+i,i<7?8:i<13?9:10]));
     assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,312);
-    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,87);
+    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,92);
     await go('#/part/11');
     const checkpoint=page.locator('#foundry-lab-page .foundry-lab-intro a[href="#/capstone/tinydb-checkpoint-nine"]');
     await expect(checkpoint).toHaveText('Begin Advanced TinyDB: checkpoint 9 — filter copied columns');
@@ -245,7 +245,7 @@ const { chromium, expect } = require("playwright/test"),
         );
         practiceCount++;
       }
-    assert.equal(practiceCount, 17);
+    assert.equal(practiceCount, 22);
     const visitedProjects=[];
     for(const chapter of chapters){
       const project=chapter.practices.find(p=>p.project);if(!project)continue;

@@ -700,6 +700,18 @@ make example EXAMPLE=trees-heaps-6 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
+## Chapter practice
+
+First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.
+
+### Choose the next active task
+
+Edit `native/exercises/task-choice.c`, then run:
+
+```sh
+make exercise EXERCISE=task-choice
+```
+
 ## Build it yourself
 
 Verify AVL invariants and priority selection with a stable tie-break.
