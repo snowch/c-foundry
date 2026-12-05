@@ -42,7 +42,7 @@ const retrieval=[
    await expect(check(p)).toBeEnabled({timeout:120000});if(result)await expect(p.locator('#test-count')).toHaveText(result);
   };
   const next=async(p,hash)=>visibleLink(p,'[data-course-paging] a[href="'+hash+'"]',hash);
-  const exportInline=async(p,want)=>{const tools=p.locator('#editor-tools');if(!await tools.evaluate(e=>e.open))await tools.locator('summary').click();const download=p.waitForEvent('download');await p.locator('#download-button').click();assert.equal(fs.readFileSync(await(await download).path(),'utf8'),want);};
+  const exportInline=async(p,want)=>{const tools=p.locator('#editor-tools');if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();const download=p.waitForEvent('download');await p.locator('#download-button').click();assert.equal(fs.readFileSync(await(await download).path(),'utf8'),want);};
   const noReadMark=async p=>expect(p.locator('[data-lesson-complete]')).not.toBeChecked();
   const noPracticeMarks=async p=>{await expect(p.locator('#practice-complete')).not.toBeChecked();await expect(p.locator('#practice-reading-complete')).not.toBeChecked();};
   // J1 from a genuinely fresh profile: no runner-intro bypass or preloaded completion.
@@ -119,7 +119,7 @@ const retrieval=[
    await cp(id);const hash='#/linux/'+(id==='ten'?'columnar-aggregates':'local-db-service')+'/make%20project%20PROJECT%3D'+command;
    await visibleLink(page,'[aria-labelledby=tinydb-checkpoint-'+id+'] a[href="'+hash+'"]',hash);
    await expect(page.locator('#linux-command')).toHaveText('make project PROJECT='+command);
-   const tools=page.locator('#linux-source-tools');if(!await tools.evaluate(e=>e.open))await tools.locator('summary').click();
+   const tools=page.locator('#linux-source-tools');if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();
    const p='native/projects/tinydb/'+name,original=fs.readFileSync(p,'utf8'),draft=original+'\n/* learner journey retained source */\n';
    await expect(page.locator('#linux-source-file')).toHaveValue(p);await expect(page.locator('#linux-source-code')).toHaveValue(offline?draft:original);
    if(!offline){await page.locator('#linux-source-code').fill(draft);const download=page.waitForEvent('download');await page.locator('#linux-source-download').click();assert.equal(fs.readFileSync(await(await download).path(),'utf8'),draft);}
