@@ -1,0 +1,52 @@
+{
+  "baseline": "88aa5dd9cb3f97acfaa0d156739effb4bffdbc3a",
+  "scope": "Optional #153 experiment pointers only; existing worked examples unchanged.",
+  "items": [
+    {
+      "chapter": "files-bytes",
+      "route": "#/chapter/files-bytes/5",
+      "source": "dist/part2.js",
+      "field": "topics.5.explanation",
+      "original": [
+        "copy_checked receives valid separate source and destination storage.",
+        "The source must be terminated, and the destination must have the stated capacity.",
+        "The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator.",
+        "Compiler diagnostics report selected issues when building.",
+        "AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs."
+      ],
+      "replacement": [
+        "copy_checked receives valid separate source and destination storage.",
+        "The source must be terminated, and the destination must have the stated capacity.",
+        "The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator.",
+        "Compiler diagnostics report selected issues when building.",
+        "AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs.",
+        "Optional external 64-bit Linux diagnostic and repair experiment: read docs/qualified-execution.md in the source archive (Browser Linux, cat docs/qualified-execution.md).",
+        "It supplies editable C files and actual ASan/LeakSanitizer and UBSan reports followed by checked repairs.",
+        "Current i586 and inline browser runners are not qualified for these sanitizer commands; export the saved source to external Linux.",
+        "The ordinary copy exercise remains available here."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "original": [
+        "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
+        "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable.",
+        "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix.",
+        "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
+      ],
+      "replacement": [
+        "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
+        "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable.",
+        "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix.",
+        "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.",
+        "Optional qualified AArch64 experiment: read docs/qualified-execution.md from the course source archive in Browser Linux (cat docs/qualified-execution.md).",
+        "It uses actual separately built NEON/SVE kernels in external QEMU, not the i586 guest; predict six selections at limit zero, then edit the first score from -7 to 0 and check seven.",
+        "SVE runs with 4, 8 and 16 int32 lanes and a live-tail predicate.",
+        "No physical performance inference."
+      ]
+    }
+  ]
+}

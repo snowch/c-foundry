@@ -92,7 +92,12 @@ Debian trixie package index from deb.debian.org, as observed 2026-12-05.
 The already installed Clang package used here was
 `clang-19_19.1.7-3+b1_amd64.deb`, SHA-256
 `bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4`.
-Its resource-header and LLVM libraries were the matching Debian release.
+The matching `libclang-common-19-dev_19.1.7-3+b1_amd64.deb` (SHA-256
+`4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc`)
+and `libclang-cpp19_19.1.7-3+b1_amd64.deb` (SHA-256
+`a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47`)
+provided resource headers and compiler support. Distribution system libraries
+must also be installed.
 No binaries are added to the course source archive.
 
 For the exact isolated Debian amd64 toolchain layout (no root or global
@@ -144,7 +149,9 @@ functions, without introducing invalid memory accesses.
 Observed qualification: all 1056 cases passed per route and per source version,
 including the independent scalar result, across NEON, three active SVE widths,
 and forced scalar. The original positive and edited positive builds and both
-defined wrong-result controls executed. No performance timing was collected.
+defined wrong-result controls executed. No performance timing was collected. [Observed source hashes, actual
+object instruction lines and runtime summaries](../native/qualified-execution/evidence.txt)
+are supplied for comparison, not as executable substitutes.
 This is separate from compiler listing-only evidence and from the course's
 existing x86, Wasm, or browser-Linux models.
 
@@ -170,7 +177,13 @@ The script compiles the supplied sources with GCC `-O0 -g -fno-omit-frame-pointe
 with `ASAN_OPTIONS=detect_leaks=1:exitcode=42` only for its child process.
 The checker does not run the numeric starter uninstrumented. The expected
 starter reports were observed on external x86_64 Linux with GCC 14.2.0
-(Debian 14.2.0-19), libasan.so.8 and libubsan.so.1:
+(Debian 14.2.0-19), libasan.so.8 and libubsan.so.1. The qualified
+Debian host used packages gcc-14, libasan8, libubsan1 and optional libtsan2
+all version 14.2.0-19, libc6 2.41-12+deb13u4 and Python 3.13.5-1.
+Install the corresponding GCC, C development headers, sanitizer runtime
+libraries and Python packages on your external system. No network is
+required to compile or run once those dependencies and the course sources
+are available.
 
 * `leak.c`: valid live-object sum is 31; LeakSanitizer reports one owned
   allocation of 12 bytes and the allocation site in report_total; exit 42.
@@ -207,8 +220,8 @@ shared count and total, joins both threads before reading them, then destroys
 the mutex. It checks count 20 and sum 100 independently in five actual runs.
 Change `second = 7` to `second = 5`; predict sum 80 with count unchanged.
 TSan is a separate optional external run; the verifier uses
-`-fsanitize=thread -pthread` and checks the edited synchronized run only.
-Never introduce a race as an exercise. TSan was observed clean three times
+`-fsanitize=thread -pthread` and checks the synchronized run for the requested source variant.
+Never introduce a race as an exercise. TSan was observed clean on repeated synchronized executions
 on the same external x86-64 GCC environment; that is not proof of race freedom.
 
 Make these three source edits in your copied directory (`leak.c`, `arithmetic.c`,
@@ -229,6 +242,7 @@ not claim a supported UBSan configuration there either. Inline C/Wasm is
 not the external Linux sanitizer path. Compiler warnings, deterministic
 checks and the existing portable exercises remain available without sanitizers.
 A clean report only concerns the operations actually executed and checked.
+See the [actual diagnostic excerpts](../native/qualified-execution/evidence.txt).
 
 **Transfer and check your draft:** from the course's Browser Linux page,
 expand **Edit a course file in this browser**, choose the full path
@@ -251,6 +265,18 @@ Why is the unchanged sum insufficient to establish correct ownership? (A leak
 can preserve the result but violate the release contract.) Why does a TSan
 clean report not replace the join and mutex reasoning? (Only observed paths
 and detector instrumentation are checked.)
+
+Preparation verification used the actual Chromium course route at 320, 390,
+820 and 1440 pixels in both color themes. It opened the source picker without
+starting the guest, selected all seven full source files, used keyboard
+navigation and downloads for four edited drafts, restored those drafts with the
+current release cached and network disconnected, and built and ran the exact
+downloaded bytes against external GCC and QEMU. This is automated browser
+evidence, not physical-device or assistive-technology testing. Reproduce with
+`npm run build` and `node tests/qualified-execution-browser.cjs`; set
+`QUALIFIED_EXTERNAL=1` on the qualified external host to also build and run
+the downloaded edited sources. For the AArch64 export check additionally set
+`QUALIFIED_ARM_TOOLCHAIN` and `QUALIFIED_CLANG` to the configured paths above.
 
 No physical AArch64 device, native mobile target, assistive-technology test,
 or physical performance was verified in this preparation. The current

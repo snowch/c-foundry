@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run source (never a shipped binary) against independent results on qualified targets."""
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import platform
@@ -113,8 +114,10 @@ def arm(src, work, args, edited, controls):
         listing = run([objdump, "-d", work / (unit + ".o")]).stdout
         require("elf64-littleaarch64" in listing, "incorrect object ISA")
         for mnemonic in mnemonics:
-            require(re.search(mnemonic, listing), f"missing actual {unit} instruction {mnemonic}")
-        print(f"PASS actual {unit} object instructions:", ", ".join(mnemonics))
+            matched = next((line.strip() for line in listing.splitlines() if re.search(mnemonic, line)), None)
+            require(matched, f"missing actual {unit} instruction {mnemonic}")
+            print(f"{unit} actual instruction: {matched}")
+        print(f"PASS actual {unit} object instructions")
     base_cpu = [qemu, "-cpu", "cortex-a53"]
     check_route(base_cpu, binary, "scalar", 0, edited)
     check_route(base_cpu, binary, "neon", 4, edited)
@@ -205,7 +208,7 @@ def main():
             for path in args.source_dir.glob("*"):
                 if path.suffix in (".c", ".h"):
                     shutil.copyfile(path, src / path.name)
-            for edited in ({ "both": [False, True], "original": [False], "edited": [True]}[args.variant]):
+            for edited in ({"both": [False, True], "original": [False], "edited": [True]}[args.variant]):
                 if edited and args.variant == "both":
                     if args.mode == "diagnostics":
                         change(src / "leak.c", "/* Repair: release the owned allocation here, after its last use. */",
@@ -221,12 +224,16 @@ def main():
                     else:
                         change(src / "driver.c", "{-7, 0, 8, -1, 3, 0, -4, 5, 8}",
                                "{0, 0, 8, -1, 3, 0, -4, 5, 8}")
+                names = ("leak.c", "arithmetic.c", "sync.c") if args.mode == "diagnostics" else ("driver.c", "packed.h", "neon.c", "sve.c")
+                print("Source SHA-256 (edited=%d):" % int(edited))
+                for name in names:
+                    print(hashlib.sha256((src / name).read_bytes()).hexdigest(), name)
                 if args.mode == "scalar":
                     scalar(src, work, args.cc, edited)
                 elif args.mode == "arm":
                     arm(src, work, args, edited, not edited)
                 else:
-                    diagnostics(src, work, args.cc, edited, args.tsan and edited)
+                    diagnostics(src, work, args.cc, edited, args.tsan)
     except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as error:
         print("FAIL (no qualified result):", error)
         return 1

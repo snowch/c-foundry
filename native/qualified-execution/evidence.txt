@@ -1,0 +1,100 @@
+Observed in the qualification workspace 2026-12-05, not a physical hardware run.
+Complete commands: docs/qualified-execution.md and tools/check_qualified_execution.py.
+Temp path-bearing command lines omitted; actual source hashes, instructions,
+capability/result summaries, and diagnostic text retained. No reference executable.
+
+=== arm ===
+Source SHA-256 (edited=0):
+86055cbab01320a4b44a1e42e452c2ea87eddee8162db86aa484aab2caef0f2d driver.c
+f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
+60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4 neon.c
+0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71 sve.c
+Debian clang version 19.1.7 (3+b1)
+GNU ld (GNU Binutils for Debian) 2.44
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+neon actual instruction: 48:	4ea13c42 	cmge	v2.4s, v2.4s, v1.4s
+neon actual instruction: 50:	4eb1b842 	addv	s2, v2.4s
+PASS actual neon object instructions
+sve actual instruction: 0:	04a0e3e9 	cntw	x9
+sve actual instruction: 1c:	25a11d60 	whilelo	p0.s, x11, x1
+sve actual instruction: 28:	a54b4001 	ld1w	{z1.s}, p0/z, [x0, x11, lsl #2]
+sve actual instruction: 2c:	24808021 	cmpge	p1.s, p0/z, z1.s, z0.s
+sve actual instruction: 3c:	25a0802e 	cntp	x14, p0, p1.s
+PASS actual sve object instructions
+PASS scalar lanes=0 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS neon lanes=4 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS cortex-a53 refuses unavailable SVE
+PASS sve lanes=4 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=8 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=16 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS independent oracle rejects defined wrong comparison: wrong result: 0 4 0 0 2 1 1 4; expected [0, 4, 0, 0, 2, 2, 1, 4]
+PASS independent oracle rejects defined wrong comparison: wrong result: 0 2 8 0 1 0 1 8; expected [0, 2, 8, 0, 1, 1, 1, 8]
+Source SHA-256 (edited=1):
+1b22b6bcbf36589c0507c49c6ad4cfe3c39707c739e834a2a392e36176a676c9 driver.c
+f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
+60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4 neon.c
+0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71 sve.c
+Debian clang version 19.1.7 (3+b1)
+GNU ld (GNU Binutils for Debian) 2.44
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+neon actual instruction: 48:	4ea13c42 	cmge	v2.4s, v2.4s, v1.4s
+neon actual instruction: 50:	4eb1b842 	addv	s2, v2.4s
+PASS actual neon object instructions
+sve actual instruction: 0:	04a0e3e9 	cntw	x9
+sve actual instruction: 1c:	25a11d60 	whilelo	p0.s, x11, x1
+sve actual instruction: 28:	a54b4001 	ld1w	{z1.s}, p0/z, [x0, x11, lsl #2]
+sve actual instruction: 2c:	24808021 	cmpge	p1.s, p0/z, z1.s, z0.s
+sve actual instruction: 3c:	25a0802e 	cntp	x14, p0, p1.s
+PASS actual sve object instructions
+PASS scalar lanes=0 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS neon lanes=4 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS cortex-a53 refuses unavailable SVE
+PASS sve lanes=4 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=8 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=16 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+
+=== diagnostics ===
+Source SHA-256 (edited=0):
+e65563ccc0a97b2707480f0109eba2be757253d704b7a8055fe1f0a3938a12c0 leak.c
+37223e2b5734a938f7bbe1f4dbdb1e01444df7f1a3a8a4f8eda7e387aef2872a arithmetic.c
+14068dd1161901d8510fda18a7ce86dda3b94b905cdc813863e6fb9354c42aee sync.c
+gcc (Debian 14.2.0-19) 14.2.0 Linux x86_64
+LeakSanitizer: detected memory leaks
+SUMMARY: AddressSanitizer: 12 byte(s) leaked in 1 allocation(s).
+PASS starter LeakSanitizer: 12 bytes, one allocation, exit=42
+signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+PASS starter UBSan: signed integer overflow, no boundary result, exit=1
+PASS synchronized result count=20 total=100, five runs
+PASS optional clean TSan synchronized run (does not establish race freedom)
+Source SHA-256 (edited=1):
+23116b0d3db3e958fb7c59c86d2e2f7b13dfe986eda86778560d8145599c2789 leak.c
+aaf05af29c428140faaf75a3b51bcc0e3c9a4240415dbd95043a085e5cd3d45b arithmetic.c
+9679d21004d25cb03e1595129d9b8657c6b1f78ffb0f568519ae38b173a08a76 sync.c
+gcc (Debian 14.2.0-19) 14.2.0 Linux x86_64
+PASS repaired ASan/LSan and UBSan runs: total=31; normal=8; maximum=rejected; no report
+PASS synchronized result count=20 total=80, five runs
+PASS optional clean TSan synchronized run (does not establish race freedom)
+
+=== scalar ===
+Source SHA-256 (edited=0):
+86055cbab01320a4b44a1e42e452c2ea87eddee8162db86aa484aab2caef0f2d driver.c
+f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
+60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4 neon.c
+0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71 sve.c
+PASS scalar lanes=0 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS portable-only build explicitly refuses packed routes
+Source SHA-256 (edited=1):
+1b22b6bcbf36589c0507c49c6ad4cfe3c39707c739e834a2a392e36176a676c9 driver.c
+f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
+60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4 neon.c
+0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71 sve.c
+PASS scalar lanes=0 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS portable-only build explicitly refuses packed routes
+
+=== browser draft export ===
+PASS four exact browser draft exports and seven source companions
+PASS active current service worker
+PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration
+Exact exported edited source hashes matched the edited source hashes above.
+External GCC scalar/ASan/UBSan and actual QEMU NEON/SVE checks repeated successfully.
+

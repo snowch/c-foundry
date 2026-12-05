@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1585673,
-  "sha256": "cf580eeb5a548ab3945b2cf2866a9c0dbbafd6f52641029a2be5b1c9340b1265",
+  "bytes": 1588449,
+  "sha256": "cd3064524338bbdd4fd620886d562529d8dc26b85217dd638a96fe876ce71c05",
   "files": [
     {
       "path": "LICENSE",
@@ -691,8 +691,8 @@
     },
     {
       "path": "docs/qualified-execution.md",
-      "bytes": 13700,
-      "sha256": "c50bcce0ba7222cc7341148b7c48f6d62733df9df9d8104add9743c7d36ff617"
+      "bytes": 15521,
+      "sha256": "b76326a870bb621dd026296a1a2ff658075d8e820374d2dc507010b8dc95e9a4"
     },
     {
       "path": "docs/review.md",
@@ -5480,6 +5480,11 @@
       "sha256": "86055cbab01320a4b44a1e42e452c2ea87eddee8162db86aa484aab2caef0f2d"
     },
     {
+      "path": "native/qualified-execution/evidence.txt",
+      "bytes": 6357,
+      "sha256": "4695efcdf77b82ad1105c60b65900f9270727e1631ca19011c9b1a373ccaeca6"
+    },
+    {
       "path": "native/qualified-execution/leak.c",
       "bytes": 569,
       "sha256": "e65563ccc0a97b2707480f0109eba2be757253d704b7a8055fe1f0a3938a12c0"
@@ -5746,8 +5751,8 @@
     },
     {
       "path": "tools/check_qualified_execution.py",
-      "bytes": 12044,
-      "sha256": "d79ae55382133f720eccf0c5e5b40f935caebc41f3b6e1203152deb435d2808f"
+      "bytes": 12502,
+      "sha256": "91ca19124492114712ed8de09687a1fa56c1abb833f6bf827bf057dc1b911502"
     },
     {
       "path": "tools/check_reader_compatibility.py",
