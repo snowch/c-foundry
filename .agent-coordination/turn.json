@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 206,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-05T18:54:22.557Z",
   "role": "implementation",
   "started_at": "2026-12-05T18:54:22.557Z",
-  "heartbeat_at": "2026-12-05T18:54:22.557Z",
-  "expires_at": "2026-12-05T19:14:22.557Z",
-  "finished_at": null,
-  "outcome": "#149 new update-browser fixture ENOENT during release switch, read-only diagnosis then narrow test harness correction. Other exact hosted jobs running; consolidate before PR update.",
+  "heartbeat_at": "2026-12-05T19:06:29.994Z",
+  "expires_at": null,
+  "finished_at": "2026-12-05T19:06:29.994Z",
+  "outcome": "#149 update fixture correction independently verified and durable, await last hosted substantive outcomes then consolidate once. F1+capacity reanchored provisional and independently scoped host evidence durable. Release lease while hosted gate; goal active.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -232,7 +232,9 @@
     "https://github.com/snowch/c-foundry/pull/149#issuecomment-7443303794",
     "https://github.com/snowch/c-foundry/pull/149#issuecomment-7443318613",
     "https://github.com/snowch/c-foundry/pull/149#issuecomment-7443318656",
-    "https://github.com/snowch/c-foundry/actions/runs/47554576366"
+    "https://github.com/snowch/c-foundry/actions/runs/47554576366",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7443708003",
+    "https://github.com/snowch/c-foundry/pull/149#issuecomment-7443637330"
   ],
   "recovery_history": [
     {
@@ -263,5 +265,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T18:54:22.557Z"
+  "updated_at": "2026-12-05T19:06:29.994Z"
 }
