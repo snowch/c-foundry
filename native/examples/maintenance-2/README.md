@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 69.2 Checkpoints and log truncation
+## 72.2 Checkpoints and log truncation
 
 A checkpoint permits old log removal only after the snapshot is safely published. Reversing that order can erase the only recoverable copy.
 

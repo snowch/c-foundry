@@ -1,4 +1,438 @@
 window.PART_NINE = {
+  "typed-transactions": {
+    "intro": "Extend your same eleven-module app with a portable C17 staged transaction and owned snapshot. Use actual db_insert, db_update and db_delete on a private copy, publish once and retain an explicit generation. This is in-memory sequential publication, not persistence or a concurrent lock.",
+    "outcomes": [
+      "Compose bounded typed operations in order into a staged app.",
+      "Preserve complete live rows and output on a later failure.",
+      "Query owned old and fresh snapshots using the preceding analytics and typed selection."
+    ],
+    "topics": {
+      "1": {
+        "intro": "Stage the entire initialized application before publishing changes.",
+        "explanation": "Complete <a href=\"#/capstone/tinydb-checkpoint-eleven\">typed operator checkpoint 11</a> first. Read <a href=\"#/chapter/multi-client/2\">transaction boundaries</a>. The actual transaction module copies the app and applies three typed operations in order: UPDATE30, DELETE10, INSERT42. No SQL grammar changes. Generation increases once per complete successful batch, not once per operation. A retained copy is independent. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-twelve\">checkpoint 12</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};DbOwnedSnapshot old={0};\n    if(db_versioned_init(&a,&live)!=DB_OK || db_txn_snapshot(&live,&old)!=DB_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t generation=77;\n    if(db_txn_apply(&live,&request,&generation)!=DB_OK)return 1;\n    printf(\"old generation=%\" PRIuMAX \" ids=\",old.generation);\n    for(size_t i=0;i<old.app.table.count;++i)printf(\"%s%d\",i?\",\":\"\",old.app.table.rows[i].id);\n    printf(\"\\nfresh generation=%\" PRIuMAX \" ids=\",generation);\n    for(size_t i=0;i<live.app.table.count;++i)printf(\"%s%d\",i?\",\":\"\",live.app.table.rows[i].id);\n    printf(\" last_score=%d\\n\",live.app.table.rows[2].score);\n}\n",
+        "expected": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=88",
+        "walkthrough": "The updated row keeps its index. Deleting ID10 shifts ID50 forward; the newly inserted ID42 appends. Generation counts one successful logical publication; the old copy remains generation0.",
+        "pitfall": "Never write live rows during each operation. A later failure would otherwise expose only part of the batch. Struct assignment here is sequential, not hardware atomic.",
+        "question": "A successful batch contains three typed operations. Starting at generation0, which generation must it publish?",
+        "choices": [
+          "3; each operation changes a row.",
+          "1; exactly one complete batch succeeds.",
+          "0; a generation changes only when data is saved."
+        ],
+        "answer": 1,
+        "why": "Generation counts only complete successful logical transactions; no persistence operation is implied.",
+        "tryit": "In main.c change INSERT42 score88 to 89. Run edited source; old rows unchanged, fresh generation=1 ids=30,50,42 last_score=89.",
+        "prediction": "Predict both generations and ordered IDs before running.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};DbOwnedSnapshot old={0};\n    if(db_versioned_init(&a,&live)!=DB_OK || db_txn_snapshot(&live,&old)!=DB_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t generation=77;\n    if(db_txn_apply(&live,&request,&generation)!=DB_OK)return 1;\n    printf(\"old generation=%\" PRIuMAX \" ids=\",old.generation);\n    for(size_t i=0;i<old.app.table.count;++i)printf(\"%s%d\",i?\",\":\"\",old.app.table.rows[i].id);\n    printf(\"\\nfresh generation=%\" PRIuMAX \" ids=\",generation);\n    for(size_t i=0;i<live.app.table.count;++i)printf(\"%s%d\",i?\",\":\"\",live.app.table.rows[i].id);\n    printf(\" last_score=%d\\n\",live.app.table.rows[2].score);\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n"
+        }
+      },
+      "2": {
+        "intro": "A failed later operation discards the complete staged candidate.",
+        "explanation": "The first staged UPDATE30→91 is valid, but INSERT10 would duplicate the existing ID. Actual table operations return DbStatus; the transaction propagates the first failure and leaves live app, generation and separate success output unchanged. A nonterminated inline name rejects before passing it to table operations. Empty/oversize requests and saturated generation are rejected. DELETE ignores its unused name and score. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-twelve\">checkpoint 12</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};\n    if(db_versioned_init(&a,&live)!=DB_OK)return 1;\n    DbTransaction request={.count=2,.ops={{DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_INSERT,10,\"Bo\",88}}};\n    uintmax_t success=77;\n    DbStatus status=db_txn_apply(&live,&request,&success);\n    printf(\"duplicate=%d success=%d generation=%\" PRIuMAX \" score30=%d count=%zu output=%\" PRIuMAX \"\\n\",\n           status==DB_DUPLICATE,status==DB_OK,live.generation,live.app.table.rows[0].score,live.app.table.count,success);\n}\n",
+        "expected": "duplicate=1 success=0 generation=0 score30=90 count=3 output=77",
+        "walkthrough": "The second operation rejects. The first update is still private, so score30 remains90 and output77 remains untouched. On the edited distinct ID the complete candidate succeeds.",
+        "pitfall": "Do not confuse a returned failure status with a partial successful update. The caller checks all pre-existing state bytes and success output on rejection.",
+        "question": "UPDATE30 is valid but INSERT10 is duplicate. Which live result is correct?",
+        "choices": [
+          "score30=91, generation=0, output=77: the first operation applies.",
+          "score30=90, generation=1, output=1: generation advances even on failure.",
+          "score30=90, generation=0, output=77: the candidate is discarded."
+        ],
+        "answer": 2,
+        "why": "A failed batch publishes neither its candidate rows nor a success generation.",
+        "tryit": "Change INSERT10 to INSERT42. Expect duplicate=0 success=1 generation=1 score30=91 count=4 output=1. Explain why both staged operations now publish.",
+        "prediction": "Predict all five fields before running.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};\n    if(db_versioned_init(&a,&live)!=DB_OK)return 1;\n    DbTransaction request={.count=2,.ops={{DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_INSERT,10,\"Bo\",88}}};\n    uintmax_t success=77;\n    DbStatus status=db_txn_apply(&live,&request,&success);\n    printf(\"duplicate=%d success=%d generation=%\" PRIuMAX \" score30=%d count=%zu output=%\" PRIuMAX \"\\n\",\n           status==DB_DUPLICATE,status==DB_OK,live.generation,live.app.table.rows[0].score,live.app.table.count,success);\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n"
+        },
+        "exampleTable": {
+          "caption": "Complete publication or complete rejection",
+          "headings": [
+            "Batch",
+            "Live score30",
+            "Generation",
+            "Success output"
+          ],
+          "rows": [
+            [
+              "UPDATE then duplicate INSERT",
+              "90",
+              "0",
+              "77"
+            ],
+            [
+              "UPDATE then distinct INSERT",
+              "91",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      },
+      "3": {
+        "intro": "A retained snapshot owns values; it is not a live view.",
+        "explanation": "Use the actual copied snapshot to run <a href=\"#/chapter/columnar-aggregates\">column analytics</a> and <a href=\"#/chapter/typed-selection\">typed selection</a>. The initialized live app and generation are copied together in sequential C. A retained snapshot does not refresh automatically: a new copy is needed after publication. There is no historical version reclamation or MVCC implementation here. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-twelve\">checkpoint 12</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nstatic int query(const DbOwnedSnapshot *s) {\n    DbAnalyticsResult a={0};DbSelectResult r={0};\n    DbSelectSpec spec={1,100,80,100,DB_SELECT_SCORE_FIRST,DB_PLAN_AUTO,DB_COLUMN_PORTABLE};\n    if(db_app_analytics(&s->app,80,100,DB_COLUMN_PORTABLE,&a)!=DB_OK ||\n       db_app_select(&s->app,&spec,&r).phase!=SELECT_DONE)return 0;\n    printf(\"generation=%\" PRIuMAX \" sum=%u sorted=\",s->generation,a.sum);\n    for(size_t i=0;i<r.rows.count;++i)printf(\"%s%d\",i?\",\":\"\",r.rows.rows[i].id);\n    puts(\"\");return 1;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};DbOwnedSnapshot old={0},fresh={0};\n    if(db_versioned_init(&a,&live)!=DB_OK || db_txn_snapshot(&live,&old)!=DB_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t generation;\n    if(db_txn_apply(&live,&request,&generation)!=DB_OK || db_txn_snapshot(&live,&fresh)!=DB_OK)return 1;\n    return !(query(&old)&&query(&fresh));\n}\n",
+        "expected": "generation=0 sum=170 sorted=10,30\ngeneration=1 sum=179 sorted=30,42",
+        "walkthrough": "Both queries execute the existing learner architecture on separate copied rows. Storage order and sorted ID order differ; score range is unchanged. The old state still has Lin80; the new one has Bo88.",
+        "pitfall": "A pointer into a mutable live table is not a snapshot. A separate owned copy protects value lifetime but does not itself synchronize concurrent copying.",
+        "question": "After publication, which pair of independently queryable snapshots is valid?",
+        "choices": [
+          "Retained generation0/sum170; fresh generation1/sum179.",
+          "Both generation1/sum179 because copying retains a live pointer.",
+          "Both generation0/sum170 because new copies cannot refresh."
+        ],
+        "answer": 0,
+        "why": "The retained copy owns old values. A fresh copy obtains the new complete rows and generation.",
+        "tryit": "Change initial Lin score80 to 79. Expect generation=0 sum=90 sorted=30; generation=1 sum=179 sorted=30,42.",
+        "prediction": "Predict old and fresh score range results.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/transaction.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nstatic int query(const DbOwnedSnapshot *s) {\n    DbAnalyticsResult a={0};DbSelectResult r={0};\n    DbSelectSpec spec={1,100,80,100,DB_SELECT_SCORE_FIRST,DB_PLAN_AUTO,DB_COLUMN_PORTABLE};\n    if(db_app_analytics(&s->app,80,100,DB_COLUMN_PORTABLE,&a)!=DB_OK ||\n       db_app_select(&s->app,&spec,&r).phase!=SELECT_DONE)return 0;\n    printf(\"generation=%\" PRIuMAX \" sum=%u sorted=\",s->generation,a.sum);\n    for(size_t i=0;i<r.rows.count;++i)printf(\"%s%d\",i?\",\":\"\",r.rows.rows[i].id);\n    puts(\"\");return 1;\n}\nint main(void) {\n    DbApp a=fixture();DbVersionedApp live={0};DbOwnedSnapshot old={0},fresh={0};\n    if(db_versioned_init(&a,&live)!=DB_OK || db_txn_snapshot(&live,&old)!=DB_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t generation;\n    if(db_txn_apply(&live,&request,&generation)!=DB_OK || db_txn_snapshot(&live,&fresh)!=DB_OK)return 1;\n    return !(query(&old)&&query(&fresh));\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n"
+        }
+      }
+    },
+    "practicePlan": {
+      "goal": "Implement the portable staged transaction on your actual app.",
+      "tasks": [
+        "Predict the original and edited reference comparisons in all three readings.",
+        "Implement transaction.c in the same twelve-module learner tree; no new SQL.",
+        "Run the independent checkpoint 12 caller and export your edited module plus full archive."
+      ],
+      "checks": [
+        "Late duplicate/missing/full/invalid operation preserves all live rows and success generation.",
+        "Retained and fresh snapshots produce the independently expected full query identities."
+      ],
+      "example": "typed-transactions-3",
+      "command": "make project PROJECT=tinydb-transaction",
+      "workspace": "native/projects/tinydb"
+    }
+  },
+  "bounded-coordinator": {
+    "intro": "Protect the actual versioned app behind an opaque POSIX owner. Admit copied values to bounded reserved response slots, one worker executes in FIFO order, separate snapshot readers query owned copies. Explicit close, drain, join and collection are not a network or durable response contract.",
+    "outcomes": [
+      "Use actual one-writer lifecycle and protected copied snapshot.",
+      "Distinguish capacity of outstanding responses from queued work.",
+      "Collect one reply by unique ticket; reserve, release and shut down safely."
+    ],
+    "topics": {
+      "1": {
+        "intro": "The owner publishes under the same mutex that protects copying.",
+        "explanation": "Read <a href=\"#/chapter/coordination\">condition predicates and joining</a> and <a href=\"#/chapter/isolation\">isolation</a>. Create the opaque coordinator from an initialized app; copy old generation before starting. An actual worker handles the copied typed transaction; after closing and joining, take a fresh snapshot. Collect its response by ticket; query both copies using accepted analytics. Only the coordinator accesses live state. This POSIX example does not assert simultaneous execution or timing. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;DbOwnedSnapshot old={0},fresh={0};\n    if(db_coordinator_create(&a,UINTMAX_MAX,&c).code!=COORD_OK ||\n       db_coordinator_snapshot(c,&old).code!=COORD_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t ticket=0;DbCoordReply reply={0};\n    if(db_coordinator_offer(c,&request,&ticket).code!=COORD_OK)return 1;\n    request.ops[2].score=0; /* caller mutation cannot change admitted copy */\n    if(db_coordinator_start(c).code!=COORD_OK || db_coordinator_close(c).code!=COORD_OK ||\n       db_coordinator_join(c).code!=COORD_OK || db_coordinator_collect(c,ticket,false,&reply).code!=COORD_OK ||\n       db_coordinator_snapshot(c,&fresh).code!=COORD_OK)return 1;\n    DbAnalyticsResult x={0},y={0};\n    if(db_app_analytics(&old.app,80,100,DB_COLUMN_AUTO,&x)!=DB_OK ||\n       db_app_analytics(&fresh.app,80,100,DB_COLUMN_AUTO,&y)!=DB_OK)return 1;\n    printf(\"ticket=%\" PRIuMAX \" success=%d old=%\" PRIuMAX \"/%u fresh=%\" PRIuMAX \"/%u\\n\",\n           reply.ticket,reply.status==DB_OK,old.generation,x.sum,fresh.generation,y.sum);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+        "expected": "ticket=1 success=1 old=0/170 fresh=1/179",
+        "walkthrough": "The coordinator has copied the submitted transaction before the caller overwrites its own score. The writer drains; reply ticket matches admission and generation matches publication. The old copy remains queryable independently.",
+        "pitfall": "Do not pass a borrowed request or live row pointer to the worker. Closing admission and joining are separate; join must not hold the mutex a worker needs.",
+        "question": "After admitting INSERT42/88, the caller changes its local value to 0. What does the worker insert?",
+        "choices": [
+          "0, because submission retains a pointer.",
+          "88, because the complete request was copied at admission.",
+          "Either score, because scheduling decides the request value."
+        ],
+        "answer": 1,
+        "why": "Copy at admission defines the worker-owned request independently of later caller changes.",
+        "tryit": "Change the admitted INSERT42 score88 to 89, leaving the later caller overwrite to 0. Expect old=0/170 fresh=1/180; ticket=1 success=1.",
+        "prediction": "Predict old and fresh results including the caller overwrite.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb",
+          "-pthread"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;DbOwnedSnapshot old={0},fresh={0};\n    if(db_coordinator_create(&a,UINTMAX_MAX,&c).code!=COORD_OK ||\n       db_coordinator_snapshot(c,&old).code!=COORD_OK)return 1;\n    DbTransaction request={.count=3,.ops={\n        {DB_TXN_UPDATE,30,\"Ada\",91},{DB_TXN_DELETE,10,\"\",0},{DB_TXN_INSERT,42,\"Bo\",88}}};\n    uintmax_t ticket=0;DbCoordReply reply={0};\n    if(db_coordinator_offer(c,&request,&ticket).code!=COORD_OK)return 1;\n    request.ops[2].score=0; /* caller mutation cannot change admitted copy */\n    if(db_coordinator_start(c).code!=COORD_OK || db_coordinator_close(c).code!=COORD_OK ||\n       db_coordinator_join(c).code!=COORD_OK || db_coordinator_collect(c,ticket,false,&reply).code!=COORD_OK ||\n       db_coordinator_snapshot(c,&fresh).code!=COORD_OK)return 1;\n    DbAnalyticsResult x={0},y={0};\n    if(db_app_analytics(&old.app,80,100,DB_COLUMN_AUTO,&x)!=DB_OK ||\n       db_app_analytics(&fresh.app,80,100,DB_COLUMN_AUTO,&y)!=DB_OK)return 1;\n    printf(\"ticket=%\" PRIuMAX \" success=%d old=%\" PRIuMAX \"/%u fresh=%\" PRIuMAX \"/%u\\n\",\n           reply.ticket,reply.status==DB_OK,old.generation,x.sum,fresh.generation,y.sum);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n",
+          "reference_coordinator.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/coordinator.c\"\n"
+        }
+      },
+      "2": {
+        "intro": "Bound outstanding requests plus uncollected replies, not merely queued work.",
+        "explanation": "The actual service reserves one slot for a copied request and its future reply. Before starting the worker, try five admissions. With four slots the fifth is FULL; each accepted ticket is unique. Start, close and join drain all accepted work, then collect replies. This deterministic pre-start fill avoids assuming a thread will not run quickly. Even completed replies occupy capacity until collected. Try-offer does not wait for capacity, although mutex acquisition may block. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;\n    if(db_coordinator_create(&a,UINTMAX_MAX,&c).code!=COORD_OK)return 1;\n    const size_t offers=5;\n    uintmax_t tickets[4]={0};size_t admitted=0,full=0;\n    DbTransaction request={.count=1,.ops={{DB_TXN_UPDATE,30,\"Ada\",91}}};\n    for(size_t i=0;i<offers;++i) {\n        uintmax_t ticket=77;\n        DbCoordStatus s=db_coordinator_offer(c,&request,&ticket);\n        if(s.code==COORD_OK)tickets[admitted++]=ticket;\n        else if(s.code==COORD_FULL && ticket==77)++full;else return 1;\n    }\n    if(db_coordinator_start(c).code!=COORD_OK || db_coordinator_close(c).code!=COORD_OK ||\n       db_coordinator_join(c).code!=COORD_OK)return 1;\n    DbCoordReply reply={0};\n    for(size_t i=0;i<admitted;++i)\n        if(db_coordinator_collect(c,tickets[i],false,&reply).code!=COORD_OK || reply.status!=DB_OK)return 1;\n    printf(\"admitted=%zu full=%zu final_generation=%\" PRIuMAX \"\\n\",admitted,full,reply.generation);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+        "expected": "admitted=4 full=1 final_generation=4",
+        "walkthrough": "Four copied requests publish four generations even though each applies the same valid score. The rejected fifth has no ticket or state effect. Completed replies are collected after close and join.",
+        "pitfall": "Do not decrement reserved capacity merely when the worker dequeues an item. That would allow outstanding results to be overwritten.",
+        "question": "With four reserved slots, three completed replies uncollected and one newly queued request, what happens to another offer?",
+        "choices": [
+          "It is accepted because only one request is queued.",
+          "It replaces the oldest completed reply.",
+          "It returns FULL until a response slot is collected."
+        ],
+        "answer": 2,
+        "why": "Capacity reserves both pending work and completed uncollected replies, totalling four.",
+        "tryit": "Change offers=5 to offers=3. Expect admitted=3 full=0 final_generation=3.",
+        "prediction": "Predict admission count and final generation before start.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb",
+          "-pthread"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;\n    if(db_coordinator_create(&a,UINTMAX_MAX,&c).code!=COORD_OK)return 1;\n    const size_t offers=5;\n    uintmax_t tickets[4]={0};size_t admitted=0,full=0;\n    DbTransaction request={.count=1,.ops={{DB_TXN_UPDATE,30,\"Ada\",91}}};\n    for(size_t i=0;i<offers;++i) {\n        uintmax_t ticket=77;\n        DbCoordStatus s=db_coordinator_offer(c,&request,&ticket);\n        if(s.code==COORD_OK)tickets[admitted++]=ticket;\n        else if(s.code==COORD_FULL && ticket==77)++full;else return 1;\n    }\n    if(db_coordinator_start(c).code!=COORD_OK || db_coordinator_close(c).code!=COORD_OK ||\n       db_coordinator_join(c).code!=COORD_OK)return 1;\n    DbCoordReply reply={0};\n    for(size_t i=0;i<admitted;++i)\n        if(db_coordinator_collect(c,tickets[i],false,&reply).code!=COORD_OK || reply.status!=DB_OK)return 1;\n    printf(\"admitted=%zu full=%zu final_generation=%\" PRIuMAX \"\\n\",admitted,full,reply.generation);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n",
+          "reference_coordinator.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/coordinator.c\"\n"
+        }
+      },
+      "3": {
+        "intro": "A collected response frees storage, not its ticket identity.",
+        "explanation": "Each unique ticket is monotonic and distinct from successful database generation. The service has an explicit ticket limit for a small exhaustion exercise; usual bound UINTMAX_MAX. Waiting collection uses a condition predicate and requires a started worker. A consumed ticket must not match another reply even if its slot is reused. Close then join, and destroy only after all reserved replies are collected. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;\n    const uintmax_t limit=2;\n    if(db_coordinator_create(&a,limit,&c).code!=COORD_OK || db_coordinator_start(c).code!=COORD_OK)return 1;\n    DbTransaction request={.count=1,.ops={{DB_TXN_UPDATE,30,\"Ada\",91}}};\n    size_t admitted=0,exhausted=0;DbCoordReply reply={0};\n    for(size_t i=0;i<3;++i) {\n        uintmax_t ticket=77;DbCoordStatus s=db_coordinator_offer(c,&request,&ticket);\n        if(s.code==COORD_EXHAUSTED && ticket==77){++exhausted;continue;}\n        if(s.code!=COORD_OK || db_coordinator_collect(c,ticket,true,&reply).code!=COORD_OK)return 1;\n        ++admitted;\n    }\n    DbCoordReply old={99,77,DB_FULL};\n    int stale=db_coordinator_collect(c,1,false,&old).code==COORD_NOT_FOUND && old.ticket==99;\n    if(db_coordinator_close(c).code!=COORD_OK || db_coordinator_join(c).code!=COORD_OK)return 1;\n    printf(\"admitted=%zu exhausted=%zu stale_rejected=%d generation=%\" PRIuMAX \"\\n\",admitted,exhausted,stale,reply.generation);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+        "expected": "admitted=2 exhausted=1 stale_rejected=1 generation=2",
+        "walkthrough": "Two slots are reused after collection, but the third ticket cannot be issued under limit2. A second lookup of ticket1 leaves its sentinel reply untouched. The worker waits when no work remains until close.",
+        "pitfall": "A stale handle must never consume a new reply. A failed join does not guarantee termination; do not free possible live context. No scheduler or wall-clock claim.",
+        "question": "Ticket 1 was collected; ticket 2 reused the slot. What should collect(1) return?",
+        "choices": [
+          "NOT_FOUND without changing the output.",
+          "Ticket 2’s reply, because it occupies the same slot.",
+          "PENDING until ticket 1 is issued again."
+        ],
+        "answer": 0,
+        "why": "Slot reuse is separate from monotonically issued ticket identity. Old tickets are never reissued.",
+        "tryit": "Change limit=2 to limit=3. Expect admitted=3 exhausted=0 stale_rejected=1 generation=3.",
+        "prediction": "Predict which attempt exhausts the limit and whether ticket1 can be collected again.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb",
+          "-pthread"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic DbApp fixture(void) {\n    DbApp a;db_app_init(&a);\n    if(db_insert(&a.table,30,\"Ada\",90)!=DB_OK ||\n       db_insert(&a.table,10,\"Lin\",80)!=DB_OK ||\n       db_insert(&a.table,50,\"Eve\",70)!=DB_OK) { a.table.count=0; }\n    return a;\n}\nint main(void) {\n    DbApp a=fixture();DbCoordinator *c=NULL;\n    const uintmax_t limit=2;\n    if(db_coordinator_create(&a,limit,&c).code!=COORD_OK || db_coordinator_start(c).code!=COORD_OK)return 1;\n    DbTransaction request={.count=1,.ops={{DB_TXN_UPDATE,30,\"Ada\",91}}};\n    size_t admitted=0,exhausted=0;DbCoordReply reply={0};\n    for(size_t i=0;i<3;++i) {\n        uintmax_t ticket=77;DbCoordStatus s=db_coordinator_offer(c,&request,&ticket);\n        if(s.code==COORD_EXHAUSTED && ticket==77){++exhausted;continue;}\n        if(s.code!=COORD_OK || db_coordinator_collect(c,ticket,true,&reply).code!=COORD_OK)return 1;\n        ++admitted;\n    }\n    DbCoordReply old={99,77,DB_FULL};\n    int stale=db_coordinator_collect(c,1,false,&old).code==COORD_NOT_FOUND && old.ticket==99;\n    if(db_coordinator_close(c).code!=COORD_OK || db_coordinator_join(c).code!=COORD_OK)return 1;\n    printf(\"admitted=%zu exhausted=%zu stale_rejected=%d generation=%\" PRIuMAX \"\\n\",admitted,exhausted,stale,reply.generation);\n    return db_coordinator_destroy(&c).code!=COORD_OK;\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n",
+          "reference_coordinator.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/coordinator.c\"\n"
+        }
+      }
+    },
+    "practicePlan": {
+      "goal": "Build and verify the actual bounded POSIX owner.",
+      "tasks": [
+        "Use the three reference comparisons to predict copy, full and stale outcomes.",
+        "Implement the opaque service in coordinator.c, retaining all twelve preceding learner files.",
+        "Inspect the independent condition handshake, copied replies and controlled acquisition failure tests; complete the parallel read chapter before expecting the full caller to pass."
+      ],
+      "checks": [
+        "One actual writer serializes every admitted FIFO transaction, including failures.",
+        "Full/closed/exhausted admissions and invalid collection preserve caller output; cleanup only after join and collection."
+      ],
+      "example": "bounded-coordinator-3",
+      "command": "make project PROJECT=tinydb-coordinator",
+      "workspace": "native/projects/tinydb"
+    }
+  },
+  "snapshot-workers": {
+    "intro": "Read an immutable owned snapshot with two joined POSIX jobs by reusing the actual accepted range analytics. Split on a logical four-row batch boundary, combine full ordered masks and identities, and retain an ordinary path for small inputs. The sixteen-row bound is not a hardware speed benchmark.",
+    "outcomes": [
+      "Compose complete ordered results from independent slices and aggregate presence.",
+      "Check small-input ordinary fallback and exact equality before interpreting costs."
+    ],
+    "topics": {
+      "1": {
+        "intro": "Split at a logical batch boundary before launching disjoint copied jobs.",
+        "explanation": "Revisit <a href=\"#/chapter/columnar-pipeline\">composed mask selection</a>. For nine rows, cut=floor((9/2)/4)*4=4. Left local mask5; right masks10,1. Offset the right local indices and masks by cut and cut/4 respectively. Add counts and sums; min/max only from present rows. Two actual jobs run the existing analytics on disjoint copied slices, and the caller joins before reading either result. Generation identifies the exact owned snapshot. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic int copy_rows(DbOwnedSnapshot *snapshot,size_t count) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    DbApp app;db_app_init(&app);DbVersionedApp live={0};\n    for(size_t i=0;i<count;++i)\n        if(db_insert(&app.table,ids[i],\"row\",scores[i])!=DB_OK)return 0;\n    return db_versioned_init(&app,&live)==DB_OK && db_txn_snapshot(&live,snapshot)==DB_OK;\n}\nint main(void) {\n    DbOwnedSnapshot snapshot={0};if(!copy_rows(&snapshot,9))return 1;\n    DbParallelAnalytics p={0};const int hi=90;\n    if(db_parallel_analytics(&snapshot,80,hi,DB_COLUMN_AUTO,&p).code!=COORD_OK)return 1;\n    printf(\"generation=%\" PRIuMAX \" cut=%zu two_jobs=%d masks=\",p.generation,p.cut,p.used_two_jobs);\n    for(size_t i=0;i<p.analytics.batch_count;++i)printf(\"%s%u\",i?\",\":\"\",p.analytics.masks[i]);\n    printf(\" ids=\");\n    for(size_t i=0;i<p.analytics.count;++i)printf(\"%s%d\",i?\",\":\"\",p.analytics.ids[i]);\n    printf(\" count=%zu sum=%u min=%u max=%u\\n\",p.analytics.count,p.analytics.sum,p.analytics.min,p.analytics.max);\n}\n",
+        "expected": "generation=0 cut=4 two_jobs=1 masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90",
+        "walkthrough": "Left slice sees scores90,20,90,0 and selects two. Right slice sees scores100,80,79,85,80 and selects three. Recombined masks preserve original batch positions; count5 and sum425.",
+        "pitfall": "Joining a failed create is invalid; join only successfully created threads. On a genuine failed join, do not free possible live job storage. Do not merge only sums or assume empty minima exist.",
+        "question": "Right local index1 is selected with cut4. What is its original index and ID?",
+        "choices": [
+          "1/10, because output index is local to each job.",
+          "4/40, because all right rows start at the cut.",
+          "5/60, because original position is cut+local index."
+        ],
+        "answer": 2,
+        "why": "The right slice starts at original index4. Its local index1 corresponds to original index5 and ID60.",
+        "tryit": "Change hi=90 to hi=100. Expect masks=5,11,1 ids=30,50,40,60,80,90 count=6 sum=525 min=80 max=100.",
+        "prediction": "Predict masks and full ordered IDs, not just aggregate sum.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb",
+          "-pthread"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic int copy_rows(DbOwnedSnapshot *snapshot,size_t count) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    DbApp app;db_app_init(&app);DbVersionedApp live={0};\n    for(size_t i=0;i<count;++i)\n        if(db_insert(&app.table,ids[i],\"row\",scores[i])!=DB_OK)return 0;\n    return db_versioned_init(&app,&live)==DB_OK && db_txn_snapshot(&live,snapshot)==DB_OK;\n}\nint main(void) {\n    DbOwnedSnapshot snapshot={0};if(!copy_rows(&snapshot,9))return 1;\n    DbParallelAnalytics p={0};const int hi=90;\n    if(db_parallel_analytics(&snapshot,80,hi,DB_COLUMN_AUTO,&p).code!=COORD_OK)return 1;\n    printf(\"generation=%\" PRIuMAX \" cut=%zu two_jobs=%d masks=\",p.generation,p.cut,p.used_two_jobs);\n    for(size_t i=0;i<p.analytics.batch_count;++i)printf(\"%s%u\",i?\",\":\"\",p.analytics.masks[i]);\n    printf(\" ids=\");\n    for(size_t i=0;i<p.analytics.count;++i)printf(\"%s%d\",i?\",\":\"\",p.analytics.ids[i]);\n    printf(\" count=%zu sum=%u min=%u max=%u\\n\",p.analytics.count,p.analytics.sum,p.analytics.min,p.analytics.max);\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n",
+          "reference_coordinator.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/coordinator.c\"\n"
+        },
+        "exampleTable": {
+          "caption": "Independent slice results, [80,90]",
+          "headings": [
+            "Slice",
+            "Local masks",
+            "Count",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "0..3",
+              "5",
+              "2",
+              "180"
+            ],
+            [
+              "4..8",
+              "10,1",
+              "3",
+              "245"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "A small-input ordinary path is a correct alternative, not a fake worker.",
+        "explanation": "With fewer than eight rows no nonzero cut meets this split rule. Run ordinary existing analytics and report used_two_jobs=false. Compare every selected index and ID with an independent direct row predicate. At eight rows cut4 launches two jobs; correctness still requires exact identities. On non-POSIX run the portable app analytics on the owned snapshot directly. Revisit <a href=\"#/chapter/perf-method/1\">equivalent work before timing</a> and <a href=\"#/chapter/perf-scaling\">scaling overhead</a>; this bounded fixture cannot establish physical speedup. Complete the actual learner module at <a href=\"#/capstone/tinydb-checkpoint-thirteen\">checkpoint 13</a>. This complete worked comparison links the explicitly named reference translation units; your project command instead builds your own edited files.",
+        "code": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic int copy_rows(DbOwnedSnapshot *snapshot,size_t count) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    DbApp app;db_app_init(&app);DbVersionedApp live={0};\n    for(size_t i=0;i<count;++i)\n        if(db_insert(&app.table,ids[i],\"row\",scores[i])!=DB_OK)return 0;\n    return db_versioned_init(&app,&live)==DB_OK && db_txn_snapshot(&live,snapshot)==DB_OK;\n}\nint main(void) {\n    const size_t count=7;DbOwnedSnapshot snapshot={0};if(!copy_rows(&snapshot,count))return 1;\n    DbParallelAnalytics p={0};\n    if(db_parallel_analytics(&snapshot,80,90,DB_COLUMN_PORTABLE,&p).code!=COORD_OK)return 1;\n    size_t selected=0;unsigned sum=0;int match=1;\n    for(size_t i=0;i<count;++i){\n        DbRow row=snapshot.app.table.rows[i];\n        if(row.score<80||row.score>90)continue;\n        sum+=(unsigned)row.score;\n        if(selected>=p.analytics.count||p.analytics.indices[selected]!=i||p.analytics.ids[selected]!=row.id)match=0;\n        ++selected;\n    }\n    match=match&&selected==p.analytics.count&&sum==p.analytics.sum;\n    printf(\"rows=%zu cut=%zu two_jobs=%d selected=%zu sum=%u oracle=%d\\n\",\n           count,p.cut,p.used_two_jobs,selected,sum,match);\n    return !match;\n}\n",
+        "expected": "rows=7 cut=0 two_jobs=0 selected=3 sum=260 oracle=1",
+        "walkthrough": "Seven rows produce cut0; the selected scores90,90,80 total260. The direct row loop checks each position and ID. The eighth score85 joins the range and a four-row cut becomes possible.",
+        "pitfall": "A two-job flag does not prove simultaneous physical execution, speed, or hardware locality. Include creation/join/copy/validation costs; distinguish logical worker count from measurement.",
+        "question": "What changes when count grows from seven to eight?",
+        "choices": [
+          "cut becomes4, two jobs are launched, and selected sum increases to345; no speed claim follows.",
+          "cut stays0 because the final row is a tail.",
+          "Physical throughput necessarily doubles because there are two jobs."
+        ],
+        "answer": 0,
+        "why": "The split rule first permits a nonzero aligned cut at eight rows. The actual result remains checked independently.",
+        "tryit": "Change count=7 to count=8. Expect rows=8 cut=4 two_jobs=1 selected=4 sum=345 oracle=1. Explain why no physical timing follows.",
+        "prediction": "Predict cut, worker path and exact result before editing.",
+        "input": "",
+        "runtime": "native",
+        "flags": [
+          "-Inative/projects/tinydb",
+          "-pthread"
+        ],
+        "files": {
+          "main.c": "#include \"../../projects/tinydb/coordinator.h\"\n#include <stdio.h>\n#include <inttypes.h>\nstatic int copy_rows(DbOwnedSnapshot *snapshot,size_t count) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    DbApp app;db_app_init(&app);DbVersionedApp live={0};\n    for(size_t i=0;i<count;++i)\n        if(db_insert(&app.table,ids[i],\"row\",scores[i])!=DB_OK)return 0;\n    return db_versioned_init(&app,&live)==DB_OK && db_txn_snapshot(&live,snapshot)==DB_OK;\n}\nint main(void) {\n    const size_t count=7;DbOwnedSnapshot snapshot={0};if(!copy_rows(&snapshot,count))return 1;\n    DbParallelAnalytics p={0};\n    if(db_parallel_analytics(&snapshot,80,90,DB_COLUMN_PORTABLE,&p).code!=COORD_OK)return 1;\n    size_t selected=0;unsigned sum=0;int match=1;\n    for(size_t i=0;i<count;++i){\n        DbRow row=snapshot.app.table.rows[i];\n        if(row.score<80||row.score>90)continue;\n        sum+=(unsigned)row.score;\n        if(selected>=p.analytics.count||p.analytics.indices[selected]!=i||p.analytics.ids[selected]!=row.id)match=0;\n        ++selected;\n    }\n    match=match&&selected==p.analytics.count&&sum==p.analytics.sum;\n    printf(\"rows=%zu cut=%zu two_jobs=%d selected=%zu sum=%u oracle=%d\\n\",\n           count,p.cut,p.used_two_jobs,selected,sum,match);\n    return !match;\n}\n",
+          "reference_table.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/table.c\"\n",
+          "reference_query.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/query.c\"\n",
+          "reference_persistence.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/persistence.c\"\n",
+          "reference_pager.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/pager.c\"\n",
+          "reference_index.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/index.c\"\n",
+          "reference_planner.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/planner.c\"\n",
+          "reference_recovery.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/recovery.c\"\n",
+          "reference_app.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/app.c\"\n",
+          "reference_column.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/column.c\"\n",
+          "reference_analytics.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/analytics.c\"\n",
+          "reference_operators.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/operators.c\"\n",
+          "reference_transaction.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/transaction.c\"\n",
+          "reference_coordinator.c": "/* Explicit comparison reference, not the learner project. */\n#include \"../../projects/tinydb/.reference/coordinator.c\"\n"
+        }
+      }
+    },
+    "practicePlan": {
+      "goal": "Finish the actual POSIX owner and joined analytics checkpoint.",
+      "tasks": [
+        "Predict [80,90] and [80,100] masks and full ordered identities from the real reference comparison.",
+        "Implement db_parallel_analytics in your actual coordinator.c; ensure a failed create joins acquired worker(s) before release.",
+        "Run the independent checkpoint 13 caller, export the module and full thirteen-module archive; restore into a fresh separate guest and rerun all prior contracts."
+      ],
+      "checks": [
+        "Exact row oracle agrees on every count0..16 and both modes, tails and empty shards.",
+        "No partial output on acquisition or collaborator failure. Distinguish ordinary POSIX small-input path from portable non-POSIX snapshot analytics and physical measurements."
+      ],
+      "example": "snapshot-workers-2",
+      "command": "make project PROJECT=tinydb-coordinator",
+      "workspace": "native/projects/tinydb"
+    }
+  },
   "typed-selection": {
     "intro": "Compose typed ID and score predicates on actual TinyDB tables. Use the existing planner, assembled app and checkpoint-10 analytics: the SQL grammar is unchanged. These runnable illustrations expose individual stages and the independent oracle; your project invokes the real collaborators.",
     "outcomes": [
