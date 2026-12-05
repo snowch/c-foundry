@@ -271,7 +271,7 @@ const { chromium, expect } = require("playwright/test"),
       'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
       'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
       'atomics','concurrent-storage','simd-lanes','simd-compiler','simd-memory','simd-reductions',
-      'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability'
+      'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability','service-frames','local-db-service'
     ].map(id=>'#/chapter/'+id+'/practice');
     assert.deepEqual(visitedProjects,expectedProjects);
     assert.equal(visitedProjects.length,70);
