@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+const {get} = require('node:http');
 const {chromium} = require('playwright');
 const {start} = require('./server.cjs');
 
@@ -13,6 +14,20 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function pinned(href, base, id, asset) {
   assert.equal(href, new URL(`releases/${id}/${asset}`, base).href,
     `Expected exactly one current immutable release prefix for ${asset}`);
+}
+
+// A new, uncached network connection outside every Chromium context and its
+// service worker. A timeout or arbitrary HTTP status does not prove refusal.
+function originStatus(href) {
+  return new Promise((resolve, reject) => {
+    const request = get(href, {agent: false, headers: {'Cache-Control': 'no-store'}}, response => {
+      response.once('error', reject);
+      response.once('end', () => resolve(response.statusCode));
+      response.resume();
+    });
+    request.once('error', reject);
+    request.setTimeout(10000, () => request.destroy(new Error('Origin probe timed out')));
+  });
 }
 
 async function main() {
@@ -29,7 +44,14 @@ async function main() {
     return value;
   };
   const {server, url} = await start({root: site});
-  let browser;
+  let browser, originStop;
+  // Idempotent: also used by finally if the test fails before saving a copy.
+  function stopOrigin() {
+    return originStop ||= new Promise((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve());
+      server.closeAllConnections();
+    });
+  }
   try {
     browser = await chromium.launch({
       headless: true,
@@ -130,11 +152,21 @@ async function main() {
       null, {timeout: 120000});
     await page.locator('#app-status-close').click();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    // navigator.onLine is a browser connectivity hint, not proof of actual
+    // origin reachability (in particular for a new page in an offline context).
+    // First prove the actual pinned archive can be reached independently;
+    // then stop the origin and all existing connections before the fresh page.
+    const probe = assetUrl(bundle) + '?offline-origin-probe=';
+    assert.equal(await originStatus(probe + 'before'), 200, 'Origin must serve the archive before stopping');
+    await stopOrigin();
+    await assert.rejects(originStatus(probe + 'after'), {code: 'ECONNREFUSED'},
+      'Independent, uncached network request must fail because the origin stopped');
     await saved.setOffline(true);
     const offlinePage = await saved.newPage();
     await offlinePage.goto(url + '#/linux');
     await offlinePage.waitForFunction(() => !!navigator.serviceWorker.controller);
-    assert.equal(await offlinePage.evaluate(() => navigator.onLine), false);
+    console.log('Origin independently refused connection; fresh page navigator.onLine=' +
+      await offlinePage.evaluate(() => navigator.onLine));
     await checkLinux(offlinePage, true);
     await checkManual(offlinePage, true);
     await offlinePage.locator('#linux-nav').click();
@@ -145,7 +177,7 @@ async function main() {
     console.log('PASS production Linux source bundle/download and runtime licence, dynamic manual source/licence, exactly one release prefix, duplicate 404 control, current offline bytes and preserved draft');
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    await stopOrigin();
   }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
