@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
-const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics']);
+const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11}=require('./tinydb-guest-evidence.cjs');
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all ten restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all eleven restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -74,6 +74,21 @@ assertAnalyticsStarter(['FAIL line 75: db_column_analytics(snapshot,lo,hi,mode,&
 assert.throws(()=>assertAnalyticsStarter(['Build failed.']));
 console.log('PASS exact composed analytics frame and intentional-starter controls');
 
+const {assertOperatorsJourney,assertOperatorsStarter}=require('./tinydb-guest-evidence.cjs');
+const operatorLines=[
+ 'operators selection: IDs=30,50,60,80 count=4 estimates=9,1 first candidates=7,5 AUTO=score',
+ 'operators join: pairs=6 nested comparisons=20 merge runs=4 row-sort=10 pair-sort=12',
+ 'operators hash: 4 buckets, 5 build rows, 16 candidate probes, 4 exact pairs; collision-only no match',
+ 'operators oracle: full 256 pairs, all row counts 0..16, owned rows, invalid/failure preservation',
+ 'PASS TinyDB checkpoint 11: typed selection, both access orders, nested, merge and hash joins'
+];
+assertOperatorsJourney(operatorLines);
+assert.throws(()=>assertOperatorsJourney(operatorLines.slice(1)));
+assert.throws(()=>assertOperatorsJourney(operatorLines.map(s=>s.replace('16 candidate probes','15 candidate probes'))));
+assertOperatorsStarter(['FAIL line 74: db_app_select(app,&spec,&actual).phase==SELECT_DONE']);
+assert.throws(()=>assertOperatorsStarter(['FAIL line 75: wrong check']));
+console.log('PASS exact operators frame and intentional-starter controls');
+
 // The early reference stage must consume CURRENT output rather than an
 // echoed command, replayed markers, a wrong, missing or duplicate result.
 const earlyRefs=[
@@ -94,9 +109,10 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
 (async()=>{
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-role-'));
  try{
-  const expected=[...earlyRefs,['tinydb-recovery',[pass]],['tinydb-app',appLines],['tinydb-column',i586],['tinydb-analytics',['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]]]
+  const expected=[...earlyRefs,['tinydb-recovery',[pass]],['tinydb-app',appLines],['tinydb-column',i586],['tinydb-analytics',['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]],['tinydb-operators',['native/projects/tinydb/.reference/app.c: OK','native/projects/tinydb/.reference/analytics.c: OK',...operatorLines]]]
    .flatMap(([project,lines])=>['gcc','clang'].map(cc=>({project,cc,lines})));
   const analyticsColumnDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/column.c')).digest('hex');
+  const operatorDigests=await Promise.all(['app','analytics'].map(async name=>require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/'+name+'.c')).digest('hex')));
   const commands=[];let raw='',index=0;
   const fake={
    async waitForFunction(fn,markers){
@@ -109,6 +125,10 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
      assert.ok(command.includes(analyticsColumnDigest));
      assert.match(command,/native\/projects\/tinydb\/\.reference\/column\.c.*sha256sum -c - && make project/);
     }
+    if(want.project==='tinydb-operators'){
+     for(const digest of operatorDigests)assert.ok(command.includes(digest));
+     assert.match(command,/native\/projects\/tinydb\/\.reference\/app\.c.*native\/projects\/tinydb\/\.reference\/analytics\.c.*sha256sum -c - && make project/);
+    }
     raw=[markers.begin,...want.lines,markers.end+'0',''].join('\r\n');
     return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
    },
@@ -117,13 +137,13 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   const file=path.join(tmp,'references.json');
   await verifyTinydbReferences(async(command)=>commands.push(command),fake,file);
   const report=JSON.parse(await fs.readFile(file,'utf8'));
-  assert.equal(commands.length,20);assert.equal(index,20);
+  assert.equal(commands.length,22);assert.equal(index,22);
   assert.deepEqual(report.stages.map(s=>[s.project,s.compiler,s.phase,s.exitCode]),expected.map(w=>[w.project,w.cc,'reference',0]));
-  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(16).fill(240000)],'Preserve each historical checkpoint reference wait cap');
-  for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10]){
+  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(18).fill(240000)],'Preserve each historical checkpoint reference wait cap');
+  for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11]){
    await assert.rejects(checkpoint(async()=>{throw Error('must not send');},fake,{stages:[]},file,'typo'),/Unknown TinyDB role/);
   }
-  console.log('PASS exact independent 20 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection');
+  console.log('PASS exact independent 22 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
@@ -171,6 +191,53 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   };
   await assert.rejects(verifyCheckpoint10(async()=>{},noDigest,{stages:[]},path.join(tmp,'missing-digest.json'),'reference'),/Exact indirect reference column digest required/);
   console.log('PASS checkpoint 10 exact all/learner/reference order; missing indirect source digest rejected');
+ }finally{await fs.rm(tmp,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exitCode=1});
+
+// The new checkpoint must preserve exact phase ownership in both the
+// historical local path and the stateful learner-only required path.
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-operators-role-'));
+ try{
+  for(const role of ['all','learner','reference']){
+   const file=path.join(tmp,role+'.json'),report={stages:[],lastCompleted:null};
+   const expected=[];
+   for(const cc of ['gcc','clang']){
+    if(role!=='reference')expected.push({phase:'starter',cc,lines:['FAIL line 75: db_app_select(app,&spec,&actual).phase==SELECT_DONE']});
+    if(role!=='learner')expected.push({phase:'reference',cc,lines:['native/projects/tinydb/.reference/app.c: OK','native/projects/tinydb/.reference/analytics.c: OK',...operatorLines]});
+   }
+   if(role!=='reference')expected.push({phase:'edit-source',lines:[]},...['gcc','clang'].map(cc=>({phase:'edited',cc,lines:operatorLines})));
+   let raw='',index=0,command;
+   const fake={
+    async waitForFunction(fn,markers){
+     const want=expected[index++];
+     assert.ok(want,'Unexpected operators command');
+     if(want.phase==='edit-source'){
+      assert.match(command,/cp native\/projects\/tinydb\/\.reference\/operators\.c native\/projects\/tinydb\/operators\.c/);
+     }else{
+      assert.match(command,new RegExp('make project PROJECT=tinydb-operators '+(want.phase==='reference'?'REFERENCE=1 ':'')+'CC='+want.cc));
+      if(want.phase!=='reference')assert.doesNotMatch(command,/REFERENCE=1/);
+     }
+     raw=[markers.begin,...want.lines,markers.end+'0',''].join('\r\n');
+     return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+    },
+    async evaluate(){return raw;}
+   };
+   await verifyCheckpoint11(async cmd=>{command=cmd},fake,report,file,role);
+   assert.equal(index,expected.length);
+   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler]),expected.map(w=>[w.phase,w.cc]));
+  }
+  // A genuine framed operators PASS without the indirect reference digest
+  // cannot stand in for the exact reference source inputs.
+  for(const present of ['app','analytics']){const noDigest={
+   async waitForFunction(fn,markers){
+    const raw=[markers.begin,'native/projects/tinydb/.reference/'+present+'.c: OK',...operatorLines,markers.end+'0',''].join('\r\n');
+    return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+   },
+   async evaluate(){return '';}
+  };
+  await assert.rejects(verifyCheckpoint11(async()=>{},noDigest,{stages:[]},path.join(tmp,'missing-digest.json'),'reference'),/Exact indirect operator reference digest required/);}
+  console.log('PASS checkpoint 11 exact all/learner/reference order; missing indirect source digest rejected');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 

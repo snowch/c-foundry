@@ -2498,10 +2498,81 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "typed-selection",
+      "title": "Typed selection and access order",
+      "part": 10,
+      "number": 64,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Bind inclusive ID and score predicates",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Compose ID-first and score-first access",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Estimate and choose the first predicate",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoint 11.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the bounded illustration inline; use Browser Linux for the actual learner-owned operator module."
+      },
+      "workspace": "native/chapters/typed-selection",
+      "command": "make chapter CHAPTER=typed-selection",
+      "status": "ready"
+    },
+    {
+      "id": "typed-joins",
+      "title": "Typed joins and bounded work",
+      "part": 10,
+      "number": 65,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Enumerate repeated-score pairs",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Merge complete equal-score runs",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Resolve hash collisions and repeated matches",
+          "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "Compare controlled bounded operator work",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoint 11.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the bounded illustration inline; use Browser Linux for the actual learner-owned operator module."
+      },
+      "workspace": "native/chapters/typed-joins",
+      "command": "make chapter CHAPTER=typed-joins",
+      "status": "ready"
+    },
+    {
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 64,
+      "number": 66,
       "topics": [
         {
           "id": "1",
@@ -2534,7 +2605,7 @@ window.COURSE = {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 65,
+      "number": 67,
       "topics": [
         {
           "id": "1",
@@ -2567,7 +2638,7 @@ window.COURSE = {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 66,
+      "number": 68,
       "topics": [
         {
           "id": "1",
@@ -2600,7 +2671,7 @@ window.COURSE = {
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 67,
+      "number": 69,
       "topics": [
         {
           "id": "1",
@@ -2633,7 +2704,7 @@ window.COURSE = {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 68,
+      "number": 70,
       "topics": [
         {
           "id": "1",

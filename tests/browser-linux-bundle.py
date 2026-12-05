@@ -45,10 +45,12 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
             assert 'c-foundry/native/debugging/'+lab+'/'+file in names
     for project in ('record-store','binary-record','tinydb'):
         assert 'c-foundry/native/projects/'+project+'/tests.c' in names
-    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c','planner-index-observer.h','planner-index-observer.c','recovery.c','recovery.h','recovery-tests.c','RECOVERY.md','.reference/recovery.c','app.c','app.h','app-tests.c','APP.md','.reference/app.c','column.c','column.h','column-tests.c','COLUMN.md','.reference/column.c','.reference/column-portable.c','analytics.c','analytics.h','analytics-tests.c','ANALYTICS.md','.reference/analytics.c','analytics-column-observer.c','analytics-column-observer.h','analytics-packed-observer.h'):
+    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c','planner-index-observer.h','planner-index-observer.c','recovery.c','recovery.h','recovery-tests.c','RECOVERY.md','.reference/recovery.c','app.c','app.h','app-tests.c','APP.md','.reference/app.c','column.c','column.h','column-tests.c','COLUMN.md','.reference/column.c','.reference/column-portable.c','analytics.c','analytics.h','analytics-tests.c','ANALYTICS.md','.reference/analytics.c','analytics-column-observer.c','operators.h','operators.c','operators-tests.c','operators-app-observer.h','operators-app-observer.c','operators-analytics-adapter.c','operators-bench.c','OPERATORS.md','.reference/operators.c','analytics-column-observer.h','analytics-packed-observer.h'):
         assert 'c-foundry/native/projects/tinydb/'+file in names
     assert 'c-foundry/tools/check_tinydb_column.py' in names
     assert 'c-foundry/tools/check_tinydb_analytics.py' in names
+    assert 'c-foundry/tools/check_tinydb_operators.py' in names
+    assert 'c-foundry/tools/bench_tinydb_operators.py' in names
 # The learner-facing Part 11 practice command must be accepted by the exact
 # downloadable native example runner, without a stale manually maintained limit.
 checker=[sys.executable,str(root/'tools/check_examples.py')]
@@ -64,6 +66,7 @@ assert source_index['format']==1
 assert 'native/projects/tinydb/column.c' in source_index['files']
 assert 'native/projects/tinydb/analytics.c' in source_index['files']
 assert 'native/projects/tinydb/analytics-packed-observer.h' in source_index['files']
+assert 'native/projects/tinydb/operators.c' in source_index['files']
 for path,code in source_index['files'].items():
     assert path.startswith('native/') and Path(path).suffix in {'.c','.h'}
     assert code==(root/path).read_text()
