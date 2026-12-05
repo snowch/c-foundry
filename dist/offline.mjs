@@ -513,7 +513,11 @@ $('app-status-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
   if(dialog.open)return;
   dismissRemoveConfirmation();
-  $('app-status-open').focus({ preventScroll: true });
+  // Native close may already restore focus before the deferred close event.
+  // Do not steal a subsequent deliberate move outside the closed dialog.
+  const focused=document.activeElement;
+  if(!focused||focused===document.body||dialog.contains(focused))
+    $('app-status-open').focus({ preventScroll: true });
 });
 details.querySelector('summary').addEventListener('click',()=>{if(details.open)dismissRemoveConfirmation();});
 details.addEventListener('toggle',()=>{if(!details.open)dismissRemoveConfirmation();});
