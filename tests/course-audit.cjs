@@ -374,6 +374,12 @@ function collect(chapterId, revision, overrides = {}) {
             : fs.existsSync(depth);
           if(present)for(const [index,line] of sourceText(depth).split('\n').entries())
             if(line.trim())add(route,depth,'line'+(index+1),line,'literal');
+          const prefetch='tools/check_prefetch.py';
+          const prefetchPresent=revision
+            ? execFileSync('git',['ls-tree','-r','--name-only',revision,'--',prefetch],{encoding:'utf8'}).trim()
+            : fs.existsSync(prefetch);
+          if(prefetchPresent)for(const [index,line] of sourceText(prefetch).split('\n').entries())
+            if(line.trim())add(route,prefetch,'line'+(index+1),line,'literal');
         }
         if (chapterId === 'perf-scaling') {
           collectNativeWorkspace(route,'native/performance-d2');
@@ -866,12 +872,26 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     const ordered=rows=>rows.map(r=>JSON.stringify(r)).sort();
     assert.deepEqual(ordered(changed),ordered(expected),chapterId+' complete accepted-predecessor delta');
   }
+  const prefetch=JSON.parse(fs.readFileSync('docs/course-audit/native-prefetch-delta.json','utf8'));
+  assert.equal(new Set(prefetch.items.map(keyOf)).size,prefetch.items.length);
+  assert.ok(prefetch.items.every(r=>['perf-compiler','perf-locality'].includes(r.chapter)));
   for (const [chapterId, number] of ledgers) {
     const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
     const currentChapter = collect(chapterId);
     // Reverse the new exact successor before replaying all accepted historical
     // chains. Reconcile the current ledger separately, never overwrite history.
     const chapter={...currentChapter,rows:new Map(currentChapter.rows)};
+    const nativePrefetch=prefetch.items.filter(r=>r.chapter===chapterId);
+    for(const r of nativePrefetch){
+      const id=chapter.key(r.route,r.source,r.field);
+      assert.notDeepEqual(r.original,r.replacement);
+      assert.deepEqual(chapter.rows.get(id)?.sentences||[],r.replacement,'native prefetch current field');
+      if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(id);
+    }
+    if(mode==='--native-prefetch-baseline'||mode==='--baseline')
+      verifyDelta(collect(chapterId,prefetch.baseline),currentChapter,nativePrefetch,chapterId);
+    const delayedCurrent={...chapter,rows:new Map(chapter.rows)};
     const delayed=g4c.items.filter(r=>r.chapter===chapterId);
     for(const r of delayed){
       const id=chapter.key(r.route,r.source,r.field);
@@ -880,7 +900,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
       if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
       else chapter.rows.delete(id);
     }
-    if(mode==='--g4c-delayed-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4c.baseline),currentChapter,delayed,chapterId);
+    if(mode==='--g4c-delayed-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4c.baseline),delayedCurrent,delayed,chapterId);
     const g4Current={...chapter,rows:new Map(chapter.rows)};
     const transfer=g4a.items.filter(r=>r.chapter===chapterId);
     const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);

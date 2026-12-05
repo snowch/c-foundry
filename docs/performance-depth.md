@@ -17,7 +17,13 @@ claims and are not speed-threshold tests.
   the cap. Exact checksums, visits, bank identity, and bounded admission
   are required. Requested useful payload divided by a positive monotonic
   interval is not physical bus traffic. A look-ahead model is not a
-  prefetch instruction or cache-residency proof.
+  prefetch instruction or cache-residency proof. The optional
+  [actual prefetch comparison](../native/performance-checks/README.md#actual-optional-native-hint-versus-no-hint)
+  builds independent hint/no-hint objects from one C kernel, verifies
+  identical results and preserves compiler/linked evidence. Run
+  `python3 tools/check_prefetch.py --compiler gcc`; only use
+  `--require-instruction` on a supported target and `--measure` for
+  explicitly labelled host intervals. No physical timing claim.
 - The seven-stack synthetic profile has distinct same-name leaves under
   different parents, independent inclusive/self counts and sample-width
   layout. The accessible textual tree accompanies optional SVG output.

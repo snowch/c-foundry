@@ -101,3 +101,44 @@ are reported. With --evidence-dir accepted actual records get a separate
 observed-sample SVG. An
 unrecognized format, absent samples or possible loss is an explicit skip.
 The result is a sampled profile, not a physical flame chart. Browser Linux and a VM are not physical-native performance evidence.
+
+### Actual optional native hint versus no hint
+
+On a supported GCC/Clang native host, run this separate, small exercise:
+
+```sh
+python3 tools/check_prefetch.py --compiler gcc --elements 257 --distance 32 --repetitions 2
+python3 tools/check_prefetch.py --compiler gcc --measure --elements 1048576 --distance 32 --seed 5 --repetitions 6 --evidence-dir /tmp/foundry-prefetch
+```
+
+Read the complete `prefetch.c`, `prefetch.h` and `prefetch_driver.c`. Both
+functions compile from the same kernel with identical optimization flags
+and separate translation units. Only the explicit hint variant asks the
+compiler to emit `__builtin_prefetch`. This GCC/Clang extension is not ISO C.
+The guard `distance < n - i` ensures that the future pointer still refers
+to an initialized object; it avoids integer overflow as well as an
+out-of-range pointer. The hint is not a C read and does not guarantee
+cache residency, a particular physical memory transaction, or lower elapsed
+time. The optimizer can also choose different loop code in the two
+variants, so the elapsed comparison does not isolate a single instruction.
+
+The independent Python oracle uses complete 97-value periods plus a
+remainder, checks every checksum and visit count, and rejects a
+wrong-arithmetic variant. Predict the valid look-ahead positions for
+five elements and distance four; then change `--elements` and
+`--distance` to check boundary behavior, and change `--seed` to predict
+an unfamiliar checksum. Exactly sized and empty allocations, equal and
+larger distances, a null output, and invalid input bounds are covered.
+When available, GNU objdump inspects the actual linked variant and
+baseline, in addition to each compiler's assembly. On a qualified native
+target add `--require-instruction` to reject missing instruction evidence.
+Other targets can exercise correctness but should not claim the instruction
+ran.
+
+The optional monotonic intervals exclude allocation, input generation,
+warmups and output. Both scans use the same allocation and rotate positions
+(two or any even number of trials balances positions); the report includes
+flags, target, host, exact samples, median and range. A VM or emulator is
+not physical native cache evidence. Do not conclude that the hint is
+always helpful, and do not report a physical cache miss count from
+a listing or elapsed samples.

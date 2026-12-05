@@ -13,9 +13,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 7 | 33 | 48 | 3461 |
 | 8. Concurrency in C | 10 | 29 | 49 | 4291 |
 | 9. SIMD programming in C | 7 | 20 | 34 | 1454 |
-| 10. Performance engineering | 6 | 13 | 25 | 1977 |
+| 10. Performance engineering | 6 | 13 | 25 | 2179 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 4942 |
-| **Total** | **78** | **317** | **488** | **30468** |
+| **Total** | **78** | **317** | **488** | **30670** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -76,8 +76,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [53. Selection, gather and reduction](chapter-53.json) | 6 | 314 |
 | [54. Target-specific SIMD and dispatch](chapter-54.json) | 7 | 315 |
 | [55. Performance experiments and correctness](chapter-55.json) | 5 | 195 |
-| [56. Compiler effects and measurement](chapter-56.json) | 4 | 860 |
-| [57. Locality and bounded traversals](chapter-57.json) | 4 | 239 |
+| [56. Compiler effects and measurement](chapter-56.json) | 4 | 1058 |
+| [57. Locality and bounded traversals](chapter-57.json) | 4 | 243 |
 | [58. Counters and profiling evidence](chapter-58.json) | 4 | 183 |
 | [59. Parallel scaling and work partitioning](chapter-59.json) | 4 | 359 |
 | [60. Arithmetic intensity and resource bounds](chapter-60.json) | 4 | 141 |
@@ -121,6 +121,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [SIMD applications](../simd-applications-coverage.md): current chapters 52–54, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
 - [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 58–60; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
 - [Residual performance evidence depth](../performance-depth.md): linked LTO, bounded rotating working-set sweep, explicit sampled-path widths, and actual learner-owned TinyDB corpus/snapshot comparisons; independently checked outputs and opt-in native observations. [Exact provisional depth delta](curriculum-performance-depth-delta.json).
+- [Optional native prefetch comparison](native-prefetch-evidence.md): actual independently checked hint/no-hint kernels with qualified compiler and linked instructions, documented virtual-host intervals and no physical claim. [Exact provisional delta](native-prefetch-delta.json).
 - [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 55–57, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
 - [Machine execution path](architecture-pilot.json): 37683 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 8145 current items across 195 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.

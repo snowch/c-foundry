@@ -1,0 +1,1915 @@
+{
+  "baseline": "2739d6e647c8d4d0f2ade38af5043f14c3102ec0",
+  "scope": "Optional actual native prefetch hint comparison after exact provisional performance/advanced TinyDB predecessor; complete C and independent expected sums, safe pointer formation, qualified linked listing and honest host measurements. Independent review and reanchor to accepted predecessor required before publication.",
+  "items": [
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "### Actual optional native hint versus no hint"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "On a supported GCC/Clang native host, run this separate, small exercise:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_prefetch.py --compiler gcc --elements 257 --distance 32 --repetitions 2"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_prefetch.py --compiler gcc --measure --elements 1048576 --distance 32 --seed 5 --repetitions 6 --evidence-dir /tmp/foundry-prefetch"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "Read the complete `prefetch.c`, `prefetch.h` and `prefetch_driver.c`.",
+        "Both"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "functions compile from the same kernel with identical optimization flags"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "and separate translation units.",
+        "Only the explicit hint variant asks the"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line117",
+      "original": [],
+      "replacement": [
+        "compiler to emit `__builtin_prefetch`.",
+        "This GCC/Clang extension is not ISO C."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line118",
+      "original": [],
+      "replacement": [
+        "The guard `distance < n - i` ensures that the future pointer still refers"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line119",
+      "original": [],
+      "replacement": [
+        "to an initialized object; it avoids integer overflow as well as an"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line120",
+      "original": [],
+      "replacement": [
+        "out-of-range pointer.",
+        "The hint is not a C read and does not guarantee"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line121",
+      "original": [],
+      "replacement": [
+        "cache residency, a particular physical memory transaction, or lower elapsed"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line122",
+      "original": [],
+      "replacement": [
+        "time.",
+        "The optimizer can also choose different loop code in the two"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line123",
+      "original": [],
+      "replacement": [
+        "variants, so the elapsed comparison does not isolate a single instruction."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line125",
+      "original": [],
+      "replacement": [
+        "The independent Python oracle uses complete 97-value periods plus a"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line126",
+      "original": [],
+      "replacement": [
+        "remainder, checks every checksum and visit count, and rejects a"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line127",
+      "original": [],
+      "replacement": [
+        "wrong-arithmetic variant.",
+        "Predict the valid look-ahead positions for"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line128",
+      "original": [],
+      "replacement": [
+        "five elements and distance four; then change `--elements` and"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line129",
+      "original": [],
+      "replacement": [
+        "`--distance` to check boundary behavior, and change `--seed` to predict"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line130",
+      "original": [],
+      "replacement": [
+        "an unfamiliar checksum.",
+        "Exactly sized and empty allocations, equal and"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line131",
+      "original": [],
+      "replacement": [
+        "larger distances, a null output, and invalid input bounds are covered."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line132",
+      "original": [],
+      "replacement": [
+        "When available, GNU objdump inspects the actual linked variant and"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line133",
+      "original": [],
+      "replacement": [
+        "baseline, in addition to each compiler's assembly.",
+        "On a qualified native"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line134",
+      "original": [],
+      "replacement": [
+        "target add `--require-instruction` to reject missing instruction evidence."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "Other targets can exercise correctness but should not claim the instruction"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line136",
+      "original": [],
+      "replacement": [
+        "ran."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line138",
+      "original": [],
+      "replacement": [
+        "The optional monotonic intervals exclude allocation, input generation,"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line139",
+      "original": [],
+      "replacement": [
+        "warmups and output.",
+        "Both scans use the same allocation and rotate positions"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line140",
+      "original": [],
+      "replacement": [
+        "(two or any even number of trials balances positions); the report includes"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line141",
+      "original": [],
+      "replacement": [
+        "flags, target, host, exact samples, median and range.",
+        "A VM or emulator is"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line142",
+      "original": [],
+      "replacement": [
+        "not physical native cache evidence.",
+        "Do not conclude that the hint is"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line143",
+      "original": [],
+      "replacement": [
+        "always helpful, and do not report a physical cache miss count from"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line144",
+      "original": [],
+      "replacement": [
+        "a listing or elapsed samples."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch.c",
+      "field": "project.code.line13",
+      "original": [],
+      "replacement": [
+        "Check the remaining extent before even forming the future pointer.",
+        "* The hint is advisory: it does not read a C value or promise residency."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch.h",
+      "field": "project.code.line13",
+      "original": [],
+      "replacement": [
+        "The caller owns n initialized uint32_t elements (or NULL for n=0).",
+        "* Both variants reject invalid arguments before reading or publishing."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch_driver.c",
+      "field": "project.code.line49",
+      "original": [],
+      "replacement": [
+        "Contract probes do not belong in measured intervals."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch_driver.c",
+      "field": "project.code.line69",
+      "original": [],
+      "replacement": [
+        "Equal position counts when repetitions is even; identical source allocation."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch_driver.c",
+      "field": "project.code.output.line66",
+      "original": [],
+      "replacement": [
+        "warm=%s visits=%zu sum=%\" PRIu64 \"\\n"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch_driver.c",
+      "field": "project.code.output.line82",
+      "original": [],
+      "replacement": [
+        "trial=%zu variant=%s visits=%zu sum=%"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/prefetch_driver.c",
+      "field": "project.code.output.line85",
+      "original": [],
+      "replacement": [
+        " elapsed_ns=%"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/2",
+      "source": "dist/part11.js",
+      "field": "topics.2.extension",
+      "original": [
+        "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions.",
+        "Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration.",
+        "The separate untimed trace observes the same kernel’s logical index order, not physical load order.",
+        "Sweep the same existing scan kernel: python3 tools/check_performance_depth.py --sweep.",
+        "On a native POSIX host add --measure --max-mib 64 to request up to 64 MiB (default 4 MiB).",
+        "Each size has fixed initialized values across orders.",
+        "Compare one repeated bank with two disjoint alternating banks where both fit the cap, at the same per-scan extent.",
+        "Six rotations balance order and bank; bank-specific checksums identify a wrong bank.",
+        "Useful requested bytes = count times four; divide only by positive elapsed seconds.",
+        "This is not physical traffic or proved cache residency.",
+        "In a 16-element example with modeled look-ahead distance four, only source indices 0–11 have a valid future element.",
+        "Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache.",
+        "This model computes future indices only.",
+        "Neither the inline example nor the sweep issues an explicit prefetch instruction.",
+        "At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md).",
+        "It does not increase table capacity."
+      ],
+      "replacement": [
+        "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions.",
+        "Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration.",
+        "The separate untimed trace observes the same kernel’s logical index order, not physical load order.",
+        "Sweep the same existing scan kernel: python3 tools/check_performance_depth.py --sweep.",
+        "On a native POSIX host add --measure --max-mib 64 to request up to 64 MiB (default 4 MiB).",
+        "Each size has fixed initialized values across orders.",
+        "Compare one repeated bank with two disjoint alternating banks where both fit the cap, at the same per-scan extent.",
+        "Six rotations balance order and bank; bank-specific checksums identify a wrong bank.",
+        "Useful requested bytes = count times four; divide only by positive elapsed seconds.",
+        "This is not physical traffic or proved cache residency.",
+        "In a 16-element example with modeled look-ahead distance four, only source indices 0–11 have a valid future element.",
+        "Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache.",
+        "This model computes future indices only.",
+        "Neither the inline example nor the sweep issues an explicit prefetch instruction.",
+        "For an actual optional native comparison, run python3 tools/check_prefetch.py --compiler gcc (see native/performance-checks/README.md).",
+        "Predict valid future positions for five elements and distance four, then change the count, distance and seed.",
+        "The separately built hint/no-hint variants must produce identical independently checked sums and visit counts.",
+        "Inspect linked instructions on a qualified target; optional --measure is a host elapsed comparison, not proof of cache warming or physical throughput.",
+        "At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md).",
+        "It does not increase table capacity."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Optional native advisory-prefetch experiment; no hardware-speed assertion.\"\"\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "import pathlib"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "import platform"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "import re"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "import shlex"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "import shutil"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "import statistics"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "ROOT = pathlib.Path(__file__).resolve().parents[1]"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "SRC = ROOT / \"native\" / \"performance-checks\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "FLAGS = (\"-std=c17\", \"-O2\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "# Match actual instruction lines, not symbol/file names or comments."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "OPCODE = r\"(?:prefetch(?:nta|t[012]|w|wt1)?|prfm)\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "HINT = re.compile(r\"^\\s+\" + OPCODE + r\"\\s+\", re.M | re.I)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        "LINKED_HINT = re.compile(r\"^\\s*[0-9a-f]+:\\s+(?:[0-9a-f]{2,8}\\s+)+\" + OPCODE + r\"\\s+\", re.M | re.I)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "def call(*args):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "    result = subprocess.run(args, check=True, text=True, capture_output=True, timeout=120)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "    return result.stdout"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "def require(ok, reason):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "    if not ok:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "        raise AssertionError(reason)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "def check_report(report, n, seed, repetitions, measured):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "    # Independent closed-form oracle: each full 97-element period is 0..96."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "    periods, remainder = divmod(n, 97)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "    expected = periods * (96 * 97 // 2) + sum((seed + i) % 97 for i in range(remainder))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "    lines = report.splitlines()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "    require(len(lines) == 2 + 2 * repetitions, \"missing, duplicate or extraneous records\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "    for k, name in enumerate((\"none\", \"hint\")):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "        require(lines[k] == f\"warm={name} visits={n} sum={expected}\", \"warm-up mismatch\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "    samples = {\"none\": [], \"hint\": []}"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line41",
+      "original": [],
+      "replacement": [
+        "    for trial in range(repetitions):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "        for pos in range(2):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "            name = (\"none\", \"hint\")[(trial + pos) % 2]"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "            prefix = f\"trial={trial} variant={name} visits={n} sum={expected}\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "            line = lines[2 + 2 * trial + pos]"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "            if measured:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "                m = re.fullmatch(re.escape(prefix) + r\" elapsed_ns=(\\d+)\", line)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "                require(m is not None, \"trial result or elapsed record mismatch\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "                samples[name].append(int(m[1]))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "            else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "                require(line == prefix, \"trial result mismatch\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "    return samples"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "    ap = argparse.ArgumentParser(description=__doc__)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--compiler\", default=\"gcc\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--measure\", action=\"store_true\", help=\"optional actual host monotonic intervals\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line59",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--elements\", type=int, default=1048576)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--distance\", type=int, default=32)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--seed\", type=int, default=5)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line62",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--repetitions\", type=int, default=6)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line63",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--evidence-dir\", type=pathlib.Path)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "    ap.add_argument(\"--require-instruction\", action=\"store_true\", help=\"require qualified linked native hint evidence\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line65",
+      "original": [],
+      "replacement": [
+        "    args = ap.parse_args()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line66",
+      "original": [],
+      "replacement": [
+        "    require(0 <= args.elements <= 1048576 and 1 <= args.distance <= 1048576 and"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line67",
+      "original": [],
+      "replacement": [
+        "            0 <= args.seed <= 96 and 1 <= args.repetitions <= 20, \"invalid bounded arguments\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line68",
+      "original": [],
+      "replacement": [
+        "    cc = shutil.which(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line69",
+      "original": [],
+      "replacement": [
+        "    if not cc:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "        ap.error(\"compiler unavailable\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-prefetch-\") as tmp:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line72",
+      "original": [],
+      "replacement": [
+        "        work = pathlib.Path(tmp)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line73",
+      "original": [],
+      "replacement": [
+        "        parts = [cc, *FLAGS, \"-I\", str(SRC)]"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "        definitions = [\"-DPREFETCH_NAME=scan_without_hint\", \"-DPREFETCH_NAME=scan_with_hint\"]"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "        def build_kernel(name, source, hinted):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "            definition = [definitions[hinted]] + ([\"-DPREFETCH_HINT\"] if hinted else [])"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "            asm, obj = work / f\"{name}.s\", work / f\"{name}.o\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line78",
+      "original": [],
+      "replacement": [
+        "            call(*parts, *definition, \"-S\", str(source), \"-o\", str(asm))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "            call(*parts, *definition, \"-c\", str(source), \"-o\", str(obj))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "            return asm, obj"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "        normal_asm, normal_obj = build_kernel(\"without\", SRC / \"prefetch.c\", 0)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "        hint_asm, hint_obj = build_kernel(\"with\", SRC / \"prefetch.c\", 1)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "        target = call(cc, \"-dumpmachine\").strip()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "        found = bool(HINT.search(hint_asm.read_text()))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "        require(not HINT.search(normal_asm.read_text()), \"baseline contains an actual hint\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "        if not found:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "            print(f\"UNQUALIFIED target={target}: no recognized native hint in compiler listing; correctness only\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "            print(f\"QUALIFIED listing target={target}: advisory hint present only in explicit hint variant\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line90",
+      "original": [],
+      "replacement": [
+        "        exe = work / \"compare\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "        measure = [\"-DPREFETCH_MEASURE\"] if args.measure else []"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        def link(out, hint):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "            call(*parts, *measure, str(SRC / \"prefetch_driver.c\"), str(normal_obj), str(hint), \"-o\", str(out))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "        link(exe, hint_obj)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "        disassemblies = {}"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "        objdump = shutil.which(\"objdump\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "        if objdump:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "            try:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "                for name, symbol in ((\"without\", \"scan_without_hint\"), (\"with\", \"scan_with_hint\")):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line100",
+      "original": [],
+      "replacement": [
+        "                    disassemblies[name] = call(objdump, \"-d\", f\"--disassemble={symbol}\", str(exe))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "            except subprocess.CalledProcessError:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "                disassemblies.clear()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "        linked = (len(disassemblies) == 2 and found and"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "                  bool(LINKED_HINT.search(disassemblies[\"with\"])))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "        if disassemblies:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "            require(not LINKED_HINT.search(disassemblies[\"without\"]), \"linked baseline contains an actual hint\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "        if linked:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "            print(\"QUALIFIED linked object: actual advisory instruction in executed hint variant\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "        else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "            print(\"UNQUALIFIED linked instruction evidence (objdump or recognizable instruction unavailable)\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "        if args.require_instruction:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "            require(linked, \"required native linked advisory instruction not qualified\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line113",
+      "original": [],
+      "replacement": [
+        "        # Exact-sized allocation, empty, distance==extent, distance>extent, odd tails,"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "        # edited seed/count and an extent requiring multiple full input periods."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "        for n, distance, seed in ((0, 1, 0), (1, 1, 96), (3, 9, 2), (4, 4, 3), (5, 4, 7), (99, 7, 95), (257, 32, 11)):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "            report = call(str(exe), str(n), str(distance), str(seed), \"2\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line117",
+      "original": [],
+      "replacement": [
+        "            check_report(report, n, seed, 2, args.measure)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line118",
+      "original": [],
+      "replacement": [
+        "        # Same legal memory accesses, deliberately wrong arithmetic; reject this output."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line119",
+      "original": [],
+      "replacement": [
+        "        source = (SRC / \"prefetch.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line120",
+      "original": [],
+      "replacement": [
+        "        old = \"result.sum += a[i];\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line121",
+      "original": [],
+      "replacement": [
+        "        require(source.count(old) == 1, \"mutation site changed\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line122",
+      "original": [],
+      "replacement": [
+        "        mutant = work / \"mutant.c\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line123",
+      "original": [],
+      "replacement": [
+        "        mutant.write_text(source.replace(old, \"result.sum += a[i] + UINT64_C(1);\"))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line124",
+      "original": [],
+      "replacement": [
+        "        _, mutant_obj = build_kernel(\"mutant\", mutant, 1)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line125",
+      "original": [],
+      "replacement": [
+        "        bad = work / \"bad\""
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line126",
+      "original": [],
+      "replacement": [
+        "        link(bad, mutant_obj)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line127",
+      "original": [],
+      "replacement": [
+        "        try:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line128",
+      "original": [],
+      "replacement": [
+        "            check_report(call(str(bad), \"5\", \"4\", \"7\", \"2\"), 5, 7, 2, args.measure)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line129",
+      "original": [],
+      "replacement": [
+        "        except AssertionError:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line130",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS wrong-result negative control\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line131",
+      "original": [],
+      "replacement": [
+        "        else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line132",
+      "original": [],
+      "replacement": [
+        "            raise AssertionError(\"wrong result escaped independent oracle\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line133",
+      "original": [],
+      "replacement": [
+        "        report = call(str(exe), str(args.elements), str(args.distance), str(args.seed), str(args.repetitions))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line134",
+      "original": [],
+      "replacement": [
+        "        samples = check_report(report, args.elements, args.seed, args.repetitions, args.measure)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "        print(f\"host={platform.platform()} machine={platform.machine()} target={target}\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line136",
+      "original": [],
+      "replacement": [
+        "        print(f\"compiler={call(cc, '--version').splitlines()[0]} flags={shlex.join(FLAGS)} no LTO\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line137",
+      "original": [],
+      "replacement": [
+        "        print(f\"elements={args.elements} bytes={args.elements * 4} distance={args.distance} seed={args.seed} repetitions={args.repetitions}\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line138",
+      "original": [],
+      "replacement": [
+        "        print(report, end=\"\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line139",
+      "original": [],
+      "replacement": [
+        "        if args.measure:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line140",
+      "original": [],
+      "replacement": [
+        "            for name, values in samples.items():"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line141",
+      "original": [],
+      "replacement": [
+        "                print(f\"{name} median_ns={statistics.median(values)} range_ns={min(values)}..{max(values)}\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line142",
+      "original": [],
+      "replacement": [
+        "            print(\"Host monotonic intervals only; virtual/emulated host is not physical hardware evidence.\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line143",
+      "original": [],
+      "replacement": [
+        "        if args.evidence_dir:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line144",
+      "original": [],
+      "replacement": [
+        "            args.evidence_dir.mkdir(parents=True, exist_ok=False)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line145",
+      "original": [],
+      "replacement": [
+        "            for p in (normal_asm, hint_asm):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line146",
+      "original": [],
+      "replacement": [
+        "                shutil.copyfile(p, args.evidence_dir / p.name)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line147",
+      "original": [],
+      "replacement": [
+        "            for name, disasm in disassemblies.items():"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line148",
+      "original": [],
+      "replacement": [
+        "                (args.evidence_dir / f\"{name}.linked.txt\").write_text(disasm)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line149",
+      "original": [],
+      "replacement": [
+        "            (args.evidence_dir / \"report.txt\").write_text(report)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line150",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS independent exact sums, visit counts, contract probes and edited/partial inputs\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line151",
+      "original": [],
+      "replacement": [
+        "        print(\"Linked instruction evidence plus actual validated execution establishes the hint variant on a qualified target, not cache residency or speedup.\" if linked"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line152",
+      "original": [],
+      "replacement": [
+        "              else \"No actual instruction claim on this unqualified target.\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line155",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_prefetch.py",
+      "field": "line156",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    }
+  ]
+}
