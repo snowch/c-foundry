@@ -1,0 +1,3778 @@
+{
+  "baseline": "ca2a964f089375e2a39f685bfc331713be4ab3b9",
+  "scope": "Seven exact typed selection and join readings and actual cumulative checkpoint 11 after ten-module composed column analytics; current ordinal and changed-field integration. Exact capacity-aware provisional F1 predecessor after fixture-corrected #149; re-anchor to actual accepted F1 before publication. No acceptance claimed.",
+  "items": [
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line252",
+      "original": [],
+      "replacement": [
+        "operators_sources = replay_sources + [tinydb / 'operators-app-observer.c',"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line253",
+      "original": [],
+      "replacement": [
+        "    tinydb / '.reference' / 'column.c', tinydb / 'operators-analytics-adapter.c',"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line254",
+      "original": [],
+      "replacement": [
+        "    tinydb / '.reference' / 'operators.c', tinydb / 'operators-tests.c']"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line255",
+      "original": [],
+      "replacement": [
+        "for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line256",
+      "original": [],
+      "replacement": [
+        "    operators = compile_sources('tinydb-eleven-module-operators-'+variant, operators_sources,"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line257",
+      "original": [],
+      "replacement": [
+        "                                defines=defines, includes=[tinydb / '.reference', tinydb])"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line258",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix='c foundry operators ') as work:"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line259",
+      "original": [],
+      "replacement": [
+        "        assert 'PASS TinyDB checkpoint 11' in run(operators, cwd=work)"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line260",
+      "original": [],
+      "replacement": [
+        "print('PASS TinyDB eleven-module typed operators, auto and forced portable')"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 66Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 68Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 65 · Practice"
+      ],
+      "replacement": [
+        "Chapter 67 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 68Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 70Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 67 · Practice"
+      ],
+      "replacement": [
+        "Chapter 69 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 65Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 67Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 64 · Practice"
+      ],
+      "replacement": [
+        "Chapter 66 · Practice"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line252",
+      "original": [],
+      "replacement": [
+        "operators_sources = replay_sources + [tinydb / 'operators-app-observer.c',"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line253",
+      "original": [],
+      "replacement": [
+        "    tinydb / '.reference' / 'column.c', tinydb / 'operators-analytics-adapter.c',"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line254",
+      "original": [],
+      "replacement": [
+        "    tinydb / '.reference' / 'operators.c', tinydb / 'operators-tests.c']"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line255",
+      "original": [],
+      "replacement": [
+        "for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line256",
+      "original": [],
+      "replacement": [
+        "    operators = compile_sources('tinydb-eleven-module-operators-'+variant, operators_sources,"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line257",
+      "original": [],
+      "replacement": [
+        "                                defines=defines, includes=[tinydb / '.reference', tinydb])"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line258",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix='c foundry operators ') as work:"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line259",
+      "original": [],
+      "replacement": [
+        "        assert 'PASS TinyDB checkpoint 11' in run(operators, cwd=work)"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line260",
+      "original": [],
+      "replacement": [
+        "print('PASS TinyDB eleven-module typed operators, auto and forced portable')"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 68 · Practice"
+      ],
+      "replacement": [
+        "Chapter 70 · Practice"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 64Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 64Bind inclusive ID and score predicates"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 67Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 69Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 66 · Practice"
+      ],
+      "replacement": [
+        "Chapter 68 · Practice"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run the bounded illustration inline; use Browser Linux for the actual learner-owned operator module."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Typed joins and bounded work"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Join the full typed-selected rows from two independent actual TinyDB applications.",
+        "Nested, sorted-run merge and bounded hash actions implement the same owned score equijoin.",
+        "Preserve duplicate score runs, exact pair identities, bounded capacity and canonical order; count named work separately from timing."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Predict all matching score pairs across two bounded tables."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Preserve repeated score runs and resolve hash collisions with actual equality."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Measure controlled bounded actions after correctness and preserve the learner archive."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Enumerate repeated-score pairs"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "Six pairs; the left ID stays within the selected interval."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Four pairs and 18 comparisons; remove two nonmatching comparisons."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Four pairs, 20 comparisons: IDs 50↔7/9, 60↔2, 80↔6."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line11",
+      "original": [],
+      "replacement": [
+        "%d,%d:%d\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line15",
+      "original": [],
+      "replacement": [
+        "pairs=%zu comparisons=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "30,7:90\n30,9:90\n50,7:90\n50,9:90\n60,2:80\n80,6:85\npairs=6 comparisons=20"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "The left typed conjunction selected 30/90, 50/90, 60/80, 80/85.",
+        "The independent right app has IDs/scores 7/90, 2/80, 9/90, 4/70, 6/85.",
+        "Its unrestricted typed result is ordered by ID.",
+        "This excerpt starts with those actual expected selected rows and enumerates the baseline nested pair order.",
+        "In the real project both sides must call the typed selection, retain side-specific failure status and stage a complete join result.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "Join by equality of score, not by equality of unique IDs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Grouping repeated scores into one row loses pair multiplicity.",
+        "Compare exact left ID, right ID and score in canonical order, not just six matches."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "List all six pairs before running."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "After changing left ID 30 score from 90 to 88, what does the nested baseline return?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change only {30,90} to {30,88}.",
+        "Expect 50,7:90; 50,9:90; 60,2:80; 80,6:85, pairs=4 comparisons=20.",
+        "In the actual app update ID 30 instead of editing output."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "Both left IDs 30 and 50 match both right IDs 7 and 9.",
+        "There are four such pairs, plus one for score 80 and one for score 85.",
+        "Four left rows times five right rows gives twenty pair comparisons."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Merge complete equal-score runs"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "Four pairs, run-head comparisons 4; the 88 run counts as equal to 90."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "Four pairs, run-head comparisons 5; skip the distinct score 88 run."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Six pairs, run-head comparisons 5; equal ID groups still match."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line20",
+      "original": [],
+      "replacement": [
+        "%d,%d:%d\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line25",
+      "original": [],
+      "replacement": [
+        "pairs=%zu run heads=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "60,2:80\n80,6:85\n30,7:90\n30,9:90\n50,7:90\n50,9:90\npairs=6 run heads=4"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Sort owned selected row copies by (score, ID).",
+        "Compare run heads, advance the entire lower run, or emit the cross-product of both equal runs before advancing both.",
+        "This excerpt starts with the sorted copies and prints their merge emission order; the real action subsequently sorts pairs by (left ID,right ID), so its observable output matches nested order.",
+        "Sort work, run-head comparisons, membership tests and pair emission are distinct.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "Sorted equal-score runs produce a Cartesian product within each matching run."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Advancing only one row on equality may omit the other matches.",
+        "Binary search or a merge on unique key alone does not solve repeated score runs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Which side advances first, and how many combinations does the final run emit?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "In the sorted-run excerpt, change right score for ID 7 to 88.",
+        "Which outcome is correct?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change right {7,90} to {7,88}; the score order remains sorted.",
+        "Expect pairs 60,2:80; 80,6:85; 30,9:90; 50,9:90; pairs=4 run heads=5."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The initial right 70 run is skipped; 80 and 85 each produce one pair.",
+        "The equal 90 runs each have two rows, giving four pairs.",
+        "This emission order differs from ID order.",
+        "The actual operator canonicalizes all emitted pairs before successful publication."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "Each selected row on one side can match each selected row on the other; neither input exceeds 16."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Why is the maximum pair capacity 16*16?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Resolve hash collisions and repeated matches"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "Probe count remains 16, pairs rise from 4 to 6; bucket and chain sizes do not change."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "Probe count rises to 18, pairs remain 4; the existing chain cannot store duplicates."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Probe count falls to 14, pairs rise to 6; equal bucket entries are merged."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line20",
+      "original": [],
+      "replacement": [
+        "%d,%d:%d\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line25",
+      "original": [],
+      "replacement": [
+        "build=5 probes=%zu pairs=%zu index_slots=%d\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Four-bucket hash illustration; bucket zero contains distinct scores"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Right ID"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Score"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Bucket"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "2"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "80"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "4"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "81"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "1"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "6"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "100"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "7"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "84"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.4.0",
+      "original": [],
+      "replacement": [
+        "9"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.4.1",
+      "original": [],
+      "replacement": [
+        "88"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.4.2",
+      "original": [],
+      "replacement": [
+        "0"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "10,7:84\n20,6:100\n30,2:80\n40,2:80\nbuild=5 probes=16 pairs=4 index_slots=20"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "The actual right selection is owned, sorted by ID and has at most sixteen rows.",
+        "Build four bucket heads and sixteen next-index slots; use a separate absent-index marker.",
+        "Place each right row into score modulo four and retain each index even when scores repeat or collide.",
+        "Probe matching buckets from the left selection and check actual scores before emitting each pair.",
+        "Here the compact fixture uses the same design with five right rows and prints raw chain order; the actual checkpoint sorts pairs canonically.",
+        "Scores 80,84,88 and100 collide in bucket zero, so a same-bucket candidate is not a successful join.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "A hash bucket narrows candidates; only actual score equality establishes a match."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Overwriting one bucket head without linking its previous row loses duplicates and collisions.",
+        "Accepting bucket equality alone emits false pairs; distinct scores share the bucket."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Predict candidate probes and exact matching pairs, including collision-only score 88."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "Change right ID 9 from score 88 to 80.",
+        "What changes in the hash probe?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change {9,88} to {9,80}.",
+        "Expect two additional pairs, 30,9:80 and 40,9:80, each before its ID-2 match in raw chain order.",
+        "Build and probe counts stay 5 and 16; pairs=6.",
+        "The actual join canonicalizes the pairs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "All four left rows map to bucket zero.",
+        "Four of five right rows are in that chain, so sixteen candidate score comparisons produce four matches.",
+        "The right score 88 collides with 80 but does not match.",
+        "A new 80 row can add a pair for each matching left row; the actual join retains every matching right row then sorts pairs by ID.",
+        "Its hash workspace is twenty size_t slots, not total memory."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [],
+      "replacement": [
+        "Compare controlled bounded operator work"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.0",
+      "original": [],
+      "replacement": [
+        "It eliminates output multiplicity, so only one pair is stored."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.1",
+      "original": [],
+      "replacement": [
+        "It still emits 256 pairs, sorts/copies and incurs other work; timings must compare verified whole actions."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "Hash build and probes are always zero when the scores are identical."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.code.output.line5",
+      "original": [],
+      "replacement": [
+        "selected=%zu,%zu pairs=%zu nested=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.code.output.line7",
+      "original": [],
+      "replacement": [
+        "merge heads=%zu row sort=%zu pair sort=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.code.output.line9",
+      "original": [],
+      "replacement": [
+        "maximum bounded pairs=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.expected",
+      "original": [],
+      "replacement": [
+        "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.explanation",
+      "original": [],
+      "replacement": [
+        "This runnable constant-display model uses previously observed counts, rather than measuring them.",
+        "The actual independent caller and optional benchmark compute counts from real actions.",
+        "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12.",
+        "Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work.",
+        "Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects.",
+        "The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark.",
+        "Revisit performance correctness before timing.",
+        "Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions.",
+        "Separate fixture setup from whole actions; each actual selection rebuilds its own context.",
+        "Do not subtract separate samples to invent join-only time.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.intro",
+      "original": [],
+      "replacement": [
+        "Display previously observed reference work counts; compare distinct stages rather than a common unit of time."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.pitfall",
+      "original": [],
+      "replacement": [
+        "A low run-head count alone cannot establish a faster path.",
+        "A 16-row result is too small to justify a cache or bandwidth claim; the all-matching output itself has 256 pairs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "What is the maximum number of pairs from two completely matching 16-row results?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.question",
+      "original": [],
+      "replacement": [
+        "For actual all-matching 16-by-16 selected rows, why can one merge run-head comparison not prove a speedup?"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.tryit",
+      "original": [],
+      "replacement": [
+        "Model the observed full-match native fixture by editing displayed constants: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255.",
+        "Predict nested=256.",
+        "Explain why this still cannot prove a cache speedup.",
+        "This changes the model values, not actual measured work; run the real project and optional benchmark to observe counts."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.walkthrough",
+      "original": [],
+      "replacement": [
+        "The values are named observed logical counts from the known project fixture.",
+        "Even though merge heads is 4 rather than 20, additional sorting work and output costs remain.",
+        "The optional native benchmark uses C process CPU time, prints flags/target and repeat variation, not emulator hardware speed."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.why",
+      "original": [],
+      "replacement": [
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.22",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.24",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.27",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.23",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.18",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.19",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.20",
+      "original": [],
+      "replacement": [
+        "Run the portable audit and inspect its independent fixtures in Browser Linux."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.26",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.21",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-operators"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.17.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Both actual access orders, named estimates/candidates and exact all row fields agree with the independent oracle."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "All three joins preserve exact ordered pairs, reject hash collision-only nonmatches, cover empty/full 256 pairs and preserve previous output on failed selection."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "Rerun all eleven learner project commands after restoring verified work; timing is supplementary and proves no hardware speedup."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-operators"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "typed-joins-4"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Complete actual TinyDB checkpoint 11 with both access orders and nested, sorted-run merge and hash joins."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict and run the nested, sorted-run and collision hash excerpts; apply each transfer and compare every pair identity."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Read operators.h and OPERATORS.md; implement all three joins using typed selection of each actual app, repeated runs, collision equality and canonical pairs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "In Browser Linux run make project PROJECT=tinydb-operators in the same ten-module learner tree.",
+        "Read the failure, fix your source and rerun.",
+        "The separate REFERENCE=1 command never modifies your code."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "After success, optionally run python3 tools/bench_tinydb_operators.py --compiler gcc on a native host.",
+        "Export operators.c and the full eleven-module archive; restore a separate fresh matching guest."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/part9.js",
+      "field": "project.workspace",
+      "original": [],
+      "replacement": [
+        "native/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [],
+      "replacement": [
+        "PreviousCompare controlled bounded operator work"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 66Request scheduling"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Compare controlled bounded operator work"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 11"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.12",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.28",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "Both actual access orders, named estimates/candidates and exact all row fields agree with the independent oracle."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "All three joins preserve exact ordered pairs, reject hash collision-only nonmatches, cover empty/full 256 pairs and preserve previous output on failed selection."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "original": [],
+      "replacement": [
+        "Rerun all eleven learner project commands after restoring verified work; timing is supplementary and proves no hardware speedup."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict and run the nested, sorted-run and collision hash excerpts; apply each transfer and compare every pair identity."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Read operators.h and OPERATORS.md; implement all three joins using typed selection of each actual app, repeated runs, collision equality and canonical pairs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "In Browser Linux run make project PROJECT=tinydb-operators in the same ten-module learner tree.",
+        "Read the failure, fix your source and rerun.",
+        "The separate REFERENCE=1 command never modifies your code."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "After success, optionally run python3 tools/bench_tinydb_operators.py --compiler gcc on a native host.",
+        "Export operators.c and the full eleven-module archive; restore a separate fresh matching guest."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.30.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 65 · Practice"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.16",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Complete actual TinyDB checkpoint 11 with both access orders and nested, sorted-run merge and hash joins."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Compare controlled bounded operator work.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run the bounded illustration inline; use Browser Linux for the actual learner-owned operator module."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Typed selection and access order"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Compose typed ID and score predicates on actual TinyDB tables.",
+        "Use the existing planner, assembled app and checkpoint-10 analytics: the SQL grammar is unchanged.",
+        "These runnable illustrations expose individual stages and the independent oracle; your project invokes the real collaborators."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Bind two inclusive intervals without changing the parser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Compare both actual access orders and retain full copied rows."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Choose an estimated first predicate while reporting actual candidates."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Bind inclusive ID and score predicates"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "30,50,60,80,90 — because ID 90 also has score 80."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "30,40,50,60,80 — the additional ID 40 row has score 100."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "20,30,40,50,60,70,80 — all first ID candidates."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line21",
+      "original": [],
+      "replacement": [
+        "%d %s %d\\n"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line22",
+      "original": [],
+      "replacement": [
+        "count=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "30 Ada 90\n50 Eve 90\n60 Kai 80\n80 Ali 85\ncount=4"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Complete checkpoint 10 and revisit the composed analytics contract; read prepared query shape first.",
+        "The fixture reuses the same nine IDs, scores and insertion order as the preceding analytics checkpoint, but gives rows illustrative names Ada, Lin and others to test full copied fields.",
+        "A direct independent caller applies both predicates and sorts full copied records by ID.",
+        "This illustration is the oracle, not a replacement for db_app_range or db_app_analytics.",
+        "In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "A typed query shape has four bounds and two inclusive predicates."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Comparing only result counts would allow wrong IDs, stale name or score fields.",
+        "Return full owned rows in canonical ascending ID order; do not subtract integer IDs in a sort comparator."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the exact four names, IDs and scores."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "With the upper score bound raised to 100, which sorted IDs satisfy the conjunction?"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change score_hi=90 to score_hi=100.",
+        "Expect ID 40 Mia 100 between 30 and 50; count becomes 5.",
+        "Then restore the original interval and compare the actual full project caller."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "ID 90 passes the score range but fails ID bound.",
+        "ID 40 passes the ID range but fails score bound.",
+        "The four remaining records agree exactly, with both endpoints included.",
+        "This compact oracle uses literal name pointers only; actual DbRow owns its inline name bytes."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Compose ID-first and score-first access"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "ID first 8, score first 6, final 6."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "ID first 7, score first 5, final 4."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "ID first 7, score first 6, final 5."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line12",
+      "original": [],
+      "replacement": [
+        "ID first=%zu score first=%zu final=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Direct row-oracle candidates (storage order); actual ID-first range output is sorted by ID"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Predicate"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Oracle IDs (storage order unless canonical)"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Count"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "ID interval"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "30,50,20,40,60,70,80"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "7"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "Score interval"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "30,50,60,80,90"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "5"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "Both (canonical)"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "30,50,60,80"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "4"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "ID first=7 score first=5 final=4"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "An ID-first action calls actual db_app_range with the requested plan mode, then filters its sorted copied rows by score.",
+        "The score-first action calls actual db_app_analytics, checks returned indices and IDs against the same unchanged app, copies complete DbRow values, then filters ID and sorts.",
+        "This row-first illustration calculates independent candidate counts from the same fixture.",
+        "The existing range method and counts only apply on ID-first.",
+        "No cached row index or borrowed pointer may survive an app mutation.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "First-predicate candidates differ even when the conjunction agrees."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "These counts are first-predicate survivors, not the number of low-level comparisons.",
+        "A range call rebuilds its packed pages and index; analytics also validates and copies."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Which access order sends fewer actual candidates to the second predicate?"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "If only the upper score bound becomes 100, which candidate and final counts result?"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change score_hi=90 to score_hi=100.",
+        "Expect ID first=7 score first=6 final=5; explain which row becomes selected."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "ID-first candidates include 20,40,70 even though their scores are out of range.",
+        "Score-first includes ID 90 even though its key is outside.",
+        "The final four IDs are independent of the first predicate."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Estimate and choose the first predicate"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "ID estimate 1, score estimate 1; choose ID-first."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "ID estimate 0, score estimate 1; choose ID-first."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "ID estimate 1, score estimate 5; choose score-first."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.line12",
+      "original": [],
+      "replacement": [
+        "Positive full ID range is representable in uintmax_t."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line10",
+      "original": [],
+      "replacement": [
+        "ID estimate=%zu score estimate=%zu AUTO=%s\\n"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line15",
+      "original": [],
+      "replacement": [
+        "full domains: ID=%zu score=%zu AUTO=%s\\n"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "ID estimate=9 score estimate=1 AUTO=score\nfull domains: ID=9 score=9 AUTO=ID"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "Review statistics and planning.",
+        "Estimate ID candidates as min(n, inclusive ID width).",
+        "Widen positive IDs before subtraction and addition.",
+        "Estimate score candidates as ceil(n times inclusive score width / 101); it assumes uniform values 0 through 100.",
+        "AUTO chooses smaller estimate and ID-first on tie.",
+        "These are proxy candidate rows, not instructions, actual selectivity or elapsed time.",
+        "Force either mode to test equality; actual ID-first may independently choose its range method.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "A bounded estimate can choose a useful order without claiming measured cost."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Subtracting arbitrary signed keys can overflow; validate positive bounds before widening.",
+        "Do not report the estimate as the number of actual candidates."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the choice for point ID and for both full domains."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "For point ID [30,30] and score [80,90] on nine rows, what does AUTO choose?"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change id_lo=20,id_hi=80 to id_lo=30,id_hi=30.",
+        "Expect both estimates 1 and AUTO=ID; full domains remain 9,9.",
+        "Design a skewed score fixture in the real project."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "Width 61 saturates at n=9.",
+        "Eleven of 101 scores gives ceil(99/101)=1, but the skewed fixture actually has five score candidates.",
+        "Full domains both estimate nine.",
+        "The tie rule makes the decision deterministic even though the estimate may be wrong."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "The validated positive values fit uintmax_t and their nonnegative difference plus one cannot overflow that type; arbitrary signed subtraction can overflow."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Why validate positive bounds before widening and computing the inclusive width?"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "original": [],
+      "replacement": [
+        "C reference: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "original": [],
+      "replacement": [
+        "Use the precedence table, then check the operator’s own semantics."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "original": [],
+      "replacement": [
+        "Course notes: operator precedence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Equal full row identities and fields in ascending ID order for both access orders."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Distinguish estimates 9 and 1 from actual candidate counts 7 and 5."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "Reject invalid/failed inputs without changing the prior result or app."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "typed-selection-3"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Build a real conjunction action over the actual assembled app and prior analytics."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict the literal four full rows and run the row oracle.",
+        "Edit the upper score bound to 100 and explain the new row."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Implement AUTO with widened ID bounds and deterministic tie rule.",
+        "Record actual candidate counts and copy full owned rows."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "PreviousEstimate and choose the first predicate"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.21",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 65Enumerate repeated-score pairs"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Estimate and choose the first predicate"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Extend your existing TinyDB at checkpoint 11"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.12",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.17",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [],
+      "replacement": [
+        "Equal full row identities and fields in ascending ID order for both access orders."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "Distinguish estimates 9 and 1 from actual candidate counts 7 and 5."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "original": [],
+      "replacement": [
+        "Reject invalid/failed inputs without changing the prior result or app."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict the literal four full rows and run the row oracle.",
+        "Edit the upper score bound to 100 and explain the new row."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Implement AUTO with widened ID bounds and deterministic tie rule.",
+        "Record actual candidate counts and copy full owned rows."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.19.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 64 · Practice"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.16",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Build a real conjunction action over the actual assembled app and prior analytics."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Estimate and choose the first predicate.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    }
+  ]
+}

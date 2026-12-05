@@ -17,6 +17,7 @@ const restoredModules = [
  ['tinydb-app', 'app.c', 'app verification edit'],
  ['tinydb-column', 'column.c', 'column verification edit'],
  ['tinydb-analytics', 'analytics.c', 'analytics verification edit'],
+ ['tinydb-operators', 'operators.c', 'operators verification edit'],
 ];
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
@@ -232,6 +233,49 @@ async function verifyCheckpoint10(send,frame,report,file='test-results/tinydb-ch
    240000,{project:'tinydb-analytics',phase:'edited',compiler:cc},file,assertAnalyticsJourney);
  }
 }
+const operatorsOutput=[
+ 'operators selection: IDs=30,50,60,80 count=4 estimates=9,1 first candidates=7,5 AUTO=score',
+ 'operators join: pairs=6 nested comparisons=20 merge runs=4 row-sort=10 pair-sort=12',
+ 'operators hash: 4 buckets, 5 build rows, 16 candidate probes, 4 exact pairs; collision-only no match',
+ 'operators oracle: full 256 pairs, all row counts 0..16, owned rows, invalid/failure preservation',
+ 'PASS TinyDB checkpoint 11: typed selection, both access orders, nested, merge and hash joins'
+];
+function assertOperatorsJourney(lines){
+ assert.deepEqual(lines.filter(line=>/^(operators selection:|operators join:|operators hash:|operators oracle:|PASS TinyDB checkpoint 11)/.test(line)),operatorsOutput,'Exact typed operator outcomes');
+}
+function assertOperatorsStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_app_select(app,&spec,&actual).phase==SELECT_DONE')),'Operators starter must fail intended selection contract');
+}
+// Bind both indirect reference files selected by the profiled operator adapters.
+const operatorsReferenceFiles=['native/projects/tinydb/.reference/app.c','native/projects/tinydb/.reference/analytics.c'];
+async function operatorsReferenceCommand(cc){
+ assert.ok(['gcc','clang'].includes(cc),'Known guest reference compiler');
+ const pairs=await Promise.all(operatorsReferenceFiles.map(async source=>`'${createHash('sha256').update(await fs.readFile(source)).digest('hex')}' '${source}'`));
+ return `printf '%s  %s\\n' ${pairs.join(' ')} | sha256sum -c - && make project PROJECT=tinydb-operators REFERENCE=1 CC=${cc}`;
+}
+async function verifyCheckpoint11(send,frame,report,file='test-results/tinydb-checkpoint11-framed-guest.json',role='all'){
+ validateRole(role);
+ for(const cc of ['gcc','clang']){
+  if(role!=='reference')await runTinydbStage(send,frame,report,'checkpoint11_starter_'+cc,
+   `(make project PROJECT=tinydb-operators CC=${cc} >/tmp/tinydb11-starter.log 2>&1; result=$?; cat /tmp/tinydb11-starter.log; test "$result" -ne 0)`,
+   240000,{project:'tinydb-operators',phase:'starter',compiler:cc},file,assertOperatorsStarter);
+  if(role!=='learner')await runTinydbStage(send,frame,report,'checkpoint11_reference_'+cc,
+   await operatorsReferenceCommand(cc),
+   240000,{project:'tinydb-operators',phase:'reference',compiler:cc},file,lines=>{
+    for(const source of operatorsReferenceFiles)assert.equal(lines.filter(line=>line===source+': OK').length,1,'Exact indirect operator reference digest required: '+source);
+    assertOperatorsJourney(lines);
+   });
+ }
+ if(role==='reference')return;
+ await runTinydbStage(send,frame,report,'checkpoint11_edit_source',
+  "cp native/projects/tinydb/.reference/operators.c native/projects/tinydb/operators.c && printf '\\n/* operators verification edit */\\n' >> native/projects/tinydb/operators.c",
+  30000,{project:'tinydb-operators',phase:'edit-source'},file);
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'checkpoint11_edited_'+cc,
+   `make project PROJECT=tinydb-operators CC=${cc}`,
+   240000,{project:'tinydb-operators',phase:'edited',compiler:cc},file,assertOperatorsJourney);
+ }
+}
 // Independent early reference oracles. Neither these commands nor the
 // later reference helpers edit a learner module or consume another job's data.
 const earlyReferenceOracles=Object.freeze([
@@ -257,9 +301,10 @@ async function verifyTinydbReferences(send,frame,file='test-results/tinydb-refer
  await verifyCheckpoint8(send,frame,report,file,'reference');
  await verifyCheckpoint9(send,frame,report,file,'reference');
  await verifyCheckpoint10(send,frame,report,file,'reference');
+ await verifyCheckpoint11(send,frame,report,file,'reference');
 }
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
- // Preserve existing per-stage bounds and the full ten-module sequence.
+ // Preserve existing per-stage bounds and the full eleven-module sequence.
  for (const [project, source, edit] of restoredModules) {
   const reference=source==='column.c'?'column-portable.c':source;
   const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
@@ -268,8 +313,8 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:undefined);
+  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:undefined);
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyTinydbReferences,assertEarlyReference,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyTinydbReferences,assertEarlyReference,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter};
