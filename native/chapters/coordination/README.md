@@ -1,4 +1,4 @@
-# Chapter 42: Locks and coordination
+# Chapter 44: Locks and coordination
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Learn a minimal condition-variable handoff before a bounded queue. Check predica
 - Apply backpressure without losing FIFO data.
 - Adopt a consistent lock order and an explicit fairness policy.
 
-## 42.1 Mutexes and condition variables
+## 44.1 Mutexes and condition variables
 
 Start with one item and one condition variable instead of a full queue. The protected ready flag, not a notification itself, says when the item is available.
 
@@ -132,7 +132,7 @@ make example EXAMPLE=coordination-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.2 Producer–consumer queues
+## 44.2 Producer–consumer queues
 
 Add a bounded ring queue now that the single item handoff is understood. A producer may wait for space; a consumer may wait for an item. Closing changes both predicates.
 
@@ -347,7 +347,7 @@ make example EXAMPLE=coordination-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.3 Lock ordering, deadlocks, and starvation
+## 44.3 Lock ordering, deadlocks, and starvation
 
 Lock ordering prevents circular wait when every path follows the same global order. It does not by itself guarantee fairness or eliminate every blocking failure.
 

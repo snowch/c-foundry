@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 63 chapters, and 267 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **225 examples run inline; the remaining 42 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 65 chapters, and 273 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **226 examples run inline; the remaining 47 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
@@ -14,8 +14,8 @@ Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization ev
 | 4 | 5 | 28 | Lists, queues, hashing, trees, heaps, graphs |
 | 5 | 5 | 27 | Build TinyDB: rows, parsing, execution, persistence |
 | 6 | 5 | 32 | Pages, indexes, planning, recovery, optional GDB repair |
-| 7 | 4 | 27 | Standards, numeric boundaries, portability and file exchange |
-| 8 | 4 | 14 | Threads, locks, atomics, concurrent storage — Browser Linux |
+| 7 | 7 | 33 | Standards, numeric boundaries, portability, file exchange and advanced C |
+| 8 | 9 | 26 | Processes, descriptor I/O, mapped files, readiness, signals, local framed streams, threads, locks, atomics and concurrent storage |
 | 9 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
 | 10 | 6 | 13 | Performance engineering: equivalent work, compiler evidence, locality, counters, scaling, arithmetic intensity and optional native timing |
 | 11 | 6 | 18 | Advanced TinyDB: copied columns and richer queries, multiple clients, isolation, snapshots, maintenance, reliability |
@@ -24,7 +24,7 @@ Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization ev
 
 The inline compiler mounts directly in compatible lessons with Run code, Stop, Editor tools, input, and console output. Multi-file examples have source-file buttons and separate saved drafts. Restore starter restores the complete example; Undo replacement recovers the draft. Export in Editor tools downloads the selected file. Example runs, reading completion, and graded practice checks are independent.
 
-The **Browser Linux** launcher carries a lesson’s actual command to an on-demand terminal embedded in the course. The self-hosted v86 Alpine Linux x86 guest executes on the learner’s device inside the browser and already contains GCC, Clang, GDB, Make, Python, and nano. Choose Run lab in Linux: the prepared workspace starts when needed and the selected command is sent automatically. The Linux page also offers a browser source editor with saved drafts, edited-file download/import, and explicit apply commands; terminal-editor shortcuts are optional. Every Part 8 concurrency example uses this Linux path. No account or local installation is required.
+The **Browser Linux** launcher carries a lesson’s actual command to an on-demand terminal embedded in the course. The self-hosted v86 Alpine Linux x86 guest executes on the learner’s device inside the browser and already contains GCC, Clang, GDB, Make, Python, and nano. Choose Run lab in Linux: the prepared workspace starts when needed and the selected command is sent automatically. The Linux page also offers a browser source editor with saved drafts, edited-file download/import, and explicit apply commands; terminal-editor shortcuts are optional. Part 8 POSIX examples use this Linux path; the portable frame decoder in Chapter 42 also runs inline. No account or local installation is required.
 
 The terminal’s filesystem is temporary. The course page provides commands to export a complete work archive and restore it in a new session. Navigating among course pages retains the active terminal; reloading, closing, or stopping it does not. See [Browser Linux setup, saving, and provenance](docs/browser-linux.md) and the [live validation record](docs/browser-linux-validation.json).
 
@@ -110,7 +110,7 @@ The optional developer targets `make sanitize` and `make tsan` require suitable 
 
 Run `node tools/sync_readings.cjs` after content changes to regenerate the native reading mirrors, example sources, manifest, and fixture. This preserves student TODO modules. Then run `python3 tools/build_browser_linux.py` to rebuild the deterministic browser course archive. `npm test` verifies both the bundled Wasm program and Linux archive reproducibility.
 
-GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 206 inline examples and 82 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
+GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 226 inline examples and 97 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
 
 Finite green suites do not prove complexity, correctness for every input, race freedom for every schedule, physical storage durability, or production readiness. Physical tablets and browser versions still require ongoing device testing.
 
