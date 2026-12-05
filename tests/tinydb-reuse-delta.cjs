@@ -5,7 +5,7 @@ const base='7e4d30462315b6e693440c5fceb9895d536226d9',inventory='docs/course-aud
 const key=r=>JSON.stringify([r.source,r.field]);
 const map=rows=>new Map(rows.filter(r=>r.replacement!==null).map(r=>[key(r),r.replacement]));
 function verify({write=false,baseline=false}={}){
- const current=map(JSON.parse(fs.readFileSync(inventory,'utf8')).items),prior=new Map(current);
+ const current=new Map(require('./tinydb-analytics-delta.cjs').verify({baseline:write||baseline}).map(r=>[key(r),r.replacement])),prior=new Map(current);
  let recorded;
  if(write||baseline){
   const actual=map(JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items);

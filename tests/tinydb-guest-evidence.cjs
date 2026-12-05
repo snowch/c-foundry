@@ -1,7 +1,7 @@
 // Frame actual guest commands so a wrapped echoed marker, incomplete line
 // or earlier invocation can never substitute for a current contract.
 const assert = require('node:assert/strict');
-const {randomBytes} = require('node:crypto');
+const {randomBytes,createHash} = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {captureStage, framedCommand} = require('./cache-geometry-guest-evidence.cjs');
@@ -16,6 +16,7 @@ const restoredModules = [
  ['tinydb-recovery', 'recovery.c', 'recovery verification edit'],
  ['tinydb-app', 'app.c', 'app verification edit'],
  ['tinydb-column', 'column.c', 'column verification edit'],
+ ['tinydb-analytics', 'analytics.c', 'analytics verification edit'],
 ];
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
@@ -176,15 +177,47 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
    240000,{project:'tinydb-column',phase:'edited',compiler:cc},file,assertColumnJourney);
  }
 }
+const analyticsOutput=[
+ 'analytics range: masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90; fresh count=6 sum=513',
+ 'analytics oracle: 5151 ranges x 2 modes; all counts 0..16; max sum=1600',
+ 'PASS TinyDB checkpoint 10: composed masks, row oracle, aggregates, fresh action and rejection'
+];
+function assertAnalyticsJourney(lines){
+ assert.deepEqual(lines.filter(line=>/^(analytics range:|analytics oracle:|PASS TinyDB checkpoint 10)/.test(line)),analyticsOutput,'Exact composed analytics outcomes');
+}
+function assertAnalyticsStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_column_analytics(snapshot,lo,hi,mode,&actual)==DB_OK')),'Analytics starter must fail intended composed range contract');
+}
+async function verifyCheckpoint10(send,frame,report,file='test-results/tinydb-checkpoint10-framed-guest.json'){
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'checkpoint10_starter_'+cc,
+   `(make project PROJECT=tinydb-analytics CC=${cc} >/tmp/tinydb10-starter.log 2>&1; result=$?; cat /tmp/tinydb10-starter.log; test "$result" -ne 0)`,
+   240000,{project:'tinydb-analytics',phase:'starter',compiler:cc},file,assertAnalyticsStarter);
+  await runTinydbStage(send,frame,report,'checkpoint10_reference_'+cc,
+   `make project PROJECT=tinydb-analytics REFERENCE=1 CC=${cc}`,
+   240000,{project:'tinydb-analytics',phase:'reference',compiler:cc},file,assertAnalyticsJourney);
+ }
+ await runTinydbStage(send,frame,report,'checkpoint10_edit_source',
+  "cp native/projects/tinydb/.reference/analytics.c native/projects/tinydb/analytics.c && printf '\\n/* analytics verification edit */\\n' >> native/projects/tinydb/analytics.c",
+  30000,{project:'tinydb-analytics',phase:'edit-source'},file);
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'checkpoint10_edited_'+cc,
+   `make project PROJECT=tinydb-analytics CC=${cc}`,
+   240000,{project:'tinydb-analytics',phase:'edited',compiler:cc},file,assertAnalyticsJourney);
+ }
+}
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
- // Preserve existing per-stage bounds and the full nine-module sequence.
+ // Preserve existing per-stage bounds and the full ten-module sequence.
  for (const [project, source, edit] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_edit_'+project,`grep -Fq '${edit}' native/projects/tinydb/${source}`,30000,{project,phase:'edit'},file);
+  const reference=source==='column.c'?'column-portable.c':source;
+  const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
+  const digest=createHash('sha256').update(content+'\n/* '+edit+' */\n').digest('hex');
+  await runTinydbStage(send,frame,report,'restored_edit_'+project,`printf '%s  %s\\n' '${digest}' 'native/projects/tinydb/${source}' | sha256sum -c -`,30000,{project,phase:'edit'},file);
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:undefined);
+  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:undefined);
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter};

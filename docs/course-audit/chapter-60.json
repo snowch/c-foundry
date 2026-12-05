@@ -32,14 +32,16 @@
   "rationales": {
     "performance": "New scoped performance lesson: defined C, independent correctness and explicit logical/model/compiler/measurement distinction.",
     "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences.",
-    "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences."
+    "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences.",
+    "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity."
   },
   "evidence": {
     "source": "Complete authored C source and independent expected original/edited results; current native mirror.",
     "browser": "Actual route, labeled model table and independent transfer; no reading completion implied.",
     "native": "Actual compiler/target and POSIX equal-work contracts; optional native clock/counter capability, unsupported boundaries explicit.",
     "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
-    "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately."
+    "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately.",
+    "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately."
   },
   "fields": [
     {"route": "#/chapter/perf-intensity", "source": "dist/part11.js", "field": "intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Use explicitly stated operation and payload-byte models to interpret resource limits and connect later TinyDB scans."]]},
@@ -156,6 +158,6 @@
     {"route": "#/chapter/perf-intensity/practice", "source": "dist/readings.js", "field": "project.label.14", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/perf-intensity/practice", "source": "dist/readings.js", "field": "project.nav.16.aria-label", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/perf-intensity/practice", "source": "dist/readings.js", "field": "project.a.17", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "PreviousLogical operations and payload bytes"]]},
-    {"route": "#/chapter/perf-intensity/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "e3", "evidence": "e3", "items": [["a1", "add", null, "Next lesson · Chapter 61Joins, composite indexes, and prepared statements"]]}
+    {"route": "#/chapter/perf-intensity/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Next lesson · Chapter 61Intersect inclusive range masks"]]}
   ]
 }
