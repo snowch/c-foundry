@@ -1,0 +1,191 @@
+[
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:01.014Z",
+    "status": "busy",
+    "name": "Code runner: busy",
+    "phase": "Starting"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:03.082Z",
+    "status": "ready",
+    "name": "Code runner: ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:03.424Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:03.667Z",
+    "status": "busy",
+    "name": "Code runner: busy",
+    "phase": "Starting"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:03.985Z",
+    "status": "ready",
+    "name": "Code runner: ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:04.147Z",
+    "status": "busy",
+    "name": "Code runner: busy",
+    "phase": "Starting"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:04.225Z",
+    "status": "ready",
+    "name": "Code runner: ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:04.447Z",
+    "status": "busy",
+    "name": "Code runner: busy",
+    "phase": "Starting"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:04.681Z",
+    "status": "neutral",
+    "name": "Code runner: not initialised",
+    "phase": "Run stopped. Your code and previous results are kept."
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:04.880Z",
+    "status": "busy",
+    "name": "Code runner: busy",
+    "phase": "Starting"
+  },
+  {
+    "tool": "code-runner-open",
+    "at": "2026-12-05T09:33:05.724Z",
+    "status": "ready",
+    "name": "Code runner: ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.526Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.542Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.550Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.551Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.568Z",
+    "status": "neutral",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.601Z",
+    "status": "busy",
+    "name": "App status and offline access: Not downloaded for offline use",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:06.619Z",
+    "status": "busy",
+    "name": "App status and offline access: Download in progress",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:37.749Z",
+    "status": "busy",
+    "name": "App status and offline access: Download in progress",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:38.485Z",
+    "status": "busy",
+    "name": "App status and offline access: Download in progress",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:38.485Z",
+    "status": "ready",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:39.025Z",
+    "status": "ready",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:39.197Z",
+    "status": "ready",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:41.791Z",
+    "status": "ready",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:41.795Z",
+    "status": "ready",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:41.796Z",
+    "status": "busy",
+    "name": "App status and offline access: Current offline copy ready",
+    "phase": "Ready"
+  },
+  {
+    "tool": "app-status-open",
+    "at": "2026-12-05T09:33:42.533Z",
+    "status": "ready",
+    "name": "App status and offline access: Checking saved files",
+    "phase": "Ready"
+  }
+]
