@@ -79,3 +79,7 @@ browser emulator or modeled four-lane schedule.
 Export column.c and the full current work archive including all nine learner
 modules. Restore into a separate guest and rerun checkpoints 1–9; the archive
 contains your edits, not a hidden reference. Do not overwrite your live work.
+
+After checkpoint 9 passes, continue to [ANALYTICS.md](ANALYTICS.md) for
+checkpoint 10: compose the existing filter into a bounded inclusive range
+and filtered aggregates using your same learner-owned column module.

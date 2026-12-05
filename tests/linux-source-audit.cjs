@@ -91,6 +91,7 @@ async function inventory(old=false,mutation=null){
     ['recovery','make project PROJECT=tinydb-recovery','native/projects/tinydb/recovery.c'],
     ['ship','make project PROJECT=tinydb-app','native/projects/tinydb/app.c'],
     ['richer-queries','make project PROJECT=tinydb-column','native/projects/tinydb/column.c'],
+    ['columnar-aggregates','make project PROJECT=tinydb-analytics','native/projects/tinydb/analytics.c'],
     ['ship','make debug-lab LAB=tinydb','native/debugging/tinydb/main.c'],
     ['os-loopback','make example EXAMPLE=os-loopback-2 RUN_ONLY=1','native/examples/os-loopback-2/main.c'],
     ['threads','make example EXAMPLE=threads-1',first]]){
@@ -125,7 +126,8 @@ async function run(){
   ['reset masks failure',code=>code.replace("catch(_){status('Could not reset the browser draft. Previous editor text kept; guest unchanged.'+(unsavedSources.has(currentSource)?' Download the session-only draft to keep it.':''));return;}","catch(_){}"),'reset failure must be reported'],
   ['recovery project missing its source',code=>code.replace("'tinydb-recovery':'native/projects/tinydb/recovery.c'","'tinydb-recovery':''"),'make project PROJECT=tinydb-recovery must select its own source'],
   ['app project missing its source',code=>code.replace("'tinydb-app':'native/projects/tinydb/app.c'","'tinydb-app':''"),'make project PROJECT=tinydb-app must select its own source'],
-  ['column project missing its source',code=>code.replace("'tinydb-column':'native/projects/tinydb/column.c'","'tinydb-column':''"),'make project PROJECT=tinydb-column must select its own source']
+  ['column project missing its source',code=>code.replace("'tinydb-column':'native/projects/tinydb/column.c'","'tinydb-column':''"),'make project PROJECT=tinydb-column must select its own source'],
+  ['analytics project missing its source',code=>code.replace("'tinydb-analytics':'native/projects/tinydb/analytics.c'","'tinydb-analytics':''"),'make project PROJECT=tinydb-analytics must select its own source']
  ]){
   await assert.rejects(()=>inventory(false,mutate),e=>e.message.includes(expected),label);
   console.log('PASS Linux editor negative control: '+label);

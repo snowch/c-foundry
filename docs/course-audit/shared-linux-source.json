@@ -38400,7 +38400,7 @@
     {
       "field": "launch/multi-client/make chapter CHAPTER=multi-client/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38477,7 +38477,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38554,7 +38554,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38631,7 +38631,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38708,7 +38708,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38785,7 +38785,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38862,7 +38862,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39016,7 +39016,7 @@
     {
       "field": "launch/isolation/make chapter CHAPTER=isolation/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39093,7 +39093,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39170,7 +39170,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39247,7 +39247,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39324,7 +39324,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39401,7 +39401,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39478,7 +39478,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39632,7 +39632,7 @@
     {
       "field": "launch/snapshots/make chapter CHAPTER=snapshots/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39709,7 +39709,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39786,7 +39786,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39863,7 +39863,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39940,7 +39940,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40017,7 +40017,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40094,7 +40094,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40248,7 +40248,7 @@
     {
       "field": "launch/maintenance/make chapter CHAPTER=maintenance/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40325,7 +40325,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40402,7 +40402,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40479,7 +40479,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40556,7 +40556,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40633,7 +40633,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40710,7 +40710,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40864,7 +40864,7 @@
     {
       "field": "launch/richer-queries/make chapter CHAPTER=richer-queries/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40941,7 +40941,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41018,7 +41018,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41095,7 +41095,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41172,7 +41172,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41249,7 +41249,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41326,7 +41326,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41480,7 +41480,7 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41557,7 +41557,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41634,7 +41634,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41711,7 +41711,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41788,7 +41788,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41865,7 +41865,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41942,7 +41942,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52230,6 +52230,1238 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=columnar-pipeline",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-return",
+      "original": null,
+      "replacement": "← Return to Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-1.c ~/work/c-foundry/native/examples/columnar-pipeline-1.c && cd ~/work/c-foundry && make chapter CHAPTER=columnar-pipeline",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make chapter CHAPTER=columnar-pipeline/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-return",
+      "original": null,
+      "replacement": "← Return to Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__analytics.c ~/work/c-foundry/native/projects/tinydb/analytics.c && cd ~/work/c-foundry && make project PROJECT=tinydb-analytics",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/analytics.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/analytics.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make project PROJECT=tinydb-analytics/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Intersect inclusive range masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-1.c ~/work/c-foundry/native/examples/columnar-pipeline-1.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Intersect inclusive range masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-1.c ~/work/c-foundry/native/examples/columnar-pipeline-1.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Gather stable row identities",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-2.c ~/work/c-foundry/native/examples/columnar-pipeline-2.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Gather stable row identities",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-2.c ~/work/c-foundry/native/examples/columnar-pipeline-2.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Check with an independent row oracle",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-3.c ~/work/c-foundry/native/examples/columnar-pipeline-3.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 61: Composing columnar operators",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Check with an independent row oracle",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-pipeline-3.c ~/work/c-foundry/native/examples/columnar-pipeline-3.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-pipeline-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-pipeline/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-pipeline-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-pipeline/make example EXAMPLE=columnar-pipeline-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=columnar-aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-return",
+      "original": null,
+      "replacement": "← Return to Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-1.c ~/work/c-foundry/native/examples/columnar-aggregates-1.c && cd ~/work/c-foundry && make chapter CHAPTER=columnar-aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make chapter CHAPTER=columnar-aggregates/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-return",
+      "original": null,
+      "replacement": "← Return to Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__analytics.c ~/work/c-foundry/native/projects/tinydb/analytics.c && cd ~/work/c-foundry && make project PROJECT=tinydb-analytics",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/analytics.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/analytics.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make project PROJECT=tinydb-analytics/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Reduce selected scores",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-1.c ~/work/c-foundry/native/examples/columnar-aggregates-1.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Reduce selected scores",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-1.c ~/work/c-foundry/native/examples/columnar-aggregates-1.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Retain a snapshot, refresh an app action",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-2.c ~/work/c-foundry/native/examples/columnar-aggregates-2.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Retain a snapshot, refresh an app action",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-2.c ~/work/c-foundry/native/examples/columnar-aggregates-2.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Count work without claiming hardware speed",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-3.c ~/work/c-foundry/native/examples/columnar-aggregates-3.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 62: Filtered column aggregates",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Count work without claiming hardware speed",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__columnar-aggregates-3.c ~/work/c-foundry/native/examples/columnar-aggregates-3.c && cd ~/work/c-foundry && make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/columnar-aggregates-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/columnar-aggregates/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/columnar-aggregates-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/columnar-aggregates/make example EXAMPLE=columnar-aggregates-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
       "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-status",
       "original": null,
       "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
@@ -52239,7 +53471,7 @@
     {
       "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-context",
       "original": null,
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52316,7 +53548,7 @@
     {
       "field": "launch/richer-queries/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 61: Richer queries",
+      "replacement": "Chapter 63: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52393,7 +53625,7 @@
     {
       "field": "launch/multi-client/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 62: Multiple clients, one safe writer",
+      "replacement": "Chapter 64: Multiple clients, one safe writer",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52470,7 +53702,7 @@
     {
       "field": "launch/isolation/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 63: Concurrent readers and isolation",
+      "replacement": "Chapter 65: Concurrent readers and isolation",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52547,7 +53779,7 @@
     {
       "field": "launch/snapshots/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 66: Snapshots and versioned records",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52624,7 +53856,7 @@
     {
       "field": "launch/maintenance/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 67: Recovery and maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52701,7 +53933,7 @@
     {
       "field": "launch/reliability/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 68: Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
