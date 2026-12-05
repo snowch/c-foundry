@@ -25,12 +25,12 @@ const SIMD_ASSET_RECEIPTS = {
     "sha256": "f842a9b5df3c6d326f0260bfd313c11c2e22bc8b8ae0387deede9a4af55779cd"
   },
   "bin/memfs.wasm.gz": {
-    "bytes": 38702,
-    "sha256": "cbca9e27ceafbca840603a39fc71e4f83bfb085237c8eab84fd0401ac76806c7"
+    "bytes": 18842,
+    "sha256": "229ed79352e3261731d2a588cb88c678b2ff8cc7c9cb5fd9126123b3e410658f"
   },
   "bin/sysroot.tar.gz": {
-    "bytes": 5401380,
-    "sha256": "195e8083bace1baf86014f134a210db354cd77825988eaac7d262161cf496c4f"
+    "bytes": 4233032,
+    "sha256": "8571eebea9f32ca78e50bd397711fb844587096155a9537e07b4dbd1bd9f163e"
   }
 };
 let simdFetchInstalled=false;

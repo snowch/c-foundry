@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1588175,
-  "sha256": "cb58005f8d4b4e59c80a2b6c01a75a10f6e007f8ec5c629032f7db591b272c51",
+  "bytes": 1590461,
+  "sha256": "a6d8b6c83b3721e05947cdcfacc303b17e0656804854bdda423f6a29439c9bdf",
   "files": [
     {
       "path": "LICENSE",
@@ -731,8 +731,8 @@
     },
     {
       "path": "docs/wasm-simd128-profile.md",
-      "bytes": 14790,
-      "sha256": "e55e369541eb3de9e124cceba97f1368e7f328f5a4f031bdbbf6b90bba7b24c5"
+      "bytes": 17607,
+      "sha256": "38045659fcc5c87469c491c0e5c4a2d301954040bdd6d7a3ad242f615ec80c90"
     },
     {
       "path": "native/admission-checks/README.md",
@@ -5736,8 +5736,8 @@
     },
     {
       "path": "tools/check_simd_assets.cjs",
-      "bytes": 1771,
-      "sha256": "c43d219d338736eecf331e48607480a022ef4b85019320c495db75d4714812f1"
+      "bytes": 3044,
+      "sha256": "1e7da517c9e00f9dae038eb11f59d0a01591b6c5a0fdcea160a18e4383a7bb89"
     },
     {
       "path": "tools/check_simd_foundations.py",
@@ -5808,6 +5808,11 @@
       "path": "tools/check_variadic_contract.py",
       "bytes": 2699,
       "sha256": "65dbd57ef2e9d3cc37db4734a12272431a6628da997eee2bdc6f98bcbebe9b67"
+    },
+    {
+      "path": "tools/clip_wasm_simd_sysroot.py",
+      "bytes": 2249,
+      "sha256": "ba53e98c10896ecf779d3eae73d97ab9d00e3afd1fb4cffaf437c2445b566694"
     },
     {
       "path": "tools/debug_lab.py",

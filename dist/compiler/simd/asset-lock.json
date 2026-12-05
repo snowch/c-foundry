@@ -4,6 +4,10 @@
   "packageIntegrity": "sha512-huXYRvmE1hwZfykw71W9/5N0Yz0yFhOPreg5cZaWGp29IY+v4w04vXUpXPPJxUftnNF41DzPG4LgoWGFeSxV9g==",
   "llvmRevision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
   "files": {
+    "C-FOUNDRY-PROVENANCE.md": {
+      "bytes": 3661,
+      "sha256": "41af91b8974aa8689d854c4486d289c7bd7a30475b9cb409abd57f02b8b5b1ed"
+    },
     "LICENSE": {
       "bytes": 1505,
       "sha256": "cccf6b6fdb3dc9d59be406ad89f05b44aa54a233f75ebc302aee6f6563f2f617"
@@ -31,6 +35,14 @@
     "LICENSE.musl-fts": {
       "bytes": 1514,
       "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046"
+    },
+    "LICENSE.original-memfs": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "LICENSE.stb-sprintf": {
+      "bytes": 2895,
+      "sha256": "329346e90f95e00e2c48e851412995a4f01c826290c07e70a8343017c0109f4d"
     },
     "LICENSE.wasi-libc": {
       "bytes": 910,
@@ -61,12 +73,12 @@
       "sha256": "f842a9b5df3c6d326f0260bfd313c11c2e22bc8b8ae0387deede9a4af55779cd"
     },
     "bin/memfs.wasm.gz": {
-      "bytes": 38702,
-      "sha256": "cbca9e27ceafbca840603a39fc71e4f83bfb085237c8eab84fd0401ac76806c7"
+      "bytes": 18842,
+      "sha256": "229ed79352e3261731d2a588cb88c678b2ff8cc7c9cb5fd9126123b3e410658f"
     },
     "bin/sysroot.tar.gz": {
-      "bytes": 5401380,
-      "sha256": "195e8083bace1baf86014f134a210db354cd77825988eaac7d262161cf496c4f"
+      "bytes": 4233032,
+      "sha256": "8571eebea9f32ca78e50bd397711fb844587096155a9537e07b4dbd1bd9f163e"
     },
     "clang-wasm-toolchain.global.js": {
       "bytes": 297894,
@@ -80,5 +92,19 @@
       "bytes": 83675,
       "sha256": "93a4905ac462809f5a5d970286e0ef7cca11b27726c2e8461304e7bc701f9db7"
     }
+  },
+  "memfsOrigin": {
+    "repo": "https://github.com/binji/wasm-clang",
+    "revision": "648c4a89997a351eef75cdaec3ef5b89d4937dec",
+    "rawBytes": 345442,
+    "rawSha256": "2c72ee42bd9430029dda8c6bafc9f37143f6fe88d5f1ea950a70259ab748bcfe",
+    "license": "Apache-2.0"
+  },
+  "sysrootDerivation": {
+    "sourcePackageAsset": "assets/bin/sysroot.tar.gz",
+    "sourceBytes": 5401380,
+    "sourceSha256": "195e8083bace1baf86014f134a210db354cd77825988eaac7d262161cf496c4f",
+    "entries": 251,
+    "recipe": "tools/clip_wasm_simd_sysroot.py"
   }
 }
