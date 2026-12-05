@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-05T15:16:28.504Z",
   "role": "implementation",
   "started_at": "2026-12-05T15:16:28.504Z",
-  "heartbeat_at": "2026-12-05T15:16:28.504Z",
-  "expires_at": "2026-12-05T15:36:28.504Z",
+  "heartbeat_at": "2026-12-05T15:29:38.685Z",
+  "expires_at": "2026-12-05T15:49:38.685Z",
   "finished_at": null,
-  "outcome": "While #147 exact publication retry runs and #148 all18 success held, checkpoint F2 onward and G discovery/assessment provisional replays; no additional PR until accepted dependencies.",
+  "outcome": "All F1\u2013F5 and combined G3/G4 replays durable. P2A/P2B drafts durable, independent review corrections underway; #147 publication retry active and #148 full success HOLD.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -214,7 +214,8 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7439043862",
     "https://github.com/snowch/c-foundry/pull/147#issuecomment-7440239299",
     "https://github.com/snowch/c-foundry/pull/148#issuecomment-7440265817",
-    "https://github.com/snowch/c-foundry/actions/runs/47524962997/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47524962997/attempts/2",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7440469759"
   ],
   "recovery_history": [
     {
@@ -245,5 +246,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T15:16:28.504Z"
+  "updated_at": "2026-12-05T15:29:38.685Z"
 }
