@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGPU feasibility (maintainer prototype)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <h1>WebGPU feasibility</h1>
+  <p>Maintainer-only Phase 0. Not a published course lesson. The checked-in
+    compiler builds editable C locally. WGSL is a separate GPU language.</p>
+  <p id="availability"></p>
+  <fieldset>
+    <legend>Source</legend>
+    <label for="host">C host (C17; editable)</label>
+    <textarea id="host" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <label for="shader">GPU kernel (WGSL; edit the result expression only)</label>
+    <textarea id="shader" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <details><summary>Independent C reference (compiled unchanged)</summary><pre id="reference"></pre></details>
+    <p>For vector addition, leave both sources unchanged. Then change
+      <code>SEED</code> to 9, <code>REFERENCE_OPERATION</code> to 1, and
+      <code>a[i] + b[i]</code> to <code>a[i] * b[i]</code>. Changing the
+      reference operation tells the scalar comparison which operation you expect.
+      Try lengths 0, 3, 9 and 32.</p>
+    <label for="count">Vector length (0–257)</label>
+    <input id="count" type="number" min="0" max="257" step="1" value="9">
+    <div class="controls">
+      <button id="reference-run" disabled>Build/run C reference only</button>
+      <button id="gpu-run" disabled>Build/run WebGPU</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="restore" disabled>Restore sources</button>
+    </div>
+    <p id="storage"></p>
+  </fieldset>
+  <h2>Current attempt</h2>
+  <p id="status" role="status" aria-live="polite">Loading editable sources…</p>
+  <h3>Compiler messages</h3>
+  <pre id="compiler-diagnostics"></pre>
+  <h3>Independent C reference and inputs from this attempt</h3>
+  <pre id="planned"></pre>
+  <h3>WebGPU capability and shader messages</h3>
+  <pre id="capabilities"></pre>
+  <pre id="shader-diagnostics"></pre>
+  <h2 id="result-title">Last completed result (none yet)</h2>
+  <pre id="result"></pre>
+  <h2>Offline preparation (prototype scope only)</h2>
+  <p>Save these exact prototype files and existing compiler assets before going
+    offline. This does not alter App status or the course's offline copy.
+    The normal Run action does not fetch any external assets.</p>
+  <button id="offline">Prepare prototype offline</button>
+  <p id="offline-status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
