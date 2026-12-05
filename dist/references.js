@@ -934,6 +934,21 @@
       "answer": "The shared objects, synchronization primitives, and storage they access. Signal shutdown, let workers finish, join them, then destroy or free resources according to the API contracts."
     }
   },
+  "typed-transactions": {
+    "refs": ["isolation","arrays","limits"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"limits","question":"Why test generation saturation before adding one?","answer":"The unsigned counter may wrap and repeat a logical generation. Check the maximum before addition; failure must preserve the prior complete state."}
+  },
+  "bounded-coordinator": {
+    "refs": ["mutex","pthread","isolation"],
+    "exerciseAt": "3",
+    "exercise": {"reference":"mutex","question":"Why must a waiting collector recheck the ticket and reply state under the mutex?","answer":"Wakeup is not ownership of a particular reply. Other collectors may consume it, and the predicate must be checked again before copying or recycling storage."}
+  },
+  "snapshot-workers": {
+    "refs": ["pthread","arrays","limits"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"pthread","question":"Does successful thread creation establish that the caller can read the worker's result?","answer":"No. The caller needs a completion/synchronization contract such as successful join before reading worker-owned output; a failed join does not prove termination."}
+  },
   "multi-client": {
     "refs": [
       "mutex",

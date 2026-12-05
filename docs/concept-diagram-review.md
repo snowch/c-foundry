@@ -736,3 +736,16 @@ transfer status over responsive emulated viewports and both themes.
 - [typed-joins/4](https://snowch.github.io/c-foundry/#/chapter/typed-joins/4): separately named work quantities and optional measured native trials; unlike counters must not share an invented unit or speed chart.
 
 The seven examples are intermediate illustrations tied to the actual learner-owned operators.c contract. No physical cache claim. Responsive browser viewport and source-transfer checks are separate from real device or guest execution.
+
+## Advanced TinyDB — actual staged transactions, copied owner and joined analytics (F3)
+
+| Reading | Contextual decision |
+| --- | --- |
+| [68.1 Stage ordered typed operations](https://snowch.github.io/c-foundry/#/chapter/typed-transactions/1) | Retain exact original/fresh ordered IDs and one generation increment from the actual reference-linked caller; avoid implying struct assignment is concurrently atomic. |
+| [68.2 Discard the entire failed candidate](https://snowch.github.io/c-foundry/#/chapter/typed-transactions/2) | Use the complete-publication/rejection table and actual preserved score/output, not a transaction diagram suggesting a failed intermediate writes live rows. |
+| [68.3 Query retained and fresh owned snapshots](https://snowch.github.io/c-foundry/#/chapter/typed-transactions/3) | Compare exact old/fresh generation and actual analytics/typed selection, including storage versus sorted order; no MVCC timeline. |
+| [69.1 Publish with one POSIX writer](https://snowch.github.io/c-foundry/#/chapter/bounded-coordinator/1) | Show exact ticket and copied results before/after worker drain, not a speculative scheduler timeline. |
+| [69.2 Reserve request and response slots](https://snowch.github.io/c-foundry/#/chapter/bounded-coordinator/2) | Use pre-start capacity and actual ordered reply generation; no assumed wake order or claim that a completed uncollected slot is free. |
+| [69.3 Collect unique tickets and close safely](https://snowch.github.io/c-foundry/#/chapter/bounded-coordinator/3) | Show exact exhaustion/stale outcome and sentinel result; no drawing equating physical slots with ticket identity. |
+| [70.1 Split aligned column slices and reassemble](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/1) | Use the accessible two-slice masks/count/sum table and full actual ordered result including tail; no hardware or simultaneous-execution picture. |
+| [70.2 Verify ordinary fallback and joined results](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/2) | Check actual cut, job flag, exact row-oracle result and edited boundary at eight rows, not a physical throughput plot. |

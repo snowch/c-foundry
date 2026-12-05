@@ -53,6 +53,21 @@ The exact provisional F1 PR #155 base also includes the independent POSIX
 partition below; F2 preserves its ten dependencies, nine site fingerprints
 and twenty successful PR contexts without changing the workflow.
 
+The thirteen-module F3 scope extends the same ownership: 72 invocations/597
+logical TUs = learner 46/389 + reference 26/208, and restored 13/104.
+The CP13 coordinator test adapter selects the reference-first include
+directory for its original POSIX compiler invocation and checks the actual
+indirect coordinator.c checkout digest in the current guest frame. CP12
+publication/generation and CP13 bounded copied-owner/reply and snapshot
+worker oracles retain both compiler invocations in the relevant roles.
+All thirteen edited modules are recovered and checked as exact bytes.
+The restored POSIX coordinator contract has 14 logical TUs, all using
+the strict original compiler fallback (not widened object reuse); all
+thirteen restored contracts link and execute freshly. These are exact
+workload and fallback obligations, not measured elapsed times. The
+provisional F3 retains the combined F1/F2 POSIX partition and all twenty
+required success contexts.
+
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
 fail-closed aggregate. The aggregate requests nine exact successful
@@ -72,9 +87,9 @@ test execution only 3–4s. #149 old cumulative job passed nine restored
 contracts and no-origin recovery, although the overall #149 run failed
 other independent checks. No new hosted execution was initiated here.
 
-F1/F2 increase cumulative logical TUs to 363/435; future F3–F5 increase them to 597, 835 and 937.
+F1/F2/F3 increase cumulative logical TUs to 363/435/597; future F4/F5 increase them to 835/937.
 Rerun exact phase ownership on each actual accepted base (including
-analytics/operator adapters, same journal-owner and service flags, and all
+analytics/operator/coordinator adapters, same journal-owner and service flags, and all
 new independent reference and restored oracles). The purpose is to provide
 near-term capacity, not declare the 25–45m aim met. Even this separation
 may be inadequate by F3. Measure per-project/compiler/phase, actual runner

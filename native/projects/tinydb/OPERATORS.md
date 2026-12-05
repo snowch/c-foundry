@@ -180,3 +180,6 @@ verify your actual edited files and rerun all eleven project commands
 without REFERENCE. Carry individual edited modules into a newer untouched
 starter only with explicit confirmation; never unpack an original archive
 over live edits. Keep the old backup until recovery succeeds.
+
+After checkpoint 11 passes, proceed to [TRANSACTION.md](TRANSACTION.md)
+for the portable staged transaction and owned snapshot milestone.
