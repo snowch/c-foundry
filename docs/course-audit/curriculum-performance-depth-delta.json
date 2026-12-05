@@ -921,6 +921,16 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/driver.c",
+      "field": "project.code.line101",
+      "original": [],
+      "replacement": [
+        "Rotate all three trial positions; never change the input between scans."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/driver.c",
       "field": "project.code.line33",
       "original": [],
       "replacement": [
@@ -973,17 +983,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/driver.c",
-      "field": "project.code.line97",
-      "original": [],
-      "replacement": [
-        "Rotate all three trial positions; never change the input between scans."
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "native/performance-checks/driver.c",
-      "field": "project.code.output.line111",
+      "field": "project.code.output.line115",
       "original": [],
       "replacement": [
         "trial=%zu order=%s visits=%zu checksum=%"
@@ -993,7 +993,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/driver.c",
-      "field": "project.code.output.line113",
+      "field": "project.code.output.line117",
       "original": [],
       "replacement": [
         " bank=%zu"
@@ -1003,7 +1003,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/driver.c",
-      "field": "project.code.output.line116",
+      "field": "project.code.output.line120",
       "original": [],
       "replacement": [
         " elapsed_ns=%"
@@ -1072,6 +1072,16 @@
     {
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/driver.c",
+      "field": "project.code.output.line94",
+      "original": [],
+      "replacement": [
+        "allocation_bytes=%zu bank_count=%zu rows=%zu cols=%zu seed=%zu repetitions=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/lto_driver.c",
       "field": "project.code.output.line7",
       "original": [],
@@ -1097,7 +1107,9 @@
       "original": [
         "        return SMALL_ORDERS"
       ],
-      "replacement": []
+      "replacement": [
+        "    [0,1,2,4,5,6,3,7,8,9,10,11],"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -1108,7 +1120,7 @@
         "    # Rank every coordinate by independent lexicographic order keys, not"
       ],
       "replacement": [
-        "def expected_coordinates(rows, cols, tr, tc):"
+        ")"
       ]
     },
     {
@@ -1120,7 +1132,7 @@
         "    # by reimplementing the kernel's nested block-boundary loops."
       ],
       "replacement": [
-        "    if (rows,cols,tr,tc)==TRACE_FIXTURES[0]:"
+        "TRACE_FIXTURES = ((3,4,2,3),(17,33,16,32),(0,4,2,3))"
       ]
     },
     {
@@ -1131,9 +1143,7 @@
       "original": [
         "    indices=range(rows*cols)"
       ],
-      "replacement": [
-        "        return SMALL_ORDERS"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -1144,7 +1154,7 @@
         "    def tile_key(i):"
       ],
       "replacement": [
-        "    # Rank every coordinate by independent lexicographic order keys, not"
+        "def expected_coordinates(rows, cols, tr, tc):"
       ]
     },
     {
@@ -1156,7 +1166,7 @@
         "        r,c=divmod(i,cols)"
       ],
       "replacement": [
-        "    # by reimplementing the kernel's nested block-boundary loops."
+        "    if (rows,cols,tr,tc)==TRACE_FIXTURES[0]:"
       ]
     },
     {
@@ -1168,7 +1178,7 @@
         "        return r//tr,c//tc,r,c"
       ],
       "replacement": [
-        "    indices=range(rows*cols)"
+        "        return SMALL_ORDERS"
       ]
     },
     {
@@ -1180,7 +1190,7 @@
         "    return (list(indices), sorted(indices,key=lambda i: (i%cols,i//cols)),"
       ],
       "replacement": [
-        "    def tile_key(i):"
+        "    # Rank every coordinate by independent lexicographic order keys, not"
       ]
     },
     {
@@ -1192,7 +1202,7 @@
         "            sorted(indices,key=tile_key))"
       ],
       "replacement": [
-        "        r,c=divmod(i,cols)"
+        "    # by reimplementing the kernel's nested block-boundary loops."
       ]
     },
     {
@@ -1202,7 +1212,7 @@
       "field": "line109",
       "original": [],
       "replacement": [
-        "        return r//tr,c//tc,r,c"
+        "    indices=range(rows*cols)"
       ]
     },
     {
@@ -1214,7 +1224,7 @@
         "def verify_trace(text):"
       ],
       "replacement": [
-        "    return (list(indices), sorted(indices,key=lambda i: (i%cols,i//cols)),"
+        "    def tile_key(i):"
       ]
     },
     {
@@ -1226,7 +1236,7 @@
         "    lines=text.splitlines()"
       ],
       "replacement": [
-        "            sorted(indices,key=tile_key))"
+        "        r,c=divmod(i,cols)"
       ]
     },
     {
@@ -1237,7 +1247,9 @@
       "original": [
         "    require(len(lines)==2*3*len(TRACE_FIXTURES),'missing or extra trace records')"
       ],
-      "replacement": []
+      "replacement": [
+        "        return r//tr,c//tc,r,c"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -1248,7 +1260,7 @@
         "    for fixture_index,(rows,cols,tr,tc) in enumerate(TRACE_FIXTURES):"
       ],
       "replacement": [
-        "def verify_trace(text):"
+        "    return (list(indices), sorted(indices,key=lambda i: (i%cols,i//cols)),"
       ]
     },
     {
@@ -1260,7 +1272,7 @@
         "        for order,expected in enumerate(expected_coordinates(rows,cols,tr,tc)):"
       ],
       "replacement": [
-        "    lines=text.splitlines()"
+        "            sorted(indices,key=tile_key))"
       ]
     },
     {
@@ -1271,9 +1283,7 @@
       "original": [
         "            line=lines[2*(3*fixture_index+order)]"
       ],
-      "replacement": [
-        "    require(len(lines)==2*3*len(TRACE_FIXTURES),'missing or extra trace records')"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -1284,7 +1294,7 @@
         "            prefix=f'trace {rows}x{cols} tile={tr}x{tc} order={order}:'"
       ],
       "replacement": [
-        "    for fixture_index,(rows,cols,tr,tc) in enumerate(TRACE_FIXTURES):"
+        "def verify_trace(text):"
       ]
     },
     {
@@ -1296,7 +1306,7 @@
         "            require(line.startswith(prefix),'wrong trace identity')"
       ],
       "replacement": [
-        "        for order,expected in enumerate(expected_coordinates(rows,cols,tr,tc)):"
+        "    lines=text.splitlines()"
       ]
     },
     {
@@ -1308,7 +1318,7 @@
         "            actual=[int(v) for v in line[len(prefix):].split()]"
       ],
       "replacement": [
-        "            line=lines[2*(3*fixture_index+order)]"
+        "    require(len(lines)==2*3*len(TRACE_FIXTURES),'missing or extra trace records')"
       ]
     },
     {
@@ -1320,7 +1330,7 @@
         "            require(lines[2*(3*fixture_index+order)+1]==f'sum={7*rows*cols} visits={rows*cols}',"
       ],
       "replacement": [
-        "            prefix=f'trace {rows}x{cols} tile={tr}x{tc} order={order}:'"
+        "    for fixture_index,(rows,cols,tr,tc) in enumerate(TRACE_FIXTURES):"
       ]
     },
     {
@@ -1332,7 +1342,7 @@
         "                    'trace aggregate mismatch')"
       ],
       "replacement": [
-        "            require(line.startswith(prefix),'wrong trace identity')"
+        "        for order,expected in enumerate(expected_coordinates(rows,cols,tr,tc)):"
       ]
     },
     {
@@ -1344,7 +1354,7 @@
         "            require(sorted(actual)==list(range(rows*cols)),'trace not exact once-only coverage')"
       ],
       "replacement": [
-        "            actual=[int(v) for v in line[len(prefix):].split()]"
+        "            line=lines[2*(3*fixture_index+order)]"
       ]
     },
     {
@@ -1356,7 +1366,7 @@
         "            require(actual==expected,'wrong logical coordinate order')"
       ],
       "replacement": [
-        "            require(lines[2*(3*fixture_index+order)+1]==f'sum={7*rows*cols} visits={rows*cols}',"
+        "            prefix=f'trace {rows}x{cols} tile={tr}x{tc} order={order}:'"
       ]
     },
     {
@@ -1366,7 +1376,7 @@
       "field": "line123",
       "original": [],
       "replacement": [
-        "                    'trace aggregate mismatch')"
+        "            require(line.startswith(prefix),'wrong trace identity')"
       ]
     },
     {
@@ -1378,7 +1388,7 @@
         "def build_trace(cc,level,work,kernel):"
       ],
       "replacement": [
-        "            require(sorted(actual)==list(range(rows*cols)),'trace not exact once-only coverage')"
+        "            actual=[int(v) for v in line[len(prefix):].split()]"
       ]
     },
     {
@@ -1390,7 +1400,7 @@
         "    obj,binary=work/'trace.o',work/'trace'"
       ],
       "replacement": [
-        "            require(actual==expected,'wrong logical coordinate order')"
+        "            require(lines[2*(3*fixture_index+order)+1]==f'sum={7*rows*cols} visits={rows*cols}',"
       ]
     },
     {
@@ -1401,7 +1411,9 @@
       "original": [
         "    command(cc+FLAGS+[level,'-DPERF_TRACE','-c',kernel,'-I',HARNESS,'-o',obj])"
       ],
-      "replacement": []
+      "replacement": [
+        "                    'trace aggregate mismatch')"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -1412,7 +1424,7 @@
         "    command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])"
       ],
       "replacement": [
-        "def build_trace(cc,level,work,kernel):"
+        "            require(sorted(actual)==list(range(rows*cols)),'trace not exact once-only coverage')"
       ]
     },
     {
@@ -1424,17 +1436,7 @@
         "    return binary"
       ],
       "replacement": [
-        "    obj,binary=work/'trace.o',work/'trace'"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance.py",
-      "field": "line129",
-      "original": [],
-      "replacement": [
-        "    command(cc+FLAGS+[level,'-DPERF_TRACE','-c',kernel,'-I',HARNESS,'-o',obj])"
+        "            require(actual==expected,'wrong logical coordinate order')"
       ]
     },
     {
@@ -1446,7 +1448,7 @@
         "def build_contract(cc,level,work,kernel,traced=False):"
       ],
       "replacement": [
-        "    command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])"
+        "def build_trace(cc,level,work,kernel):"
       ]
     },
     {
@@ -1458,7 +1460,7 @@
         "    obj,binary=work/'contract.o',work/'contract'"
       ],
       "replacement": [
-        "    return binary"
+        "    obj,binary=work/'trace.o',work/'trace'"
       ]
     },
     {
@@ -1469,7 +1471,9 @@
       "original": [
         "    command(cc+FLAGS+[level]+(['-DPERF_TRACE'] if traced else [])+"
       ],
-      "replacement": []
+      "replacement": [
+        "    command(cc+FLAGS+[level,'-DPERF_TRACE','-c',kernel,'-I',HARNESS,'-o',obj])"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -1480,7 +1484,7 @@
         "            ['-c',kernel,'-I',HARNESS,'-o',obj])"
       ],
       "replacement": [
-        "def build_contract(cc,level,work,kernel,traced=False):"
+        "    command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])"
       ]
     },
     {
@@ -1492,7 +1496,7 @@
         "    command(cc+FLAGS+[level,'-DPERF_CONTRACT_REPORT']+"
       ],
       "replacement": [
-        "    obj,binary=work/'contract.o',work/'contract'"
+        "    return binary"
       ]
     },
     {
@@ -1503,9 +1507,7 @@
       "original": [
         "            (['-DPERF_CONTRACT_TRACE'] if traced else [])+"
       ],
-      "replacement": [
-        "    command(cc+FLAGS+[level]+(['-DPERF_TRACE'] if traced else [])+"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -1516,7 +1518,7 @@
         "            [HARNESS/'contract_driver.c',obj,'-I',HARNESS,'-o',binary])"
       ],
       "replacement": [
-        "            ['-c',kernel,'-I',HARNESS,'-o',obj])"
+        "def build_contract(cc,level,work,kernel,traced=False):"
       ]
     },
     {
@@ -1528,7 +1530,7 @@
         "    return binary"
       ],
       "replacement": [
-        "    command(cc+FLAGS+[level,'-DPERF_CONTRACT_REPORT']+"
+        "    obj,binary=work/'contract.o',work/'contract'"
       ]
     },
     {
@@ -1538,7 +1540,7 @@
       "field": "line138",
       "original": [],
       "replacement": [
-        "            (['-DPERF_CONTRACT_TRACE'] if traced else [])+"
+        "    command(cc+FLAGS+[level]+(['-DPERF_TRACE'] if traced else [])+"
       ]
     },
     {
@@ -1550,7 +1552,7 @@
         "def main():"
       ],
       "replacement": [
-        "            [HARNESS/'contract_driver.c',obj,'-I',HARNESS,'-o',binary])"
+        "            ['-c',kernel,'-I',HARNESS,'-o',obj])"
       ]
     },
     {
@@ -1562,7 +1564,7 @@
         "    parser = argparse.ArgumentParser(description=__doc__)"
       ],
       "replacement": [
-        "    return binary"
+        "    command(cc+FLAGS+[level,'-DPERF_CONTRACT_REPORT']+"
       ]
     },
     {
@@ -1573,7 +1575,9 @@
       "original": [
         "    parser.add_argument('--compiler',default='gcc')"
       ],
-      "replacement": []
+      "replacement": [
+        "            (['-DPERF_CONTRACT_TRACE'] if traced else [])+"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -1584,7 +1588,7 @@
         "    parser.add_argument('--guest',action='store_true',help='Count-only O2 checks in Browser Linux; no timing evidence.')"
       ],
       "replacement": [
-        "def main():"
+        "            [HARNESS/'contract_driver.c',obj,'-I',HARNESS,'-o',binary])"
       ]
     },
     {
@@ -1596,7 +1600,7 @@
         "    parser.add_argument('--measure',action='store_true',help='Optional actual native POSIX host, not physical timing from Browser Linux.')"
       ],
       "replacement": [
-        "    parser = argparse.ArgumentParser(description=__doc__)"
+        "    return binary"
       ]
     },
     {
@@ -1607,9 +1611,7 @@
       "original": [
         "    parser.add_argument('--rows',type=int,default=257)"
       ],
-      "replacement": [
-        "    parser.add_argument('--compiler',default='gcc')"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -1620,7 +1622,7 @@
         "    parser.add_argument('--cols',type=int,default=129)"
       ],
       "replacement": [
-        "    parser.add_argument('--guest',action='store_true',help='Count-only O2 checks in Browser Linux; no timing evidence.')"
+        "def main():"
       ]
     },
     {
@@ -1632,7 +1634,7 @@
         "    parser.add_argument('--seed',type=int,default=0)"
       ],
       "replacement": [
-        "    parser.add_argument('--measure',action='store_true',help='Optional actual native POSIX host, not physical timing from Browser Linux.')"
+        "    parser = argparse.ArgumentParser(description=__doc__)"
       ]
     },
     {
@@ -1644,7 +1646,7 @@
         "    parser.add_argument('--repetitions',type=int,default=5)"
       ],
       "replacement": [
-        "    parser.add_argument('--rows',type=int,default=257)"
+        "    parser.add_argument('--compiler',default='gcc')"
       ]
     },
     {
@@ -1656,7 +1658,7 @@
         "    parser.add_argument('--evidence-dir',type=pathlib.Path,help='New directory for actual compiler listings; existing paths are not overwritten.')"
       ],
       "replacement": [
-        "    parser.add_argument('--cols',type=int,default=129)"
+        "    parser.add_argument('--guest',action='store_true',help='Count-only O2 checks in Browser Linux; no timing evidence.')"
       ]
     },
     {
@@ -1668,7 +1670,7 @@
         "    args=parser.parse_args()"
       ],
       "replacement": [
-        "    parser.add_argument('--seed',type=int,default=0)"
+        "    parser.add_argument('--measure',action='store_true',help='Optional actual native POSIX host, not physical timing from Browser Linux.')"
       ]
     },
     {
@@ -1680,7 +1682,7 @@
         "    require(not(args.guest and args.measure),'Guest elapsed measurements are not offered')"
       ],
       "replacement": [
-        "    parser.add_argument('--repetitions',type=int,default=5)"
+        "    parser.add_argument('--rows',type=int,default=257)"
       ]
     },
     {
@@ -1692,7 +1694,7 @@
         "    levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
       ],
       "replacement": [
-        "    parser.add_argument('--evidence-dir',type=pathlib.Path,help='New directory for actual compiler listings; existing paths are not overwritten.')"
+        "    parser.add_argument('--cols',type=int,default=129)"
       ]
     },
     {
@@ -1704,7 +1706,7 @@
         "    cc=shlex.split(args.compiler)"
       ],
       "replacement": [
-        "    args=parser.parse_args()"
+        "    parser.add_argument('--seed',type=int,default=0)"
       ]
     },
     {
@@ -1716,7 +1718,7 @@
         "    require(cc,'compiler command required')"
       ],
       "replacement": [
-        "    require(not(args.guest and args.measure),'Guest elapsed measurements are not offered')"
+        "    parser.add_argument('--repetitions',type=int,default=5)"
       ]
     },
     {
@@ -1728,7 +1730,7 @@
         "    print('compiler:',output(cc+['--version']).splitlines()[0])"
       ],
       "replacement": [
-        "    levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
+        "    parser.add_argument('--evidence-dir',type=pathlib.Path,help='New directory for actual compiler listings; existing paths are not overwritten.')"
       ]
     },
     {
@@ -1740,7 +1742,7 @@
         "    print('compiler target:',output(cc+['-dumpmachine']))"
       ],
       "replacement": [
-        "    cc=shlex.split(args.compiler)"
+        "    args=parser.parse_args()"
       ]
     },
     {
@@ -1752,7 +1754,7 @@
         "    print('host:',platform.system(),platform.release(),platform.machine())"
       ],
       "replacement": [
-        "    require(cc,'compiler command required')"
+        "    require(not(args.guest and args.measure),'Guest elapsed measurements are not offered')"
       ]
     },
     {
@@ -1764,7 +1766,7 @@
         "    print('flags:',shlex.join(FLAGS),'optimization levels:', ' '.join(levels), 'separate TUs, no LTO')"
       ],
       "replacement": [
-        "    print('compiler:',output(cc+['--version']).splitlines()[0])"
+        "    levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
       ]
     },
     {
@@ -1776,7 +1778,7 @@
         "    if args.evidence_dir:"
       ],
       "replacement": [
-        "    print('compiler target:',output(cc+['-dumpmachine']))"
+        "    cc=shlex.split(args.compiler)"
       ]
     },
     {
@@ -1788,7 +1790,7 @@
         "        args.evidence_dir.mkdir(parents=True,exist_ok=False)"
       ],
       "replacement": [
-        "    print('host:',platform.system(),platform.release(),platform.machine())"
+        "    require(cc,'compiler command required')"
       ]
     },
     {
@@ -1800,7 +1802,7 @@
         "    with tempfile.TemporaryDirectory(prefix='foundry-perf-') as name:"
       ],
       "replacement": [
-        "    print('flags:',shlex.join(FLAGS),'optimization levels:', ' '.join(levels), 'separate TUs, no LTO')"
+        "    print('compiler:',output(cc+['--version']).splitlines()[0])"
       ]
     },
     {
@@ -1812,7 +1814,7 @@
         "        work=pathlib.Path(name)"
       ],
       "replacement": [
-        "    if args.evidence_dir:"
+        "    print('compiler target:',output(cc+['-dumpmachine']))"
       ]
     },
     {
@@ -1824,7 +1826,7 @@
         "        for lesson,(original,old,new,edited) in CASES.items():"
       ],
       "replacement": [
-        "        args.evidence_dir.mkdir(parents=True,exist_ok=False)"
+        "    print('host:',platform.system(),platform.release(),platform.machine())"
       ]
     },
     {
@@ -1836,7 +1838,7 @@
         "            source=(EXAMPLES/(lesson+'.c')).read_text()"
       ],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-') as name:"
+        "    print('flags:',shlex.join(FLAGS),'optimization levels:', ' '.join(levels), 'separate TUs, no LTO')"
       ]
     },
     {
@@ -1848,7 +1850,7 @@
         "            require(source.count(old)==1,lesson+' unique edit')"
       ],
       "replacement": [
-        "        work=pathlib.Path(name)"
+        "    if args.evidence_dir:"
       ]
     },
     {
@@ -1860,7 +1862,7 @@
         "            p,b=work/'example.c',work/'example'"
       ],
       "replacement": [
-        "        for lesson,(original,old,new,edited) in CASES.items():"
+        "        args.evidence_dir.mkdir(parents=True,exist_ok=False)"
       ]
     },
     {
@@ -1872,7 +1874,7 @@
         "            for level in levels:"
       ],
       "replacement": [
-        "            source=(EXAMPLES/(lesson+'.c')).read_text()"
+        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-') as name:"
       ]
     },
     {
@@ -1884,7 +1886,7 @@
         "                for label,code,expected in (('original',source,original),('edited',source.replace(old,new),edited)):"
       ],
       "replacement": [
-        "            require(source.count(old)==1,lesson+' unique edit')"
+        "        work=pathlib.Path(name)"
       ]
     },
     {
@@ -1896,7 +1898,7 @@
         "                    p.write_text(code)"
       ],
       "replacement": [
-        "            p,b=work/'example.c',work/'example'"
+        "        for lesson,(original,old,new,edited) in CASES.items():"
       ]
     },
     {
@@ -1908,7 +1910,7 @@
         "                    command(cc+FLAGS+[level,p,'-o',b])"
       ],
       "replacement": [
-        "            for level in levels:"
+        "            source=(EXAMPLES/(lesson+'.c')).read_text()"
       ]
     },
     {
@@ -1920,7 +1922,7 @@
         "                    require(output([b])==expected,lesson+' '+level+' '+label)"
       ],
       "replacement": [
-        "                for label,code,expected in (('original',source,original),('edited',source.replace(old,new),edited)):"
+        "            require(source.count(old)==1,lesson+' unique edit')"
       ]
     },
     {
@@ -1932,7 +1934,7 @@
         "                    if lesson=='perf-compiler-1':"
       ],
       "replacement": [
-        "                    p.write_text(code)"
+        "            p,b=work/'example.c',work/'example'"
       ]
     },
     {
@@ -1944,7 +1946,7 @@
         "                        listing=work/'listing.s'"
       ],
       "replacement": [
-        "                    command(cc+FLAGS+[level,p,'-o',b])"
+        "            for level in levels:"
       ]
     },
     {
@@ -1956,7 +1958,7 @@
         "                        command(cc+FLAGS+[level,'-S',p,'-o',listing])"
       ],
       "replacement": [
-        "                    require(output([b])==expected,lesson+' '+level+' '+label)"
+        "                for label,code,expected in (('original',source,original),('edited',source.replace(old,new),edited)):"
       ]
     },
     {
@@ -1968,7 +1970,7 @@
         "                        data=listing.read_bytes()"
       ],
       "replacement": [
-        "                    if lesson=='perf-compiler-1':"
+        "                    p.write_text(code)"
       ]
     },
     {
@@ -1980,7 +1982,7 @@
         "                        require(data and b'ordinary' in data and b'pairs' in data,'listing symbols missing')"
       ],
       "replacement": [
-        "                        listing=work/'listing.s'"
+        "                    command(cc+FLAGS+[level,p,'-o',b])"
       ]
     },
     {
@@ -1992,7 +1994,7 @@
         "                        print(lesson,level,label,'actual listing SHA256='+hashlib.sha256(data).hexdigest())"
       ],
       "replacement": [
-        "                        command(cc+FLAGS+[level,'-S',p,'-o',listing])"
+        "                    require(output([b])==expected,lesson+' '+level+' '+label)"
       ]
     },
     {
@@ -2004,7 +2006,7 @@
         "                        if args.evidence_dir:"
       ],
       "replacement": [
-        "                        data=listing.read_bytes()"
+        "                    if lesson=='perf-compiler-1':"
       ]
     },
     {
@@ -2016,7 +2018,7 @@
         "                            (args.evidence_dir/f'{lesson}-{level[1:]}-{label}.s').write_bytes(data)"
       ],
       "replacement": [
-        "                        require(data and b'ordinary' in data and b'pairs' in data,'listing symbols missing')"
+        "                        listing=work/'listing.s'"
       ]
     },
     {
@@ -2028,7 +2030,7 @@
         "            print('PASS independent original/edit '+('O2 guest count-only' if args.guest else 'O0/O2/O3')+':',lesson)"
       ],
       "replacement": [
-        "                        print(lesson,level,label,'actual listing SHA256='+hashlib.sha256(data).hexdigest())"
+        "                        command(cc+FLAGS+[level,'-S',p,'-o',listing])"
       ]
     },
     {
@@ -2040,7 +2042,7 @@
         "        require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')"
       ],
       "replacement": [
-        "                        if args.evidence_dir:"
+        "                        data=listing.read_bytes()"
       ]
     },
     {
@@ -2052,7 +2054,7 @@
         "        for level in levels:"
       ],
       "replacement": [
-        "                            (args.evidence_dir/f'{lesson}-{level[1:]}-{label}.s').write_bytes(data)"
+        "                        require(data and b'ordinary' in data and b'pairs' in data,'listing symbols missing')"
       ]
     },
     {
@@ -2064,7 +2066,7 @@
         "            b=build_driver(cc,level,work,HARNESS/'scan.c')"
       ],
       "replacement": [
-        "            print('PASS independent original/edit '+('O2 guest count-only' if args.guest else 'O0/O2/O3')+':',lesson)"
+        "                        print(lesson,level,label,'actual listing SHA256='+hashlib.sha256(data).hexdigest())"
       ]
     },
     {
@@ -2076,7 +2078,7 @@
         "            verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))"
       ],
       "replacement": [
-        "        require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')"
+        "                        if args.evidence_dir:"
       ]
     },
     {
@@ -2088,7 +2090,7 @@
         "            contract=output([build_contract(cc,level,work,HARNESS/'scan.c')])"
       ],
       "replacement": [
-        "        for level in levels:"
+        "                            (args.evidence_dir/f'{lesson}-{level[1:]}-{label}.s').write_bytes(data)"
       ]
     },
     {
@@ -2100,7 +2102,7 @@
         "            require(re.fullmatch(r'size_t bits=[0-9]+ sum-bound=(runtime|implicit)',contract),'contract target')"
       ],
       "replacement": [
-        "            b=build_driver(cc,level,work,HARNESS/'scan.c')"
+        "            print('PASS independent original/edit '+('O2 guest count-only' if args.guest else 'O0/O2/O3')+':',lesson)"
       ]
     },
     {
@@ -2112,7 +2114,7 @@
         "            require(output([build_contract(cc,level,work,HARNESS/'scan.c',True)])==contract,'traced contract')"
       ],
       "replacement": [
-        "            verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))"
+        "        require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')"
       ]
     },
     {
@@ -2124,7 +2126,7 @@
         "            for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):"
       ],
       "replacement": [
-        "            contract=output([build_contract(cc,level,work,HARNESS/'scan.c')])"
+        "        for level in levels:"
       ]
     },
     {
@@ -2136,7 +2138,7 @@
         "                verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)"
       ],
       "replacement": [
-        "            require(re.fullmatch(r'size_t bits=[0-9]+ sum-bound=(runtime|implicit)',contract),'contract target')"
+        "            b=build_driver(cc,level,work,HARNESS/'scan.c')"
       ]
     },
     {
@@ -2148,7 +2150,7 @@
         "            for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):"
       ],
       "replacement": [
-        "            require(output([build_contract(cc,level,work,HARNESS/'scan.c',True)])==contract,'traced contract')"
+        "            verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))"
       ]
     },
     {
@@ -2160,7 +2162,7 @@
         "                result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
       ],
       "replacement": [
-        "            for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):"
+        "            contract=output([build_contract(cc,level,work,HARNESS/'scan.c')])"
       ]
     },
     {
@@ -2172,7 +2174,7 @@
         "                require(result.returncode==2 and not result.stdout,'invalid extent accepted')"
       ],
       "replacement": [
-        "                verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)"
+        "            require(re.fullmatch(r'size_t bits=[0-9]+ sum-bound=(runtime|implicit)',contract),'contract target')"
       ]
     },
     {
@@ -2184,7 +2186,7 @@
         "        # All mutants are real changes of the shared kernel source."
       ],
       "replacement": [
-        "            for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):"
+        "            require(output([build_contract(cc,level,work,HARNESS/'scan.c',True)])==contract,'traced contract')"
       ]
     },
     {
@@ -2196,7 +2198,7 @@
         "        source=(HARNESS/'scan.c').read_text()"
       ],
       "replacement": [
-        "                result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
+        "            for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):"
       ]
     },
     {
@@ -2208,7 +2210,7 @@
         "        bad=work/'bad.c'"
       ],
       "replacement": [
-        "                require(result.returncode==2 and not result.stdout,'invalid extent accepted')"
+        "                verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)"
       ]
     },
     {
@@ -2220,7 +2222,7 @@
         "        print('PASS scan contract: invalid inputs preserve output and reject before logical visits;',contract)"
       ],
       "replacement": [
-        "        # All mutants are real changes of the shared kernel source."
+        "            for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):"
       ]
     },
     {
@@ -2232,7 +2234,7 @@
         "        if contract.endswith('runtime'):"
       ],
       "replacement": [
-        "        source=(HARNESS/'scan.c').read_text()"
+        "                result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
       ]
     },
     {
@@ -2244,7 +2246,7 @@
         "            # Callback exits before a load if the removed guard visits any index."
       ],
       "replacement": [
-        "        bad=work/'bad.c'"
+        "                require(result.returncode==2 and not result.stdout,'invalid extent accepted')"
       ]
     },
     {
@@ -2256,7 +2258,7 @@
         "            anchor='if (n > UINT64_MAX / UINT32_MAX) return false;'"
       ],
       "replacement": [
-        "        print('PASS scan contract: invalid inputs preserve output and reject before logical visits;',contract)"
+        "        # All mutants are real changes of the shared kernel source."
       ]
     },
     {
@@ -2268,7 +2270,7 @@
         "            require(source.count(anchor)==1,'sum bound mutation anchor')"
       ],
       "replacement": [
-        "        if contract.endswith('runtime'):"
+        "        source=(HARNESS/'scan.c').read_text()"
       ]
     },
     {
@@ -2280,7 +2282,7 @@
         "            bad.write_text(source.replace(anchor,'/* removed sum bound */'))"
       ],
       "replacement": [
-        "            # Callback exits before a load if the removed guard visits any index."
+        "        bad=work/'bad.c'"
       ]
     },
     {
@@ -2292,7 +2294,7 @@
         "            b=build_contract(cc,'-O2',work,bad,True)"
       ],
       "replacement": [
-        "            anchor='if (n > UINT64_MAX / UINT32_MAX) return false;'"
+        "        print('PASS scan contract: invalid inputs preserve output and reject before logical visits;',contract)"
       ]
     },
     {
@@ -2304,7 +2306,7 @@
         "            result=subprocess.run([str(b)],capture_output=True,text=True,timeout=10)"
       ],
       "replacement": [
-        "            require(source.count(anchor)==1,'sum bound mutation anchor')"
+        "        if contract.endswith('runtime'):"
       ]
     },
     {
@@ -2316,7 +2318,7 @@
         "            require(result.returncode==9,'sum bound omission not rejected before visiting')"
       ],
       "replacement": [
-        "            bad.write_text(source.replace(anchor,'/* removed sum bound */'))"
+        "            # Callback exits before a load if the removed guard visits any index."
       ]
     },
     {
@@ -2328,7 +2330,7 @@
         "            print('PASS sum-bound negative control: omitted guard reaches forbidden logical visit')"
       ],
       "replacement": [
-        "            b=build_contract(cc,'-O2',work,bad,True)"
+        "            anchor='if (n > UINT64_MAX / UINT32_MAX) return false;'"
       ]
     },
     {
@@ -2340,7 +2342,7 @@
         "        else:"
       ],
       "replacement": [
-        "            result=subprocess.run([str(b)],capture_output=True,text=True,timeout=10)"
+        "            require(source.count(anchor)==1,'sum bound mutation anchor')"
       ]
     },
     {
@@ -2352,7 +2354,7 @@
         "            print('sum-bound negative control not applicable: all representable counts fit')"
       ],
       "replacement": [
-        "            require(result.returncode==9,'sum bound omission not rejected before visiting')"
+        "            bad.write_text(source.replace(anchor,'/* removed sum bound */'))"
       ]
     },
     {
@@ -2364,7 +2366,7 @@
         "        mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)"
       ],
       "replacement": [
-        "            print('PASS sum-bound negative control: omitted guard reaches forbidden logical visit')"
+        "            b=build_contract(cc,'-O2',work,bad,True)"
       ]
     },
     {
@@ -2376,7 +2378,7 @@
         "        require(mutation!=source,'omission mutation anchor')"
       ],
       "replacement": [
-        "        else:"
+        "            result=subprocess.run([str(b)],capture_output=True,text=True,timeout=10)"
       ]
     },
     {
@@ -2388,7 +2390,7 @@
         "        bad.write_text(mutation)"
       ],
       "replacement": [
-        "            print('sum-bound negative control not applicable: all representable counts fit')"
+        "            require(result.returncode==9,'sum bound omission not rejected before visiting')"
       ]
     },
     {
@@ -2400,7 +2402,7 @@
         "        b=build_driver(cc,'-O2',work,bad)"
       ],
       "replacement": [
-        "        mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)"
+        "            print('PASS sum-bound negative control: omitted guard reaches forbidden logical visit')"
       ]
     },
     {
@@ -2412,7 +2414,7 @@
         "        result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)"
       ],
       "replacement": [
-        "        require(mutation!=source,'omission mutation anchor')"
+        "        else:"
       ]
     },
     {
@@ -2424,7 +2426,7 @@
         "        require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')"
       ],
       "replacement": [
-        "        bad.write_text(mutation)"
+        "            print('sum-bound negative control not applicable: all representable counts fit')"
       ]
     },
     {
@@ -2436,7 +2438,7 @@
         "        mutants=("
       ],
       "replacement": [
-        "        b=build_driver(cc,'-O2',work,bad)"
+        "        mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)"
       ]
     },
     {
@@ -2448,7 +2450,7 @@
         "            ('row-for-column', 'else if (order == COLUMN_ORDER) {\\n        for (size_t j = 0; j < cols; ++j)\\n            for (size_t i = 0; i < rows; ++i)',"
       ],
       "replacement": [
-        "        result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)"
+        "        require(mutation!=source,'omission mutation anchor')"
       ]
     },
     {
@@ -2460,7 +2462,7 @@
         "             'else if (order == COLUMN_ORDER) {\\n        for (size_t i = 0; i < rows; ++i)\\n            for (size_t j = 0; j < cols; ++j)'),"
       ],
       "replacement": [
-        "        require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')"
+        "        bad.write_text(mutation)"
       ]
     },
     {
@@ -2472,7 +2474,7 @@
         "            ('wrong tile order','for (size_t i = rb; i < re; ++i)\\n                    for (size_t j = cb; j < ce; ++j)',"
       ],
       "replacement": [
-        "        mutants=("
+        "        b=build_driver(cc,'-O2',work,bad)"
       ]
     },
     {
@@ -2484,7 +2486,7 @@
         "             'for (size_t j = cb; j < ce; ++j)\\n                    for (size_t i = rb; i < re; ++i)'),"
       ],
       "replacement": [
-        "            ('row-for-column', 'else if (order == COLUMN_ORDER) {\\n        for (size_t j = 0; j < cols; ++j)\\n            for (size_t i = 0; i < rows; ++i)',"
+        "        result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)"
       ]
     },
     {
@@ -2496,7 +2498,7 @@
         "            ('duplicate/omission','for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j);',"
       ],
       "replacement": [
-        "             'else if (order == COLUMN_ORDER) {\\n        for (size_t i = 0; i < rows; ++i)\\n            for (size_t j = 0; j < cols; ++j)'),"
+        "        require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')"
       ]
     },
     {
@@ -2508,7 +2510,7 @@
         "             'for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j==97?0:i*cols+j);'),"
       ],
       "replacement": [
-        "            ('wrong tile order','for (size_t i = rb; i < re; ++i)\\n                    for (size_t j = cb; j < ce; ++j)',"
+        "        mutants=("
       ]
     },
     {
@@ -2520,7 +2522,7 @@
         "        )"
       ],
       "replacement": [
-        "             'for (size_t j = cb; j < ce; ++j)\\n                    for (size_t i = rb; i < re; ++i)'),"
+        "            ('row-for-column', 'else if (order == COLUMN_ORDER) {\\n        for (size_t j = 0; j < cols; ++j)\\n            for (size_t i = 0; i < rows; ++i)',"
       ]
     },
     {
@@ -2532,7 +2534,7 @@
         "        for label,old,new in mutants:"
       ],
       "replacement": [
-        "            ('duplicate/omission','for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j);',"
+        "             'else if (order == COLUMN_ORDER) {\\n        for (size_t i = 0; i < rows; ++i)\\n            for (size_t j = 0; j < cols; ++j)'),"
       ]
     },
     {
@@ -2544,7 +2546,7 @@
         "            require(source.count(old)==1,label+' mutation anchor')"
       ],
       "replacement": [
-        "             'for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j==97?0:i*cols+j);'),"
+        "            ('wrong tile order','for (size_t i = rb; i < re; ++i)\\n                    for (size_t j = cb; j < ce; ++j)',"
       ]
     },
     {
@@ -2556,7 +2558,7 @@
         "            bad.write_text(source.replace(old,new))"
       ],
       "replacement": [
-        "        )"
+        "             'for (size_t j = cb; j < ce; ++j)\\n                    for (size_t i = rb; i < re; ++i)'),"
       ]
     },
     {
@@ -2568,7 +2570,7 @@
         "            # The old aggregate-only oracle accepts every mutant on 17x33."
       ],
       "replacement": [
-        "        for label,old,new in mutants:"
+        "            ('duplicate/omission','for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j);',"
       ]
     },
     {
@@ -2580,7 +2582,7 @@
         "            # Indices 0 and 97 contain the same value under the actual driver."
       ],
       "replacement": [
-        "            require(source.count(old)==1,label+' mutation anchor')"
+        "             'for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j==97?0:i*cols+j);'),"
       ]
     },
     {
@@ -2592,7 +2594,7 @@
         "            b=build_driver(cc,'-O2',work,bad)"
       ],
       "replacement": [
-        "            bad.write_text(source.replace(old,new))"
+        "        )"
       ]
     },
     {
@@ -2604,7 +2606,7 @@
         "            verify_report(output([b,17,33,5,3]),17,33,5,3,False)"
       ],
       "replacement": [
-        "            # The old aggregate-only oracle accepts every mutant on 17x33."
+        "        for label,old,new in mutants:"
       ]
     },
     {
@@ -2616,7 +2618,7 @@
         "            # Constant values give identical sum and count even with a duplicate."
       ],
       "replacement": [
-        "            # Indices 0 and 97 contain the same value under the actual driver."
+        "            require(source.count(old)==1,label+' mutation anchor')"
       ]
     },
     {
@@ -2628,7 +2630,7 @@
         "            # The C trace driver succeeds on aggregate checks before Python rejects."
       ],
       "replacement": [
-        "            b=build_driver(cc,'-O2',work,bad)"
+        "            bad.write_text(source.replace(old,new))"
       ]
     },
     {
@@ -2640,7 +2642,7 @@
         "            trace=output([build_trace(cc,'-O2',work,bad)])"
       ],
       "replacement": [
-        "            verify_report(output([b,17,33,5,3]),17,33,5,3,False)"
+        "            # The old aggregate-only oracle accepts every mutant on 17x33."
       ]
     },
     {
@@ -2652,7 +2654,7 @@
         "            try:"
       ],
       "replacement": [
-        "            # Constant values give identical sum and count even with a duplicate."
+        "            # Indices 0 and 97 contain the same value under the actual driver."
       ]
     },
     {
@@ -2664,7 +2666,7 @@
         "                verify_trace(trace)"
       ],
       "replacement": [
-        "            # The C trace driver succeeds on aggregate checks before Python rejects."
+        "            b=build_driver(cc,'-O2',work,bad)"
       ]
     },
     {
@@ -2676,7 +2678,7 @@
         "            except AssertionError as error:"
       ],
       "replacement": [
-        "            trace=output([build_trace(cc,'-O2',work,bad)])"
+        "            verify_report(output([b,17,33,5,3]),17,33,5,3,False)"
       ]
     },
     {
@@ -2688,7 +2690,7 @@
         "                require(str(error) in ('wrong logical coordinate order','trace not exact once-only coverage'),"
       ],
       "replacement": [
-        "            try:"
+        "            # Constant values give identical sum and count even with a duplicate."
       ]
     },
     {
@@ -2700,7 +2702,7 @@
         "                        label+' failed for a reason other than coordinates')"
       ],
       "replacement": [
-        "                verify_trace(trace)"
+        "            # The C trace driver succeeds on aggregate checks before Python rejects."
       ]
     },
     {
@@ -2712,7 +2714,7 @@
         "                print('PASS coordinate negative control:',label,'aggregate accepted, coordinates rejected')"
       ],
       "replacement": [
-        "            except AssertionError as error:"
+        "            trace=output([build_trace(cc,'-O2',work,bad)])"
       ]
     },
     {
@@ -2724,7 +2726,7 @@
         "            else:"
       ],
       "replacement": [
-        "                require(str(error) in ('wrong logical coordinate order','trace not exact once-only coverage'),"
+        "            try:"
       ]
     },
     {
@@ -2736,7 +2738,7 @@
         "                raise AssertionError(label+' accepted')"
       ],
       "replacement": [
-        "                        label+' failed for a reason other than coordinates')"
+        "                verify_trace(trace)"
       ]
     },
     {
@@ -2748,7 +2750,7 @@
         "        print('PASS shared kernel untimed logical coordinates and exact once-only coverage')"
       ],
       "replacement": [
-        "                print('PASS coordinate negative control:',label,'aggregate accepted, coordinates rejected')"
+        "            except AssertionError as error:"
       ]
     },
     {
@@ -2760,7 +2762,7 @@
         "        # Evidence parser must reject a faster wrong sample or partial record."
       ],
       "replacement": [
-        "            else:"
+        "                require(str(error) in ('wrong logical coordinate order','trace not exact once-only coverage'),"
       ]
     },
     {
@@ -2772,7 +2774,7 @@
         "        sample='clock=CLOCK_MONOTONIC resolution_ns=1\\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'"
       ],
       "replacement": [
-        "                raise AssertionError(label+' accepted')"
+        "                        label+' failed for a reason other than coordinates')"
       ]
     },
     {
@@ -2784,7 +2786,7 @@
         "        for bad_report in (sample, sample+'\\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):"
       ],
       "replacement": [
-        "        print('PASS shared kernel untimed logical coordinates and exact once-only coverage')"
+        "                print('PASS coordinate negative control:',label,'aggregate accepted, coordinates rejected')"
       ]
     },
     {
@@ -2796,7 +2798,7 @@
         "            try:"
       ],
       "replacement": [
-        "        # Evidence parser must reject a faster wrong sample or partial record."
+        "            else:"
       ]
     },
     {
@@ -2808,7 +2810,7 @@
         "                verify_report(bad_report,1,5,0,1,True)"
       ],
       "replacement": [
-        "        sample='clock=CLOCK_MONOTONIC resolution_ns=1\\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'"
+        "                raise AssertionError(label+' accepted')"
       ]
     },
     {
@@ -2820,7 +2822,7 @@
         "            except AssertionError:"
       ],
       "replacement": [
-        "        for bad_report in (sample, sample+'\\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):"
+        "        print('PASS shared kernel untimed logical coordinates and exact once-only coverage')"
       ]
     },
     {
@@ -2832,7 +2834,7 @@
         "                pass"
       ],
       "replacement": [
-        "            try:"
+        "        # Evidence parser must reject a faster wrong sample or partial record."
       ]
     },
     {
@@ -2844,7 +2846,7 @@
         "            else:"
       ],
       "replacement": [
-        "                verify_report(bad_report,1,5,0,1,True)"
+        "        sample='clock=CLOCK_MONOTONIC resolution_ns=1\\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'"
       ]
     },
     {
@@ -2856,7 +2858,7 @@
         "                raise AssertionError('invalid sample accepted')"
       ],
       "replacement": [
-        "            except AssertionError:"
+        "        for bad_report in (sample, sample+'\\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):"
       ]
     },
     {
@@ -2868,7 +2870,7 @@
         "        print('PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls')"
       ],
       "replacement": [
-        "                pass"
+        "            try:"
       ]
     },
     {
@@ -2880,7 +2882,7 @@
         "        if args.measure:"
       ],
       "replacement": [
-        "            else:"
+        "                verify_report(bad_report,1,5,0,1,True)"
       ]
     },
     {
@@ -2892,7 +2894,7 @@
         "            if platform.system() not in ('Linux','Darwin','FreeBSD'):"
       ],
       "replacement": [
-        "                raise AssertionError('invalid sample accepted')"
+        "            except AssertionError:"
       ]
     },
     {
@@ -2904,7 +2906,7 @@
         "                raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')"
       ],
       "replacement": [
-        "        print('PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls')"
+        "                pass"
       ]
     },
     {
@@ -2916,7 +2918,7 @@
         "            require(0<=args.rows<=2048 and 0<=args.cols<=2048 and args.rows*args.cols<=1000000 and 0<=args.seed<=96 and 1<=args.repetitions<=21,'invalid requested measurement')"
       ],
       "replacement": [
-        "        if args.measure:"
+        "            else:"
       ]
     },
     {
@@ -2928,7 +2930,7 @@
         "            b=build_driver(cc,'-O2',work,HARNESS/'scan.c',True)"
       ],
       "replacement": [
-        "            if platform.system() not in ('Linux','Darwin','FreeBSD'):"
+        "                raise AssertionError('invalid sample accepted')"
       ]
     },
     {
@@ -2940,7 +2942,7 @@
         "            print('Optional elapsed experiment (not a hardware counter): rows=',args.rows,'cols=',args.cols,'seed=',args.seed,'repetitions=',args.repetitions)"
       ],
       "replacement": [
-        "                raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')"
+        "        print('PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls')"
       ]
     },
     {
@@ -2952,7 +2954,7 @@
         "            print('clock adapter flags: -O2 -DPERF_POSIX_CLOCK; warmups excluded')"
       ],
       "replacement": [
-        "            require(0<=args.rows<=2048 and 0<=args.cols<=2048 and args.rows*args.cols<=1000000 and 0<=args.seed<=96 and 1<=args.repetitions<=21,'invalid requested measurement')"
+        "        if args.measure:"
       ]
     },
     {
@@ -2964,7 +2966,7 @@
         "            verify_report(output([b,args.rows,args.cols,args.seed,args.repetitions]),args.rows,args.cols,args.seed,args.repetitions,True)"
       ],
       "replacement": [
-        "            b=build_driver(cc,'-O2',work,HARNESS/'scan.c',True)"
+        "            if platform.system() not in ('Linux','Darwin','FreeBSD'):"
       ]
     },
     {
@@ -2976,7 +2978,7 @@
         "if __name__=='__main__':"
       ],
       "replacement": [
-        "            print('Optional elapsed experiment (not a hardware counter): rows=',args.rows,'cols=',args.cols,'seed=',args.seed,'repetitions=',args.repetitions)"
+        "                raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')"
       ]
     },
     {
@@ -2988,7 +2990,7 @@
         "    main()"
       ],
       "replacement": [
-        "            print('clock adapter flags: -O2 -DPERF_POSIX_CLOCK; warmups excluded')"
+        "            require(0<=args.rows<=2048 and 0<=args.cols<=2048 and args.rows*args.cols<=1000000 and 0<=args.seed<=96 and 1<=args.repetitions<=21,'invalid requested measurement')"
       ]
     },
     {
@@ -2998,7 +3000,7 @@
       "field": "line260",
       "original": [],
       "replacement": [
-        "            verify_report(output([b,args.rows,args.cols,args.seed,args.repetitions]),args.rows,args.cols,args.seed,args.repetitions,True)"
+        "            b=build_driver(cc,'-O2',work,HARNESS/'scan.c',True)"
       ]
     },
     {
@@ -3008,7 +3010,7 @@
       "field": "line261",
       "original": [],
       "replacement": [
-        "if __name__=='__main__':"
+        "            print('Optional elapsed experiment (not a hardware counter): rows=',args.rows,'cols=',args.cols,'seed=',args.seed,'repetitions=',args.repetitions)"
       ]
     },
     {
@@ -3016,6 +3018,36 @@
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
       "field": "line262",
+      "original": [],
+      "replacement": [
+        "            print('clock adapter flags: -O2 -DPERF_POSIX_CLOCK; warmups excluded')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line263",
+      "original": [],
+      "replacement": [
+        "            verify_report(output([b,args.rows,args.cols,args.seed,args.repetitions]),args.rows,args.cols,args.seed,args.repetitions,True)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line264",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line265",
       "original": [],
       "replacement": [
         "    main()"
@@ -3037,12 +3069,72 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
+      "field": "line54",
+      "original": [
+        "    require(len(lines) == 1 + 3 * reps, 'missing or extra samples')"
+      ],
+      "replacement": [
+        "    require(len(lines) == 1 + (banks is not None) + 3 * reps, 'missing or extra samples')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line61",
+      "original": [
+        "    for trial in range(reps):"
+      ],
+      "replacement": [
+        "    if banks is not None:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line62",
+      "original": [
+        "        positions = ('row','column','tile')"
+      ],
+      "replacement": [
+        "        require(lines[index]==f'allocation_bytes={rows*cols*4*banks} bank_count={banks} rows={rows} cols={cols} seed={seed} repetitions={reps}','wrong sweep allocation metadata')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line63",
+      "original": [
+        "        orders = positions[trial%3:] + positions[:trial%3]"
+      ],
+      "replacement": [
+        "        index+=1"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line64",
+      "original": [
+        "        for order in orders:"
+      ],
+      "replacement": [
+        "    for trial in range(reps):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
       "field": "line65",
       "original": [
         "            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'"
       ],
       "replacement": [
-        "            bank=trial%banks if banks is not None else 0"
+        "        positions = ('row','column','tile')"
       ]
     },
     {
@@ -3054,7 +3146,7 @@
         "            line = lines[index]"
       ],
       "replacement": [
-        "            checksum=expected_sum(rows*cols,(seed+bank)%97)"
+        "        orders = positions[trial%3:] + positions[:trial%3]"
       ]
     },
     {
@@ -3066,7 +3158,7 @@
         "            index += 1"
       ],
       "replacement": [
-        "            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={checksum}'"
+        "        for order in orders:"
       ]
     },
     {
@@ -3078,7 +3170,7 @@
         "            if measured:"
       ],
       "replacement": [
-        "            if banks is not None:prefix+=f' bank={bank}'"
+        "            bank=trial%banks if banks is not None else 0"
       ]
     },
     {
@@ -3090,7 +3182,7 @@
         "                match = re.fullmatch(re.escape(prefix) + r' elapsed_ns=([0-9]+)', line)"
       ],
       "replacement": [
-        "            line = lines[index]"
+        "            checksum=expected_sum(rows*cols,(seed+bank)%97)"
       ]
     },
     {
@@ -3102,7 +3194,7 @@
         "                require(match, 'wrong result, order, or duration: '+line)"
       ],
       "replacement": [
-        "            index += 1"
+        "            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={checksum}'"
       ]
     },
     {
@@ -3114,7 +3206,7 @@
         "                samples[order].append(int(match[1]))"
       ],
       "replacement": [
-        "            if measured:"
+        "            if banks is not None:prefix+=f' bank={bank}'"
       ]
     },
     {
@@ -3126,7 +3218,7 @@
         "            else:"
       ],
       "replacement": [
-        "                match = re.fullmatch(re.escape(prefix) + r' elapsed_ns=([0-9]+)', line)"
+        "            line = lines[index]"
       ]
     },
     {
@@ -3138,7 +3230,7 @@
         "                require(line == prefix, 'wrong result or order: '+line)"
       ],
       "replacement": [
-        "                require(match, 'wrong result, order, or duration: '+line)"
+        "            index += 1"
       ]
     },
     {
@@ -3150,7 +3242,7 @@
         "    if measured:"
       ],
       "replacement": [
-        "                samples[order].append(int(match[1]))"
+        "            if measured:"
       ]
     },
     {
@@ -3162,7 +3254,7 @@
         "        print(lines[0])"
       ],
       "replacement": [
-        "            else:"
+        "                match = re.fullmatch(re.escape(prefix) + r' elapsed_ns=([0-9]+)', line)"
       ]
     },
     {
@@ -3174,7 +3266,7 @@
         "        for order, values in samples.items():"
       ],
       "replacement": [
-        "                require(line == prefix, 'wrong result or order: '+line)"
+        "                require(match, 'wrong result, order, or duration: '+line)"
       ]
     },
     {
@@ -3186,7 +3278,7 @@
         "            med = sorted(values)[len(values)//2] if len(values)%2 else statistics.median(values)"
       ],
       "replacement": [
-        "    if measured:"
+        "                samples[order].append(int(match[1]))"
       ]
     },
     {
@@ -3198,7 +3290,7 @@
         "            print(f'{order}: samples_ns={values} median_ns={med} range_ns={max(values)-min(values)}')"
       ],
       "replacement": [
-        "        print(lines[0])"
+        "            else:"
       ]
     },
     {
@@ -3210,7 +3302,7 @@
         "            if min(values)==0:"
       ],
       "replacement": [
-        "        for order, values in samples.items():"
+        "                require(line == prefix, 'wrong result or order: '+line)"
       ]
     },
     {
@@ -3222,7 +3314,7 @@
         "                print('Zero interval: a positive duration was not resolved; no rate inferred.')"
       ],
       "replacement": [
-        "            med = sorted(values)[len(values)//2] if len(values)%2 else statistics.median(values)"
+        "    if measured:"
       ]
     },
     {
@@ -3234,7 +3326,7 @@
         "    return samples"
       ],
       "replacement": [
-        "            print(f'{order}: samples_ns={values} median_ns={med} range_ns={max(values)-min(values)}')"
+        "        print(lines[0])"
       ]
     },
     {
@@ -3244,7 +3336,7 @@
       "field": "line82",
       "original": [],
       "replacement": [
-        "            if min(values)==0:"
+        "        for order, values in samples.items():"
       ]
     },
     {
@@ -3256,7 +3348,7 @@
         "def build_driver(cc, level, work, kernel, measured=False):"
       ],
       "replacement": [
-        "                print('Zero interval: a positive duration was not resolved; no rate inferred.')"
+        "            med = sorted(values)[len(values)//2] if len(values)%2 else statistics.median(values)"
       ]
     },
     {
@@ -3268,7 +3360,7 @@
         "    obj, binary = work/'scan.o', work/'scan'"
       ],
       "replacement": [
-        "    return samples"
+        "            print(f'{order}: samples_ns={values} median_ns={med} range_ns={max(values)-min(values)}')"
       ]
     },
     {
@@ -3279,7 +3371,9 @@
       "original": [
         "    command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])"
       ],
-      "replacement": []
+      "replacement": [
+        "            if min(values)==0:"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -3290,7 +3384,7 @@
         "    command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+"
       ],
       "replacement": [
-        "def build_driver(cc, level, work, kernel, measured=False):"
+        "                print('Zero interval: a positive duration was not resolved; no rate inferred.')"
       ]
     },
     {
@@ -3302,7 +3396,7 @@
         "            [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])"
       ],
       "replacement": [
-        "    obj, binary = work/'scan.o', work/'scan'"
+        "    return samples"
       ]
     },
     {
@@ -3313,9 +3407,7 @@
       "original": [
         "    return binary"
       ],
-      "replacement": [
-        "    command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -3324,7 +3416,7 @@
       "field": "line89",
       "original": [],
       "replacement": [
-        "    command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+"
+        "def build_driver(cc, level, work, kernel, measured=False):"
       ]
     },
     {
@@ -3336,7 +3428,7 @@
         "# Literal partial-tile fixture, independent from the C loop implementation."
       ],
       "replacement": [
-        "            [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])"
+        "    obj, binary = work/'scan.o', work/'scan'"
       ]
     },
     {
@@ -3348,7 +3440,7 @@
         "SMALL_ORDERS = ("
       ],
       "replacement": [
-        "    return binary"
+        "    command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])"
       ]
     },
     {
@@ -3359,7 +3451,9 @@
       "original": [
         "    [0,1,2,3,4,5,6,7,8,9,10,11],"
       ],
-      "replacement": []
+      "replacement": [
+        "    command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+"
+      ]
     },
     {
       "chapter": "perf-compiler",
@@ -3370,7 +3464,7 @@
         "    [0,4,8,1,5,9,2,6,10,3,7,11],"
       ],
       "replacement": [
-        "# Literal partial-tile fixture, independent from the C loop implementation."
+        "            [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])"
       ]
     },
     {
@@ -3382,7 +3476,7 @@
         "    [0,1,2,4,5,6,3,7,8,9,10,11],"
       ],
       "replacement": [
-        "SMALL_ORDERS = ("
+        "    return binary"
       ]
     },
     {
@@ -3393,9 +3487,7 @@
       "original": [
         ")"
       ],
-      "replacement": [
-        "    [0,1,2,3,4,5,6,7,8,9,10,11],"
-      ]
+      "replacement": []
     },
     {
       "chapter": "perf-compiler",
@@ -3406,7 +3498,7 @@
         "TRACE_FIXTURES = ((3,4,2,3),(17,33,16,32),(0,4,2,3))"
       ],
       "replacement": [
-        "    [0,4,8,1,5,9,2,6,10,3,7,11],"
+        "# Literal partial-tile fixture, independent from the C loop implementation."
       ]
     },
     {
@@ -3416,7 +3508,7 @@
       "field": "line97",
       "original": [],
       "replacement": [
-        "    [0,1,2,4,5,6,3,7,8,9,10,11],"
+        "SMALL_ORDERS = ("
       ]
     },
     {
@@ -3428,7 +3520,7 @@
         "def expected_coordinates(rows, cols, tr, tc):"
       ],
       "replacement": [
-        ")"
+        "    [0,1,2,3,4,5,6,7,8,9,10,11],"
       ]
     },
     {
@@ -3440,7 +3532,7 @@
         "    if (rows,cols,tr,tc)==TRACE_FIXTURES[0]:"
       ],
       "replacement": [
-        "TRACE_FIXTURES = ((3,4,2,3),(17,33,16,32),(0,4,2,3))"
+        "    [0,4,8,1,5,9,2,6,10,3,7,11],"
       ]
     },
     {
@@ -4330,7 +4422,7 @@
       "field": "line184",
       "original": [],
       "replacement": [
-        "            # Retain bank identity and all checked sample rows."
+        "            if banks==2:"
       ]
     },
     {
@@ -4340,7 +4432,7 @@
       "field": "line185",
       "original": [],
       "replacement": [
-        "            print(report)"
+        "                bad=report.replace(f'allocation_bytes={n*4*banks} ',f'allocation_bytes={n*4} ',1)"
       ]
     },
     {
@@ -4350,7 +4442,7 @@
       "field": "line186",
       "original": [],
       "replacement": [
-        "            if measure:"
+        "                require(bad!=report,'allocation mutation anchor')"
       ]
     },
     {
@@ -4360,7 +4452,7 @@
       "field": "line187",
       "original": [],
       "replacement": [
-        "                for order,values in samples.items():"
+        "                try:verify_report(bad,side,side,5,reps,measure,banks=banks)"
       ]
     },
     {
@@ -4370,7 +4462,7 @@
       "field": "line188",
       "original": [],
       "replacement": [
-        "                    print(order,'useful requested B/s:',"
+        "                except AssertionError as error:require(str(error)=='wrong sweep allocation metadata','wrong metadata rejection')"
       ]
     },
     {
@@ -4380,7 +4472,7 @@
       "field": "line189",
       "original": [],
       "replacement": [
-        "                          [round(rate(n*4,t),2) if t else 'unavailable' for t in values])"
+        "                else:raise AssertionError('incorrect two-bank allocation accepted')"
       ]
     },
     {
@@ -4400,7 +4492,7 @@
       "field": "line190",
       "original": [],
       "replacement": [
-        "    for invalid in ((32,32,5,0,1),(32,32,5,3,0),(32,32,5,3,4),(4096,4096,5,3,2)):"
+        "            # Retain bank identity and all checked sample rows."
       ]
     },
     {
@@ -4410,7 +4502,7 @@
       "field": "line191",
       "original": [],
       "replacement": [
-        "        result=subprocess.run([str(binary),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
+        "            print(report)"
       ]
     },
     {
@@ -4420,7 +4512,7 @@
       "field": "line192",
       "original": [],
       "replacement": [
-        "        require(result.returncode==2 and not result.stdout,'invalid sweep admission accepted')"
+        "            if measure:"
       ]
     },
     {
@@ -4430,7 +4522,7 @@
       "field": "line193",
       "original": [],
       "replacement": [
-        "    source=(HARNESS/'driver.c').read_text()"
+        "                for order,values in samples.items():"
       ]
     },
     {
@@ -4440,7 +4532,7 @@
       "field": "line194",
       "original": [],
       "replacement": [
-        "    anchor='const uint32_t *values=n?a+bank*n:NULL;'"
+        "                    print(order,'useful requested B/s:',"
       ]
     },
     {
@@ -4450,7 +4542,7 @@
       "field": "line195",
       "original": [],
       "replacement": [
-        "    require(source.count(anchor)==2,'bank mutation anchor')"
+        "                          [round(rate(n*4,t),2) if t else 'unavailable' for t in values])"
       ]
     },
     {
@@ -4460,7 +4552,7 @@
       "field": "line196",
       "original": [],
       "replacement": [
-        "    mutant=work/'wrong_bank.c'"
+        "    for invalid in ((32,32,5,0,1),(32,32,5,3,0),(32,32,5,3,4),(4096,4096,5,3,2)):"
       ]
     },
     {
@@ -4470,7 +4562,7 @@
       "field": "line197",
       "original": [],
       "replacement": [
-        "    before,after=source.rsplit(anchor,1)"
+        "        result=subprocess.run([str(binary),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
       ]
     },
     {
@@ -4480,7 +4572,7 @@
       "field": "line198",
       "original": [],
       "replacement": [
-        "    mutant.write_text(before+'const uint32_t *values=a;'+after)"
+        "        require(result.returncode==2 and not result.stdout,'invalid sweep admission accepted')"
       ]
     },
     {
@@ -4490,7 +4582,7 @@
       "field": "line199",
       "original": [],
       "replacement": [
-        "    bad=work/'wrong_bank'"
+        "    source=(HARNESS/'driver.c').read_text()"
       ]
     },
     {
@@ -4520,7 +4612,7 @@
       "field": "line200",
       "original": [],
       "replacement": [
-        "    command(cc+FLAGS+['-O2','-DPERF_SWEEP','-I',HARNESS,mutant,work/'scan.o','-o',bad])"
+        "    anchor='const uint32_t *values=n?a+bank*n:NULL;'"
       ]
     },
     {
@@ -4530,7 +4622,7 @@
       "field": "line201",
       "original": [],
       "replacement": [
-        "    result=subprocess.run([str(bad),'32','32','5','2','2'],capture_output=True,text=True,timeout=10)"
+        "    require(source.count(anchor)==2,'bank mutation anchor')"
       ]
     },
     {
@@ -4540,7 +4632,7 @@
       "field": "line202",
       "original": [],
       "replacement": [
-        "    require(result.returncode==1 and 'result mismatch' in result.stderr,'wrong-bank negative control not rejected')"
+        "    mutant=work/'wrong_bank.c'"
       ]
     },
     {
@@ -4550,7 +4642,7 @@
       "field": "line203",
       "original": [],
       "replacement": [
-        "    print('PASS wrong bank negative control; different seeded bank result rejected')"
+        "    before,after=source.rsplit(anchor,1)"
       ]
     },
     {
@@ -4560,7 +4652,7 @@
       "field": "line204",
       "original": [],
       "replacement": [
-        "    for file in ('scan.c','driver.c'):"
+        "    mutant.write_text(before+'const uint32_t *values=a;'+after)"
       ]
     },
     {
@@ -4570,7 +4662,7 @@
       "field": "line205",
       "original": [],
       "replacement": [
-        "        print(file,'source SHA256:',hashlib.sha256((HARNESS/file).read_bytes()).hexdigest())"
+        "    bad=work/'wrong_bank'"
       ]
     },
     {
@@ -4580,7 +4672,7 @@
       "field": "line206",
       "original": [],
       "replacement": [
-        "    print('Sweep flags: -O2 -DPERF_SWEEP' + (' -DPERF_POSIX_CLOCK' if measure else '') + '; separate TUs, no LTO')"
+        "    command(cc+FLAGS+['-O2','-DPERF_SWEEP','-I',HARNESS,mutant,work/'scan.o','-o',bad])"
       ]
     },
     {
@@ -4590,7 +4682,17 @@
       "field": "line207",
       "original": [],
       "replacement": [
-        "    print('Allocation footprint is not confirmed cache residency; useful requested bytes are not physical traffic.')"
+        "    result=subprocess.run([str(bad),'32','32','5','2','2'],capture_output=True,text=True,timeout=10)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line208",
+      "original": [],
+      "replacement": [
+        "    require(result.returncode==1 and 'result mismatch' in result.stderr,'wrong-bank negative control not rejected')"
       ]
     },
     {
@@ -4600,7 +4702,7 @@
       "field": "line209",
       "original": [],
       "replacement": [
-        "def main():"
+        "    print('PASS wrong bank negative control; different seeded bank result rejected')"
       ]
     },
     {
@@ -4620,7 +4722,7 @@
       "field": "line210",
       "original": [],
       "replacement": [
-        "    parser=argparse.ArgumentParser(description=__doc__)"
+        "    for file in ('scan.c','driver.c'):"
       ]
     },
     {
@@ -4630,7 +4732,7 @@
       "field": "line211",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--compiler',default='gcc')"
+        "        print(file,'source SHA256:',hashlib.sha256((HARNESS/file).read_bytes()).hexdigest())"
       ]
     },
     {
@@ -4640,7 +4742,7 @@
       "field": "line212",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--lto',action='store_true')"
+        "    print('Sweep flags: -O2 -DPERF_SWEEP' + (' -DPERF_POSIX_CLOCK' if measure else '') + '; separate TUs, no LTO')"
       ]
     },
     {
@@ -4650,17 +4752,7 @@
       "field": "line213",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--guest',action='store_true',help='Count-only Browser Linux; no elapsed or profiling evidence.')"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance_depth.py",
-      "field": "line214",
-      "original": [],
-      "replacement": [
-        "    parser.add_argument('--sweep',action='store_true')"
+        "    print('Allocation footprint is not confirmed cache residency; useful requested bytes are not physical traffic.')"
       ]
     },
     {
@@ -4670,7 +4762,7 @@
       "field": "line215",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--measure',action='store_true')"
+        "def main():"
       ]
     },
     {
@@ -4680,7 +4772,7 @@
       "field": "line216",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--profile',action='store_true')"
+        "    parser=argparse.ArgumentParser(description=__doc__)"
       ]
     },
     {
@@ -4690,7 +4782,7 @@
       "field": "line217",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--repetitions',type=int,default=6)"
+        "    parser.add_argument('--compiler',default='gcc')"
       ]
     },
     {
@@ -4700,7 +4792,7 @@
       "field": "line218",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--max-mib',type=int,choices=(1,4,16,64),default=4)"
+        "    parser.add_argument('--lto',action='store_true')"
       ]
     },
     {
@@ -4710,7 +4802,7 @@
       "field": "line219",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--evidence-dir',type=pathlib.Path)"
+        "    parser.add_argument('--guest',action='store_true',help='Count-only Browser Linux; no elapsed or profiling evidence.')"
       ]
     },
     {
@@ -4730,7 +4822,7 @@
       "field": "line220",
       "original": [],
       "replacement": [
-        "    args=parser.parse_args()"
+        "    parser.add_argument('--sweep',action='store_true')"
       ]
     },
     {
@@ -4740,7 +4832,7 @@
       "field": "line221",
       "original": [],
       "replacement": [
-        "    require(1<=args.repetitions<=21,'invalid repetitions')"
+        "    parser.add_argument('--measure',action='store_true')"
       ]
     },
     {
@@ -4750,7 +4842,7 @@
       "field": "line222",
       "original": [],
       "replacement": [
-        "    require(not args.guest or not(args.measure or args.profile),'native observations unavailable in guest')"
+        "    parser.add_argument('--profile',action='store_true')"
       ]
     },
     {
@@ -4760,7 +4852,7 @@
       "field": "line223",
       "original": [],
       "replacement": [
-        "    require(not args.measure or args.sweep,'--measure needs --sweep')"
+        "    parser.add_argument('--repetitions',type=int,default=6)"
       ]
     },
     {
@@ -4770,7 +4862,7 @@
       "field": "line224",
       "original": [],
       "replacement": [
-        "    cc=shlex.split(args.compiler)"
+        "    parser.add_argument('--max-mib',type=int,choices=(1,4,16,64),default=4)"
       ]
     },
     {
@@ -4780,7 +4872,7 @@
       "field": "line225",
       "original": [],
       "replacement": [
-        "    print('compiler:',output(cc+['--version']).splitlines()[0],"
+        "    parser.add_argument('--evidence-dir',type=pathlib.Path)"
       ]
     },
     {
@@ -4790,7 +4882,7 @@
       "field": "line226",
       "original": [],
       "replacement": [
-        "          'target:',output(cc+['-dumpmachine']))"
+        "    args=parser.parse_args()"
       ]
     },
     {
@@ -4800,7 +4892,7 @@
       "field": "line227",
       "original": [],
       "replacement": [
-        "    print('host:',platform.system(),platform.release(),platform.machine(),"
+        "    require(1<=args.repetitions<=21,'invalid repetitions')"
       ]
     },
     {
@@ -4810,7 +4902,7 @@
       "field": "line228",
       "original": [],
       "replacement": [
-        "          'flags:',shlex.join(FLAGS),'-O2')"
+        "    require(not args.guest or not(args.measure or args.profile),'native observations unavailable in guest')"
       ]
     },
     {
@@ -4820,7 +4912,7 @@
       "field": "line229",
       "original": [],
       "replacement": [
-        "    if shutil.which('lscpu'):"
+        "    require(not args.measure or args.sweep,'--measure needs --sweep')"
       ]
     },
     {
@@ -4840,7 +4932,7 @@
       "field": "line230",
       "original": [],
       "replacement": [
-        "        try:"
+        "    cc=shlex.split(args.compiler)"
       ]
     },
     {
@@ -4850,7 +4942,7 @@
       "field": "line231",
       "original": [],
       "replacement": [
-        "            print('\\n'.join(l for l in output(['lscpu']).splitlines() if any(label in l for label in ('Hypervisor','Virtualization type','Model name','L1d cache','L2 cache','L3 cache','CPU(s):'))))"
+        "    print('compiler:',output(cc+['--version']).splitlines()[0],"
       ]
     },
     {
@@ -4860,7 +4952,7 @@
       "field": "line232",
       "original": [],
       "replacement": [
-        "        except subprocess.SubprocessError:"
+        "          'target:',output(cc+['-dumpmachine']))"
       ]
     },
     {
@@ -4870,7 +4962,7 @@
       "field": "line233",
       "original": [],
       "replacement": [
-        "            print('Host virtualization/topology report unavailable')"
+        "    print('host:',platform.system(),platform.release(),platform.machine(),"
       ]
     },
     {
@@ -4880,7 +4972,7 @@
       "field": "line234",
       "original": [],
       "replacement": [
-        "    else:print('Host topology/virtualization report unavailable')"
+        "          'flags:',shlex.join(FLAGS),'-O2')"
       ]
     },
     {
@@ -4890,7 +4982,7 @@
       "field": "line235",
       "original": [],
       "replacement": [
-        "    if args.evidence_dir:args.evidence_dir.mkdir(parents=True,exist_ok=False)"
+        "    if shutil.which('lscpu'):"
       ]
     },
     {
@@ -4900,7 +4992,7 @@
       "field": "line236",
       "original": [],
       "replacement": [
-        "    require(tree(STACKS)==EXPECTED_TREE,'independent 7-sample fixture')"
+        "        try:"
       ]
     },
     {
@@ -4910,7 +5002,7 @@
       "field": "line237",
       "original": [],
       "replacement": [
-        "    require(flame_spans(STACKS)=={"
+        "            print('\\n'.join(l for l in output(['lscpu']).splitlines() if any(label in l for label in ('Hypervisor','Virtualization type','Model name','L1d cache','L2 cache','L3 cache','CPU(s):'))))"
       ]
     },
     {
@@ -4920,7 +5012,7 @@
       "field": "line238",
       "original": [],
       "replacement": [
-        "        ('root',):(0,7),('root','execute'):(0,4),('root','execute','emit'):(0,1),"
+        "        except subprocess.SubprocessError:"
       ]
     },
     {
@@ -4930,7 +5022,7 @@
       "field": "line239",
       "original": [],
       "replacement": [
-        "        ('root','execute','scan'):(1,3),('root','plan'):(4,2),('root','plan','scan'):(4,2)"
+        "            print('Host virtualization/topology report unavailable')"
       ]
     },
     {
@@ -4950,7 +5042,7 @@
       "field": "line240",
       "original": [],
       "replacement": [
-        "    },'independent flame sample geometry')"
+        "    else:print('Host topology/virtualization report unavailable')"
       ]
     },
     {
@@ -4960,7 +5052,7 @@
       "field": "line241",
       "original": [],
       "replacement": [
-        "    require(tree(STACKS[:-1])!=EXPECTED_TREE,'missing sample accepted')"
+        "    if args.evidence_dir:args.evidence_dir.mkdir(parents=True,exist_ok=False)"
       ]
     },
     {
@@ -4970,7 +5062,7 @@
       "field": "line242",
       "original": [],
       "replacement": [
-        "    require(tree(tuple((s[0],s[-1]) for s in STACKS))!=EXPECTED_TREE,'merged parents accepted')"
+        "    require(tree(STACKS)==EXPECTED_TREE,'independent 7-sample fixture')"
       ]
     },
     {
@@ -4980,7 +5072,7 @@
       "field": "line243",
       "original": [],
       "replacement": [
-        "    edited=tree(STACKS+(('root','execute','emit'),))"
+        "    require(flame_spans(STACKS)=={"
       ]
     },
     {
@@ -4990,7 +5082,7 @@
       "field": "line244",
       "original": [],
       "replacement": [
-        "    require(edited=={**EXPECTED_TREE,('root',):(8,1),('root','execute'):(5,0),"
+        "        ('root',):(0,7),('root','execute'):(0,4),('root','execute','emit'):(0,1),"
       ]
     },
     {
@@ -5000,7 +5092,7 @@
       "field": "line245",
       "original": [],
       "replacement": [
-        "                      ('root','execute','emit'):(2,2)},'edited stack fixture')"
+        "        ('root','execute','scan'):(1,3),('root','plan'):(4,2),('root','plan','scan'):(4,2)"
       ]
     },
     {
@@ -5010,7 +5102,7 @@
       "field": "line246",
       "original": [],
       "replacement": [
-        "    require(modeled_future(16,4)==list(range(4,16)) and modeled_future(4,4)==[] and"
+        "    },'independent flame sample geometry')"
       ]
     },
     {
@@ -5020,7 +5112,7 @@
       "field": "line247",
       "original": [],
       "replacement": [
-        "            modeled_future(0,4)==[],'bounded prefetch model')"
+        "    require(tree(STACKS[:-1])!=EXPECTED_TREE,'missing sample accepted')"
       ]
     },
     {
@@ -5030,7 +5122,7 @@
       "field": "line248",
       "original": [],
       "replacement": [
-        "    require(rate(64,8)==8e9 and rate(64,0) is None,'positive denominator')"
+        "    require(tree(tuple((s[0],s[-1]) for s in STACKS))!=EXPECTED_TREE,'merged parents accepted')"
       ]
     },
     {
@@ -5040,7 +5132,7 @@
       "field": "line249",
       "original": [],
       "replacement": [
-        "    raw='work 42 0.01: cpu-clock:\\n  ab leaf+0x4 (app)\\n  cd root (app)\\n\\n'"
+        "    edited=tree(STACKS+(('root','execute','emit'),))"
       ]
     },
     {
@@ -5060,7 +5152,7 @@
       "field": "line250",
       "original": [],
       "replacement": [
-        "    require(parse_perf_stacks(raw)==[('root (app)','leaf (app)')],'stack orientation')"
+        "    require(edited=={**EXPECTED_TREE,('root',):(8,1),('root','execute'):(5,0),"
       ]
     },
     {
@@ -5070,7 +5162,7 @@
       "field": "line251",
       "original": [],
       "replacement": [
-        "    other=raw.replace('leaf+0x4','leaf+0x8')"
+        "                      ('root','execute','emit'):(2,2)},'edited stack fixture')"
       ]
     },
     {
@@ -5080,7 +5172,7 @@
       "field": "line252",
       "original": [],
       "replacement": [
-        "    require(tree(parse_perf_stacks(raw+other))[('root (app)','leaf (app)')]==(2,2),'same function offsets split')"
+        "    require(modeled_future(16,4)==list(range(4,16)) and modeled_future(4,4)==[] and"
       ]
     },
     {
@@ -5090,7 +5182,7 @@
       "field": "line253",
       "original": [],
       "replacement": [
-        "    unknown=raw.replace('leaf+0x4','[unknown]')"
+        "            modeled_future(0,4)==[],'bounded prefetch model')"
       ]
     },
     {
@@ -5100,7 +5192,7 @@
       "field": "line254",
       "original": [],
       "replacement": [
-        "    require(parse_perf_stacks(unknown+'\\n'+unknown.replace('ab [','ef ['))=="
+        "    require(rate(64,8)==8e9 and rate(64,0) is None,'positive denominator')"
       ]
     },
     {
@@ -5110,7 +5202,7 @@
       "field": "line255",
       "original": [],
       "replacement": [
-        "            [('root (app)','[unknown] @ab (app)'),('root (app)','[unknown] @ef (app)')],'unknown addresses merged')"
+        "    raw='work 42 0.01: cpu-clock:\\n  ab leaf+0x4 (app)\\n  cd root (app)\\n\\n'"
       ]
     },
     {
@@ -5120,7 +5212,7 @@
       "field": "line256",
       "original": [],
       "replacement": [
-        "    require(parse_perf_stacks(raw+'lost records') is None,'partial profile accepted')"
+        "    require(parse_perf_stacks(raw)==[('root (app)','leaf (app)')],'stack orientation')"
       ]
     },
     {
@@ -5130,7 +5222,7 @@
       "field": "line257",
       "original": [],
       "replacement": [
-        "    print('PASS edited eight-stack, bounded look-ahead, positive denominator and strict raw-stack parser fixtures')"
+        "    other=raw.replace('leaf+0x4','leaf+0x8')"
       ]
     },
     {
@@ -5140,7 +5232,7 @@
       "field": "line258",
       "original": [],
       "replacement": [
-        "    print('Synthetic sample fixture (not profiler data):')"
+        "    require(tree(parse_perf_stacks(raw+other))[('root (app)','leaf (app)')]==(2,2),'same function offsets split')"
       ]
     },
     {
@@ -5150,7 +5242,7 @@
       "field": "line259",
       "original": [],
       "replacement": [
-        "    render(STACKS)"
+        "    unknown=raw.replace('leaf+0x4','[unknown]')"
       ]
     },
     {
@@ -5170,7 +5262,7 @@
       "field": "line260",
       "original": [],
       "replacement": [
-        "    if args.evidence_dir:"
+        "    require(parse_perf_stacks(unknown+'\\n'+unknown.replace('ab [','ef ['))=="
       ]
     },
     {
@@ -5180,7 +5272,7 @@
       "field": "line261",
       "original": [],
       "replacement": [
-        "        write_flame_svg(STACKS,args.evidence_dir/'synthetic-flame.svg','Synthetic seven stack samples; no profiler measurement')"
+        "            [('root (app)','[unknown] @ab (app)'),('root (app)','[unknown] @ef (app)')],'unknown addresses merged')"
       ]
     },
     {
@@ -5190,7 +5282,7 @@
       "field": "line262",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-depth-') as d:"
+        "    require(parse_perf_stacks(raw+'lost records') is None,'partial profile accepted')"
       ]
     },
     {
@@ -5200,7 +5292,7 @@
       "field": "line263",
       "original": [],
       "replacement": [
-        "        work=pathlib.Path(d)"
+        "    print('PASS edited eight-stack, bounded look-ahead, positive denominator and strict raw-stack parser fixtures')"
       ]
     },
     {
@@ -5210,7 +5302,7 @@
       "field": "line264",
       "original": [],
       "replacement": [
-        "        if args.lto:run_lto(cc,work,args.evidence_dir)"
+        "    print('Synthetic sample fixture (not profiler data):')"
       ]
     },
     {
@@ -5220,7 +5312,7 @@
       "field": "line265",
       "original": [],
       "replacement": [
-        "        if args.sweep:sweep(cc,work,args.measure,args.repetitions,args.max_mib)"
+        "    render(STACKS)"
       ]
     },
     {
@@ -5230,7 +5322,7 @@
       "field": "line266",
       "original": [],
       "replacement": [
-        "        if args.profile:"
+        "    if args.evidence_dir:"
       ]
     },
     {
@@ -5240,7 +5332,7 @@
       "field": "line267",
       "original": [],
       "replacement": [
-        "            if platform.system()!='Linux' or not shutil.which('perf'):"
+        "        write_flame_svg(STACKS,args.evidence_dir/'synthetic-flame.svg','Synthetic seven stack samples; no profiler measurement')"
       ]
     },
     {
@@ -5250,7 +5342,7 @@
       "field": "line268",
       "original": [],
       "replacement": [
-        "                print('SKIP actual profiling: Linux perf absent')"
+        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-depth-') as d:"
       ]
     },
     {
@@ -5260,7 +5352,7 @@
       "field": "line269",
       "original": [],
       "replacement": [
-        "            else:"
+        "        work=pathlib.Path(d)"
       ]
     },
     {
@@ -5280,7 +5372,7 @@
       "field": "line270",
       "original": [],
       "replacement": [
-        "                # Actual bounded process only. No system-wide profiling."
+        "        if args.lto:run_lto(cc,work,args.evidence_dir)"
       ]
     },
     {
@@ -5290,7 +5382,7 @@
       "field": "line271",
       "original": [],
       "replacement": [
-        "                binary=build_scan(cc,work,False,profile=True)"
+        "        if args.sweep:sweep(cc,work,args.measure,args.repetitions,args.max_mib)"
       ]
     },
     {
@@ -5300,7 +5392,7 @@
       "field": "line272",
       "original": [],
       "replacement": [
-        "                print('Profile adapter flags: -O2 -g -fno-omit-frame-pointer; frame-pointer call graph, optimized/inlined frames may differ.')"
+        "        if args.profile:"
       ]
     },
     {
@@ -5310,7 +5402,7 @@
       "field": "line273",
       "original": [],
       "replacement": [
-        "                workload=[binary,1024,1024,5,21]"
+        "            if platform.system()!='Linux' or not shutil.which('perf'):"
       ]
     },
     {
@@ -5320,7 +5412,7 @@
       "field": "line274",
       "original": [],
       "replacement": [
-        "                verify_report(output(workload),1024,1024,5,21,False,banks=1)"
+        "                print('SKIP actual profiling: Linux perf absent')"
       ]
     },
     {
@@ -5330,7 +5422,7 @@
       "field": "line275",
       "original": [],
       "replacement": [
-        "                data=work/'perf.data'"
+        "            else:"
       ]
     },
     {
@@ -5340,7 +5432,7 @@
       "field": "line276",
       "original": [],
       "replacement": [
-        "                try:print('perf:',output(['perf','--version']))"
+        "                # Actual bounded process only. No system-wide profiling."
       ]
     },
     {
@@ -5350,7 +5442,7 @@
       "field": "line277",
       "original": [],
       "replacement": [
-        "                except (OSError,subprocess.SubprocessError) as error:"
+        "                binary=build_scan(cc,work,False,profile=True)"
       ]
     },
     {
@@ -5360,7 +5452,7 @@
       "field": "line278",
       "original": [],
       "replacement": [
-        "                    print('SKIP profiler capability:',error);return"
+        "                print('Profile adapter flags: -O2 -g -fno-omit-frame-pointer; frame-pointer call graph, optimized/inlined frames may differ.')"
       ]
     },
     {
@@ -5370,7 +5462,7 @@
       "field": "line279",
       "original": [],
       "replacement": [
-        "                record=['perf','record','-e','cpu-clock','-F','99','--call-graph','fp','-o',data,'--',*workload]"
+        "                workload=[binary,1024,1024,5,21]"
       ]
     },
     {
@@ -5380,7 +5472,7 @@
       "field": "line280",
       "original": [],
       "replacement": [
-        "                print('$',shlex.join(map(str,record)))"
+        "                verify_report(output(workload),1024,1024,5,21,False,banks=1)"
       ]
     },
     {
@@ -5390,7 +5482,7 @@
       "field": "line281",
       "original": [],
       "replacement": [
-        "                try:result=subprocess.run(list(map(str,record)),capture_output=True,text=True,timeout=90)"
+        "                data=work/'perf.data'"
       ]
     },
     {
@@ -5400,7 +5492,7 @@
       "field": "line282",
       "original": [],
       "replacement": [
-        "                except (OSError,subprocess.SubprocessError) as error:"
+        "                try:print('perf:',output(['perf','--version']))"
       ]
     },
     {
@@ -5410,7 +5502,7 @@
       "field": "line283",
       "original": [],
       "replacement": [
-        "                    print('SKIP actual profiling:',error);return"
+        "                except (OSError,subprocess.SubprocessError) as error:"
       ]
     },
     {
@@ -5420,7 +5512,7 @@
       "field": "line284",
       "original": [],
       "replacement": [
-        "                if result.returncode:"
+        "                    print('SKIP profiler capability:',error);return"
       ]
     },
     {
@@ -5430,7 +5522,7 @@
       "field": "line285",
       "original": [],
       "replacement": [
-        "                    print('SKIP actual profiling: collection unavailable',result.stderr)"
+        "                record=['perf','record','-e','cpu-clock','-F','99','--call-graph','fp','-o',data,'--',*workload]"
       ]
     },
     {
@@ -5440,7 +5532,7 @@
       "field": "line286",
       "original": [],
       "replacement": [
-        "                else:"
+        "                print('$',shlex.join(map(str,record)))"
       ]
     },
     {
@@ -5450,7 +5542,7 @@
       "field": "line287",
       "original": [],
       "replacement": [
-        "                    verify_report(result.stdout,1024,1024,5,21,False,banks=1)"
+        "                try:result=subprocess.run(list(map(str,record)),capture_output=True,text=True,timeout=90)"
       ]
     },
     {
@@ -5460,7 +5552,7 @@
       "field": "line288",
       "original": [],
       "replacement": [
-        "                    print('Actual collection diagnostic:',result.stderr)"
+        "                except (OSError,subprocess.SubprocessError) as error:"
       ]
     },
     {
@@ -5470,7 +5562,7 @@
       "field": "line289",
       "original": [],
       "replacement": [
-        "                    try:"
+        "                    print('SKIP actual profiling:',error);return"
       ]
     },
     {
@@ -5490,7 +5582,7 @@
       "field": "line290",
       "original": [],
       "replacement": [
-        "                        script=output(['perf','script','--show-lost-events','-i',data])"
+        "                if result.returncode:"
       ]
     },
     {
@@ -5500,7 +5592,7 @@
       "field": "line291",
       "original": [],
       "replacement": [
-        "                    except subprocess.CalledProcessError as error:"
+        "                    print('SKIP actual profiling: collection unavailable',result.stderr)"
       ]
     },
     {
@@ -5510,7 +5602,7 @@
       "field": "line292",
       "original": [],
       "replacement": [
-        "                        print('SKIP profile decoding:',error)"
+        "                else:"
       ]
     },
     {
@@ -5520,7 +5612,7 @@
       "field": "line293",
       "original": [],
       "replacement": [
-        "                        return"
+        "                    verify_report(result.stdout,1024,1024,5,21,False,banks=1)"
       ]
     },
     {
@@ -5530,7 +5622,7 @@
       "field": "line294",
       "original": [],
       "replacement": [
-        "                    if args.evidence_dir:(args.evidence_dir/'perf-script.txt').write_text(script+'\\n')"
+        "                    print('Actual collection diagnostic:',result.stderr)"
       ]
     },
     {
@@ -5540,7 +5632,7 @@
       "field": "line295",
       "original": [],
       "replacement": [
-        "                    print('Actual stack records (raw, no inferred timing; check unknown and lost frames):')"
+        "                    try:"
       ]
     },
     {
@@ -5550,7 +5642,7 @@
       "field": "line296",
       "original": [],
       "replacement": [
-        "                    print(script or 'No samples resolved; no profile inferred.')"
+        "                        script=output(['perf','script','--show-lost-events','-i',data])"
       ]
     },
     {
@@ -5560,7 +5652,7 @@
       "field": "line297",
       "original": [],
       "replacement": [
-        "                    stacks=parse_perf_stacks(script)"
+        "                    except subprocess.CalledProcessError as error:"
       ]
     },
     {
@@ -5570,7 +5662,7 @@
       "field": "line298",
       "original": [],
       "replacement": [
-        "                    if not stacks or 'lost' in result.stderr.lower():"
+        "                        print('SKIP profile decoding:',error)"
       ]
     },
     {
@@ -5580,7 +5672,7 @@
       "field": "line299",
       "original": [],
       "replacement": [
-        "                        print('SKIP actual aggregation: empty/unknown layout or potentially lost records; inspect raw diagnostics.')"
+        "                        return"
       ]
     },
     {
@@ -5610,7 +5702,7 @@
       "field": "line300",
       "original": [],
       "replacement": [
-        "                    else:"
+        "                    if args.evidence_dir:(args.evidence_dir/'perf-script.txt').write_text(script+'\\n')"
       ]
     },
     {
@@ -5620,7 +5712,7 @@
       "field": "line301",
       "original": [],
       "replacement": [
-        "                        print('Unknown frame occurrences:',sum('[unknown]' in frame for stack in stacks for frame in stack))"
+        "                    print('Actual stack records (raw, no inferred timing; check unknown and lost frames):')"
       ]
     },
     {
@@ -5630,7 +5722,7 @@
       "field": "line302",
       "original": [],
       "replacement": [
-        "                        render(stacks)"
+        "                    print(script or 'No samples resolved; no profile inferred.')"
       ]
     },
     {
@@ -5640,7 +5732,7 @@
       "field": "line303",
       "original": [],
       "replacement": [
-        "                        if args.evidence_dir:"
+        "                    stacks=parse_perf_stacks(script)"
       ]
     },
     {
@@ -5650,7 +5742,7 @@
       "field": "line304",
       "original": [],
       "replacement": [
-        "                            write_flame_svg(stacks,args.evidence_dir/'actual-sampled-flame.svg','Observed process samples: cpu-clock event, requested 99 Hz')"
+        "                    if not stacks or 'lost' in result.stderr.lower():"
       ]
     },
     {
@@ -5660,7 +5752,47 @@
       "field": "line305",
       "original": [],
       "replacement": [
-        "if __name__=='__main__':main()"
+        "                        print('SKIP actual aggregation: empty/unknown layout or potentially lost records; inspect raw diagnostics.')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line306",
+      "original": [],
+      "replacement": [
+        "                    else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line307",
+      "original": [],
+      "replacement": [
+        "                        print('Unknown frame occurrences:',sum('[unknown]' in frame for stack in stacks for frame in stack))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line308",
+      "original": [],
+      "replacement": [
+        "                        render(stacks)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line309",
+      "original": [],
+      "replacement": [
+        "                        if args.evidence_dir:"
       ]
     },
     {
@@ -5671,6 +5803,26 @@
       "original": [],
       "replacement": [
         "    for stack in stacks:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "                            write_flame_svg(stacks,args.evidence_dir/'actual-sampled-flame.svg','Observed process samples: cpu-clock event, requested 99 Hz')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance_depth.py",
+      "field": "line311",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':main()"
       ]
     },
     {

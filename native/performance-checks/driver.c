@@ -90,6 +90,10 @@ int main(int argc, char **argv) {
 #else
     puts("clock=none count-only");
 #endif
+#ifdef PERF_SWEEP
+    printf("allocation_bytes=%zu bank_count=%zu rows=%zu cols=%zu seed=%zu repetitions=%zu\n",
+           n*banks*sizeof *a,banks,rows,cols,seed,reps);
+#endif
     for(size_t trial=0;trial<reps;++trial){
         size_t bank=trial%banks;
         const uint32_t *values=n?a+bank*n:NULL;

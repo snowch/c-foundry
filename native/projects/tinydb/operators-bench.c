@@ -379,8 +379,8 @@ static void parallel_trials(void) {
 int main(int argc,char **argv) {
     if(argc==2 && strcmp(argv[1],"--measure")==0) measure=true;
     else require(argc==1);
-    printf("clock=%s sizeof_DbApp=%zu sizeof_DbColumnSnapshot=%zu sizeof_CorpusItem=%zu\n",
-           measure?"process CPU time":"none count-only",sizeof(DbApp),sizeof(DbColumnSnapshot),sizeof(CorpusItem));
+    printf("clock=%s sizeof_DbApp=%zu sizeof_DbColumnSnapshot=%zu sizeof_CorpusItem=%zu sizeof_int=%zu sizeof_int32_t=%zu\n",
+           measure?"process CPU time":"none count-only",sizeof(DbApp),sizeof(DbColumnSnapshot),sizeof(CorpusItem),sizeof(int),sizeof(int32_t));
     printf("DB_CAPACITY=%d sizeof_DbRow=%zu clock_ticks_per_second=%ld\n",
         DB_CAPACITY,sizeof(DbRow),(long)CLOCKS_PER_SEC);
 #ifdef PERF_GUEST

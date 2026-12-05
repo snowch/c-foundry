@@ -359,6 +359,7 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
   await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:project==='tinydb-transaction'?assertTransactionJourney:project==='tinydb-coordinator'?assertCoordinatorJourney:project==='tinydb-versions'?assertVersionsJourney:project==='tinydb-journal'?assertJournalJourney:project==='tinydb-service'?assertServiceJourney:undefined);
   if(project==='tinydb-coordinator')await runTinydbStage(send,frame,report,'restored_performance_depth','python3 -u tools/bench_tinydb_operators.py --guest --parallel --compiler gcc',300000,{project,phase:'performance-depth-count-only'},file,lines=>{
    assert.equal(lines.filter(line=>line==='parallel_clock=none count-only').length,1);
+   assert.equal(lines.filter(line=>line==='PASS wrong reported fresh-copy payload rejected by independent parser').length,1);
    assert.ok(lines.some(line=>line.startsWith('clock=none count-only sizeof_DbApp=')));
    assert.equal(lines.filter(line=>line.startsWith('corpus=')&&line.includes('queries_per_method=256')).length,3);
    assert.equal(lines.filter(line=>line.startsWith('parallel_fixture_rows=9')&&line.includes('method=parallel generation=7 repeats=4 two_jobs=4 count=5 sum=425 min=80 max=90')).length,4);

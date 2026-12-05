@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1738886,
-  "sha256": "c44063f90532ad56571258bc001e1f20838025e41270f788f7e28797ce56f84f",
+  "bytes": 1739576,
+  "sha256": "8d89a508aa3e609fcb23b0292c9da95a504bed9267901bcd56cb9b30426eea25",
   "files": [
     {
       "path": "LICENSE",
@@ -6266,8 +6266,8 @@
     },
     {
       "path": "native/performance-checks/driver.c",
-      "bytes": 4527,
-      "sha256": "a70cad18875f636f1f12db5151afb36a041496d1c236a0c40a97d69f1bbb7a26"
+      "bytes": 4704,
+      "sha256": "624975f0a319c8d58c49378e2ef80dcb10f832343b935a5dd0295e5fa36f8349"
     },
     {
       "path": "native/performance-checks/lto_driver.c",
@@ -6701,8 +6701,8 @@
     },
     {
       "path": "native/projects/tinydb/operators-bench.c",
-      "bytes": 19190,
-      "sha256": "0e814249d465c1945e1d93e4d5cc34d57690b4c85e431381b0f69d2ec698300b"
+      "bytes": 19252,
+      "sha256": "6415b7f73e2482e7df7f2ff18bcb6a910bb189318912a46755a0c0fe31d75720"
     },
     {
       "path": "native/projects/tinydb/operators-tests.c",
@@ -6876,8 +6876,8 @@
     },
     {
       "path": "tools/bench_tinydb_operators.py",
-      "bytes": 8516,
-      "sha256": "04da24dac90a66386391ef24f5e6758537b48498293d20ef8dfc2614fa1107ce"
+      "bytes": 9713,
+      "sha256": "4345e470c55c3864c389c4dc1c5e3621ed1a7ddfe591eb8c9e396afdf6b7bf51"
     },
     {
       "path": "tools/build_browser_linux.py",
@@ -7101,8 +7101,8 @@
     },
     {
       "path": "tools/check_performance.py",
-      "bytes": 15626,
-      "sha256": "e380941cc85613db67301123bd8438def66977334254d51e23993d9b3ba1ad8c"
+      "bytes": 15870,
+      "sha256": "1fab051e5e27988faf0fb9e0edb3de93be77ad0f4d494ad8afc7771f9b382dc1"
     },
     {
       "path": "tools/check_performance_d2.py",
@@ -7111,8 +7111,8 @@
     },
     {
       "path": "tools/check_performance_depth.py",
-      "bytes": 17217,
-      "sha256": "f541c8b16267869c4fb036b9da7bd0a0edd04bbc8f5e828e1889143914b27da3"
+      "bytes": 17695,
+      "sha256": "3e1d1b21727ea9c89a37430512293fcd2540c8d3d8e2600fbdd62f88acf8705c"
     },
     {
       "path": "tools/check_portability.py",

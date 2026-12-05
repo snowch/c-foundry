@@ -55367,7 +55367,7 @@
       "field": "line 382",
       "kind": "C source",
       "original": null,
-      "replacement": "printf(\"clock=%s sizeof_DbApp=%zu sizeof_DbColumnSnapshot=%zu sizeof_CorpusItem=%zu\\n\",",
+      "replacement": "printf(\"clock=%s sizeof_DbApp=%zu sizeof_DbColumnSnapshot=%zu sizeof_CorpusItem=%zu sizeof_int=%zu sizeof_int32_t=%zu\\n\",",
       "disposition": "add",
       "rationale": "Verify actual cumulative contracts, controlled native evidence, no speed assertion and source/backup transfer."
     },
@@ -55376,7 +55376,7 @@
       "field": "line 383",
       "kind": "C source",
       "original": null,
-      "replacement": "measure?\"process CPU time\":\"none count-only\",sizeof(DbApp),sizeof(DbColumnSnapshot),sizeof(CorpusItem));",
+      "replacement": "measure?\"process CPU time\":\"none count-only\",sizeof(DbApp),sizeof(DbColumnSnapshot),sizeof(CorpusItem),sizeof(int),sizeof(int32_t));",
       "disposition": "add",
       "rationale": "Verify actual cumulative contracts, controlled native evidence, no speed assertion and source/backup transfer."
     },
@@ -87308,7 +87308,7 @@
       "field": "line 55",
       "kind": "runner",
       "original": null,
-      "replacement": "with tempfile.TemporaryDirectory(prefix='c-foundry-operators-bench-') as tmp:",
+      "replacement": "def check_payload(line,expected):",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87317,7 +87317,7 @@
       "field": "line 56",
       "kind": "runner",
       "original": null,
-      "replacement": "binary=Path(tmp)/'bench'",
+      "replacement": "# Parse tokens, not substring matching: missing, duplicate and wrong",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87326,7 +87326,7 @@
       "field": "line 57",
       "kind": "runner",
       "original": null,
-      "replacement": "subprocess.run(compiler+flags+[str(source/(n+'.c')) for n in modules]+",
+      "replacement": "# reported fields cannot become accepted evidence.",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87335,7 +87335,7 @@
       "field": "line 58",
       "kind": "runner",
       "original": null,
-      "replacement": "[str(project/'operators-bench.c'),'-o',str(binary)],check=True)",
+      "replacement": "for name,value in expected.items():",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87344,7 +87344,7 @@
       "field": "line 59",
       "kind": "runner",
       "original": null,
-      "replacement": "result=subprocess.run([str(binary)]+(['--measure'] if args.measure else []),",
+      "replacement": "found=re.findall(r'(?:^| )'+re.escape(name)+r'=([0-9]+)(?= |$)',line)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87353,16 +87353,7 @@
       "field": "line 60",
       "kind": "runner",
       "original": null,
-      "replacement": "cwd=tmp,check=False,timeout=120,capture_output=True,text=True)",
-      "disposition": "add",
-      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
-    },
-    {
-      "source": "tools/bench_tinydb_operators.py",
-      "field": "line 61",
-      "kind": "runner",
-      "original": null,
-      "replacement": "print(result.stdout,end='',flush=True)",
+      "replacement": "assert found==[str(value)],f'wrong payload field: {name}'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87371,7 +87362,7 @@
       "field": "line 62",
       "kind": "runner",
       "original": null,
-      "replacement": "if result.returncode:",
+      "replacement": "with tempfile.TemporaryDirectory(prefix='c-foundry-operators-bench-') as tmp:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87380,7 +87371,7 @@
       "field": "line 63",
       "kind": "runner",
       "original": null,
-      "replacement": "raise SystemExit(result.stderr.strip() or f'Benchmark failed: status {result.returncode}')",
+      "replacement": "binary=Path(tmp)/'bench'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87389,7 +87380,7 @@
       "field": "line 64",
       "kind": "runner",
       "original": null,
-      "replacement": "# Validate independently fixed corpus query count, balanced positions and",
+      "replacement": "subprocess.run(compiler+flags+[str(source/(n+'.c')) for n in modules]+",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87398,7 +87389,7 @@
       "field": "line 65",
       "kind": "runner",
       "original": null,
-      "replacement": "# recorded paths. Sample aggregates are collected only in measure mode.",
+      "replacement": "[str(project/'operators-bench.c'),'-o',str(binary)],check=True)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87407,7 +87398,7 @@
       "field": "line 66",
       "kind": "runner",
       "original": null,
-      "replacement": "rows=result.stdout.splitlines();corpus=None;observed={};series={};join_series={};join_fixture=None",
+      "replacement": "result=subprocess.run([str(binary)]+(['--measure'] if args.measure else []),",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87416,7 +87407,7 @@
       "field": "line 67",
       "kind": "runner",
       "original": null,
-      "replacement": "sizes=re.fullmatch(r'clock=(none count-only|process CPU time) sizeof_DbApp=(\\d+) sizeof_DbColumnSnapshot=(\\d+) sizeof_CorpusItem=(\\d+)',rows[0])",
+      "replacement": "cwd=tmp,check=False,timeout=120,capture_output=True,text=True)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87425,7 +87416,7 @@
       "field": "line 68",
       "kind": "runner",
       "original": null,
-      "replacement": "assert sizes and sizes[1]==('process CPU time' if args.measure else 'none count-only')",
+      "replacement": "print(result.stdout,end='',flush=True)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87434,7 +87425,7 @@
       "field": "line 69",
       "kind": "runner",
       "original": null,
-      "replacement": "app_bytes,snapshot_bytes,item_bytes=map(int,sizes.groups()[1:])",
+      "replacement": "if result.returncode:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87443,7 +87434,7 @@
       "field": "line 70",
       "kind": "runner",
       "original": null,
-      "replacement": "assert item_bytes>=app_bytes+snapshot_bytes",
+      "replacement": "raise SystemExit(result.stderr.strip() or f'Benchmark failed: status {result.returncode}')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87452,7 +87443,7 @@
       "field": "line 71",
       "kind": "runner",
       "original": null,
-      "replacement": "header=re.fullmatch(r'DB_CAPACITY=16 sizeof_DbRow=(\\d+) clock_ticks_per_second=(\\d+)',rows[1])",
+      "replacement": "# Validate independently fixed corpus query count, balanced positions and",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87461,7 +87452,7 @@
       "field": "line 72",
       "kind": "runner",
       "original": null,
-      "replacement": "assert header and int(header[1])>0 and int(header[2])>0",
+      "replacement": "# recorded paths. Sample aggregates are collected only in measure mode.",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87470,7 +87461,7 @@
       "field": "line 73",
       "kind": "runner",
       "original": null,
-      "replacement": "row_bytes=int(header[1])",
+      "replacement": "rows=result.stdout.splitlines();corpus=None;observed={};series={};join_series={};join_fixture=None",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87479,7 +87470,7 @@
       "field": "line 74",
       "kind": "runner",
       "original": null,
-      "replacement": "methods=['fresh_auto','fresh_portable','owned_auto','owned_portable']",
+      "replacement": "sizes=re.fullmatch(r'clock=(none count-only|process CPU time) sizeof_DbApp=(\\d+) sizeof_DbColumnSnapshot=(\\d+) sizeof_CorpusItem=(\\d+) sizeof_int=(\\d+) sizeof_int32_t=(\\d+)',rows[0])",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87488,7 +87479,7 @@
       "field": "line 75",
       "kind": "runner",
       "original": null,
-      "replacement": "for line in rows:",
+      "replacement": "assert sizes and sizes[1]==('process CPU time' if args.measure else 'none count-only')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87497,7 +87488,7 @@
       "field": "line 76",
       "kind": "runner",
       "original": null,
-      "replacement": "fixture=re.match(r'rows_per_side=(4|8|16) skew=([01]) repeats='+('8' if args.guest else '1000')+' ',line)",
+      "replacement": "app_bytes,snapshot_bytes,item_bytes,id_bytes,score_bytes=map(int,sizes.groups()[1:])",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87506,7 +87497,7 @@
       "field": "line 77",
       "kind": "runner",
       "original": null,
-      "replacement": "if fixture:join_fixture=(int(fixture[1]),int(fixture[2]))",
+      "replacement": "assert item_bytes>=app_bytes+snapshot_bytes and id_bytes>0 and score_bytes>0",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87515,7 +87506,7 @@
       "field": "line 78",
       "kind": "runner",
       "original": null,
-      "replacement": "if args.measure and line.startswith('trial=') and 'visit=' not in line:",
+      "replacement": "payload_control=False",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87524,7 +87515,7 @@
       "field": "line 79",
       "kind": "runner",
       "original": null,
-      "replacement": "for method,seconds in re.findall(r'(\\w+)_cpu_s=([0-9.]+)',line):",
+      "replacement": "header=re.fullmatch(r'DB_CAPACITY=16 sizeof_DbRow=(\\d+) clock_ticks_per_second=(\\d+)',rows[1])",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87533,7 +87524,7 @@
       "field": "line 80",
       "kind": "runner",
       "original": null,
-      "replacement": "join_series.setdefault((join_fixture,method),[]).append(float(seconds))",
+      "replacement": "assert header and int(header[1])>0 and int(header[2])>0",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87542,7 +87533,7 @@
       "field": "line 81",
       "kind": "runner",
       "original": null,
-      "replacement": "if line.startswith('corpus='):",
+      "replacement": "row_bytes=int(header[1])",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87551,7 +87542,7 @@
       "field": "line 82",
       "kind": "runner",
       "original": null,
-      "replacement": "corpus=int(line.split()[0].split('=')[1])",
+      "replacement": "methods=['fresh_auto','fresh_portable','owned_auto','owned_portable']",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87560,7 +87551,7 @@
       "field": "line 83",
       "kind": "runner",
       "original": null,
-      "replacement": "assert corpus in (1,16,256) and corpus not in observed",
+      "replacement": "for line in rows:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87569,7 +87560,7 @@
       "field": "line 84",
       "kind": "runner",
       "original": null,
-      "replacement": "observed[corpus]=[]",
+      "replacement": "fixture=re.match(r'rows_per_side=(4|8|16) skew=([01]) repeats='+('8' if args.guest else '1000')+' ',line)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87578,7 +87569,7 @@
       "field": "line 85",
       "kind": "runner",
       "original": null,
-      "replacement": "assert f'allocated_bytes={corpus*item_bytes} ' in line",
+      "replacement": "if fixture:join_fixture=(int(fixture[1]),int(fixture[2]))",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87587,7 +87578,7 @@
       "field": "line 86",
       "kind": "runner",
       "original": null,
-      "replacement": "assert f'logical_score_bytes={corpus*9*4} ' in line",
+      "replacement": "if args.measure and line.startswith('trial=') and 'visit=' not in line:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87596,7 +87587,7 @@
       "field": "line 87",
       "kind": "runner",
       "original": null,
-      "replacement": "assert f'row_object_bytes={corpus*9*row_bytes} ' in line",
+      "replacement": "for method,seconds in re.findall(r'(\\w+)_cpu_s=([0-9.]+)',line):",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87605,7 +87596,7 @@
       "field": "line 88",
       "kind": "runner",
       "original": null,
-      "replacement": "assert 'queries_per_method=256 ' in line",
+      "replacement": "join_series.setdefault((join_fixture,method),[]).append(float(seconds))",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87614,7 +87605,7 @@
       "field": "line 89",
       "kind": "runner",
       "original": null,
-      "replacement": "match=re.match(r'trial=(\\d+) visit=(forward|reverse) method=(\\w+) scalar=(\\d+) sse2=(\\d+) ',line)",
+      "replacement": "if line.startswith('corpus='):",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87623,7 +87614,7 @@
       "field": "line 90",
       "kind": "runner",
       "original": null,
-      "replacement": "if match:",
+      "replacement": "corpus=int(line.split()[0].split('=')[1])",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87632,7 +87623,7 @@
       "field": "line 91",
       "kind": "runner",
       "original": null,
-      "replacement": "trial,visit,method,scalar,sse2=match.groups()",
+      "replacement": "assert corpus in (1,16,256) and corpus not in observed",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87641,7 +87632,7 @@
       "field": "line 92",
       "kind": "runner",
       "original": null,
-      "replacement": "trial,scalar,sse2=map(int,(trial,scalar,sse2))",
+      "replacement": "observed[corpus]=[]",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87650,7 +87641,7 @@
       "field": "line 93",
       "kind": "runner",
       "original": null,
-      "replacement": "assert 'score_payload_bytes=9216 ' in line",
+      "replacement": "check_payload(line,{'allocated_bytes':corpus*item_bytes,",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87659,7 +87650,7 @@
       "field": "line 94",
       "kind": "runner",
       "original": null,
-      "replacement": "expected_fresh=0 if method.startswith('owned') else 256*9*(4+4)",
+      "replacement": "'logical_score_bytes':corpus*9*score_bytes,'row_object_bytes':corpus*9*row_bytes,",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87668,7 +87659,7 @@
       "field": "line 95",
       "kind": "runner",
       "original": null,
-      "replacement": "assert f'fresh_copy_payload_bytes={expected_fresh} ' in line",
+      "replacement": "'copied_id_score_payload_bytes':corpus*9*(id_bytes+score_bytes),'queries_per_method':256})",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87677,7 +87668,7 @@
       "field": "line 96",
       "kind": "runner",
       "original": null,
-      "replacement": "assert scalar+sse2==256 and (not method.endswith('portable') or sse2==0)",
+      "replacement": "match=re.match(r'trial=(\\d+) visit=(forward|reverse) method=(\\w+) scalar=(\\d+) sse2=(\\d+) ',line)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87686,7 +87677,7 @@
       "field": "line 97",
       "kind": "runner",
       "original": null,
-      "replacement": "assert visit==('reverse' if trial%2 else 'forward')",
+      "replacement": "if match:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87695,7 +87686,7 @@
       "field": "line 98",
       "kind": "runner",
       "original": null,
-      "replacement": "observed[corpus].append((trial,method))",
+      "replacement": "trial,visit,method,scalar,sse2=match.groups()",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87704,7 +87695,7 @@
       "field": "line 99",
       "kind": "runner",
       "original": null,
-      "replacement": "if args.measure:",
+      "replacement": "trial,scalar,sse2=map(int,(trial,scalar,sse2))",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87713,7 +87704,7 @@
       "field": "line 100",
       "kind": "runner",
       "original": null,
-      "replacement": "elapsed=re.search(r'verified_action_cpu_s=([0-9.]+)',line)",
+      "replacement": "expected_fresh=0 if method.startswith('owned') else 256*9*(id_bytes+score_bytes)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87722,7 +87713,7 @@
       "field": "line 101",
       "kind": "runner",
       "original": null,
-      "replacement": "assert elapsed",
+      "replacement": "expected_payload={'score_payload_bytes':256*9*score_bytes,'fresh_copy_payload_bytes':expected_fresh}",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87731,7 +87722,7 @@
       "field": "line 102",
       "kind": "runner",
       "original": null,
-      "replacement": "series.setdefault((corpus,method),[]).append(float(elapsed[1]))",
+      "replacement": "check_payload(line,expected_payload)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87740,7 +87731,7 @@
       "field": "line 103",
       "kind": "runner",
       "original": null,
-      "replacement": "assert set(observed)=={1,16,256}",
+      "replacement": "if expected_fresh and not payload_control:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87749,7 +87740,7 @@
       "field": "line 104",
       "kind": "runner",
       "original": null,
-      "replacement": "for samples in observed.values():",
+      "replacement": "bad=line.replace(f'fresh_copy_payload_bytes={expected_fresh}','fresh_copy_payload_bytes=0')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87758,7 +87749,7 @@
       "field": "line 105",
       "kind": "runner",
       "original": null,
-      "replacement": "assert samples==[(t,methods[(t+p)%4]) for t in range(4) for p in range(4)]",
+      "replacement": "assert bad!=line",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87767,7 +87758,7 @@
       "field": "line 106",
       "kind": "runner",
       "original": null,
-      "replacement": "if args.measure:",
+      "replacement": "try:check_payload(bad,expected_payload)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87776,7 +87767,7 @@
       "field": "line 107",
       "kind": "runner",
       "original": null,
-      "replacement": "assert set(join_series)=={((n,skew),method) for n in (4,8,16) for skew in (0,1)",
+      "replacement": "except AssertionError as error:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87785,7 +87776,7 @@
       "field": "line 108",
       "kind": "runner",
       "original": null,
-      "replacement": "for method in ('id_action','score_action','two_selections','nested_action','merge_action','hash_action')}",
+      "replacement": "assert str(error)=='wrong payload field: fresh_copy_payload_bytes'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87794,7 +87785,7 @@
       "field": "line 109",
       "kind": "runner",
       "original": null,
-      "replacement": "for (fixture,method),samples in join_series.items():",
+      "replacement": "payload_control=True",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87803,7 +87794,7 @@
       "field": "line 110",
       "kind": "runner",
       "original": null,
-      "replacement": "assert len(samples)==3",
+      "replacement": "else:raise AssertionError('wrong fresh payload report accepted')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87812,7 +87803,7 @@
       "field": "line 111",
       "kind": "runner",
       "original": null,
-      "replacement": "print(f'join rows/skew={fixture} {method}: CPU seconds samples={samples} median={statistics.median(samples):.6f} range={max(samples)-min(samples):.6f}')",
+      "replacement": "assert scalar+sse2==256 and (not method.endswith('portable') or sse2==0)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87821,7 +87812,7 @@
       "field": "line 112",
       "kind": "runner",
       "original": null,
-      "replacement": "for (corpus,method),samples in series.items():",
+      "replacement": "assert visit==('reverse' if trial%2 else 'forward')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87830,7 +87821,7 @@
       "field": "line 113",
       "kind": "runner",
       "original": null,
-      "replacement": "print(f'corpus={corpus} {method}: CPU seconds samples={samples} median={statistics.median(samples):.6f} range={max(samples)-min(samples):.6f}')",
+      "replacement": "observed[corpus].append((trial,method))",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87839,7 +87830,7 @@
       "field": "line 114",
       "kind": "runner",
       "original": null,
-      "replacement": "if args.parallel:",
+      "replacement": "if args.measure:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87848,7 +87839,7 @@
       "field": "line 115",
       "kind": "runner",
       "original": null,
-      "replacement": "actual=[line for line in rows if line.startswith('parallel_fixture_rows=')]",
+      "replacement": "elapsed=re.search(r'verified_action_cpu_s=([0-9.]+)',line)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87857,7 +87848,7 @@
       "field": "line 116",
       "kind": "runner",
       "original": null,
-      "replacement": "expected=[]",
+      "replacement": "assert elapsed",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87866,7 +87857,7 @@
       "field": "line 117",
       "kind": "runner",
       "original": null,
-      "replacement": "repeats=4 if args.guest else 64",
+      "replacement": "series.setdefault((corpus,method),[]).append(float(elapsed[1]))",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87875,7 +87866,7 @@
       "field": "line 118",
       "kind": "runner",
       "original": null,
-      "replacement": "parallel_series={}",
+      "replacement": "assert payload_control,'missing fresh payload negative control'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87884,7 +87875,7 @@
       "field": "line 119",
       "kind": "runner",
       "original": null,
-      "replacement": "for count,selected,total,lo,hi in ((9,5,425,80,90),(3,2,170,80,90)):",
+      "replacement": "print('PASS wrong reported fresh-copy payload rejected by independent parser')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87893,7 +87884,7 @@
       "field": "line 120",
       "kind": "runner",
       "original": null,
-      "replacement": "for trial in range(4):",
+      "replacement": "assert set(observed)=={1,16,256}",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87902,7 +87893,7 @@
       "field": "line 121",
       "kind": "runner",
       "original": null,
-      "replacement": "for position in range(2):",
+      "replacement": "for samples in observed.values():",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87911,7 +87902,7 @@
       "field": "line 122",
       "kind": "runner",
       "original": null,
-      "replacement": "parallel=(trial+position)%2!=0",
+      "replacement": "assert samples==[(t,methods[(t+p)%4]) for t in range(4) for p in range(4)]",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87920,7 +87911,7 @@
       "field": "line 123",
       "kind": "runner",
       "original": null,
-      "replacement": "label='parallel' if parallel else 'serial'",
+      "replacement": "if args.measure:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87929,7 +87920,7 @@
       "field": "line 124",
       "kind": "runner",
       "original": null,
-      "replacement": "expected.append((count,label,f'parallel_fixture_rows={count} trial={trial} method={label} generation=7 repeats={repeats} two_jobs={repeats if count==9 and parallel else 0} count={selected} sum={total} min={lo} max={hi}'))",
+      "replacement": "assert set(join_series)=={((n,skew),method) for n in (4,8,16) for skew in (0,1)",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87938,7 +87929,7 @@
       "field": "line 125",
       "kind": "runner",
       "original": null,
-      "replacement": "assert len(actual)==len(expected)",
+      "replacement": "for method in ('id_action','score_action','two_selections','nested_action','merge_action','hash_action')}",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87947,7 +87938,7 @@
       "field": "line 126",
       "kind": "runner",
       "original": null,
-      "replacement": "for line,(count,label,prefix) in zip(actual,expected):",
+      "replacement": "for (fixture,method),samples in join_series.items():",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87956,7 +87947,7 @@
       "field": "line 127",
       "kind": "runner",
       "original": null,
-      "replacement": "if args.measure:",
+      "replacement": "assert len(samples)==3",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87965,7 +87956,7 @@
       "field": "line 128",
       "kind": "runner",
       "original": null,
-      "replacement": "matched=re.fullmatch(re.escape(prefix)+r' elapsed_ns=([0-9]+)',line)",
+      "replacement": "print(f'join rows/skew={fixture} {method}: CPU seconds samples={samples} median={statistics.median(samples):.6f} range={max(samples)-min(samples):.6f}')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87974,7 +87965,7 @@
       "field": "line 129",
       "kind": "runner",
       "original": null,
-      "replacement": "assert matched",
+      "replacement": "for (corpus,method),samples in series.items():",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87983,7 +87974,7 @@
       "field": "line 130",
       "kind": "runner",
       "original": null,
-      "replacement": "parallel_series.setdefault((count,label),[]).append(int(matched[1]))",
+      "replacement": "print(f'corpus={corpus} {method}: CPU seconds samples={samples} median={statistics.median(samples):.6f} range={max(samples)-min(samples):.6f}')",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -87992,7 +87983,7 @@
       "field": "line 131",
       "kind": "runner",
       "original": null,
-      "replacement": "else:assert line==prefix",
+      "replacement": "if args.parallel:",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -88001,7 +87992,7 @@
       "field": "line 132",
       "kind": "runner",
       "original": null,
-      "replacement": "for (count,label),samples in parallel_series.items():",
+      "replacement": "actual=[line for line in rows if line.startswith('parallel_fixture_rows=')]",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -88010,7 +88001,7 @@
       "field": "line 133",
       "kind": "runner",
       "original": null,
-      "replacement": "print(f'parallel snapshot rows={count} {label}: lifecycle+oracle wall_ns={samples} median={statistics.median(samples)} range={max(samples)-min(samples)}')",
+      "replacement": "expected=[]",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -88019,13 +88010,166 @@
       "field": "line 134",
       "kind": "runner",
       "original": null,
-      "replacement": "print('PASS exact CP13 generation, range result, actual two-job/fallback path, balanced rotations; includes thread creation/join and observer cost.')",
+      "replacement": "repeats=4 if args.guest else 64",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
       "source": "tools/bench_tinydb_operators.py",
       "field": "line 135",
+      "kind": "runner",
+      "original": null,
+      "replacement": "parallel_series={}",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 136",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for count,selected,total,lo,hi in ((9,5,425,80,90),(3,2,170,80,90)):",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 137",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for trial in range(4):",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 138",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for position in range(2):",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 139",
+      "kind": "runner",
+      "original": null,
+      "replacement": "parallel=(trial+position)%2!=0",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 140",
+      "kind": "runner",
+      "original": null,
+      "replacement": "label='parallel' if parallel else 'serial'",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 141",
+      "kind": "runner",
+      "original": null,
+      "replacement": "expected.append((count,label,f'parallel_fixture_rows={count} trial={trial} method={label} generation=7 repeats={repeats} two_jobs={repeats if count==9 and parallel else 0} count={selected} sum={total} min={lo} max={hi}'))",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 142",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert len(actual)==len(expected)",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 143",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for line,(count,label,prefix) in zip(actual,expected):",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 144",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if args.measure:",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 145",
+      "kind": "runner",
+      "original": null,
+      "replacement": "matched=re.fullmatch(re.escape(prefix)+r' elapsed_ns=([0-9]+)',line)",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 146",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert matched",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 147",
+      "kind": "runner",
+      "original": null,
+      "replacement": "parallel_series.setdefault((count,label),[]).append(int(matched[1]))",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 148",
+      "kind": "runner",
+      "original": null,
+      "replacement": "else:assert line==prefix",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 149",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for (count,label),samples in parallel_series.items():",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 150",
+      "kind": "runner",
+      "original": null,
+      "replacement": "print(f'parallel snapshot rows={count} {label}: lifecycle+oracle wall_ns={samples} median={statistics.median(samples)} range={max(samples)-min(samples)}')",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 151",
+      "kind": "runner",
+      "original": null,
+      "replacement": "print('PASS exact CP13 generation, range result, actual two-job/fallback path, balanced rotations; includes thread creation/join and observer cost.')",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/bench_tinydb_operators.py",
+      "field": "line 152",
       "kind": "runner",
       "original": null,
       "replacement": "print('PASS independent corpus rotation and path accounting; direct result check cost included in every action.')",

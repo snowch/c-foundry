@@ -181,6 +181,12 @@ def sweep(cc,work,measure,reps,max_mib):
             print(f'working extent={side}x{side} banks={banks} allocation_bytes={n*4*banks} useful_bytes_per_scan={n*4} seeds=5+bank warmups={3*banks}')
             report=output([binary,side,side,5,reps,banks])
             samples=verify_report(report,side,side,5,reps,measure,banks=banks)
+            if banks==2:
+                bad=report.replace(f'allocation_bytes={n*4*banks} ',f'allocation_bytes={n*4} ',1)
+                require(bad!=report,'allocation mutation anchor')
+                try:verify_report(bad,side,side,5,reps,measure,banks=banks)
+                except AssertionError as error:require(str(error)=='wrong sweep allocation metadata','wrong metadata rejection')
+                else:raise AssertionError('incorrect two-bank allocation accepted')
             # Retain bank identity and all checked sample rows.
             print(report)
             if measure:
