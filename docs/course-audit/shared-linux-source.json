@@ -51329,7 +51329,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-return",
       "original": null,
-      "replacement": "← Return to Keep measured work observable",
+      "replacement": "← Return to Keep measured work observable: LTO evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -51406,7 +51406,7 @@
     {
       "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-return",
       "original": null,
-      "replacement": "← Return to Keep measured work observable",
+      "replacement": "← Return to Keep measured work observable: LTO evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -51714,7 +51714,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-return",
       "original": null,
-      "replacement": "← Return to Verify partial tiles and coverage",
+      "replacement": "← Return to Verify tiles and coverage: working sets and prefetch model",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -51791,7 +51791,7 @@
     {
       "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-return",
       "original": null,
-      "replacement": "← Return to Verify partial tiles and coverage",
+      "replacement": "← Return to Verify tiles and coverage: working sets and prefetch model",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52099,7 +52099,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-2/linux-return",
       "original": null,
-      "replacement": "← Return to Sample attribution and call stacks",
+      "replacement": "← Return to Sample attribution and call stacks: flame widths",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52176,7 +52176,7 @@
     {
       "field": "launch/perf-counters/make example EXAMPLE=perf-counters-2 RUN_ONLY=1/linux-return",
       "original": null,
-      "replacement": "← Return to Sample attribution and call stacks",
+      "replacement": "← Return to Sample attribution and call stacks: flame widths",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -55641,7 +55641,7 @@
     {
       "field": "launch/typed-joins/make example EXAMPLE=typed-joins-4/linux-return",
       "original": null,
-      "replacement": "← Return to Compare controlled bounded operator work",
+      "replacement": "← Return to Compare bounded work: learner-owned TinyDB benchmark",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -55718,7 +55718,7 @@
     {
       "field": "launch/typed-joins/make example EXAMPLE=typed-joins-4 RUN_ONLY=1/linux-return",
       "original": null,
-      "replacement": "← Return to Compare controlled bounded operator work",
+      "replacement": "← Return to Compare bounded work: learner-owned TinyDB benchmark",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },

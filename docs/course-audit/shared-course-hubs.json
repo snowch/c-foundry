@@ -23903,7 +23903,7 @@
       "field": "part/section[1]/section[2]/ol[2]/li[1]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Keep measured work observable",
+      "replacement": "Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -24002,7 +24002,7 @@
       "field": "part/section[1]/section[3]/ol[2]/li[1]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Verify partial tiles and coverage",
+      "replacement": "Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -24101,7 +24101,7 @@
       "field": "part/section[1]/section[4]/ol[2]/li[1]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Sample attribution and call stacks",
+      "replacement": "Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -25280,7 +25280,7 @@
       "field": "part/section[1]/section[5]/ol[2]/li[3]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Compare controlled bounded operator work",
+      "replacement": "Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },

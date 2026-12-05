@@ -2242,7 +2242,7 @@
   ],
   "perf-compiler-2": [
     {
-      "name": "Keep measured work observable",
+      "name": "Keep measured work observable: LTO evidence",
       "input": "",
       "expected": "seed=0 visits=33153 sum=1590546"
     }
@@ -2256,7 +2256,7 @@
   ],
   "perf-locality-2": [
     {
-      "name": "Verify partial tiles and coverage",
+      "name": "Verify tiles and coverage: working sets and prefetch model",
       "input": "",
       "expected": "odd edges=1 visits=12\none=1 visits=12\nlarge=1 visits=12\nempty=1 visits=0\ninvalid=0 retained=0"
     }
@@ -2270,7 +2270,7 @@
   ],
   "perf-counters-2": [
     {
-      "name": "Sample attribution and call stacks",
+      "name": "Sample attribution and call stacks: flame widths",
       "input": "",
       "expected": "synthetic leaves scan=3 parse=2 plan=1\nroot inclusive=6\ninvalid=0 retained=6"
     }
@@ -2419,7 +2419,7 @@
   ],
   "typed-joins-4": [
     {
-      "name": "Compare controlled bounded operator work",
+      "name": "Compare bounded work: learner-owned TinyDB benchmark",
       "input": "",
       "expected": "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256"
     }

@@ -219167,7 +219167,7 @@
       "field": "outline/div[3]/div[6]/details[1]/div[1]/ol[0]/li[1]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Keep measured work observable",
+      "replacement": "Lesson 2: Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -219212,7 +219212,7 @@
       "field": "outline/div[3]/div[6]/details[1]/div[1]/ol[0]/li[1]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Keep measured work observable",
+      "replacement": "Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -219437,7 +219437,7 @@
       "field": "outline/div[3]/div[6]/details[2]/div[1]/ol[0]/li[1]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Verify partial tiles and coverage",
+      "replacement": "Lesson 2: Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -219482,7 +219482,7 @@
       "field": "outline/div[3]/div[6]/details[2]/div[1]/ol[0]/li[1]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Verify partial tiles and coverage",
+      "replacement": "Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -219707,7 +219707,7 @@
       "field": "outline/div[3]/div[6]/details[3]/div[1]/ol[0]/li[1]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Sample attribution and call stacks",
+      "replacement": "Lesson 2: Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -219752,7 +219752,7 @@
       "field": "outline/div[3]/div[6]/details[3]/div[1]/ol[0]/li[1]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Sample attribution and call stacks",
+      "replacement": "Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -222425,7 +222425,7 @@
       "field": "current outline link@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Keep measured work observable",
+      "replacement": "Lesson 2: Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -222479,7 +222479,7 @@
       "field": "current outline link/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Keep measured work observable",
+      "replacement": "Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -223451,7 +223451,7 @@
       "field": "current outline link@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Verify partial tiles and coverage",
+      "replacement": "Lesson 2: Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -223505,7 +223505,7 @@
       "field": "current outline link/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Verify partial tiles and coverage",
+      "replacement": "Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -224477,7 +224477,7 @@
       "field": "current outline link@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Sample attribution and call stacks",
+      "replacement": "Lesson 2: Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -224531,7 +224531,7 @@
       "field": "current outline link/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Sample attribution and call stacks",
+      "replacement": "Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227294,7 +227294,7 @@
       "field": "marked lesson/perf-compiler/2@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Keep measured work observable, marked complete",
+      "replacement": "Lesson 2: Keep measured work observable: LTO evidence, marked complete",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227339,7 +227339,7 @@
       "field": "marked lesson/perf-compiler/2/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Keep measured work observable",
+      "replacement": "Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227492,7 +227492,7 @@
       "field": "marked lesson/perf-locality/2@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Verify partial tiles and coverage, marked complete",
+      "replacement": "Lesson 2: Verify tiles and coverage: working sets and prefetch model, marked complete",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227537,7 +227537,7 @@
       "field": "marked lesson/perf-locality/2/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Verify partial tiles and coverage",
+      "replacement": "Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227690,7 +227690,7 @@
       "field": "marked lesson/perf-counters/2@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 2: Sample attribution and call stacks, marked complete",
+      "replacement": "Lesson 2: Sample attribution and call stacks: flame widths, marked complete",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -227735,7 +227735,7 @@
       "field": "marked lesson/perf-counters/2/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Sample attribution and call stacks",
+      "replacement": "Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -230651,7 +230651,7 @@
       "field": "outline/div[3]/div[6]/details[4]/div[1]/ol[0]/li[3]/a[0]@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 4: Compare controlled bounded operator work",
+      "replacement": "Lesson 4: Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -230696,7 +230696,7 @@
       "field": "outline/div[3]/div[6]/details[4]/div[1]/ol[0]/li[3]/a[0]/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Compare controlled bounded operator work",
+      "replacement": "Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -240200,7 +240200,7 @@
       "field": "current outline link@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 4: Compare controlled bounded operator work",
+      "replacement": "Lesson 4: Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -240254,7 +240254,7 @@
       "field": "current outline link/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Compare controlled bounded operator work",
+      "replacement": "Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -252557,7 +252557,7 @@
       "field": "marked lesson/typed-joins/4@aria-label",
       "kind": "attribute",
       "original": null,
-      "replacement": "Lesson 4: Compare controlled bounded operator work, marked complete",
+      "replacement": "Lesson 4: Compare bounded work: learner-owned TinyDB benchmark, marked complete",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -252602,7 +252602,7 @@
       "field": "marked lesson/typed-joins/4/span[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Compare controlled bounded operator work",
+      "replacement": "Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery."
     },
@@ -269774,7 +269774,7 @@
       "field": "active legacy chapter/div[1]/a[2]/span[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Keep measured work observable",
+      "replacement": "Keep measured work observable: LTO evidence",
       "disposition": "add",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
@@ -269954,7 +269954,7 @@
       "field": "active legacy chapter/div[1]/a[2]/span[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Verify partial tiles and coverage",
+      "replacement": "Verify tiles and coverage: working sets and prefetch model",
       "disposition": "add",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
@@ -270134,7 +270134,7 @@
       "field": "active legacy chapter/div[1]/a[2]/span[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Sample attribution and call stacks",
+      "replacement": "Sample attribution and call stacks: flame widths",
       "disposition": "add",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },
@@ -271349,7 +271349,7 @@
       "field": "active legacy chapter/div[1]/a[4]/span[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Compare controlled bounded operator work",
+      "replacement": "Compare bounded work: learner-owned TinyDB benchmark",
       "disposition": "add",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },

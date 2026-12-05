@@ -441,15 +441,35 @@ async function verifyCheckpoint16(send,frame,report,file='test-results/tinydb-ch
 }
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
  // Preserve existing per-stage bounds and the full sixteen-module sequence.
+ const restoredEditDigests=new Map();
  for (const [project, source, edit] of restoredModules) {
   const reference=source==='column.c'?'column-portable.c':source;
   const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
   const digest=createHash('sha256').update(content+'\n/* '+edit+' */\n').digest('hex');
+  restoredEditDigests.set(source,digest);
   await runTinydbStage(send,frame,report,'restored_edit_'+project,`printf '%s  %s\\n' '${digest}' 'native/projects/tinydb/${source}' | sha256sum -c -`,30000,{project,phase:'edit'},file);
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
   await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:project==='tinydb-transaction'?assertTransactionJourney:project==='tinydb-coordinator'?assertCoordinatorJourney:project==='tinydb-versions'?assertVersionsJourney:project==='tinydb-journal'?assertJournalJourney:project==='tinydb-service'?assertServiceJourney:undefined);
+  if(project==='tinydb-coordinator')await runTinydbStage(send,frame,report,'restored_performance_depth','python3 -u tools/bench_tinydb_operators.py --guest --parallel --compiler gcc',300000,{project,phase:'performance-depth-count-only'},file,lines=>{
+   // The benchmark independently reports the exact source bytes compiled.
+   // Bind the thirteen cumulative learner C files to this fresh restore's
+   // prior digest receipts, never the separate reference shard or cache.
+   assert.equal(lines.filter(line=>/^Host: .*reference=False$/.test(line)).length,1,'Expected actual learner benchmark, not reference');
+   for(const [,source] of restoredModules.slice(0,13)){
+    assert.equal(lines.filter(line=>line===source+' source SHA256: '+restoredEditDigests.get(source)).length,1,'Expected exact edited learner benchmark source: '+source);
+    assert.equal(lines.filter(line=>line.startsWith(source+' source SHA256:')).length,1,'Duplicate learner benchmark source receipt: '+source);
+   }
+   assert.equal(lines.filter(line=>line.startsWith('.reference/')&&line.includes('source SHA256:')).length,0,'Reference source must not substitute for learner benchmark');
+   assert.equal(lines.filter(line=>line==='parallel_clock=none count-only').length,1);
+   assert.equal(lines.filter(line=>line==='PASS wrong reported fresh-copy payload rejected by independent parser').length,1);
+   assert.ok(lines.some(line=>line.startsWith('clock=none count-only sizeof_DbApp=')));
+   assert.equal(lines.filter(line=>line.startsWith('corpus=')&&line.includes('queries_per_method=256')).length,3);
+   assert.equal(lines.filter(line=>line.startsWith('parallel_fixture_rows=9')&&line.includes('method=parallel generation=7 repeats=4 two_jobs=4 count=5 sum=425 min=80 max=90')).length,4);
+   assert.equal(lines.filter(line=>line.startsWith('parallel_fixture_rows=3')&&line.includes('method=parallel generation=7 repeats=4 two_jobs=0 count=2 sum=170 min=80 max=90')).length,4);
+   assert.equal(lines.filter(line=>line.includes('_cpu_s=')||line.includes(' elapsed_ns=')).length,0);
+  });
   if(project==='tinydb-journal')await runTinydbStage(send,frame,report,'restored_contract_tinydb-journal-owner','make project PROJECT=tinydb-journal-owner CC=gcc',240000,{project:'tinydb-journal-owner',phase:'contract'},file,assertJournalOwnerJourney);
  }
 

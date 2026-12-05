@@ -91,6 +91,17 @@ service and verified restart outcomes. The 47 restored POSIX fallback TUs
 compiler path without widened reuse. These are workload and fallback
 obligations, not measured elapsed times.
 
+P2A's actual compiler/SIMD checks remain inside the independent SIMD
+guest shard and P2B's portable count-only method checks inside the
+performance guest shard. P2B additionally executes the actual count-only
+CP13 benchmark after the fresh restored coordinator contract, in the
+same restored learner guest. It reports reference=False and exact
+compiled source hashes for all thirteen selected edited learner C
+modules, bound to the preceding restore's digest preflight. It remains
+an extra substantive command, not another project-profile invocation:
+the 17 restored contracts and all 16 edit receipts remain mandatory.
+No clock/physical speed claim and no timing budget change.
+
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
 fail-closed aggregate. The aggregate requests nine exact successful

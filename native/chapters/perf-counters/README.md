@@ -106,7 +106,7 @@ make example EXAMPLE=perf-counters-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 58.2 Sample attribution and call stacks
+## 58.2 Sample attribution and call stacks: flame widths
 
 Sampling a call stack attributes observations, not an exact count of calls or time in each function.
 
@@ -157,32 +157,34 @@ invalid=0 retained=6
 
 The six samples contain three scan leaves, two parse leaves and one plan leaf. All six include the query root. The invalid leaf cannot index the counts and rejects without publishing a partial count.
 
-**Illustrative stack samples (not collected from a process)**
+**Separate seven-stack synthetic fixture: textual flame widths, not a measured profile**
 
-| Sample | Root | Leaf |
-| --- | --- | --- |
-| 1 | query | scan |
-| 2 | query | parse |
-| 3 | query | scan |
-| 4 | query | plan |
-| 5 | query | scan |
-| 6 | query | parse |
+| Full parent path | Inclusive | Self | Width |
+| --- | --- | --- | --- |
+| root | 7 | 1 | 7/7 |
+| root > plan | 2 | 0 | 2/7 |
+| root > plan > scan | 2 | 2 | 2/7 |
+| root > execute | 4 | 0 | 4/7 |
+| root > execute > scan | 3 | 3 | 3/7 |
+| root > execute > emit | 1 | 1 | 1/7 |
 
 **Watch for:** Sampling can perturb execution; sampling frequency, attribution, stack availability and lost samples matter. A synthetic stack table is not a profiler capture, flame chart or exact elapsed distribution.
 
-**Check:** What does root inclusive=6 mean here?
+**Check:** The synthetic root > plan > scan has two samples and root > execute > scan has three. What widths identify their separate paths?
 
-1. Exactly six function invocations
-2. Six synthetic stacks contain the root
-3. Exactly six elapsed clock cycles
+1. One merged scan width 5/7
+2. Separate widths 2/7 and 3/7
+3. Exact call counts of two and three
 
 <details><summary>Answer</summary>
 
-Six synthetic stacks contain the root. The fixture contains stacks, not call or time records.
+Separate widths 2/7 and 3/7. Attribution keeps the complete parent path; stack sample counts are not exact calls.
 
 </details>
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/perf-counters/2). Change only PLAN in the samples initializer to SCAN. Predict scan=4, parse=2, plan=0 and inclusive=6, then run.
+
+**Extend the example:** Run python3 tools/check_performance_depth.py to aggregate a seven-stack fixture by full parent path. Root includes 7 samples, plan includes 2, execute includes 4; the two scan nodes must remain distinct. Width is inclusive count / total samples; horizontal order is not chronology, height is depth, self count is the samples ending there. Add one root > execute > emit sample: predict root=8, execute=5, emit=2, scan widths 2/8 and 3/8. Optional --profile uses actual Linux perf when available; record the event, frequency, collection errors, unknown/lost frames and any capability skip. Raw stack records are not timing or exact call counts. Add --evidence-dir /tmp/stack-evidence to write the separate synthetic SVG; full paths and counts remain available as text. Recognized complete actual records, if any, get a distinct observed-sample SVG.
 
 ### References and help
 
@@ -212,6 +214,7 @@ Explain one count ratio and one sampled profile without confusing either with me
 
 1. Run both portable fixtures, predict changed input and invalid results.
 2. On supported native Linux optionally run the counter capability probe; record tool/event/permission status.
+3. Predict the seven-stack parent widths and the edited eight-stack fixture; run the synthetic stack aggregation and optionally collect native raw stacks with --profile.
 
 ### Check your work
 

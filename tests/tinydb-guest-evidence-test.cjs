@@ -249,7 +249,17 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    wanted.push({project,phase:'edit',source,digest,lines:[]});
   }
   const oracles={'tinydb-app':appLines,'tinydb-column':columnLines,'tinydb-analytics':analyticsLines,'tinydb-operators':operatorLines,'tinydb-transaction':transactionLines,'tinydb-coordinator':ownerLines,'tinydb-versions':versionsLines,'tinydb-journal':journalLines,'tinydb-journal-owner':journalOwnerLines,'tinydb-service':serviceLines};
-  for(const [project] of [...restoredModules.slice(0,15),['tinydb-journal-owner'],...restoredModules.slice(15)])wanted.push({project,phase:'contract',lines:oracles[project]||[]});
+  const benchmarkLines=['Host: Linux fixture x86_64 visible_cpus=2 reference=False',
+   ...wanted.slice(0,13).map(w=>w.source+' source SHA256: '+w.digest),
+   'clock=none count-only sizeof_DbApp=100',
+   ...['clustered','mixed','reversed'].map(c=>'corpus='+c+' queries_per_method=256'),
+   'parallel_clock=none count-only','PASS wrong reported fresh-copy payload rejected by independent parser',
+   ...[1,2,3,4].flatMap(i=>['parallel_fixture_rows=9 trial='+i+' method=parallel generation=7 repeats=4 two_jobs=4 count=5 sum=425 min=80 max=90','parallel_fixture_rows=3 trial='+i+' method=parallel generation=7 repeats=4 two_jobs=0 count=2 sum=170 min=80 max=90'])
+  ];
+  for(const [project] of [...restoredModules.slice(0,15),['tinydb-journal-owner'],...restoredModules.slice(15)]){
+   wanted.push({project,phase:'contract',lines:oracles[project]||[]});
+   if(project==='tinydb-coordinator')wanted.push({project,phase:'performance-depth-count-only',lines:benchmarkLines});
+  }
   let command,raw='',index=0,opened=false;
   const fake={
    async waitForFunction(fn,markers){
@@ -260,6 +270,10 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
      assert.ok(command.includes(want.digest));
      assert.match(command,/sha256sum -c -/);
      assert.ok(command.includes('native/projects/tinydb/'+want.source));
+    }else if(want.phase==='performance-depth-count-only'){
+     assert.equal(opened,true);
+     assert.match(command,/python3 -u tools\/bench_tinydb_operators.py --guest --parallel --compiler gcc/);
+     assert.doesNotMatch(command,/--reference|--measure/);
     }else{
      assert.equal(opened,true);
      assert.match(command,new RegExp('make project PROJECT='+want.project+' CC=gcc'));
@@ -272,9 +286,14 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
   };
   const report={stages:[],lastCompleted:null};
   await verifyRestoredTinydb(async cmd=>{command=cmd},fake,report,path.join(tmp,'restored.json'),async()=>{assert.equal(index,16);opened=true;});
-  assert.equal(index,33);
+  assert.equal(index,34);
   assert.deepEqual(report.stages.map(s=>[s.project,s.phase]),wanted.map(w=>[w.project,w.phase]));
-  console.log('PASS exact restored 16 source digest stages then 17 genuine contract command stages, same-owner and private scope ordering');
+  assert.deepEqual(report.stages.map(s=>s.timeout),wanted.map(w=>w.phase==='edit'?30000:w.phase==='performance-depth-count-only'?300000:240000));
+  // The same shape with a single wrong learner digest cannot pass.
+  benchmarkLines[1]=benchmarkLines[1].replace(/[a-f0-9]{64}$/,'f'.repeat(64));
+  index=0;opened=false;
+  await assert.rejects(verifyRestoredTinydb(async cmd=>{command=cmd},fake,{stages:[],lastCompleted:null},path.join(tmp,'wrong-bench-source.json'),async()=>{assert.equal(index,16);opened=true;}),/Expected exact edited learner benchmark source/);
+  console.log('PASS exact restored 16 source digest stages then 17 genuine contracts and additional count-only actual learner benchmark; same-owner and private scope ordering, wrong learner source rejected');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 

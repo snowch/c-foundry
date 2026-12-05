@@ -61,6 +61,7 @@ const cases={
    await page.goto(url+'#/capstone/tinydb-checkpoint-'+name);
    const heading='tinydb-checkpoint-'+name,block=page.locator('[aria-labelledby='+heading+']');
    await expect(page.locator('#'+heading)).toBeFocused();
+   if(name==='thirteen'){await expect(block).toContainText('python3 tools/bench_tinydb_operators.py --parallel');await expect(block).toContainText('monotonic whole-action wall time including thread creation/join');await expect(block).toContainText('Count-only is the default');}
    await block.getByRole('link',{name:'Browser Linux'}).click();
    const path='native/projects/tinydb/'+module+'.c';
    await showSource(path,'make project PROJECT=tinydb-'+module);

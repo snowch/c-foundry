@@ -83,3 +83,7 @@ contains your edits, not a hidden reference. Do not overwrite your live work.
 After checkpoint 9 passes, continue to [ANALYTICS.md](ANALYTICS.md) for
 checkpoint 10: compose the existing filter into a bounded inclusive range
 and filtered aggregates using your same learner-owned column module.
+
+Once checkpoint 11 passes, the [operator benchmark](OPERATORS.md) uses these
+actual fresh and reused column actions with AUTO/PORTABLE modes and
+independent full-result checks across a bounded corpus.

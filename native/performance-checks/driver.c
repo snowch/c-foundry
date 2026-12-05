@@ -30,26 +30,54 @@ static bool parse(const char *s, size_t limit, size_t *out) {
     return true;
 }
 static const char *const names[] = {"row","column","tile"};
+/* The normal admission bound is unchanged; the explicitly selected host
+   sweep build admits up to 64 MiB of uint32_t storage. */
+#ifdef PERF_SWEEP
+#define DIM_LIMIT 4096
+#define ELEMENT_LIMIT 16777216
+#else
+#define DIM_LIMIT 2048
+#define ELEMENT_LIMIT 1000000
+#endif
 int main(int argc, char **argv) {
-    size_t rows,cols,seed,reps;
-    if (argc != 5 || !parse(argv[1],2048,&rows) || !parse(argv[2],2048,&cols) ||
+    size_t rows,cols,seed,reps,banks=1;
+#ifdef PERF_SWEEP
+    if (argc==6 && (!parse(argv[5],3,&banks) || !banks)) {
+        fputs("invalid bank count\n",stderr); return 2;
+    }
+    bool argc_ok=argc==5 || argc==6;
+#else
+    bool argc_ok=argc==5;
+#endif
+    if (!argc_ok || !parse(argv[1],DIM_LIMIT,&rows) || !parse(argv[2],DIM_LIMIT,&cols) ||
         !parse(argv[3],96,&seed) || !parse(argv[4],21,&reps) || !reps ||
         (cols && rows > SIZE_MAX/cols)) {
         fputs("invalid dimensions, seed or repetitions\n",stderr); return 2;
     }
     size_t n=rows*cols;
-    if (n>1000000 || n>SIZE_MAX/sizeof(uint32_t)) {
+    if (n>ELEMENT_LIMIT/banks || n>SIZE_MAX/sizeof(uint32_t)/banks) {
         fputs("input too large\n",stderr); return 2;
     }
-    uint32_t *a=n?malloc(n*sizeof(*a)):NULL;
+    uint32_t *a=n?malloc(n*banks*sizeof(*a)):NULL;
     if (n && !a) { fputs("allocation failed\n",stderr); return 2; }
-    uint64_t expected=0;
-    for(size_t i=0;i<n;++i){a[i]=(uint32_t)((i+seed)%97);expected+=a[i];}
+    uint64_t expected[3]={0};
+    /* Distinct initialized seeds prevent a wrong-bank scan from sharing the
+       expected result by construction on the chosen sweep extents. */
+    for(size_t bank=0;bank<banks;++bank){
+        uint32_t *values=n?a+bank*n:NULL;
+        for(size_t i=0;i<n;++i){
+            values[i]=(uint32_t)((i+seed+bank)%97);
+            expected[bank]+=values[i];
+        }
+    }
     /* Warm-up results checked separately, no measurements or sample output. */
-    for(size_t k=0;k<3;++k){
-        ScanResult r;
-        if(!scan(a,rows,cols,16,32,(ScanOrder)k,&r)||r.sum!=expected||r.visits!=n){
-            free(a); fputs("warm-up mismatch\n",stderr); return 1;
+    for(size_t bank=0;bank<banks;++bank){
+        const uint32_t *values=n?a+bank*n:NULL;
+        for(size_t k=0;k<3;++k){
+            ScanResult r;
+            if(!scan(values,rows,cols,16,32,(ScanOrder)k,&r)||r.sum!=expected[bank]||r.visits!=n){
+                free(a); fputs("warm-up mismatch\n",stderr); return 1;
+            }
         }
     }
 #ifdef PERF_POSIX_CLOCK
@@ -62,7 +90,13 @@ int main(int argc, char **argv) {
 #else
     puts("clock=none count-only");
 #endif
+#ifdef PERF_SWEEP
+    printf("allocation_bytes=%zu bank_count=%zu rows=%zu cols=%zu seed=%zu repetitions=%zu\n",
+           n*banks*sizeof *a,banks,rows,cols,seed,reps);
+#endif
     for(size_t trial=0;trial<reps;++trial){
+        size_t bank=trial%banks;
+        const uint32_t *values=n?a+bank*n:NULL;
         for(size_t k=0;k<3;++k){
             /* Rotate all three trial positions; never change the input between scans. */
             size_t index=(trial+k)%3;
@@ -71,14 +105,17 @@ int main(int argc, char **argv) {
             uint64_t start,end;
             if(!read_clock(&start)){free(a);fputs("clock read failed\n",stderr);return 3;}
 #endif
-            bool ok=scan(a,rows,cols,16,32,(ScanOrder)index,&result);
+            bool ok=scan(values,rows,cols,16,32,(ScanOrder)index,&result);
 #ifdef PERF_POSIX_CLOCK
             if(!read_clock(&end)||end<start){free(a);fputs("invalid clock interval\n",stderr);return 3;}
 #endif
-            if(!ok||result.sum!=expected||result.visits!=n){
+            if(!ok||result.sum!=expected[bank]||result.visits!=n){
                 free(a); fputs("result mismatch\n",stderr); return 1;
             }
             printf("trial=%zu order=%s visits=%zu checksum=%" PRIu64,trial,names[index],result.visits,result.sum);
+#ifdef PERF_SWEEP
+            printf(" bank=%zu",bank);
+#endif
 #ifdef PERF_POSIX_CLOCK
             printf(" elapsed_ns=%" PRIu64,end-start);
 #endif

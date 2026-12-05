@@ -100,7 +100,7 @@ make example EXAMPLE=perf-compiler-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 56.2 Keep measured work observable
+## 56.2 Keep measured work observable: LTO evidence
 
 Use a reproducible nontrivial input and an independent checksum before timing. Do not measure setup, printing or an optimized-away calculation.
 
@@ -137,21 +137,21 @@ The full cycles sum to 341 times 96 × 97 / 2. The remaining 76 elements sum to 
 
 **Watch for:** Do not time a compiler invocation as if it were the kernel. LTO may change link-time optimization; compare it as a separate experiment, with the actual flags and lists recorded.
 
-**Check:** What is the purpose of consuming and verifying each measured result?
+**Check:** The checked original result is identical with and without LTO, but linked main now passes constants to printf instead of calling the kernel. What is established?
 
-1. It guarantees all physical loads execute
-2. It checks correctness and gives the work an observable result
-3. It disables all optimization
+1. A guaranteed speedup on every CPU
+2. The observed linked implementation changed while preserving the checked result
+3. That both versions executed the same instructions
 
 <details><summary>Answer</summary>
 
-It checks correctness and gives the work an observable result. It checks observable work, but the compiler can still transform valid code.
+The observed linked implementation changed while preserving the checked result. The actual linked disassembly is evidence of changed code, not a latency observation.
 
 </details>
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/perf-compiler/2). Change seed to 1 and predict sum 1590622 with visits unchanged.
 
-**Extend the example:** Use python3 tools/check_performance.py --compiler gcc for actual original, edited and independent reference fixtures at O0/O2/O3. To opt into native POSIX elapsed samples, add --measure. Compiler diagnostics and listings identify emitted code for a particular build, not dynamic CPU events.
+**Extend the example:** Use python3 tools/check_performance.py --compiler gcc for actual original, edited and independent reference fixtures at O0/O2/O3. To opt into native POSIX elapsed samples, add --measure. Compiler diagnostics and listings identify emitted code for a particular build, not dynamic CPU events. Separate linked-code exercise: run python3 tools/check_performance_depth.py --lto --evidence-dir /tmp/lto-evidence on a supported compiler/linker. Compare identical separate translation units at -O2 and -O2 -flto (both compile and link). Predict after=17 stored=17 sum=10; change the final 4 to 9 and predict sum=15. The linked main and symbols may reveal eliminated calls or constant results; neither proves speed. The omitted-fourth-element mutant returns 9 rather than 10 and must fail both builds. Unsupported LTO is a skip, not a result.
 
 ### References and help
 
@@ -182,6 +182,7 @@ Compare actual compiler choices without changing the result contract.
 1. Run the ordinary and pairwise reductions and edited input.
 2. Compute the independent closed-form checksum for the large initialized input, then edit the seed.
 3. Run python3 tools/check_performance.py --compiler gcc on a native compiler; repeat with clang where available. Record actual compiler, target, flags, diagnostic and output. Use --measure only on a supported native POSIX host.
+4. Run the separate optional LTO comparison in tools/check_performance_depth.py; inspect actual linked symbols and main, or record an unsupported toolchain.
 
 ### Check your work
 
