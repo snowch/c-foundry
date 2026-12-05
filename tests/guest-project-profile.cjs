@@ -1,10 +1,10 @@
 const assert=require('node:assert/strict');
-const {randomBytes}=require('node:crypto');
+const {randomBytes,createHash}=require('node:crypto');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 
 function expectedRecords(modules,phase){
- assert.ok(['cumulative','restored'].includes(phase));
+ assert.ok(['cumulative','learner','reference','restored'].includes(phase));
  const expected=[];
  const prefix="native/projects/tinydb/";
  for(const [index,[project]] of modules.entries()){
@@ -16,8 +16,10 @@ function expectedRecords(modules,phase){
   };
   if(phase==='restored'){add('gcc',false,true);continue;}
   for(const compiler of ['gcc','clang']){
-   add(compiler,false,false);add(compiler,true,true);
+   if(phase!=='reference')add(compiler,false,false);
+   if(phase!=='learner')add(compiler,true,true);
   }
+  if(phase==='reference')continue;
   add('gcc',false,true);
   if(index>=6)add('clang',false,true);
  }
@@ -132,6 +134,19 @@ async function startProjectObjectCache(send,frame){
  return scope;
 }
 
+// Reference-only guest sources and adapters must be the exact checkout bytes,
+ // not learner edits, cached binaries, or substituted already-passing sources.
+async function verifyReferenceInputs(report){
+ assert.equal(report.phase,'reference');
+ const digests=new Map();
+ for(const record of report.records){
+  assert.equal(record.reference,true);
+  for(const [file,digest] of Object.entries({...record.input_sha256,...record.project_header_sha256})){
+   if(!digests.has(file))digests.set(file,createHash('sha256').update(await fs.readFile(file)).digest('hex'));
+   assert.equal(digest,digests.get(file),'Wrong exact reference checkout input bytes: '+file);
+  }
+ }
+}
 async function collectProjectProfile(page,send,file,modules,phase,output='test-results/tinydb-project-profile-'+phase+'.json',options={}){
  assert.match(file,/^\/tmp\/foundry-project-profile-[0-9a-f]{32}\.jsonl$/);
  const downloaded=page.waitForEvent('download',{timeout:90000});
@@ -140,10 +155,11 @@ async function collectProjectProfile(page,send,file,modules,phase,output='test-r
  assert.equal(download.suggestedFilename(),path.basename(file));
  const raw=await fs.readFile(await download.path(),'utf8');
  const report=verifyProfile(raw,modules,phase,options);
+ if(phase==='reference')await verifyReferenceInputs(report);
  await fs.mkdir(path.dirname(output),{recursive:true});
  await fs.writeFile(output,JSON.stringify(report,null,2));
  console.log('TinyDB actual project profile '+JSON.stringify({phase,invocations:report.records.length,...report.totals}));
  return report;
 }
 
-module.exports={expectedRecords,verifyProfile,startProjectProfile,startProjectObjectCache,collectProjectProfile};
+module.exports={expectedRecords,verifyProfile,verifyReferenceInputs,startProjectProfile,startProjectObjectCache,collectProjectProfile};

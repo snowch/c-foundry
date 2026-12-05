@@ -1,7 +1,7 @@
 // Frame actual guest commands so a wrapped echoed marker, incomplete line
 // or earlier invocation can never substitute for a current contract.
 const assert = require('node:assert/strict');
-const {randomBytes} = require('node:crypto');
+const {randomBytes,createHash} = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {captureStage, framedCommand} = require('./cache-geometry-guest-evidence.cjs');
@@ -65,12 +65,19 @@ function assertRecoveryReference(lines){
 function assertRecoveryEdited(lines){
  assert.equal(lines.filter(line=>line.includes(passText)).length,2,'Both current edited-student compilers must report recovery success');
 }
-async function verifyCheckpoint7(send,frame,report,file){
+// Keep the traditional combined local stage; hosted roles own disjoint checks.
+function validateRole(role){assert.ok(['all','learner','reference'].includes(role),'Unknown TinyDB role');}
+async function verifyCheckpoint7(send,frame,report,file,role='all'){
+ validateRole(role);
  for(const cc of ['gcc','clang']){
+  const starter=`(make project PROJECT=tinydb-recovery CC=${cc} >/tmp/tinydb7-starter.log 2>&1; result=$?; cat /tmp/tinydb7-starter.log; test "$result" -ne 0 && grep -Fq '${failureText}' /tmp/tinydb7-starter.log)`;
+  const reference=`make project PROJECT=tinydb-recovery REFERENCE=1 CC=${cc}`;
   await runTinydbStage(send,frame,report,'checkpoint7_'+cc,
-   `(make project PROJECT=tinydb-recovery CC=${cc} >/tmp/tinydb7-starter.log 2>&1; result=$?; cat /tmp/tinydb7-starter.log; test "$result" -ne 0 && grep -Fq '${failureText}' /tmp/tinydb7-starter.log) && make project PROJECT=tinydb-recovery REFERENCE=1 CC=${cc}`,
-   240000,{project:'tinydb-recovery',phase:'starter-reference',compiler:cc},file,assertRecoveryReference);
+   role==='all'?starter+' && '+reference:role==='learner'?starter:reference,
+   240000,{project:'tinydb-recovery',phase:role==='all'?'starter-reference':role==='learner'?'starter':'reference',compiler:cc},file,
+   role==='all'?assertRecoveryReference:role==='learner'?lines=>assert.ok(lines.some(line=>line.includes(failureText)),'Current starter must fail the intended recovery assertion'):lines=>assert.equal(lines.filter(line=>line.includes(passText)).length,1,'Current reference must pass recovery contracts'));
  }
+ if(role==='reference')return;
  await runTinydbStage(send,frame,report,'checkpoint7_edited',
   "cp native/projects/tinydb/.reference/recovery.c native/projects/tinydb/recovery.c && printf '\\n/* recovery verification edit */\\n' >> native/projects/tinydb/recovery.c && make project PROJECT=tinydb-recovery CC=gcc && make project PROJECT=tinydb-recovery CC=clang",
   240000,{project:'tinydb-recovery',phase:'edited'},file,assertRecoveryEdited);
@@ -92,15 +99,17 @@ function assertAppJourney(lines){
 function assertAppStarter(lines){
  assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes(appFailure)),'Current app starter must fail the intended SQL action');
 }
-async function verifyCheckpoint8(send,frame,report,file='test-results/tinydb-checkpoint8-framed-guest.json'){
+async function verifyCheckpoint8(send,frame,report,file='test-results/tinydb-checkpoint8-framed-guest.json',role='all'){
+ validateRole(role);
  for(const cc of ['gcc','clang']){
-  await runTinydbStage(send,frame,report,'checkpoint8_starter_'+cc,
+  if(role!=='reference')await runTinydbStage(send,frame,report,'checkpoint8_starter_'+cc,
    `(make project PROJECT=tinydb-app CC=${cc} >/tmp/tinydb8-starter.log 2>&1; result=$?; cat /tmp/tinydb8-starter.log; test "$result" -ne 0)`,
    240000,{project:'tinydb-app',phase:'starter',compiler:cc},file,assertAppStarter);
-  await runTinydbStage(send,frame,report,'checkpoint8_reference_'+cc,
+  if(role!=='learner')await runTinydbStage(send,frame,report,'checkpoint8_reference_'+cc,
    `make project PROJECT=tinydb-app REFERENCE=1 CC=${cc}`,
    240000,{project:'tinydb-app',phase:'reference',compiler:cc},file,assertAppJourney);
  }
+ if(role==='reference')return;
  await runTinydbStage(send,frame,report,'checkpoint8_edit_source',
   "cp native/projects/tinydb/.reference/app.c native/projects/tinydb/app.c && printf '\\n/* app verification edit */\\n' >> native/projects/tinydb/app.c",
   30000,{project:'tinydb-app',phase:'edit-source'},file);
@@ -158,15 +167,17 @@ function assertColumnReference(lines){
 function assertColumnStarter(lines){
  assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_column_snapshot(&app.table,&snapshot)==DB_OK')),'Column starter must fail intended snapshot contract');
 }
-async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-checkpoint9-framed-guest.json'){
+async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-checkpoint9-framed-guest.json',role='all'){
+ validateRole(role);
  for(const cc of ['gcc','clang']){
-  await runTinydbStage(send,frame,report,'checkpoint9_starter_'+cc,
+  if(role!=='reference')await runTinydbStage(send,frame,report,'checkpoint9_starter_'+cc,
    `(make project PROJECT=tinydb-column CC=${cc} >/tmp/tinydb9-starter.log 2>&1; result=$?; cat /tmp/tinydb9-starter.log; test "$result" -ne 0)`,
    240000,{project:'tinydb-column',phase:'starter',compiler:cc},file,assertColumnStarter);
-  await runTinydbStage(send,frame,report,'checkpoint9_reference_'+cc,
+  if(role!=='learner')await runTinydbStage(send,frame,report,'checkpoint9_reference_'+cc,
    columnReferenceCommand(cc),
    240000,{project:'tinydb-column',phase:'reference',compiler:cc},file,assertColumnReference);
  }
+ if(role==='reference')return;
  await runTinydbStage(send,frame,report,'checkpoint9_edit_source',
   "cp native/projects/tinydb/.reference/column-portable.c native/projects/tinydb/column.c && printf '\\n/* column verification edit */\\n' >> native/projects/tinydb/column.c",
   30000,{project:'tinydb-column',phase:'edit-source'},file);
@@ -176,10 +187,38 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
    240000,{project:'tinydb-column',phase:'edited',compiler:cc},file,assertColumnJourney);
  }
 }
+// Independent early reference oracles. Neither these commands nor the
+// later reference helpers edit a learner module or consume another job's data.
+const earlyReferenceOracles=Object.freeze([
+ ['tinydb',['PASS TinyDB checkpoint 1: copy ownership, validation, insert/find/update/delete, order, capacity, failure invariants and reuse']],
+ ['tinydb-query',['PASS TinyDB checkpoint 2: complete syntax, bounded integers/names, failed parse output, real table dispatch and failure invariants']],
+ ['tinydb-persistence',['PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination']],
+ ['tinydb-pager',['PASS independent page/slot offsets: 27, 5, 121','PASS TinyDB checkpoint 4: packed pages, stable locators, validation and cumulative modules']],
+ ['tinydb-index',['PASS independent separators 5,30,45; sorted leaves, literal locators and inclusive ranges','PASS TinyDB checkpoint 5: bounded index, copied rows and inclusive ranges']],
+ ['tinydb-planner',['PASS independent estimates 9/8, 9/9, 9/16; ordered keys and outer counts','PASS independent observed point/range calls, no scan or stale calls','PASS TinyDB checkpoint 6: snapshot-bound planning and copied ordered results']]
+]);
+function assertEarlyReference(project,lines){
+ const entry=earlyReferenceOracles.find(([name])=>name===project);
+ assert.ok(entry,'Unknown early reference project');
+ for(const line of entry[1])assert.equal(lines.filter(actual=>actual===line).length,1,'Missing/duplicate current reference result: '+line);
+}
+async function verifyTinydbReferences(send,frame,file='test-results/tinydb-reference-framed-guest.json'){
+ const report={stages:[],lastCompleted:null};
+ for(const [project] of earlyReferenceOracles)for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'reference_'+project+'_'+cc,`make project PROJECT=${project} REFERENCE=1 CC=${cc}`,
+   240000,{project,phase:'reference',compiler:cc},file,lines=>assertEarlyReference(project,lines));
+ }
+ await verifyCheckpoint7(send,frame,report,file,'reference');
+ await verifyCheckpoint8(send,frame,report,file,'reference');
+ await verifyCheckpoint9(send,frame,report,file,'reference');
+}
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
  // Preserve existing per-stage bounds and the full nine-module sequence.
  for (const [project, source, edit] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_edit_'+project,`grep -Fq '${edit}' native/projects/tinydb/${source}`,30000,{project,phase:'edit'},file);
+  const reference=source==='column.c'?'column-portable.c':source;
+  const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
+  const digest=createHash('sha256').update(content+'\n/* '+edit+' */\n').digest('hex');
+  await runTinydbStage(send,frame,report,'restored_edit_'+project,`printf '%s  %s\\n' '${digest}' 'native/projects/tinydb/${source}' | sha256sum -c -`,30000,{project,phase:'edit'},file);
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
@@ -187,4 +226,4 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyTinydbReferences,assertEarlyReference,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand};
