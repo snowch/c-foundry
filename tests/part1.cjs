@@ -4,7 +4,7 @@ w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.confirm=
 w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
 for(const f of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','readings','visuals','execution','browser-linux','app'])w.eval(fs.readFileSync('dist/'+f+'.js','utf8'));
 const $=id=>w.document.getElementById(id),go=route=>{w.history.pushState(null,'','#'+route);w.dispatchEvent(new w.HashChangeEvent('hashchange'));};
-const chapters=w.COURSE.chapters.filter(c=>c.part===0);assert.equal(chapters.length,5);assert.ok(chapters.every(c=>c.part===0));assert.equal(w.LESSONS.filter(l=>l.isExample&&chapters.some(c=>c.id===l.chapterId)).length,26);assert.equal(w.LESSONS.filter(l=>!l.isExample).length,17);
+const chapters=w.COURSE.chapters.filter(c=>c.part===0);assert.equal(chapters.length,5);assert.ok(chapters.every(c=>c.part===0));assert.equal(w.LESSONS.filter(l=>l.isExample&&chapters.some(c=>c.id===l.chapterId)).length,26);assert.equal(w.LESSONS.filter(l=>!l.isExample).length,22);
 const originalPanel=w.document.querySelector('.coding-panel');
 const fixtures=JSON.parse(fs.readFileSync('native/examples/tests.json','utf8'));assert.equal(Object.keys(fixtures).length,317);
 for(const c of chapters){

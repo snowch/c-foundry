@@ -512,6 +512,18 @@ make example EXAMPLE=lists-5 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
+## Chapter practice
+
+First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.
+
+### Detach one matching list node
+
+Edit `native/exercises/list-extract.c`, then run:
+
+```sh
+make exercise EXERCISE=list-extract
+```
+
 ## Build it yourself
 
 Implement list operations and compare them with a dynamic array.

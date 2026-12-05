@@ -839,6 +839,13 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   const p2a=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-compiler-simd-depth-delta.json','utf8'));
   assert.equal(new Set(p2a.items.map(keyOf)).size,p2a.items.length);
   assert.ok(p2a.items.every(r=>['simd-compiler','simd-selection','simd-dispatch','maintenance'].includes(r.chapter)));
+  const g4a=JSON.parse(fs.readFileSync('docs/course-audit/g4a-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
+  const g4b=JSON.parse(fs.readFileSync('docs/course-audit/g4b-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4b.items.map(r=>[keyOf(r),r])).size,g4b.items.length);
+  // The combined transfer package has disjoint chapter surfaces and one exact predecessor.
+  assert.equal(g4a.baseline,g4b.baseline);
+  assert.equal(new Set([...g4a.items,...g4b.items].map(keyOf)).size,g4a.items.length+g4b.items.length);
 
 
   const p2b=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-depth-delta.json','utf8'));
@@ -863,6 +870,19 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     // Reverse the new exact successor before replaying all accepted historical
     // chains. Reconcile the current ledger separately, never overwrite history.
     const chapter={...currentChapter,rows:new Map(currentChapter.rows)};
+    const transfer=g4a.items.filter(r=>r.chapter===chapterId);
+    const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);
+    for(const r of [...transfer,...treeGraph]){
+      const id=chapter.key(r.route,r.source,r.field);
+      assert.notDeepEqual(r.original,r.replacement);
+      assert.deepEqual(chapter.rows.get(id)?.sentences||[],r.replacement,'G4 current field');
+      if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(id);
+    }
+    if(mode==='--g4a-baseline'&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),currentChapter,transfer,chapterId);
+    if(mode==='--g4b-baseline'&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),currentChapter,treeGraph,chapterId);
+    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),currentChapter,[...transfer,...treeGraph],chapterId);
+    const p2bCurrent={...chapter,rows:new Map(chapter.rows)};
     // P2B follows P2A on the provisional full #148 F5 chain. Reverse
     // P2B first, retaining the precise prior P2A surface for its delta.
     const performanceDepth=p2b.items.filter(r=>r.chapter===chapterId);
@@ -874,7 +894,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
       else chapter.rows.delete(id);
     }
     if(mode==='--performance-depth-baseline'||mode==='--baseline')
-      verifyDelta(collect(chapterId,p2b.baseline),currentChapter,performanceDepth,chapterId);
+      verifyDelta(collect(chapterId,p2b.baseline),p2bCurrent,performanceDepth,chapterId);
     const p2aCurrent={...chapter,rows:new Map(chapter.rows)};
     const depth=p2a.items.filter(r=>r.chapter===chapterId);
     for(const r of depth){
@@ -909,8 +929,6 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     for(const r of os){if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'E2.1 to E2.2 chain');else if(e23Rows.has(keyOf(r)))assert.deepEqual(e23Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.3 chain');else if(e24Rows.has(keyOf(r)))assert.deepEqual(e24Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.4 chain');else if(e3Rows.has(keyOf(r)))assert.deepEqual(e3Rows.get(keyOf(r)).original,r.replacement,'Historical to E3 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'History to F1 chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else if(f3Rows.has(keyOf(r)))assert.deepEqual(f3Rows.get(keyOf(r)).original,r.replacement,'Historical to F3 chain');else if(f4Rows.has(keyOf(r)))assert.deepEqual(f4Rows.get(keyOf(r)).original,r.replacement,'Historical to F4 chain');else if(f5Rows.has(keyOf(r)))assert.deepEqual(f5Rows.get(keyOf(r)).original,r.replacement,'Historical to F5 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const fd=e22.items.filter(r=>r.chapter===chapterId);
     for(const r of fd){if(e23Rows.has(keyOf(r)))assert.deepEqual(e23Rows.get(keyOf(r)).original,r.replacement,'E2.2 to E2.3 chain');else if(e24Rows.has(keyOf(r)))assert.deepEqual(e24Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.4 chain');else if(e3Rows.has(keyOf(r)))assert.deepEqual(e3Rows.get(keyOf(r)).original,r.replacement,'Historical to E3 chain');else if(f1Rows.has(keyOf(r)))assert.deepEqual(f1Rows.get(keyOf(r)).original,r.replacement,'History to F1 chain');else if(f2Rows.has(keyOf(r)))assert.deepEqual(f2Rows.get(keyOf(r)).original,r.replacement,'Historical to F2 chain');else if(f3Rows.has(keyOf(r)))assert.deepEqual(f3Rows.get(keyOf(r)).original,r.replacement,'Historical to F3 chain');else if(f4Rows.has(keyOf(r)))assert.deepEqual(f4Rows.get(keyOf(r)).original,r.replacement,'Historical to F4 chain');else if(f5Rows.has(keyOf(r)))assert.deepEqual(f5Rows.get(keyOf(r)).original,r.replacement,'Historical to F5 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
-
-
     if(mode==='--reorder-baseline'||mode==='--baseline'){
       verifyDelta(collect(chapterId,reorder.baseline),collect(chapterId,performance.baseline),changed,chapterId);
     }
@@ -945,7 +963,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     for(const r of journal){assert.notDeepEqual(r.original,r.replacement);if(f5Rows.has(keyOf(r)))assert.deepEqual(f5Rows.get(keyOf(r)).original,r.replacement);else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);}
     const service=f5.items.filter(r=>r.chapter===chapterId);
     for(const r of service){assert.notDeepEqual(r.original,r.replacement);assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);}
-    if(mode==='--tinydb-service-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f5.baseline),chapter,service,chapterId);
+    if(mode==='--tinydb-service-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f5.baseline),collect(chapterId,p2a.baseline),service,chapterId);
     if(mode==='--tinydb-journal-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f4.baseline),collect(chapterId,f5.baseline),journal,chapterId);
     if(mode==='--typed-operators-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f2.baseline),collect(chapterId,f3.baseline),operators,chapterId);
     reconcile(currentChapter, chapterId, audit, mode === '--baseline');
