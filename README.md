@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 70 chapters, and 289 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **239 examples run inline; the remaining 50 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 73 chapters, and 297 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **239 examples run inline; the remaining 58 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 

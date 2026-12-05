@@ -405,6 +405,40 @@ make project PROJECT=tinydb-operators</pre>
 <p>Nested pair comparisons, merge run-head comparisons, row sorting, hash build/probe and pair sorting count separate work. The bounded hash index uses four heads and sixteen index slots; this is not total join memory. The optional native benchmark records same-input repeat trials after independent equality checks; no hardware speed claim follows from sixteen rows or browser emulation. Export your edited module and current full eleven-module archive. Restore in a fresh matching guest and rerun all eleven learner contracts before deleting backups.</p>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/operators.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-twelve">
+<h2 id="tinydb-checkpoint-twelve">Checkpoint 12: stage typed transactions and owned snapshots</h2>
+<p>Retain all eleven preceding learner modules. Study <a href="#/chapter/typed-transactions">the portable staged transaction chapter</a>. The plain C17 core uses your actual app and table operations; this is not concurrent atomicity, durable commit or an expanded SQL grammar.</p>
+<h3>1. Predict complete publication</h3>
+<p>Start from generation0 rows (30,Ada,90), (10,Lin,80), (50,Eve,70). Stage UPDATE30→91, DELETE10, INSERT42/Bo88. Predict fresh storage order, generation and old versus fresh analytics [80,100]. Then stage UPDATE30→92 followed by duplicate INSERT42.</p>
+<details><summary>Compare staged publication and rejection</summary><p>Fresh storage IDs 30,50,42, generation1; old IDs 30,10,50 remain generation0. Old analytics sum170; fresh sum179. The later duplicate transaction changes neither live score91 nor generation1 nor the prior success output. Check the complete rows, not only counts.</p></details>
+<h3>2. Extend your actual application</h3>
+<p>Open <a href="#/linux/typed-transactions/make%20project%20PROJECT%3Dtinydb-transaction">Browser Linux</a>. Read <code>TRANSACTION.md</code>, <code>transaction.h</code> and independent <code>transaction-tests.c</code> in native/projects/tinydb. Stage the whole app value, propagate actual first failure, check counter exhaustion before addition, publish complete rows and generation only on success. Copy owned snapshots and run existing typed queries on them.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/transaction.c
+make project PROJECT=tinydb-transaction</pre>
+<details><summary>Separate checkpoint 12 reference run</summary><p>Compare only after attempting your own module. This selects an explicit separate reference.</p><pre>make project PROJECT=tinydb-transaction REFERENCE=1</pre></details>
+<p>Export the twelfth module plus the complete twelve-module archive, restore into a fresh separate guest and rerun all twelve contracts. The portable core also works on supported non-POSIX C17 hosts.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/transaction.c</pre>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-thirteen">
+<h2 id="tinydb-checkpoint-thirteen">Checkpoint 13: bounded POSIX owner and joined analytics</h2>
+<p>Complete checkpoint 12 and read <a href="#/chapter/bounded-coordinator">bounded copied request coordination</a> and <a href="#/chapter/snapshot-workers">joined analytics on immutable snapshots</a>. This module requires POSIX pthreads; on non-POSIX use the portable snapshot with existing analytics or typed selection. Do not expose the live mutable table pointer.</p>
+<h3>1. Predict ticket and generation identity</h3>
+<p>Offer four copied transactions before starting: the successful batch above, late duplicate failure, successful UPDATE42→89, failing DELETE99. What happens to a fifth offer? Predict each reply status and generation, then close admission, drain, join and collect replies by ticket.</p>
+<details><summary>Compare FIFO outcomes and owned snapshots</summary><p>Tickets 1,2,3,4, fifth FULL. Outcomes OK,DUPLICATE,OK,NOT_FOUND; generations 1,1,2,2. Old generation0 sum170 versus fresh generation2 sum180. Completed uncollected replies reserve capacity. Reusing a slot does not reuse an old ticket.</p></details>
+<h3>2. Predict the joined read</h3>
+<p>Revisit the nine-row copied-column fixture at checkpoint 9. Split [80,90] at cut4. Predict local masks, full original indices and IDs, sum and extrema. What if fewer than eight rows exist?</p>
+<details><summary>Compare aligned slice results</summary><p>Left mask5, count2, sum180; right masks10,1, count3, sum245. Combined masks5,10,1, indices0,2,5,7,8, IDs30,50,60,80,90, count5 sum425 min80 max90. Below eight rows use the ordinary path (cut0, no workers). The sixteen-row bound is not a physical speed benchmark.</p></details>
+<h3>3. Build your actual thirteenth module</h3>
+<p>Open <a href="#/linux/snapshot-workers/make%20project%20PROJECT%3Dtinydb-coordinator">Browser Linux</a>; read <code>COORDINATOR.md</code>, <code>coordinator.h</code>, and <code>coordinator-tests.c</code>. Use one actual POSIX writer, condition predicates, reserved copied response slots, protected snapshot copying and two joined disjoint read jobs. Stop admission, drain, join and collect before destroy. Preserve output on acquisition and collaborator failure; never free a possibly live worker context after a genuine failed join.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/coordinator.c
+make project PROJECT=tinydb-coordinator</pre>
+<details><summary>Separate checkpoint 13 reference run</summary><p>The caller observes the actual selected source, real thread acquisition/cleanup and prior transaction/analytics calls. A reference run never overwrites your learner file.</p><pre>make project PROJECT=tinydb-coordinator REFERENCE=1</pre></details>
+<p>Export both new edited modules and the full thirteen-module archive. Restore in a fresh separate guest and rerun all thirteen ordinary contracts with your own source. The isolated restored pthread build uses the original compiler fallback, not an expanded object-cache guarantee.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/transaction.c
+export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>

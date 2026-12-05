@@ -1,26 +1,26 @@
 const assert=require('node:assert/strict');
 const {expectedRecords,verifyProfile}=require('./guest-project-profile.cjs');
-const modules=[['tinydb','table.c'],['tinydb-query','query.c'],['tinydb-persistence','persistence.c'],['tinydb-pager','pager.c'],['tinydb-index','index.c'],['tinydb-planner','planner.c'],['tinydb-recovery','recovery.c'],['tinydb-app','app.c'],['tinydb-column','column.c'],['tinydb-analytics','analytics.c'],['tinydb-operators','operators.c']];
+const modules=[['tinydb','table.c'],['tinydb-query','query.c'],['tinydb-persistence','persistence.c'],['tinydb-pager','pager.c'],['tinydb-index','index.c'],['tinydb-planner','planner.c'],['tinydb-recovery','recovery.c'],['tinydb-app','app.c'],['tinydb-column','column.c'],['tinydb-analytics','analytics.c'],['tinydb-operators','operators.c'],['tinydb-transaction','transaction.c'],['tinydb-coordinator','coordinator.c']];
 function fixture(list,phase){
  return expectedRecords(list,phase).map(w=>{
-  const names=['table.c','query.c','persistence.c','pager.c','index.c','planner.c','recovery.c','app.c','column.c','analytics.c','operators.c'];
+  const names=['table.c','query.c','persistence.c','pager.c','index.c','planner.c','recovery.c','app.c','column.c','analytics.c','operators.c','transaction.c','coordinator.c'];
   const idx=list.findIndex(([project])=>project===w.project);
-  const testNames=['tests.c','query-tests.c','persistence-tests.c','pager-tests.c','index-tests.c','planner-tests.c','recovery-tests.c','app-tests.c','column-tests.c','analytics-tests.c','operators-tests.c'];
-  const inputs=names.slice(0,idx+1).map((file,i)=>'native/projects/tinydb/'+(idx===5&&i===4?'planner-index-observer.c':idx===9&&i===8?'analytics-column-observer.c':idx===10&&i===7?'operators-app-observer.c':idx===10&&i===9?'operators-analytics-adapter.c':(w.reference?'.reference/':'')+file));
+  const testNames=['tests.c','query-tests.c','persistence-tests.c','pager-tests.c','index-tests.c','planner-tests.c','recovery-tests.c','app-tests.c','column-tests.c','analytics-tests.c','operators-tests.c','transaction-tests.c','coordinator-tests.c'];
+  const inputs=names.slice(0,idx+1).map((file,i)=>'native/projects/tinydb/'+(idx===5&&i===4?'planner-index-observer.c':idx===9&&i===8?'analytics-column-observer.c':idx===10&&i===7?'operators-app-observer.c':idx===10&&i===9?'operators-analytics-adapter.c':idx===12&&i===12?'coordinator-test-adapter.c':(w.reference?'.reference/':'')+file));
   inputs.push('native/projects/tinydb/'+testNames[idx]);
   return {schema:1,project:w.project,compiler:[w.compiler],reference:w.reference,sanitize:false,inputs,
-   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length>=8?['app']:[]),...(list.length>=9?['column']:[]),...(list.length>=10?['analytics','analytics-column-observer']:[]),...(list.length===11?['operators','operators-app-observer']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1',...(['tinydb-column','tinydb-analytics'].includes(w.project)&&w.reference?['-DDB_COLUMN_REQUIRE_REFERENCE_PATH']:[]),...((idx===5||idx===9||idx===10)?['-I','/root/work/c-foundry/native/projects/tinydb'+(w.reference?'/.reference':'')]:[]),'-I','/root/work/c-foundry/native/projects/tinydb'],
+   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length>=8?['app']:[]),...(list.length>=9?['column']:[]),...(list.length>=10?['analytics','analytics-column-observer']:[]),...(list.length>=11?['operators','operators-app-observer']:[]),...(list.length>=12?['transaction']:[]),...(list.length===13?['coordinator','coordinator-test-hooks']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1',...(['tinydb-column','tinydb-analytics'].includes(w.project)&&w.reference?['-DDB_COLUMN_REQUIRE_REFERENCE_PATH']:[]),...(idx===12?['-pthread']:[]),...((idx===5||idx===9||idx===10||idx===12)?['-I','/root/work/c-foundry/native/projects/tinydb'+(w.reference?'/.reference':'')]:[]),'-I','/root/work/c-foundry/native/projects/tinydb'],
    compile_exit:0,test_exit:w.pass?0:1,compile_link_ms:20,test_run_ms:1};
  });
 }
 const jsonl=records=>records.map(r=>JSON.stringify(r)).join('\n')+'\n';
-for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modules.slice(0,10),modules]){
+for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modules.slice(0,10),modules.slice(0,11),modules.slice(0,12),modules]){
  for(const phase of ['cumulative','restored']){
   const records=fixture(list,phase),report=verifyProfile(jsonl(records),list,phase);
   assert.equal(report.records.length,phase==='restored'?list.length:5*list.length+Math.max(0,list.length-6));
   assert.equal(report.totals.compileLinkMs,records.length*20);
   assert.equal(report.totals.testRunMs,records.length);
-  assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length+1+(list.length>=10?1:0)+(list.length===11?1:0)));
+  assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length+1+(list.length>=10?1:0)+(list.length>=11?1:0)+(list.length===13?1:0)));
   assert.throws(()=>verifyProfile(jsonl(records.slice(1)),list,phase),/Wrong number/);
   assert.throws(()=>verifyProfile(jsonl(records).trimEnd(),list,phase),/incomplete/);
   if(list.length>=9&&phase==='cumulative'){
@@ -40,7 +40,7 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modu
     assert.throws(()=>verifyProfile(jsonl(headers),list,phase));
    }
   }
-  if(list.length===11&&phase==='cumulative'){
+  if(list.length>=11&&phase==='cumulative'){
    const i=records.findIndex(r=>r.project==='tinydb-operators'&&r.reference);
    const wrong=structuredClone(records);
    wrong[i].inputs[7]='native/projects/tinydb/.reference/app.c';
@@ -49,13 +49,22 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modu
    delete headers[i].project_header_sha256['native/projects/tinydb/operators-app-observer.h'];
    assert.throws(()=>verifyProfile(jsonl(headers),list,phase));
   }
+  if(list.length===13&&phase==='cumulative'){
+   const i=records.findIndex(r=>r.project==='tinydb-coordinator'&&r.reference);
+   const wrong=structuredClone(records);wrong[i].inputs[12]='native/projects/tinydb/.reference/coordinator.c';
+   assert.throws(()=>verifyProfile(jsonl(wrong),list,phase),/Wrong selected translation-unit path/);
+   const flags=structuredClone(records);flags[i].flags=flags[i].flags.filter(f=>f!=='-pthread');
+   assert.throws(()=>verifyProfile(jsonl(flags),list,phase),/flags\/order/);
+   const headers=structuredClone(records);delete headers[i].project_header_sha256['native/projects/tinydb/coordinator-test-hooks.h'];
+   assert.throws(()=>verifyProfile(jsonl(headers),list,phase));
+  }
   for(const [name,value] of [['project','wrong'],['compiler',['wrong']],['reference',!records[0].reference],['inputs',[]],['inputs',['native/projects/tinydb/wrong.c',records[0].inputs[1]]],['input_sha256',{}],['project_header_sha256',{}],['flags',[]],['flags',[...records[0].flags,'-O2']],['compile_exit',1],['test_exit',records[0].test_exit===0?1:0],['compile_link_ms',null],['test_run_ms',-1]]){
    const bad=structuredClone(records);bad[0][name]=value;
    assert.throws(()=>verifyProfile(jsonl(bad),list,phase),'Must reject '+name);
   }
  }
 }
-console.log('PASS seven/eight/nine/ten/eleven-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls');
+console.log('PASS seven/eight/nine/ten/eleven/twelve/thirteen-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls');
 
 // Independent fixture of a fresh restored cache: no hit may precede a miss,
 // and every hit must retain the complete observed candidate/object identity.
@@ -64,6 +73,11 @@ const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const scope='foundry-restored-objects-'+'1'.repeat(32);
 const reused=fixture(modules,'restored'),seen=new Set();
 for(const r of reused){
+ if(r.project==='tinydb-coordinator'){
+  r.object_reuse={schema:1,scope,mode:'fallback',reason:'ValueError',linked:true,link_ms:null,identity_ms:null,
+   preprocess_attempts:0,fallback_compile_link_ms:40,units:r.inputs.map(input=>({input,status:'fallback'}))};
+  continue;
+ }
  const units=r.inputs.map(input=>{
   const key=digest([input,r.flags]),status=seen.has(key)?'hit':'miss';seen.add(key);
   return {input,key,status,admitted:true,dependency_count:3,dependency_sha256:digest(input),
@@ -73,10 +87,10 @@ for(const r of reused){
  r.object_reuse={schema:1,scope,mode:'objects',linked:true,link_ms:2,identity_ms:3,preprocess_attempts:units.length,units};
 }
 const report=verifyProfile(jsonl(reused),modules,'restored',{expectedScope:scope});
-assert.equal(report.totals.objectReuse.logicalUnits,77);
-assert.equal(report.totals.objectReuse.freshLinks,11);
-assert.ok(report.totals.objectReuse.hits>0);
-assert.equal(report.totals.objectReuse.physicalCompiledUnits+report.totals.objectReuse.hits,77);
+assert.equal(report.totals.objectReuse.logicalUnits,104);
+assert.equal(report.totals.objectReuse.freshLinks,13);
+assert.ok(report.totals.objectReuse.hits>0);assert.equal(report.totals.objectReuse.fallbackUnits,14);
+assert.equal(report.totals.objectReuse.physicalCompiledUnits+report.totals.objectReuse.hits,104);
 const fail=mutate=>{const copy=structuredClone(reused);mutate(copy);assert.throws(()=>verifyProfile(jsonl(copy),modules,'restored',{expectedScope:scope}));};
 fail(c=>c[0].object_reuse.units[0].status='hit');
 fail(c=>c[1].object_reuse.units[0].dependency_sha256='a'.repeat(64));
@@ -95,9 +109,11 @@ fail(c=>c[1].object_reuse.scope='foundry-restored-objects-'+'2'.repeat(32));
 fail(c=>c[1].object_reuse.linked=false);
 fail(c=>c[1].object_reuse.units.pop());
 fail(c=>delete c[0].object_reuse);
+fail(c=>c[12].object_reuse.mode='objects');
+fail(c=>c[12].object_reuse.preprocess_attempts=1);
 const fallback=structuredClone(reused);
 fallback[10].object_reuse={schema:1,scope,mode:'fallback',reason:'ValueError',linked:true,link_ms:null,identity_ms:3,
  preprocess_attempts:1,fallback_compile_link_ms:40,units:fallback[10].inputs.map(input=>({input,status:'fallback'}))};
-assert.equal(verifyProfile(jsonl(fallback),modules,'restored',{expectedScope:scope}).totals.objectReuse.fallbackUnits,12);
+assert.equal(verifyProfile(jsonl(fallback),modules,'restored',{expectedScope:scope}).totals.objectReuse.fallbackUnits,26);
 assert.throws(()=>verifyProfile(jsonl(reused),modules,'restored'),/outside the explicit restored phase/);
 console.log('PASS restored object evidence: fresh scope, key/object lineage, no unadmitted/early hits, complete order, fresh link, fallback and accounting controls');
