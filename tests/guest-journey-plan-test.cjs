@@ -7,16 +7,17 @@ const {createGuestJourney}=require('./guest-journey-plan.cjs');
  assert.deepEqual(tinydb.expected,['bootstrap','tinydb','archive']);
  // Every full journey stage remains required. The bootstrap is deliberately
  // repeated, all other stages execute exactly once across the hosted modes.
- const hostedModes=['simd','performance','machine','tinydb'];
+ const hostedModes=['simd','performance','machine','tinydb-learner','tinydb-reference'];
  const hosted=hostedModes.map(mode=>createGuestJourney('c',mode).expected);
  assert.deepEqual(hosted,[['bootstrap','simd-foundations'],['bootstrap','performance'],
-  ['bootstrap','architecture','manual'],['bootstrap','tinydb','archive']]);
- const counts=Object.fromEntries(full.expected.map(stage=>[stage,hosted.flat().filter(s=>s===stage).length]));
- assert.deepEqual(counts,{bootstrap:4,'simd-foundations':1,performance:1,architecture:1,tinydb:1,manual:1,archive:1});
- assert.deepEqual([...new Set(hosted.flat())].sort(),[...full.expected].sort());
+  ['bootstrap','architecture','manual'],['bootstrap','tinydb','archive'],['bootstrap','tinydb-reference']]);
+ const covered=[...full.expected,'tinydb-reference'];
+ const counts=Object.fromEntries(covered.map(stage=>[stage,hosted.flat().filter(s=>s===stage).length]));
+ assert.deepEqual(counts,{bootstrap:5,'simd-foundations':1,performance:1,architecture:1,tinydb:1,'tinydb-reference':1,manual:1,archive:1});
+ assert.deepEqual([...new Set(hosted.flat())].sort(),covered.sort());
  assert.deepEqual(createGuestJourney('go').expected,['bootstrap','archive']);
  for(const args of [['c','smoke'],['go','tinydb'],['invalid','all'],['c','constructor']])assert.throws(()=>createGuestJourney(...args),/Unknown guest journey/);
- const stages=['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive'];
+ const stages=['bootstrap','simd-foundations','performance','architecture','tinydb','tinydb-reference','manual','archive'];
  assert.deepEqual(createGuestJourney('c','simd').expected,['bootstrap','simd-foundations']);
  for(const mode of ['all','architecture',...hostedModes]){
   const calls=[],journey=createGuestJourney('c',mode,()=>123);

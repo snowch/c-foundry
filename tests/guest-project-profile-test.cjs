@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {expectedRecords,verifyProfile}=require('./guest-project-profile.cjs');
+const {expectedRecords,verifyProfile,verifyReferenceInputs}=require('./guest-project-profile.cjs');
 const modules=[['tinydb','table.c'],['tinydb-query','query.c'],['tinydb-persistence','persistence.c'],['tinydb-pager','pager.c'],['tinydb-index','index.c'],['tinydb-planner','planner.c'],['tinydb-recovery','recovery.c'],['tinydb-app','app.c'],['tinydb-column','column.c']];
 function fixture(list,phase){
  return expectedRecords(list,phase).map(w=>{
@@ -15,9 +15,9 @@ function fixture(list,phase){
 }
 const jsonl=records=>records.map(r=>JSON.stringify(r)).join('\n')+'\n';
 for(const list of [modules.slice(0,7),modules.slice(0,8),modules]){
- for(const phase of ['cumulative','restored']){
+ for(const phase of ['cumulative','learner','reference','restored']){
   const records=fixture(list,phase),report=verifyProfile(jsonl(records),list,phase);
-  assert.equal(report.records.length,phase==='restored'?list.length:5*list.length+Math.max(0,list.length-6));
+  assert.equal(report.records.length,phase==='restored'?list.length:phase==='reference'?2*list.length:phase==='learner'?3*list.length+Math.max(0,list.length-6):5*list.length+Math.max(0,list.length-6));
   assert.equal(report.totals.compileLinkMs,records.length*20);
   assert.equal(report.totals.testRunMs,records.length);
   assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length+1));
@@ -38,6 +38,36 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules]){
  }
 }
 console.log('PASS seven/eight/nine-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls');
+// Independently enumerate the prior full local sequence and exact ordered
+// held-out reference subset. Repeated project names alone cannot pass.
+const key=r=>[r.project,r.compiler,r.reference,r.pass];
+for(const list of [modules.slice(0,7),modules.slice(0,8),modules]){
+ const local=[],learner=[],reference=[];
+ for(const [i,[project]] of list.entries()){
+  for(const cc of ['gcc','clang']){
+   const starter=[project,cc,false,false],ref=[project,cc,true,true];
+   local.push(starter,ref);learner.push(starter);reference.push(ref);
+  }
+  const edited=[[project,'gcc',false,true],...(i>=6?[[project,'clang',false,true]]:[])];
+  local.push(...edited);learner.push(...edited);
+ }
+ for(const [phase,expected] of Object.entries({cumulative:local,learner,reference})){
+  assert.deepEqual(expectedRecords(list,phase).map(key),expected);
+  const records=fixture(list,phase);
+  const duplicate=structuredClone(records);duplicate[1]=duplicate[0];
+  assert.throws(()=>verifyProfile(jsonl(duplicate),list,phase));
+  const reordered=structuredClone(records);[reordered[0],reordered[1]]=[reordered[1],reordered[0]];
+  assert.throws(()=>verifyProfile(jsonl(reordered),list,phase));
+  const reused=structuredClone(records);reused[0].object_reuse={};
+  assert.throws(()=>verifyProfile(jsonl(reused),list,phase),/outside the explicit restored phase/);
+ }
+ const ref=fixture(list,'reference');
+ const wrong=structuredClone(ref);wrong.find(r=>r.project==='tinydb-planner').flags[8]='/root/work/c-foundry/native/projects/tinydb';
+ assert.throws(()=>verifyProfile(jsonl(wrong),list,'reference'),/include path/);
+ assert.throws(()=>verifyProfile(jsonl(fixture(list,'learner')),list,'reference'));
+}
+console.log('PASS exact independent GCC/Clang reference and cumulative learner profile union, order, duplicate, wrong-role, adapter include routing and reuse rejection');
+
 
 // Independent fixture of a fresh restored cache: no hit may precede a miss,
 // and every hit must retain the complete observed candidate/object identity.
@@ -83,3 +113,14 @@ fallback[5].object_reuse={schema:1,scope,mode:'fallback',reason:'ValueError',lin
 assert.equal(verifyProfile(jsonl(fallback),modules,'restored',{expectedScope:scope}).totals.objectReuse.fallbackUnits,7);
 assert.throws(()=>verifyProfile(jsonl(reused),modules,'restored'),/outside the explicit restored phase/);
 console.log('PASS restored object evidence: fresh scope, key/object lineage, no unadmitted/early hits, complete order, fresh link, fallback and accounting controls');
+
+(async()=>{
+ const fs=require('node:fs/promises');
+ const records=fixture(modules,'reference');
+ for(const r of records)for(const digests of [r.input_sha256,r.project_header_sha256])
+  for(const file of Object.keys(digests))digests[file]=createHash('sha256').update(await fs.readFile(file)).digest('hex');
+ await verifyReferenceInputs(verifyProfile(jsonl(records),modules,'reference'));
+ const bad=structuredClone(records);bad[0].input_sha256[bad[0].inputs[0]]='f'.repeat(64);
+ await assert.rejects(verifyReferenceInputs(verifyProfile(jsonl(bad),modules,'reference')),/Wrong exact reference checkout input bytes/);
+ console.log('PASS independent reference checkout source, adapter and header digest validation; wrong literal source rejected');
+})().catch(error=>{console.error(error);process.exitCode=1});
