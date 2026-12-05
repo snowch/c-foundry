@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 197,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-05T13:24:44.965Z",
   "role": "review",
   "started_at": "2026-12-05T13:24:44.965Z",
-  "heartbeat_at": "2026-12-05T13:24:44.965Z",
-  "expires_at": "2026-12-05T13:44:44.965Z",
-  "finished_at": null,
-  "outcome": "Recover expired epoch196; autonomous exact #147 gated independent merge",
+  "heartbeat_at": "2026-12-05T13:27:14.211Z",
+  "expires_at": null,
+  "finished_at": "2026-12-05T13:27:14.211Z",
+  "outcome": "#147 independent guarded merged exact d511ae21 after 16/16; actual aggregate/guest logs verified, deploy active. Release review lane; autonomous goal active, bounded CI and curriculum pipeline ready.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -202,7 +202,10 @@
     "https://github.com/snowch/c-foundry/pull/147#issuecomment-7436948463",
     "https://github.com/snowch/c-foundry/pull/147#issuecomment-7436953951",
     "https://github.com/snowch/c-foundry/actions/runs/47512639845",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7437236833"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7437236833",
+    "https://github.com/snowch/c-foundry/pull/147#issuecomment-7438737399",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7438740960",
+    "https://github.com/snowch/c-foundry/actions/runs/47524962997"
   ],
   "recovery_history": [
     {
@@ -233,5 +236,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T13:24:44.965Z"
+  "updated_at": "2026-12-05T13:27:14.211Z"
 }
