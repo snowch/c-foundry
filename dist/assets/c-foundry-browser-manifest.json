@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1744423,
-  "sha256": "5c9c474f6224a5b4e4902f69b916ee1206971a5aaa28ec808e147d02f92a77e3",
+  "bytes": 1744422,
+  "sha256": "bb432372e55897c95c49c8efec3914594fa5a2c4d217542f58b1bf4eef210601",
   "files": [
     {
       "path": "LICENSE",
@@ -637,7 +637,7 @@
     {
       "path": "docs/compiler-simd-depth.md",
       "bytes": 6371,
-      "sha256": "9fe0effaf9dc83e6ee391688e2757b78516f624af07d166449c33720f7ebd5c1"
+      "sha256": "2030c68a5874dddfdd97c3585f7dffa0c069b51e9c0340f4f9666126626733aa"
     },
     {
       "path": "docs/concept-diagram-review.md",

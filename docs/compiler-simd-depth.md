@@ -1,6 +1,6 @@
 # Compiler and SIMD evidence depth — epic #13, provisional P2A
 
-A successor to the accepted SIMD foundations and applications; this package is staged on the **provisional** cumulative F5 tree `86d36a57f9fc504ccf89a27d3cc4a3bd7653a110`, not a merged or approved successor. The existing models and lessons are retained; the new adjacent lessons are searchable by their subject in Part 9, with no chapter renumbering.
+A successor to the accepted SIMD foundations and applications; this package is staged on the **provisional** cumulative F5 tree `bf2b4eed2d7bdd56f4489c2e553818a409ddf841`, not a merged or approved successor. The existing models and lessons are retained; the new adjacent lessons are searchable by their subject in Part 9, with no chapter renumbering.
 
 | New lesson | Independent result and experiment |
 | --- | --- |

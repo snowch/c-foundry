@@ -1,5 +1,5 @@
 {
-  "baseline": "86d36a57f9fc504ccf89a27d3cc4a3bd7653a110",
+  "baseline": "bf2b4eed2d7bdd56f4489c2e553818a409ddf841",
   "scope": "Exact provisional P2A successor after F5; dual compiler listings and new live mask, staged permutation, AVX512F and scalable SIMD evidence. Requires accepted predecessor re-anchor and independent review.",
   "items": [
     {

@@ -1,5 +1,5 @@
 {
-  "baseline": "86d36a57f9fc504ccf89a27d3cc4a3bd7653a110",
+  "baseline": "bf2b4eed2d7bdd56f4489c2e553818a409ddf841",
   "scope": "Exact P2A architecture discoverability delta; existing recorded x86 call model retained.",
   "items": [
     {
