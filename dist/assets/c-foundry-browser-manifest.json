@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1800613,
-  "sha256": "72bbfa26e37d748b28e53e3f9fbec97675b88e24a0e1c5e7e5f6bcac8166621f",
+  "bytes": 1801145,
+  "sha256": "4b4719f2784cee1161b29b075bd8d18760394e279346c910b6ab2c9c6cb94411",
   "files": [
     {
       "path": "LICENSE",
@@ -11,8 +11,8 @@
     },
     {
       "path": "Makefile",
-      "bytes": 7450,
-      "sha256": "d27a7b7f67ace2ddb9a6484402b38c9f86b6141e394634f29187b6fa26839fea"
+      "bytes": 7511,
+      "sha256": "06b04b5bccdfdf3d5609028284584784a3a667eb4c94da31bc41051137a53f77"
     },
     {
       "path": "README.md",
@@ -6346,8 +6346,8 @@
     },
     {
       "path": "native/performance-checks/README.md",
-      "bytes": 9387,
-      "sha256": "34c8a60e241df39d734080877b8d53d4ecb8985b2385d795fdf6dfd95b600ae8"
+      "bytes": 9647,
+      "sha256": "1c9778e12d73d1872b932deb8e0b33214cade6b1bcdd23ef3aeaf7ffe9280931"
     },
     {
       "path": "native/performance-checks/contract_driver.c",
@@ -6381,8 +6381,8 @@
     },
     {
       "path": "native/performance-checks/prefetch_driver.c",
-      "bytes": 3422,
-      "sha256": "275dba20c87558ae2b0e6b6ed5e8b3bd6d406ec761d4ce97c38ad6a6931420f5"
+      "bytes": 3901,
+      "sha256": "fef4f1ffda49597b577a8d4b25ff91920270a7afa908ea9f2316136b4a0932fc"
     },
     {
       "path": "native/performance-checks/scan.c",
@@ -7246,8 +7246,8 @@
     },
     {
       "path": "tools/check_prefetch.py",
-      "bytes": 8309,
-      "sha256": "e1c4b9a56f13c472e2c2b332160d9bfaed864e250a765e2b750dfc59bc405a7a"
+      "bytes": 9474,
+      "sha256": "833125fe00772b2c393ab5dbdfacd288012241d791e2d15d0a2d53609493596d"
     },
     {
       "path": "tools/check_project_object_reuse.py",

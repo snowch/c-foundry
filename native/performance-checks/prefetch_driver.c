@@ -51,11 +51,21 @@ int main(int argc, char **argv) {
         PrefetchResult sentinel = {UINT64_C(123), 45};
         if (scan[k](NULL, 1, distance, &sentinel) ||
             scan[k](data, n, 0, &sentinel) ||
+            scan[k](data, n, PREFETCH_LIMIT + 1, &sentinel) ||
             scan[k](data, PREFETCH_LIMIT + 1, distance, &sentinel) ||
             scan[k](data, n, distance, NULL) ||
             sentinel.sum != UINT64_C(123) || sentinel.visits != 45) {
             free(data);
             fputs("contract failure\n", stderr);
+            return 1;
+        }
+        /* Arbitrary uint32_t input requires a result wider than 32 bits. */
+        const uint32_t wide[] = {UINT32_MAX, UINT32_MAX, 1};
+        PrefetchResult wide_result;
+        if (!scan[k](wide, 3, 1, &wide_result) ||
+            wide_result.sum != UINT64_C(8589934591) || wide_result.visits != 3) {
+            free(data);
+            fputs("wide checksum failure\n", stderr);
             return 1;
         }
         PrefetchResult warm;

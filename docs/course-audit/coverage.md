@@ -13,9 +13,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 7 | 33 | 48 | 3461 |
 | 8. Concurrency in C | 10 | 29 | 49 | 4291 |
 | 9. SIMD programming in C | 7 | 20 | 34 | 1454 |
-| 10. Performance engineering | 6 | 13 | 25 | 2179 |
+| 10. Performance engineering | 6 | 13 | 25 | 2197 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 4942 |
-| **Total** | **78** | **317** | **488** | **30670** |
+| **Total** | **78** | **317** | **488** | **30688** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -76,7 +76,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [53. Selection, gather and reduction](chapter-53.json) | 6 | 314 |
 | [54. Target-specific SIMD and dispatch](chapter-54.json) | 7 | 315 |
 | [55. Performance experiments and correctness](chapter-55.json) | 5 | 195 |
-| [56. Compiler effects and measurement](chapter-56.json) | 4 | 1058 |
+| [56. Compiler effects and measurement](chapter-56.json) | 4 | 1076 |
 | [57. Locality and bounded traversals](chapter-57.json) | 4 | 243 |
 | [58. Counters and profiling evidence](chapter-58.json) | 4 | 183 |
 | [59. Parallel scaling and work partitioning](chapter-59.json) | 4 | 359 |

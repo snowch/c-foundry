@@ -44,8 +44,7 @@ These are observations on a busy shared virtual host, not comparative physical
 claims; GCC ranges overlap; Clang can choose different loop instructions, so
 neither comparison isolates one instruction's cost. No speed threshold. The
 current browser guest is not a qualified physical target. Native count-only
-coverage is included in the Part 10 make path; unsupported linked instruction
-evidence is explicitly unqualified, and the optional require flag fails it.
+coverage is included in the Part 10 make path; the required native x86-64 GCC/Clang gate sets PREFETCH_REQUIRE=1. Unsupported linked evidence is explicitly unqualified on other targets. Independent review found three safe mutants escaping the original check (distance cap removed, sum narrowed, hint removed); the follow-up adds invalid-distance and literal full-width probes and defined negative controls, and requires linked evidence on the supported host gate.
 
 The current guide and course extension are covered by the exact original/
 replacement delta ledger. Independent technical/learner evidence and actual

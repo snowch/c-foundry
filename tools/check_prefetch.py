@@ -120,7 +120,7 @@ def main():
         old = "result.sum += a[i];"
         require(source.count(old) == 1, "mutation site changed")
         mutant = work / "mutant.c"
-        mutant.write_text(source.replace(old, "result.sum += a[i] + UINT64_C(1);"))
+        mutant.write_text(source.replace(old, "result.sum += a[i] + (n == 5 ? UINT64_C(1) : UINT64_C(0));"))
         _, mutant_obj = build_kernel("mutant", mutant, 1)
         bad = work / "bad"
         link(bad, mutant_obj)
@@ -130,6 +130,23 @@ def main():
             print("PASS wrong-result negative control")
         else:
             raise AssertionError("wrong result escaped independent oracle")
+        # Ensure admission and full-width result checks are genuinely independent.
+        # Both mutants remain defined: small valid arrays, no invalid pointer formed.
+        for name, marker, replacement, diagnostic in (
+            ("distance", " || distance > PREFETCH_LIMIT", "", "contract failure"),
+            ("narrow", old, old + " result.sum = (uint32_t)result.sum;", "wide checksum failure"),
+        ):
+            require(source.count(marker) == 1, "boundary mutation site changed")
+            mutant_file = work / f"{name}.c"
+            mutant_file.write_text(source.replace(marker, replacement))
+            _, control_obj = build_kernel(name, mutant_file, 1)
+            control = work / f"control-{name}"
+            link(control, control_obj)
+            rejected = subprocess.run([str(control), "5", "4", "7", "2"], text=True,
+                                      capture_output=True, timeout=120)
+            require(rejected.returncode == 1 and rejected.stderr.strip() == diagnostic,
+                    f"{name} control escaped expected independent diagnostic")
+            print(f"PASS {name} negative control")
         report = call(str(exe), str(args.elements), str(args.distance), str(args.seed), str(args.repetitions))
         samples = check_report(report, args.elements, args.seed, args.repetitions, args.measure)
         print(f"host={platform.platform()} machine={platform.machine()} target={target}")

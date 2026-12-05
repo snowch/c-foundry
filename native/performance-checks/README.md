@@ -128,12 +128,11 @@ wrong-arithmetic variant. Predict the valid look-ahead positions for
 five elements and distance four; then change `--elements` and
 `--distance` to check boundary behavior, and change `--seed` to predict
 an unfamiliar checksum. Exactly sized and empty allocations, equal and
-larger distances, a null output, and invalid input bounds are covered.
+larger distances, a null output, and both invalid extent and distance bounds are covered. A literal wide-sum case uses two UINT32_MAX values and one; it rejects a defined narrow-accumulator mutant, and a separate defined admission mutant must also fail.
 When available, GNU objdump inspects the actual linked variant and
 baseline, in addition to each compiler's assembly. On a qualified native
 target add `--require-instruction` to reject missing instruction evidence.
-Other targets can exercise correctness but should not claim the instruction
-ran.
+The required native x86-64 GCC/Clang check enforces this flag; heterogeneous guest targets can exercise correctness but should not claim the instruction ran.
 
 The optional monotonic intervals exclude allocation, input generation,
 warmups and output. Both scans use the same allocation and rotate positions

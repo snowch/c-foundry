@@ -94,7 +94,7 @@ check-examples:
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_performance.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_performance_d2.py --compiler '$(CC)' --threads))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_performance_depth.py --compiler '$(CC)' --lto --sweep --max-mib 1))
-	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_prefetch.py --compiler '$(CC)' --elements 257 --repetitions 2))
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_prefetch.py --compiler '$(CC)' --elements 257 --repetitions 2 $(if $(filter 1,$(PREFETCH_REQUIRE)),--require-instruction,)))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 7,$(PART)),:,python3 tools/check_advanced_c.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_processes.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_fd_io.py --compiler '$(CC)'))

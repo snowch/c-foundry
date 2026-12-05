@@ -34,7 +34,7 @@
     "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences.",
     "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences.",
     "p2b": "Extend existing performance evidence with actual linked LTO comparison, bounded useful-byte working-set sweep, full sampled paths, truthful optional native measurement and learner-owned benchmark discovery.",
-    "native-prefetch": "Extend the logical look-ahead with actual qualified native linked hint/no-hint evidence, identical independently checked work, guarded pointer construction and optional recorded host measurement."
+    "native-prefetch": "Extend logical look-ahead with actual qualified native linked hint/no-hint evidence, identical independently checked work, guarded pointer construction and optional recorded host measurement."
   },
   "evidence": {
     "source": "Complete authored C source and independent expected original/edited results; current native mirror.",
@@ -43,7 +43,7 @@
     "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
     "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately.",
     "p2b": "Actual source and native mirror; checked synthetic fixtures, host-native GCC observations and explicit title/guide/benchmark route; independent and hosted acceptance pending.",
-    "native-prefetch": "Complete actual native source, checker and author GCC/Clang linked evidence; explicit virtual host limitation. Independent review and exact hosted integration pending."
+    "native-prefetch": "Complete actual native source, checker and GCC/Clang linked evidence; explicit virtual host limitation, independent controlled mutations corrected. Exact hosted integration pending."
   },
   "fields": [
     {"route": "#/chapter/perf-locality", "source": "dist/part11.js", "field": "intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Relate actual C access order to locality hypotheses, then check every coordinate and boundary before optional native measurement."]]},
