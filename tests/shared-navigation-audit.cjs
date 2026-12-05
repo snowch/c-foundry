@@ -48,6 +48,30 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  open();walk('active shell',q('#course-menu-button'),'open control');add('active shell','open panel',!q('#course-contents').hidden,'state');
  (modern?q('.outline-part > summary'):q('#outline-part')).dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));add('active shell','escape returns focus',d.activeElement.id,'state');add('active shell','escape closes',q('#course-contents').hidden,'state');
  if(modern){
+  if(!baseline){
+   open();const input=q('#contents-search'),clear=q('#contents-search-clear'),results=q('#contents-results'),browse=q('.course-part-list');
+   const searchState=label=>{
+    const route='contents search '+label;
+    walk(route,q('.contents-search-row'),'controls');walk(route,q('#contents-search-status'),'status');walk(route,results,'results');
+    add(route,'input placeholder',input.placeholder,'attribute');add(route,'input maximum length',input.maxLength,'attribute');
+    add(route,'query',input.value||'(empty)','state');add(route,'browse hidden',browse.hidden,'state');
+    add(route,'clear disabled',clear.disabled,'state');add(route,'focus',focusValue(),'state');
+    add(route,'full index URL',q('#contents-full-link').getAttribute('href'),'state');add(route,'location',w.location.hash,'state');
+    add(route,'result count',results.querySelectorAll('.contents-result').length,'count');
+   };
+   searchState('empty');
+   for(const term of ['pointer stride','predicate mask','recovery','printf documentation','Detach one matching list node','Move one item between bounded rings','Find a key past a tombstone','Choose the next active task','Publish a canonical prerequisite order','c','no-such-concept-zzzz','pointer stride pointer stride','one two three four five six seven eight nine ten eleven twelve thirteen']){
+    input.value=term;input.focus();input.dispatchEvent(new w.Event('input',{bubbles:true}));searchState(term);
+   }
+   input.value='pointer stride '.repeat(150);input.dispatchEvent(new w.Event('input',{bubbles:true}));searchState('oversized input');
+   clear.click();searchState('cleared');
+   input.value='pointer stride';input.dispatchEvent(new w.Event('input',{bubbles:true}));input.focus();
+   input.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));searchState('first result focus');
+   go('#/course/contents/1/first-program?'+new URLSearchParams({q:'pointer stride'}));searchState('shared owner URL');
+   go('#/course/contents/1/first-program?'+new URLSearchParams({q:'pointer stride '.repeat(150)}));searchState('oversized owner URL');
+   clear.click();searchState('cleared owner URL');
+   go('#/course');
+  }
   for(const p of parts)walk('active shell',partSummary(p.i),'part summary/'+(p.i+1));
   walk('active shell',q('.outline-workspaces'),'independent workspaces');
  if(!baseline)walk('learning paths',q('#course-contents .learning-paths'),'drawer paths');
@@ -123,6 +147,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  live.window.close();return rows;
 }
 function rationale(row){
+ if(row.route.startsWith('contents search'))return 'Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery.';
  if(row.route==='fallback'||row.route.endsWith(' fallback'))return 'Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI.';
  if(row.route==='live mark update')return 'Completion changes must preserve the browsed part, outline chapter, workspace disclosure and equivalent keyboard focus; marks remain separate from mastery.';
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('marked')||row.field.includes('current outline link'))return 'Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery.';
@@ -132,10 +157,10 @@ function rationale(row){
 const disposition=(old,next)=>old===next?'retain':old===null?'add':next===null?'remove':'revise';
 function validate(ledger,expected){assert.equal(ledger.baseline,base);const recorded={},seen=new Set();for(const r of ledger.items){const k=JSON.stringify([r.route,r.field]);assert.ok(!seen.has(k),k);seen.add(k);assert.ok(r.original!==null||r.replacement!==null,k);assert.equal(r.disposition,disposition(r.original,r.replacement),k);assert.equal(r.rationale,rationale(r),k);if(r.replacement!==null)recorded[k]={route:r.route,field:r.field,kind:r.kind,value:r.replacement};}assert.deepEqual(recorded,expected);}
 const current=inventory();
-if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks and disclosure/focus state; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
+if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks, disclosure/focus and bounded owner-index concept search states; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 const before=inventory({short:true});
-for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));']]){
+for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));'],['dist/course-presentation.js','pointer stride byte offset array index','removed synonym'],['dist/course-presentation.js','MAX_SEARCH_CHARS=120','MAX_SEARCH_CHARS=119'],['dist/course-presentation.js','MAX_SEARCH_RESULTS=20','MAX_SEARCH_RESULTS=19']]){
  const after=inventory({short:true,mutation});assert.ok(JSON.stringify(before)!==JSON.stringify(after),mutation[1]);
  for(const [k,row] of Object.entries(before))if(JSON.stringify(row)!==JSON.stringify(after[k]))assert.notDeepEqual(current[k],after[k],k);
 }

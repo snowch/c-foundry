@@ -508,6 +508,18 @@ make example EXAMPLE=queues-5 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
+## Chapter practice
+
+First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop. Output checks and your explicit practice mark remain separate.
+
+### Move one item between bounded rings
+
+Edit `native/exercises/queue-move.c`, then run:
+
+```sh
+make exercise EXERCISE=queue-move
+```
+
 ## Build it yourself
 
 Verify a circular queue and a postfix evaluator.

@@ -2,11 +2,11 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 20,
   "part": 4,
-  "reviewedItems": 582,
+  "reviewedItems": 665,
   "routes": {
     "#/chapter/graphs": {
       "prerequisites": [],
-      "reviewedItems": 8
+      "reviewedItems": 10
     },
     "#/chapter/graphs/1": {
       "prerequisites": [
@@ -44,6 +44,13 @@
       ],
       "reviewedItems": 114
     },
+    "#/lesson/ready-order": {
+      "prerequisites": [
+        "Understand directed edges and indegree",
+        "Revisit topological sorting (lesson 4)"
+      ],
+      "reviewedItems": 81
+    },
     "#/chapter/graphs/practice": {
       "prerequisites": [
         "Compare distances and validate route edges"
@@ -60,14 +67,16 @@
     "chapter4": "Track indegrees and verify complete order or explicit directed-cycle rejection.",
     "chapter5": "Validate represented nonnegative weights, include zero costs and display unreachable vertices explicitly.",
     "chapter6": "Use actual neighbor-list relaxations, skip stale heap candidates and check bounded predecessor reconstruction.",
-    "chapter7": "Compare all distances and route costs with an independent bounded edge-relaxation reference."
+    "chapter7": "Compare all distances and route costs with an independent bounded edge-relaxation reference.",
+    "g4b": "Add independent bounded tree/graph transfer on unfamiliar bounded fixtures; keep explicit practice marks and output checks separate and preserve the existing workshop."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=4 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "g4b": "Actual browser C TODO starter, variant edit, wrong-result, draft/export/offline checks in tests/tree-graph-transfer-browser.cjs; separate native caller linked to selected source in tools/check_tree_graph_transfer.py."
   },
   "fields": [
     {"route": "#/chapter/graphs", "source": "dist/part4.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Choose a graph representation, track discovery state, and match the route algorithm to the edge-weight contract.", "Represent objects as vertices and relationships as edges."], ["a2", "add", null, "Choose a representation, explore reachable vertices, find components and ordering constraints, then compute shortest paths under an explicit weight contract."]]},
@@ -512,7 +521,7 @@
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.p.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.label.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.nav.18.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "PreviousRoute finding with a priority queue"]]},
+    {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "PreviousPublish a canonical prerequisite order"]]},
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.20", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 21Records, tables, schemas, and keys"]]},
     {"route": "#/chapter/graphs/1", "source": "dist/part4.js", "field": "topics.1.code.output.line18", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "%d ", null]]},
     {"route": "#/chapter/graphs/1", "source": "dist/part4.js", "field": "topics.1.code.output.line60", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "vertices=%d undirected_edges=%zu matrix_cells=%d\\n", null]]},
@@ -584,6 +593,67 @@
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.label.12", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.nav.14.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
     {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "PreviousRoute finding with a priority queue", null]]},
-    {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 21Records, tables, schemas, and keys", null]]}
+    {"route": "#/chapter/graphs/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 21Records, tables, schemas, and keys", null]]},
+    {"route": "#/chapter/graphs", "source": "dist/part4.js", "field": "practiceIntro", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop."], ["a2", "add", null, "Output checks and your explicit practice mark remain separate."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.title", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Publish a canonical prerequisite order"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.time", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "25 min"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tag", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Independent tree/graph transfer"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.concept", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Produce the smallest-ready-first topological order for a bounded directed graph, or reject a cycle without partial publication."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.body", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Review graph representations, topological ordering and the distinction between a directed cycle and a traversed component."], ["a2", "add", null, "This task checks prerequisite readiness, not another shortest-path example."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.detail", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "The caller provides a validated adjacency matrix for zero to six vertices numbered 0 through n−1, with unique directed edges u→v (self-edges are allowed and are cycles)."], ["a2", "add", null, "Input integers fit int."], ["a3", "add", null, "The output array of six unsigned slots is disjoint from the graph."], ["a4", "add", null, "Emit the smallest numbered not-yet-emitted vertex with indegree zero; removing an emitted vertex removes its outgoing edges from the remaining indegrees."], ["a5", "add", null, "If all vertices emit, copy the whole order into the first n output slots; preserve unused slots."], ["a6", "add", null, "The empty graph is valid and changes no slots."], ["a7", "add", null, "If no vertex is ready before n emissions, reject and leave every output slot unchanged."], ["a8", "add", null, "Do not alter the input graph."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.task", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Predict the unfamiliar ready set above."], ["a2", "add", null, "Complete only ready_order."], ["a3", "add", null, "Input is vertex count, edge count, then directed u v pairs in physical input order."], ["a4", "add", null, "Run the sample, try a reversed chain, a disconnected graph and a cycle with some initially ready vertices."], ["a5", "add", null, "Choose Check output; the compiled starter deliberately fails acyclic cases."], ["a6", "add", null, "Compare the optional reference after an attempt."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.hint", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Count incoming edges, keep an emitted flag and a local temporary order. At each step scan vertices from zero for the first not-yet-emitted zero indegree. If none exists, return false before publishing any output. Otherwise emit and decrement outgoing neighbors, then copy only the complete order."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.line11", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "TODO: compute indegrees, choose the smallest ready vertex, and"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.line12", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "publish the temporary complete order only when all vertices emit."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.line16", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Check the full permutation and edge order, independent of ready selection."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.line48", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "The unused output suffix on success, or every slot on failure,"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.line49", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "must retain the sentinel."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.output.line55", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=%d order="]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.output.line56", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "-"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.output.line58", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "%s%u"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.code.output.line59", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, " order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.line30", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Check the full permutation and edge order, independent of ready selection."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.line62", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "The unused output suffix on success, or every slot on failure,"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.line63", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "must retain the sentinel."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.output.line69", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=%d order="]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.output.line70", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "-"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.output.line72", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "%s%u"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.solution.output.line73", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, " order_valid=%d guard_unchanged=%d graph_unchanged=%d\\n"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "5 3 0 2 1 2 1 3"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.0.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Canonical ready tie and isolated vertex"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.0.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "5 3 0 2 1 2 1 3"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.0.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.1.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Reverse prerequisite chain"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.1.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "3 2 2 1 1 0"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.1.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=2,1,0 order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.2.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Disconnected graph with new smaller ready vertex"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.2.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "6 3 4 1 2 3 0 5"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.2.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=0,2,3,4,1,5 order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.3.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "All vertices initially ready"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.3.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 0"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.3.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=0,1,2,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.4.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Empty DAG"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.4.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "0 0"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.4.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=- order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.5.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Self-cycle"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.5.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "1 1 0 0"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.5.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.6.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Cycle after partial ready prefix"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.6.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 3 0 1 1 2 2 1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.6.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.7.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Six vertices, multiple incoming edges"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.7.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "6 5 5 0 4 0 2 3 0 3 1 3"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.tests.7.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ok=1 order=1,2,4,5,0,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.assessment", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "The fixture compares literal canonical orders, independently verifies a permutation and every directed edge, and checks untouched output guards/input."], ["a2", "add", null, "Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft."], ["a3", "add", null, "Finite bounded cases are not a proof of every graph algorithm or memory safety."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.title", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Prediction fixture"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.note", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Unfamiliar input, different from the graded sample below."], ["a2", "add", null, "Predict before checking the answer."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.code.line1", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Initially ready: vertices with no incoming edges."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.code.line2", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Choose the smallest ready vertex each time."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.html", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Vertices: 0, 1, 2, 3"], ["a2", "add", null, "Edges: 2 → 0, 1 → 0"], ["a3", "add", null, "Vertex 3 has no edges."]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.question", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Which complete canonical order should be published?"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.choices.0", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "1,2,0,3"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.choices.1", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "1,2,3,0"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.choices.2", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "0,1,2,3"]]},
+    {"route": "#/lesson/ready-order", "source": "dist/lessons.js", "field": "ready-order.example.why", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Initially ready are 1, 2 and 3."], ["a2", "add", null, "Emit 1 then 2; both prerequisites of 0 are now emitted."], ["a3", "add", null, "Vertex 0 becomes ready and is smaller than 3, so choose 0 before 3."], ["a4", "add", null, "An isolated vertex still belongs to the order."]]}
   ]
 }

@@ -515,3 +515,8 @@ pre.memory-stream{background:var(--soft);color:var(--ink);font:18px/1.6 var(--mo
 .help-errors{margin-block:24px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--soft);min-width:0}.help-errors h2{margin-top:0}.help-errors pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:12px;border:1px solid var(--line);border-radius:5px}.help-posix-demo{margin-top:18px}.help-posix-demo summary{min-height:44px;cursor:pointer}.help-errors select{width:100%;max-width:100%}
 
 .help-attributes{margin-block:24px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--soft);min-width:0}.help-attributes h2{margin-top:0}.help-attributes select{width:100%;max-width:100%}.manual-attributes-link{padding:12px 16px;border-left:3px solid var(--accent);background:var(--soft)}
+
+/* Earlier check rows are retained but never styled as a current pass. */
+#test-context{font-size:15px;color:#afc5bf;margin:0 0 12px;overflow-wrap:anywhere}
+#test-context:empty{margin:0}
+#tests-pane[data-check-state="stale"] .test-row{color:#afc5bf}
