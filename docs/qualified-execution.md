@@ -1,7 +1,7 @@
 # Optional practical experiments: qualified AArch64 SIMD and C diagnostics
 
-These are extensions to **Part 9, Chapter 54, lesson 2** (Other vector instruction families)
-and **Part 2, Files, bytes and correctness, lesson 5** (Diagnostics and sanitizers).
+These are extensions to **Part 9, Chapter 54, lesson 2** (NEON, Wasm SIMD and scalable vectors)
+and **Part 2, Chapter 10, lesson 5** (Testing, sanitizers, portability, and browser runtime limits).
 They use complete editable C sources in [native/qualified-execution](../native/qualified-execution)
 and an independent output checker. They do not add a required installation or change
 TinyDB, course completion, or the normal browser exercises.
@@ -141,13 +141,14 @@ The checker shows the exact compiler/linker commands. It builds with
 cross sysroot. It disassembles the resultant ELF64 AArch64 objects and requires
 actual NEON `cmge v*.4s` and `addv`, and SVE `cntw`, `whilelo`,
 `ld1w`, `cmpge`, `cntp`. QEMU -cpu cortex-a53 runs scalar and NEON
-but refuses SVE; QEMU -cpu max,sve-max-vq=1/2/4 actually reports active vector
-length 128/256/512 bits (4/8/16 int32 lanes) and runs the same variable-length
-binary. The oracle rejects strict greater-than substitutions in both packed
+but refuses SVE; QEMU -cpu max,sve-max-vq=1/2/3/4/8/16 plus explicit
+sve-default-vector-length=16/32/48/64/128/256 bytes actually reports active
+vector length 128/256/384/512/1024/2048 bits (4/8/12/16/32/64 int32 lanes)
+and runs the same variable-length binary. The oracle rejects strict greater-than substitutions in both packed
 functions, without introducing invalid memory accesses.
 
 Observed qualification: all 1056 cases passed per route and per source version,
-including the independent scalar result, across NEON, three active SVE widths,
+including the independent scalar result, across NEON, six active SVE widths,
 and forced scalar. The original positive and edited positive builds and both
 defined wrong-result controls executed. No performance timing was collected. [Observed source hashes, actual
 object instruction lines and runtime summaries](../native/qualified-execution/evidence.txt)

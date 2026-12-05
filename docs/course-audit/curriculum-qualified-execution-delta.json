@@ -44,7 +44,7 @@
         "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.",
         "Optional qualified AArch64 experiment: read docs/qualified-execution.md from the course source archive in Browser Linux (cat docs/qualified-execution.md).",
         "It uses actual separately built NEON/SVE kernels in external QEMU, not the i586 guest; predict six selections at limit zero, then edit the first score from -7 to 0 and check seven.",
-        "SVE runs with 4, 8 and 16 int32 lanes and a live-tail predicate.",
+        "SVE runs with 4, 8, 12, 16, 32 and 64 int32 lanes and a live-tail predicate.",
         "No physical performance inference."
       ]
     }

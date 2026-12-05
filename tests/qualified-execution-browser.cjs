@@ -25,6 +25,7 @@ const editSource=(file,original)=>{
   const {server,url}=await start({root:'.build/site'});
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
   const external=fs.mkdtempSync(path.join(os.tmpdir(),'cf-qualified-export-'));
+  let originClosed=false;
   try {
     fs.cpSync(directory,external,{recursive:true});
     const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
@@ -79,6 +80,10 @@ const editSource=(file,original)=>{
     await page.locator('#download-update').click();
     await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});
     await page.locator('#app-status-close').click();
+    // Stop the actual local origin, independently verify it is refused,
+    // then load from the current release cache rather than a warm server.
+    server.closeAllConnections();await new Promise(r=>server.close(r));originClosed=true;
+    await assert.rejects(fetch(url));
     await context.setOffline(true);
     await page.reload();
     if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').tap();
@@ -91,7 +96,7 @@ const editSource=(file,original)=>{
     await expect(page.locator('.topic-content')).toContainText('external QEMU, not the i586 guest');
     assert.deepEqual(errors,[]);
     await context.close();
-    console.log('PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration');
+    console.log('PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration with refused origin');
     // Optional on an explicitly qualified external Linux host, not on the browser guest.
     if(process.env.QUALIFIED_EXTERNAL==='1') {
       for(const mode of ['scalar','diagnostics']) {
@@ -105,6 +110,6 @@ const editSource=(file,original)=>{
     }
   }finally{
     fs.rmSync(external,{recursive:true,force:true});
-    await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));
+    await browser.close();if(!originClosed){server.closeAllConnections();await new Promise(r=>server.close(r));}
   }
 })().catch(e=>{console.error(e);process.exitCode=1});

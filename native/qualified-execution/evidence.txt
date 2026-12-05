@@ -26,7 +26,10 @@ PASS neon lanes=4 edited=0 cases=1056 all/none/equal, guarded tail + aligned, sc
 PASS cortex-a53 refuses unavailable SVE
 PASS sve lanes=4 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS sve lanes=8 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=12 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS sve lanes=16 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=32 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=64 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS independent oracle rejects defined wrong comparison: wrong result: 0 4 0 0 2 1 1 4; expected [0, 4, 0, 0, 2, 2, 1, 4]
 PASS independent oracle rejects defined wrong comparison: wrong result: 0 2 8 0 1 0 1 8; expected [0, 2, 8, 0, 1, 1, 1, 8]
 Source SHA-256 (edited=1):
@@ -51,7 +54,10 @@ PASS neon lanes=4 edited=1 cases=1056 all/none/equal, guarded tail + aligned, sc
 PASS cortex-a53 refuses unavailable SVE
 PASS sve lanes=4 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS sve lanes=8 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=12 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS sve lanes=16 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=32 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
+PASS sve lanes=64 edited=1 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 
 === diagnostics ===
 Source SHA-256 (edited=0):
@@ -83,6 +89,7 @@ f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
 0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71 sve.c
 PASS scalar lanes=0 edited=0 cases=1056 all/none/equal, guarded tail + aligned, scalar oracle & vector entries
 PASS portable-only build explicitly refuses packed routes
+PASS independent oracle rejects defined wrong comparison: wrong result: 0 2 8 0 0 0 0 0; expected [0, 2, 8, 0, 1, 1, 0, 0]
 Source SHA-256 (edited=1):
 1b22b6bcbf36589c0507c49c6ad4cfe3c39707c739e834a2a392e36176a676c9 driver.c
 f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453 packed.h
@@ -97,4 +104,3 @@ PASS active current service worker
 PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration
 Exact exported edited source hashes matched the edited source hashes above.
 External GCC scalar/ASan/UBSan and actual QEMU NEON/SVE checks repeated successfully.
-

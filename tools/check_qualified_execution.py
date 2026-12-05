@@ -72,7 +72,7 @@ def negative(prefix, binary, route, lanes, edited):
         raise RuntimeError("wrong comparison accepted")
 
 
-def scalar(src, work, cc, edited):
+def scalar(src, work, cc, edited, controls):
     binary = work / "scalar"
     run([cc, *FLAGS, "-O2", "-fno-tree-vectorize", "-DCF_SCALAR_ONLY", src / "driver.c", "-o", binary])
     check_route([], binary, "scalar", 0, edited)
@@ -80,6 +80,16 @@ def scalar(src, work, cc, edited):
         result = run([binary, route], code=77)
         require(result.stdout == f"unsupported route={route}\n", "incorrect fallback message")
     print("PASS portable-only build explicitly refuses packed routes")
+    if controls:
+        path = src / "driver.c"
+        original = path.read_text()
+        try:
+            change(path, "total += p[i] >= limit;", "total += p[i] > limit;")
+            run([cc, *FLAGS, "-O2", "-fno-tree-vectorize", "-DCF_SCALAR_ONLY",
+                 path, "-o", binary])
+            negative([], binary, "scalar", 0, edited)
+        finally:
+            path.write_text(original)
 
 
 def arm(src, work, args, edited, controls):
@@ -124,8 +134,11 @@ def arm(src, work, args, edited, controls):
     require(run([*base_cpu, binary, "sve"], code=77).stdout == "unsupported route=sve\n",
             "missing hardware capability refusal")
     print("PASS cortex-a53 refuses unavailable SVE")
-    for vq in (1, 2, 4):
-        check_route([qemu, "-cpu", f"max,sve-max-vq={vq}"], binary, "sve", 4*vq, edited)
+    for vq in (1, 2, 3, 4, 8, 16):
+        # Linux-user QEMU defaults to at most 64 bytes; explicitly request
+        # all tested lengths, then independently verify PR_SVE_GET_VL.
+        cpu = f"max,sve-max-vq={vq},sve-default-vector-length={16*vq}"
+        check_route([qemu, "-cpu", cpu], binary, "sve", 4*vq, edited)
     if controls:
         for unit, old, new, cpu, lanes in (
                 ("neon", "vcgeq_s32", "vcgtq_s32", base_cpu, 4),
@@ -229,7 +242,7 @@ def main():
                 for name in names:
                     print(hashlib.sha256((src / name).read_bytes()).hexdigest(), name)
                 if args.mode == "scalar":
-                    scalar(src, work, args.cc, edited)
+                    scalar(src, work, args.cc, edited, not edited)
                 elif args.mode == "arm":
                     arm(src, work, args, edited, not edited)
                 else:
