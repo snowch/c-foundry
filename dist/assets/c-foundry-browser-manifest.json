@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1573541,
-  "sha256": "195e5a5ab8333816eef0e96c080c788bd1c141a1fd5d3e64f96bd4a48e2af40e",
+  "bytes": 1573983,
+  "sha256": "9edc6547e5208e9dc6a88266ac1fa0544c09821d0f227cbd6c5c7dd6423a770f",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 12122,
-      "sha256": "01ae9a61749a36360bc140bfe61200c6e24d6492895bb5c3e6e1d1cea89db858"
+      "bytes": 12552,
+      "sha256": "fd1d2f80599e4c4a56f950dc8e0a96f09c53967543381d32f2537d6f03b5e3c0"
     },
     {
       "path": "docs/browser-examples.md",
@@ -681,8 +681,8 @@
     },
     {
       "path": "docs/navigation-review.md",
-      "bytes": 4446,
-      "sha256": "0a6781928d733b9c9b6c3ae540b7377f9455c8b88c76e5e22c12ba5fd830e4b8"
+      "bytes": 5520,
+      "sha256": "d7ba1b7a88bd4f7405842098319e104a30677030c9de5345cf598527cd178be4"
     },
     {
       "path": "docs/offline-update-design.md",
