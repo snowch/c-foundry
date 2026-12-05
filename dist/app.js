@@ -362,7 +362,7 @@
         const results=data.results;
         $('output').textContent=(data.diagnostics?'Compiler diagnostics:\n'+data.diagnostics+'\n\n':'')+(results[0].actual||'(no output)');
         $('engine-status').textContent=mode==='check'?'Practice checks finished':'Run finished';
-        hasOutput=true;outputContext(data.target?(data.target.engine?`${data.target.compiler} · ${data.target.triple} · SIMD128 target (-msimd128, -O0). Module SHA-256: ${data.target.sha256}. A target alone does not prove the vector branch ran.`:data.target.reason):'');state.results[runLesson.id]={output:$('output').textContent};save();
+        hasOutput=true;outputContext(data.target?(data.target.engine?`Engine supports standard SIMD128 · ${data.target.compiler} · ${data.target.triple} · SIMD128 target (-msimd128, -O0). Module SHA-256: ${data.target.sha256}. A target alone does not prove the vector branch ran.`:data.target.reason):'');state.results[runLesson.id]={output:$('output').textContent};save();
         if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:{...runSnapshot,output:results[0].actual}}));
         if(mode==='check') {
           const passed=results.filter(r=>r.pass).length;
