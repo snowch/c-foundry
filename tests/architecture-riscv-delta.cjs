@@ -10,7 +10,7 @@ function rationale(r){
  return 'Connect foundational C concepts to the relevant verified RISC-V lesson, preserving existing actual x86-64 model and independent transfers.';
 }
 function reverse(current,items){const seen=new Set();for(const r of items){const id=key(r);assert.ok(!seen.has(id));seen.add(id);assert.notEqual(r.original,r.replacement);assert.equal(r.disposition,disposition(r));assert.equal(r.rationale,rationale(r));assert.equal(current.get(id)??null,r.replacement,id);if(r.original===null)current.delete(id);else current.set(id,r.original);}return current;}
-function beforeRiscv(current){const delta=JSON.parse(fs.readFileSync(path));assert.equal(delta.baseline,baseline);return reverse(current,delta.items);}
+function beforeRiscv(current){const delta=JSON.parse(fs.readFileSync(path));assert.equal(delta.baseline,baseline);assert.throws(()=>reverse(new Map(current),delta.items.map((r,i)=>i?r:{...r,rationale:'unreviewed'})));const before=reverse(current,delta.items);assert.deepEqual(before,previous(),'RISC-V delta must reconstruct the exact corrected #150 inventory');return before;}
 module.exports={beforeRiscv};
 if(require.main===module){
  const current=map(JSON.parse(fs.readFileSync(ledger)).items);

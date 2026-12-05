@@ -1410,7 +1410,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Export your current C and inspect actual generated RISC-V instructions",
+      "replacement": "Edit and export a small C function and inspect actual generated RISC-V instructions",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2100,7 +2100,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "After learning C parameters and return values, follow one small function through real tools. Review",
+      "replacement": "This separate experiment does not copy or modify your C lesson draft. Use browser Back to return to the exploration you came from, or use the canonical C lesson and chapter-contents links above. After learning C parameters and return values, follow this small editable function through real tools. Review",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2150,7 +2150,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Under RV64 LP64D, unsigned long is 64 bits. The supplied caller passes a = 7 in a0 and b = 5 in a1. Predict the result and the value in a0 after return. The starter uses multiplication by 2 and addition of 3; change the multiplier to 3 and predict again. Unsigned arithmetic is modulo 2 to the power 64; these small inputs do not wrap.",
+      "replacement": "Under RV64 LP64D, unsigned long is 64 bits. The supplied caller passes a = 7 in a0 and b = 5 in a1. Keep this freestanding function named lesson with the same two parameters; do not add main, system headers or library calls. Predict the result and the value in a0 after return. The starter uses multiplication by 2 and addition of 3; change the multiplier to 3 and predict again. Unsigned arithmetic is modulo 2 to the power 64; these small inputs do not wrap.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2830,7 +2830,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2840,7 +2840,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -4920,7 +4920,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -4930,7 +4930,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -5120,7 +5120,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -5130,7 +5130,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -7410,7 +7410,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -7420,7 +7420,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -7610,7 +7610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -7620,7 +7620,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -10260,7 +10260,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -10270,7 +10270,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -10460,7 +10460,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -10470,7 +10470,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13310,7 +13310,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13320,7 +13320,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13510,7 +13510,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13520,7 +13520,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16600,7 +16600,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16610,7 +16610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16830,7 +16830,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16840,7 +16840,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -19930,7 +19930,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -19940,7 +19940,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -20130,7 +20130,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -20140,7 +20140,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -23000,7 +23000,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -23010,7 +23010,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -23200,7 +23200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -23210,7 +23210,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -27990,7 +27990,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -28000,7 +28000,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -28190,7 +28190,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -28200,7 +28200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -32200,7 +32200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -32210,7 +32210,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -33650,7 +33650,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -33660,7 +33660,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38040,7 +38040,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38050,7 +38050,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -41190,7 +41190,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -41200,7 +41200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44250,7 +44250,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44260,7 +44260,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -46990,7 +46990,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -47000,7 +47000,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -50690,7 +50690,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -50700,7 +50700,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -50890,7 +50890,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -50900,7 +50900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -53990,7 +53990,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Try current C → real RISC-V listings",
+      "replacement": "Try a separate editable C function → actual RISC-V listings",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -54000,7 +54000,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "(export your current C source first if storage is unavailable).",
+      "replacement": ". This opens an independent experiment, not your current C lesson source. Export the lesson draft first if its storage is unavailable; use browser Back to return here.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

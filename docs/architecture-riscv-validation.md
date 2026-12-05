@@ -106,3 +106,22 @@ route reentry and reload, no script injection, independent completion,
 offline in-tab navigation and export, and blocked-storage recovery.
 The second requires a local qualified RISC-V Clang; the third is opt-in
 because it loads a separate published site and actual browser runtime.
+
+## ISA/ABI and preserved model review
+
+The local comparisons explicitly place the RV64 instruction vocabulary
+before each recorded foundational x86-64 model on its standalone route.
+The existing model steps, listings, input fixtures and transfer answers
+are still x86-64, not ports or live RISC-V traces. The exact target and its
+ABI remain visible with each recording. The RISC-V explanatory sketches
+describe instruction operations, not purported compiler output. The actual
+current-source listings are obtained only through the dedicated experiment.
+
+Semantics cross-checked against the official
+[RV32I instruction definitions](https://docs.riscv.org/reference/isa/unpriv/rv32.html),
+[RV64I word and memory instruction definitions](https://docs.riscv.org/reference/isa/unpriv/rv64.html),
+and [RISC-V ELF psABI](https://riscv-non-isa.github.io/riscv-elf-psabi-doc/),
+all HTTP 200. In particular the branch registers are compared directly,
+RV64 W arithmetic sign-extends, lb/lbu and lw/lwu extend to XLEN, a0–a7 are
+argument registers, ra is x1, and standard ABI stack entry alignment is
+128 bits. This does not assert every C operation becomes those instructions.

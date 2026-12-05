@@ -6,11 +6,11 @@ const targets={
  predictor:['branch-prediction-model'],pipeline:['five-stage-pipeline'],locality:['cache-mapping-lru'],'cache-geometry':['cache-mapping-lru'],simd:['vector-mask-strip-mining']
 };
 async function verifyRiscv(){
- const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath()),headless:true});
+ const {server,url}=await start({root:process.env.SITE_ROOT||'.build/site'}),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath()),headless:true});
  try{
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(url+'#/architecture');await page.getByRole('link',{name:'Export your current C and inspect actual generated RISC-V instructions'}).click();
+  await page.goto(url+'#/architecture');await page.getByRole('link',{name:'Edit and export a small C function and inspect actual generated RISC-V instructions'}).click();
   const editor=page.getByLabel('C function to export (current draft)'),download=page.getByRole('button',{name:'Download current C source (.c)'});
   await expect(page.getByRole('heading',{name:'Current C to real RISC-V listings'})).toBeVisible();
   await expect(editor).toHaveValue(starter);
@@ -28,7 +28,7 @@ async function verifyRiscv(){
    await page.setViewportSize({width,height:900});
    await expect(download).toBeVisible();assert.ok((await download.boundingBox()).height>=44);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const lab=page.getByRole('link',{name:'Open RISC-V Assembly Lab Playground (new tab)'});
-   await expect(lab).toHaveAttribute('href','https://snowch.github.io/riscv-assembly-lab/playground/');await expect(lab).toHaveAttribute('target','_blank');await expect(lab).toHaveAttribute('rel','noopener noreferrer');
+   await expect(lab).toHaveAttribute('href','https://snowch.github.io/riscv-assembly-lab/playground/');await expect(lab).toHaveAttribute('target','_blank');await expect(lab).toHaveAttribute('rel','noopener noreferrer');assert.ok((await lab.boundingBox()).height>=44);
    await expect(page.getByText('Return to chapter contents',{exact:true})).toBeVisible();
   }
   // Navigation and reload retain the exact edited source, independently of transfer and lesson completion progress.
@@ -52,13 +52,18 @@ async function verifyRiscv(){
    for(const [id,slugs] of Object.entries(targets)){
     await page.goto(url+'#/architecture/'+id);
     const card=page.locator('.machine-riscv-context');await expect(card).toBeVisible();
-    await expect(card).toContainText('No assembly-course completion is required');
+    await expect(card).toContainText('No assembly-course completion is required');await expect(card).toContainText('independent experiment, not your current C lesson source');
     const links=await card.locator('a[target="_blank"]').evaluateAll(nodes=>nodes.map(a=>[a.href,a.rel]));
-    assert.deepEqual(links,slugs.map(slug=>['https://snowch.github.io/riscv-assembly-lab/lessons/'+slug+'/','noopener noreferrer']));
+    assert.deepEqual(links,slugs.map(slug=>['https://snowch.github.io/riscv-assembly-lab/lessons/'+slug+'/','noopener noreferrer']));assert.ok(await card.locator('a').evaluateAll(nodes=>nodes.every(a=>a.getBoundingClientRect().height>=44)));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,id+' '+width);
    }
   }
-  await page.goto(url+'#/chapter/functions/2');await expect(page.locator('.machine-riscv-context')).toContainText('Argument and return convention');await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').tap();await expect(editor).toHaveValue(edited);
+  await page.goto(url+'#/chapter/functions/2');await expect(page.locator('.machine-riscv-context')).toContainText('Argument and return convention');
+  const cDraft=page.locator('#editor');await cDraft.waitFor();const cText=(await cDraft.inputValue())+'\n/* retained C lesson draft */\n';await cDraft.fill(cText);
+  await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').tap();await expect(editor).toHaveValue(edited);
+  await page.goBack();await expect(cDraft).toHaveValue(cText);await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').tap();await expect(editor).toHaveValue(edited);
+  await page.locator('#preview-content a[href="#/chapter/functions/2"]').first().click();await expect(cDraft).toHaveValue(cText);
+  await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').tap();await expect(editor).toHaveValue(edited);
   // On failed storage, do not drop the in-memory draft on route navigation.
   await page.evaluate(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='c-foundry:riscv-listing-draft:v1')throw Error('blocked');return set.call(this,key,value);};});
   await editor.fill(edited+'// unsaved\n');await expect(page.locator('[data-rv-draft-status]')).toContainText('Browser storage is unavailable');
