@@ -228,7 +228,7 @@ const { chromium, expect } = require("playwright/test"),
         await go("#/lesson/" + id);
         await expect(
           page.locator("#course-breadcrumbs [aria-current]"),
-        ).toContainText("Practice:");
+        ).toHaveText("Practice");
         await expect(
           page.locator(
             '#course-breadcrumbs a[href="#/chapter/' + chapter.id + '"]',

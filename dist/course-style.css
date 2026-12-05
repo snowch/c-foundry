@@ -189,10 +189,8 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 /* Keep the learner's page and the part they are inspecting independently visible. */
 .course-location{align-items:center;column-gap:20px}
 .course-position{flex:1 1 19rem;min-width:0}
-.location-caption{display:block;font-size:.875rem;color:var(--muted)}
-#location-title{display:block;font-size:1.15rem;line-height:1.35;margin:.15rem 0;font-weight:650}
+.jump-to-code{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:transparent;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
 #course-breadcrumbs [aria-current]{color:var(--ink);font-weight:600}
-#location-title[hidden]+#course-breadcrumbs{font-size:1.2rem}
 /* The course index and chapter list share a screen on tablet and desktop. */
 #course-contents{padding:0 0 1rem;border:0}
 .contents-cover{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:clamp(18px,3vw,36px);background:#123e34;color:#fff}

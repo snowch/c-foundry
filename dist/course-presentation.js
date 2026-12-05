@@ -18,15 +18,20 @@
     row = document.createElement("section");
   row.className = "course-navigation";
   row.innerHTML =
-    '<div class="course-location"><div class="course-position"><span class="location-caption">You are here</span><strong id="location-title" hidden></strong><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><span id="course-control-slot"></span><button type="button" class="quiet-button" id="course-open-editor" hidden>Open editor</button></div><div id="course-contents" hidden></div>';
+    '<div class="course-location"><div class="course-position"><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><span id="course-control-slot"></span></div><div id="course-contents" hidden></div>';
   document.querySelector("main").before(row);
   $("course-control-slot").append(button);
   button.innerHTML = "Course contents " + materialSymbol("expand_more");
   button.setAttribute("aria-controls", "course-contents");
-  const editorShortcut = $("course-open-editor");
-  editorShortcut.onclick = () => {
-    $("editor").focus({ preventScroll: true });
-    $("editor").scrollIntoView({ block: "center" });
+  const jumpToCode = document.createElement("button");
+  jumpToCode.type = "button";
+  jumpToCode.className = "jump-to-code";
+  jumpToCode.textContent = "Jump to code";
+  jumpToCode.setAttribute("aria-controls", "editor");
+  jumpToCode.onclick = () => {
+    const editor = $("editor");
+    editor.focus({ preventScroll: true });
+    editor.scrollIntoView({ block: "center" });
   };
   const star = document.querySelector(".github-star");
   star.textContent = "Source";
@@ -499,9 +504,6 @@
     }
   });
   function breadcrumbs(current) {
-    const title = $("location-title");
-    title.textContent = current.topic?.title || current.practice?.title || current.chapter?.title || current.part?.title || "";
-    title.hidden = !title.textContent;
     const crumbs = [
       {
         title: current.segments[0] === "course" ? "Course overview" : "All parts",
@@ -535,7 +537,7 @@
           current.chapter.topics.length,
       });
     else if (current.practice)
-      crumbs.push({ title: current.practice.project ? "Chapter practice" : "Practice: " + current.practice.title });
+      crumbs.push({ title: current.practice.project ? "Chapter practice" : "Practice" });
     else if(current.segments[0]==="capstone"&&current.segments[1]&&checkpoints.some(c=>c.href===location.hash)){
       crumbs.push({title:"TinyDB project",href:"#/capstone"},{title:checkpoints.find(c=>c.href===location.hash).title});
     }
@@ -777,7 +779,12 @@
     resources();
     prediction();
     const editor = $("editor");
-    editorShortcut.hidden = !(current.topic || current.practice) || !editor || !!editor.closest("[hidden]");
+    jumpToCode.remove();
+    if ((current.topic || current.practice) && editor && !editor.closest("[hidden]")) {
+      const view = editor.closest("main > section");
+      const task = view.querySelector("[data-code-task], .help-transfer > p, #lesson-task");
+      task?.after(jumpToCode);
+    }
     paging(current);
     for (const label of document.querySelectorAll(".completion-control")) {
       const text = [...label.childNodes].find(
