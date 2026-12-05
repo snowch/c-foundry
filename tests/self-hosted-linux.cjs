@@ -133,6 +133,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
       assert.equal(lines.filter(line=>line===prefix+'packed-dispatch negative control not applicable: no supported packed path').length,1);
      }
     });
+    await runTinydbStage(send,frame,simdReport,'simd_depth_'+cc,'python3 -u tools/check_compiler_simd_depth.py --guest --compiler '+cc,720000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
+     for(const id of ['simd-compiler-3','simd-selection-3','simd-selection-4','simd-dispatch-4','simd-dispatch-5'])assert.equal(lines.filter(line=>line==='PASS independent original and edit: '+id).length,1);
+     for(const marker of ['Mode: guest O2 portable/guarded correctness','Independent AVX512F runtime capability: False','SKIP AVX512F specialized execution and specialized mutants: unavailable','PASS exhaustive live mask, raw wide mask, permutation, exact bounds and mutation controls','PASS native separate architecture caller/callee at -O2 guest','SKIP native SVE runtime: requires compatible AArch64 Linux host and compiler','PASS recorded full listing source hashes and available browser mirror','PASS compiler/SIMD depth native correctness'])assert.equal(lines.filter(line=>line===marker).length,1);
+     for(const limit of [0,1,-2147483648,2147483647])assert.equal(lines.filter(line=>line==='AVX512F limit='+limit+' capability=portable scalar packed-auto=0 packed-forced=0').length,1);
+    });
    }
    console.log('PASS real guest GCC/Clang SIMD originals, edits, controls and compiler invocations');
    });

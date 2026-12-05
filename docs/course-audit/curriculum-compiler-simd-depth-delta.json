@@ -1,0 +1,3080 @@
+{
+  "baseline": "86d36a57f9fc504ccf89a27d3cc4a3bd7653a110",
+  "scope": "Exact provisional P2A successor after F5; dual compiler listings and new live mask, staged permutation, AVX512F and scalable SIMD evidence. Requires accepted predecessor re-anchor and independent review.",
+  "items": [
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [
+        "Implement your changes"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [
+        "Check your work"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [
+        "Both disjoint paths produce the same elementwise output."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [
+        "Exact in-place alias is used only by the ordinary C function."
+      ],
+      "replacement": [
+        "Both disjoint paths produce the same elementwise output."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [
+        "A report or listing is evidence for that invocation, not a universal SIMD or speed claim."
+      ],
+      "replacement": [
+        "Exact in-place alias is used only by the ordinary C function."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [
+        "Mark practice complete"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [
+        "Lesson sequence"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousRestricted pointers and valid overlap"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 50Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "PreviousSame C, two ISAs and ABIs"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler",
+      "source": "dist/part10.js",
+      "field": "outcomes.3",
+      "original": [],
+      "replacement": [
+        "Contrast actual x86-64 System V and AArch64 AAPCS64 compiler listings from one valid C function."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Same C, two ISAs and ABIs"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.line1",
+      "original": [],
+      "replacement": [
+        "Only valid writable unsigned objects are passed to add_read."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line12",
+      "original": [],
+      "replacement": [
+        "stored=%u returned=%u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "The same valid C source has different register assignments and instruction spellings on x86-64 and AArch64."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "Read Pointer load/store and Function calls and return first.",
+        "Both use a recorded x86-64 System V listing and step through architectural state.",
+        "Here, the unsigned add-and-read function updates a live writable object and returns its new value.",
+        "Unsigned addition wraps when necessary.",
+        "LISTING_ONLY omits just the driver and its standard library include so the identical function can be compiled for a second target without a foreign system library.",
+        "A listing is not execution."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "stored=17 returned=17"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "The stored value and returned value must both be 17.",
+        "On the recorded x86-64 Linux System V ABI the pointer arrives in RDI, the unsigned argument in ESI, and the unsigned result in EAX; on the AArch64 Linux AAPCS64 ABI these are X0, W1 and W0 respectively.",
+        "The pointer is 64 bits, the unsigned object 32 bits on both recorded targets.",
+        "The -O0 listings save incoming values on the stack; the -O2 listings reduce the work to register arithmetic and one memory update.",
+        "In the separate caller example the x86 call saves the return address on the stack; AArch64 bl writes the link register X30 (a non-leaf function may save it).",
+        "Both ABIs require suitable stack alignment at calls.",
+        "AArch64 Linux is not every ARM ABI, and macOS uses platform-specific conventions; the exact listing and compiler flags matter."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not identify an ISA with a particular ABI or assume a compiler must create a frame for every C function.",
+        "The recorded cross-target assembly was not executed on ARM hardware.",
+        "Browser Linux emulates a guest x86 target, inline compilation targets WebAssembly, and a native Linux VM does not prove physical performance."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "If the starting value is 30 and the argument is 7, what must be returned and what must be stored on either target?"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "In the recorded AArch64 ABI, where does the unsigned result arrive?"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "W0"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "RDI"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "The first stack argument"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0.",
+        "X0 initially held the pointer; the register may be reused."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change value to 30 and predict stored=37 returned=37.",
+        "Then inspect both -O0 and -O2 native/cross listings.",
+        "Mark where the pointer lives, where the value loads/adds/stores, and how each result reaches the caller."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.title",
+      "original": [],
+      "replacement": [
+        "Read the two actual optimized functions"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.body",
+      "original": [],
+      "replacement": [
+        "These are complete instruction bodies for Clang 19.1.7, -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DLISTING_ONLY, x86_64-linux-gnu and aarch64-linux-gnu.",
+        "What: the x86 add reads the object as a memory operand; the ARM ldr reads it into W9 before register arithmetic and str writes it back.",
+        "Why: the same C update and result can use different ISA operations.",
+        "Trace the initial value 10 and the argument 7 to the returned register and stored object."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.command",
+      "original": [],
+      "replacement": [
+        "x86-64 System V · add_read\nmovl %esi, %eax\naddl (%rdi), %eax\nmovl %eax, (%rdi)\nretq\n\nAArch64 AAPCS64 · add_read\nldr w9, [x0]\nmov x8, x0\nadd w0, w9, w1\nstr w0, [x8]\nret"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.1.title",
+      "original": [],
+      "replacement": [
+        "Compare the actual -O0 and -O2 stack use"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.1.body",
+      "original": [],
+      "replacement": [
+        "At -O0 x86 uses RBP and spills both arguments; AArch64 explicitly reserves 16 bytes and saves X0 and W1.",
+        "At -O2 neither leaf needs these argument spills.",
+        "In the separate -O2 caller, x86 pushq supplies alignment space and callq pushes the continuation; AArch64 stp saves X29/X30 and bl places the continuation into X30.",
+        "This evidence is not a trace of a physical CPU.",
+        "Identify the return result in EAX/W0."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.1.command",
+      "original": [],
+      "replacement": [
+        "x86-64 -O0 excerpt\nmovq %rdi, -8(%rbp)\nmovl %esi, -12(%rbp)\n\nAArch64 -O0 excerpt\nsub sp, sp, #16\nstr x0, [sp, #8]\nstr w1, [sp, #4]\n\nx86-64 -O2 double_next\npushq %rax\ncallq plus_one@PLT\naddl %eax, %eax\npopq %rcx\nretq\n\nAArch64 -O2 double_next\nstp x29, x30, [sp, #-16]!\nmov x29, sp\nbl plus_one\nlsl w0, w0, #1\nldp x29, x30, [sp], #16\nret"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.2.title",
+      "original": [],
+      "replacement": [
+        "Actual native and cross compiler evidence"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.2.body",
+      "original": [],
+      "replacement": [
+        "Download the complete recorded listings below, including both optimization levels for add_read, double_next and plus_one, source hashes, flags and the compiler identity.",
+        "The host process is a KVM x86-64 Linux virtual machine.",
+        "The native unsigned add and actual separate-call driver results are verified independently; cross assembly is explicitly not execution.",
+        "The native source archive includes native/architecture/compiler-depth/clang-19-listings.txt."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.2.command",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_compiler_simd_depth.py --compiler cc --cross-compiler clang"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.3.title",
+      "original": [],
+      "replacement": [
+        "Native x86-64 and AArch64 hosts"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.3.body",
+      "original": [],
+      "replacement": [
+        "Run the same checker on a compatible native Linux or macOS host with a working C17 compiler.",
+        "Record its target and OS.",
+        "The default correctness phase does not require an ARM machine.",
+        "If cross clang is absent, the checker reports a skip; do not claim that target was executed or infer the Apple ABI from Linux AAPCS64."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.artifact.href",
+      "original": [],
+      "replacement": [
+        "assets/compiler-depth-listings.txt"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.artifact.label",
+      "original": [],
+      "replacement": [
+        "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "links.warnings.title",
+      "original": [],
+      "replacement": [
+        "Course notes: warning options"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "links.warnings.note",
+      "original": [],
+      "replacement": [
+        "Look up a diagnostic option and the conditions it reports."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/references.js",
+      "field": "external.warnings.title",
+      "original": [],
+      "replacement": [
+        "GCC manual: warning options"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0.",
+        "X0 initially held the pointer; the register may be reused."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0.",
+        "X0 initially held the pointer; the register may be reused."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "From the two-ISA reading, compare pointer/argument/result registers at -O0 and -O2 and distinguish native execution from cross assembly."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "From the two-ISA reading, compare pointer/argument/result registers at -O0 and -O2 and distinguish native execution from cross assembly."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.9",
+      "original": [],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.10",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "A report or listing is evidence for that invocation, not a universal SIMD or speed claim."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.15",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.16",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.18.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 50Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [
+        "Implement your changes"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [
+        "Check your work"
+      ],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [
+        "The original selected positions are 0,2,4,5,7,8."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [
+        "The original IDs and sum match the independent expected result."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [
+        "A missing tail or wrong batch base changes the independent outcome."
+      ],
+      "replacement": [
+        "The original selected positions are 0,2,4,5,7,8."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [
+        "Mark practice complete"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [
+        "Lesson sequence"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousGather selected IDs and aggregate"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 54A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection",
+      "source": "dist/part10.js",
+      "field": "outcomes.3",
+      "original": [],
+      "replacement": [
+        "Count only live mask bits."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection",
+      "source": "dist/part10.js",
+      "field": "outcomes.4",
+      "original": [],
+      "replacement": [
+        "Distinguish shuffle and scatter maps; validate a complete permutation before publishing output."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Live-mask population count"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.line5",
+      "original": [],
+      "replacement": [
+        "A mask represents at most eight lanes.",
+        "Bits beyond live do not select rows."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line18",
+      "original": [],
+      "replacement": [
+        "8 live: %u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line20",
+      "original": [],
+      "replacement": [
+        "5 live: %u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line22",
+      "original": [],
+      "replacement": [
+        "0 live: %u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line24",
+      "original": [],
+      "replacement": [
+        "invalid width preserves count: %u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "Population count is the number of 1 bits, not the list of their positions.",
+        "Exclude inactive tail lanes."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "A mask of 0xa5 has bits at lanes 0, 2, 5 and 7.",
+        "With five live lanes only bits 0 through 4 belong to the current array suffix; the live mask is 0x05.",
+        "This portable count loop examines only those live bits.",
+        "It needs no optional hardware POPCNT instruction.",
+        "A compiler may choose a population-count instruction only under a suitable target contract."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "8 live: 4\n5 live: 2\n0 live: 0\ninvalid width preserves count: 0"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "For 8 live lanes all four set bits count.",
+        "For 5 live lanes bits 5 and 7 cannot contribute.",
+        "With no live lanes, there is nothing to examine.",
+        "An invalid width is rejected before modifying the result.",
+        "The count alone cannot recover the stable selection positions."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not count all set bits of a tail mask or use a population count as a row identity.",
+        "A machine POPCNT feature or compiler builtin does not imply AVX-512 vector population count support."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "For mask 0xff and five live lanes, predict the population count independently of eight-lane count."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "Which lanes contribute for 0xa5 with five live lanes?"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "0, 2"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "0, 2, 5, 7"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "5, 7"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "Only bit positions 0 through 4 are live; bits 5 and 7 are outside the suffix."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change 0xa5 to 0xff, predict 8, 5 and 0; then try 0x00.",
+        "Explain why neither case gives a list of row positions."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Only bit positions 0 through 4 are live; bits 5 and 7 are outside the suffix."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Only bit positions 0 through 4 are live; bits 5 and 7 are outside the suffix."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [],
+      "replacement": [
+        "Shuffle, scatter and collision policy"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line6",
+      "original": [],
+      "replacement": [
+        "Contract: n <= 4; map_n == n; arrays have n initialized inputs or",
+        "* n writable outputs, in distinct non-overlapping buffers.",
+        "Zero uses NULL.",
+        "* Both maps must be permutations of 0..n-1.",
+        "Failure writes no output."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line21",
+      "original": [],
+      "replacement": [
+        "Every destination has exactly one value now."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line26",
+      "original": [],
+      "replacement": [
+        "%s:"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line27",
+      "original": [],
+      "replacement": [
+        " %d"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line46",
+      "original": [],
+      "replacement": [
+        "empty succeeds"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.intro",
+      "original": [],
+      "replacement": [
+        "A shuffle selects input lanes in a new order; a scatter routes each input value to its named destination.",
+        "Their index maps have opposite meanings."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.explanation",
+      "original": [],
+      "replacement": [
+        "Building on stable gather, the shuffle contract here is a permutation: out[i] = in[map[i]].",
+        "Scatter uses out[map[i]] = in[i].",
+        "Both maps in this exercise contain each index exactly once. n is the logical number of initialized input elements and writable output elements, never more than four; map length must equal n.",
+        "The buffers are distinct.",
+        "Zero needs no reads or writes.",
+        "The staged array is private until every index and duplicate check succeeds; this is all-or-nothing for a single caller, not a concurrent atomic publication."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.expected",
+      "original": [],
+      "replacement": [
+        "shuffle: 33 11 44 22\nscatter: 44 11 22 33\nafter rejected maps: 44 11 22 33\nempty succeeds"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.walkthrough",
+      "original": [],
+      "replacement": [
+        "Shuffle reads lanes 2,0,3,1 to produce 33,11,44,22.",
+        "Scatter routes 33 to slot 3, 11 to slot 1, 44 to slot 0 and 22 to slot 2.",
+        "A duplicate leaves one destination missing and might otherwise overwrite another.",
+        "Rejecting an out-of-range index, duplicate or wrong length never publishes the private staged data.",
+        "This is a bounded portable permutation, not a claim that the compiler emitted a shuffle/scatter instruction."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not use map_n as an array capacity guarantee or skip collision validation.",
+        "General gather may allow duplicates and a different scatter contract might define last-writer wins, but neither is this contract.",
+        "Never load nonexistent lanes to fill a batch."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "On paper, trace both maps by writing the source and destination index for each of the four values.",
+        "Predict after the invalid calls."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.question",
+      "original": [],
+      "replacement": [
+        "Why does scatter postpone the copy into out?"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.0",
+      "original": [],
+      "replacement": [
+        "To hide duplicate writes permanently"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.1",
+      "original": [],
+      "replacement": [
+        "To preserve the old output if a later map entry is invalid"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "To fill inactive lanes from memory"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.why",
+      "original": [],
+      "replacement": [
+        "Validation and staging must finish successfully before any destination becomes visible to the caller."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.tryit",
+      "original": [],
+      "replacement": [
+        "Change the shuffle map to {1,3,0,2}; predict shuffle 22 44 11 33 and scatter 11 44 33 22.",
+        "Use the same invalid map calls; the output must remain unchanged."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.title",
+      "original": [],
+      "replacement": [
+        "Trace staging and collision rejection"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.scope",
+      "original": [],
+      "replacement": [
+        "Follow the original scatter on the shuffled values 33,11,44,22, then the duplicate destination call.",
+        "This model is not a live view of edited source or machine execution.",
+        "A dash means no initialized staged value; it is not read."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.stateLabels.0",
+      "original": [],
+      "replacement": [
+        "Operation"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.stateLabels.1",
+      "original": [],
+      "replacement": [
+        "Staged slots 0,1,2,3"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.stateLabels.2",
+      "original": [],
+      "replacement": [
+        "Visible output"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.0.what",
+      "original": [],
+      "replacement": [
+        "Route source lane 0, value 33, to destination 3."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.0.why",
+      "original": [],
+      "replacement": [
+        "The first destination is 3 and has not appeared before."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.0.values.0",
+      "original": [],
+      "replacement": [
+        "valid scatter"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.0.values.1",
+      "original": [],
+      "replacement": [
+        "—, —, —, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.0.values.2",
+      "original": [],
+      "replacement": [
+        "not yet initialized"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.1.what",
+      "original": [],
+      "replacement": [
+        "Route source lanes 1, 2 and 3 to destinations 1, 0 and 2."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.1.why",
+      "original": [],
+      "replacement": [
+        "Each is a distinct in-range destination; all four staged slots are initialized."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.1.values.0",
+      "original": [],
+      "replacement": [
+        "valid scatter"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.1.values.1",
+      "original": [],
+      "replacement": [
+        "44, 11, 22, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.1.values.2",
+      "original": [],
+      "replacement": [
+        "not yet initialized"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.what",
+      "original": [],
+      "replacement": [
+        "Copy every staged slot to the output array."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.why",
+      "original": [],
+      "replacement": [
+        "All four map entries passed before publication."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.values.0",
+      "original": [],
+      "replacement": [
+        "valid scatter"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.values.1",
+      "original": [],
+      "replacement": [
+        "44, 11, 22, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.values.2",
+      "original": [],
+      "replacement": [
+        "44, 11, 22, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.2.output",
+      "original": [],
+      "replacement": [
+        "scatter: 44 11 22 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.what",
+      "original": [],
+      "replacement": [
+        "Reject the second occurrence of destination 1 in the next call."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.why",
+      "original": [],
+      "replacement": [
+        "The private array is incomplete and is never copied to out."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.values.0",
+      "original": [],
+      "replacement": [
+        "duplicate scatter"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.values.1",
+      "original": [],
+      "replacement": [
+        "—, 11, —, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.values.2",
+      "original": [],
+      "replacement": [
+        "44, 11, 22, 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.sourceTrace.steps.3.output",
+      "original": [],
+      "replacement": [
+        "after rejected maps: 44 11 22 33"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "links.selection.title",
+      "original": [],
+      "replacement": [
+        "Course notes: if"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "links.selection.note",
+      "original": [],
+      "replacement": [
+        "Read how the controlling expression selects a branch."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/references.js",
+      "field": "external.selection.title",
+      "original": [],
+      "replacement": [
+        "C reference: if"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Validation and staging must finish successfully before any destination becomes visible to the caller."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Validation and staging must finish successfully before any destination becomes visible to the caller."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.0",
+      "original": [],
+      "replacement": [
+        "Step 1 of 4 · line 18"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.1",
+      "original": [],
+      "replacement": [
+        "Step 2 of 4 · line 18"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.2",
+      "original": [],
+      "replacement": [
+        "Step 3 of 4 · line 22"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.position.3",
+      "original": [],
+      "replacement": [
+        "Step 4 of 4 · line 16"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.sourceLabel.0",
+      "original": [],
+      "replacement": [
+        "Original main.c"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.controlsLabel.0",
+      "original": [],
+      "replacement": [
+        "Source steps"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.buttons.0",
+      "original": [],
+      "replacement": [
+        "Previous step"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.buttons.1",
+      "original": [],
+      "replacement": [
+        "Next step"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.0",
+      "original": [],
+      "replacement": [
+        "What"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.1",
+      "original": [],
+      "replacement": [
+        "Why"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.2",
+      "original": [],
+      "replacement": [
+        "Operation"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.3",
+      "original": [],
+      "replacement": [
+        "Staged slots 0,1,2,3"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.stepLabels.4",
+      "original": [],
+      "replacement": [
+        "Visible output"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/4",
+      "source": "dist/readings.js",
+      "field": "sourceTrace.outputLabel.0",
+      "original": [],
+      "replacement": [
+        "Modeled output"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Predict the live-mask count for 0xA5 with five live lanes."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.4",
+      "original": [],
+      "replacement": [
+        "Trace the shuffle and scatter maps; try the edited permutation and verify that rejected maps preserve output."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Predict the live-mask count for 0xA5 with five live lanes."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Trace the shuffle and scatter maps; try the edited permutation and verify that rejected maps preserve output."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.12",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "The original IDs and sum match the independent expected result."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "original": [],
+      "replacement": [
+        "A missing tail or wrong batch base changes the independent outcome."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.16",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.17",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.19.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "PreviousShuffle, scatter and collision policy"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.21",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 54A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "original": [
+        "Implement your changes"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "original": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "original": [
+        "Check your work"
+      ],
+      "replacement": [
+        "Implement your changes"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [
+        "Scalar and selected path agree element by element."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [
+        "Unsupported targets use the fallback, not an unsupported instruction."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [
+        "No speed or hardware observation is inferred from a model or compile flag."
+      ],
+      "replacement": [
+        "Scalar and selected path agree element by element."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "original": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "original": [
+        "Mark practice complete"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "original": [
+        "Lesson sequence"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousOptional AVX2 runtime dispatch"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 55Equivalent work before timing"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.3",
+      "original": [],
+      "replacement": [
+        "Distinguish AVX512F masks and separate AVX-512 subsets."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.4",
+      "original": [],
+      "replacement": [
+        "Compare actual SVE and Wasm compilation with native capability and the scalar result."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [],
+      "replacement": [
+        "AVX512F masked-tail runtime dispatch"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line15",
+      "original": [],
+      "replacement": [
+        "Contract: 1 <= n <= 16; exactly n initialized int32_t elements."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line28",
+      "original": [],
+      "replacement": [
+        "32-bit unsigned shift, n at most 16 on this guarded target."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line41",
+      "original": [],
+      "replacement": [
+        "Output length at least n; input/output distinct; n=0 allows NULL."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line92",
+      "original": [],
+      "replacement": [
+        "n=%zu:"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line93",
+      "original": [],
+      "replacement": [
+        " %zu"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line100",
+      "original": [],
+      "replacement": [
+        "capability=%s packed-auto=%u packed-forced=%u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.intro",
+      "original": [],
+      "replacement": [
+        "An AVX512F masked load can select live lanes of a bounded suffix, when the running CPU and OS support the optional feature."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.explanation",
+      "original": [],
+      "replacement": [
+        "SSE2 has 128-bit packed integer instructions; AVX introduced 256-bit floating-point vectors, while AVX2 adds 256-bit integer operations.",
+        "AVX512F includes 512-bit int32 operations and mask registers, but does not imply BW (byte/word), VL (128/256-bit encodings) or VPOPCNTDQ (vector population count).",
+        "Compile only the specialized x86-64 GCC/Clang function with target(\"avx512f\").",
+        "The baseline program checks the runtime capability (including OS vector state) before dispatch.",
+        "In the fallback, an ordinary C loop checks each initialized element.",
+        "The wide function masks both the load and comparison: zero-filled inactive lanes would otherwise satisfy a nonnegative predicate.",
+        "It handles up to sixteen lanes at once, including tails."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.expected",
+      "original": [],
+      "replacement": [
+        "n=0:\nn=1:\nn=2: 1\nn=3: 1 2\nn=4: 1 2\nn=5: 1 2\nn=6: 1 2 5\nn=7: 1 2 5 6\nn=8: 1 2 5 6\nn=9: 1 2 5 6 8\nn=10: 1 2 5 6 8\nn=11: 1 2 5 6 8 10\nn=12: 1 2 5 6 8 10 11\nn=13: 1 2 5 6 8 10 11\nn=14: 1 2 5 6 8 10 11 13\nn=15: 1 2 5 6 8 10 11 13\nn=16: 1 2 5 6 8 10 11 13 15\nn=17: 1 2 5 6 8 10 11 13 15 16"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.walkthrough",
+      "original": [],
+      "replacement": [
+        "For all prefix lengths from zero through seventeen the example allocates exactly n input and output elements, uses NULL for zero, and compares every selected original position.",
+        "At n=17, there is one sixteen-lane batch and a one-lane masked suffix.",
+        "With REPORT_PATH, a supported automatic path enters the wide function 18 times across the 17 nonempty prefixes; forced scalar always enters zero times.",
+        "A separate literal result oracle checks both paths, including negative values and the equal zero threshold."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not enable -mavx512f globally or call wide_mask for n=0.",
+        "Mask capability is not measured speed, and neither the cross compiler listing nor an unsupported guest proves execution.",
+        "The inline browser runs an ordinary C fallback unless a specifically guarded supported target exists."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "Predict n=17 positions for threshold zero.",
+        "Which tail lane is live?",
+        "Predict the original index of that lane."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.question",
+      "original": [],
+      "replacement": [
+        "What two operations must respect the live mask?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.0",
+      "original": [],
+      "replacement": [
+        "The load and the comparison"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.1",
+      "original": [],
+      "replacement": [
+        "The load only"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "The print only"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.why",
+      "original": [],
+      "replacement": [
+        "The load must not read beyond the initialized input, and the comparison must not select masked-off zeros as rows."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.tryit",
+      "original": [],
+      "replacement": [
+        "Change limit to 1.",
+        "Predict n=17: 2 5 8 10 13 16.",
+        "Compare complete prefixes in both paths and record the diagnostics."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.guide.0.title",
+      "original": [],
+      "replacement": [
+        "Native optional dispatch and forced fallback"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.guide.0.body",
+      "original": [],
+      "replacement": [
+        "Compile at the baseline target.",
+        "REPORT_PATH distinguishes capability and actual entries.",
+        "An unsupported target must report zero entries and still satisfy the same output.",
+        "Do not add a global optional ISA flag."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.guide.0.command",
+      "original": [],
+      "replacement": [
+        "d=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-4.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-4.c -o \"$d/scalar\"\n\"$d/scalar\""
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "Course notes: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "original": [],
+      "replacement": [
+        "Find inclusion, conditional compilation, and macro replacement rules."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "C reference: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The load must not read beyond the initialized input, and the comparison must not select masked-off zeros as rows."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The load must not read beyond the initialized input, and the comparison must not select masked-off zeros as rows."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/course.js",
+      "field": "topics.5.title",
+      "original": [],
+      "replacement": [
+        "Scalable SVE and Wasm compiler evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line2",
+      "original": [],
+      "replacement": [
+        "n <= 1000; n initialized elements; NULL allowed for zero."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line37",
+      "original": [],
+      "replacement": [
+        "DRIVER_ONLY"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line51",
+      "original": [],
+      "replacement": [
+        "This driver is compiled at the default AArch64 Linux target."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line81",
+      "original": [],
+      "replacement": [
+        "These exact allocations cross the active vector width twice."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line53",
+      "original": [],
+      "replacement": [
+        "SKIP SVE runtime: OS capability unavailable"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line58",
+      "original": [],
+      "replacement": [
+        "SKIP SVE runtime: active vector length unavailable"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line64",
+      "original": [],
+      "replacement": [
+        "SVE active vector bytes=%u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line78",
+      "original": [],
+      "replacement": [
+        "n=%u count=%u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line95",
+      "original": [],
+      "replacement": [
+        "SVE boundary n=%u count=%u\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.intro",
+      "original": [],
+      "replacement": [
+        "NEON and Wasm SIMD use fixed-width vectors; SVE chooses a scalable vector length at execution.",
+        "Test the compiler target separately from the runtime."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.explanation",
+      "original": [],
+      "replacement": [
+        "NEON on AArch64 has fixed 128-bit vectors, as does Wasm SIMD.",
+        "The optional SVE kernel instead uses svcntw() to discover active 32-bit lanes, svwhilelt_b32 to mark live positions and a predicated load and comparison followed by svcntp_b32.",
+        "The Wasm path uses a fixed four-element full load and scalar suffix.",
+        "With neither compile-time feature the ordinary C loop runs.",
+        "LISTING_ONLY builds just the kernel for cross evidence.",
+        "On supported native AArch64 Linux the isolated SVE-targeted object is linked with a baseline DRIVER_ONLY driver that checks OS HWCAP_SVE and reports active vector bytes before calling it.",
+        "Never enable SVE globally in a baseline binary."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.expected",
+      "original": [],
+      "replacement": [
+        "n=0 count=0\nn=1 count=0\nn=2 count=1\nn=3 count=2\nn=4 count=2\nn=5 count=2\nn=6 count=3\nn=7 count=4\nn=8 count=4\nn=9 count=5"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.walkthrough",
+      "original": [],
+      "replacement": [
+        "The independent expected counts for prefixes 0 through 9 follow selected positions 1,2,5,6,8.",
+        "The kernel handles zero without accessing memory.",
+        "SVE uses no assumed four-lane width; its predication also protects a short tail.",
+        "The Wasm full-width loop checks n-i >= 4 before loading and handles the suffix separately.",
+        "A native x86 Linux VM may supply AVX512F but cannot execute SVE; a cross listing is evidence only.",
+        "A Wasm engine feature probe is different from whether the C compiler emits SIMD or a module actually instantiates.",
+        "On native SVE the four additional exact-sized arrays cross the active lane count (VL-1, VL, VL+1, twice VL+3), so even a wide active VL is tested across multiple vectors.",
+        "These extra results appear only in the guarded native driver."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not run a target-specific module on an engine that cannot validate it, or call SVE without OS support.",
+        "The actual inline runner and emulated Browser Linux guest are not physical CPU performance evidence."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.prediction",
+      "original": [],
+      "replacement": [
+        "At n=5 how many nonnegative values exist?",
+        "With the minimum 128-bit SVE vector (four int32 lanes), which index needs the next predicated group?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.question",
+      "original": [],
+      "replacement": [
+        "If the active SVE length changes, what must stay invariant?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.0",
+      "original": [],
+      "replacement": [
+        "Four lanes per loop"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.1",
+      "original": [],
+      "replacement": [
+        "The selected count for the same input"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.2",
+      "original": [],
+      "replacement": [
+        "The number of machine instructions"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.why",
+      "original": [],
+      "replacement": [
+        "The C selection contract is independent of vector width; predication and the loop preserve the logical range."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.tryit",
+      "original": [],
+      "replacement": [
+        "Change the first -1 to 0 and predict counts 0,1,2,3,3,3,4,5,5,6.",
+        "Run the scalar example; reproduce both compile-only listings and record any explicitly skipped native capability."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.0.title",
+      "original": [],
+      "replacement": [
+        "Read compiled target instructions, not just feature names"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.0.body",
+      "original": [],
+      "replacement": [
+        "The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask.",
+        "These are extracts from the actual complete listings.",
+        "The Wasm compiler implements signed >= 0 as signed > -1.",
+        "Neither listing was linked or executed for this record.",
+        "The actual browser inline compiler may still produce a scalar module even if the engine supports SIMD."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.0.command",
+      "original": [],
+      "replacement": [
+        "SVE (AArch64)\ncntw x10\nwhilelo p0.s, x9, x1\nld1w { z0.s }, p0/z, [x0, x9, lsl #2]\ncmpge p1.s, p0/z, z0.s, #0\ncntp x11, p0, p1.s\n\nWasm SIMD\nv128.load 0:p2align=0\nv128.const -1, -1, -1, -1\ni32x4.gt_s\ni32x4.bitmask"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.1.title",
+      "original": [],
+      "replacement": [
+        "Capability matrix and cross-target compilation"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.1.body",
+      "original": [],
+      "replacement": [
+        "Use the script to compile the actual source for SVE and Wasm SIMD, independently of the scalar result.",
+        "A compatible native AArch64 Linux compiler/driver may also run the guarded path; absence is an explicit skip.",
+        "The recorded Wasm and SVE listings are not evidence of physical execution."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.guide.1.command",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_compiler_simd_depth.py --compiler cc --cross-compiler clang"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.artifact.href",
+      "original": [],
+      "replacement": [
+        "assets/compiler-depth-listings.txt"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.artifact.label",
+      "original": [],
+      "replacement": [
+        "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "Course notes: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "original": [],
+      "replacement": [
+        "Find inclusion, conditional compilation, and macro replacement rules."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "C reference: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The C selection contract is independent of vector width; predication and the loop preserve the logical range."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The C selection contract is independent of vector width; predication and the loop preserve the logical range."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Compare AVX512F automatic and forced portable paths at every prefix 0 through 17."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.4",
+      "original": [],
+      "replacement": [
+        "Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Compare AVX512F automatic and forced portable paths at every prefix 0 through 17."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "The editor continues your saved draft of the chapter example.",
+        "Changes here also appear when you return to that lesson.",
+        "Edit the source, choose Run code, and inspect Console.",
+        "Use Input for any test input your program reads."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.12",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "original": [],
+      "replacement": [
+        "Unsupported targets use the fallback, not an unsupported instruction."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "original": [],
+      "replacement": [
+        "No speed or hardware observation is inferred from a model or compile flag."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.16",
+      "original": [],
+      "replacement": [
+        "The original example’s output is a baseline, not a test of your extension.",
+        "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.17",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.19.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "PreviousScalable SVE and Wasm compiler evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.21",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 55Equivalent work before timing"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/lab.py",
+      "field": "line99",
+      "original": [
+        "    print('make check-examples        Compile and run all 312 authored programs')"
+      ],
+      "replacement": [
+        "    print('make check-examples        Compile and run all authored programs')"
+      ]
+    }
+  ]
+}
