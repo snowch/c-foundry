@@ -2,11 +2,11 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 19,
   "part": 4,
-  "reviewedItems": 487,
+  "reviewedItems": 557,
   "routes": {
     "#/chapter/trees-heaps": {
       "prerequisites": [],
-      "reviewedItems": 8
+      "reviewedItems": 10
     },
     "#/chapter/trees-heaps/1": {
       "prerequisites": [
@@ -44,6 +44,13 @@
       ],
       "reviewedItems": 46
     },
+    "#/lesson/task-choice": {
+      "prerequisites": [
+        "Recall priority and admission ordering",
+        "Revisit binary heaps and task scheduling (lessons 5–6)"
+      ],
+      "reviewedItems": 68
+    },
     "#/chapter/trees-heaps/practice": {
       "prerequisites": [
         "Validate trees and bounded heap operations"
@@ -60,14 +67,16 @@
     "chapter4": "Trace exact rotation links and verify all four patterns and independent recursive invariants.",
     "chapter5": "Follow array representation and check full/empty bounds, duplicates and independent sorted output.",
     "chapter6": "Use a checked Task comparator and monotonic sequence rather than a packed integer key.",
-    "chapter7": "Validate AVL identities and heights and scheduler selection, rejected admission and sequence saturation."
+    "chapter7": "Validate AVL identities and heights and scheduler selection, rejected admission and sequence saturation.",
+    "g4b": "Add independent bounded tree/graph transfer on unfamiliar bounded fixtures; keep explicit practice marks and output checks separate and preserve the existing workshop."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=4 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "g4b": "Actual browser C TODO starter, variant edit, wrong-result, draft/export/offline checks in tests/tree-graph-transfer-browser.cjs; separate native caller linked to selected source in tools/check_tree_graph_transfer.py."
   },
   "fields": [
     {"route": "#/chapter/trees-heaps", "source": "dist/part4.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Separate search-order invariants from shape and priority invariants.", "Follow binary-tree traversals and the ordering rule of binary search trees."], ["s2", "rewrite", "Keep both data and height metadata consistent.", "Compare search paths, repair AVL balance with rotations, then use a separate min-heap invariant to choose the next pending task."]]},
@@ -447,7 +456,7 @@
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.p.14", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "PreviousA task scheduler"]]},
+    {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "PreviousChoose the next active task"]]},
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 20Adjacency matrices and adjacency lists"]]},
     {"route": "#/chapter/trees-heaps/1", "source": "dist/part4.js", "field": "topics.1.code.output.line18", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "%d ", null]]},
     {"route": "#/chapter/trees-heaps/2", "source": "dist/part4.js", "field": "topics.2.code.output.line18", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "%d ", null]]},
@@ -488,6 +497,54 @@
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.label.12", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.nav.14.aria-label", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
     {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "PreviousA task scheduler", null]]},
-    {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 20Adjacency matrices and adjacency lists", null]]}
+    {"route": "#/chapter/trees-heaps/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter7", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 20Adjacency matrices and adjacency lists", null]]},
+    {"route": "#/chapter/trees-heaps", "source": "dist/part4.js", "field": "practiceIntro", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop."], ["a2", "add", null, "Output checks and your explicit practice mark remain separate."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.title", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Choose the next active task"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.time", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "20 min"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tag", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Independent tree/graph transfer"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.concept", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Select one pending task with a stable priority rule from a copied bounded record set."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.body", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Review trees and heaps and priority selection with admission order and the task scheduler."], ["a2", "add", null, "This independent scalar task can help check a priority queue; it does not require implementing another heap."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.detail", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "The caller supplies zero to six immutable Task records with distinct positive IDs and unique admission sequences from 0 through 100."], ["a2", "add", null, "Input numbers fit int; active is 0 or 1."], ["a3", "add", null, "Smaller numeric priority comes first, then smaller (older) sequence, never physical array order."], ["a4", "add", null, "Output is a separate caller-owned Task disjoint from the input."], ["a5", "add", null, "Copy the entire selected active record only on success; if none are active, return false and preserve the output sentinel."], ["a6", "add", null, "Do not remove or change input records."], ["a7", "add", null, "Compare priorities relationally, not by subtraction."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.task", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Predict the unfamiliar fixture above before checking the answer."], ["a2", "add", null, "Complete only choose_task."], ["a3", "add", null, "Input is count, then count rows of id priority sequence active."], ["a4", "add", null, "Run the sample, try cancelling the selected task and an all-cancelled set, then choose Check output."], ["a5", "add", null, "The starter compiles but deliberately fails successful selections."], ["a6", "add", null, "Compare the optional reference after attempting the TODO."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.hint", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Keep the index of the best active candidate seen so far, with a separate no-candidate state. A smaller priority wins; for equal priority compare the unique sequence. Copy once, after the scan."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.code.line13", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "TODO: select among active tasks; copy only the winning record."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.code.output.line41", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.solution.output.line48", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=%d id=%d priority=%d sequence=%u active=%d input_unchanged=%d rejected_unchanged=%d\\n"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.0.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Cancelled higher-priority record"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.0.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.0.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.1.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "After cancelling the selected task"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.1.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 0"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.1.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=10 priority=2 sequence=0 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.2.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Equal priority, reversed physical order"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.2.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "3 61 3 9 1 42 3 2 1 17 3 6 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.2.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=42 priority=3 sequence=2 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.3.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Negative and positive priorities"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.3.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "4 5 30000 2 1 6 -30000 3 1 7 -30000 1 0 8 0 0 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.3.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=6 priority=-30000 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.4.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Singleton active"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.4.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "1 77 -5 100 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.4.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=77 priority=-5 sequence=100 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.5.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "All cancelled"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.5.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "3 11 -2 0 0 12 0 1 0 13 3 2 0"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.5.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.6.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Empty copied set"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.6.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "0"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.6.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.7.name", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Six rows with sequence tie-break"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.7.input", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "6 51 0 9 1 52 -1 8 1 53 -1 4 1 54 -2 0 0 55 -1 1 1 56 1 3 1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.tests.7.expected", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "found=1 id=55 priority=-1 sequence=1 active=1 input_unchanged=1 rejected_unchanged=1"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.assessment", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Literal checks compare the full copied record, unchanged input and rejected output."], ["a2", "add", null, "Maintainer separate native caller audits pristine/reference/sample-edit variants, not your arbitrary draft."], ["a3", "add", null, "This scalar selection checks the declared ordering, not use of a heap, thread synchronization, fairness or memory safety."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.title", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Prediction fixture"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.note", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Unfamiliar input, different from the graded sample below."], ["a2", "add", null, "Predict before checking the answer."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.code.line1", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Smaller priority, then oldest sequence."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.code.line2", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Choose only an active record."]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.html", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ID  priority  sequence  active"], ["a2", "add", null, "71      1         8       yes"], ["a3", "add", null, "22      0         1       no"], ["a4", "add", null, "43      1         2       yes"], ["a5", "add", null, "94      2         0       yes"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.question", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Which record should be copied and why?"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.choices.0", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ID 22, because priority 0 is smallest"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.choices.1", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ID 71, because it appears before ID 43"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.choices.2", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "ID 43, because active priority 1 ties and sequence 2 is older"]]},
+    {"route": "#/lesson/task-choice", "source": "dist/lessons.js", "field": "task-choice.example.why", "severity": "none", "rationale": "g4b", "evidence": "g4b", "items": [["a1", "add", null, "Ignore cancelled ID 22."], ["a2", "add", null, "IDs 71 and 43 tie on the smallest active priority; sequence 2 precedes sequence 8 even though ID 43 appears later."], ["a3", "add", null, "Copy the entire winning record without changing the set."]]}
   ]
 }

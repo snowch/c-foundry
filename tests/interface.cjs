@@ -19,7 +19,7 @@ go('/lesson/loops');go('/lesson/hello');assert.equal($('editor').value,'// draft
 $('solution-button').click();$('check-button').click();assert.ok(worker().request.tests);assert.ok($('editor').readOnly);
 // Navigating while a program runs keeps the lesson and route intact.
 go('/course');assert.equal(w.location.hash,'#/lesson/hello');assert.ok(!$('lab-view').hidden);
-worker().emit({type:'done',results:[{actual:'Hello, C!',expected:'Hello, C!',name:'Greeting',pass:true}],diagnostics:''});assert.match($('drawer-progress').textContent,/1 of 17/);
+worker().emit({type:'done',results:[{actual:'Hello, C!',expected:'Hello, C!',name:'Greeting',pass:true}],diagnostics:''});assert.match($('drawer-progress').textContent,/1 of 22/);
 $('undo-replace-button').click();assert.equal($('editor').value,'// draft\n// second line');
 go('/lesson/pointers');assert.match($('worked-code').textContent,/int temp = \*a/);assert.ok(!$('step-details').hidden);assert.ok(!$('step-details').open);
 $('step-details').open=true;$('step-next').click();assert.equal(w.document.querySelectorAll('#step-state .changed').length,1);assert.match(w.document.querySelector('#step-state .changed th').textContent,/\*a/);$('step-next').click();assert.equal($('step-next').textContent,'Try it yourself ↓');$('step-next').click();assert.ok(!$('step-details').open);assert.equal(w.document.activeElement.id,'editor');
@@ -37,3 +37,23 @@ console.log('PASS lesson sequence, selective examples, predictions, single chang
 console.log('PASS drafts, output checks, cancellation, errors, and course drawer');
 console.log('PASS all 63 chapter and 267 topic routes, preview labels, unknown route, and Big O comparison');dom.window.close();
 const deep=setup('#/chapter/recovery/4');assert.equal(deep.w.document.querySelector('#preview-content h1').textContent,'Write-ahead logging');assert.ok(deep.$('lab-view').hidden);deep.dom.window.close();console.log('PASS direct topic deep link');
+// Controlled worker fixture: another tab replaces the draft while a check is
+// pending. The actual browser suite separately exercises real compiler checks.
+const pending=setup('#/lesson/hello'),pw=pending.w;
+pending.$('editor').value=pw.LESSONS.find(l=>l.id==='hello').solution;
+pending.$('editor').dispatchEvent(new pw.Event('input'));
+pending.$('check-button').click();
+const adopted=pw.LESSONS.find(l=>l.id==='hello').code,record=JSON.parse(pw.localStorage.getItem('c-foundry-v1'));
+record.drafts.hello=adopted;pw.localStorage.setItem('c-foundry-v1',JSON.stringify(record));
+pending.worker().emit({type:'done',results:[{actual:'Hello, C!',expected:'Hello, C!',name:'Greeting',pass:true}],diagnostics:''});
+assert.equal(pending.$('editor').value,adopted);
+assert.equal(pending.$('lesson-status').textContent,'Earlier output check passed · Current draft not checked');
+assert.equal(pending.$('tests-pane').dataset.checkState,'stale');
+assert.equal(pending.$('test-count').textContent,'1/1 previous');
+assert.equal(pending.$('practice-complete').checked,false);
+pending.$('check-button').click();pending.worker().emit({type:'done',results:[{actual:'Hello, world!',expected:'Hello, C!',name:'Greeting',pass:false}],diagnostics:''});
+assert.equal(pending.$('lesson-status').textContent,'Earlier output check passed · Current draft checks failed');
+pending.$('check-button').click();pending.$('stop-button').click();
+assert.equal(pending.$('lesson-status').textContent,'Earlier output check passed · Current draft checks stopped');
+assert.ok(JSON.parse(pw.localStorage.getItem('c-foundry-v1')).completed.includes('hello'));
+pending.dom.window.close();console.log('PASS fixture current-check signature rejects adopted cross-tab draft and preserves historical pass through failure/stop');

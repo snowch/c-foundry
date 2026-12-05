@@ -517,5 +517,200 @@
       "input": "1 8",
       "expected": "position=0 valid=1"
     }
+  ],
+  "list-extract": [
+    {
+      "name": "Duplicate first match",
+      "input": "5 9 7 9 9 2 9",
+      "expected": "detached=2 remaining=1,3,4,5 next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Head removal",
+      "input": "5 7 7 9 9 2 9",
+      "expected": "detached=1 remaining=2,3,4,5 next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Tail removal",
+      "input": "3 2 7 9 2",
+      "expected": "detached=3 remaining=1,2 next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Singleton",
+      "input": "1 -4 -4",
+      "expected": "detached=1 remaining=- next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Missing value",
+      "input": "3 9 1 2 3",
+      "expected": "detached=0 remaining=1,2,3 next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Empty list",
+      "input": "0 9",
+      "expected": "detached=0 remaining=- next_null=1 unchanged=1 valid=1"
+    },
+    {
+      "name": "Six nodes, zero and negative values",
+      "input": "6 0 0 -1 0 2 0 -1",
+      "expected": "detached=1 remaining=2,3,4,5,6 next_null=1 unchanged=1 valid=1"
+    }
+  ],
+  "queue-move": [
+    {
+      "name": "Wrapped source and destination",
+      "input": "3 3 2 2 10 20 30 4 5",
+      "expected": "ok=1 moved=10 src_head=0 src_count=2 src=20,30 dst_head=2 dst_count=3 dst=4,5,10 rejected_unchanged=1 valid=1"
+    },
+    {
+      "name": "Destination full",
+      "input": "1 2 3 4 -8 0 1 2 3 4",
+      "expected": "ok=0 moved=-999 src_head=1 src_count=2 src=-8,0 dst_head=3 dst_count=4 dst=1,2,3,4 rejected_unchanged=1 valid=1"
+    },
+    {
+      "name": "Source empty",
+      "input": "2 0 0 2 5 6",
+      "expected": "ok=0 moved=-999 src_head=2 src_count=0 src=- dst_head=0 dst_count=2 dst=5,6 rejected_unchanged=1 valid=1"
+    },
+    {
+      "name": "Both empty",
+      "input": "3 0 1 0",
+      "expected": "ok=0 moved=-999 src_head=3 src_count=0 src=- dst_head=1 dst_count=0 dst=- rejected_unchanged=1 valid=1"
+    },
+    {
+      "name": "Singleton into last free slot",
+      "input": "3 1 1 3 -7 2 2 0",
+      "expected": "ok=1 moved=-7 src_head=0 src_count=0 src=- dst_head=1 dst_count=4 dst=2,2,0,-7 rejected_unchanged=1 valid=1"
+    },
+    {
+      "name": "Repeated zeros",
+      "input": "0 2 3 1 0 0 -1",
+      "expected": "ok=1 moved=0 src_head=1 src_count=1 src=0 dst_head=3 dst_count=2 dst=-1,0 rejected_unchanged=1 valid=1"
+    }
+  ],
+  "probe-lookup": [
+    {
+      "name": "Wrapped match beyond tombstone",
+      "input": "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+      "expected": "found=1 index=0 probes=3 table_unchanged=1"
+    },
+    {
+      "name": "Missing collision stops on empty",
+      "input": "30 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+      "expected": "found=0 index=99 probes=4 table_unchanged=1"
+    },
+    {
+      "name": "Home match",
+      "input": "6 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+      "expected": "found=1 index=6 probes=1 table_unchanged=1"
+    },
+    {
+      "name": "Stale deleted key not a hit",
+      "input": "14 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14",
+      "expected": "found=0 index=99 probes=4 table_unchanged=1"
+    },
+    {
+      "name": "All deleted slots",
+      "input": "5 D 8 D 9 D 10 D 11 D 12 D 13 D 14 D 15",
+      "expected": "found=0 index=99 probes=8 table_unchanged=1"
+    },
+    {
+      "name": "Full occupied miss",
+      "input": "24 L 8 L 9 L 10 L 11 L 12 L 13 L 14 L 15",
+      "expected": "found=0 index=99 probes=8 table_unchanged=1"
+    },
+    {
+      "name": "Wrap from last physical slot",
+      "input": "23 L 23 E 0 E 0 E 0 E 0 E 0 E 0 L 15",
+      "expected": "found=1 index=0 probes=2 table_unchanged=1"
+    },
+    {
+      "name": "Empty home immediately",
+      "input": "3 E 0 E 0 E 0 E 0 E 0 E 0 E 0 E 0",
+      "expected": "found=0 index=99 probes=1 table_unchanged=1"
+    }
+  ],
+  "task-choice": [
+    {
+      "name": "Cancelled higher-priority record",
+      "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 1",
+      "expected": "found=1 id=40 priority=1 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "After cancelling the selected task",
+      "input": "4 10 2 0 1 20 1 1 0 30 2 2 1 40 1 3 0",
+      "expected": "found=1 id=10 priority=2 sequence=0 active=1 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "Equal priority, reversed physical order",
+      "input": "3 61 3 9 1 42 3 2 1 17 3 6 1",
+      "expected": "found=1 id=42 priority=3 sequence=2 active=1 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "Negative and positive priorities",
+      "input": "4 5 30000 2 1 6 -30000 3 1 7 -30000 1 0 8 0 0 1",
+      "expected": "found=1 id=6 priority=-30000 sequence=3 active=1 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "Singleton active",
+      "input": "1 77 -5 100 1",
+      "expected": "found=1 id=77 priority=-5 sequence=100 active=1 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "All cancelled",
+      "input": "3 11 -2 0 0 12 0 1 0 13 3 2 0",
+      "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "Empty copied set",
+      "input": "0",
+      "expected": "found=0 id=-999 priority=999 sequence=101 active=0 input_unchanged=1 rejected_unchanged=1"
+    },
+    {
+      "name": "Six rows with sequence tie-break",
+      "input": "6 51 0 9 1 52 -1 8 1 53 -1 4 1 54 -2 0 0 55 -1 1 1 56 1 3 1",
+      "expected": "found=1 id=55 priority=-1 sequence=1 active=1 input_unchanged=1 rejected_unchanged=1"
+    }
+  ],
+  "ready-order": [
+    {
+      "name": "Canonical ready tie and isolated vertex",
+      "input": "5 3 0 2 1 2 1 3",
+      "expected": "ok=1 order=0,1,2,3,4 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Reverse prerequisite chain",
+      "input": "3 2 2 1 1 0",
+      "expected": "ok=1 order=2,1,0 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Disconnected graph with new smaller ready vertex",
+      "input": "6 3 4 1 2 3 0 5",
+      "expected": "ok=1 order=0,2,3,4,1,5 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "All vertices initially ready",
+      "input": "4 0",
+      "expected": "ok=1 order=0,1,2,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Empty DAG",
+      "input": "0 0",
+      "expected": "ok=1 order=- order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Self-cycle",
+      "input": "1 1 0 0",
+      "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Cycle after partial ready prefix",
+      "input": "4 3 0 1 1 2 2 1",
+      "expected": "ok=0 order=- order_valid=0 guard_unchanged=1 graph_unchanged=1"
+    },
+    {
+      "name": "Six vertices, multiple incoming edges",
+      "input": "6 5 5 0 4 0 2 3 0 3 1 3",
+      "expected": "ok=1 order=1,2,4,5,0,3 order_valid=1 guard_unchanged=1 graph_unchanged=1"
+    }
   ]
 }

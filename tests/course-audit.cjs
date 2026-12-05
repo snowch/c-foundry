@@ -797,6 +797,13 @@ if (mode === '--diff') {
   const e23Rows=new Map(e23.items.map(r=>[keyOf(r),r]));
   assert.equal(e23Rows.size,e23.items.length);
   assert.equal(e22Rows.size,e22.items.length);
+  const g4a=JSON.parse(fs.readFileSync('docs/course-audit/g4a-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
+  const g4b=JSON.parse(fs.readFileSync('docs/course-audit/g4b-transfer-delta.json','utf8'));
+  assert.equal(new Map(g4b.items.map(r=>[keyOf(r),r])).size,g4b.items.length);
+  // The combined transfer package has disjoint chapter surfaces and one exact predecessor.
+  assert.equal(g4a.baseline,g4b.baseline);
+  assert.equal(new Set([...g4a.items,...g4b.items].map(keyOf)).size,g4a.items.length+g4b.items.length);
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -837,6 +844,13 @@ if (mode === '--diff') {
     for(const r of os){if(e22Rows.has(keyOf(r)))assert.deepEqual(e22Rows.get(keyOf(r)).original,r.replacement,'E2.1 to E2.2 chain');else if(e23Rows.has(keyOf(r)))assert.deepEqual(e23Rows.get(keyOf(r)).original,r.replacement,'Historical to E2.3 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     const fd=e22.items.filter(r=>r.chapter===chapterId);
     for(const r of fd){if(e23Rows.has(keyOf(r)))assert.deepEqual(e23Rows.get(keyOf(r)).original,r.replacement,'E2.2 to E2.3 chain');else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    const transfer=g4a.items.filter(r=>r.chapter===chapterId);
+    for(const r of transfer){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    if(mode==='--g4a-baseline'&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),chapter,transfer,chapterId);
+    const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);
+    for(const r of treeGraph){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    if(mode==='--g4b-baseline'&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),chapter,treeGraph,chapterId);
+    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),chapter,[...transfer,...treeGraph],chapterId);
 
 
     if(mode==='--reorder-baseline'||mode==='--baseline'){
@@ -851,7 +865,7 @@ if (mode === '--diff') {
     if(mode==='--os-fd-io-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,e22.baseline),collect(chapterId,e23.baseline),fd,chapterId);
     const mapping=e23.items.filter(r=>r.chapter===chapterId);
     for(const r of mapping){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
-    if(mode==='--os-mapping-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,e23.baseline),chapter,mapping,chapterId);
+    if(mode==='--os-mapping-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,e23.baseline),collect(chapterId,g4a.baseline),mapping,chapterId);
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
