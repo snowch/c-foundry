@@ -12,7 +12,10 @@ permissions:
 
 concurrency:
   group: c-foundry-${{ github.ref }}
-  cancel-in-progress: false
+  # A newly scheduled first-attempt same-ref PR run may cancel running work.
+  # Scheduling order is not SHA order: never retry an obsolete PR head.
+  # Push, manual dispatch and retry events cannot request this cancellation.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
 
 jobs:
   static-checks:
@@ -213,6 +216,118 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
 
+  guest-simd-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.verified-site.outputs.site }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Select locked Linux inputs for cache
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Cache validated immutable Linux inputs
+        id: locked-input-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Restore predecessor cache for locked inputs only
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Discard generated state and verify locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Build exact checkout
+        run: npm run build
+      - name: Verify site before testing
+        id: original-site
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Verify real SIMD foundations and applications
+        run: python3 .github/scripts/pages_ci.py run guest-simd-checks
+      - name: Verify site after testing
+        id: verified-site
+        env:
+          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
+        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
+      - name: Save browser verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guest-simd-checks-evidence
+          path: test-results/
+          if-no-files-found: ignore
+
+  guest-performance-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.verified-site.outputs.site }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Select locked Linux inputs for cache
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Cache validated immutable Linux inputs
+        id: locked-input-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Restore predecessor cache for locked inputs only
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Discard generated state and verify locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Build exact checkout
+        run: npm run build
+      - name: Verify site before testing
+        id: original-site
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Verify real performance, advanced C and POSIX journeys
+        run: python3 .github/scripts/pages_ci.py run guest-performance-checks
+      - name: Verify site after testing
+        id: verified-site
+        env:
+          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
+        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
+      - name: Save browser verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guest-performance-checks-evidence
+          path: test-results/
+          if-no-files-found: ignore
+
   guest-architecture-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -328,7 +443,7 @@ jobs:
   test-and-package:
     # Stable required check. Run even when a dependency fails or is skipped.
     if: ${{ always() }}
-    needs: [static-checks, browser-checks, guest-checks, guest-upload-checks, guest-architecture-checks, guest-help-checks]
+    needs: [static-checks, browser-checks, guest-checks, guest-upload-checks, guest-simd-checks, guest-performance-checks, guest-architecture-checks, guest-help-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

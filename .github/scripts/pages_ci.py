@@ -21,7 +21,9 @@ GUEST_LOCAL = (
 )
 GUEST_SHARDS = {
     "guest-upload-checks": GUEST_LOCAL[0],
-    "guest-architecture-checks": GUEST_LOCAL[1] + ("architecture",),
+    "guest-simd-checks": GUEST_LOCAL[1] + ("simd",),
+    "guest-performance-checks": GUEST_LOCAL[1] + ("performance",),
+    "guest-architecture-checks": GUEST_LOCAL[1] + ("machine",),
     "guest-checks": GUEST_LOCAL[1] + ("tinydb",),
     "guest-help-checks": GUEST_LOCAL[2],
 }
