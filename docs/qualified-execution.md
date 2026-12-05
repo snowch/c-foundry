@@ -15,6 +15,24 @@ TinyDB, course completion, or the normal browser exercises.
 | External qualified Linux x86-64 | GCC + ASan/LeakSanitizer, UBSan, optional TSan; scalar checker | No coverage guarantee or physical throughput |
 | QEMU AArch64 Linux user mode | Compiled NEON and SVE instructions actually execute against a scalar oracle | Not physical hardware, no cache/throughput measurement |
 
+## Prepare the editable sources
+
+If you have the course repository checkout, work at its root. Otherwise open
+the course's Browser Linux page and choose **Download course source bundle
+(optional)**. Transfer the archive to an external Linux computer. In its
+terminal, adjust the archive path below if your browser saved it elsewhere:
+
+```sh
+bundle="$HOME/Downloads/c-foundry-browser.tar.gz"
+work=$(mktemp -d)
+tar -xzf "$bundle" -C "$work"
+cd "$work/c-foundry"
+```
+
+The extracted archive contains the complete source directory and verifier;
+it is not a compiler or a pre-built result. The following sections are
+independent: choose the scalar/ARM exercise or the diagnostic exercise.
+
 ## 1. Count selected scores with a true packed kernel
 
 Prerequisites: C arrays, integer comparisons, bounds and alignment, Chapter 54
@@ -225,6 +243,13 @@ TSan is a separate optional external run; the verifier uses
 Never introduce a race as an exercise. TSan was observed clean on repeated synchronized executions
 on the same external x86-64 GCC environment; that is not proof of race freedom.
 
+Make a new editable copy if you did not already create one in section 1:
+
+```sh
+d=$(mktemp -d)
+cp -r native/qualified-execution "$d/"
+```
+
 Make these three source edits in your copied directory (`leak.c`, `arithmetic.c`,
 `sync.c`) and then check:
 
@@ -249,11 +274,13 @@ See the [actual diagnostic excerpts](../native/qualified-execution/evidence.txt)
 expand **Edit a course file in this browser**, choose the full path
 `native/qualified-execution/driver.c` (or `leak.c`, `arithmetic.c`, `sync.c`,
 `neon.c`, `sve.c`, `packed.h`), and edit. Check the saved-draft status.
-Use **Download source** for each changed file and overwrite only the
+Use **Download edited file** for each changed file and overwrite only the
 corresponding file in your copied directory on external Linux. Do not choose
 Run edited source in Linux for NEON/SVE or sanitizers: the displayed course
 command runs the selected existing i586 exercise, not the external target.
-The source-only course archive supplies all unchanged companions. In a cached
+The source-only course archive supplies all unchanged companions. To prepare
+the current release while online, open **App status**, choose **Save offline
+copy**, and wait for “Downloaded and ready to use offline”. In that cached
 offline course the draft/source editor and downloads are usable; actual
 external toolchain installation initially needs network, then runs offline.
 Use Tab to move into and out of the source controls. Source download is
@@ -271,8 +298,8 @@ Preparation verification used the actual Chromium course route at 320, 390,
 820 and 1440 pixels in both color themes. It opened the source picker without
 starting the guest, selected all seven full source files, used keyboard
 navigation and downloads for four edited drafts, restored those drafts with the
-current release cached and network disconnected, and built and ran the exact
-downloaded bytes against external GCC and QEMU. This is automated browser
+current release cached, the actual local test origin stopped and connection
+refused, and built and ran the exact downloaded bytes against external GCC and QEMU. This is automated browser
 evidence, not physical-device or assistive-technology testing. Reproduce with
 `npm run build` and `node tests/qualified-execution-browser.cjs`; set
 `QUALIFIED_EXTERNAL=1` on the qualified external host to also build and run

@@ -101,6 +101,7 @@ PASS portable-only build explicitly refuses packed routes
 === browser draft export ===
 PASS four exact browser draft exports and seven source companions
 PASS active current service worker
-PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration
+PASS reading links, honest target guidance, responsive load, keyboard export of four exact saved drafts, all seven companion files and offline restoration with refused origin
 Exact exported edited source hashes matched the edited source hashes above.
 External GCC scalar/ASan/UBSan and actual QEMU NEON/SVE checks repeated successfully.
+PASS defined wrong synchronization result rejected even after clean diagnostics
