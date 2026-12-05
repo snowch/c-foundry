@@ -63,7 +63,7 @@ const retrieval=[
   const swap=swapStarter.replace('    // TODO: exchange the values at these addresses.','    int saved = *a;\n    *a = *b;\n    *b = saved;');
   assert.notEqual(swap,swapStarter);await ed(page).fill(swap);await checkCases(page,'4/4');await noPracticeMarks(page);
   await page.locator('[data-console="input"]').click();await page.locator('#stdin').fill('8');await run(page,'8');
-  await page.locator('#stdin').fill('8 8');await run(page,'8 8');
+  await page.locator('[data-console="input"]').click();await page.locator('#stdin').fill('8 8');await run(page,'8 8');
   await page.locator('#practice-return').click();await route(page,'#/chapter/pointers/5');await expect(ed(page)).toHaveValue(pointerDraft);await noReadMark(page);
   await page.goBack();await route(page,'#/lesson/pointers');await expect(ed(page)).toHaveValue(swap);await expect(status(page)).toHaveText('Earlier output check passed · Current draft not checked');
   await page.goForward();await expect(ed(page)).toHaveValue(pointerDraft);
@@ -81,9 +81,16 @@ const retrieval=[
    await expect(page.locator('#prediction-feedback')).toContainText('Not quite');await expect(page.locator('.reference-solution')).not.toHaveAttribute('open','');
    await checkCases(page,t.starter+'/'+t.cases);
    if(t.id==='list-extract'){
-    await find(other,t.query,hash);await ed(other).fill(correct);await expect(ed(page)).toHaveValue(correct);
+    await find(other,t.query,hash);await ed(other).fill(correct);
     await checkCases(other,t.cases+'/'+t.cases);
-    await expect(ed(page)).toHaveValue(correct);await expect(page.locator('#prediction-feedback')).toContainText('Not quite');
+    await expect(status(other)).toHaveText('✓ Current draft output checks passed');
+    // This tab has not adopted/saved a different draft. A successful check
+    // elsewhere does not overwrite its visible source or local wrong answer.
+    await expect(ed(page)).toHaveValue(starter);await expect(page.locator('#prediction-feedback')).toContainText('Not quite');
+    await expect(status(page)).not.toHaveText('✓ Current draft output checks passed');
+    // The next explicit edit reconciles durable history but its own current
+    // draft is still unchecked; do not confuse merged history with proof.
+    await ed(page).fill(starter+'\n/* own unchecked attempt */\n');
     await expect(status(page)).toHaveText('Earlier output check passed · Current draft not checked');await noPracticeMarks(page);
    }
    await page.locator('#prediction-options input').nth(t.answer).check();await page.locator('#prediction-check').click();await expect(page.locator('#prediction-feedback')).toContainText('Correct.');
