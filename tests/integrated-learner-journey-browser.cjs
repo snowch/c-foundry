@@ -141,6 +141,22 @@ const retrieval=[
    assert.ok((await page.locator('#topic-feedback').textContent()).toLowerCase().includes(why.toLowerCase()));
    await noReadMark(page);await page.reload();await expect(page.locator('#course-prediction')).toHaveValue(prediction);await noReadMark(page);
   }
+  // Native-only routes do not activate the inline runner. After reload the
+  // initial saved prediction map must not alias the durable merge baseline.
+  const readState=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('c-foundry-v1')));
+  const before=await readState(page);
+  const peer=await context.newPage();peer.on('pageerror',e=>errors.push(e.message));await peer.goto(url);
+  await find(peer,'Thread lifetimes','#/chapter/threads/2');await peer.reload();
+  const peerPrediction='26 after join; retained separate cross-tab prediction';
+  await peer.locator('#course-prediction').fill(peerPrediction);await peer.reload();await expect(peer.locator('#course-prediction')).toHaveValue(peerPrediction);
+  await expect(page.locator('#course-prediction')).toHaveValue(retrieval.at(-1)[3]);
+  const lastPrediction=retrieval.at(-1)[3]+'; joined workers checked';
+  await page.locator('#course-prediction').fill(lastPrediction);
+  const after=await readState(page);
+  assert.deepEqual(after.predictions,{...before.predictions,'#/chapter/threads/2':peerPrediction,'#/chapter/atomics/4':lastPrediction});
+  for(const key of ['drafts','fileDrafts','multiFileDrafts','inputs','replacements','results','completed'])assert.deepEqual(after[key],before[key],key+' must survive native prediction merges');
+  await page.reload();await expect(page.locator('#course-prediction')).toHaveValue(lastPrediction);await peer.close();
+  console.log('PASS native prediction first edit after reload, independent cross-tab merges and no other draft/input/result/history loss');
   for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){
    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),theme+' '+width);
@@ -149,7 +165,7 @@ const retrieval=[
   // Real current-version save before disconnect, not a mocked badge.
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await page.locator('#app-status-open').click();await page.locator('#download-update').click();await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});await page.locator('#app-status-close').click();
-  await context.setOffline(true);await page.reload();await expect(page.locator('#course-prediction')).toHaveValue(retrieval.at(-1)[3]);
+  await context.setOffline(true);await page.reload();await expect(page.locator('#course-prediction')).toHaveValue(lastPrediction);
   await find(page,'Find a key past a tombstone','#/lesson/probe-lookup');await expect(ed(page)).toHaveValue(last);await checkCases(page,'8/8');await noPracticeMarks(page);
   await source('sixteen','tinydb-service','service.c',true);await find(page,'Stack storage and heap allocation','#/chapter/allocation/1');await expect(ed(page)).toHaveValue(allocDraft);
   assert.deepEqual(errors,[]);await context.close();
