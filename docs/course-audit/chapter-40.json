@@ -30,12 +30,14 @@
     }
   },
   "rationales": {
-    "mapping": "New POSIX mapping chapter: logical bounds, independent shared/private file observations, checked mapping/sync/release and honest durability boundary."
+    "mapping": "New POSIX mapping chapter: logical bounds, independent shared/private file observations, checked mapping/sync/release and honest durability boundary.",
+    "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences."
   },
   "evidence": {
     "source": "Complete authored POSIX C source and independent expected original/edited results; current native mirror.",
     "browser": "Actual mapping route, mapping-contract table and independent transfer; no reading completion implied.",
-    "native": "Actual POSIX file mappings and controlled mapping/sync failures; explicit unsupported capability boundaries."
+    "native": "Actual POSIX file mappings and controlled mapping/sync failures; explicit unsupported capability boundaries.",
+    "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately."
   },
   "fields": [
     {"route": "#/chapter/os-mapping", "source": "dist/part8.js", "field": "intro", "severity": "moderate", "rationale": "mapping", "evidence": "source", "items": [["a1", "add", null, "A file mapping associates a range of virtual addresses with bytes of a file."], ["a2", "add", null, "The operating system manages the backing pages; the program still owns its logical bounds and cleanup."], ["a3", "add", null, "Compare real shared and private mappings on a disposable file in Browser Linux or native POSIX."], ["a4", "add", null, "Neither a mapped store nor a successful sync in this example is proof of survival after power loss."]]},
@@ -156,7 +158,7 @@
     {"route": "#/chapter/os-mapping/practice", "source": "dist/readings.js", "field": "project.label.26", "severity": "moderate", "rationale": "mapping", "evidence": "browser", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/os-mapping/practice", "source": "dist/readings.js", "field": "project.nav.28.aria-label", "severity": "moderate", "rationale": "mapping", "evidence": "browser", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/os-mapping/practice", "source": "dist/readings.js", "field": "project.a.29", "severity": "moderate", "rationale": "mapping", "evidence": "browser", "items": [["a1", "add", null, "PreviousPrivate mappings and the durability boundary"]]},
-    {"route": "#/chapter/os-mapping/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "mapping", "evidence": "browser", "items": [["a1", "add", null, "Next lesson · Chapter 41Concurrency versus parallelism"]]},
+    {"route": "#/chapter/os-mapping/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Next lesson · Chapter 41Poll and buffered EOF"]]},
     {"route": "#/chapter/os-mapping/practice", "source": "tools/check_os_mapping.py", "field": "line1", "severity": "moderate", "rationale": "mapping", "evidence": "native", "items": [["a1", "add", null, "#!/usr/bin/env python3"]]},
     {"route": "#/chapter/os-mapping/practice", "source": "tools/check_os_mapping.py", "field": "line2", "severity": "moderate", "rationale": "mapping", "evidence": "native", "items": [["a1", "add", null, "\"\"\"Actual bounded POSIX mappings and independent file readback; scratch only.\"\"\""]]},
     {"route": "#/chapter/os-mapping/practice", "source": "tools/check_os_mapping.py", "field": "line3", "severity": "moderate", "rationale": "mapping", "evidence": "native", "items": [["a1", "add", null, "import argparse"]]},
