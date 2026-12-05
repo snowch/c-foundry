@@ -27,7 +27,8 @@ class PagesCI(unittest.TestCase):
             "guest-simd-checks": [["node", "tests/self-hosted-linux.cjs", "c", "simd"]],
             "guest-performance-checks": [["node", "tests/self-hosted-linux.cjs", "c", "performance"]],
             "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "machine"]],
-            "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb"]],
+            "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-learner"]],
+            "guest-reference-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-reference"]],
             "guest-help-checks": [["node", "tests/help-practice-browser.cjs"]],
         })
         self.assertEqual(set(plan), set(JOB_NAMES))
@@ -69,10 +70,11 @@ class PagesCI(unittest.TestCase):
         subprocess.run(["node", "tests/guest-journey-plan-test.cjs"], check=True)
         subprocess.run(["node", "tests/guest-os-phases-test.cjs"], check=True)
         subprocess.run(["node", "tests/guest-project-profile-test.cjs"], check=True)
+        subprocess.run(["node", "tests/tinydb-guest-evidence-test.cjs"], check=True)
         subprocess.run(["node", "--check", "tests/self-hosted-linux.cjs"], check=True)
         runner = Path("tests/self-hosted-linux.cjs").read_text()
         self.assertEqual(re.findall(r"journey\.run\('([^']+)'", runner),
-                         ["simd-foundations", "performance", "architecture", "tinydb", "manual", "archive"])
+                         ["simd-foundations", "performance", "architecture", "tinydb", "tinydb-reference", "manual", "archive"])
         self.assertEqual(runner.count("journey.begin('bootstrap')"), 1)
         self.assertEqual(runner.count("journey.complete()"), 1)
         self.assertEqual(runner.count("journey.verify()"), 1)
@@ -80,7 +82,7 @@ class PagesCI(unittest.TestCase):
         # substantive coverage and repeated bootstrap.
         hosted_modes = [command[-1] for command in GUEST_SHARDS.values()
                         if command[:3] == GUEST_LOCAL[1]]
-        self.assertCountEqual(hosted_modes, ["simd", "performance", "machine", "tinydb"])
+        self.assertCountEqual(hosted_modes, ["simd", "performance", "machine", "tinydb-learner", "tinydb-reference"])
 
     def test_same_ref_pr_only_cancellation(self):
         workflow = Path(".github/workflows/pages.yml").read_text()

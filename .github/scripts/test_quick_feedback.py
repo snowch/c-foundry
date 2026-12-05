@@ -26,13 +26,13 @@ class Selection(unittest.TestCase):
         self.assertEqual(classify([("M", UPLOAD)])["selected"], [*SMOKE, "guest-upload-checks"])
         self.assertEqual(classify([("M", SHARED), ("M", UPLOAD)])["selected"],
                          [*SMOKE, "guest-upload-checks", "guest-simd-checks", "guest-performance-checks",
-                          "guest-architecture-checks", "guest-checks"])
+                          "guest-architecture-checks", "guest-checks", "guest-reference-checks"])
         for shared in (SHARED, "tests/guest-project-profile.cjs",
                        "tests/cache-geometry-guest-evidence.cjs", "tests/tlb-guest-evidence.cjs"):
             with self.subTest(shared=shared):
                 self.assertEqual(classify([("M", shared)])["selected"],
                                  [*SMOKE, "guest-simd-checks", "guest-performance-checks",
-                                  "guest-architecture-checks", "guest-checks"])
+                                  "guest-architecture-checks", "guest-checks", "guest-reference-checks"])
         self.assertEqual(classify([("M", "tests/help-practice-browser.cjs")])["selected"],
                          [*SMOKE, "guest-help-checks"])
         for path in FULL:
@@ -50,7 +50,8 @@ class Selection(unittest.TestCase):
             ["node", "tests/self-hosted-linux.cjs", "c", "simd"],
             ["node", "tests/self-hosted-linux.cjs", "c", "performance"],
             ["node", "tests/self-hosted-linux.cjs", "c", "machine"],
-            ["node", "tests/self-hosted-linux.cjs", "c", "tinydb"]])
+            ["node", "tests/self-hosted-linux.cjs", "c", "tinydb-learner"],
+            ["node", "tests/self-hosted-linux.cjs", "c", "tinydb-reference"]])
         self.assertEqual(guest_commands(classify([("M", NOTE)])), [])
         executed = []
         def fail(command, check):
@@ -83,7 +84,7 @@ class Selection(unittest.TestCase):
         self.assertIn("cancel-in-progress: true", workflow)
         self.assertEqual(set(GUEST_SHARDS),
                          {"guest-upload-checks", "guest-help-checks", "guest-checks", "guest-architecture-checks",
-                          "guest-simd-checks", "guest-performance-checks"})
+                          "guest-simd-checks", "guest-performance-checks", "guest-reference-checks"})
         self.assertCountEqual(EXTRA, GUEST_SHARDS)
 
 

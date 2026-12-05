@@ -8,7 +8,7 @@ const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const {verifyGuestOsPhases}=require('./guest-os-phases.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -260,13 +260,14 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
 
    });
    let cumulativeProfile;
+   const learnerOnly=mode==='tinydb-learner';
    await journey.run('tinydb',async()=>{
    cumulativeProfile=await startProjectProfile(send,frame);
    // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference
    // for each compiler, with separate time budgets and diagnostic output.
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb CC=${cc} >/tmp/tinydb-${cc}-starter.log 2>&1; result=$?; cat /tmp/tinydb-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_insert(&db, 4, input, 0) == DB_OK' /tmp/tinydb-${cc}-starter.log && make project PROJECT=tinydb REFERENCE=1 CC=${cc}) && echo __TINYDB_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb CC=${cc} >/tmp/tinydb-${cc}-starter.log 2>&1; result=$?; cat /tmp/tinydb-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_insert(&db, 4, input, 0) == DB_OK' /tmp/tinydb-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb REFERENCE=1 CC=${cc}`}) && echo __TINYDB_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__TINYDB_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    // Only this fresh, isolated test guest is edited. The course source and any real learner data remain untouched.
@@ -277,9 +278,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    const moduleFile=await moduleDownload;assert.equal(moduleFile.suggestedFilename(),'table.c');
    const moduleText=await fs.readFile(await moduleFile.path(),'utf8');
    assert.equal(moduleText,(await fs.readFile('native/projects/tinydb/.reference/table.c','utf8'))+'\n/* checkpoint verification edit */\n');
-   console.log('PASS actual guest GCC/Clang checkpoint starter/reference, isolated edited module build and separate source download');
+   console.log('PASS '+('actual guest GCC/Clang checkpoint starter/reference, isolated edited module build and separate source download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-query CC=${cc} >/tmp/query-${cc}-starter.log 2>&1; result=$?; cat /tmp/query-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_parse("INSERT INTO people VALUES' /tmp/query-${cc}-starter.log && make project PROJECT=tinydb-query REFERENCE=1 CC=${cc}) && echo __QUERY_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-query CC=${cc} >/tmp/query-${cc}-starter.log 2>&1; result=$?; cat /tmp/query-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_parse("INSERT INTO people VALUES' /tmp/query-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb-query REFERENCE=1 CC=${cc}`}) && echo __QUERY_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__QUERY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    // This guest already has the isolated checkpoint-1 edit. Keep it intact.
@@ -290,9 +291,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    const queryFile=await queryDownload;assert.equal(queryFile.suggestedFilename(),'query.c');
    const queryText=await fs.readFile(await queryFile.path(),'utf8');
    assert.equal(queryText,(await fs.readFile('native/projects/tinydb/.reference/query.c','utf8'))+'\n/* query verification edit */\n');
-   console.log('PASS actual guest checkpoint 2 starter/reference, edited student using existing table and separate query download');
+   console.log('PASS '+('actual guest checkpoint 2 starter/reference, edited student using existing table and separate query download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-persistence CC=${cc} >/tmp/persistence-${cc}-starter.log 2>&1; result=$?; cat /tmp/persistence-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_save(&source, "saved.tdb") == FILE_OK' /tmp/persistence-${cc}-starter.log && make project PROJECT=tinydb-persistence REFERENCE=1 CC=${cc}) && echo __PERSISTENCE_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-persistence CC=${cc} >/tmp/persistence-${cc}-starter.log 2>&1; result=$?; cat /tmp/persistence-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_save(&source, "saved.tdb") == FILE_OK' /tmp/persistence-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb-persistence REFERENCE=1 CC=${cc}`}) && echo __PERSISTENCE_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PERSISTENCE_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    await send("scratch=$(mktemp -d) && printf '\\124\\104\\102\\063\\001\\001\\000\\000\\001\\002\\012\\003Lin' > \"$scratch/row.tdb\" && od -An -tx1 \"$scratch/row.tdb\" && echo __PERSISTENCE_BYTES__");
@@ -304,11 +305,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await send('export_file ~/work/c-foundry/native/projects/tinydb/persistence.c');
    const persistenceFile=await persistenceDownload;assert.equal(persistenceFile.suggestedFilename(),'persistence.c');
    assert.equal(await fs.readFile(await persistenceFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/persistence.c','utf8'))+'\n/* persistence verification edit */\n');
-   console.log('PASS actual guest checkpoint 3 starter/reference, independent bytes, edited student with both prior modules and separate persistence download');
+   console.log('PASS '+('actual guest checkpoint 3 starter/reference, independent bytes, edited student with both prior modules and separate persistence download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-pager CC=${cc} >/tmp/pager-${cc}-starter.log 2>&1; result=$?; cat /tmp/pager-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_pack_pages(&source, &pager) == PAGER_OK' /tmp/pager-${cc}-starter.log && make project PROJECT=tinydb-pager REFERENCE=1 CC=${cc}) && echo __PAGER_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-pager CC=${cc} >/tmp/pager-${cc}-starter.log 2>&1; result=$?; cat /tmp/pager-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_pack_pages(&source, &pager) == PAGER_OK' /tmp/pager-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb-pager REFERENCE=1 CC=${cc}`}) && echo __PAGER_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PAGER_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
-    assert.match(await output(),/PASS independent page\/slot offsets: 27, 5, 121/);
+    if(!learnerOnly)assert.match(await output(),/PASS independent page\/slot offsets: 27, 5, 121/);
    }
    await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/pager.c native/projects/tinydb/pager.c && printf '\\n/* pager verification edit */\\n' >> native/projects/tinydb/pager.c && make project PROJECT=tinydb-pager CC=gcc && echo __PAGER_EDIT_PASSED__");
    await frame.waitForFunction(()=>/(?:^|[\r\n])__PAGER_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -316,11 +317,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await send('export_file ~/work/c-foundry/native/projects/tinydb/pager.c');
    const pagerFile=await pagerDownload;assert.equal(pagerFile.suggestedFilename(),'pager.c');
    assert.equal(await fs.readFile(await pagerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/pager.c','utf8'))+'\n/* pager verification edit */\n');
-   console.log('PASS actual guest checkpoint 4 starter/reference, exact-fit and page-slot offsets, edited student with all prior modules and separate pager download');
+   console.log('PASS '+('actual guest checkpoint 4 starter/reference, exact-fit and page-slot offsets, edited student with all prior modules and separate pager download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-index CC=${cc} >/tmp/index-${cc}-starter.log 2>&1; result=$?; cat /tmp/index-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_index_build(&snapshot, &index) == DB_OK' /tmp/index-${cc}-starter.log && make project PROJECT=tinydb-index REFERENCE=1 CC=${cc}) && echo __INDEX_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-index CC=${cc} >/tmp/index-${cc}-starter.log 2>&1; result=$?; cat /tmp/index-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_index_build(&snapshot, &index) == DB_OK' /tmp/index-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb-index REFERENCE=1 CC=${cc}`}) && echo __INDEX_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__INDEX_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
-    assert.match(await output(),/PASS independent separators 5,30,45/);
+    if(!learnerOnly)assert.match(await output(),/PASS independent separators 5,30,45/);
    }
    await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/index.c native/projects/tinydb/index.c && printf '\\n/* index verification edit */\\n' >> native/projects/tinydb/index.c && make project PROJECT=tinydb-index CC=gcc && echo __INDEX_EDIT_PASSED__");
    await frame.waitForFunction(()=>/(?:^|[\r\n])__INDEX_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -328,12 +329,12 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await send('export_file ~/work/c-foundry/native/projects/tinydb/index.c');
    const indexFile=await indexDownload;assert.equal(indexFile.suggestedFilename(),'index.c');
    assert.equal(await fs.readFile(await indexFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/index.c','utf8'))+'\n/* index verification edit */\n');
-   console.log('PASS actual guest checkpoint 5 starter/reference, independent separators and locators, edited student with all prior modules and separate index download');
+   console.log('PASS '+('actual guest checkpoint 5 starter/reference, independent separators and locators, edited student with all prior modules and separate index download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
    for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-planner CC=${cc} >/tmp/planner-${cc}-starter.log 2>&1; result=$?; cat /tmp/planner-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_plan_create(&index, 1, 1, DB_PLAN_AUTO, &plan) == DB_OK' /tmp/planner-${cc}-starter.log && make project PROJECT=tinydb-planner REFERENCE=1 CC=${cc}) && echo __PLANNER_${cc}_PASSED__`);
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-planner CC=${cc} >/tmp/planner-${cc}-starter.log 2>&1; result=$?; cat /tmp/planner-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_plan_create(&index, 1, 1, DB_PLAN_AUTO, &plan) == DB_OK' /tmp/planner-${cc}-starter.log${learnerOnly?'':` && make project PROJECT=tinydb-planner REFERENCE=1 CC=${cc}`}) && echo __PLANNER_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PLANNER_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
-    assert.match(await output(),/PASS independent estimates 9\/8, 9\/9, 9\/16/);
-    assert.match(await output(),/PASS independent observed point\/range calls, no scan or stale calls/);
+    if(!learnerOnly)assert.match(await output(),/PASS independent estimates 9\/8, 9\/9, 9\/16/);
+    if(!learnerOnly)assert.match(await output(),/PASS independent observed point\/range calls, no scan or stale calls/);
    }
    await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/planner.c native/projects/tinydb/planner.c && printf '\\n/* planner verification edit */\\n' >> native/projects/tinydb/planner.c && make project PROJECT=tinydb-planner CC=gcc && echo __PLANNER_EDIT_PASSED__");
    await frame.waitForFunction(()=>/(?:^|[\r\n])__PLANNER_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -341,31 +342,31 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await send('export_file ~/work/c-foundry/native/projects/tinydb/planner.c');
    const plannerFile=await plannerDownload;assert.equal(plannerFile.suggestedFilename(),'planner.c');
    assert.equal(await fs.readFile(await plannerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/planner.c','utf8'))+'\n/* planner verification edit */\n');
-   console.log('PASS actual guest checkpoint 6 starter/reference, independent estimates and ordered results, edited student with all prior modules and separate planner download');
-   await verifyCheckpoint7(send,frame,{stages:[],lastCompleted:null},'test-results/tinydb-checkpoint7-framed-guest.json');
+   console.log('PASS '+('actual guest checkpoint 6 starter/reference, independent estimates and ordered results, edited student with all prior modules and separate planner download'.replace('starter/reference',learnerOnly?'starter':'starter/reference')));
+   await verifyCheckpoint7(send,frame,{stages:[],lastCompleted:null},'test-results/tinydb-checkpoint7-framed-guest.json',learnerOnly?'learner':'all');
    const recoveryDownload = page.waitForEvent('download', {timeout:90000});
    await send('export_file ~/work/c-foundry/native/projects/tinydb/recovery.c');
    const recoveryFile = await recoveryDownload;
    assert.equal(recoveryFile.suggestedFilename(), 'recovery.c');
    assert.equal(await fs.readFile(await recoveryFile.path(), 'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/recovery.c', 'utf8')) + '\n/* recovery verification edit */\n');
-   console.log('PASS guest checkpoint 7 GCC/Clang starter rejection, literal reference and edited student, and exact module download');
-   await verifyCheckpoint8(send,frame,{stages:[],lastCompleted:null});
+   console.log('PASS guest checkpoint 7 GCC/Clang starter rejection, '+(learnerOnly?'':'literal reference and ')+'edited student, and exact module download');
+   await verifyCheckpoint8(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
    const appDownload=page.waitForEvent('download',{timeout:90000});
    await send('export_file ~/work/c-foundry/native/projects/tinydb/app.c');
    const appFile=await appDownload;
    assert.equal(appFile.suggestedFilename(),'app.c');
    assert.equal(await fs.readFile(await appFile.path(),'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/app.c','utf8'))+'\n/* app verification edit */\n');
-   console.log('PASS guest checkpoint 8 GCC/Clang starter rejection, literal reference, edited app journey and exact module download');
-   await verifyCheckpoint9(send,frame,{stages:[],lastCompleted:null});
+   console.log('PASS guest checkpoint 8 GCC/Clang starter rejection, '+(learnerOnly?'':'literal reference, ')+'edited app journey and exact module download');
+   await verifyCheckpoint9(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
    const columnDownload=page.waitForEvent('download',{timeout:90000});
    await send('export_file ~/work/c-foundry/native/projects/tinydb/column.c');
    const columnFile=await columnDownload;
    assert.equal(columnFile.suggestedFilename(),'column.c');
    assert.equal(await fs.readFile(await columnFile.path(),'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/column-portable.c','utf8'))+'\n/* column verification edit */\n');
-   console.log('PASS guest checkpoint 9 GCC/Clang starter rejection, ordered SSE2 reference and portable-only edited column journey and exact module download');
+   console.log('PASS guest checkpoint 9 GCC/Clang starter rejection, '+(learnerOnly?'':'ordered reference and ')+'portable-only edited column journey and exact module download');
 
 
 
@@ -373,7 +374,12 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
 
 
    });
-   if(cumulativeProfile)await collectProjectProfile(page,send,cumulativeProfile,restoredModules,'cumulative');
+   if(cumulativeProfile)await collectProjectProfile(page,send,cumulativeProfile,restoredModules,learnerOnly?'learner':'cumulative');
+   await journey.run('tinydb-reference',async()=>{
+    const referenceProfile=await startProjectProfile(send,frame);
+    await verifyTinydbReferences(send,frame);
+    await collectProjectProfile(page,send,referenceProfile,restoredModules,'reference');
+   });
    await journey.run('manual',async()=>{
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
