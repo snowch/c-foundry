@@ -4,8 +4,8 @@
   const $=id=>document.getElementById(id),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const HOST=new URL('linux/index.html',localBase).href;
   const SETUP='cd /root/work/c-foundry && gcc --version | head -1';
-  const SAVE='cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundry-work.tar.gz';
-  const RESTORE='mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry';
+  const SAVE='python3 /usr/local/lib/foundry/work_archive.py save && export_file ~/.foundry-work-export/c-foundry-work.tar.gz';
+  const RESTORE='python3 /usr/local/lib/foundry/work_archive.py restore ~/c-foundry-work.tar.gz --replace && cd ~/work/c-foundry';
   let lastSelection={chapterId:'',command:''};
   let ready=false,pending=null,expanded=false,previousOverflow='',focusInert=[];
   let frame=null,sourceIndex,sourceLoading,currentSource="",currentText="",sourceSelection=0,sourceImport=0,sourceContext={chapter:null,command:"make counter"};
@@ -56,16 +56,21 @@
     frame=document.createElement('iframe');frame.title='C Foundry self-hosted Linux terminal';frame.src=url.href;frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads allow-forms');frame.setAttribute('allow','fullscreen; clipboard-read; clipboard-write');frame.allowFullscreen=true;
     const focusBar=document.createElement('div');focusBar.className='linux-focus-bar';focusBar.innerHTML='<strong>Browser Linux</strong><button type="button" id="linux-exit-expanded">Exit full screen</button>';
     $('linux-terminal').replaceChildren(focusBar,frame);$('linux-exit-expanded').onclick=()=>setExpanded(false);$('linux-start').hidden=true;$('linux-stop').hidden=false;$('linux-fullscreen').hidden=false;
+    frame.focus();
     $('linux-session-status').textContent='Starting the self-hosted Linux guest. The course files are prepared automatically. Wait for Linux is ready.';
   }
-  function stop(){if(!frame)return;if(!confirm('Stop Browser Linux? Export a work backup first. Unsaved terminal files will be lost.'))return;setExpanded(false);$('linux-terminal').replaceChildren();frame=null;ready=false;pending=null;$('linux-start').hidden=false;$('linux-stop').hidden=true;$('linux-fullscreen').hidden=true;$('linux-session-status').textContent='Terminal stopped. Start a new session and import your work backup to continue.';}
+  function stop(){if(!frame)return;if(!confirm('Stop Browser Linux? Export a work backup first. Unsaved terminal files will be lost.'))return;setExpanded(false);$('linux-terminal').replaceChildren();frame=null;ready=false;pending=null;$('linux-start').hidden=false;$('linux-stop').hidden=true;$('linux-fullscreen').hidden=true;$('linux-session-status').textContent='Terminal stopped. Start a new session and import your work backup to continue.';$('linux-feedback').textContent='Linux session ended. Pending work requests are cancelled; check any completed downloads.';$('linux-start').focus();}
   function sendPending(){if(!ready||!frame||!pending)return;frame.contentWindow.postMessage({channel:'foundry-linux',...pending},location.origin);pending=null;}
-  function queue(packet){if(pending){$('linux-feedback').textContent='Linux is starting for the requested command. Wait for it to be ready.';return;}pending=packet;start();sendPending();}
+  function queue(packet){if(pending){$('linux-feedback').textContent='Linux is starting for the requested command. Wait for it to be ready.';return false;}pending=packet;start();sendPending();return true;}
   function copy(id){
     if(id==='linux-source-apply'){if(!currentSource)return;queue({type:'apply',path:'/root/work/c-foundry/'+currentSource,source:currentText,command:'cd /root/work/c-foundry && '+sourceContext.command,id:Date.now()});}
-    else {if(id==='linux-restore'&&!confirm('Restore the uploaded work archive? Export current guest work first if you want to keep it.'))return;queue({type:'command',command:(id==='linux-command'?'cd /root/work/c-foundry && ':'')+$(id).textContent});}
+    else if(id==='linux-save'||id==='linux-restore'){
+      const archive=id==='linux-save'?'save':'restore';
+      if(archive==='restore'&&!confirm('Restore the uploaded work archive? This opens the uploaded c-foundry-work.tar.gz as the current guest workspace. The previous guest directory will be retained separately until the guest ends. Download a backup first if needed. Browser editor drafts are unchanged.')){$('linux-feedback').textContent='Restore cancelled. Current guest work and browser drafts unchanged.';return;}
+      if(queue({type:'command',command:$(id).textContent,archive}))$('linux-feedback').textContent=(archive==='restore'?'Restore':'Export')+' requested. Inspect the terminal for the result; a request does not confirm completion.';
+    }else queue({type:'command',command:(id==='linux-command'?'cd /root/work/c-foundry && ':'')+$(id).textContent});
   }
-  addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='exit-expanded'){setExpanded(false);return;}if(d.type==='focus-exit'&&expanded){$('linux-exit-expanded').focus();return;}if(d.type==='ready'){ready=true;sendPending();}if(d.type==='pager'){if($('linux-help-open'))$('linux-help-open').disabled=d.active;}if(d.type==='status')$('linux-session-status').textContent=d.message;if(d.type==='submitted')$('linux-feedback').textContent='Sent '+d.path+' to Linux. Inspect the terminal output.';if(d.type==='error'){pending=null;$('linux-feedback').textContent=d.message;}});
+  addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='exit-expanded'){setExpanded(false);return;}if(d.type==='focus-exit'&&expanded){$('linux-exit-expanded').focus();return;}if(d.type==='ready'){ready=true;sendPending();}if(d.type==='pager'){if($('linux-help-open'))$('linux-help-open').disabled=d.active;}if(d.type==='status')$('linux-session-status').textContent=d.message;if(d.type==='archive-status')$('linux-feedback').textContent=d.message;if(d.type==='submitted')$('linux-feedback').textContent='Sent '+d.path+' to Linux. Inspect the terminal output.';if(d.type==='error'){pending=null;$('linux-feedback').textContent=d.message;}});
   const sourceKey=path=>'c-foundry-linux-source:'+path;
   const validSourcePath=path=>/^native\/[A-Za-z0-9_./-]+\.[ch]$/.test(path)&&!path.split('/').includes('..');
   const status=message=>$('linux-source-status').textContent=message;

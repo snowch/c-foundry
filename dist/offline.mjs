@@ -6,6 +6,15 @@ const $ = id => document.getElementById(id);
 const base = new URL(document.querySelector('meta[name="gpu-base"]').content, location.href);
 const running = document.querySelector('meta[name="gpu-release"]').content;
 const dialog = $('app-status-dialog');
+const removeConfirmation = $('remove-confirmation');
+const details = $('app-status-details');
+function dismissRemoveConfirmation(){removeConfirmation.hidden=true;}
+function openAppStatus(){
+  if(dialog.open)return;
+  // A destructive confirmation belongs to this opening, never a later one.
+  dismissRemoveConfirmation();
+  dialog.showModal();
+}
 const offlineAnnouncement=document.createElement('p');offlineAnnouncement.className='lab-header-announcement';offlineAnnouncement.setAttribute('role','status');document.body.append(offlineAnnouncement);
 let registration, worker, latest, runningRelease, snapshot = {}, checking, lastCheck = 0, checkingAbort, connecting, runningMetadata,retryingCheck=false;
 let freshChecks=0;
@@ -123,7 +132,10 @@ function render() {
   $('restart-note').hidden=!restartReady;
   $('restart-note').textContent=(differentStagedUpdate?`Restart opens the saved build ${snapshot.pending.slice(0,12)}, not the latest published version. `:'')+'Restart reloads your open C Foundry windows and restores their lessons and saved work. Finish any running experiment first.';
   $('restart-update').disabled=restarting||locked||Boolean(checking)||checkingCopy;
-  $('check-update').disabled=Boolean(checking);
+  // The metadata check is temporarily unavailable, but keep its focusable
+  // trigger in the modal while HTTP and local status verification settle.
+  // Its click handler guards repeated keyboard/pointer activation.
+  $('check-update').setAttribute('aria-disabled',String(Boolean(checking)));
   $('check-update').hidden=transferring;
   $('check-update').textContent='Check for updates';
   $('retry-update').hidden=transferring||Boolean(ready)||!(failedCheck||retryingCheck);
@@ -138,6 +150,9 @@ function render() {
   $('remove-offline').textContent=completeOfflineCopy?'Remove offline copy':'Clear saved files';
   $('cancel-remove').textContent=completeOfflineCopy?'Keep offline copy':'Keep saved files';
   $('remove-offline').disabled=locked;
+  // Another tab can remove or change the saved copy while this dialog is open.
+  // A hidden/unavailable action cannot leave its prior confirmation actionable.
+  if($('remove-offline').hidden||$('remove-offline').disabled||details.hidden)dismissRemoveConfirmation();
   const cacheNote=cacheLifetime?` The host may take up to ${Math.ceil(cacheLifetime/60)} minutes to show a new deployment.`:'';
   $('version-detail').textContent=transferring||ready?'':!supported?'This browser cannot prepare downloads. You can keep using C Foundry online.':unavailable?'Offline downloads are unavailable. Reopen App status to retry.':incomplete?`Completed files are kept. Click ${offlineAction} to finish the download.`:available?`Reload this page to read the latest published course online. ${hasOfflineCopy?'The saved offline copy changes only when you update it.':'The complete course is not saved for offline use.'} ${offlineAction} saves the readings and inline compiler for offline use (${progressSize(latest.bytes)}). Your saved work is kept.`:version==='Cannot check for updates'?'Connect to check for updates.':version==='Couldn’t check for updates'?'Couldn’t check for updates. Connect to the internet and retry.':'';
   $('release-detail').textContent=latest?`Published commit ${latest.commit?.slice(0,7)||latest.id.slice(0,7)}${latest.date?' · '+latest.date:''}. Offline copy size: ${progressSize(latest.bytes)}.${cacheNote}`:'';
@@ -493,10 +508,16 @@ async function performDownload(save, resume) {
   }
 }
 $('running-version').textContent=`Running build ${running.slice(0,12)}`;
-$('app-status-open').addEventListener('click', () => { dialog.showModal(); check(true).finally(()=>{if(worker&&!removed)refresh(true);}); if (!worker || removed) connect(); else refresh(true); });
+$('app-status-open').addEventListener('click', () => { openAppStatus(); check(true).finally(()=>{if(worker&&!removed)refresh(true);}); if (!worker || removed) connect(); else refresh(true); });
 $('app-status-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => $('app-status-open').focus({ preventScroll: true }));
-const recheck=()=>{check(true);refresh(true);};
+dialog.addEventListener('close', () => {
+  if(dialog.open)return;
+  dismissRemoveConfirmation();
+  $('app-status-open').focus({ preventScroll: true });
+});
+details.querySelector('summary').addEventListener('click',()=>{if(details.open)dismissRemoveConfirmation();});
+details.addEventListener('toggle',()=>{if(!details.open)dismissRemoveConfirmation();});
+const recheck=()=>{if(checking)return;check(true);refresh(true);};
 $('check-update').addEventListener('click',recheck);
 $('retry-update').addEventListener('click',async()=>{
   const button=$('retry-update'),hadFocus=document.activeElement===button;
@@ -530,17 +551,31 @@ $('restart-update').addEventListener('click', async () => {
   catch (failure) { error(failure.message); }
   finally { restarting = false; $('restart-update').disabled = false; await refresh(); }
 });
-$('remove-offline').addEventListener('click', () => { $('remove-confirmation').hidden = false; $('cancel-remove').focus(); });
-$('cancel-remove').addEventListener('click', () => { $('remove-confirmation').hidden = true; $('remove-offline').focus(); });
+let removing=false;
+$('remove-offline').addEventListener('click', () => {
+  if(removing)return;
+  removeConfirmation.hidden=false;
+  $('cancel-remove').focus();
+});
+$('cancel-remove').addEventListener('click', () => { dismissRemoveConfirmation(); $('remove-offline').focus(); });
 $('confirm-remove').addEventListener('click', async () => {
-  try { await remembering; await rpc('REMOVE'); snapshot = {}; removed = true; $('remove-confirmation').hidden = true; error('Downloaded files removed. Your experiment work and preferences have been kept.'); render(); $('download-update').focus(); }
-  catch (failure) { error(failure.message); }
+  if(removing||removeConfirmation.hidden||!dialog.open||!details.open||details.hidden||$('remove-offline').hidden||$('remove-offline').disabled)return;
+  removing=true;
+  try {
+    await remembering; await rpc('REMOVE');
+    ++refreshGeneration;snapshot={};removed=true;
+    error('Downloaded files removed. Your experiment work and preferences have been kept.');
+    // render dismisses the unavailable confirmation and moves focus only when
+    // the focused action disappears. Never steal focus from another control.
+    render();
+  } catch(failure) { error(failure.message); }
+  finally { removing=false; }
 });
 navigator.serviceWorker?.addEventListener('message', ({ data }) => {
   if (data?.type === 'STATUS_CHANGED') refresh();
   if (data?.type === 'DOWNLOAD_PROGRESS'&&snapshot.download?.id===data.id){snapshot.download={...snapshot.download,bytes:data.progress.bytes,stage:data.progress.stage,state:snapshot.download.state==='background'?'verifying':snapshot.download.state};render();}
-  if (data?.type === 'OPEN_APP_STATUS'){if(!dialog.open)dialog.showModal();check(true);refresh(true);}
-  if (data?.type === 'OFFLINE_REMOVED') { snapshot = {}; removed = true; render(); }
+  if (data?.type === 'OPEN_APP_STATUS'){openAppStatus();check(true);refresh(true);}
+  if (data?.type === 'OFFLINE_REMOVED') { ++refreshGeneration;snapshot={};removed=true;render(); }
 });
 addEventListener('online', () => { lastCheck = 0; check(true).finally(()=>refresh(true));resumeDownloads(); });
 addEventListener('offline', () => { checkingAbort?.abort('offline'); latest=null; version = 'Cannot check for updates'; render(); });
@@ -557,7 +592,7 @@ runningMetadata=metadata(new URL(`releases/${running}/release.json`, base), Abor
 
 const downloadLink=new URL(location.href);
 if(downloadLink.searchParams.get('download')==='1'){
-  dialog.showModal();downloadLink.searchParams.delete('download');history.replaceState(history.state,'',downloadLink);
+  openAppStatus();downloadLink.searchParams.delete('download');history.replaceState(history.state,'',downloadLink);
 }
 
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNativeProgress();});

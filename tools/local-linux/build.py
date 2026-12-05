@@ -91,6 +91,7 @@ if kind == "c":
     support.mkdir(parents=True, exist_ok=True)
     shutil.copy2(here / "terminal_resize.py", support / "terminal_resize.py")
     shutil.copy2(here / "upload_worker.py", support / "upload_worker.py")
+    shutil.copy2(here / "work_archive.py", support / "work_archive.py")
 else:
     extract(fetch(by_name["alpine-base.tar.gz"]), layer)
     base = cache / "module-root"
@@ -309,6 +310,7 @@ for name in [
     "split-image.py",
     "export_file",
     "upload_worker.py",
+    "work_archive.py",
     "support.py",
     "build.py",
 ]:
