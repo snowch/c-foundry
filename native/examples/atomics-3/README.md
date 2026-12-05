@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 43.3 Acquire/release through concrete examples
+## 45.3 Acquire/release through concrete examples
 
 Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.
 
