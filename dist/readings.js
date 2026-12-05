@@ -28,7 +28,7 @@
   function renderPractice(chapter){
     const data=content[chapter.id],plan=data.practicePlan,project=data.nativePractice,step=practices(chapter).at(-1),final=projectExample(chapter),t=data.topics[final.id],next=COURSE.chapters[chapter.number];
     const implementation=project?`native/projects/${project.id}/${project.id==='record-store'?'store.c':'record.c'}`:null;
-    const tasks=plan?`${plan.goal.replace(/\.$/,'')===step.title?'':'<p>'+escape(plan.goal)+'</p>'}<p>Extend the example from <a href="#/chapter/${chapter.id}/${final.id}">${escape(final.title)}</a>. The tasks below are changes for you to make; the page does not implement them automatically.</p><h2>Your task</h2><ol>${plan.tasks.map(task=>`<li>${escape(task)}</li>`).join('')}</ol>`:`<p>Complete the TODOs in <code>${implementation}</code>. The course supplies starter files, tests, and a separate reference in Browser Linux. The starter tests fail until you implement the missing code.</p>`;
+    const tasks=plan?`${plan.goal.replace(/\.$/,'')===step.title?'':'<p>'+escape(plan.goal)+'</p>'}<p>Extend the example from <a href="#/chapter/${chapter.id}/${final.id}">${escape(final.title)}</a>. The tasks below are changes for you to make; the page does not implement them automatically.</p><h2>Your task</h2><ol data-code-task>${plan.tasks.map(task=>`<li>${escape(task)}</li>`).join('')}</ol>`:`<p>Complete the TODOs in <code>${implementation}</code>. The course supplies starter files, tests, and a separate reference in Browser Linux. The starter tests fail until you implement the missing code.</p>`;
     const checks=plan?`<h2>Check your work</h2><ul>${plan.checks.map(check=>`<li>${escape(check)}</li>`).join('')}</ul><p>${plan.command?'The audit command checks the documented portable target and fixtures. Test any additional services and guarantees you add.':'The original example’s output is a baseline, not a test of your extension. Run the cases above and compare their results with your expectations.'}</p>`:'';
     const browser=!!plan&&canRun(t);
     const command=project?`make project PROJECT=${project.id}`:plan.command||`make example EXAMPLE=${plan.example} RUN_ONLY=1`;
@@ -154,8 +154,8 @@
       : `The repository provides the starter in <code>native/examples/${chapter.id}-${topic.id}/</code>. Choose <strong>Open Browser Linux</strong> below. The tools and course files are prepared automatically; wait for <strong>Linux is ready</strong>. Open <strong>Edit a course file in this browser</strong> and select ${fileList} under that folder. After editing, choose <strong>Run edited source in Linux</strong> to transfer the selected editor text and run the lab. The source listing on this lesson is read-only.`;
     const input=t.input?`<p>Prepared input for the starter</p><pre class="example-input">${escape(t.input)}</pre>`:'';
     const inlineHost = `<div id="inline-editor-host" data-chapter="${chapter.id}" data-topic="${topic.id}"></div>`;
-    const tryChange = `<h3>Try a change</h3><p>${escape(t.tryit)}</p>`;
     const tryAfterRun = !!(t.afterRun || t.sourceTrace);
+    const tryChange = `<h3>Try a change</h3><p${tryAfterRun ? ' data-code-task' : ''}>${escape(t.tryit)}</p>`;
     const diagram = conceptDiagrams.render(chapter,topic,'after-example');
     const afterRun = t.afterRun
       ? `<details class="lesson-after-run"><summary>How the browser builds this program</summary><p>${t.afterRun}</p>${diagram}</details>`

@@ -5444,8 +5444,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Your first C program",
-      "replacement": "Practice: Your first C program",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -7181,8 +7181,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Calculate a total and a share",
-      "replacement": "Practice: Calculate a total and a share",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -8918,8 +8918,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Build a guessing game",
-      "replacement": "Practice: Build a guessing game",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -10655,8 +10655,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Build a rectangle calculator",
-      "replacement": "Practice: Build a rectangle calculator",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -10925,8 +10925,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Variables & loops",
-      "replacement": "Practice: Variables & loops",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -12662,8 +12662,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Count characters and words",
-      "replacement": "Practice: Count characters and words",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -20222,8 +20222,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Pointers & memory",
-      "replacement": "Practice: Pointers & memory",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -21959,8 +21959,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Allocate & release",
-      "replacement": "Practice: Allocate & release",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -22229,8 +22229,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Build a growable int array",
-      "replacement": "Practice: Build a growable int array",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -23966,8 +23966,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Your first database row",
-      "replacement": "Practice: Your first database row",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -24236,8 +24236,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Update a record collection",
-      "replacement": "Practice: Update a record collection",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -38402,8 +38402,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Binary search",
-      "replacement": "Practice: Binary search",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -40670,8 +40670,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Insertion sort",
-      "replacement": "Practice: Insertion sort",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -40940,8 +40940,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Merge two sorted runs",
-      "replacement": "Practice: Merge two sorted runs",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -41210,8 +41210,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Partition around the last value",
-      "replacement": "Practice: Partition around the last value",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -69929,8 +69929,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Insert & query rows",
-      "replacement": "Practice: Insert & query rows",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
@@ -102842,8 +102842,8 @@
       "field": "breadcrumbs/span[3]/span[1]/#text[0]",
       "kind": "text",
       "original": "Practice: Build a checked integer calculator",
-      "replacement": "Practice: Build a checked integer calculator",
-      "disposition": "retain",
+      "replacement": "Practice",
+      "disposition": "revise",
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
