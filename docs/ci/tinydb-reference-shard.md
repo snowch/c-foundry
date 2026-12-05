@@ -26,11 +26,21 @@ permissions, package scripts, native/platform gate or Pages artifact changes.
   compiled binaries, artifacts, successful result, or browser state passes
   between them. Existing restored-phase private object pilot remains strictly
   within the fresh recovery guest, after module digest validation.
-- On this nine-module scope, original cumulative profile 48 invocations/297
+- On the prior nine-module scope, original cumulative profile 48 invocations/297
   logical translation units = stateful learner 30/189 + reference 18/108.
   The full restored profile remains nine invocations/54 logical units with
-  unchanged fresh link, test and reuse-lineage obligations. No time saving
-  follows automatically from these counts.
+  unchanged fresh link, test and reuse-lineage obligations.
+- The ten-module F1 cumulative profile is 54 invocations/363 logical
+  translation units = stateful learner 34/233 + reference 20/130. The
+  restored profile remains the ten real contracts (10/65); its independent
+  analytics observer selects the exact reference column through the
+  reference-first include order for the reference job and the edited
+  portable column in the learner/restore journey. The reference guest
+  additionally checks the indirect column source against the checkout
+  SHA-256 before each analytics compiler invocation. The existing strict
+  observed dispatch, exhaustive row oracle, exact ordered aggregate and
+  failure/rejection checks remain in force. No time saving follows
+  automatically from these counts.
 
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
@@ -51,7 +61,7 @@ test execution only 3–4s. #149 old cumulative job passed nine restored
 contracts and no-origin recovery, although the overall #149 run failed
 other independent checks. No new hosted execution was initiated here.
 
-Future F1–F5 increase cumulative logical TUs to 363, 435, 597, 835 and 937.
+F1 increases cumulative logical TUs to 363; future F2–F5 increase them to 435, 597, 835 and 937.
 Rerun exact phase ownership on each actual accepted base (including
 analytics/operator adapters, same journal-owner and service flags, and all
 new independent reference and restored oracles). The purpose is to provide
