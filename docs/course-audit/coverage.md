@@ -5,17 +5,17 @@ This report is mechanically reconciled against the current tree. An inventory it
 | Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |
 |---|---:|---:|---:|---:|
 | 1. Learn the language | 5 | 26 | 37 | 2550 |
-| 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
+| 2. Understand memory and practical C | 5 | 27 | 39 | 2360 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
 | 8. Concurrency in C | 10 | 29 | 49 | 4254 |
-| 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
+| 9. SIMD programming in C | 7 | 15 | 29 | 1112 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2314 |
-| **Total** | **66** | **276** | **418** | **26495** |
+| **Total** | **66** | **276** | **418** | **26503** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -30,7 +30,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [7. Dynamic memory and ownership](chapter-07.json) | 8 | 455 |
 | [8. Structured data](chapter-08.json) | 8 | 462 |
 | [9. Building larger programs](chapter-09.json) | 7 | 390 |
-| [10. Files, bytes, and reliable C](chapter-10.json) | 9 | 603 |
+| [10. Files, bytes, and reliable C](chapter-10.json) | 9 | 607 |
 | [11. Correctness and Big O](chapter-11.json) | 10 | 642 |
 | [12. Searching](chapter-12.json) | 8 | 359 |
 | [13. Sorting](chapter-13.json) | 11 | 645 |
@@ -74,7 +74,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [51. Reductions and numeric order](chapter-51.json) | 4 | 114 |
 | [52. Data layout and blocks](chapter-52.json) | 4 | 122 |
 | [53. Selection, gather and reduction](chapter-53.json) | 4 | 171 |
-| [54. Target-specific SIMD and dispatch](chapter-54.json) | 5 | 188 |
+| [54. Target-specific SIMD and dispatch](chapter-54.json) | 5 | 192 |
 | [55. Performance experiments and correctness](chapter-55.json) | 5 | 195 |
 | [56. Compiler effects and measurement](chapter-56.json) | 4 | 454 |
 | [57. Locality and bounded traversals](chapter-57.json) | 4 | 219 |

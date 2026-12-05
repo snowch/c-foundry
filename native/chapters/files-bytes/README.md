@@ -370,7 +370,7 @@ Combine tests with compiler diagnostics, sanitizers, and portability checks. Eac
 
 Also editable and runnable inline in the browser course. The inline runner uses C17. Sanitizers are optional native tools with their own setup. The source also runs with GCC in Browser Linux.
 
-copy_checked receives valid separate source and destination storage. The source must be terminated, and the destination must have the stated capacity. The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator. Compiler diagnostics report selected issues when building. AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs.
+copy_checked receives valid separate source and destination storage. The source must be terminated, and the destination must have the stated capacity. The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator. Compiler diagnostics report selected issues when building. AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs. Optional external 64-bit Linux diagnostic and repair experiment: read `docs/qualified-execution.md` in the source archive ([Browser Linux](https://snowch.github.io/c-foundry/#/linux), cat docs/qualified-execution.md). It supplies editable C files and actual ASan/LeakSanitizer and UBSan reports followed by checked repairs. Current i586 and inline browser runners are not qualified for these sanitizer commands; export the saved source to external Linux. The ordinary copy exercise remains available here.
 
 ### main.c
 

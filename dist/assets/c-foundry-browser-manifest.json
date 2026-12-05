@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1573541,
-  "sha256": "195e5a5ab8333816eef0e96c080c788bd1c141a1fd5d3e64f96bd4a48e2af40e",
+  "bytes": 1585673,
+  "sha256": "cf580eeb5a548ab3945b2cf2866a9c0dbbafd6f52641029a2be5b1c9340b1265",
   "files": [
     {
       "path": "LICENSE",
@@ -690,6 +690,11 @@
       "sha256": "44de0e4126a7140e0e24d587ce78dc636a58b242f7365f7a88272888c8861f7b"
     },
     {
+      "path": "docs/qualified-execution.md",
+      "bytes": 13700,
+      "sha256": "c50bcce0ba7222cc7341148b7c48f6d62733df9df9d8104add9743c7d36ff617"
+    },
+    {
       "path": "docs/review.md",
       "bytes": 11406,
       "sha256": "34bb31405f62a889f767a7628eccf6a62aaf046f7ede3e77b18ff8edc7570675"
@@ -1041,8 +1046,8 @@
     },
     {
       "path": "native/chapters/files-bytes/README.md",
-      "bytes": 37329,
-      "sha256": "72a44dbfd08938e15619ea0553a46c00786ba2395281c89e637ebefe1a85680c"
+      "bytes": 37835,
+      "sha256": "18aa8f3e8179977d05b07c74edd9713a4001e886ae05bfa426031498009e7985"
     },
     {
       "path": "native/chapters/first-program/README.md",
@@ -1291,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 21603,
-      "sha256": "efdf3bc2d4e755fa1303059cc93d9c3d9be6831ee5abde4772280a2a59d749a7"
+      "bytes": 22087,
+      "sha256": "d1981829a4b6098c6347299cd8f5587a11d86c570d3ccbd5e346b3439644763c"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -2311,8 +2316,8 @@
     },
     {
       "path": "native/examples/files-bytes-5/README.md",
-      "bytes": 4351,
-      "sha256": "c7ac64b427179e4901b143650c11ffeeb4d69712d624356aefa7bd73407f742b"
+      "bytes": 4857,
+      "sha256": "36704bf184cac28e5c7ae545cb667b15cc4d8ca291f138e02754da59bdfadf94"
     },
     {
       "path": "native/examples/files-bytes-5/main.c",
@@ -5460,6 +5465,46 @@
       "sha256": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7"
     },
     {
+      "path": "native/qualified-execution/arithmetic.c",
+      "bytes": 426,
+      "sha256": "37223e2b5734a938f7bbe1f4dbdb1e01444df7f1a3a8a4f8eda7e387aef2872a"
+    },
+    {
+      "path": "native/qualified-execution/debian-packages.txt",
+      "bytes": 1216,
+      "sha256": "fa0bad625af82515aefc677759923407f74c4c3fadd97841d07eb800a7030e41"
+    },
+    {
+      "path": "native/qualified-execution/driver.c",
+      "bytes": 2943,
+      "sha256": "86055cbab01320a4b44a1e42e452c2ea87eddee8162db86aa484aab2caef0f2d"
+    },
+    {
+      "path": "native/qualified-execution/leak.c",
+      "bytes": 569,
+      "sha256": "e65563ccc0a97b2707480f0109eba2be757253d704b7a8055fe1f0a3938a12c0"
+    },
+    {
+      "path": "native/qualified-execution/neon.c",
+      "bytes": 550,
+      "sha256": "60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4"
+    },
+    {
+      "path": "native/qualified-execution/packed.h",
+      "bytes": 395,
+      "sha256": "f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453"
+    },
+    {
+      "path": "native/qualified-execution/sve.c",
+      "bytes": 575,
+      "sha256": "0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71"
+    },
+    {
+      "path": "native/qualified-execution/sync.c",
+      "bytes": 858,
+      "sha256": "14068dd1161901d8510fda18a7ce86dda3b94b905cdc813863e6fb9354c42aee"
+    },
+    {
       "path": "tools/build_browser_linux.py",
       "bytes": 2960,
       "sha256": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627"
@@ -5698,6 +5743,11 @@
       "path": "tools/check_project_object_reuse.py",
       "bytes": 7050,
       "sha256": "708a6e30a874d96fbd9aa592bc9c216ca25637772a5ee4794da096b8eebc05a8"
+    },
+    {
+      "path": "tools/check_qualified_execution.py",
+      "bytes": 12044,
+      "sha256": "d79ae55382133f720eccf0c5e5b40f935caebc41f3b6e1203152deb435d2808f"
     },
     {
       "path": "tools/check_reader_compatibility.py",

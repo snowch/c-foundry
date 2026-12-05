@@ -184,7 +184,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 The same predicate can use different instruction families, but only when the compilation and execution environment support them.
 
-The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.
+The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware. Optional qualified AArch64 experiment: read `docs/qualified-execution.md` from the course source archive in [Browser Linux](https://snowch.github.io/c-foundry/#/linux) (cat docs/qualified-execution.md). It uses actual separately built NEON/SVE kernels in external QEMU, not the i586 guest; predict six selections at limit zero, then edit the first score from -7 to 0 and check seven. SVE runs with 4, 8 and 16 int32 lanes and a live-tail predicate. No physical performance inference.
 
 ### Observe the compiled target and portable path
 

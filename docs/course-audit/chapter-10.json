@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 10,
   "part": 2,
-  "reviewedItems": 603,
+  "reviewedItems": 607,
   "routes": {
     "#/chapter/files-bytes": {
       "prerequisites": [],
@@ -41,7 +41,7 @@
         "Measure a string and its terminator",
         "Check a return value"
       ],
-      "reviewedItems": 46
+      "reviewedItems": 50
     },
     "#/chapter/files-bytes/6": {
       "prerequisites": [
@@ -228,7 +228,7 @@
     {"route": "#/chapter/files-bytes/4", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
     {"route": "#/chapter/files-bytes/5", "source": "dist/course.js", "field": "topics.5.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Testing, sanitizers, portability, and browser runtime limits", "Testing, sanitizers, portability, and browser runtime limits"]]},
     {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Combine tests with compiler diagnostics, sanitizers, and portability checks.", "Combine tests with compiler diagnostics, sanitizers, and portability checks."], ["s2", "pass", "Each tool detects a different set of mistakes; none is a proof that a program is correct.", "Each tool detects a different set of mistakes; none is a proof that a program is correct."]]},
-    {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.explanation", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["s1", "rewrite", "The copy helper requires valid nonoverlapping source and destination objects and a terminated source.", "copy_checked receives valid separate source and destination storage."], ["s2", "rewrite", "It rejects text that cannot fit including the terminator.", "The source must be terminated, and the destination must have the stated capacity."], ["s3", "rewrite", "Test both the boundary that fits and the first value that does not.", "The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator."], ["s4", "rewrite", "AddressSanitizer helps detect many invalid memory accesses, and UndefinedBehaviorSanitizer detects selected invalid operations.", "Compiler diagnostics report selected issues when building."], ["s5", "rewrite", "These are optional tools on separately configured builds.", "AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs."], ["s6", "remove", "Neither is required to complete this browser lab.", null]]},
+    {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.explanation", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["s1", "rewrite", "The copy helper requires valid nonoverlapping source and destination objects and a terminated source.", "copy_checked receives valid separate source and destination storage."], ["s2", "rewrite", "It rejects text that cannot fit including the terminator.", "The source must be terminated, and the destination must have the stated capacity."], ["s3", "rewrite", "Test both the boundary that fits and the first value that does not.", "The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator."], ["s4", "rewrite", "AddressSanitizer helps detect many invalid memory accesses, and UndefinedBehaviorSanitizer detects selected invalid operations.", "Compiler diagnostics report selected issues when building."], ["s5", "rewrite", "These are optional tools on separately configured builds.", "AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs."], ["s6", "remove", "Neither is required to complete this browser lab.", null], ["a1", "add", null, "Optional external 64-bit Linux diagnostic and repair experiment: read docs/qualified-execution.md in the source archive (Browser Linux, cat docs/qualified-execution.md)."], ["a2", "add", null, "It supplies editable C files and actual ASan/LeakSanitizer and UBSan reports followed by checked repairs."], ["a3", "add", null, "Current i586 and inline browser runners are not qualified for these sanitizer commands; export the saved source to external Linux."], ["a4", "add", null, "The ordinary copy exercise remains available here."]]},
     {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.code.output.line14", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "short=%s\\n", "short=%s\\n"]]},
     {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.code.output.line15", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "too-long=%s\\n", "too-long=%s\\n"]]},
     {"route": "#/chapter/files-bytes/5", "source": "dist/part2.js", "field": "topics.5.expected", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "short=ok\ntoo-long=rejected", "short=ok\ntoo-long=rejected"]]},
