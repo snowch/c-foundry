@@ -1,4 +1,4 @@
-# Chapter 53: Target-specific SIMD and dispatch
+# Chapter 54: Target-specific SIMD and dispatch
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Choose supported instructions without changing the selection contract.
 - Compare an actual packed predicate and forced scalar route.
 - Explain fixed versus scalable vector widths.
 
-## 53.1 A guarded x86-64 SSE2 predicate
+## 54.1 A guarded x86-64 SSE2 predicate
 
 An intrinsic is implementation-specific, so keep the portable C predicate available.
 
@@ -180,7 +180,7 @@ make example EXAMPLE=simd-dispatch-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 53.2 NEON, Wasm SIMD and scalable vectors
+## 54.2 NEON, Wasm SIMD and scalable vectors
 
 The same predicate can use different instruction families, but only when the compilation and execution environment support them.
 
@@ -360,7 +360,7 @@ make example EXAMPLE=simd-dispatch-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 53.3 Optional AVX2 runtime dispatch
+## 54.3 Optional AVX2 runtime dispatch
 
 An optional x86 feature must be detected before entering its specialized function.
 

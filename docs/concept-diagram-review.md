@@ -705,3 +705,11 @@ transfer status over responsive emulated viewports and both themes.
 | [42.1 Bounded byte frame decoding](https://snowch.github.io/c-foundry/#/chapter/os-ipc/1) | Use the chunk-by-chunk pending/published frame table with exact header and payload bytes, bounded lengths and a distinct incomplete-EOF state. No packet-boundary inference. |
 | [42.2 Local socketpair and directional shutdown](https://snowch.github.io/c-foundry/#/chapter/os-ipc/2) | Use the two-direction half-close table and actual reply/EOF/EPIPE output; do not imply stream writes define message boundaries or shutdown closes the descriptor. |
 | [42.3 A bounded exchange and cleanup](https://snowch.github.io/c-foundry/#/chapter/os-ipc/3) | Use the outcome table for retained offsets, validated publication, bounded retry/error/timeout and exact cleanup. Keep scripted failure separate from the successful actual local exchange. |
+
+## E3 local loopback connection bridge
+
+| Lesson | Visual decision |
+| --- | --- |
+| [43.1 A loopback listener and connected sockets](https://snowch.github.io/c-foundry/#/chapter/os-loopback/1) | Use the actual listener/client/accepted descriptor ownership table and observed assigned-port check; no generic external network topology, fixed port or assertion that writability proves connection success. |
+| [43.2 Framed bytes over loopback TCP](https://snowch.github.io/c-foundry/#/chapter/os-loopback/2) | Reuse the earlier frame contract and show distinct pending/published and two-direction EOF states; no assumption that TCP writes, reads or packets preserve application frames. |
+| [43.3 Incomplete EOF and bounded connection teardown](https://snowch.github.io/c-foundry/#/chapter/os-loopback/3) | Retain the actual prior complete payload, rejected pending frame and reverse reply, with the bounded outcome/cleanup table; no rollback or production service claim. |

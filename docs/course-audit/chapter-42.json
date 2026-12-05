@@ -36,10 +36,12 @@
     }
   },
   "rationales": {
-    "e24": "E2.4 readiness and local framing: distinguish actual OS observations from controlled adapter outcomes, preserve byte offsets and complete outputs, validate bounded frames, close exactly acquired descriptors."
+    "e24": "E2.4 readiness and local framing: distinguish actual OS observations from controlled adapter outcomes, preserve byte offsets and complete outputs, validate bounded frames, close exactly acquired descriptors.",
+    "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences."
   },
   "evidence": {
-    "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately."
+    "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
+    "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately."
   },
   "fields": [
     {"route": "#/chapter/os-ipc", "source": "dist/part8.js", "field": "intro", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Build a bounded frame protocol above ordered bytes, then use actual local socketpair endpoints and explicit half-close."], ["a2", "add", null, "The last lesson combines the readiness checks and ownership rules into a finite exchange."], ["a3", "add", null, "The decoder is ISO C; the actual local socket operations require POSIX, not the inline compiler sandbox."], ["a4", "add", null, "There is no external network or service."]]},
@@ -243,7 +245,7 @@
     {"route": "#/chapter/os-ipc/practice", "source": "dist/readings.js", "field": "project.label.28", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/os-ipc/practice", "source": "dist/readings.js", "field": "project.nav.30.aria-label", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/os-ipc/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "PreviousA bounded exchange and cleanup"]]},
-    {"route": "#/chapter/os-ipc/practice", "source": "dist/readings.js", "field": "project.a.32", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "Next lesson · Chapter 43Concurrency versus parallelism"]]},
+    {"route": "#/chapter/os-ipc/practice", "source": "dist/readings.js", "field": "project.a.32", "severity": "moderate", "rationale": "e3", "evidence": "e3", "items": [["a1", "add", null, "Next lesson · Chapter 43A loopback listener and connected sockets"]]},
     {"route": "#/chapter/os-ipc/practice", "source": "tools/check_os_e24.py", "field": "line1", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "#!/usr/bin/env python3"]]},
     {"route": "#/chapter/os-ipc/practice", "source": "tools/check_os_e24.py", "field": "line2", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "\"\"\"Bounded local POSIX and ISO C frame contracts; never edit learner sources.\"\"\""]]},
     {"route": "#/chapter/os-ipc/practice", "source": "tools/check_os_e24.py", "field": "line3", "severity": "moderate", "rationale": "e24", "evidence": "e24", "items": [["a1", "add", null, "import argparse"]]},
