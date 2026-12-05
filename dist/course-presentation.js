@@ -809,13 +809,18 @@
         document.querySelector('meta[name="gpu-base"]').content,
         location.href,
       );
+      const releasePath = `releases/${id}/`;
       for (const el of document.querySelectorAll("main a[href]")) {
         const href = el.getAttribute("href");
-        if (!/^(?:#|[a-z]+:|\/)/.test(href))
+        if (!/^(?:#|[a-z]+:|\/)/.test(href)) {
+          const relative = href.replace(/^\.\//, "");
+          // buildOffline already pins static HTML links. Newly rendered links
+          // (for example, manual sources) still need the document's release.
           el.href = new URL(
-            `releases/${id}/` + href.replace(/^\.\//, ""),
+            relative.startsWith(releasePath) ? relative : releasePath + relative,
             base,
           );
+        }
       }
     }
   }

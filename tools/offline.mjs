@@ -42,7 +42,8 @@ export async function buildOffline(directory, identity = { commit: null, date: n
       .replace('<!-- app-status-control -->', markup)
       .replace('</body>', `${panel}</body>`)
       .replace('</head>', `<meta name="gpu-base" content="${base}"><meta name="gpu-release" content="__BUILD_ID__"><script type="module" src="${base}offline.mjs"></script></head>`);
-    // Pin executable assets to this release even before a worker controls the page.
+    // Pin static asset links and executable assets even before a worker controls the page.
+    // Course presentation must retain this prefix when it pins newly rendered links.
     html = html.replace(/((?:src|href)=")(?!(?:[a-z]+:|#|\/))([^"?#]+)([^"]*)"/g, (_,prefix,path,suffix) => `${prefix}./releases/__BUILD_ID__/${path.replace(/^\.\//,'')}${suffix}"`);
     await writeFile(`${directory}/${path}`, html);
   }
