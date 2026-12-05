@@ -72,6 +72,27 @@ only from present rows. Record exact snapshot generation. Separate
 thread creation/join, packing, copied payload, validation and reductions
 from physical measurement. No speed claim at sixteen rows.
 
+After your checkpoint 13 learner-owned modules pass, the same
+[checkpoint 11 benchmark](OPERATORS.md) can compare the whole serial
+and parallel snapshot actions. From the repository root:
+
+```sh
+python3 tools/bench_tinydb_operators.py --parallel
+python3 tools/bench_tinydb_operators.py --parallel --reference
+# Optional native POSIX wall-clock observation, not Browser Linux timing:
+python3 tools/bench_tinydb_operators.py --parallel --measure
+```
+
+The comparison uses initialized immutable owned snapshots at generation 7.
+Predict count5/sum425/min80/max90 for the nine-row range above. A separate
+three-row fixture [80,90,100] has count2/sum170/min80/max90 and cut0, so the
+parallel action must report no launched two-job path. Four balanced
+rotations of 64 actions check actual full outputs and immutability on
+every action. The optional monotonic elapsed interval includes copies,
+thread creation/join, reduction, full result check and observer cost.
+This lifecycle wall-time is not the CPU-time used for the earlier operators;
+do not claim a speedup from different clocks or compare different outputs.
+
 Each of two jobs owns its own slice and result. If one creation fails,
 join the actual successful job before release. If actual join fails,
 quarantine the bounded heap storage instead of freeing possible live worker

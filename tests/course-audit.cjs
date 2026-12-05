@@ -368,6 +368,12 @@ function collect(chapterId, revision, overrides = {}) {
           const tool='tools/check_performance.py';
           for(const [index,line] of sourceText(tool).split('\n').entries())
             if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
+          const depth='tools/check_performance_depth.py';
+          const present=revision
+            ? execFileSync('git',['ls-tree','-r','--name-only',revision,'--',depth],{encoding:'utf8'}).trim()
+            : fs.existsSync(depth);
+          if(present)for(const [index,line] of sourceText(depth).split('\n').entries())
+            if(line.trim())add(route,depth,'line'+(index+1),line,'literal');
         }
         if (chapterId === 'perf-scaling') {
           collectNativeWorkspace(route,'native/performance-d2');
@@ -835,6 +841,10 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   assert.ok(p2a.items.every(r=>['simd-compiler','simd-selection','simd-dispatch','maintenance'].includes(r.chapter)));
 
 
+  const p2b=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-depth-delta.json','utf8'));
+  assert.equal(new Set(p2b.items.map(keyOf)).size,p2b.items.length);
+  assert.ok(p2b.items.every(r=>['perf-compiler','perf-locality','perf-counters'].includes(r.chapter)));
+
   function verifyDelta(original,current,changed,chapterId){
     const expected=[];
     for(const k of new Set([...original.rows.keys(),...current.rows.keys()])){
@@ -853,6 +863,19 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     // Reverse the new exact successor before replaying all accepted historical
     // chains. Reconcile the current ledger separately, never overwrite history.
     const chapter={...currentChapter,rows:new Map(currentChapter.rows)};
+    // P2B follows P2A on the provisional full #148 F5 chain. Reverse
+    // P2B first, retaining the precise prior P2A surface for its delta.
+    const performanceDepth=p2b.items.filter(r=>r.chapter===chapterId);
+    for(const r of performanceDepth){
+      const id=chapter.key(r.route,r.source,r.field);
+      assert.notDeepEqual(r.original,r.replacement);
+      assert.deepEqual(chapter.rows.get(id)?.sentences||[],r.replacement,'P2B current field');
+      if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(id);
+    }
+    if(mode==='--performance-depth-baseline'||mode==='--baseline')
+      verifyDelta(collect(chapterId,p2b.baseline),currentChapter,performanceDepth,chapterId);
+    const p2aCurrent={...chapter,rows:new Map(chapter.rows)};
     const depth=p2a.items.filter(r=>r.chapter===chapterId);
     for(const r of depth){
       const id=chapter.key(r.route,r.source,r.field);
@@ -862,7 +885,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
       else chapter.rows.delete(id);
     }
     if(mode==='--compiler-simd-depth-baseline'||mode==='--baseline')
-      verifyDelta(collect(chapterId,p2a.baseline),currentChapter,depth,chapterId);
+      verifyDelta(collect(chapterId,p2a.baseline),p2aCurrent,depth,chapterId);
     const changed = reorder.items.filter(r=>r.chapter===chapterId);
     for(const r of changed){
       const later=performanceRows.get(keyOf(r));

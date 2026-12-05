@@ -49,20 +49,26 @@ def command(args, **kw):
 def output(args):
     return command(args, capture_output=True, text=True).stdout.rstrip('\n')
 
-def verify_report(text, rows, cols, seed, reps, measured):
+def verify_report(text, rows, cols, seed, reps, measured, banks=None):
     lines = text.splitlines()
-    require(len(lines) == 1 + 3 * reps, 'missing or extra samples')
+    require(len(lines) == 1 + (banks is not None) + 3 * reps, 'missing or extra samples')
     if measured:
         require(re.fullmatch(r'clock=CLOCK_MONOTONIC resolution_ns=[0-9]+', lines[0]), 'invalid clock')
     else:
         require(lines[0] == 'clock=none count-only', 'unexpected measurement')
     samples = {order: [] for order in ('row','column','tile')}
     index = 1
+    if banks is not None:
+        require(lines[index]==f'allocation_bytes={rows*cols*4*banks} bank_count={banks} rows={rows} cols={cols} seed={seed} repetitions={reps}','wrong sweep allocation metadata')
+        index+=1
     for trial in range(reps):
         positions = ('row','column','tile')
         orders = positions[trial%3:] + positions[:trial%3]
         for order in orders:
-            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'
+            bank=trial%banks if banks is not None else 0
+            checksum=expected_sum(rows*cols,(seed+bank)%97)
+            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={checksum}'
+            if banks is not None:prefix+=f' bank={bank}'
             line = lines[index]
             index += 1
             if measured:

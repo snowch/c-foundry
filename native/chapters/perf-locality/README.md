@@ -184,21 +184,21 @@ Each nonempty valid traversal marks twelve distinct coordinates. The empty case 
 
 **Watch for:** Checking only a final sum can miss a duplicate and an omission. Checking the coordinates is essential in a traversal experiment. Never deliberately access beyond the declared allocation to test an error.
 
-**Check:** Why advance cb to ce rather than adding an arbitrary tile size?
+**Check:** A 16-element uint32_t scan has 64 useful requested bytes. If elapsed is zero, what useful rate can you report?
 
-1. It guarantees native SIMD
-2. It advances exactly to the next valid tile boundary
-3. It increases cache capacity
+1. 64 bytes per second
+2. Unavailable: no positive denominator
+3. Infinite physical memory bandwidth
 
 <details><summary>Answer</summary>
 
-It advances exactly to the next valid tile boundary. The computed end is bounded by the remaining columns and strictly greater for a positive tile size.
+Unavailable: no positive denominator. Only positive elapsed duration defines a rate; logical payload is not physical bandwidth.
 
 </details>
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/perf-locality/2). Change only the first check(3,4,2,3,&n) to check(3,3,2,3,&n). Predict 9 distinct visits.
 
-**Extend the example:** On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order.
+**Extend the example:** On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order. Sweep the same existing scan kernel: python3 tools/check_performance_depth.py --sweep. On a native POSIX host add --measure --max-mib 64 to request up to 64 MiB (default 4 MiB). Each size has fixed initialized values across orders. Compare one repeated bank with two disjoint alternating banks where both fit the cap, at the same per-scan extent. Six rotations balance order and bank; bank-specific checksums identify a wrong bank. Useful requested bytes = count times four; divide only by positive elapsed seconds. This is not physical traffic or proved cache residency. In a 16-element example with modeled look-ahead distance four, only source indices 0–11 have a valid future element. Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache. At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md). It does not increase table capacity.
 
 ### References and help
 
@@ -235,6 +235,7 @@ Build an independently checked traversal experiment.
 1. Run the three literal access traces, predict the changed tile width and verify every coordinate.
 2. Test 1×1, larger and partial tiles, empty dimensions and invalid zero width.
 3. Compare repeated native measurements only for an actual supported host using the separate harness; document clock, compiler, target and samples.
+4. For an illustrative 16-element scan in 8 time units, calculate 64 requested bytes / 8 = 8 bytes per unit. Zero time makes the rate unavailable. Run the bounded native sweep and distinguish actual clock readings from this model.
 
 ### Check your work
 

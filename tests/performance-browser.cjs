@@ -77,6 +77,16 @@ const states=[
    }
    await run(original);assert.equal(source.split(old).length,2);
    const edited=source.replace(old,replacement);await editor.fill(edited);await run(editedResult);
+   if(route==='perf-compiler/2'||route==='perf-locality/2'){
+    const extension=page.locator('.topic-extension');
+    await extension.locator('summary').focus();await page.keyboard.press('Enter');
+    await expect(extension).toBeVisible();
+    await expect(extension).toContainText(route==='perf-compiler/2'?'sum=15':'not physical traffic');
+    for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){
+     await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    }
+   }
    if(route==='perf-locality/1'){
     const model=page.locator('.source-trace'),next=model.locator('[data-trace-move="1"]'),prev=model.locator('[data-trace-move="-1"]');
     for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){

@@ -126,7 +126,8 @@ window.PART_ELEVEN = {
       "tasks": [
         "Run the ordinary and pairwise reductions and edited input.",
         "Compute the independent closed-form checksum for the large initialized input, then edit the seed.",
-        "Run python3 tools/check_performance.py --compiler gcc on a native compiler; repeat with clang where available. Record actual compiler, target, flags, diagnostic and output. Use --measure only on a supported native POSIX host."
+        "Run python3 tools/check_performance.py --compiler gcc on a native compiler; repeat with clang where available. Record actual compiler, target, flags, diagnostic and output. Use --measure only on a supported native POSIX host.",
+        "Run the separate optional LTO comparison in tools/check_performance_depth.py; inspect actual linked symbols and main, or record an unsupported toolchain."
       ],
       "checks": [
         "Check full values, all expected counts and empty/singleton behavior.",
@@ -163,17 +164,17 @@ window.PART_ELEVEN = {
         "walkthrough": "The full cycles sum to 341 times 96 × 97 / 2. The remaining 76 elements sum to 75 × 76 / 2. The output gives the result and intended logical visits, not elapsed time. The native checker uses an independently compiled caller and the closed-form oracle.",
         "pitfall": "Do not time a compiler invocation as if it were the kernel. LTO may change link-time optimization; compare it as a separate experiment, with the actual flags and lists recorded.",
         "prediction": "Compute the independent checksum; changing the seed by one changes each complete cycle by zero and the partial cycle by 76.",
-        "question": "What is the purpose of consuming and verifying each measured result?",
+        "question": "The checked original result is identical with and without LTO, but linked main now passes constants to printf instead of calling the kernel. What is established?",
         "choices": [
-          "It guarantees all physical loads execute",
-          "It checks correctness and gives the work an observable result",
-          "It disables all optimization"
+          "A guaranteed speedup on every CPU",
+          "The observed linked implementation changed while preserving the checked result",
+          "That both versions executed the same instructions"
         ],
         "answer": 1,
-        "why": "It checks observable work, but the compiler can still transform valid code.",
+        "why": "The actual linked disassembly is evidence of changed code, not a latency observation.",
         "tryit": "Change seed to 1 and predict sum 1590622 with visits unchanged.",
         "input": "",
-        "extension": "Use python3 tools/check_performance.py --compiler gcc for actual original, edited and independent reference fixtures at O0/O2/O3. To opt into native POSIX elapsed samples, add --measure. Compiler diagnostics and listings identify emitted code for a particular build, not dynamic CPU events."
+        "extension": "Use python3 tools/check_performance.py --compiler gcc for actual original, edited and independent reference fixtures at O0/O2/O3. To opt into native POSIX elapsed samples, add --measure. Compiler diagnostics and listings identify emitted code for a particular build, not dynamic CPU events. Separate linked-code exercise: run python3 tools/check_performance_depth.py --lto --evidence-dir /tmp/lto-evidence on a supported compiler/linker. Compare identical separate translation units at -O2 and -O2 -flto (both compile and link). Predict after=17 stored=17 sum=10; change the final 4 to 9 and predict sum=15. The linked main and symbols may reveal eliminated calls or constant results; neither proves speed. The omitted-fourth-element mutant returns 9 rather than 10 and must fail both builds. Unsupported LTO is a skip, not a result."
       }
     }
   },
@@ -189,7 +190,8 @@ window.PART_ELEVEN = {
       "tasks": [
         "Run the three literal access traces, predict the changed tile width and verify every coordinate.",
         "Test 1×1, larger and partial tiles, empty dimensions and invalid zero width.",
-        "Compare repeated native measurements only for an actual supported host using the separate harness; document clock, compiler, target and samples."
+        "Compare repeated native measurements only for an actual supported host using the separate harness; document clock, compiler, target and samples.",
+        "For an illustrative 16-element scan in 8 time units, calculate 64 requested bytes / 8 = 8 bytes per unit. Zero time makes the rate unavailable. Run the bounded native sweep and distinguish actual clock readings from this model."
       ],
       "checks": [
         "Every valid coordinate appears once and no out-of-range coordinate is used.",
@@ -355,17 +357,17 @@ window.PART_ELEVEN = {
         "walkthrough": "Each nonempty valid traversal marks twelve distinct coordinates. The empty case marks none. Zero tile size rejects before starting; the caller's previous result stays zero.",
         "pitfall": "Checking only a final sum can miss a duplicate and an omission. Checking the coordinates is essential in a traversal experiment. Never deliberately access beyond the declared allocation to test an error.",
         "prediction": "Predict visits for tile 1×1, tile 8×8, empty dimensions and zero-height tile.",
-        "question": "Why advance cb to ce rather than adding an arbitrary tile size?",
+        "question": "A 16-element uint32_t scan has 64 useful requested bytes. If elapsed is zero, what useful rate can you report?",
         "choices": [
-          "It guarantees native SIMD",
-          "It advances exactly to the next valid tile boundary",
-          "It increases cache capacity"
+          "64 bytes per second",
+          "Unavailable: no positive denominator",
+          "Infinite physical memory bandwidth"
         ],
         "answer": 1,
-        "why": "The computed end is bounded by the remaining columns and strictly greater for a positive tile size.",
+        "why": "Only positive elapsed duration defines a rate; logical payload is not physical bandwidth.",
         "tryit": "Change only the first check(3,4,2,3,&n) to check(3,3,2,3,&n). Predict 9 distinct visits.",
         "input": "",
-        "extension": "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order."
+        "extension": "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order. Sweep the same existing scan kernel: python3 tools/check_performance_depth.py --sweep. On a native POSIX host add --measure --max-mib 64 to request up to 64 MiB (default 4 MiB). Each size has fixed initialized values across orders. Compare one repeated bank with two disjoint alternating banks where both fit the cap, at the same per-scan extent. Six rotations balance order and bank; bank-specific checksums identify a wrong bank. Useful requested bytes = count times four; divide only by positive elapsed seconds. This is not physical traffic or proved cache residency. In a 16-element example with modeled look-ahead distance four, only source indices 0–11 have a valid future element. Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache. At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md). It does not increase table capacity."
       }
     }
   },
@@ -380,7 +382,8 @@ window.PART_ELEVEN = {
       "goal": "Explain one count ratio and one sampled profile without confusing either with measured latency.",
       "tasks": [
         "Run both portable fixtures, predict changed input and invalid results.",
-        "On supported native Linux optionally run the counter capability probe; record tool/event/permission status."
+        "On supported native Linux optionally run the counter capability probe; record tool/event/permission status.",
+        "Predict the seven-stack parent widths and the edited eight-stack fixture; run the synthetic stack aggregation and optionally collect native raw stacks with --profile."
       ],
       "checks": [
         "Check exact rational and sample counts, rejection retention and actual support status.",
@@ -446,56 +449,64 @@ window.PART_ELEVEN = {
         "walkthrough": "The six samples contain three scan leaves, two parse leaves and one plan leaf. All six include the query root. The invalid leaf cannot index the counts and rejects without publishing a partial count.",
         "pitfall": "Sampling can perturb execution; sampling frequency, attribution, stack availability and lost samples matter. A synthetic stack table is not a profiler capture, flame chart or exact elapsed distribution.",
         "prediction": "Predict leaf and inclusive counts, including the invalid record result.",
-        "question": "What does root inclusive=6 mean here?",
+        "question": "The synthetic root > plan > scan has two samples and root > execute > scan has three. What widths identify their separate paths?",
         "choices": [
-          "Exactly six function invocations",
-          "Six synthetic stacks contain the root",
-          "Exactly six elapsed clock cycles"
+          "One merged scan width 5/7",
+          "Separate widths 2/7 and 3/7",
+          "Exact call counts of two and three"
         ],
         "answer": 1,
-        "why": "The fixture contains stacks, not call or time records.",
+        "why": "Attribution keeps the complete parent path; stack sample counts are not exact calls.",
         "tryit": "Change only PLAN in the samples initializer to SCAN. Predict scan=4, parse=2, plan=0 and inclusive=6, then run.",
         "input": "",
         "exampleTable": {
-          "caption": "Illustrative stack samples (not collected from a process)",
+          "caption": "Separate seven-stack synthetic fixture: textual flame widths, not a measured profile",
           "headings": [
-            "Sample",
-            "Root",
-            "Leaf"
+            "Full parent path",
+            "Inclusive",
+            "Self",
+            "Width"
           ],
           "rows": [
             [
+              "root",
+              "7",
               "1",
-              "query",
-              "scan"
+              "7/7"
             ],
             [
+              "root > plan",
               "2",
-              "query",
-              "parse"
+              "0",
+              "2/7"
             ],
             [
-              "3",
-              "query",
-              "scan"
+              "root > plan > scan",
+              "2",
+              "2",
+              "2/7"
             ],
             [
+              "root > execute",
               "4",
-              "query",
-              "plan"
+              "0",
+              "4/7"
             ],
             [
-              "5",
-              "query",
-              "scan"
+              "root > execute > scan",
+              "3",
+              "3",
+              "3/7"
             ],
             [
-              "6",
-              "query",
-              "parse"
+              "root > execute > emit",
+              "1",
+              "1",
+              "1/7"
             ]
           ]
-        }
+        },
+        "extension": "Run python3 tools/check_performance_depth.py to aggregate a seven-stack fixture by full parent path. Root includes 7 samples, plan includes 2, execute includes 4; the two scan nodes must remain distinct. Width is inclusive count / total samples; horizontal order is not chronology, height is depth, self count is the samples ending there. Add one root > execute > emit sample: predict root=8, execute=5, emit=2, scan widths 2/8 and 3/8. Optional --profile uses actual Linux perf when available; record the event, frequency, collection errors, unknown/lost frames and any capability skip. Raw stack records are not timing or exact call counts. Add --evidence-dir /tmp/stack-evidence to write the separate synthetic SVG; full paths and counts remain available as text. Recognized complete actual records, if any, get a distinct observed-sample SVG."
       }
     }
   },

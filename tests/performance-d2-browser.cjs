@@ -65,6 +65,20 @@ const tableRows={
    }
    await run(original);assert.equal(source.split(old).length,2);
    const edited=source.replace(old,replacement);await editor.fill(edited);await run(editedResult);
+   if(route==='perf-counters/2'){
+    const table=page.locator('.topic-content table').first();
+    await expect(table.locator('caption')).toContainText('Separate seven-stack synthetic fixture');
+    assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent))),
+     [['root','7','1','7/7'],['root > plan','2','0','2/7'],['root > plan > scan','2','2','2/7'],
+      ['root > execute','4','0','4/7'],['root > execute > scan','3','3','3/7'],['root > execute > emit','1','1','1/7']]);
+    const extension=page.locator('.topic-extension');
+    await extension.locator('summary').focus();await page.keyboard.press('Enter');
+    await expect(extension).toContainText('scan widths 2/8 and 3/8');
+    for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){
+     await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    }
+   }
    if(route==='perf-counters/1'||route==='perf-scaling/1'||route==='perf-intensity/1'){
     const table=page.locator('.topic-content table').first();
     await expect(table).toBeVisible();await expect(table.locator('caption')).toContainText(/Synthetic|model/i);
