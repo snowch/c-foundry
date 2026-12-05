@@ -2268,6 +2268,48 @@
       "expected": "low sum=24 ops=8 model bytes=32\nhigh sum=80 ops=16 model bytes=32"
     }
   ],
+  "columnar-pipeline-1": [
+    {
+      "name": "Intersect inclusive range masks",
+      "input": "",
+      "expected": "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1"
+    }
+  ],
+  "columnar-pipeline-2": [
+    {
+      "name": "Gather stable row identities",
+      "input": "",
+      "expected": "0:30 2:50 5:60 7:80 8:90\ncount=5"
+    }
+  ],
+  "columnar-pipeline-3": [
+    {
+      "name": "Check with an independent row oracle",
+      "input": "",
+      "expected": "row_count=5 ordered_match=1"
+    }
+  ],
+  "columnar-aggregates-1": [
+    {
+      "name": "Reduce selected scores",
+      "input": "",
+      "expected": "count=5 sum=425 min=80 max=90 has_rows=1"
+    }
+  ],
+  "columnar-aggregates-2": [
+    {
+      "name": "Retain a snapshot, refresh an app action",
+      "input": "",
+      "expected": "retained 10:20 selected=0\nfresh 10:88 selected=1"
+    }
+  ],
+  "columnar-aggregates-3": [
+    {
+      "name": "Count work without claiming hardware speed",
+      "input": "",
+      "expected": "rows=9 filter_calls=2 logical_threshold_tests=18\nmask_intersections=3 lane_checks=9 reductions=5\npayload_elements=18"
+    }
+  ],
   "richer-queries-1": [
     {
       "name": "Joins, composite indexes, and prepared statements",

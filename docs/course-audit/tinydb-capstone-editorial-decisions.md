@@ -216,3 +216,27 @@ The new capstone inventory and exact column delta preserve the prior eight-modul
 On independently source-approved head `6257c2c38cd2f50b12fe35237a1fca7a1073c9ae`, [guest-checks job](https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144296296341) completed the first eight modules, the ninth GCC starter rejection, and the actual strict reference command with exit 0 and correct masks/identities/sums. Its JavaScript frame assertion wrongly hard-coded `auto=sse2`; actual reference reported `auto=scalar portable=scalar`. The same run's [architecture guest log](https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144296296779) identifies an i586-alpine-linux-musl GCC linker, not a guaranteed x86-64 guest. The host and browser guest are distinct execution targets.
 
 The reference frame now probes the actual selected compiler's target and predefined `__x86_64__` / `__SSE2__` macros with the reference language, optimization and reference-define flags before running the unchanged strict C caller. The independent JS oracle requires exact target and macro evidence, calculates the expected path, and verifies the actual path plus all literal results. On capable x86-64, a scalar or falsely labeled result still fails; on non-x86-64 or without SSE2, the correct reference is scalar. Separate portable-only learner and restored guest checks still require scalar. Missing, duplicate, invalid or contradictory compiler/path evidence is rejected. No learner code or curriculum order changed. Current runner cancellation and full fresh same-head CI remain separate gates.
+
+## Checkpoint 10 — composed range and filtered aggregates
+
+The existing column snapshot remains the ninth module. The tenth module
+calls its selected learner implementation, intersects lower and upper
+exclusion masks, selects live indices in storage order and reduces copied
+scores. At hi=100 it skips the excluded threshold because the accepted
+threshold domain ends at 100. No new SQL or storage backend.
+
+The independent caller walks actual table rows; compares masks, order, IDs,
+count/sum/min/max and presence; checks retained versus fresh action; sweeps
+all valid ranges and cardinalities; and observes actual collaborator call
+arguments, modes, underlying capability labels and controlled failures.
+Empty aggregate extrema are zero by the typed C contract. The sixteen-row
+maximum bounds the unsigned sum to 1600. No hardware speed claim follows.
+
+The separate starter and reference share an independent caller. The ordinary
+learner command links all ten selected learner modules. The test-only
+observer compiles the chosen column implementation once and does not expose
+a new production interface. The explicit reference preserves compiled
+x86-64 SSE2 capability checking; the learner may use portable C. The
+ten-checkpoint guest journey verifies restored source digests and actual
+independent contracts, not a hidden reference. Exact predecessor inventory:
+[checkpoint-10 delta](tinydb-analytics-delta.json).
