@@ -1,4 +1,4 @@
-# Chapter 62: Concurrent readers and isolation
+# Chapter 63: Concurrent readers and isolation
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Test precise isolation guarantees before naming a database isolation level. Use 
 - Detect stale writes rather than losing updates.
 - Distinguish statement visibility from repeatable transaction snapshots.
 
-## 62.1 Reader/writer locking
+## 63.1 Reader/writer locking
 
 Reader/writer locking permits simultaneous readers while excluding a writer from protected state. Every access must follow the same protocol.
 
@@ -150,7 +150,7 @@ make example EXAMPLE=isolation-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.2 Lost updates and inconsistent reads
+## 63.2 Lost updates and inconsistent reads
 
 An optimistic update can reject a stale read instead of silently overwriting a newer result. The version comparison and write must share one atomic critical section in concurrent use.
 
@@ -261,7 +261,7 @@ make example EXAMPLE=isolation-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.3 Defining and testing an isolation contract
+## 63.3 Defining and testing an isolation contract
 
 An isolation contract states which anomalies are allowed across a transaction’s sequence of operations. Protecting each statement does not automatically provide repeatable reads.
 

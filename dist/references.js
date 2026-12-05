@@ -246,6 +246,21 @@
     "note": "Read the predicate-loop and mutex rules for waiting on a condition variable.",
     "man": "man 3 pthread_cond_wait"
   },
+  "loopback-bind-contract": {
+    "title": "POSIX local IPv4 binding: bind",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/bind.html",
+    "note": "Course contract, not a bundled bind manual: this fixed fixture binds AF_INET/SOCK_STREAM only to INADDR_LOOPBACK in network byte order and port zero. getsockname returns the allocated port. Never substitute an external or wildcard address."
+  },
+  "pending-connect-contract": {
+    "title": "POSIX nonblocking connection: connect",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/connect.html",
+    "note": "Course contract, not a bundled connect manual: connect may return zero or -1 with EINPROGRESS on a nonblocking socket. Bounded poll waits for events; getsockopt(SOL_SOCKET, SO_ERROR) must succeed with zero error to establish pending connection success. POLLOUT alone is insufficient."
+  },
+  "accepted-socket-contract": {
+    "title": "POSIX listener ownership: accept",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/accept.html",
+    "note": "Course contract, not a bundled accept manual: accept returns a new connected descriptor and can report peer address. The listener is a separate descriptor; stop admission by closing it and release the accepted and client sockets individually. Do not assume accepted nonblocking flags are inherited."
+  },
   "poll-contract": {
     "title": "POSIX readiness: poll",
     "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/poll.html",
@@ -838,6 +853,7 @@
       "answer": "No. Integer promotions and the usual arithmetic conversions depend on rank and representable range. Work through the types and values before deciding how the comparison is evaluated."
     }
   },
+  "os-loopback": {"refs":["loopback-bind-contract","pending-connect-contract","accepted-socket-contract"],"exerciseAt":"1","exercise":{"reference":"pending-connect-contract","question":"Does POLLOUT alone establish successful nonblocking connect completion?","answer":"No. Check getsockopt with SOL_SOCKET/SO_ERROR and require a zero socket error after the bounded readiness observation."}},
   "os-readiness": {"refs":["poll-contract","fcntl-contract","sigaction-contract"],"exerciseAt":"2","exercise":{"reference":"fcntl-contract","question":"Does EAGAIN establish EOF on a live nonblocking pipe?","answer":"No. No bytes are available now; a later readiness observation may permit progress."}},
   "os-ipc": {"refs":["socketpair-contract","shutdown-contract","arrays"],"exerciseAt":"2","exercise":{"reference":"shutdown-contract","question":"Does SHUT_WR release the descriptor or prevent reading a reply?","answer":"No. It ends sending; the reverse direction may still deliver bytes until its own EOF."}},
   "os-mapping": {"refs":["mmap","msync","fsync"],"exerciseAt":"2","exercise":{"reference":"msync","question":"Does a successful synchronization request establish crash durability?","answer":"No. It reports the request outcome, not survival after a power loss."}},
@@ -1058,6 +1074,8 @@
 };
   const apiNames = ['printf','fgets','realloc','malloc','free','qsort','strtol','strtod','strcmp','memcpy','fopen','fread','fwrite','fflush','ferror'];
   const overrides = {
+    'os-loopback/1':['loopback-bind-contract','pending-connect-contract','accepted-socket-contract'],
+    'os-loopback/2':['poll-contract','shutdown-contract'], 'os-loopback/3':['accepted-socket-contract','shutdown-contract','poll-contract'],
     'os-readiness/1':['poll-contract'], 'os-readiness/2':['fcntl-contract','poll-contract'], 'os-readiness/3':['sigaction-contract'],
     'os-ipc/1':['arrays','behavior'], 'os-ipc/2':['socketpair-contract','shutdown-contract'], 'os-ipc/3':['poll-contract','fcntl-contract','shutdown-contract'],
     'os-mapping/1':['mmap','msync'], 'os-mapping/2':['mmap','msync','fsync'],

@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 65 chapters, and 273 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **226 examples run inline; the remaining 47 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 66 chapters, and 276 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **226 examples run inline; the remaining 50 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
@@ -15,7 +15,7 @@ Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization ev
 | 5 | 5 | 27 | Build TinyDB: rows, parsing, execution, persistence |
 | 6 | 5 | 32 | Pages, indexes, planning, recovery, optional GDB repair |
 | 7 | 7 | 33 | Standards, numeric boundaries, portability, file exchange and advanced C |
-| 8 | 9 | 26 | Processes, descriptor I/O, mapped files, readiness, signals, local framed streams, threads, locks, atomics and concurrent storage |
+| 8 | 10 | 29 | Processes, descriptor I/O, mapped files, readiness, signals, local framed streams and loopback TCP, threads, locks, atomics and concurrent storage |
 | 9 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
 | 10 | 6 | 13 | Performance engineering: equivalent work, compiler evidence, locality, counters, scaling, arithmetic intensity and optional native timing |
 | 11 | 6 | 18 | Advanced TinyDB: copied columns and richer queries, multiple clients, isolation, snapshots, maintenance, reliability |
