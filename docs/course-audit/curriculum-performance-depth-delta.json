@@ -1,7 +1,19 @@
 {
   "baseline": "4eb8d88afd155e34315cb08d0362dd2cbca6f5b6",
-  "scope": "P2B residual linked-code, working-set, sample-tree and TinyDB learner benchmark evidence after exact provisional P2A/full #148 F5. Re-anchor to accepted predecessor before publication.",
+  "scope": "P2B residual linked-code, working-set, sample-tree and TinyDB learner benchmark evidence after exact provisional P2A/full #148 F5; explicit discoverable titles and commands. Re-anchor to accepted predecessor before publication.",
   "items": [
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [
+        "Keep measured work observable"
+      ],
+      "replacement": [
+        "Keep measured work observable: LTO evidence"
+      ]
+    },
     {
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/2",
@@ -142,7 +154,7 @@
         "Next lesson · Chapter 57Row, column and tiled order"
       ],
       "replacement": [
-        "PreviousKeep measured work observable"
+        "PreviousKeep measured work observable: LTO evidence"
       ]
     },
     {
@@ -153,6 +165,18 @@
       "original": [],
       "replacement": [
         "Next lesson · Chapter 57Row, column and tiled order"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "original": [
+        "Keep measured work observable"
+      ],
+      "replacement": [
+        "Keep measured work observable: LTO evidence"
       ]
     },
     {
@@ -322,6 +346,20 @@
       "replacement": [
         "The original example’s output is a baseline, not a test of your extension.",
         "Run the cases above and compare their results with your expectations."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [
+        "Extend the example from Keep measured work observable.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ],
+      "replacement": [
+        "Extend the example from Keep measured work observable: LTO evidence.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
       ]
     },
     {
@@ -6518,6 +6556,18 @@
     {
       "chapter": "perf-counters",
       "route": "#/chapter/perf-counters/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [
+        "Sample attribution and call stacks"
+      ],
+      "replacement": [
+        "Sample attribution and call stacks: flame widths"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/2",
       "source": "dist/part11.js",
       "field": "topics.2.choices.0",
       "original": [
@@ -6984,7 +7034,7 @@
         "Next lesson · Chapter 59Amdahl and fixed work"
       ],
       "replacement": [
-        "PreviousSample attribution and call stacks"
+        "PreviousSample attribution and call stacks: flame widths"
       ]
     },
     {
@@ -6995,6 +7045,18 @@
       "original": [],
       "replacement": [
         "Next lesson · Chapter 59Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [
+        "Sample attribution and call stacks"
+      ],
+      "replacement": [
+        "Sample attribution and call stacks: flame widths"
       ]
     },
     {
@@ -7158,6 +7220,20 @@
       "chapter": "perf-counters",
       "route": "#/chapter/perf-counters/practice",
       "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [
+        "Extend the example from Sample attribution and call stacks.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ],
+      "replacement": [
+        "Extend the example from Sample attribution and call stacks: flame widths.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
       "field": "project.p.9",
       "original": [
         "The editor continues your saved draft of the chapter example.",
@@ -7166,6 +7242,18 @@
         "Use Input for any test input your program reads."
       ],
       "replacement": []
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [
+        "Verify partial tiles and coverage"
+      ],
+      "replacement": [
+        "Verify tiles and coverage: working sets and prefetch model"
+      ]
     },
     {
       "chapter": "perf-locality",
@@ -7226,6 +7314,8 @@
         "This is not physical traffic or proved cache residency.",
         "In a 16-element example with modeled look-ahead distance four, only source indices 0–11 have a valid future element.",
         "Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache.",
+        "This model computes future indices only.",
+        "Neither the inline example nor the sweep issues an explicit prefetch instruction.",
         "At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md).",
         "It does not increase table capacity."
       ]
@@ -7314,7 +7404,7 @@
         "Next lesson · Chapter 58Event totals, rates and IPC"
       ],
       "replacement": [
-        "PreviousVerify partial tiles and coverage"
+        "PreviousVerify tiles and coverage: working sets and prefetch model"
       ]
     },
     {
@@ -7325,6 +7415,18 @@
       "original": [],
       "replacement": [
         "Next lesson · Chapter 58Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "original": [
+        "Verify partial tiles and coverage"
+      ],
+      "replacement": [
+        "Verify tiles and coverage: working sets and prefetch model"
       ]
     },
     {
@@ -7502,6 +7604,20 @@
       "chapter": "perf-locality",
       "route": "#/chapter/perf-locality/practice",
       "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [
+        "Extend the example from Verify partial tiles and coverage.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ],
+      "replacement": [
+        "Extend the example from Verify tiles and coverage: working sets and prefetch model.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
       "field": "project.p.9",
       "original": [
         "The editor continues your saved draft of the chapter example.",
@@ -7510,6 +7626,108 @@
         "Use Input for any test input your program reads."
       ],
       "replacement": []
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [
+        "Compare controlled bounded operator work"
+      ],
+      "replacement": [
+        "Compare bounded work: learner-owned TinyDB benchmark"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.explanation",
+      "original": [
+        "This runnable constant-display model uses previously observed counts, rather than measuring them.",
+        "The actual independent caller and optional benchmark compute counts from real actions.",
+        "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12.",
+        "Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work.",
+        "Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects.",
+        "The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark.",
+        "Revisit performance correctness before timing.",
+        "Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions.",
+        "Separate fixture setup from whole actions; each actual selection rebuilds its own context.",
+        "Do not subtract separate samples to invent join-only time.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ],
+      "replacement": [
+        "This runnable constant-display model uses previously observed counts, rather than measuring them.",
+        "The actual independent caller and optional benchmark compute counts from real actions.",
+        "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12.",
+        "Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work.",
+        "Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects.",
+        "The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark.",
+        "Revisit performance correctness before timing.",
+        "After the actual eleven-module learner contracts pass, run python3 tools/bench_tinydb_operators.py (add --guest in Browser Linux) for count-only evidence.",
+        "It builds your actual selected modules.",
+        "The native join trials use 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs and three rotating trials of 1000 actions.",
+        "The bounded corpus also compares fresh copy-inclusive and reused owned columns in AUTO and PORTABLE modes; check full row identities and logical payloads before any optional clock observations.",
+        "Separate fixture setup from whole actions; each actual selection rebuilds its own context.",
+        "Do not subtract separate samples to invent join-only time.",
+        "Implement this stage in your actual learner project at checkpoint 11."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.walkthrough",
+      "original": [
+        "The values are named observed logical counts from the known project fixture.",
+        "Even though merge heads is 4 rather than 20, additional sorting work and output costs remain.",
+        "The optional native benchmark uses C process CPU time, prints flags/target and repeat variation, not emulator hardware speed."
+      ],
+      "replacement": [
+        "The values are named observed logical counts from the known project fixture.",
+        "Even though merge heads is 4 rather than 20, additional sorting work and output costs remain.",
+        "The benchmark defaults to count-only.",
+        "On a supported native host, add --measure for C process CPU time including result checks; compiler flags, target, footprint and repeat variation identify observations, not physical speed from a VM or browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "PreviousCompare controlled bounded operator work"
+      ],
+      "replacement": [
+        "PreviousCompare bounded work: learner-owned TinyDB benchmark"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [
+        "Compare controlled bounded operator work"
+      ],
+      "replacement": [
+        "Compare bounded work: learner-owned TinyDB benchmark"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [
+        "Extend the example from Compare controlled bounded operator work.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ],
+      "replacement": [
+        "Extend the example from Compare bounded work: learner-owned TinyDB benchmark.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1762145,
-  "sha256": "e9e2175a4b61867dea866812da4e7985a24f4f56f5482e5c3dbf37f6bd67e68b",
+  "bytes": 1762477,
+  "sha256": "98413ed95ba22e04dc78467bb107f626786930a50041c6f4e4a44b08989a9cbd",
   "files": [
     {
       "path": "LICENSE",
@@ -1191,13 +1191,13 @@
     },
     {
       "path": "native/chapters/perf-compiler/README.md",
-      "bytes": 10352,
-      "sha256": "64a69b6c51ea7173a7d9a87b915fa08e49c2cb38559aafa819e0a5758ed68a31"
+      "bytes": 10366,
+      "sha256": "b73cf7fbda64daaf191d7518fb36cc8a4a1bd8b97b850c7c86bbb646b7b8d07c"
     },
     {
       "path": "native/chapters/perf-counters/README.md",
-      "bytes": 11217,
-      "sha256": "fb9ae25e9490d9755ccf37101ed0d95a9a4b84a21069106a2a13ef491f50389a"
+      "bytes": 11231,
+      "sha256": "1a1a3271055cd1490bd199f1953d9e74545e380aa660e2a823c77e160234bc75"
     },
     {
       "path": "native/chapters/perf-intensity/README.md",
@@ -1206,8 +1206,8 @@
     },
     {
       "path": "native/chapters/perf-locality/README.md",
-      "bytes": 12761,
-      "sha256": "37fff80f13da63dd6c296183e62b06710631f1a553e011184b68ce912a84f45c"
+      "bytes": 12909,
+      "sha256": "7f580fb0af2d47a307aae51fc449775859bbbbf50fa8916d011aa7ea3901b377"
     },
     {
       "path": "native/chapters/perf-method/README.md",
@@ -1416,8 +1416,8 @@
     },
     {
       "path": "native/chapters/typed-joins/README.md",
-      "bytes": 20490,
-      "sha256": "d4bb6ca0713a298f0b30398683c2b6e039828bf46620511fc35323338e5144ca"
+      "bytes": 20959,
+      "sha256": "3f4c93d7daf136a68168dc2271c176f17ab3fbeecbc3bda8b2ba9eb270c662a9"
     },
     {
       "path": "native/chapters/typed-selection/README.md",
@@ -1486,8 +1486,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 87597,
-      "sha256": "76832d0637a4d3357f578c9204281dfd17c9572e6a59f4faccf12116d7e198ea"
+      "bytes": 87662,
+      "sha256": "eaafdcc61b9cf225e108f99630bfaeda3a8354a42b65cc56d9dee7821f9b9585"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -5286,8 +5286,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 82021,
-      "sha256": "0ad90b4d266c313a5be4f4497215dac744de8a886e5a44d3ceffbcb1c933c622"
+      "bytes": 82086,
+      "sha256": "f42a115f487d40f12603b6e33a9dacb617842db823547e28e1cc406354fd0253"
     },
     {
       "path": "native/examples/threads-1/README.md",

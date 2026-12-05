@@ -289,11 +289,11 @@ make example EXAMPLE=typed-joins-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 65.4 Compare controlled bounded operator work
+## 65.4 Compare bounded work: learner-owned TinyDB benchmark
 
 Display previously observed reference work counts; compare distinct stages rather than a common unit of time.
 
-This runnable constant-display model uses previously observed counts, rather than measuring them. The actual independent caller and optional benchmark compute counts from real actions. For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Revisit [performance correctness before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1). Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
+This runnable constant-display model uses previously observed counts, rather than measuring them. The actual independent caller and optional benchmark compute counts from real actions. For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Revisit [performance correctness before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1). After the actual eleven-module learner contracts pass, run python3 tools/bench_tinydb_operators.py (add --guest in Browser Linux) for count-only evidence. It builds your actual selected modules. The native join trials use 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs and three rotating trials of 1000 actions. The bounded corpus also compares fresh copy-inclusive and reused owned columns in AUTO and PORTABLE modes; check full row identities and logical payloads before any optional clock observations. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
 
 ### main.c
 
@@ -320,7 +320,7 @@ merge heads=4 row sort=10 pair sort=12
 maximum bounded pairs=256
 ```
 
-The values are named observed logical counts from the known project fixture. Even though merge heads is 4 rather than 20, additional sorting work and output costs remain. The optional native benchmark uses C process CPU time, prints flags/target and repeat variation, not emulator hardware speed.
+The values are named observed logical counts from the known project fixture. Even though merge heads is 4 rather than 20, additional sorting work and output costs remain. The benchmark defaults to count-only. On a supported native host, add --measure for C process CPU time including result checks; compiler flags, target, footprint and repeat variation identify observations, not physical speed from a VM or browser.
 
 **Watch for:** A low run-head count alone cannot establish a faster path. A 16-row result is too small to justify a cache or bandwidth claim; the all-matching output itself has 256 pairs.
 

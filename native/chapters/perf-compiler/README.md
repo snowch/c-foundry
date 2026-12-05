@@ -100,7 +100,7 @@ make example EXAMPLE=perf-compiler-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 56.2 Keep measured work observable
+## 56.2 Keep measured work observable: LTO evidence
 
 Use a reproducible nontrivial input and an independent checksum before timing. Do not measure setup, printing or an optimized-away calculation.
 

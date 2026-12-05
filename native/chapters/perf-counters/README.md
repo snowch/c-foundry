@@ -106,7 +106,7 @@ make example EXAMPLE=perf-counters-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 58.2 Sample attribution and call stacks
+## 58.2 Sample attribution and call stacks: flame widths
 
 Sampling a call stack attributes observations, not an exact count of calls or time in each function.
 

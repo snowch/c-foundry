@@ -63,6 +63,14 @@ const states=[
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   const page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
+  // Actual title-only search must discover each new subject without new routes.
+  for(const [query,route] of [['LTO','perf-compiler/2'],['prefetch','perf-locality/2'],['flame','perf-counters/2'],['learner-owned TinyDB benchmark','typed-joins/4']]){
+   await page.goto(url+'#/course/contents');
+   const search=page.locator('#contents-search');await expect(search).toBeVisible();await search.fill(query);
+   const result=page.locator('#contents-results a[href="#/chapter/'+route+'"]');
+   await expect(result).toHaveCount(1);await expect(result).toBeVisible();
+   await result.click();await page.waitForURL('**/#/chapter/'+route);await expect(page.locator('.topic-content')).toBeVisible();
+  }
   await page.goto(url+'#/part/10');await expect(page.getByRole('heading',{name:'Performance engineering'})).toBeVisible();
   for(const [i,[route,[original,old,replacement,editedResult]]] of Object.entries(cases).entries()){
    await page.goto(url+'#/chapter/'+route);
@@ -82,6 +90,7 @@ const states=[
     await extension.locator('summary').focus();await page.keyboard.press('Enter');
     await expect(extension).toBeVisible();
     await expect(extension).toContainText(route==='perf-compiler/2'?'sum=15':'not physical traffic');
+    if(route==='perf-locality/2')await expect(extension).toContainText('Neither the inline example nor the sweep issues an explicit prefetch instruction.');
     for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){
      await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

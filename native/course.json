@@ -2296,7 +2296,7 @@
         },
         {
           "id": "2",
-          "title": "Keep measured work observable",
+          "title": "Keep measured work observable: LTO evidence",
           "status": "ready"
         }
       ],
@@ -2324,7 +2324,7 @@
         },
         {
           "id": "2",
-          "title": "Verify partial tiles and coverage",
+          "title": "Verify tiles and coverage: working sets and prefetch model",
           "status": "ready"
         }
       ],
@@ -2352,7 +2352,7 @@
         },
         {
           "id": "2",
-          "title": "Sample attribution and call stacks",
+          "title": "Sample attribution and call stacks: flame widths",
           "status": "ready"
         }
       ],
@@ -2578,7 +2578,7 @@
         },
         {
           "id": "4",
-          "title": "Compare controlled bounded operator work",
+          "title": "Compare bounded work: learner-owned TinyDB benchmark",
           "status": "ready"
         }
       ],

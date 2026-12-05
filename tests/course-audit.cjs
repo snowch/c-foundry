@@ -843,7 +843,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
 
   const p2b=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-depth-delta.json','utf8'));
   assert.equal(new Set(p2b.items.map(keyOf)).size,p2b.items.length);
-  assert.ok(p2b.items.every(r=>['perf-compiler','perf-locality','perf-counters'].includes(r.chapter)));
+  assert.ok(p2b.items.every(r=>['perf-compiler','perf-locality','perf-counters','typed-joins'].includes(r.chapter)));
 
   function verifyDelta(original,current,changed,chapterId){
     const expected=[];

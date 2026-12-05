@@ -61,6 +61,9 @@ const cases={
    console.log('PASS original, transferred, independent prediction, question, draft and actual checkpoint route '+route);
   }
   const checkpoint=page.locator('[aria-labelledby=tinydb-checkpoint-eleven]');
+  await expect(checkpoint).toContainText('python3 tools/bench_tinydb_operators.py');
+  await expect(checkpoint).toContainText('fresh copy-inclusive versus reused owned columns');
+  await expect(checkpoint).toContainText('Count-only is the default');
   const first=checkpoint.getByText('Compare typed selection',{exact:true}),second=checkpoint.getByText('Compare ordered join pairs',{exact:true});
   const answer=checkpoint.getByText('IDs 30, 50, 60, 80; scores',{exact:false}),pairs=checkpoint.getByText('(30,7,90), (30,9,90)',{exact:false});
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
