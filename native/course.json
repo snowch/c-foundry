@@ -2067,6 +2067,11 @@
           "id": "2",
           "title": "Restricted pointers and valid overlap",
           "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Same C, two ISAs and ABIs",
+          "status": "ready"
         }
       ],
       "project": "Compare compiler decisions for two valid array loops.",
@@ -2179,6 +2184,16 @@
           "id": "2",
           "title": "Gather selected IDs and aggregate",
           "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Live-mask population count",
+          "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "Shuffle, scatter and collision policy",
+          "status": "ready"
         }
       ],
       "project": "Build and check a stable selection over a column.",
@@ -2211,6 +2226,16 @@
         {
           "id": "3",
           "title": "Optional AVX2 runtime dispatch",
+          "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "AVX512F masked-tail runtime dispatch",
+          "status": "ready"
+        },
+        {
+          "id": "5",
+          "title": "Scalable SVE and Wasm compiler evidence",
           "status": "ready"
         }
       ],
