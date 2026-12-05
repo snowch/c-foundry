@@ -122,12 +122,13 @@
   // A checked transfer is evidence of this small question, not lesson completion or mastery.
   const operatorsChapter=chapter=>chapter==='typed-selection'||chapter==='typed-joins';
   const ownerChapter=chapter=>['typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter);
+  const journalChapter=chapter=>['retained-versions','journal-replay','verified-checkpoint'].includes(chapter);
   const columnarChapter=chapter=>chapter==='columnar-pipeline'||chapter==='columnar-aggregates';
-  const transferKind=chapter=>ownerChapter(chapter)?'owner':operatorsChapter(chapter)?'operators':columnarChapter(chapter)?'columnar':(chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'||chapter==='os-mapping'||chapter==='os-readiness'||chapter==='os-ipc'||chapter==='os-loopback'))?'advanced':chapter.startsWith('perf-')?'perf':'simd';
+  const transferKind=chapter=>journalChapter(chapter)?'journal':ownerChapter(chapter)?'owner':operatorsChapter(chapter)?'operators':columnarChapter(chapter)?'columnar':(chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'||chapter==='os-mapping'||chapter==='os-readiness'||chapter==='os-ipc'||chapter==='os-loopback'))?'advanced':chapter.startsWith('perf-')?'perf':'simd';
   const transferKey=(chapter,topic)=>'c-foundry:'+transferKind(chapter)+'-transfer:v1:'+chapter+'/'+topic;
-  const transferChapter=chapter=>ownerChapter(chapter)||operatorsChapter(chapter)||columnarChapter(chapter)||chapter.startsWith('simd-')||chapter.startsWith('perf-')||chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'||chapter==='os-mapping'||chapter==='os-readiness'||chapter==='os-ipc'||chapter==='os-loopback');
-  const transferMarker=()=>document.querySelector('[data-simd-transfer],[data-perf-transfer],[data-advanced-transfer],[data-columnar-transfer],[data-operators-transfer],[data-owner-transfer]');
-  const markerIdentity=marker=>marker?.dataset.simdTransfer??marker?.dataset.perfTransfer??marker?.dataset.advancedTransfer??marker?.dataset.columnarTransfer??marker?.dataset.operatorsTransfer??marker?.dataset.ownerTransfer;
+  const transferChapter=chapter=>journalChapter(chapter)||ownerChapter(chapter)||operatorsChapter(chapter)||columnarChapter(chapter)||chapter.startsWith('simd-')||chapter.startsWith('perf-')||chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'||chapter==='os-mapping'||chapter==='os-readiness'||chapter==='os-ipc'||chapter==='os-loopback');
+  const transferMarker=()=>document.querySelector('[data-simd-transfer],[data-perf-transfer],[data-advanced-transfer],[data-columnar-transfer],[data-operators-transfer],[data-owner-transfer],[data-journal-transfer]');
+  const markerIdentity=marker=>marker?.dataset.simdTransfer??marker?.dataset.perfTransfer??marker?.dataset.advancedTransfer??marker?.dataset.columnarTransfer??marker?.dataset.operatorsTransfer??marker?.dataset.ownerTransfer??marker?.dataset.journalTransfer;
   function transferStatus(chapter,topic){
     try{return localStorage.getItem(transferKey(chapter,topic))==='true'?'Transfer checked previously in this browser.':'No transfer check recorded.';}
     catch(_){return 'Transfer storage unavailable.';}
