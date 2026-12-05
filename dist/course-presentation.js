@@ -51,7 +51,7 @@
     "Build bounded TinyDB components for rows, parsing, query execution and persistence.",
     "Extend the database models with pages, indexes, query planning and recovery checks.",
     "Investigate C standards, numeric limits, portable formats, advanced declarations, owned objects and typed interfaces.",
-    "Use Browser Linux to observe real POSIX processes, descriptor I/O and mapped files, and coordinate C threads with locks, condition variables and atomic operations.",
+    "Use Browser Linux to observe real POSIX processes, descriptor I/O, mapped files, readiness, signals, bounded local streams and loopback TCP, and coordinate C threads with locks, condition variables and atomic operations.",
     "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
     "Verify equivalent C work, inspect compiler effects and locality, then distinguish counters, scaling and intensity models from optional native evidence.",
     "Begin with copied columns in your TinyDB application, then explore multiple clients, isolation, snapshots and storage maintenance.",
@@ -809,13 +809,18 @@
         document.querySelector('meta[name="gpu-base"]').content,
         location.href,
       );
+      const releasePath = `releases/${id}/`;
       for (const el of document.querySelectorAll("main a[href]")) {
         const href = el.getAttribute("href");
-        if (!/^(?:#|[a-z]+:|\/)/.test(href))
+        if (!/^(?:#|[a-z]+:|\/)/.test(href)) {
+          const relative = href.replace(/^\.\//, "");
+          // buildOffline already pins static HTML links. Newly rendered links
+          // (for example, manual sources) still need the document's release.
           el.href = new URL(
-            `releases/${id}/` + href.replace(/^\.\//, ""),
+            relative.startsWith(releasePath) ? relative : releasePath + relative,
             base,
           );
+        }
       }
     }
   }

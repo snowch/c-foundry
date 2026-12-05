@@ -81,6 +81,8 @@ check-examples:
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_processes.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_fd_io.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_mapping.py --compiler '$(CC)'))
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_e24.py --compiler '$(CC)'))
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_loopback.py --compiler '$(CC)'))
 
 check-structures:
 	python3 tools/check_structures.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)

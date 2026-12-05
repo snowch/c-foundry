@@ -1,4 +1,4 @@
-# Chapter 48: Reductions and numeric order
+# Chapter 51: Reductions and numeric order
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Unlike elementwise operations, reductions combine values across elements. Establ
 - Represent empty and nonempty min/max results explicitly.
 - Explain why floating-point grouping can change a rounded result.
 
-## 48.1 Wide integer sum, minimum and maximum
+## 51.1 Wide integer sum, minimum and maximum
 
 A sum merges several elements into one value; a lane operation does not automatically define the accumulator width.
 
@@ -96,7 +96,7 @@ make example EXAMPLE=simd-reductions-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 48.2 Floating-point grouping and rounded results
+## 51.2 Floating-point grouping and rounded results
 
 Two parenthesizations of the same mathematical sum can round differently on real targets.
 

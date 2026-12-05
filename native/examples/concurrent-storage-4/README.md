@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 44.4 Shutdown, cancellation, and concurrency testing
+## 47.4 Shutdown, cancellation, and concurrency testing
 
 Shutdown must wake blocked participants and decide what happens to already accepted work. Cooperative closure is easier to reason about than abrupt cancellation.
 

@@ -1,4 +1,4 @@
-# Chapter 44: Build a concurrent storage service
+# Chapter 47: Build a concurrent storage service
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -11,7 +11,7 @@ Build an explicit queue-to-owner boundary for a storage service. Compare native 
 - Drain or reject work predictably during shutdown.
 - Distinguish actual table execution, log formatting/writing, and durable transaction guarantees.
 
-## 44.1 C11 threading facilities versus POSIX threads
+## 47.1 C11 threading facilities versus POSIX threads
 
 C11 threads and POSIX threads are separate APIs with different names and availability rules. Choose an adapter boundary rather than mixing their handles.
 
@@ -92,7 +92,7 @@ make example EXAMPLE=concurrent-storage-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.2 A bounded work queue
+## 47.2 A bounded work queue
 
 A queue owns its copied slots, not every object a caller might refer to. Separate the caller's value, the admitted value, and a rejection status.
 
@@ -289,7 +289,7 @@ make example EXAMPLE=concurrent-storage-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.3 A single writer processing requests
+## 47.3 A single writer processing requests
 
 Give one writer exclusive ownership of in-memory state. A queued request is not an executed request; a copied result or error acknowledges what the writer actually did.
 
@@ -641,7 +641,7 @@ make example EXAMPLE=concurrent-storage-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.4 Shutdown, cancellation, and concurrency testing
+## 47.4 Shutdown, cancellation, and concurrency testing
 
 Shutdown must wake blocked participants and decide what happens to already accepted work. Cooperative closure is easier to reason about than abrupt cancellation.
 

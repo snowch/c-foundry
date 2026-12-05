@@ -1,4 +1,4 @@
-# Chapter 62: Recovery and maintenance
+# Chapter 65: Recovery and maintenance
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Maintain ordered recovery and safe storage reuse. Replay a typed log suffix from
 - Order checkpoint publication before log truncation.
 - Check page integrity before compaction and reuse.
 
-## 62.1 Extending the write-ahead log
+## 65.1 Extending the write-ahead log
 
 A log sequence number (LSN) identifies a position in a stable ordered log. Recovery must know which committed position a checkpoint already includes.
 
@@ -128,7 +128,7 @@ make example EXAMPLE=maintenance-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.2 Checkpoints and log truncation
+## 65.2 Checkpoints and log truncation
 
 A checkpoint permits old log removal only after the snapshot is safely published. Reversing that order can erase the only recoverable copy.
 
@@ -262,7 +262,7 @@ make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.3 Free-page reuse, compaction, and integrity checking
+## 65.3 Free-page reuse, compaction, and integrity checking
 
 Free-page reuse and compaction require a reachability and identity policy. An unlinked physical page may still be needed by a snapshot or recovery log.
 

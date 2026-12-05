@@ -1793,6 +1793,99 @@
       ]
     }
   ],
+  "os-readiness-1": [
+    {
+      "name": "Poll and buffered EOF",
+      "input": "",
+      "expected": "empty_timeout=1 ready=1 drained=C17! eof=1",
+      "sources": [
+        "os-readiness-1/main.c"
+      ]
+    }
+  ],
+  "os-readiness-2": [
+    {
+      "name": "Nonblocking flags and bounded retries",
+      "input": "",
+      "expected": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1",
+      "sources": [
+        "os-readiness-2/main.c"
+      ]
+    }
+  ],
+  "os-readiness-3": [
+    {
+      "name": "Signal dispositions and interruption policy",
+      "input": "",
+      "expected": "before=1 flag_set=1 restart_requested=0",
+      "sources": [
+        "os-readiness-3/main.c"
+      ]
+    }
+  ],
+  "os-ipc-1": [
+    {
+      "name": "Bounded byte frame decoding",
+      "input": "",
+      "expected": "frames=C17!,OK max16=1 zero_rejected=1 overlong=1 truncated=1",
+      "sources": [
+        "os-ipc-1/main.c"
+      ]
+    }
+  ],
+  "os-ipc-2": [
+    {
+      "name": "Local socketpair and directional shutdown",
+      "input": "",
+      "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1",
+      "sources": [
+        "os-ipc-2/main.c"
+      ]
+    }
+  ],
+  "os-ipc-3": [
+    {
+      "name": "A bounded exchange and cleanup",
+      "input": "",
+      "expected": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10",
+      "sources": [
+        "os-ipc-3/main.c"
+      ]
+    }
+  ],
+  "os-loopback-1": [
+    {
+      "name": "A loopback listener and connected sockets",
+      "input": "",
+      "expected": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3",
+      "sources": [
+        "os-loopback-1/main.c",
+        "os-loopback-1/local.c"
+      ]
+    }
+  ],
+  "os-loopback-2": [
+    {
+      "name": "Framed bytes over loopback TCP",
+      "input": "",
+      "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3",
+      "sources": [
+        "os-loopback-2/main.c",
+        "os-loopback-2/local.c"
+      ]
+    }
+  ],
+  "os-loopback-3": [
+    {
+      "name": "Incomplete EOF and bounded connection teardown",
+      "input": "",
+      "expected": "complete=C17! frames=1 incomplete=1 reply=N closed=3",
+      "sources": [
+        "os-loopback-3/main.c",
+        "os-loopback-3/local.c"
+      ]
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",

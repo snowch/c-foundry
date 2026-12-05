@@ -1,4 +1,4 @@
-# Chapter 63: Performance and reliability
+# Chapter 66: Performance and reliability
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Evaluate bounded C components with actual protected increments and schedule-depe
 - Compare equivalent initialized row layouts, controlled allocation failures, slot reuse and modeled page reads/writeback.
 - Retain independent byte, grammar and controlled failure-boundary regressions with explicit coverage and limits.
 
-## 63.1 Concurrent workloads and contention measurements
+## 66.1 Concurrent workloads and contention measurements
 
 A contention workload should preserve correctness while collecting schedule-dependent metrics. Do not require one exact interleaving to pass.
 
@@ -139,7 +139,7 @@ make example EXAMPLE=reliability-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 63.2 Cache behavior and allocation costs
+## 66.2 Cache behavior and allocation costs
 
 Allocation count, object locality, and cache behavior are different measurements. A pool can reduce allocation calls while introducing its own lifetime constraints.
 
@@ -362,7 +362,7 @@ make example EXAMPLE=reliability-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 63.3 Fault injection, fuzzing, and recovery testing
+## 66.3 Fault injection, fuzzing, and recovery testing
 
 A release suite should combine targeted regressions, generated input, and failure-boundary tests while stating what remains untested.
 

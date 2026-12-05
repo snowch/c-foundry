@@ -1,4 +1,4 @@
-# Chapter 43: Atomics and the C memory model
+# Chapter 46: Atomics and the C memory model
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -11,7 +11,7 @@ Use C11/C17 atomics to protect individual shared operations. First compare actua
 - Explain acquire/release and why volatile is not synchronization.
 - Distinguish per-object atomic modification order, target instruction ordering and modeled cache coherence.
 
-## 43.1 Atomic operations and happens-before relationships
+## 46.1 Atomic operations and happens-before relationships
 
 An atomic read-modify-write updates one atomic object without lost increments. Ordering other objects is a separate requirement.
 
@@ -157,7 +157,7 @@ make example EXAMPLE=atomics-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.2 Sequential consistency first
+## 46.2 Sequential consistency first
 
 Sequential consistency provides a single order for sequentially consistent atomic operations that respects each thread’s required ordering. Start with this ordering when reasoning about several atomic objects so their operations can be traced in one consistent order.
 
@@ -272,7 +272,7 @@ make example EXAMPLE=atomics-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.3 Acquire/release through concrete examples
+## 46.3 Acquire/release through concrete examples
 
 Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.
 
@@ -369,7 +369,7 @@ make example EXAMPLE=atomics-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.4 Why volatile does not provide thread synchronization
+## 46.4 Why volatile does not provide thread synchronization
 
 volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.
 

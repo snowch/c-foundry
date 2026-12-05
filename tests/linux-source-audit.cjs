@@ -92,6 +92,7 @@ async function inventory(old=false,mutation=null){
     ['ship','make project PROJECT=tinydb-app','native/projects/tinydb/app.c'],
     ['richer-queries','make project PROJECT=tinydb-column','native/projects/tinydb/column.c'],
     ['ship','make debug-lab LAB=tinydb','native/debugging/tinydb/main.c'],
+    ['os-loopback','make example EXAMPLE=os-loopback-2 RUN_ONLY=1','native/examples/os-loopback-2/main.c'],
     ['threads','make example EXAMPLE=threads-1',first]]){
     go(chapter,command);assert.equal($('linux-source-file').value,path,command+' must select its own source');
    }

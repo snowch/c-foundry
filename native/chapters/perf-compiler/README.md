@@ -1,4 +1,4 @@
-# Chapter 53: Compiler effects and measurement
+# Chapter 56: Compiler effects and measurement
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Connect the compiler optimization options to the actual observable results and c
 - Inspect actual O0/O2/O3 compiler listings and run each.
 - Use a separate kernel and verify results rather than claiming every operation executed.
 
-## 53.1 Compare equivalent C reductions
+## 56.1 Compare equivalent C reductions
 
 The C abstract machine specifies the result, not the instructions used to obtain it. Compare an ordinary reduction and a pairwise-unrolled form.
 
@@ -100,7 +100,7 @@ make example EXAMPLE=perf-compiler-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 53.2 Keep measured work observable
+## 56.2 Keep measured work observable
 
 Use a reproducible nontrivial input and an independent checksum before timing. Do not measure setup, printing or an optimized-away calculation.
 
