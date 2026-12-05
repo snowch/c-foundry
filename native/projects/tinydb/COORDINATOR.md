@@ -96,3 +96,7 @@ guest and rerun all thirteen contracts. A restored pthread build uses the
 original compile/link path rather than broadening prior object-cache
 eligibility. This is not a persistent transaction log, network service,
 fairness or production isolation guarantee.
+
+After checkpoint 13 passes, continue to VERSIONS.md and JOURNAL.md. Keep
+your own completed coordinator.c; checkpoint 15 extends its same worker,
+queue and mutex in optional journal mode. The plain target remains independent.
