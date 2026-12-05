@@ -16760,7 +16760,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Under the RV64 LP64D integer calling convention, a0–a7 carry arguments and a0/a1 carry integer results where needed. jal (or a call pseudo-instruction) puts the return address in ra; ret is a jalr through ra. Unlike x86 call, it does not automatically push a stack slot. A non-leaf caller that must retain ra saves it, typically on a 16-byte-aligned stack, and restores it before returning. Compare that to the actual System V AMD64 stack model below.",
+      "replacement": "Under the RV64 LP64D integer calling convention, a0–a7 carry arguments and a0/a1 carry integer results where needed. jal ra,label (or a call pseudo-instruction linking ra) puts the return address in ra; ret is the pseudo-instruction jalr x0,0(ra). Unlike x86 call, it does not automatically push a stack slot. A non-leaf caller that must retain ra saves it, often on the stack, and restores it before returning. In the standard LP64D ABI, sp stays 16-byte aligned throughout the procedure. Compare that to the actual System V AMD64 stack model below.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -19860,7 +19860,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Under the RV64 LP64D integer calling convention, a0–a7 carry arguments and a0/a1 carry integer results where needed. jal (or a call pseudo-instruction) puts the return address in ra; ret is a jalr through ra. Unlike x86 call, it does not automatically push a stack slot. A non-leaf caller that must retain ra saves it, typically on a 16-byte-aligned stack, and restores it before returning. Compare that to the actual System V AMD64 stack model below.",
+      "replacement": "Under the RV64 LP64D integer calling convention, a0–a7 carry arguments and a0/a1 carry integer results where needed. jal ra,label (or a call pseudo-instruction linking ra) puts the return address in ra; ret is the pseudo-instruction jalr x0,0(ra). Unlike x86 call, it does not automatically push a stack slot. A non-leaf caller that must retain ra saves it, often on the stack, and restores it before returning. In the standard LP64D ABI, sp stays 16-byte aligned throughout the procedure. Compare that to the actual System V AMD64 stack model below.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
