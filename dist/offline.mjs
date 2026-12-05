@@ -48,6 +48,14 @@ function render() {
   const relevantPending = pending && (!latest || snapshot.pending===latest.id);
   const available = latest && latest.id !== running;
   const ready = relevantPending && snapshot.pendingReady;
+  // The current update action targets the latest published release, but a
+  // different, consented and verified pending release is still usable offline
+  // after restart. A metadata check must not erase that local readiness.
+  const stagedOfflineReady=Boolean(pending&&snapshot.pendingSaved&&snapshot.pendingReady);
+  const restartReady=Boolean(ready||stagedOfflineReady);
+  const differentStagedUpdate=stagedOfflineReady&&!relevantPending;
+  const stagedAvailability=differentStagedUpdate?'Different update downloaded and checked; restart to use it offline':'Update downloaded and checked; restart to use offline';
+  const stagedStatus=differentStagedUpdate?`A different update (build ${snapshot.pending.slice(0,12)}) is downloaded and checked. Restart to use it offline.`:'Downloaded update is ready after restarting.';
   const incomplete=available&&snapshot.partial===latest.id;
   const transferring=active||requested||cancelling;
   const downloaded=currentCourseDownloaded();
@@ -62,6 +70,7 @@ function render() {
   if(!transferring&&!ready&&!available){
     if(downloaded)status=version==='Up to date'?'Up to date. Downloaded and ready to use offline.':'Downloaded and ready to use offline.';
     else if(otherCourseDownloaded&&version==='Up to date')status='Up to date online. The offline copy is a different version.';
+    else if(differentStagedUpdate)status=version==='Up to date'?'Up to date online':version;
     else if(!otherCourseDownloaded&&(snapshot.saved||snapshot.partial))status=version==='Up to date'?'Up to date. Offline download incomplete.':'Offline download incomplete';
     else if(version==='Up to date')status='Up to date online. Not saved for offline use.';
   }
@@ -71,29 +80,35 @@ function render() {
   // Keep the existing update/offline status slots for older pinned clients,
   // but expose one message under Course status in the current interface.
   $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
-  // The badge reports the verified current offline copy, not connectivity or
-  // merely finding an update. Keep update/action detail in App status.
-  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair?'unavailable':downloaded?'ready':'neutral';
-  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
+  // A verified current, earlier, or staged copy remains usable even if an
+  // inactive update failed. A wanted inactive transfer is resumable, whereas
+  // terminal integrity/storage failure without a usable copy is unavailable.
+  // Explicit cancellation with no usable copy returns to neutral.
+  const offlineBadge=active||checkingCopy||cancelling?'busy':
+    downloaded||otherCourseDownloaded||stagedOfflineReady?'ready':
+    requested?'paused':job?.error||unavailable||repair?'unavailable':'neutral';
+  const offlineAvailability=offlineBadge==='busy'?(checkingCopy?'Checking saved files':'Download in progress'):
+    offlineBadge==='ready'?(downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline and ready to use':stagedAvailability):
+    offlineBadge==='paused'?'Download paused':offlineBadge==='unavailable'?(repair?'Offline copy needs repair':unavailable?'Offline downloads unavailable':'Offline download unavailable; open App status for recovery'):'Not downloaded for offline use';
   const offlineButton=$('app-status-open');
   if(offlineButton.dataset.offlineBadge && offlineButton.dataset.offlineBadge!==offlineBadge){
     // Announce category changes only; the control name/dialog provide detail.
     // Synchronize even behind the inert modal so closing it never reveals
     // a stale live-region state.
-    const signal={busy:'Working on offline files',paused:'Download paused',ready:'Current offline copy ready',unavailable:'Offline copy unavailable',neutral:'Current offline copy not ready'}[offlineBadge];
+    const signal={busy:'Working on offline files',paused:'Download paused',ready:offlineAvailability,unavailable:'Offline copy unavailable',neutral:'Current offline copy not ready'}[offlineBadge];
     offlineAnnouncement.textContent='App status: '+signal;
   }
   offlineButton.dataset.offlineBadge=offlineBadge;
   offlineButton.dataset.offlineAvailability=offlineAvailability;
   $('version-status').textContent=status;
   $('course-ready-icon').toggleAttribute('hidden',checkingCopy||transferring||Boolean(ready)||Boolean(available)||!downloaded||version!=='Up to date');
-  $('offline-status').textContent=checkingCopy?'Checking saved files':offlineTransfer?status:unavailable?'Offline downloads are unavailable':downloaded?'Downloaded and ready to use offline.':otherCourseDownloaded?'A different version is saved and ready to use offline.':ready?'Downloaded update is ready after restarting.':snapshot.saved||snapshot.partial?'Offline download incomplete':'Not downloaded for offline use';
-  $('offline-status').dataset.state=downloaded||otherCourseDownloaded?'ready':'unavailable';
+  $('offline-status').textContent=checkingCopy?'Checking saved files':offlineTransfer?status:unavailable?'Offline downloads are unavailable':downloaded?'Downloaded and ready to use offline.':otherCourseDownloaded?'A different version is saved and ready to use offline.':stagedOfflineReady?stagedStatus:snapshot.saved||snapshot.partial?'Offline download incomplete':'Not downloaded for offline use';
+  $('offline-status').dataset.state=downloaded||otherCourseDownloaded||stagedOfflineReady?'ready':'unavailable';
   $('update-section').hidden=offlineTransfer;
   // A failed online check says nothing about offline availability. Keep that
   // fact visible when it is not already stated in the primary status.
   const primaryStatesOffline=downloaded||ready||(!otherCourseDownloaded&&(snapshot.saved||snapshot.partial));
-  const savedCopyAlongsideUpdate=available&&!transferring&&!ready&&(downloaded||otherCourseDownloaded);
+  const savedCopyAlongsideUpdate=(available&&!ready&&(downloaded||otherCourseDownloaded)||differentStagedUpdate)&&!transferring;
   $('offline-section').hidden=!offlineTransfer&&!savedCopyAlongsideUpdate&&!(failedCheck&&!transferring&&!primaryStatesOffline);
   $('app-status-summary').textContent=checkingCopy?'Checking saved copy':ready?'Update ready':transferring?status:available||relevantPending?'Update available':version==='Up to date'?'Up to date online':downloaded?'Downloaded':'Check version';
   $('app-status-details').hidden=transferring;
@@ -102,8 +117,11 @@ function render() {
   $('download-update').disabled=locked||Boolean(checking)||!(available?latest:runningRelease);
   $('download-update').textContent=offlineAction;
   $('download-update').classList.toggle('primary',!ready);
-  $('restart-update').hidden=!ready;$('later-update').hidden=!ready;
-  $('restart-note').hidden=!ready;
+  $('restart-update').hidden=!restartReady;$('later-update').hidden=!restartReady;
+  $('restart-update').classList.toggle('primary',!differentStagedUpdate||$('download-update').hidden);
+  $('restart-update').textContent=differentStagedUpdate?'Restart to use saved update':'Restart to update';
+  $('restart-note').hidden=!restartReady;
+  $('restart-note').textContent=(differentStagedUpdate?`Restart opens the saved build ${snapshot.pending.slice(0,12)}, not the latest published version. `:'')+'Restart reloads your open C Foundry windows and restores their lessons and saved work. Finish any running experiment first.';
   $('restart-update').disabled=restarting||locked||Boolean(checking)||checkingCopy;
   $('check-update').disabled=Boolean(checking);
   $('check-update').hidden=transferring;
