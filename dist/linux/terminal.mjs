@@ -1,27 +1,45 @@
 import {Terminal} from './vendor/xterm.mjs';
 import {FitAddon} from './vendor/addon-fit.mjs';
 import {V86} from './runtime/libv86.mjs';
+import {parseExport,downloadExport} from './file-download.mjs';
 const $=id=>document.getElementById(id),term=new Terminal({convertEol:true,fontSize:16,scrollback:4000,theme:{background:'#101d1b',foreground:'#e0ece7'}}),fit=new FitAddon();
 term.loadAddon(fit);term.open($('terminal'));
 let transcript='';globalThis.foundryLinux={getTranscript:()=>transcript,getTerminalSize:()=>({cols:term.cols,rows:term.rows,pager}),getScreenText:()=>{const b=term.buffer.active;return Array.from({length:Math.max(0,term.rows-1)},(_,i)=>b.getLine(b.viewportY+i)?.translateToString(true)||'').join('\n');}};
 let vm,ready=false,pager=false,pagerReady=false,pagerClosing=false,findBusy=false,pagerSession=0,focusView=false,serialLine='',counter=0,resizeSerial=0,resizeTimer,pagerReadyTimer,dimensions='';const encoder=new TextEncoder();
-let uploading = false;
+let uploading = false, restoreUploadFailed = false, activeSession = true;
+addEventListener('pagehide',()=>{activeSession=false;});
 const notify=(type,detail={})=>{if(parent!==self)parent.postMessage({channel:'foundry-linux',type,...detail},location.origin)};
 function status(message){$('status').textContent=message;notify('status',{message})}
 const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
-async function download(name){const data=await vm.read_file(name),url=URL.createObjectURL(new Blob([data]));const a=document.createElement('a');a.href=url;a.download=name.replace(/^export-\d+-/,'');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function archiveStatus(message) {
+ if (!activeSession) return;
+ if (!uploading) $('status').textContent=message;
+ notify('archive-status',{message});
+}
+function requestDownload(data,filename) {
+ const url=URL.createObjectURL(new Blob([data])),a=document.createElement('a');
+ a.href=url;a.download=filename;
+ try {a.click();} finally {setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
 function updateUploadControl() {
  $('upload').disabled = !ready || pager || uploading;
 }
 function handleSerialLine(line) {
- const exported = line.match(/^__FOUNDRY_EXPORT__:(export-\d+-[A-Za-z0-9_.-]+)$/);
- if (exported) download(exported[1]).catch(error => status('Export failed: ' + error.message));
+ const request = parseExport(line);
+ if (!request) return;
+ downloadExport(request,name=>vm.read_file(name),requestDownload,()=>activeSession)
+  .then(requested=>{if(requested)archiveStatus('Download requested: '+request.filename+'. Check your browser downloads before stopping Linux.');})
+  .catch(()=>archiveStatus('Export failed: could not read or request the complete download. Keep your Linux work and retry.'));
 }
 async function copyUpload(file) {
  const id = crypto.randomUUID().replaceAll('-', '');
  const exchange = 'foundry-upload-' + id;
  const destination = '/root/' + file.name;
- await vm.create_file(exchange + '.data', new Uint8Array(await file.arrayBuffer()));
+ let bytes;
+ try {bytes = new Uint8Array(await file.arrayBuffer());}
+ catch {throw Error('Could not read '+file.name+'. Guest file unchanged; choose it again.');}
+ if (bytes.byteLength !== file.size) throw Error('Incomplete read of '+file.name+'. Guest file unchanged; choose it again.');
+ await vm.create_file(exchange + '.data', bytes);
  const reportDelay = () => status('Linux is still confirming ' + destination + '. Wait for the result or stop this Linux session to cancel.');
  try {
   await vm.create_file(exchange + '.request', encoder.encode(file.name));
@@ -104,7 +122,7 @@ async function boot(){
    if(byte===10){handleSerialLine(serialLine.trim());serialLine='';}else if(byte!==13)serialLine=(serialLine+c).slice(-500);
   });
   term.onData(data=>vm.serial0_send(data));
- }catch(error){status('Could not start Linux. '+error.message+' Your browser drafts are kept.');$('retry').hidden=false;notify('error',{message:error.message})}
+ }catch(error){status('Could not start Linux. '+error.message+' Your browser drafts are kept.');$('retry').hidden=false;if(document.hasFocus()&&document.activeElement===document.body)$('retry').focus();notify('error',{message:error.message})}
 }
 $('retry').onclick=()=>location.reload();
 $('upload').onchange = async event => {
@@ -113,6 +131,7 @@ $('upload').onchange = async event => {
  input.value = '';
  if (!ready || pager || uploading || !files.length) return;
  uploading = true;
+ if (files.some(file=>file.name==='c-foundry-work.tar.gz')) restoreUploadFailed = true;
  updateUploadControl();
  status('Uploading files to Linux…');
  const confirmed = [];
@@ -124,7 +143,9 @@ $('upload').onchange = async event => {
    }
   }
   for (const file of files) {
+   if (file.name==='c-foundry-work.tar.gz') restoreUploadFailed = true;
    await copyUpload(file);
+   if (file.name==='c-foundry-work.tar.gz') restoreUploadFailed = false;
    confirmed.push(file.name);
   }
   status(confirmed.length === 1 ? 'File uploaded to /root.' : 'Uploaded to /root: ' + confirmed.join(', ') + '.');
@@ -135,5 +156,5 @@ $('upload').onchange = async event => {
   updateUploadControl();
  }
 };
-addEventListener('message',async event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='focus-last'){const controls=[...document.querySelectorAll('button,input,summary,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);controls.at(-1)?.focus();return;}if(d.type==='expanded'){focusView=d.active;resize();return;}try{if(!ready)throw Error('Wait until Linux is ready.');if(pager&&['apply','command'].includes(d.type))throw Error('Close the manual before running another command.');if(d.type==='apply'){if(typeof d.path!=='string'||!/^\/root\/work\/[A-Za-z0-9_./-]+$/.test(d.path)||d.path.split('/').includes('..')||typeof d.source!=='string'||d.source.length>1048576||typeof d.command!=='string'||d.command.length>8000)throw Error('Invalid editor transfer');const name='editor-'+(++counter);await vm.create_file(name,encoder.encode(d.source));vm.serial0_send('cp '+quote('/exchange/'+name)+' '+quote(d.path)+' && '+d.command+'\n');status('Editor source sent to Linux. Inspect the terminal output.');notify('submitted',{id:d.id,path:d.path})}else if(d.type==='key'&&['q','b',' ','j','k','\x03'].includes(d.key))sendKey(d.key);else if(d.type==='command'&&typeof d.command==='string'&&d.command.length<=8000){if(pager)throw Error('Close the manual before running another command.');vm.serial0_send(d.command+'\n');}}catch(error){notify('error',{id:d.id,message:error.message});status(error.message)}});
+addEventListener('message',async event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='focus-last'){const controls=[...document.querySelectorAll('button,input,summary,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);controls.at(-1)?.focus();return;}if(d.type==='expanded'){focusView=d.active;resize();return;}try{if(!ready)throw Error('Wait until Linux is ready.');if(pager&&['apply','command'].includes(d.type))throw Error('Close the manual before running another command.');if(d.type==='apply'){if(typeof d.path!=='string'||!/^\/root\/work\/[A-Za-z0-9_./-]+$/.test(d.path)||d.path.split('/').includes('..')||typeof d.source!=='string'||d.source.length>1048576||typeof d.command!=='string'||d.command.length>8000)throw Error('Invalid editor transfer');const name='editor-'+(++counter);await vm.create_file(name,encoder.encode(d.source));vm.serial0_send('cp '+quote('/exchange/'+name)+' '+quote(d.path)+' && '+d.command+'\n');status('Editor source sent to Linux. Inspect the terminal output.');notify('submitted',{id:d.id,path:d.path})}else if(d.type==='key'&&['q','b',' ','j','k','\x03'].includes(d.key))sendKey(d.key);else if(d.type==='command'&&typeof d.command==='string'&&d.command.length<=8000){if(pager)throw Error('Close the manual before running another command.');if(d.archive==='restore'&&(uploading||restoreUploadFailed))throw Error('Restore not started. Wait for a successful upload of c-foundry-work.tar.gz or choose that file again. Current work unchanged.');vm.serial0_send(d.command+'\n');}}catch(error){notify('error',{id:d.id,message:error.message});if(!uploading||d.archive!=='restore')status(error.message)}});
 boot();

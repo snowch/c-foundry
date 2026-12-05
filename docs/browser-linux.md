@@ -38,18 +38,17 @@ The course preserves the active terminal element when navigating among its pages
 
 ## Save and resume
 
-After the setup above, choose **Export work archive** before ending the session. The button sends this command:
+After the setup above, finish running programs and return to the shell prompt. Choose **Export work archive** before ending the session. The button sends this command:
 
 ```sh
-cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundry-work.tar.gz
+python3 /usr/local/lib/foundry/work_archive.py save && export_file ~/.foundry-work-export/c-foundry-work.tar.gz
 ```
 
-This downloads the working directory, including edited sources, generated files, and retained database artifacts. Keep it in your browser’s Downloads or chosen file location. It is a file backup, not a running-machine snapshot or a crash-durability guarantee.
+This prepares a bounded archive of the working directory, including edited sources, generated files, and retained database artifacts. The helper writes the new archive in scratch space and publishes it only after successful close; it does not overwrite a previously uploaded backup. The terminal reports preparation, then the browser requests a download after reading the reported byte count. Check the actual file in your browser’s Downloads or chosen file location: a request is not proof of a completed download. It is a file backup, not a running-machine snapshot or a crash-durability guarantee. Finish programs before saving, because saving a changing directory is not a consistent snapshot.
 
 Before ending the old guest, check the downloaded archive's name and size. The
 upload control accepts at most 32 MiB (33,554,432 bytes) per file. An archive
-larger than that cannot be restored by this control; export critical source
-and data files separately. Keep the intended archive and all backup copies
+larger than that cannot be restored by this control. Current work backups also have a 256 MiB expanded size limit and a 20,000 member limit. The save/restore helper supports current-version regular files and directories (USTAR/gzip), not links, special files, extended records or the optional course source bundle. If a backup cannot be prepared within those bounds, export critical source and data files separately. Keep the intended archive and all backup copies
 until the recovered files have been checked.
 
 In a fresh session, open **Restore a downloaded work backup**. The restore
@@ -60,14 +59,13 @@ so you do not replace an earlier backup. In the guest, open **Upload and save
 files**, choose **Upload files to Linux**, select only that copy, and wait for
 “Uploading files to Linux…” to finish and the new “File uploaded to /root.”
 message. At the terminal prompt, check `ls -l ~/c-foundry-work.tar.gz` to
-confirm the intended path exists. Then choose **Restore uploaded archive**. The
-equivalent restore command is:
+confirm the intended path exists. Then choose **Restore uploaded archive** and confirm only when the intended upload has succeeded. The equivalent explicitly confirmed restore command is:
 
 ```sh
-mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry
+python3 /usr/local/lib/foundry/work_archive.py restore ~/c-foundry-work.tar.gz --replace && cd ~/work/c-foundry
 ```
 
-Inspect the terminal for errors and check that the intended edited files and data are present; the upload message alone does not verify restoration. If your device can run two guests, keep the original running until the fresh guest is verified. Otherwise keep the archive and independent critical-file exports before stopping. Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
+The helper checks the full compressed stream, archive structure, sizes and member destinations while staging only a separate scratch directory. A missing, incomplete, unsupported or unreadable archive does not replace current work. Without the explicit --replace flag existing work is not replaced; with confirmation, the old directory is retained in a separate c-foundry-before-restore-* directory under ~/work and its location is reported. This copy lasts only as long as the guest. Do not treat it as a downloaded backup. Inspect the terminal for errors and check that the intended edited files and data are present; the upload message alone does not verify restoration. If restoration is interrupted, check the terminal and kept directories before continuing. If your device can run two guests, keep the original running until the fresh guest is verified. Otherwise keep the archive and independent critical-file exports before stopping. Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
 
 ## Projects and debugging
 

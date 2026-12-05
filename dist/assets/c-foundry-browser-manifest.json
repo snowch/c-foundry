@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1521248,
-  "sha256": "cd03c86886d3d3aa27714bcb6566a608a02f59d8b053b4ee7ab8554cec93fefd",
+  "bytes": 1525130,
+  "sha256": "4f128bc2dbfee3a5e134bad44e1153fe28a45f2bf7e730c65533d02cd9e66c1a",
   "files": [
     {
       "path": "LICENSE",
@@ -16,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15918,
-      "sha256": "b0d95131fe1de5fff7a32f75e4ed38e9bf72ec98e983c2168a352e1775d52bc9"
+      "bytes": 16000,
+      "sha256": "057227653aca6060953be4b6f428eacf8b1cbb56f479ec33e309c38e734e8028"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -611,8 +611,8 @@
     },
     {
       "path": "docs/browser-linux.md",
-      "bytes": 8866,
-      "sha256": "ecca05b4a37334bbadf79598abf424496192784128e2081fd39d85390229b262"
+      "bytes": 10412,
+      "sha256": "8be08776f0d0ce3d651c741d6dea8c866dd6abc5009eaa6247a76ca43178e5af"
     },
     {
       "path": "docs/ci-restored-object-pilot.md",
@@ -5641,8 +5641,8 @@
     },
     {
       "path": "tools/local-linux/build.py",
-      "bytes": 12375,
-      "sha256": "421aa00b3b3e40f9e8692eea1be3aba8d5ff0474285e64909cecd8c250849b9e"
+      "bytes": 12470,
+      "sha256": "19ad856a5257d53d0bade6d5e96fd4adb0e547d4a3d5abc13b177c8c7f1ba39e"
     },
     {
       "path": "tools/local-linux/lz4-legacy.py",
@@ -5678,6 +5678,11 @@
       "path": "tools/local-linux/upload_worker.py",
       "bytes": 2468,
       "sha256": "951d4761616595434e8548acac7cdc3cbe425718c6a09efd612f49902c65b484"
+    },
+    {
+      "path": "tools/local-linux/work_archive.py",
+      "bytes": 12336,
+      "sha256": "1bee4810cf72ed550310ac7765d253c15b3aae8947e33cf36b17f5d753a2e178"
     },
     {
       "path": "tools/man.py",
