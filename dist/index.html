@@ -476,6 +476,21 @@ make project PROJECT=tinydb-journal-owner REFERENCE=1</pre></details>
 export_file ~/work/c-foundry/native/projects/tinydb/journal.c
 export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-sixteen">
+<h2 id="tinydb-checkpoint-sixteen">Checkpoint 16: bounded local framed service</h2>
+<p>Retain all fifteen preceding learner modules, including actual retained versions, checked journal and same POSIX owner. Read <a href="#/chapter/service-frames">portable wire frames</a> and <a href="#/chapter/local-db-service">actual local service</a>. Use only local connected socketpair or IPv4 loopback streams, no remote targets.</p>
+<h3>Predict exact bytes and publication</h3>
+<p>Starting empty at generation0, send header 00 29 and INSERT INTO people VALUES (8, 'Lin', 10); then header 00 22 and SELECT * FROM people WHERE id = 8;. Predict response bytes, row, generation and log change. Then duplicate INSERT8, missing SELECT17.</p>
+<details><summary>Compare literal responses and committed state</summary><p>INSERT 00 01 00; SELECT 00 0a 01 00 00 00 08 0a 03 4c 69 6e; duplicate 00 01 03; missing 00 01 05. Exactly generation1 and one complete TDL1 transaction, row (8,Lin,10), no mutation from later failures or reads. BUSY (06) is separate from DB_FULL (04).</p></details>
+<h3>Extend your actual project</h3>
+<p>Open <a href="#/linux/local-db-service/make%20project%20PROJECT%3Dtinydb-service">Browser Linux</a>; read SERVICE.md, service.h and independent service-tests.c. Complete the portable frame/response codec, dispatch through the actual journal coordinator, and finite local socket workers. Do not open arbitrary remote connections.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/service.c
+make project PROJECT=tinydb-service</pre>
+<details><summary>Separate reference and failure comparison</summary><p>The actual caller checks split/coalesced frames, one-byte I/O, two local clients, reserved queue/log pressure and failed acknowledgement. A missing or partial response cannot roll back the committed journal; observe separately. The reference command never overwrites your file.</p><pre>make project PROJECT=tinydb-service REFERENCE=1</pre></details>
+<p>After cooperative worker and owner close/drain/join, actual verified checkpoint and restart compare retained rows. Generation is caller-owned metadata, not stored in TDB3. Export service.c and full sixteen-module archive, restore in a separate fresh guest and rerun every actual ordinary project contract. No TLS/authentication, physical durability, production server or network performance guarantee.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/service.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
 const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal']);
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal','tinydb-service']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all fifteen restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all sixteen restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -136,3 +136,16 @@ for(const [check,lines] of [[assertVersionsJourney,versionsLines],[assertJournal
 assertVersionsStarter(['FAIL line 32: db_versions_init(&initial,UINTMAX_MAX,&s).code==VERSION_OK']);
 assertJournalStarter(['FAIL line 33: db_journal_init(&initial,"base.tdb",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK']);
 console.log('PASS exact retained versions, journal replay and same-owner evidence frame controls');
+
+const {assertServiceJourney,assertServiceStarter}=require('./tinydb-guest-evidence.cjs');
+const serviceLines=[
+ 'service codec: all 1..128 lengths and every split, coalesced frames, exact SELECT bytes, status and rejection preservation',
+ 'service streams: local socketpair + IPv4 loopback, 1-byte I/O/EINTR/EAGAIN, two clients, literal replies, journal replay and verified restart generation=1',
+ 'service capacity: reserved queue pressure and journal full => BUSY; actual table full => DB_FULL; no mutation on rejection',
+ 'service failures: zero/partial response EPIPE leaves generation=2 and no complete acknowledgements; invalid length, clean EOF and bounded timeout dispatch nothing',
+ 'PASS TinyDB checkpoint 16: bounded local stream service, actual journal owner and verified restart'];
+assertServiceJourney(serviceLines);assertServiceStarter(['FAIL line 28: used==cut']);
+assert.throws(()=>assertServiceStarter(['compiler error']));
+for(const line of serviceLines)assert.throws(()=>assertServiceJourney(serviceLines.filter(x=>x!==line)));
+assert.throws(()=>assertServiceJourney(serviceLines.map(s=>s.replace('generation=2','generation=0'))));
+console.log('PASS exact local service frames, capacity, acknowledgement and journal restart controls');

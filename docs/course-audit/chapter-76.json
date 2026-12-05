@@ -46,7 +46,8 @@
     "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity.",
     "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences.",
     "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim.",
-    "f4": "Preserve prior historical original sentences; reconcile actual runner/navigation changes from adding F4."
+    "f4": "Preserve prior historical original sentences; reconcile actual runner/navigation changes from adding F4.",
+    "f5": "Verify actual bounded local stream codec, same journal owner, literal request and response data, separate acknowledgement and publication, selected learner source and no remote/production guarantee."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -59,7 +60,8 @@
     "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately.",
     "f2": "Provisional F1 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory.",
     "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates.",
-    "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Provisional F3 dependency, final accepted-base and hosted verification mandatory."
+    "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Provisional F3 dependency, final accepted-base and hosted verification mandatory.",
+    "f5": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
   },
   "fields": [
     {"route": "#/chapter/reliability", "source": "dist/part9.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Evaluate concurrency, allocation, and recovery with reproducible workloads and clearly scoped evidence.", "Evaluate bounded C components with actual protected increments and schedule-dependent counts, equivalent row workloads, a separate modeled buffer cache, independently specified regression fixtures and a release-evidence checklist."], ["a2", "add", null, "These exercises do not constitute an integrated production engine or a physical performance benchmark."]]},
@@ -247,7 +249,7 @@
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.label.27", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.nav.29.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousFault injection, fuzzing, and recovery testing"]]},
-    {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "simdSuccessor", "evidence": "practice", "items": [["a1", "add", null, "Course overviewAll parts"]]},
+    {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "f5", "evidence": "f5", "items": [["a1", "add", null, "Next lesson · Chapter 77Split a validated request frame"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "# Exact contention return-value checks"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Native Linux host/CI with GCC or Clang and GNU-compatible linker wrapping:"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line6", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "python3 tools/check_contention.py --compiler gcc"]]},
