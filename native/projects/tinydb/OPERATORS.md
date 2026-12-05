@@ -208,9 +208,14 @@ sample is not necessarily faster in the next run; use all samples and range.
 
 Later [COORDINATOR.md](COORDINATOR.md) (checkpoint 13) applies exact
 independent analytics to a copied immutable owner snapshot with joined
-workers. A further serial-vs-parallel experiment would have to include
-startup/join and compare the full result at the same generation, not reuse
-a scalar vs SIMD timing as a parallel speedup claim.
+workers. After the actual additional transaction and coordinator contracts
+pass, add --parallel to the same benchmark. It compares whole serial and
+parallel snapshot actions, including thread creation/join, full result
+checking and observer cost. Use the native POSIX monotonic wall-clock
+samples only with --measure; these are distinct from the earlier process
+CPU-time samples, not interchangeable. At count 3 the parallel API uses
+its serial fallback; at count 9 it reports actual two-job work. No speed
+promise and no capacity changes.
 
 ## Export and restore
 

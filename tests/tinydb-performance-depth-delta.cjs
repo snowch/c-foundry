@@ -30,7 +30,7 @@ function verify({write=false,baseline=false}={}){
  for(const k of new Set([...prior.keys(),...current.keys()])){
   const original=prior.get(k)??null,replacement=current.get(k)??null;if(original===replacement)continue;
   const [source,field]=JSON.parse(k);
-  assert.ok(['native/projects/tinydb/operators-bench.c','native/projects/tinydb/OPERATORS.md','tools/bench_tinydb_operators.py'].includes(source),source+' '+field);
+  assert.ok(['native/projects/tinydb/operators-bench.c','native/projects/tinydb/OPERATORS.md','native/projects/tinydb/COLUMN.md','native/projects/tinydb/ANALYTICS.md','native/projects/tinydb/COORDINATOR.md','tools/bench_tinydb_operators.py'].includes(source),source+' '+field);
   items.push({source,field,original,replacement,disposition:original===null?'add':replacement===null?'remove':'revise',
    rationale:'Verify actual learner-selected corpus, complete direct row oracles, rotation and explicit optional CPU-time observations.'});
  }

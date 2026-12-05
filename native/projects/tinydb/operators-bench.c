@@ -1,4 +1,9 @@
 /* Optional controlled native experiment; never a performance gate. */
+#ifdef PERF_PARALLEL_POSIX
+#define _POSIX_C_SOURCE 200809L
+#include "coordinator.h"
+#include <inttypes.h>
+#endif
 #include "operators.h"
 #include "analytics.h"
 #include <limits.h>
@@ -290,6 +295,87 @@ static void corpus_trial(size_t n) {
     }
     free(items);
 }
+#ifdef PERF_PARALLEL_POSIX
+static uint64_t ns(struct timespec value) {
+    require(value.tv_nsec>=0 && value.tv_nsec<1000000000L);
+    uintmax_t sec=(uintmax_t)value.tv_sec;
+    require(sec<=(UINT64_MAX-(uint64_t)value.tv_nsec)/UINT64_C(1000000000));
+    return (uint64_t)sec*UINT64_C(1000000000)+(uint64_t)value.tv_nsec;
+}
+static uint64_t wall_stamp(void) {
+    if(!measure)return 0;
+    struct timespec stamp;
+    require(clock_gettime(CLOCK_MONOTONIC,&stamp)==0);
+    return ns(stamp);
+}
+static DbParallelAnalytics parallel_action(const DbOwnedSnapshot *snapshot,bool parallel,
+                                           const DbAnalyticsResult *want) {
+    unsigned char before[sizeof *snapshot];
+    memcpy(before,snapshot,sizeof before);
+    DbParallelAnalytics result={0};
+    if(parallel) {
+        DbCoordStatus status=db_parallel_analytics(snapshot,80,90,DB_COLUMN_PORTABLE,&result);
+        require(status.code==COORD_OK);
+        size_t cut=(snapshot->app.table.count/2/DB_COLUMN_LANES)*DB_COLUMN_LANES;
+        require(result.generation==snapshot->generation && result.cut==cut &&
+                result.used_two_jobs==(cut!=0));
+    } else {
+        require(db_app_analytics(&snapshot->app,80,90,DB_COLUMN_PORTABLE,&result.analytics)==DB_OK);
+        result.generation=snapshot->generation;
+    }
+    require(matches_analytics(&result.analytics,want));
+    require(memcmp(before,snapshot,sizeof before)==0);
+    sink+=(unsigned long)result.analytics.count;
+    return result;
+}
+static void parallel_trials(void) {
+    if(measure) {
+        struct timespec resolution;
+        require(clock_getres(CLOCK_MONOTONIC,&resolution)==0);
+        printf("parallel_clock=CLOCK_MONOTONIC resolution_ns=%" PRIu64 "\n",ns(resolution));
+    } else puts("parallel_clock=none count-only");
+    CorpusItem item={0};fixture(&item,0,false);
+    DbOwnedSnapshot full={.app=item.app,.generation=7};
+    DbAnalyticsResult wanted=direct(&full.app,80,90);
+    require(wanted.count==5 && wanted.sum==425 && wanted.min==80 && wanted.max==90 &&
+            wanted.masks[0]==5 && wanted.masks[1]==10 && wanted.masks[2]==1);
+    /* Smaller valid independent fixture exercises the exact serial fallback
+       rather than reporting a fake two-worker result. */
+    DbOwnedSnapshot small={.generation=7};db_app_init(&small.app);
+    require(db_insert(&small.app.table,9,"small",80)==DB_OK);
+    require(db_insert(&small.app.table,3,"small",90)==DB_OK);
+    require(db_insert(&small.app.table,7,"small",100)==DB_OK);
+    const DbOwnedSnapshot *const snapshots[]={&full,&small};
+#ifdef PERF_GUEST
+    enum { REPEATS=4 };
+#else
+    enum { REPEATS=64 };
+#endif
+    for(size_t fixture_id=0;fixture_id<2;++fixture_id) {
+        const DbOwnedSnapshot *snapshot=snapshots[fixture_id];
+        wanted=direct(&snapshot->app,80,90);
+        parallel_action(snapshot,false,&wanted);parallel_action(snapshot,true,&wanted);
+        for(unsigned trial=0;trial<4;++trial) {
+            for(unsigned position=0;position<2;++position) {
+                bool parallel=(trial+position)%2!=0;
+                size_t two_jobs=0;
+                uint64_t start=wall_stamp();
+                for(unsigned q=0;q<REPEATS;++q) {
+                    DbParallelAnalytics r=parallel_action(snapshot,parallel,&wanted);
+                    two_jobs+=r.used_two_jobs;
+                }
+                uint64_t finish=wall_stamp();require(finish>=start);
+                printf("parallel_fixture_rows=%zu trial=%u method=%s generation=%" PRIuMAX
+                       " repeats=%d two_jobs=%zu count=%zu sum=%u min=%u max=%u",
+                       snapshot->app.table.count,trial,parallel?"parallel":"serial",
+                       snapshot->generation,REPEATS,two_jobs,wanted.count,wanted.sum,wanted.min,wanted.max);
+                if(measure)printf(" elapsed_ns=%" PRIu64,finish-start);
+                puts("");
+            }
+        }
+    }
+}
+#endif
 int main(int argc,char **argv) {
     if(argc==2 && strcmp(argv[1],"--measure")==0) measure=true;
     else require(argc==1);
@@ -297,11 +383,19 @@ int main(int argc,char **argv) {
            measure?"process CPU time":"none count-only",sizeof(DbApp),sizeof(DbColumnSnapshot),sizeof(CorpusItem));
     printf("DB_CAPACITY=%d sizeof_DbRow=%zu clock_ticks_per_second=%ld\n",
         DB_CAPACITY,sizeof(DbRow),(long)CLOCKS_PER_SEC);
+#ifdef PERF_GUEST
+    enum { JOIN_REPEATS=8 };
+#else
+    enum { JOIN_REPEATS=1000 };
+#endif
     for(size_t n=4;n<=DB_CAPACITY;n*=2) {
-        trial(n,false,1000); trial(n,true,1000);
+        trial(n,false,JOIN_REPEATS); trial(n,true,JOIN_REPEATS);
     }
     oracle_controls();
     for(size_t n=1;n<=256;n*=16) corpus_trial(n);
+#ifdef PERF_PARALLEL_POSIX
+    parallel_trials();
+#endif
     printf("consumed_counts=%lu\n",sink);
     return 0;
 }

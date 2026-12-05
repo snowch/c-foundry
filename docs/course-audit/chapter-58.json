@@ -2,7 +2,7 @@
   "baseline": "ef751929307c1491907f71ab1cd139901e851aca",
   "chapter": 58,
   "part": 10,
-  "reviewedItems": 181,
+  "reviewedItems": 183,
   "routes": {
     "#/chapter/perf-counters": {
       "prerequisites": [
@@ -20,7 +20,7 @@
       "prerequisites": [
         "Complete D1 logical work and compiler evidence; define count, denominator and measured versus synthetic observation."
       ],
-      "reviewedItems": 77
+      "reviewedItems": 79
     },
     "#/chapter/perf-counters/practice": {
       "prerequisites": [
@@ -186,7 +186,7 @@
     {"route": "#/chapter/perf-counters/2", "source": "dist/part11.js", "field": "topics.2.exampleTable.rows.3.3", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "4/7"]]},
     {"route": "#/chapter/perf-counters/2", "source": "dist/part11.js", "field": "topics.2.exampleTable.rows.4.3", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "3/7"]]},
     {"route": "#/chapter/perf-counters/2", "source": "dist/part11.js", "field": "topics.2.exampleTable.rows.5.3", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "1/7"]]},
-    {"route": "#/chapter/perf-counters/2", "source": "dist/part11.js", "field": "topics.2.extension", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "Run python3 tools/check_performance_depth.py to aggregate a seven-stack fixture by full parent path."], ["a2", "add", null, "Root includes 7 samples, plan includes 2, execute includes 4; the two scan nodes must remain distinct."], ["a3", "add", null, "Width is inclusive count / total samples; horizontal order is not chronology, height is depth, self count is the samples ending there."], ["a4", "add", null, "Add one root > execute > emit sample: predict root=8, execute=5, emit=2, scan widths 2/8 and 3/8."], ["a5", "add", null, "Optional --profile uses actual Linux perf when available; record the event, frequency, collection errors, unknown/lost frames and any capability skip."], ["a6", "add", null, "Raw stack records are not timing or exact call counts."]]},
+    {"route": "#/chapter/perf-counters/2", "source": "dist/part11.js", "field": "topics.2.extension", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "Run python3 tools/check_performance_depth.py to aggregate a seven-stack fixture by full parent path."], ["a2", "add", null, "Root includes 7 samples, plan includes 2, execute includes 4; the two scan nodes must remain distinct."], ["a3", "add", null, "Width is inclusive count / total samples; horizontal order is not chronology, height is depth, self count is the samples ending there."], ["a4", "add", null, "Add one root > execute > emit sample: predict root=8, execute=5, emit=2, scan widths 2/8 and 3/8."], ["a5", "add", null, "Optional --profile uses actual Linux perf when available; record the event, frequency, collection errors, unknown/lost frames and any capability skip."], ["a6", "add", null, "Raw stack records are not timing or exact call counts."], ["a7", "add", null, "Add --evidence-dir /tmp/stack-evidence to write the separate synthetic SVG; full paths and counts remain available as text."], ["a8", "add", null, "Recognized complete actual records, if any, get a distinct observed-sample SVG."]]},
     {"route": "#/chapter/perf-counters/practice", "source": "dist/part11.js", "field": "project.tasks.2", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "Predict the seven-stack parent widths and the edited eight-stack fixture; run the synthetic stack aggregation and optionally collect native raw stacks with --profile."]]},
     {"route": "#/chapter/perf-counters/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "Predict the seven-stack parent widths and the edited eight-stack fixture; run the synthetic stack aggregation and optionally collect native raw stacks with --profile."]]},
     {"route": "#/chapter/perf-counters/practice", "source": "dist/readings.js", "field": "project.h2.9", "severity": "moderate", "rationale": "p2b", "evidence": "p2b", "items": [["a1", "add", null, "Implement your changes"]]},

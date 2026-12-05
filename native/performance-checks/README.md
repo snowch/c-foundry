@@ -48,25 +48,35 @@ stack aggregation and a positive-duration rate contract without a clock.
 python3 tools/check_performance_depth.py
 python3 tools/check_performance_depth.py --compiler gcc --lto --evidence-dir /tmp/lto-evidence
 python3 tools/check_performance_depth.py --sweep
-python3 tools/check_performance_depth.py --sweep --measure --max-mib 64 --repetitions 3
-python3 tools/check_performance_depth.py --profile
+python3 tools/check_performance_depth.py --sweep --measure --max-mib 64 --repetitions 6
+python3 tools/check_performance_depth.py --profile --evidence-dir /tmp/profile-evidence
 ```
 
 The LTO option first checks actual compiler/linker capability. For the same
 separate kernel and caller, build at -O2 and then with -flto in both compilation
 and linking. Both results must be after=17 stored=17 sum=10. Change the last
 array element from 4 to 9 and predict sum=15; reject the unchanged expected
-sum. Compare linked main and symbols, not just pre-link assembly. A missing
+sum. A defined-result mutant repeats the third element and omits the
+fourth; sum=9 must fail in both builds despite possible elimination.
+Compare linked main and symbols, not just pre-link assembly. A missing
 function symbol can suggest inlining or elimination; verify the linked
 instructions. The compiler can retain calls or eliminate work; neither proves
 elapsed benefit. The separate timed scan continues to avoid LTO.
 
 The sweep uses the existing scan kernel with an explicit larger host admission
 bound (up to 64 MiB, default 4 MiB), and starts at 4 KiB. Each square extent
-has the same initialized data across all three scan orders, with seed 5;
-the independent closed-form checksum and visit count verify every sample.
-The same allocation is repeatedly scanned after warm-up. Compare allocated
-bytes with documented cache sizes if available, but do not assert residency.
+has the same initialized data across all three scan orders, with seed 5
+for bank zero and seed 6 for bank one. Where the total allocation fits the
+requested cap, compare repeatedly scanning one allocation with alternating
+between two disjoint initialized banks at identical dimensions and trial
+counts. Every trial runs all three orders on the same selected bank and
+rotates method positions; six repetitions balance both rotations. The
+independent closed-form checksum and visit count verify every sample and
+bank; an actual wrong-bank caller mutation must be rejected. The bank seeds
+differ so this mutation cannot hide behind identical aggregate results.
+Warm-ups are checked separately on every bank. The printed allocated bytes
+are total footprint, useful bytes are per scan. Compare visible cache
+topology reports if available, but do not assert cache residency.
 Useful requested bytes per scan = elements times four octets; divide by
 positive elapsed seconds only. This is not physical memory bus traffic.
 A bounded look-ahead model on 16 elements with distance four has valid future
@@ -75,14 +85,19 @@ address. A compiler prefetch hint, if supported, need not warm a cache or
 improve elapsed time. This model does not issue prefetch instructions.
 
 The synthetic seven-stack fixture keeps full parent paths, with inclusive
-root=7, plan=2, execute=4 and distinct scan widths 2/7 and 3/7. Its textual
-tree is the accessible equivalent of flame width; horizontal order is not
-chronology, heights represent stack depth, and sampling is not exact call
-count. Add one root > execute > emit sample: predict root=8, execute=5,
+root=7, plan=2, execute=4 and distinct scan widths 2/7 and 3/7. Its textual tree is the accessible equivalent of flame width; horizontal
+order is not chronology, heights represent stack depth, and sampling is not
+exact call count. With --evidence-dir, the checker draws an actual SVG of
+the synthetic counts, with full path/count titles and an independently
+verified flame layout. This is a visual model, not a collected profile. Add one root > execute > emit sample: predict root=8, execute=5,
 emit=2, scan widths 2/8 and 3/8. A supported Linux perf may optionally
 capture actual user-process samples at the requested event/frequency. Check
 collection diagnostics for lost records and inspect unresolved frame names
 before attributing work; absent capability is an explicit skip. The adapter retains raw actual profiles and aggregates recognized complete
-stack records by full path, with unknown frame occurrences reported. An
+stack records by full path, with frame-pointer call graphs from a separately
+compiled debug-symbol build. Function names are grouped by parent and DSO;
+instruction offsets are not distinct functions. Unknown frame occurrences
+are reported. With --evidence-dir accepted actual records get a separate
+observed-sample SVG. An
 unrecognized format, absent samples or possible loss is an explicit skip.
 The result is a sampled profile, not a physical flame chart. Browser Linux and a VM are not physical-native performance evidence.

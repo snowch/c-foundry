@@ -95,3 +95,6 @@ backup until you've confirmed recovery.
 After checkpoint 10 passes, continue to [OPERATORS.md](OPERATORS.md).
 Keep all ten modules; checkpoint 11 composes real ID and score actions
 and joins selected row copies without expanding the SQL grammar.
+
+Its [controlled native benchmark](OPERATORS.md) also validates this range
+contract against direct rows on the exact nine-row fixture and all extents.

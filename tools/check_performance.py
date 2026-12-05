@@ -49,7 +49,7 @@ def command(args, **kw):
 def output(args):
     return command(args, capture_output=True, text=True).stdout.rstrip('\n')
 
-def verify_report(text, rows, cols, seed, reps, measured):
+def verify_report(text, rows, cols, seed, reps, measured, banks=None):
     lines = text.splitlines()
     require(len(lines) == 1 + 3 * reps, 'missing or extra samples')
     if measured:
@@ -62,7 +62,10 @@ def verify_report(text, rows, cols, seed, reps, measured):
         positions = ('row','column','tile')
         orders = positions[trial%3:] + positions[:trial%3]
         for order in orders:
-            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'
+            bank=trial%banks if banks is not None else 0
+            checksum=expected_sum(rows*cols,(seed+bank)%97)
+            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={checksum}'
+            if banks is not None:prefix+=f' bank={bank}'
             line = lines[index]
             index += 1
             if measured:
