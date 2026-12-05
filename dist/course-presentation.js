@@ -71,13 +71,14 @@
   ];
   const companionCourses = [
     ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
+    ["RISC-V Assembly Lab", "https://snowch.github.io/riscv-assembly-lab/", "Inspect actual RV64GC instructions and register state alongside C.", "Optional targeted lessons after the relevant C concept; start from the machine execution path."],
     ["C Linux Systems Lab", "https://snowch.github.io/c-linux-systems-lab/", "Explore files, processes, memory and threads.", "Suggested after Part 2."],
     ["C Network Programming Lab", "https://snowch.github.io/c-network-programming-lab/", "Learn sockets, TCP, UDP and message framing.", "Suggested after Part 2."],
     ["xv6 Lab", "https://snowch.github.io/xv6-lab/", "Read and explore a small teaching operating system in C.", "Suggested after Part 1."],
     ["Introduction to Linux Device Drivers in C", "https://snowch.github.io/c-linux-device-driver-lab/", "Explore kernel interfaces with synthetic devices.", "Suggested after C Linux Systems Lab."],
   ];
   function companions() {
-    return '<section class="course-companions" aria-labelledby="companion-heading"><h2 id="companion-heading">Companion courses</h2><p>Optional C-based courses. Online links open in a new tab; they are not included in C Foundry’s offline copy or progress.</p><div class="companion-grid">' +
+    return '<section class="course-companions" aria-labelledby="companion-heading"><h2 id="companion-heading">Companion courses</h2><p>Optional companion courses. Online links open in a new tab; they are not included in C Foundry’s offline copy or progress.</p><div class="companion-grid">' +
       companionCourses.map(([title,href,summary,prep],i)=>`
         <article class="companion-card"><a class="companion-link" href="${escape(href)}" target="_blank" rel="noopener noreferrer" aria-labelledby="companion-title-${i}" aria-describedby="companion-details-${i} companion-status-${i}">
           <h3 id="companion-title-${i}">${escape(title)}</h3>
@@ -166,7 +167,7 @@
       const chapter=COURSE.chapters.find(c=>c.id===chapterId),topic=chapter?.topics.find(t=>t.id===topicId);
       return '<a class="learning-prerequisite" href="#/chapter/'+escape(entry.anchor)+'">C lesson: '+escape(topic?.title||entry.anchor)+'</a>';
     };
-    const arch=architecture?'<details class="learning-path" data-learning-path="architecture"><summary>Computer architecture · machine execution</summary><p>Explore the models alongside their C lessons. Model checks are separate from reading progress.</p><a data-path-destination href="#/architecture">'+escape(architecture.introduction.title)+'</a>'+
+    const arch=architecture?'<details class="learning-path" data-learning-path="architecture"><summary>Computer architecture · machine execution</summary><p>Explore the models alongside their C lessons. Model checks are separate from reading progress.</p><a data-path-destination href="#/architecture">'+escape(architecture.introduction.title)+'</a><p><a data-path-destination href="#/architecture/riscv-listings">Current C to real RISC-V listings</a></p>'+
       groups.map(g=>'<details class="learning-path-group" data-path-group="'+g.id+'"><summary>'+escape(g.title)+'</summary><ul>'+g.entries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+
         (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
       '<p><a href="#/part/9">SIMD in C: foundations and applications (Part 9)</a></p></details>':"";

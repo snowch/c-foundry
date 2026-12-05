@@ -26,6 +26,7 @@ async function layout(page){
   await expect(page.getByRole('button',{name:'Browse parts'})).toBeVisible();
   const companions=[
    ['Systems From Scratch','https://snowch.github.io/computer-systems/'],
+   ['RISC-V Assembly Lab','https://snowch.github.io/riscv-assembly-lab/'],
    ['C Linux Systems Lab','https://snowch.github.io/c-linux-systems-lab/'],
    ['C Network Programming Lab','https://snowch.github.io/c-network-programming-lab/'],
    ['xv6 Lab','https://snowch.github.io/xv6-lab/'],
@@ -153,7 +154,7 @@ async function layout(page){
   // compiler/guest download was tested by this specific test.
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(11);
-  await expect(page.locator('.companion-link')).toHaveCount(5);await expect(page.locator('.course-companions')).toContainText('Online links');
+  await expect(page.locator('.companion-link')).toHaveCount(6);await expect(page.locator('.course-companions')).toContainText('Online links');
   await page.locator('.compact-part-link').last().tap();await expect(page.locator('.outline-part[open] h3')).toHaveText(parts.at(-1).title);
   await page.locator('.outline-part[open] .outline-part-overview').click();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts.at(-1).title);
   await page.reload();await expect(page.locator('.foundry-lab-outline li a')).toHaveCount(parts.at(-1).ids.length);

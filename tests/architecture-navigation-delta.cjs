@@ -9,7 +9,7 @@ function rationale(r){
  return 'Put machine exploration identity and the real C reading and chapter return before the compact architecture path; retain model content and independent progress.';
 }
 function reverse(current,items){const seen=new Set();for(const r of items){const id=key(r);assert.ok(!seen.has(id));seen.add(id);assert.notEqual(r.original,r.replacement);assert.equal(r.disposition,disposition(r));assert.equal(r.rationale,rationale(r));assert.equal(current.get(id)??null,r.replacement,id);if(r.original===null)current.delete(id);else current.set(id,r.original);}return current;}
-function beforeNavigation(current){const delta=JSON.parse(fs.readFileSync(path));assert.equal(delta.baseline,baseline);return reverse(current,delta.items);}
+function beforeNavigation(current){const delta=JSON.parse(fs.readFileSync(path));assert.equal(delta.baseline,baseline);return reverse(require('./architecture-riscv-delta.cjs').beforeRiscv(current),delta.items);}
 module.exports={beforeNavigation};
 if(require.main===module){
  const current=map(JSON.parse(fs.readFileSync(ledger)).items);
