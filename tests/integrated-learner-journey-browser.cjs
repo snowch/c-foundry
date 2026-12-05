@@ -115,6 +115,10 @@ const retrieval=[
   await section.getByText('Compare the fresh action and transfer',{exact:true}).click();await expect(section.getByText(/sum 625/)).toBeVisible();
   section=await cp('ten');await section.getByText('Compare the composed prediction',{exact:true}).click();await expect(section.getByText(/combined masks 5, 10, 1/)).toBeVisible();
   await section.getByText('Compare old and fresh analytics',{exact:true}).click();await expect(section.getByText(/sum 513/)).toBeVisible();
+  await find(page,'Count work without claiming hardware speed','#/chapter/columnar-aggregates/3');
+  await visibleLink(page,'.topic-content a[href="#/chapter/perf-method/1"]','#/chapter/perf-method/1');await noReadMark(page);
+  await page.goBack();await route(page,'#/chapter/columnar-aggregates/3');
+  await visibleLink(page,'.topic-content a[href="#/capstone/tinydb-checkpoint-ten"]','#/capstone/tinydb-checkpoint-ten');
   const source=async(id,command,name,offline=false)=>{
    await cp(id);const hash='#/linux/'+(id==='ten'?'columnar-aggregates':'local-db-service')+'/make%20project%20PROJECT%3D'+command;
    await visibleLink(page,'[aria-labelledby=tinydb-checkpoint-'+id+'] a[href="'+hash+'"]',hash);
@@ -126,7 +130,10 @@ const retrieval=[
    await expect(page.locator('#linux-terminal iframe')).toHaveCount(0);
   };
   await source('ten','tinydb-analytics','analytics.c');
-  section=await cp('sixteen');await visibleLink(page,'[aria-labelledby=tinydb-checkpoint-sixteen] a[href="#/chapter/service-frames"]','#/chapter/service-frames');await page.goBack();await route(page,'#/capstone/tinydb-checkpoint-sixteen');
+  section=await cp('sixteen');await visibleLink(page,'[aria-labelledby=tinydb-checkpoint-sixteen] a[href="#/chapter/service-frames"]','#/chapter/service-frames');
+  await find(page,'Split a validated request frame','#/chapter/service-frames/1');
+  await visibleLink(page,'.topic-content a[href="#/chapter/os-ipc/2"]','#/chapter/os-ipc/2');await noReadMark(page);
+  await page.goBack();await route(page,'#/chapter/service-frames/1');await visibleLink(page,'.topic-content a[href="#/capstone/tinydb-checkpoint-sixteen"]','#/capstone/tinydb-checkpoint-sixteen');
   await section.getByText('Compare literal responses and committed state',{exact:true}).click();await expect(section.getByText(/Exactly generation1 and one complete TDL1 transaction/)).toBeVisible();
   await source('sixteen','tinydb-service','service.c');
   console.log('PASS J3 home TinyDB path CP1/2/9/10/16, actual prerequisites, literal answer comparisons and exact learner source exports; cumulative real guest gate separate');
