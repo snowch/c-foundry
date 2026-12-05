@@ -27,12 +27,16 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
         assert data==(root/relative).read_bytes()
     course=json.loads(archive.extractfile('c-foundry/native/course.json').read())
     part8=[c for c in course['chapters'] if c['part']==7]
-    assert len(part8)==9 and sum(len(c['topics']) for c in part8)==26
+    assert len(part8)==10 and sum(len(c['topics']) for c in part8)==29
     for chapter in part8:
         assert chapter['execution']['mode']==('both' if chapter['id']=='os-ipc' else 'linux')
         for topic in chapter['topics']:
             assert f"c-foundry/native/examples/{chapter['id']}-{topic['id']}/main.c" in names
     assert 'c-foundry/tools/check_os_e24.py' in names
+    assert 'c-foundry/tools/check_os_loopback.py' in names
+    for i in range(1,4):
+        for file in ('main.c','local.c','local.h') + (('frame.h','framed.h') if i > 1 else ()):
+            assert f'c-foundry/native/examples/os-loopback-{i}/{file}' in names
     for lab in ('basics','tinydb'):
         for file in ('main.c','README.md','.reference/main.c'):
             assert 'c-foundry/native/debugging/'+lab+'/'+file in names
@@ -47,4 +51,4 @@ assert 'native/projects/tinydb/column.c' in source_index['files']
 for path,code in source_index['files'].items():
     assert path.startswith('native/') and Path(path).suffix in {'.c','.h'}
     assert code==(root/path).read_text()
-print('PASS exact browser bundle provenance, safe archive paths, all twenty-six process/concurrency sources, GDB starters/references, projects and editable C source parity')
+print('PASS exact browser bundle provenance, safe archive paths, all twenty-nine process/concurrency sources, GDB starters/references, projects and editable C source parity')

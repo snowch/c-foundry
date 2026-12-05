@@ -1853,6 +1853,39 @@
       ]
     }
   ],
+  "os-loopback-1": [
+    {
+      "name": "A loopback listener and connected sockets",
+      "input": "",
+      "expected": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3",
+      "sources": [
+        "os-loopback-1/main.c",
+        "os-loopback-1/local.c"
+      ]
+    }
+  ],
+  "os-loopback-2": [
+    {
+      "name": "Framed bytes over loopback TCP",
+      "input": "",
+      "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3",
+      "sources": [
+        "os-loopback-2/main.c",
+        "os-loopback-2/local.c"
+      ]
+    }
+  ],
+  "os-loopback-3": [
+    {
+      "name": "Incomplete EOF and bounded connection teardown",
+      "input": "",
+      "expected": "complete=C17! frames=1 incomplete=1 reply=N closed=3",
+      "sources": [
+        "os-loopback-3/main.c",
+        "os-loopback-3/local.c"
+      ]
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",
