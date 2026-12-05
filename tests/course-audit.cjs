@@ -834,6 +834,8 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
   const g4b=JSON.parse(fs.readFileSync('docs/course-audit/g4b-transfer-delta.json','utf8'));
   assert.equal(new Map(g4b.items.map(r=>[keyOf(r),r])).size,g4b.items.length);
+  const g4c=JSON.parse(fs.readFileSync('docs/course-audit/g4c-delayed-retrieval-delta.json','utf8'));
+  assert.equal(new Map(g4c.items.map(r=>[keyOf(r),r])).size,g4c.items.length);
   // The combined transfer package has disjoint chapter surfaces and one exact predecessor.
   assert.equal(g4a.baseline,g4b.baseline);
   assert.equal(new Set([...g4a.items,...g4b.items].map(keyOf)).size,g4a.items.length+g4b.items.length);
@@ -883,7 +885,10 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);
     for(const r of treeGraph){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
     if(mode==='--g4b-baseline'&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),chapter,treeGraph,chapterId);
-    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),chapter,[...transfer,...treeGraph],chapterId);
+    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),collect(chapterId,g4c.baseline),[...transfer,...treeGraph],chapterId);
+    const delayed=g4c.items.filter(r=>r.chapter===chapterId);
+    for(const r of delayed){assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);assert.notDeepEqual(r.original,r.replacement);}
+    if(mode==='--g4c-delayed-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4c.baseline),chapter,delayed,chapterId);
 
 
     if(mode==='--reorder-baseline'||mode==='--baseline'){

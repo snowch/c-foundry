@@ -165,6 +165,8 @@ void destroy_work(WorkQueue *q) {
 }
 ```
 
+**Predict before running:** Imagine a closed queue with two admitted items 6 and 9 and output initialized to 77. Predict the first two successful takes and a third take after resetting output to 77. Does close discard items?
+
 Output:
 
 ```text
@@ -185,14 +187,15 @@ A wait releases the queue mutex and reacquires it before returning. A notificati
 
 **Watch for:** A notification may arrive before a waiter begins or may wake a thread whose predicate is still false. The state under lock is the source of truth. Equal count and sum alone do not prove all IDs arrived once and in order. The queue itself is not a starvation or cancellation guarantee.
 
-**Check:** What does taking from an empty closed queue do?
+**Check:** A queue closes with admitted items 6 then 9. Which sequence follows its take contract?
 
-1. Return false and leave the caller output unchanged
-2. Wait forever for another producer
+1. Take 6 then 9; empty closed take fails and preserves 77
+2. All takes fail immediately on close
+3. Take 9 then 6; empty closed take writes zero
 
 <details><summary>Answer</summary>
 
-Return false and leave the caller output unchanged. The actual wait condition requires the queue to be open. Close wakes all waiters and permits existing items to drain.
+Take 6 then 9; empty closed take fails and preserves 77. Close prevents new offers but does not discard admitted items. The consumer drains FIFO, then closed-and-empty returns false without changing its caller output. The result does not reveal wait counts or fairness.
 
 </details>
 

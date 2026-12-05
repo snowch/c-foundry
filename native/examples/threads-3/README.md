@@ -71,6 +71,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Use the existing rendezvous and locks with both increments changed to 3. Predict split and whole totals before looking at the comparison. Why is neither a measurement of scheduling time?
+
 Output:
 
 ```text
@@ -90,14 +92,15 @@ The split run prints 1 for two attempts of +1; whole prints 2. The barrier sched
 
 **Watch for:** Race-free individual reads and writes do not guarantee the application operation is indivisible. Do not remove locks: ordinary C conflicting unsynchronized non-atomic access can have undefined behavior. Do not try an ordinary unsynchronized shared-array write to demonstrate a problem. Output that looks correct cannot prove thread safety.
 
-**Check:** Why does separate=1 show a logical lost update rather than an ordinary C data race?
+**Check:** Both mutex-protected split reads see zero before either writes; each worker adds 3. Which results follow?
 
-1. Each worker access to value holds gate, but the second write uses the old snapshot
-2. Any result smaller than the expected total proves an unsynchronized memory access
+1. Split 6, whole 6
+2. Split 3, whole 6
+3. Split 0, whole 3
 
 <details><summary>Answer</summary>
 
-Each worker access to value holds gate, but the second write uses the old snapshot. Both snapshots and both writes are mutex-protected, so the shared accesses are ordered. The second write uses the stale zero after the first write; the application operation is not indivisible. Whole-increment locking keeps the read, addition and write under one acquisition.
+Split 3, whole 6. Each split write stores the same stale zero plus 3. The whole lock serializes the read-modify-write and therefore reaches 6. All shared accesses remain synchronized; this is a logical lost update, not evidence of an ordinary C data race.
 
 </details>
 

@@ -10,12 +10,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 4. Build data structures in C | 5 | 28 | 43 | 2732 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
-| 7. Writing portable C | 7 | 33 | 48 | 3447 |
-| 8. Concurrency in C | 10 | 29 | 49 | 4202 |
+| 7. Writing portable C | 7 | 33 | 48 | 3461 |
+| 8. Concurrency in C | 10 | 29 | 49 | 4239 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 4938 |
-| **Total** | **78** | **312** | **483** | **29571** |
+| **Total** | **78** | **312** | **483** | **29622** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -53,7 +53,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [30. Final project: ship your database](chapter-30.json) | 10 | 605 |
 | [31. How C has evolved](chapter-31.json) | 5 | 329 |
 | [32. What C guarantees](chapter-32.json) | 13 | 833 |
-| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 919 |
+| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 933 |
 | [34. TinyDB portability audit](chapter-34.json) | 7 | 847 |
 | [35. Advanced declarations and qualifiers](chapter-35.json) | 4 | 147 |
 | [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 115 |
@@ -64,9 +64,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [41. Readiness, nonblocking I/O and signals](chapter-41.json) | 5 | 549 |
 | [42. Local streams, framing and bounded exchanges](chapter-42.json) | 5 | 581 |
 | [43. IPv4 loopback TCP connections and framing](chapter-43.json) | 5 | 696 |
-| [44. Threads, lifetimes, and shared state](chapter-44.json) | 5 | 259 |
-| [45. Locks and coordination](chapter-45.json) | 5 | 376 |
-| [46. Atomics and the C memory model](chapter-46.json) | 6 | 317 |
+| [44. Threads, lifetimes, and shared state](chapter-44.json) | 5 | 270 |
+| [45. Locks and coordination](chapter-45.json) | 5 | 390 |
+| [46. Atomics and the C memory model](chapter-46.json) | 6 | 329 |
 | [47. Build a concurrent storage service](chapter-47.json) | 6 | 576 |
 | [48. SIMD lanes and arithmetic](chapter-48.json) | 4 | 211 |
 | [49. Compiler vectorization evidence](chapter-49.json) | 4 | 138 |
@@ -104,6 +104,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [G4A independent collection transfer](../collection-transfer-design.md): three actual graded TODO exercises across lists, queues and hash tables, literal output/identity and rejection controls; original workshops retained. [Exact predecessor delta](g4a-transfer-delta.json).
 - [G4B independent tree/graph transfer](../tree-graph-transfer-design.md): two additional actual graded TODO exercises, full record selection and canonical dependency order under bounded inputs; original workshops retained. [Exact predecessor delta](g4b-transfer-delta.json).
+- [G4C integrated learner journeys and delayed retrieval](../content-completion.md): eight genuinely missing prediction readings and actual source/feedback/navigation retention; separate existing independent native and cumulative guest contracts. [Exact predecessor delta](g4c-delayed-retrieval-delta.json).
 - [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).
 - [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).
 - [POSIX mapped files](os-mapping-editorial-decisions.md): chapter 40; bounded shared and private mapping, independent file bytes and synchronization scope. [Exact E2.3 delta](curriculum-os-mapping-delta.json).

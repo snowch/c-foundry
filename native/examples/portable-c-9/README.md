@@ -30,6 +30,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Suppose a record needs exactly four payload bytes. Predict the difference between clean EOF after all four bytes and clean EOF after only three. Which stream indicators separate read error from exhaustion?
+
 Output:
 
 ```text
@@ -40,14 +42,15 @@ The first fgets reads Ada. fgetpos saves the position immediately before Grace; 
 
 **Watch for:** Feof predicts nothing about the next read: it is set only after a read reaches EOF. Also, ISO C fseek uses long; very large database files may need a wider, platform-specific seek adapter.
 
-**Check:** What is the portable way to reuse a text-stream position?
+**Check:** The last declared record has four payload bytes, but fgets or fgetc reaches clean EOF after only three. What should a bounded loader do?
 
-1. Save and restore it with fgetpos/fsetpos
-2. Subtract arbitrary text-mode offsets and treat the result as byte length
+1. Accept because feof is true
+2. Retry unchanged bytes until EOF clears
+3. Reject the truncated record and preserve the previous valid data
 
 <details><summary>Answer</summary>
 
-Save and restore it with fgetpos/fsetpos. The position representation can carry implementation-specific stream state and need not be an arithmetic byte offset.
+Reject the truncated record and preserve the previous valid data. Clean EOF after a complete expected record can be normal. Here one declared byte is missing, so the record is incomplete even if ferror is false. Preserve the last valid table, and do not treat fpos_t as a byte count.
 
 </details>
 

@@ -837,7 +837,7 @@
     }
   }
   function prediction() {
-    const host = document.querySelector("#inline-editor-host");
+    const host = document.querySelector("#inline-editor-host, .native-example[data-retrieval-prediction]");
     if (
       document.querySelector(".help-practice") || !host ||
       host.closest("[hidden]") ||

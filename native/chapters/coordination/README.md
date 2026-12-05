@@ -73,6 +73,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Repeat the publication example in your head with payload 9. Predict the result after ready becomes true under the lock. If changed signals while ready is still false, what must the worker do?
+
 Output:
 
 ```text
@@ -92,14 +94,15 @@ waiting is a small demonstration handshake, separate from the ready predicate th
 
 **Watch for:** Do not hold the mutex and busy-wait for a flag that another thread needs that mutex to change. Do not rely on a notification as a stored item. A nonzero pthread result terminates this small demonstration process; a production owner needs cleanup and cancellation policies.
 
-**Check:** What lets the consumer proceed after pthread_cond_wait returns?
+**Check:** A consumer wakes, reacquires gate, and sees ready is false. The producer has not published payload 9. What is correct?
 
-1. The protected ready predicate is true
-2. Any wakeup, even when ready remains false
+1. Double the current payload and publish 18
+2. Assume a signal means the predicate is true
+3. Wait again in the while loop; only consume after ready is true
 
 <details><summary>Answer</summary>
 
-The protected ready predicate is true. A condition wait reacquires the mutex; the loop must test the actual predicate again.
+Wait again in the while loop; only consume after ready is true. A wakeup is not publication. The worker rechecks the protected predicate while holding gate. Once payload 9 and ready are published and observed, the result is 18; no schedule is inferred.
 
 </details>
 
@@ -295,6 +298,8 @@ void destroy_work(WorkQueue *q) {
 }
 ```
 
+**Predict before running:** Imagine a closed queue with two admitted items 6 and 9 and output initialized to 77. Predict the first two successful takes and a third take after resetting output to 77. Does close discard items?
+
 Output:
 
 ```text
@@ -315,14 +320,15 @@ A wait releases the queue mutex and reacquires it before returning. A notificati
 
 **Watch for:** A notification may arrive before a waiter begins or may wake a thread whose predicate is still false. The state under lock is the source of truth. Equal count and sum alone do not prove all IDs arrived once and in order. The queue itself is not a starvation or cancellation guarantee.
 
-**Check:** What does taking from an empty closed queue do?
+**Check:** A queue closes with admitted items 6 then 9. Which sequence follows its take contract?
 
-1. Return false and leave the caller output unchanged
-2. Wait forever for another producer
+1. Take 6 then 9; empty closed take fails and preserves 77
+2. All takes fail immediately on close
+3. Take 9 then 6; empty closed take writes zero
 
 <details><summary>Answer</summary>
 
-Return false and leave the caller output unchanged. The actual wait condition requires the queue to be open. Close wakes all waiters and permits existing items to drain.
+Take 6 then 9; empty closed take fails and preserves 77. Close prevents new offers but does not discard admitted items. The consumer drains FIFO, then closed-and-empty returns false without changing its caller output. The result does not reveal wait counts or fairness.
 
 </details>
 
