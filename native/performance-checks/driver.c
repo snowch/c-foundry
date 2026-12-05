@@ -30,15 +30,24 @@ static bool parse(const char *s, size_t limit, size_t *out) {
     return true;
 }
 static const char *const names[] = {"row","column","tile"};
+/* The normal admission bound is unchanged; the explicitly selected host
+   sweep build admits up to 64 MiB of uint32_t storage. */
+#ifdef PERF_SWEEP
+#define DIM_LIMIT 4096
+#define ELEMENT_LIMIT 16777216
+#else
+#define DIM_LIMIT 2048
+#define ELEMENT_LIMIT 1000000
+#endif
 int main(int argc, char **argv) {
     size_t rows,cols,seed,reps;
-    if (argc != 5 || !parse(argv[1],2048,&rows) || !parse(argv[2],2048,&cols) ||
+    if (argc != 5 || !parse(argv[1],DIM_LIMIT,&rows) || !parse(argv[2],DIM_LIMIT,&cols) ||
         !parse(argv[3],96,&seed) || !parse(argv[4],21,&reps) || !reps ||
         (cols && rows > SIZE_MAX/cols)) {
         fputs("invalid dimensions, seed or repetitions\n",stderr); return 2;
     }
     size_t n=rows*cols;
-    if (n>1000000 || n>SIZE_MAX/sizeof(uint32_t)) {
+    if (n>ELEMENT_LIMIT || n>SIZE_MAX/sizeof(uint32_t)) {
         fputs("input too large\n",stderr); return 2;
     }
     uint32_t *a=n?malloc(n*sizeof(*a)):NULL;

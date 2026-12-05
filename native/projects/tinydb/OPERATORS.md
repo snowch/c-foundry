@@ -152,6 +152,8 @@ Browser Linux guest), run after all contracts pass:
 ```sh
 python3 tools/bench_tinydb_operators.py --compiler gcc
 python3 tools/bench_tinydb_operators.py --compiler gcc --reference
+# Only on an actual native host, opt in to process CPU time:
+python3 tools/bench_tinydb_operators.py --compiler gcc --measure
 ```
 
 The benchmark compiles your actual selected modules, or the explicit
@@ -159,6 +161,9 @@ reference; it uses 4, 8 and 16 rows per side with fixed descending IDs,
 score [25,75], equal or skewed score distributions. It verifies every
 row field and ordered join pair against direct source rows before timing.
 Three trials rotate nested, merge and hash method order, 1000 repetitions per action.
+Default execution is count-only, including each result check. Opt-in
+measurement includes the direct verification/consumption observer cost
+for every result; do not attribute the whole interval to the operator alone.
 It prints native compiler/target/flags, sizeof(DbRow), clock ticks,
 first-candidate count and named logical counts. Fixture setup is separately
 timed. Estimate and forced ID/score action times include their own
@@ -171,6 +176,41 @@ event or wall time; print repeat variation, not a single winner.
 Tiny 16-row capacity and possibly zero clock ticks cannot support a
 cache, bandwidth, scalability or guaranteed performance claim.
 Do not silently raise DB_CAPACITY for the teaching format.
+
+### Apply the performance evidence to your own columns
+
+Revisit [COLUMN.md](COLUMN.md) (checkpoint 9) and
+[ANALYTICS.md](ANALYTICS.md) (checkpoint 10). The same benchmark now checks
+fresh copy-inclusive db_app_column against reused owned db_column_filter,
+both AUTO and PORTABLE, only after the actual selected eleven modules build.
+It checks the canonical nine-row fixture at threshold 80 (masks 5,11,1;
+IDs 30,50,40,60,80,90; sum 525), plus the inclusive range [80,90] (masks
+5,10,1; count 5, sum 425, min 80, max 90). Empty, every extent 0–16,
+no-match, all-match, equality and partial-tail cases are checked separately
+against direct original row predicates, including all selected IDs, storage
+indices and live masks. The negative controls retain the count while changing
+an ID/index/tail mask, or corrupt the sum/min; those must fail.
+
+The working-set corpus contains 1, 16 or 256 independent real DbApp objects
+and their owned snapshots, each with nine rows, equal score multisets,
+different IDs and rotated insertion order. No table capacity is changed.
+Every method runs 256 threshold-80 actions, with four balanced method
+rotations and alternating forward/reverse corpus order. Predict the score
+payload for each batch: 256 × 9 × sizeof(int32_t) = 9216 octets on ordinary
+8-bit-byte hosts. Fresh actions additionally request copies of IDs and scores;
+owned actions reuse prepared storage. The actual sizeof objects, allocation,
+row object bytes and copied payload are reported separately from preparation
+and optional CPU-time samples. Neither these proxy counts nor observed
+times establish physical bandwidth or that data fits in a particular cache.
+AUTO may truthfully be scalar in the learner implementation; the explicit
+reference has a separately checked baseline path where compiled. A lower
+sample is not necessarily faster in the next run; use all samples and range.
+
+Later [COORDINATOR.md](COORDINATOR.md) (checkpoint 13) applies exact
+independent analytics to a copied immutable owner snapshot with joined
+workers. A further serial-vs-parallel experiment would have to include
+startup/join and compare the full result at the same generation, not reuse
+a scalar vs SIMD timing as a parallel speedup claim.
 
 ## Export and restore
 

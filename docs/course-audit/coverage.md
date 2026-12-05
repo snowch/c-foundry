@@ -13,9 +13,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 7 | 33 | 48 | 3447 |
 | 8. Concurrency in C | 10 | 29 | 49 | 4202 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
-| 10. Performance engineering | 6 | 13 | 25 | 1533 |
+| 10. Performance engineering | 6 | 13 | 25 | 1844 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 4938 |
-| **Total** | **78** | **312** | **478** | **29211** |
+| **Total** | **78** | **312** | **478** | **29522** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -76,9 +76,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [53. Selection, gather and reduction](chapter-53.json) | 4 | 171 |
 | [54. Target-specific SIMD and dispatch](chapter-54.json) | 5 | 188 |
 | [55. Performance experiments and correctness](chapter-55.json) | 5 | 195 |
-| [56. Compiler effects and measurement](chapter-56.json) | 4 | 454 |
-| [57. Locality and bounded traversals](chapter-57.json) | 4 | 219 |
-| [58. Counters and profiling evidence](chapter-58.json) | 4 | 165 |
+| [56. Compiler effects and measurement](chapter-56.json) | 4 | 733 |
+| [57. Locality and bounded traversals](chapter-57.json) | 4 | 235 |
+| [58. Counters and profiling evidence](chapter-58.json) | 4 | 181 |
 | [59. Parallel scaling and work partitioning](chapter-59.json) | 4 | 359 |
 | [60. Arithmetic intensity and resource bounds](chapter-60.json) | 4 | 141 |
 | [61. Composing columnar operators](chapter-61.json) | 5 | 208 |
@@ -130,7 +130,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 27301 current fields across 854 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
-- [TinyDB capstone / checkpoints 1–16](tinydb-capstone.json): 9786 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics/operators/transaction/coordinator/versions/journal/service starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+- [TinyDB capstone / checkpoints 1–16](tinydb-capstone.json): 10046 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics/operators/transaction/coordinator/versions/journal/service starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
 - [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
 

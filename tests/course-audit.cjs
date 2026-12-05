@@ -368,6 +368,12 @@ function collect(chapterId, revision, overrides = {}) {
           const tool='tools/check_performance.py';
           for(const [index,line] of sourceText(tool).split('\n').entries())
             if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
+          const depth='tools/check_performance_depth.py';
+          const present=revision
+            ? execFileSync('git',['ls-tree','-r','--name-only',revision,'--',depth],{encoding:'utf8'}).trim()
+            : fs.existsSync(depth);
+          if(present)for(const [index,line] of sourceText(depth).split('\n').entries())
+            if(line.trim())add(route,depth,'line'+(index+1),line,'literal');
         }
         if (chapterId === 'perf-scaling') {
           collectNativeWorkspace(route,'native/performance-d2');
@@ -832,6 +838,9 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   assert.equal(f2Rows.size,f2.items.length);
 
 
+  const p2b=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-depth-delta.json','utf8'));
+  const p2bRows=new Map(p2b.items.map(r=>[keyOf(r),r]));
+  assert.equal(p2bRows.size,p2b.items.length);
   function verifyDelta(original,current,changed,chapterId){
     const expected=[];
     for(const k of new Set([...original.rows.keys(),...current.rows.keys()])){
@@ -846,7 +855,18 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   }
   for (const [chapterId, number] of ledgers) {
     const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
-    const chapter = collect(chapterId);
+    const actual = collect(chapterId);
+    const chapter = {...actual,rows:new Map(actual.rows)};
+    const depth=p2b.items.filter(r=>r.chapter===chapterId);
+    for(const r of depth){
+      assert.notDeepEqual(r.original,r.replacement);
+      const k=chapter.key(r.route,r.source,r.field);
+      assert.deepEqual(chapter.rows.get(k)?.sentences||[],r.replacement,'P2B current field');
+      if(r.original.length)chapter.rows.set(k,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(k);
+    }
+    if(mode==='--performance-depth-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,p2b.baseline),actual,depth,chapterId);
+
     const changed = reorder.items.filter(r=>r.chapter===chapterId);
     for(const r of changed){
       const later=performanceRows.get(keyOf(r));
@@ -909,7 +929,7 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     if(mode==='--tinydb-service-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f5.baseline),chapter,service,chapterId);
     if(mode==='--tinydb-journal-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f4.baseline),collect(chapterId,f5.baseline),journal,chapterId);
     if(mode==='--typed-operators-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f2.baseline),collect(chapterId,f3.baseline),operators,chapterId);
-    reconcile(chapter, chapterId, audit, mode === '--baseline');
+    reconcile(actual, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
   }
