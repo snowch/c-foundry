@@ -114,6 +114,24 @@ const wants=mode=>!modes.length||modes.includes(mode);
         await expect(page.locator('#editor')).toBeFocused();
         console.log('PASS real delayed Check and completion, deliberate focus move, Escape and no stale focus/announcement',width,name);
       }
+      // Actual native dialog.close() dispatches its close event later. Force
+      // that ordering, independently of timing between two keyboard gestures.
+      // Ordinary keyboard close and return-to-opener are still asserted above.
+      await open();
+      const focusRace=await page.evaluate(async()=>{
+        const modal=document.getElementById('app-status-dialog'),editor=document.getElementById('editor');
+        const closed=new Promise(resolve=>modal.addEventListener('close',resolve,{once:true}));
+        modal.close();
+        editor.focus();
+        const deliberate=document.activeElement.id;
+        await closed;
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+        return {deliberate,afterClose:document.activeElement.id};
+      });
+      assert.deepEqual(focusRace,{deliberate:'editor',afterClose:'editor'});
+      await expect(dialog).toBeHidden();
+      await expect(page.locator('#editor')).toBeFocused();
+      console.log('PASS deferred native close event preserves intentional external editor focus');
     }
     if(wants('--confirmation')){
       await page.setViewportSize({width:390,height:844});await theme('dark');
