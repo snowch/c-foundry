@@ -565,14 +565,27 @@
   }
   const rvSource='unsigned long lesson(unsigned long a, unsigned long b) {\n    unsigned long adjusted = b * 2;\n    return a + adjusted + 3;\n}\n';
   const rvKey='c-foundry:riscv-listing-draft:v1';
-  let rvDraft=rvSource,rvSaved=true;
+  let rvDraft=rvSource,rvSaved=true,rvDirty=false;
   function readRvDraft(){
-    if(!rvSaved)return rvDraft;
-    try{rvDraft=localStorage.getItem(rvKey)??rvDraft;}catch(_){rvSaved=false;}
+    if(rvDirty)return rvDraft;
+    try{rvDraft=localStorage.getItem(rvKey)??rvDraft;rvSaved=true;}catch(_){rvSaved=false;}
     return rvDraft;
   }
+  function persistRvDraft(){
+    try{localStorage.setItem(rvKey,rvDraft);rvSaved=localStorage.getItem(rvKey)===rvDraft;}catch(_){rvSaved=false;}
+    rvDirty=!rvSaved;return rvSaved;
+  }
+  // Managed app updates can restart while the learner is on another route.
+  // A snapshot of visible controls alone cannot preserve an in-memory draft.
+  function saveRvForRestart(){
+    if(rvDirty&&!persistRvDraft())throw Error('Your separate RISC-V C draft could not be saved. Return to Current C to real RISC-V listings and download your work or allow browser storage before restarting.');
+    const status=document.querySelector('[data-rv-draft-status]');if(status)status.textContent=rvDraftStatus();
+  }
+  window.addEventListener('beforeunload',event=>{
+    if(rvDirty&&!persistRvDraft()){event.preventDefault();event.returnValue='';}
+  });
   function rvDraftStatus(){
-    return rvSaved?'Draft stays in this browser. Download a copy to keep it independently.':'Browser storage is unavailable. Your draft survives navigation in this tab only; download it before closing or reloading.';
+    return rvSaved?'Draft stays in this browser. Download a copy to keep it independently.':'Browser storage is unavailable. Your draft survives navigation in this tab only; download it before closing or reloading. Automatic restart is blocked while a draft cannot be saved.';
   }
   function rvPage(){
     return '<p class="eyebrow">Computer architecture exploration · Actual compiler evidence</p><h1 tabindex="-1">Current C to real RISC-V listings</h1><div>'+sourceContext('functions/2','Compare a current editable C function, actual RV64 instructions and a returned register value.')+'</div>'+routeNav()+
@@ -590,7 +603,7 @@
   document.addEventListener('input',event=>{
     if(event.target.id!=='rv-listing-source')return;
     rvDraft=event.target.value;
-    try{localStorage.setItem(rvKey,rvDraft);rvSaved=true;}catch(_){rvSaved=false;}
+    persistRvDraft();
     document.querySelector('[data-rv-draft-status]').textContent=rvDraftStatus();
   });
   document.addEventListener('click',event=>{
@@ -973,5 +986,5 @@
     }
     form.parentElement.querySelector('.machine-feedback').textContent=message;
   });
-  window.cMachine={render,embedded,lessonContext,sourceContext,steps,labels,flow,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
+  window.cMachine={render,embedded,lessonContext,sourceContext,steps,labels,flow,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand,saveForRestart:saveRvForRestart};
 })();

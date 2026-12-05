@@ -125,3 +125,25 @@ all HTTP 200. In particular the branch registers are compared directly,
 RV64 W arithmetic sign-extends, lb/lbu and lw/lwu extend to XLEN, a0–a7 are
 argument registers, ra is x1, and standard ABI stack entry alignment is
 128 bits. This does not assert every C operation becomes those instructions.
+
+## Restart safety and historical audit
+
+A browser fault injection blocks writes only to the independent RISC-V
+draft key. The edited draft remains exportable after navigation. On the
+function-call model (not the editor route), the actual managed restart
+adapter refuses both its direct save and PREPARE_RESTART request; the
+beforeunload guard also prevents silent loss. After storage is restored,
+the adapter retries and verifies exact durable read-back before permitting
+restart, and reload/reentry restores the same edited bytes.
+
+The changed-only audit reconstructs the exact corrected #150 predecessor
+(b703622b50dd3f213fd20d1bf18e0dbd39104df9): 38,039 canonical
+route/source/field-value pairs. The canonical SHA-256 of sorted JSON pairs
+is 552edac55d11d8f6e70ccad5ad4f09b782fb03d4ce289e60add3e42c3d8a9040.
+The required audit always checks this pinned digest and field count,
+including in shallow/source-only CI; it additionally checks exact Git
+comparison when that historical object is available, or requires it
+for explicit --baseline. Mutation tests reject altered rationale and
+counterfeit predecessor values. The RISC-V, navigation and multicore
+delta chains passed both against the full Git history and in an isolated
+source-only Git checkout with no historical objects.

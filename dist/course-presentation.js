@@ -71,7 +71,7 @@
   ];
   const companionCourses = [
     ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
-    ["RISC-V Assembly Lab", "https://snowch.github.io/riscv-assembly-lab/", "Inspect actual RV64GC instructions and register state alongside C.", "Optional targeted lessons after the relevant C concept; start from the machine execution path."],
+    ["RISC-V Assembly Lab", "https://snowch.github.io/riscv-assembly-lab/", "Inspect actual RV64GC instructions and register state alongside C.", "Suggested after the relevant C concept. Choose only targeted optional lessons; start from the machine execution path."],
     ["C Linux Systems Lab", "https://snowch.github.io/c-linux-systems-lab/", "Explore files, processes, memory and threads.", "Suggested after Part 2."],
     ["C Network Programming Lab", "https://snowch.github.io/c-network-programming-lab/", "Learn sockets, TCP, UDP and message framing.", "Suggested after Part 2."],
     ["xv6 Lab", "https://snowch.github.io/xv6-lab/", "Read and explore a small teaching operating system in C.", "Suggested after Part 1."],

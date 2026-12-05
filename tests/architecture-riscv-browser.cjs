@@ -65,10 +65,22 @@ async function verifyRiscv(){
   await page.locator('#preview-content a[href="#/chapter/functions/2"]').first().click();await expect(cDraft).toHaveValue(cText);
   await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').tap();await expect(editor).toHaveValue(edited);
   // On failed storage, do not drop the in-memory draft on route navigation.
-  await page.evaluate(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='c-foundry:riscv-listing-draft:v1')throw Error('blocked');return set.call(this,key,value);};});
+  await page.evaluate(()=>{window.rvTestOriginalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='c-foundry:riscv-listing-draft:v1')throw Error('blocked');return window.rvTestOriginalSet.call(this,key,value);};});
   await editor.fill(edited+'// unsaved\n');await expect(page.locator('[data-rv-draft-status]')).toContainText('Browser storage is unavailable');
   await page.getByRole('link',{name:'Return to the recorded function-call model'}).click();await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').click();
   await expect(editor).toHaveValue(edited+'// unsaved\n');await verifyDownload(edited+'// unsaved\n','unsaved.c');
+  // The real restart adapter must refuse to reload even after leaving the
+  // editor route. The draft is not among the currently-visible controls.
+  await page.getByRole('link',{name:'Return to the recorded function-call model'}).click();
+  const refusal=await page.evaluate(()=>{try{window.cFoundryReadingState.save();return '';}catch(error){return error.message;}});
+  assert.match(refusal,/RISC-V C draft could not be saved/);
+  const prepared=await page.evaluate(async()=>{const channel=new MessageChannel();const reply=new Promise(resolve=>channel.port1.onmessage=event=>resolve(event.data));navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:{type:'PREPARE_RESTART',token:'riscv-draft-test'},ports:[channel.port2]}));return reply;});
+  assert.equal(prepared.ready,false);assert.match(prepared.error,/RISC-V C draft could not be saved/);
+  assert.equal(await page.evaluate(()=>{const event=new Event('beforeunload',{cancelable:true});window.dispatchEvent(event);return event.defaultPrevented;}),true);
+  await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').click();await expect(editor).toHaveValue(edited+'// unsaved\n');
+  await page.getByRole('link',{name:'Return to the recorded function-call model'}).click();
+  await page.evaluate(()=>{Storage.prototype.setItem=window.rvTestOriginalSet;window.cFoundryReadingState.save();});
+  await page.reload();await page.locator('.machine-riscv-context a[href="#/architecture/riscv-listings"]').click();await expect(editor).toHaveValue(edited+'// unsaved\n');
   assert.deepEqual(errors,[]);
   console.log('PASS RISC-V route, 13 targeted lesson sets, responsive links, independent progress, byte-exact edited source download, reload, offline and blocked-storage recovery');
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

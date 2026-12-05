@@ -42,7 +42,7 @@ if(!folder)throw Error('Set RISCV_EXPORT_DIR to the two files saved by architect
   // New project retains previous builds; change the setup only for the independent transfer.
   await importSource({name:'transfer.c',mimeType:'text/x-c',buffer:Buffer.from(edited)});
   if(!await page.locator('#project-inputs').isVisible()){
-   await page.getByText('Tools',{exact:true}).first().click();await page.getByText('Setup',{exact:true}).first().click();
+   const setup=page.locator('#tab-setup');if(!await setup.isVisible())await page.getByText('Tools',{exact:true}).first().click();await setup.click();
   }
   await page.locator('#project-inputs').fill('a0 = 2\na1 = 9');await page.getByRole('button',{name:'Apply setup'}).click();
   await run(false);assert.equal(await observedResult(),'32');console.log('Independent changed setup, same edited source: actual captured a0=32');
@@ -50,10 +50,10 @@ if(!folder)throw Error('Set RISCV_EXPORT_DIR to the two files saved by architect
   const invalid=edited.replace('adjusted + 3;','adjusted + 3');
   await importSource({name:'invalid.c',mimeType:'text/x-c',buffer:Buffer.from(invalid)});
   await page.locator('#run').click();
-  await page.waitForFunction(()=>document.querySelector('#run').disabled===false,null,{timeout:180000});
+  await page.getByText('Inspect Diagnostics for the error.',{exact:true}).waitFor({timeout:180000});
   const body=await page.locator('body').innerText();
   assert.doesNotMatch(body,/Run finished\. Inspect Registers/);
-  assert.notEqual((await page.locator('#compiled-source').textContent()).trim(),invalid.trim());
+  assert.match(body,/error:/i);assert.equal((await page.locator('#compiled-source').textContent()).trim(),'Not compiled yet.');assert.equal((await page.locator('#compiled-assembly').textContent()).trim(),'Not compiled yet.');
   console.log('Invalid C: no successful current-source listing; actual run status:',body.slice(0,1800));
   console.log('PASS live published RISC-V companion, original/edited source and real disassembly/results, independent transfer and negative control');
  }finally{await browser.close();}
