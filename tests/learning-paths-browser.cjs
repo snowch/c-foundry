@@ -11,7 +11,7 @@ const checkpoints=[
  ['one','Checkpoint 1: build your owned table'],['two','Checkpoint 2: parse and execute two statements'],
  ['three','Checkpoint 3: save and load portable rows'],['four','Checkpoint 4: organize packed pages'],
  ['five','Checkpoint 5: find rows by key'],['six','Checkpoint 6: choose a row access path'],
- ['seven','Checkpoint 7: replay complete transactions'],['eight','Checkpoint 8: assemble your application'],['nine','Checkpoint 9: filter copied columns'],['ten','Checkpoint 10: compose a column range and aggregates'],['eleven','Checkpoint 11: typed selection and joins'],['twelve','Checkpoint 12: stage typed transactions and owned snapshots'],['thirteen','Checkpoint 13: bounded POSIX owner and joined analytics'],['fourteen','Checkpoint 14: retain complete generations'],['fifteen','Checkpoint 15: stage complete journal and verify checkpoint']
+ ['seven','Checkpoint 7: replay complete transactions'],['eight','Checkpoint 8: assemble your application'],['nine','Checkpoint 9: filter copied columns'],['ten','Checkpoint 10: compose a column range and aggregates'],['eleven','Checkpoint 11: typed selection and joins'],['twelve','Checkpoint 12: stage typed transactions and owned snapshots'],['thirteen','Checkpoint 13: bounded POSIX owner and joined analytics'],['fourteen','Checkpoint 14: retain complete generations'],['fifteen','Checkpoint 15: stage complete journal and verify checkpoint'],['sixteen','Checkpoint 16: bounded local framed service']
 ];
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
@@ -26,7 +26,7 @@ const checkpoints=[
   const map=page.locator('.course-outline .learning-paths');await expect(map).toBeVisible();
   const mapArch=map.locator('[data-learning-path="architecture"]'),mapDb=map.locator('[data-learning-path="tinydb"]');await expect(mapArch.locator('summary').first()).toContainText('Computer architecture');
   assert.deepEqual(await mapArch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore']);
-  assert.equal(await map.locator('[data-learning-path="tinydb"] [data-path-destination]').count(),11);
+  assert.equal(await map.locator('[data-learning-path="tinydb"] [data-path-destination]').count(),17);
   await open();
   assert.deepEqual(await arch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore']);
   assert.deepEqual(await db.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/capstone',...checkpoints.map(([id])=>'#/capstone/tinydb-checkpoint-'+id)]);
@@ -118,6 +118,6 @@ const checkpoints=[
   await go('#/architecture/predictor');await expect(page.locator('[data-machine-model="predictor"]')).toBeVisible();
   await go('#/capstone/tinydb-checkpoint-nine');await expect(page.locator('#tinydb-checkpoint-nine')).toBeFocused();
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS named learning paths: 18 standalone architecture routes, 19 embedded model links, 15 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
+  console.log('PASS named learning paths: 18 standalone architecture routes, 19 embedded model links, 16 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
