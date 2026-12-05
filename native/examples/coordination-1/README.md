@@ -65,6 +65,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Repeat the publication example in your head with payload 9. Predict the result after ready becomes true under the lock. If changed signals while ready is still false, what must the worker do?
+
 Output:
 
 ```text
@@ -84,14 +86,15 @@ waiting is a small demonstration handshake, separate from the ready predicate th
 
 **Watch for:** Do not hold the mutex and busy-wait for a flag that another thread needs that mutex to change. Do not rely on a notification as a stored item. A nonzero pthread result terminates this small demonstration process; a production owner needs cleanup and cancellation policies.
 
-**Check:** What lets the consumer proceed after pthread_cond_wait returns?
+**Check:** A consumer wakes, reacquires gate, and sees ready is false. The producer has not published payload 9. What is correct?
 
-1. The protected ready predicate is true
-2. Any wakeup, even when ready remains false
+1. Double the current payload and publish 18
+2. Assume a signal means the predicate is true
+3. Wait again in the while loop; only consume after ready is true
 
 <details><summary>Answer</summary>
 
-The protected ready predicate is true. A condition wait reacquires the mutex; the loop must test the actual predicate again.
+Wait again in the while loop; only consume after ready is true. A wakeup is not publication. The worker rechecks the protected predicate while holding gate. Once payload 9 and ready are published and observed, the result is 18; no schedule is inferred.
 
 </details>
 

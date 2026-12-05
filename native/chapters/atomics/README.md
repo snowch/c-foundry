@@ -326,6 +326,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** For a one-shot payload changed to value 19 and twice 38, predict the ordinary values after the acquire observes true from the release. Which dependency protects the two reads before join?
+
 Output:
 
 ```text
@@ -336,14 +338,15 @@ The release publishes value=42 and twice=84; acquire observes true, then main re
 
 **Watch for:** A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee. A successful join before the reads is a separate valid protocol; it cannot order reads that already happened before join.
 
-**Check:** To publish payload safely, which load must read the true value written by ready’s release store?
+**Check:** The writer stores ordinary fields 19 and 38, then release-stores true to ready. The reader observes that true with acquire. Which statement is justified?
 
-1. The acquire load of ready
-2. Any unrelated relaxed counter load
+1. A relaxed load of another counter would establish the same publication
+2. The reader can read 19 and 38 through the release/acquire happens-before chain
+3. Every read of ready, even false, publishes the payload
 
 <details><summary>Answer</summary>
 
-The acquire load of ready. The acquire load of ready must observe the true written by the release store. Loads that still read false do not yet establish this payload-publication relationship.
+The reader can read 19 and 38 through the release/acquire happens-before chain. Only observing the true value from the release establishes the stated synchronizes-with chain before the ordinary payload reads. The object remains alive and the writer does not write again; join concludes its lifetime.
 
 </details>
 
@@ -425,6 +428,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Keep the volatile object local and let its loop count to 7. Keep the four joined workers and their original atomic increments. Predict both printed counts and which object actually requires synchronization.
+
 Output:
 
 ```text
@@ -435,14 +440,15 @@ The local loop contributes 3 to its own object. The independent relaxed atomic c
 
 **Watch for:** An observed correct result from a volatile shared counter does not establish a valid synchronization contract.
 
-**Check:** Can volatile replace a mutex or atomic operation for shared increments?
+**Check:** The local volatile loop runs seven times and four joined workers each perform 1000 relaxed atomic increments. Which outcome and interpretation is correct?
 
-1. Yes
-2. No
+1. Both totals are 7 because volatile orders every access
+2. The shared counter must be volatile to reach 4000
+3. Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility
 
 <details><summary>Answer</summary>
 
-No. It supplies neither the required atomic update nor the inter-thread ordering relationship.
+Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility. Only main accesses local; volatile does not make a shared increment indivisible or establish happens-before. The atomic counter accumulates four times 1000 and is read after joins. This is a valid comparison without a deliberately executed data race.
 
 </details>
 

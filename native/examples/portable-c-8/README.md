@@ -44,6 +44,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Before checking, start with output 7. Predict the accepted value for the digit span 0000000012, then whether 4294967296 and an empty span replace it. Which check matters after conversion?
+
 Output:
 
 ```text
@@ -56,14 +58,15 @@ The maximum accepted value is 4294967295. Reset the sentinel before testing 4294
 
 **Watch for:** Atoi cannot distinguish a valid zero from a conversion failure and does not provide a safe overflow policy. Checking errno without checking consumption and the destination range is also incomplete.
 
-**Check:** Why check value against UINT32_MAX after strtoumax succeeds?
+**Check:** Starting with output 12, the parser receives 4294967296 as ten digits. What is the result?
 
-1. The conversion type may have a wider range than the destination
-2. Successful conversion automatically validates every narrower type
+1. Accept and wrap to zero
+2. Reject and retain 12
+3. Accept because every digit is decimal
 
 <details><summary>Answer</summary>
 
-The conversion type may have a wider range than the destination. Conversion success establishes a uintmax_t value, not that it fits the database field.
+Reject and retain 12. A successful wide conversion can still exceed UINT32_MAX. The output is assigned only after every check succeeds, so it stays 12. Leading zeros alone are accepted; an empty span is not.
 
 </details>
 

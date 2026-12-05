@@ -710,6 +710,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Before checking, start with output 7. Predict the accepted value for the digit span 0000000012, then whether 4294967296 and an empty span replace it. Which check matters after conversion?
+
 Output:
 
 ```text
@@ -722,14 +724,15 @@ The maximum accepted value is 4294967295. Reset the sentinel before testing 4294
 
 **Watch for:** Atoi cannot distinguish a valid zero from a conversion failure and does not provide a safe overflow policy. Checking errno without checking consumption and the destination range is also incomplete.
 
-**Check:** Why check value against UINT32_MAX after strtoumax succeeds?
+**Check:** Starting with output 12, the parser receives 4294967296 as ten digits. What is the result?
 
-1. The conversion type may have a wider range than the destination
-2. Successful conversion automatically validates every narrower type
+1. Accept and wrap to zero
+2. Reject and retain 12
+3. Accept because every digit is decimal
 
 <details><summary>Answer</summary>
 
-The conversion type may have a wider range than the destination. Conversion success establishes a uintmax_t value, not that it fits the database field.
+Reject and retain 12. A successful wide conversion can still exceed UINT32_MAX. The output is assigned only after every check succeeds, so it stays 12. Leading zeros alone are accepted; an empty span is not.
 
 </details>
 
@@ -782,6 +785,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Suppose a record needs exactly four payload bytes. Predict the difference between clean EOF after all four bytes and clean EOF after only three. Which stream indicators separate read error from exhaustion?
+
 Output:
 
 ```text
@@ -792,14 +797,15 @@ The first fgets reads Ada. fgetpos saves the position immediately before Grace; 
 
 **Watch for:** Feof predicts nothing about the next read: it is set only after a read reaches EOF. Also, ISO C fseek uses long; very large database files may need a wider, platform-specific seek adapter.
 
-**Check:** What is the portable way to reuse a text-stream position?
+**Check:** The last declared record has four payload bytes, but fgets or fgetc reaches clean EOF after only three. What should a bounded loader do?
 
-1. Save and restore it with fgetpos/fsetpos
-2. Subtract arbitrary text-mode offsets and treat the result as byte length
+1. Accept because feof is true
+2. Retry unchanged bytes until EOF clears
+3. Reject the truncated record and preserve the previous valid data
 
 <details><summary>Answer</summary>
 
-Save and restore it with fgetpos/fsetpos. The position representation can carry implementation-specific stream state and need not be an arithmetic byte offset.
+Reject the truncated record and preserve the previous valid data. Clean EOF after a complete expected record can be normal. Here one declared byte is missing, so the record is incomplete even if ferror is false. Preserve the last valid table, and do not treat fpos_t as a byte count.
 
 </details>
 

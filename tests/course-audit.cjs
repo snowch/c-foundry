@@ -843,6 +843,8 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   assert.equal(new Map(g4a.items.map(r=>[keyOf(r),r])).size,g4a.items.length);
   const g4b=JSON.parse(fs.readFileSync('docs/course-audit/g4b-transfer-delta.json','utf8'));
   assert.equal(new Map(g4b.items.map(r=>[keyOf(r),r])).size,g4b.items.length);
+  const g4c=JSON.parse(fs.readFileSync('docs/course-audit/g4c-delayed-retrieval-delta.json','utf8'));
+  assert.equal(new Map(g4c.items.map(r=>[keyOf(r),r])).size,g4c.items.length);
   // The combined transfer package has disjoint chapter surfaces and one exact predecessor.
   assert.equal(g4a.baseline,g4b.baseline);
   assert.equal(new Set([...g4a.items,...g4b.items].map(keyOf)).size,g4a.items.length+g4b.items.length);
@@ -870,6 +872,16 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     // Reverse the new exact successor before replaying all accepted historical
     // chains. Reconcile the current ledger separately, never overwrite history.
     const chapter={...currentChapter,rows:new Map(currentChapter.rows)};
+    const delayed=g4c.items.filter(r=>r.chapter===chapterId);
+    for(const r of delayed){
+      const id=chapter.key(r.route,r.source,r.field);
+      assert.notDeepEqual(r.original,r.replacement);
+      assert.deepEqual(chapter.rows.get(id)?.sentences||[],r.replacement,'G4C current field');
+      if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(id);
+    }
+    if(mode==='--g4c-delayed-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4c.baseline),currentChapter,delayed,chapterId);
+    const g4Current={...chapter,rows:new Map(chapter.rows)};
     const transfer=g4a.items.filter(r=>r.chapter===chapterId);
     const treeGraph=g4b.items.filter(r=>r.chapter===chapterId);
     for(const r of [...transfer,...treeGraph]){
@@ -879,9 +891,9 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
       if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
       else chapter.rows.delete(id);
     }
-    if(mode==='--g4a-baseline'&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),currentChapter,transfer,chapterId);
-    if(mode==='--g4b-baseline'&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),currentChapter,treeGraph,chapterId);
-    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),currentChapter,[...transfer,...treeGraph],chapterId);
+    if(mode==='--g4a-baseline'&&transfer.length)verifyDelta(collect(chapterId,g4a.baseline),g4Current,transfer,chapterId);
+    if(mode==='--g4b-baseline'&&treeGraph.length)verifyDelta(collect(chapterId,g4b.baseline),g4Current,treeGraph,chapterId);
+    if(mode==='--g4-transfer-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,g4a.baseline),g4Current,[...transfer,...treeGraph],chapterId);
     const p2bCurrent={...chapter,rows:new Map(chapter.rows)};
     // P2B follows P2A on the provisional full #148 F5 chain. Reverse
     // P2B first, retaining the precise prior P2A surface for its delta.
