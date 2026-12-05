@@ -1,4 +1,4 @@
-# Chapter 47: SIMD lanes and arithmetic
+# Chapter 48: SIMD lanes and arithmetic
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Begin with the observable C result before discussing packed machine instructions
 - Explain modulo arithmetic without relying on signed overflow.
 - Check empty, short, exact-width and leftover batches.
 
-## 47.1 Independent lanes and unsigned wrap
+## 48.1 Independent lanes and unsigned wrap
 
 A SIMD instruction can apply one operation to several independent data elements. Start with a portable C loop and the five-element case.
 
@@ -101,7 +101,7 @@ make example EXAMPLE=simd-lanes-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 47.2 Batch widths and leftover elements
+## 48.2 Batch widths and leftover elements
 
 Changing a modeled lane width changes the partition, not the elementwise arithmetic.
 

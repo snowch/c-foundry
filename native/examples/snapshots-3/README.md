@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 63.3 Visibility rules and reclaiming old versions
+## 64.3 Visibility rules and reclaiming old versions
 
 Old versions can be reclaimed only when no active snapshot may still need them. Version retention is a concurrency and lifetime problem.
 
