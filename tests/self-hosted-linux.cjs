@@ -8,7 +8,7 @@ const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const {verifyGuestOsPhases}=require('./guest-os-phases.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyCheckpoint16,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -395,6 +395,14 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    console.log('PASS guest transaction and POSIX owner '+(learnerOnly?'learner':'reference/learner')+' journeys and byte-exact source downloads');
    await verifyJournalOwner(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
    console.log('PASS guest retained versions, journal and same POSIX owner '+(learnerOnly?'learner':'reference/learner')+' journeys and exact source downloads');
+   await verifyCheckpoint16(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
+   const serviceDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/service.c');
+   const serviceFile=await serviceDownload;
+   assert.equal(serviceFile.suggestedFilename(),'service.c');
+   assert.equal(await fs.readFile(await serviceFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/service.c','utf8'))+'\n/* service verification edit */\n');
+   console.log('PASS guest actual bounded local service '+(learnerOnly?'learner':'reference/learner')+', wire bytes, restart and exact module download');
+
 
 
 
