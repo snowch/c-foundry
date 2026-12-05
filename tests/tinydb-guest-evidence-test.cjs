@@ -99,6 +99,7 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   const report=JSON.parse(await fs.readFile(file,'utf8'));
   assert.equal(commands.length,18);assert.equal(index,18);
   assert.deepEqual(report.stages.map(s=>[s.project,s.compiler,s.phase,s.exitCode]),expected.map(w=>[w.project,w.cc,'reference',0]));
+  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(14).fill(240000)],'Preserve each historical checkpoint reference wait cap');
   for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9]){
    await assert.rejects(checkpoint(async()=>{throw Error('must not send');},fake,{stages:[]},file,'typo'),/Unknown TinyDB role/);
   }

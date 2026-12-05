@@ -206,7 +206,7 @@ async function verifyTinydbReferences(send,frame,file='test-results/tinydb-refer
  const report={stages:[],lastCompleted:null};
  for(const [project] of earlyReferenceOracles)for(const cc of ['gcc','clang']){
   await runTinydbStage(send,frame,report,'reference_'+project+'_'+cc,`make project PROJECT=${project} REFERENCE=1 CC=${cc}`,
-   240000,{project,phase:'reference',compiler:cc},file,lines=>assertEarlyReference(project,lines));
+   ['tinydb','tinydb-query'].includes(project)?180000:240000,{project,phase:'reference',compiler:cc},file,lines=>assertEarlyReference(project,lines));
  }
  await verifyCheckpoint7(send,frame,report,file,'reference');
  await verifyCheckpoint8(send,frame,report,file,'reference');
