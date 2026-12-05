@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1589115,
-  "sha256": "60630e5ce3fdc744d3ebf8c564b70cefa1c8515bff9cbb6613bf3001155f0ff1",
+  "bytes": 1589439,
+  "sha256": "8723425c5af9cd264f7bbeb92aaa06d7bc1582637d1e651808821d6521fc4eaa",
   "files": [
     {
       "path": "LICENSE",
@@ -1046,8 +1046,8 @@
     },
     {
       "path": "native/chapters/files-bytes/README.md",
-      "bytes": 37835,
-      "sha256": "18aa8f3e8179977d05b07c74edd9713a4001e886ae05bfa426031498009e7985"
+      "bytes": 38114,
+      "sha256": "7a836b36a57eb8e58bdea4092e46e4d055133197c09ffe066477dc0db5fd82e7"
     },
     {
       "path": "native/chapters/first-program/README.md",
@@ -1296,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 22099,
-      "sha256": "6c0b93de2dc4fdd6ce3dd8c3271adcd81e95fa2d3ecdfc4c6cd4e4141d9b1bd2"
+      "bytes": 22385,
+      "sha256": "8294d163a86724b417b2814fc91c8ff0138c1a92d88635d15ef1581b6f5e6c3a"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -2316,8 +2316,8 @@
     },
     {
       "path": "native/examples/files-bytes-5/README.md",
-      "bytes": 4857,
-      "sha256": "36704bf184cac28e5c7ae545cb667b15cc4d8ca291f138e02754da59bdfadf94"
+      "bytes": 5136,
+      "sha256": "e45a8ff6f0e64f14caffc470be53cd3dae82af87dc4e6a422938415be3f801b8"
     },
     {
       "path": "native/examples/files-bytes-5/main.c",
