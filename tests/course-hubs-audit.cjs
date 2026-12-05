@@ -140,6 +140,7 @@ if(process.argv.includes('--write')){
   ['dist/course-presentation.js','Online · new tab','Unreviewed link destination'],
   ['dist/course-presentation.js','Use Browser Linux to observe real POSIX processes','Unreviewed Part 8 scope'],
   ['dist/course-presentation.js','Pointers, allocation, structs and files.','Unreviewed compact summary'],
+  ['dist/course-presentation.js','Related computer architecture explorations','Unreviewed architecture label'],
   ['dist/lab-hub.js','reading marks, not mastery','Unreviewed progress context'],
   ['dist/lab-hub.js','lessons marked complete in this part','Unreviewed dynamic count'],
   ['dist/lab-hub.js','label: "Review"','label: "Unreviewed review label"'],

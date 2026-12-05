@@ -322,7 +322,7 @@
     else if(parts[0]==='linux'){showView('linux');try{if(!window.browserLinux.show(parts[1]||'',parts[2]?decodeURIComponent(parts[2]):'',parts[3]==='practice'))notFound();}catch(_){notFound();}}
     else if(parts[0]==='tools'&&parts[1]==='threadsanitizer'){$('preview-content').innerHTML=window.browserLinux.tsanPage();showView('preview');}
     else if(parts[0]==='big-o'){window.lessonVisuals.updateComplexity();showView('complexity');}
-    else if(parts[0]==='architecture'&&window.cMachine){const html=cMachine.render(parts[1]);if(html&&parts.length<=2){$('preview-content').innerHTML=html;showView('preview');}else notFound();}
+    else if(parts[0]==='architecture'&&window.cMachine){const html=cMachine.render(parts[1],parts[2]);if(html&&parts.length<=3){$('preview-content').innerHTML=html;showView('preview');}else notFound();}
     else if(parts[0]==='chapter'){
       const chapter=COURSE.chapters.find(c=>c.id===parts[1]),topic=chapter?.topics.find(t=>t.id===parts[2]);
       if(chapter&&parts[2]==='practice'&&authoredLessons.practices(chapter).some(p=>p.project)){

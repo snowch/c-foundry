@@ -1,6 +1,6 @@
 const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
- const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
+ const {server,url}=await start({root:process.env.SITE_ROOT||'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
   const context=await browser.newContext({viewport:{width:820,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
@@ -64,6 +64,27 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(page.locator('#editor')).toBeFocused();
   await page.locator('#editor').fill(draft);
   const button=page.locator('#course-menu-button'),panel=page.locator('#course-contents'),part2=panel.locator('[data-outline-part="2"]'),part2Summary=part2.locator(':scope > summary'),progress=page.locator('#course-row-progress');
+  // Owner's wide-screen case: Part 10 reading stays open while browsing
+  // Part 1. Progress follows browsing, while resume/open page stays Part 10.
+  const ownerContext=await browser.newContext({viewport:{width:1440,height:900},hasTouch:true}),owner=await ownerContext.newPage();
+  await owner.goto(url+'#/chapter/perf-method/1');
+  const ownerPanel=owner.locator('#course-contents'),ownerProgress=ownerPanel.locator('#course-row-progress');
+  await owner.locator('#course-menu-button').click();
+  await expect(ownerProgress).toHaveText('Part 10 progress: 0 / 13 lessons marked complete');
+  const resumeHref=await ownerPanel.locator('.contents-resume').getAttribute('href');
+  await ownerPanel.locator('[data-outline-part="1"] > summary').click();
+  await expect(ownerPanel.locator('[data-outline-part="1"] .contents-kicker').first()).toHaveText('Browsing Part 1 of 11');
+  await expect(ownerProgress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
+  await expect(ownerPanel.locator('[data-outline-part="10"] .outline-part-location')).toHaveText('Your open lesson');
+  await expect(ownerPanel.locator('[data-outline-part="10"] .outline-part-location')).toBeVisible();
+  await expect(ownerPanel.locator('.contents-resume')).toHaveAttribute('href',resumeHref);
+  await expect(owner).toHaveURL(/#\/chapter\/perf-method\/1$/);
+  await ownerPanel.getByRole('link',{name:'Open full course contents'}).click();
+  await expect(owner).toHaveURL(/#\/course\/contents\/1$/);
+  await expect(ownerProgress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
+  await expect(ownerPanel.locator('.outline-part-location:visible')).toHaveCount(0);
+  await expect(ownerPanel.locator('.contents-resume')).toHaveAttribute('href',resumeHref);
+  await ownerContext.close();
   await expect(progress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
   await expect(progress).toHaveAttribute('role','status');
   const c=await page.evaluate(()=>{const cs=COURSE.chapters.filter(c=>c.part===1);const c=cs.find((c,i)=>i>0&&authoredLessons.practices(c).length);return {id:c.id,topic:c.topics[0].id,practice:authoredLessons.practices(c)[0]};});
@@ -114,7 +135,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await other.goto(url+href);await other.locator('[data-lesson-complete]').check();
   await expect(reading).toHaveAttribute('data-completed','true');await expect(reading).toHaveAccessibleName(/marked complete/);
   await expect(chapter).toHaveAttribute('open','');await expect(workspaces).toHaveAttribute('open','');await expect(reading).toBeFocused();
-  await expect(progress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
+  await expect(progress).toHaveText('Part 2 progress: 1 / 27 lessons marked complete');
   await expect(chapter.locator('summary small')).toContainText('1 of ');await expect(part2.locator('.outline-part-title small')).toHaveText('1 / 27 lessons marked complete');
   await practice.focus();await other.goto(url+c.practice.href);
   const mark=other.locator(c.practice.project?'[data-project-complete]':'#practice-complete');await mark.check();

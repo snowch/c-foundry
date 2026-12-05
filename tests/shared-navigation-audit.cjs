@@ -87,6 +87,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
   add('live mark update',label+'/open chapter',[...d.querySelectorAll(modern?'.outline-part[open] .outline-chapter[open]':'.outline-chapter[open]')].map(x=>x.querySelector('.outline-chapter-overview').hash).join(',')||'none','state');
   add('live mark update',label+'/workspaces',q('.outline-workspaces').open,'state');
   add('live mark update',label+'/focus',focusValue(),'state');
+  if(!baseline)add('live mark update',label+'/browsed progress',q('#course-row-progress').textContent,'count');
  }
  openTarget();state('before reading');w.lessonCompletion.mark(id,true);state('after reading');
  openTarget();const pr=w.authoredLessons.practices(c)[0];assert.ok(pr);w.practiceCompletion.mark(pr.id,true);state('after practice');
@@ -99,7 +100,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  const live=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),lw=live.window,ld=lw.document;
  lw.matchMedia=()=>({matches:false,addEventListener(){}});lw.scrollTo=()=>{};lw.confirm=()=>true;lw.Worker=class{postMessage(){}terminate(){}};
  for(const name of [...sources.slice(0,-2).filter(name=>!(baseline&&(name==="part10"||name==="part11"))),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
- const generic=['#/course','#/setup','#/workspace','#/linux','#/linux/first-program/'+encodeURIComponent('man 3 printf'),'#/capstone','#/tools/threadsanitizer','#/big-o','#/manual','#/manual/3','#/manual/missing','#/reference/missing','#/architecture',...Object.keys(lw.cMachine.slices).map(id=>'#/architecture/'+id),...(!baseline?['#/architecture/multicore']:[]),'#/not-a-route'];
+ const generic=['#/course','#/setup','#/workspace','#/linux','#/linux/first-program/'+encodeURIComponent('man 3 printf'),'#/capstone','#/tools/threadsanitizer','#/big-o','#/manual','#/manual/3','#/manual/missing','#/reference/missing','#/architecture',...Object.keys(lw.cMachine.slices).map(id=>'#/architecture/'+id),...(!baseline?['#/architecture/multicore',...Object.keys(lw.cMulticore.specs).map(id=>'#/architecture/multicore/'+id)]:[]),'#/not-a-route'];
  if(!baseline)generic.push(...[...ld.querySelectorAll('#capstone-view .capstone-checkpoint h2[id]')].map(h=>'#/capstone/'+h.id));
  if(!short)generic.push(...Object.keys(lw.C_MANUAL_PAGES).map(id=>'#/manual/'+id),...Object.keys(lw.lessonReferences.catalog).map(id=>'#/reference/'+id));
  for(const hash of generic){
@@ -113,6 +114,18 @@ function inventory({baseline=false,mutation=null,short=false}={}){
    for(const group of paths.querySelectorAll('[data-path-group]'))add(scope,'group '+group.dataset.pathGroup+' open',group.open,'state');
    const active=paths.querySelector('[aria-current="page"]');assert.ok(active,hash);walk(scope,active,'current named destination');
   }
+ }
+ if(!baseline){
+  // Owner's actual open-page versus browsed-part context, including opening
+  // the dedicated catalogue without changing the remembered lesson.
+  const scope='browse another part';
+  lw.history.replaceState(null,'','#/chapter/perf-method/1');lw.dispatchEvent(new lw.Event('hashchange'));
+  ld.querySelector('#course-menu-button').click();
+  const parts=ld.querySelectorAll('.outline-part'),part1=parts[0],part10=parts[9];
+  const resume=ld.querySelector('.contents-resume');
+  const state=label=>{add(scope,label+'/progress',ld.querySelector('#course-row-progress').textContent);add(scope,label+'/resume',resume.getAttribute('href'),'attribute');add(scope,label+'/open page label',part10.querySelector('.outline-part-location').hidden?'none':part10.querySelector('.outline-part-location').textContent);};
+  state('open part 10');part10.open=false;part1.querySelector('summary').click();state('browsing part 1');
+  lw.history.replaceState(null,'','#/course/contents/1');lw.dispatchEvent(new lw.Event('hashchange'));state('dedicated part 1');
  }
  // The inactive legacy drawer is still rendered by the base app. Record its actual static navigation and per-chapter active rows.
  walk('fallback',ld.querySelector('#course-drawer'),'rendered drawer');
@@ -135,7 +148,7 @@ const current=inventory();
 if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks and disclosure/focus state; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 const before=inventory({short:true});
-for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));']]){
+for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','Your open lesson','Unreviewed location'],['dist/course-presentation.js','Related computer architecture explorations','Unreviewed architecture label'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));']]){
  const after=inventory({short:true,mutation});assert.ok(JSON.stringify(before)!==JSON.stringify(after),mutation[1]);
  for(const [k,row] of Object.entries(before))if(JSON.stringify(row)!==JSON.stringify(after[k]))assert.notDeepEqual(current[k],after[k],k);
 }

@@ -50,3 +50,5 @@ is not measured by this pilot. Follow-up coverage: deeper cache hierarchies and 
 demand paging and deeper page-table/TLB behavior, deeper pipeline stages, branch speculation and additional out-of-order constraints, OS process/syscall/I/O,
 deeper coherence protocols, NUMA, deeper SIMD and measured native performance linked to C and
 TinyDB lessons. Do not count this pilot as completion of those topics.
+
+Chapter contents links identify each related C reading before opening a separate architecture exploration. Standalone models name that related reading and offer a stable return to its chapter contents; the machine path menu is expandable. The multicore collection stays available at `#/architecture/multicore`; its individual contexts, placement and buffers routes use the same existing model, evidence and saved transfer check.

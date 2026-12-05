@@ -36,7 +36,7 @@
   };
   const slices={
     pointer:{
-      title:'Pointer: address, load, add, store',anchor:'pointers/1',
+      title:'Pointer: address, load, add, store',anchor:'pointers/1',purpose:'See how reading and writing through a pointer changes a memory location.',
       prereq:'Know a live int object, its address, dereference and assignment. Review Chapter 6, lesson 1 before stepping.',
       sourceIntro:'The complete function increments a live writable int, with a representable result, and returns the new value. The driver supplies the object and checks the stored and returned values.',
       inputs:[['10','10 (worked example)'],['-2','−2 (transfer example)']],
@@ -45,7 +45,7 @@
       application:'When a TinyDB row pointer reaches a score field, loading, computing and storing are distinct architectural actions. A pointer is an address, not a copied row.'
     },
     branch:{
-      title:'Branch: compare, next instruction, return',anchor:'control-flow/1',
+      title:'Branch: compare, next instruction, return',anchor:'control-flow/1',purpose:'See how a comparison chooses the next instruction.',
       prereq:'Know if/else and an integer comparison. Review Chapter 3, lesson 1 before stepping.',
       sourceIntro:'The complete function returns 7 only when x equals 3, otherwise 11. The actual recorded listing uses GCC flags that preserve a conditional branch; another legal build may use different instructions.',
       inputs:[['3','3 (branch taken)'],['4','4 (not taken)'],['0','0 (transfer example)']],
@@ -54,7 +54,7 @@
       application:'A database predicate may change the control path for a row. A C comparison does not guarantee a physical branch; the compiler can implement the same result differently.'
     },
     stride:{
-      title:'Array: element index, byte stride, load',anchor:'pointers/3',
+      title:'Array: element index, byte stride, load',anchor:'pointers/3',purpose:'See how an array index becomes a byte address.',
       prereq:'Know array indexing, pointer arithmetic, and live in-bounds objects. Review Chapter 6, lesson 3 before stepping.',
       sourceIntro:'The complete function reads one initialized int from a live array. Its caller must supply an in-bounds index. The actual driver uses const int values[] = {11, 22, 33, 44}. No one-past pointer is dereferenced.',
       inputs:[['0','0 (first element)'],['2','2 (worked element)'],['3','3 (transfer example)']],
@@ -63,7 +63,7 @@
       application:'A row or index scan visits contiguous elements by their stride. The compiler can combine scaling and a load in one instruction; this does not measure cache hits or memory latency.'
     },
     width:{
-      title:'Integer width: the same byte, signed or unsigned',anchor:'values/5',
+      title:'Integer width: the same byte, signed or unsigned',anchor:'values/5',purpose:'See how the same stored bits can represent different integer values.',
       prereq:'Know integer ranges and safe conversions. Review Chapter 2, lessons 4 and 5; the model requires no assembly knowledge.',
       sourceIntro:'The two complete C functions receive already-valid int8_t or uint8_t values and return int. The native driver constructs separate in-range values and uses memcpy to check their byte representations. It does not convert 255 to int8_t.',
       inputs:[['s00','00 · signed'],['u00','00 · unsigned'],['s7f','7f · signed'],['u7f','7f · unsigned'],['s80','80 · signed'],['u80','80 · unsigned'],['sff','ff · signed (transfer)'],['uff','ff · unsigned (transfer)']],
@@ -73,7 +73,7 @@
       application:'A database file byte or encoded field has a specified signedness and width. Decode that representation according to its format; a raw byte alone does not tell you its intended numeric meaning.'
     },
     build:{
-      title:'Separate compilation: from C files to a running program',anchor:'larger-programs/1',
+      title:'Separate compilation: from C files to a running program',anchor:'larger-programs/1',purpose:'See how separate C source files become one running program.',
       prereq:'Know printf, a function declaration and a definition in separate C files. Start with Chapter 1, lesson 1, then review Chapter 10, lesson 1.',
       sourceIntro:'The header declares row_count. The separate build-rows.c defines it. The complete main calls it and prints BASE plus 3. The default BASE is 4; the edited scenario compiles main with -DBASE=9. These are bounded, valid int additions.',
       inputs:[['starter','Default BASE = 4'],['edited','Edited BASE = 9'],['missing','Omit the provider object at link']],
@@ -83,7 +83,7 @@
       application:'TinyDB can compile query, row and storage components separately. A header connects their C contracts; the linker connects object references. This model describes the native ELF path, not the browser’s WebAssembly loader or a physical CPU trace.'
     },
     call:{
-      title:'Function calls: argument, return address and result',anchor:'functions/2',
+      title:'Function calls: argument, return address and result',anchor:'functions/2',purpose:'See how a function receives an argument and returns a result.',
       prereq:'Know C parameters, return values and separate function declarations. Review the C function lesson and the separate compilation slice first.',
       sourceIntro:'double_next calls plus_one in a separate C translation unit, then doubles its result. Use only the three small inputs shown: both additions and multiplication stay within int range.',
       sourceFacts:'The recorded System V AMD64 ABI passes the int argument in EDI and returns int in EAX. RSP is the stack pointer. On entry to double_next, RSP is 8 modulo 16; subtracting eight aligns it before the nested call. call pushes an 8-byte return address and transfers control. ret reads the live return address and advances RSP by eight. Assembly lists plus_one@PLT; actual linked disassembly shows a direct call to plus_one in this executable. The -O2 functions do not use an RBP frame; the -O0 listing does. C does not require registers or stack frames, and other targets, inlining or optimization may differ.',
@@ -93,7 +93,7 @@
       application:'TinyDB passes values and pointers between query, row and storage functions. The ABI is a compiler/target convention, not a fixed location for every C variable. This is not a trace of arbitrary edits.'
     },
     loop:{
-      title:'Loop control: comparison, backedge and accumulated result',anchor:'control-flow/3',
+      title:'Loop control: comparison, backedge and accumulated result',anchor:'control-flow/3',purpose:'Follow repeated instructions as they update a running result.',
       prereq:'Know a C for loop, its condition, increment and accumulator. Review the C loop and earlier branch slice first.',
       sourceIntro:'This full C function sums indexes from zero up to, but not including, count. The four small nonnegative counts shown are valid; every sum and increment is representable as int.',
       sourceFacts:'The actual GCC x86-64 -O1 listing passes count in EDI, uses EAX as an index and EDX as the accumulator, then copies the final sum to EAX. testl sets flags; jle checks signed less-or-equal. For these nonnegative inputs, SF and OF are zero after testl, so zero alone takes that guard. cmpl compares count with the incremented index; jne takes the backedge when ZF is zero. The model tracks ZF, not every flag or register. movl preserves flags, and addl updates them. Labels mark locations, not instructions.',
@@ -103,7 +103,7 @@
       application:'TinyDB can scan rows with an index and accumulate a count or sum. Each next sum depends on the previous sum; the next index and comparison depend on the increment. A processor can predict a branch before its actual outcome is known, but this model uses the actual comparison outcome; it neither models prediction accuracy nor measures cycles, cache or throughput. Other compilers and optimization levels may transform the loop.'
     },
     layout:{
-      title:'Struct layout: member offsets, alignment and record stride',anchor:'structured-data/3',
+      title:'Struct layout: member offsets, alignment and record stride',anchor:'structured-data/3',purpose:'See how C struct members occupy byte offsets in memory.',
       prereq:'Know member access, sizeof, alignment and array indexing. Review the earlier pointer stride and byte width lessons before stepping.',
       sourceIntro:'The complete C header declares tag, value and active in that order. The driver initializes every named member of three rows; the two functions read an in-bounds row member. No padding is read or assigned a numeric field value.',
       sourceFacts:'On the recorded GCC x86-64 target, the actual sizeof(struct row) is 12, _Alignof(struct row) is 4, _Alignof(int) is 4, and offsetof gives tag 0, value 4, active 8. The value occupies four bytes; each unsigned char occupies one. Bytes 1–3 and 9–11 are padding, not members. The twelve-byte array stride includes tail padding. ISO C preserves member order and permits padding; it does not require these sizes or offsets. RDI holds the base, RSI the index; leaq computes three times index into RAX, then scaled addressing multiplies by four and adds member offset. The load writes EAX, which is the low 32 bits of RAX; on this target writing EAX zeroes upper RAX bits. The selected values are all nonnegative. The diagram shows member ranges and C values, never a raw byte dump.',
@@ -113,7 +113,7 @@
       application:'TinyDB can use structs for in-memory records, but disk formats should encode fields explicitly. Do not treat raw struct bytes as a portable disk representation: padding, widths, alignment and byte order can differ. A layout affects locality, but this slice does not measure cache misses or hardware timing.'
     },
     locality:{
-      title:'Cache lines: traversal order and spatial locality',anchor:'execution/1',
+      title:'Cache lines: traversal order and spatial locality',anchor:'execution/1',purpose:'See why traversal order can change which cache lines are reused.',
       prereq:'Know nested loops, array bounds, element stride and a table scan. Review array indexing and struct layout before stepping; the two-dimensional array is explained below.',
       sourceIntro:'This separate C traversal example is not a trace of the lesson’s table scan. The initialized C array has three consecutive rows, each containing four int elements. a[r][c] selects column c within row r. The two complete functions visit every initialized element exactly once, in different source orders; each element is in 0–1000, so all sums fit even a 16-bit int. The driver checks both results. Changing FIRST from 1 to 20 changes the sum from 78 to 97 without changing the set of visited elements.',
       sourceFacts:'The recorded GCC x86-64 target reports four bytes per int, sixteen bytes per row and forty-eight bytes for the array. In both recorded -O0 functions, salq $4, %rax multiplies the in-bounds row index by 16; addq %rax, %rdx forms the row address after loading the base, and movl (%rdx,%rax,4), %eax loads the selected four-byte int after loading the column index. The inner loop changes columns in sum_rows and rows in sum_columns. The actual -O2 listing uses packed loads and additions in XMM registers: optimization can change the load order and number of instructions. The model follows the source-level element accesses, not either instruction listing.',
@@ -123,7 +123,7 @@
       application:'Spatial locality means using nearby addresses; touching one element can bring nearby bytes into a cache line. Reuse also depends on the working set (the lines used during an interval), capacity and mapping. In this tiny two-slot model, row-by-row uses each fetched line before moving on; column-by-column revisits line 0 after line 2 has replaced it in slot 0. Both C loops compute the same result, and both have the same three-line working set. A TinyDB scan of contiguous rows or a separate contiguous column can change which bytes are useful per line. Actual struct sizes, alignment, compiler transformations, cache hierarchy and other accesses matter. No model miss count is a measurement or guaranteed speedup.'
     },
     pipeline:{
-      title:'Instruction dependencies: latency and throughput',anchor:'execution/5',
+      title:'Instruction dependencies: latency and throughput',anchor:'execution/5',purpose:'See why independent operations can overlap while dependent operations wait.',
       prereq:'Know array bounds, unsigned arithmetic, and the loop accumulator. Review the loop model and table scan before stepping.',
       sourceIntro:'The two complete C functions sum the same initialized uint32_t values modulo 2^32. The first has one accumulator; the second maintains even and odd positions separately, handles a final odd element, then combines them. For n = 0 neither dereferences the pointer. The wider unsigned intermediate and conversion keep arithmetic defined even when the result wraps. The driver checks empty, one-element, even, odd and wrap cases. Changing FIRST from 1 to 20 changes the five-element result from 15 to 34.',
       sourceFacts:'In the recorded GCC x86-64 -O2 listing, sum_one repeats addl (%rdi), %eax: each addition reads and writes EAX. sum_two uses addl (%rdx), %eax and addl 4(%rdx), %ecx, plus a tail and final addl %ecx, %eax. The two accumulators have distinct result dependencies until the final addition. The compiler chooses pointer increments, branch and addressing operations; the -O0 listing uses other instructions and stack locations. A real memory-operand add also needs its loaded value. The following hypothetical schedule is not either listing or a real CPU trace.',
@@ -133,7 +133,7 @@
       application:'Latency is the time from an operation’s issue until its result becomes usable; throughput is how frequently independent operations can start or finish. Splitting a reduction can expose independent work, but extra operations, loads, branches, compiler transformations and actual hardware determine real performance. A TinyDB scan or aggregation may use multiple partial sums; modulo integer arithmetic is associative, whereas floating-point rounding and overflow rules require separate reasoning. No modeled cycle count predicts native timing.'
     },
     virtual:{
-      title:'Virtual addresses: pages, mappings and permissions',anchor:'allocation/1',
+      title:'Virtual addresses: pages, mappings and permissions',anchor:'allocation/1',purpose:'See how a pointer uses a virtual address mapped to a page.',
       prereq:'Review Chapter 6 lesson 1 (pointer targets), Chapter 6 lesson 3 (element stride and bounds), and run the original malloc example in Chapter 7 lesson 1. These are sufficient prerequisites. The cache-line model is optional.',
       sourceIntro:'The complete C example copies four initialized local array elements into checked allocated storage, changes the allocated last element and sums both arrays. The pointer object has automatic storage duration; the allocation lasts until free. Predict both sums before testing the original and an edited FIRST value.',
       sourceFacts:'A typical operating system gives each process a virtual address space. An address names a byte in that space. A page is a range of virtual addresses; a page table describes mappings to physical frames and access permissions. A cache line is a unit of cache storage, and a TinyDB page is a database-format unit. They have different purposes. malloc manages allocations within the process; it need not request a new OS mapping for each object. The C example neither prints addresses nor observes page tables, physical placement, residency or timing.',
@@ -143,7 +143,7 @@
       application:'A TinyDB buffer contains C objects or bytes with a lifetime controlled by the application. Its logical database page number is distinct from a virtual page number and a physical frame. A modeled translation fault may lead the OS to establish a mapping, reject an access or terminate a process depending on the cause. This introductory single-level table omits real multi-level walks, translation caches (TLBs), demand paging and timing.'
     },
     simd:{
-      title:'SIMD: compare four scores and select rows',anchor:'execution/2',
+      title:'SIMD: compare four scores and select rows',anchor:'execution/2',purpose:'See how a processor can compare several array values together.',
       prereq:'Run the original score filter. Review Chapter 2 integer widths, Chapter 6 array bounds, and the scan/locality model.',
       sourceIntro:'The separate C example uses a column of initialized uint32_t scores and a logical count. Each index refers to the corresponding row; these are not row IDs. The returned indices are in storage order. Capacity beyond count is never read. The output array has room for count indices and does not overlap the input.',
       sourceFacts:'On the recorded x86-64 target, SSE2 has four 32-bit integer lanes in a 128-bit vector. memcpy loads valid bytes without assuming vector alignment or casting an unrelated pointer. XOR with the sign bit maps unsigned ordering to signed ordering. pcmpgtd compares biased threshold > biased score; movmskps extracts sign bits from the four comparison results; NOT and & 15 keep the four greater-or-equal bits. Equal scores match. In filter_lanes, n - i >= 4 guards the batch, out[matches++] = i + lane appends a selected index, and the final i < n loop handles the tail. Other targets and FORCE_SCALAR use the complete ordinary C loop.',
@@ -153,7 +153,7 @@
       application:'A contiguous score column avoids loading other Row fields just to test a score; the indices can then fetch names or other columns. A row-oriented table cannot assume its score fields are contiguous; gather or materialize a column first. The vector comparison does not sort or change the logical number of examined rows. Mask handling, memory traffic, compiler transformations and target hardware determine performance; neither this model nor guest/Wasm execution measures speed.'
     },
     coherence:{
-      title:'Atomics: cache-line ownership and false sharing',anchor:'atomics/1',
+      title:'Atomics: cache-line ownership and false sharing',anchor:'atomics/1',purpose:'See how two C counters can share a cache line despite being separate objects.',
       prereq:'Run the original counter example. Review the scan/locality cache-line model and Chapter 35 thread joins.',
       sourceIntro:'A cache line is a block of adjacent bytes held as a unit in a cache. Coherence is the mechanism that keeps cached copies of a given memory location consistent with the architecture’s rules. Two threads increment distinct initialized atomic counters and join before main reads either total.',
       sourceFacts:'C guarantees an atomic modification order for each atomic object, not a particular instruction or cache protocol. The recorded x86-64 compiler uses lock xaddl for increment, ordinary movl stores for release publication, and a movl load followed by a conditional payload read for acquire. These choices use the target ordering rules; other targets may need different instructions or library calls. Atomic types need not be lock-free.',
@@ -163,7 +163,7 @@
       application:'False sharing means distinct objects share a cache line and writes can cause coherence traffic; it is not a C data race. True sharing involves accessing the same object across cores. Per-worker counters in a database may be candidates for layout experiments, but this model does not measure speed, identify physical layout, or prove an optimal alignment.'
     },
     predictor:{
-      title:'Branch prediction: one-bit and two-bit state',anchor:'control-flow/4',
+      title:'Branch prediction: one-bit and two-bit state',anchor:'control-flow/4',purpose:'Explore why a CPU may predict branch direction to keep instructions moving.',
       prereq:'Run the Chapter 3 condition and loop examples; follow the recorded branch and loop instruction models first.',
       sourceIntro:'The complete predicate and scan print the source-level outcomes for eight initialized scores, using score >= threshold. T means true and N means false; the count is the number of true results.',
       sourceFacts:'The recorded GCC x86-64 -O0 predicate uses jl to skip the true path when the comparison is false. At -O2 it uses setge and no conditional branch in the predicate itself. The driver still has other control flow. The model below assumes one hypothetical branch taken on T; it is not a trace of these instructions or the actual processor predictor.',
@@ -173,7 +173,7 @@
       application:'A database scan may make repeated predicate decisions. Prediction can guide fetching or candidate speculative work before the actual outcome is known. Architectural results must follow the real program path; wrong-path speculative work cannot commit a wrong architectural result. These two teaching models do not measure a physical predictor, speculation, cycles or speed.'
     },
     'cache-geometry':{
-      title:'Cache geometry: sets, ways and miss types',anchor:'structured-data/3',
+      title:'Cache geometry: sets, ways and miss types',anchor:'structured-data/3',purpose:'See why memory addresses can compete for space in a cache.',
       prereq:'Run the Chapter 8 layout example and follow the recorded struct layout model first. Review array element stride.',
       sourceIntro:'The complete C example sums the same initialized 6 by 4 matrix in row and column order. Both scans visit 24 source elements and return 300. Editing LAST to 40 makes both sums 316.',
       sourceFacts:'The recorded GCC x86-64 target reports a four-byte int, a sixteen-byte row and a ninety-six-byte matrix. Those sizes are observations, not C guarantees. Compare actual -O0 and -O2 listings: the compiler may combine, reorder or eliminate source operations while preserving required C behavior. Source visits are not machine load counts.',
@@ -183,7 +183,7 @@
       application:'The matrix example uses ordinary C arrays, not physical cache addresses. Record stride and access order are useful when designing database scans, but neither this model nor emulated guest execution measures actual hardware hits, replacement policies, timing or performance.'
     },
     tlb:{
-      title:'Two-level translation and a teaching TLB',anchor:'allocation/1',
+      title:'Two-level translation and a teaching TLB',anchor:'allocation/1',purpose:'See why repeated address translations can reuse a cached result.',
       prereq:'Run the valid automatic and allocated array examples and follow the earlier virtual address model. Review pointer offsets and byte widths.',
       sourceIntro:'The separate Linux/macOS example asks the host for its page size, maps one writable anonymous page, writes the first and last valid bytes, reads them back and checks unmap. Edit FIRST from 17 to 23.',
       sourceFacts:'The recorded actual compiler and host report page size 4096 and the expected byte values. The mmap API is not ISO C; the anonymous mapping flag is supported on these selected targets. Other targets explicitly skip this mapping example, while ordinary C allocation remains usable. No physical address is inspected.',
@@ -506,7 +506,17 @@
       if(checked[id]&&feedback.textContent===transferPrompt(id))feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a> · <a href="#/architecture/predictor">Branch prediction</a> · <a href="#/architecture/cache-geometry">Cache geometry and miss types</a> · <a href="#/architecture/tlb">Two-level translation and TLB</a></nav>';
+  // Resolve the same curriculum metadata used by the numbered C lessons.
+  function lessonContext(anchor){
+    const [chapterId,topicId]=anchor.split('/'),chapter=window.COURSE?.chapters.find(c=>c.id===chapterId),topic=chapter?.topics.find(t=>t.id===topicId);
+    if(!topic)return null;
+    return {lesson:'Lesson '+(chapter.topics.indexOf(topic)+1)+': '+topic.title,chapter:'Chapter '+chapter.number+': '+chapter.title,lessonHref:'#/chapter/'+anchor,contentsHref:'#/course/contents/'+(chapter.part+1)+'/'+chapter.id};
+  }
+  function sourceContext(anchor,purpose){
+    const c=lessonContext(anchor);if(!c)return '';
+    return '<p class="machine-course-context">Related C lesson: '+esc(c.chapter)+' · <a href="'+c.lessonHref+'">'+esc(c.lesson)+'</a>. <a href="'+c.contentsHref+'">Return to chapter contents</a>.<br>'+esc(purpose)+'</p>';
+  }
+  const routeNav=()=>'<details class="machine-path-index"><summary>Browse the computer architecture path</summary><nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a> · <a href="#/architecture/predictor">Branch prediction</a> · <a href="#/architecture/cache-geometry">Cache geometry and miss types</a> · <a href="#/architecture/tlb">Two-level translation and TLB</a></nav></details>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -777,16 +787,17 @@
       '<p class="machine-step" aria-live="polite">'+(locality?'Before first access':build?'Before build':'Before first instruction')+' · step 0 of '+(initialSteps.length-1)+'</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
       '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(initial.flow||flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):id==='layout'?layoutFigure(slice.inputs[0][0],0):locality?localityFigure(slice.inputs[0][0],0):'')+'<h3>'+(locality?'Modeled cache and source-level state':build?'Build artifacts at this stage':'Architectural state at this step')+'</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
   }
-  function render(id){
-    if(id==='multicore')return window.cMulticore?.page()||null;
-    if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
+  function render(id,section){
+    if(id==='multicore')return window.cMulticore?.page(section)||null;
+    if(section!==undefined)return null;
+    if(!id) return '<p class="eyebrow">Computer architecture · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+routeNav()+
       '<h2>Machine concepts</h2><dl class="machine-concepts">'+introduction.concepts.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><h2>From C source to execution</h2><ol class="machine-build">'+introduction.build.map(([a,b])=>'<li><strong>'+esc(a)+'</strong>'+paragraph(b)+'</li>').join('')+'</ol>'+
       '<h2>Follow the build and instructions</h2><p data-machine-progress>'+esc(progressText())+'</p><ol class="machine-path-list">'+Object.entries(slices).map(([key,s])=>'<li><a href="#/architecture/'+key+'">'+esc(s.title)+'</a>'+paragraph(s.prereq)+'</li>').join('')+'</ol>'+
       (window.cMulticore?'<p><a href="#/architecture/multicore">Multicore: execution, memory placement and ordering</a></p>':'')+'<h2>Use an actual compiler</h2>'+paragraph('Local Linux or Browser Linux, from the repository root:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('The driver checks valid C results and writes actual assembly at two optimization levels. See the full source/listing in each machine lesson. The recorded examples are one actual host toolchain, not a universal ISA or optimizer promise.')+
       '<p><a href="'+esc(introduction.companion.url)+'">'+esc(introduction.companion.label)+'</a> · '+esc(introduction.companion.note)+'</p><p><a href="#/course">Return to the full C course map</a></p>';
     if(!Object.hasOwn(slices,id))return null;
     const s=slices[id],order=Object.keys(slices),position=order.indexOf(id);
-    return routeNav()+'<p class="eyebrow">Machine execution · '+(position+1)+' of '+order.length+'</p><h1 tabindex="-1">'+esc(s.title)+'</h1><p>'+esc(s.prereq)+' <a href="#/chapter/'+s.anchor+'">Review the C lesson</a>.</p>'+model(id)+
+    return '<p class="eyebrow">Computer architecture exploration · '+(position+1)+' of '+order.length+'</p><h1 tabindex="-1">'+esc(s.title)+'</h1><div>'+sourceContext(s.anchor,s.purpose)+paragraph(s.prereq)+'</div>'+routeNav()+model(id)+
       '<nav class="page-navigation">'+(position===0?'<a href="#/architecture">← Machine introduction</a>':'<a href="#/architecture/'+order[position-1]+'">← '+esc(slices[order[position-1]].title)+'</a>')+(position+1<order.length?'<a href="#/architecture/'+order[position+1]+'">Next: '+esc(slices[order[position+1]].title)+' →</a>':'<a href="#/course">Full course map →</a>')+'</nav>';
   }
   function embedded(chapter,topic){
@@ -880,5 +891,5 @@
     }
     form.parentElement.querySelector('.machine-feedback').textContent=message;
   });
-  window.cMachine={render,embedded,steps,labels,flow,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
+  window.cMachine={render,embedded,lessonContext,sourceContext,steps,labels,flow,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
 })();
