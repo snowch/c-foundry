@@ -19,7 +19,28 @@
       "field": "line107",
       "original": [],
       "replacement": [
-        "On a supported GCC/Clang native host, run this separate, small exercise:"
+        "On a supported GCC/Clang native host, download the course source bundle online"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "from Browser Linux without booting the guest, extract it and open a native"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "terminal at its root.",
+        "Start with five elements, distance four, seed seven: only"
       ]
     },
     {
@@ -29,7 +50,7 @@
       "field": "line110",
       "original": [],
       "replacement": [
-        "python3 tools/check_prefetch.py --compiler gcc --elements 257 --distance 32 --repetitions 2"
+        "index 0 has a valid look-ahead (index 4); predict sum 45 and five visits."
       ]
     },
     {
@@ -39,6 +60,47 @@
       "field": "line111",
       "original": [],
       "replacement": [
+        "Then change one input, run the comparison and inspect the linked text files"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "with.linked.txt and without.linked.txt in a fresh evidence directory.",
+        "This"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line113",
+      "original": [],
+      "replacement": [
+        "separate small exercise uses the same source in both variants:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_prefetch.py --compiler gcc --elements 257 --distance 32 --repetitions 2"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line117",
+      "original": [],
+      "replacement": [
         "python3 tools/check_prefetch.py --compiler gcc --measure --elements 1048576 --distance 32 --seed 5 --repetitions 6 --evidence-dir /tmp/foundry-prefetch"
       ]
     },
@@ -46,7 +108,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line114",
+      "field": "line120",
       "original": [],
       "replacement": [
         "Read the complete `prefetch.c`, `prefetch.h` and `prefetch_driver.c`.",
@@ -57,7 +119,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line115",
+      "field": "line121",
       "original": [],
       "replacement": [
         "functions compile from the same kernel with identical optimization flags"
@@ -67,7 +129,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line116",
+      "field": "line122",
       "original": [],
       "replacement": [
         "and separate translation units.",
@@ -78,7 +140,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line117",
+      "field": "line123",
       "original": [],
       "replacement": [
         "compiler to emit `__builtin_prefetch`.",
@@ -89,7 +151,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line118",
+      "field": "line124",
       "original": [],
       "replacement": [
         "The guard `distance < n - i` ensures that the future pointer still refers"
@@ -99,7 +161,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line119",
+      "field": "line125",
       "original": [],
       "replacement": [
         "to an initialized object; it avoids integer overflow as well as an"
@@ -109,7 +171,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line120",
+      "field": "line126",
       "original": [],
       "replacement": [
         "out-of-range pointer.",
@@ -120,7 +182,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line121",
+      "field": "line127",
       "original": [],
       "replacement": [
         "cache residency, a particular physical memory transaction, or lower elapsed"
@@ -130,7 +192,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line122",
+      "field": "line128",
       "original": [],
       "replacement": [
         "time.",
@@ -141,7 +203,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line123",
+      "field": "line129",
       "original": [],
       "replacement": [
         "variants, so the elapsed comparison does not isolate a single instruction."
@@ -151,7 +213,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line125",
+      "field": "line131",
       "original": [],
       "replacement": [
         "The independent Python oracle uses complete 97-value periods plus a"
@@ -161,7 +223,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line126",
+      "field": "line132",
       "original": [],
       "replacement": [
         "remainder, checks every checksum and visit count, and rejects a"
@@ -171,7 +233,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line127",
+      "field": "line133",
       "original": [],
       "replacement": [
         "wrong-arithmetic variant.",
@@ -182,7 +244,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line128",
+      "field": "line134",
       "original": [],
       "replacement": [
         "five elements and distance four; then change `--elements` and"
@@ -192,7 +254,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line129",
+      "field": "line135",
       "original": [],
       "replacement": [
         "`--distance` to check boundary behavior, and change `--seed` to predict"
@@ -202,7 +264,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line130",
+      "field": "line136",
       "original": [],
       "replacement": [
         "an unfamiliar checksum.",
@@ -213,7 +275,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line131",
+      "field": "line137",
       "original": [],
       "replacement": [
         "larger distances, a null output, and both invalid extent and distance bounds are covered.",
@@ -224,7 +286,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line132",
+      "field": "line138",
       "original": [],
       "replacement": [
         "When available, GNU objdump inspects the actual linked variant and"
@@ -234,7 +296,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line133",
+      "field": "line139",
       "original": [],
       "replacement": [
         "baseline, in addition to each compiler's assembly.",
@@ -245,7 +307,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line134",
+      "field": "line140",
       "original": [],
       "replacement": [
         "target add `--require-instruction` to reject missing instruction evidence."
@@ -255,7 +317,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line135",
+      "field": "line141",
       "original": [],
       "replacement": [
         "The required native x86-64 GCC/Clang check enforces this flag; heterogeneous guest targets can exercise correctness but should not claim the instruction ran."
@@ -265,7 +327,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line137",
+      "field": "line143",
       "original": [],
       "replacement": [
         "The optional monotonic intervals exclude allocation, input generation,"
@@ -275,7 +337,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line138",
+      "field": "line144",
       "original": [],
       "replacement": [
         "warmups and output.",
@@ -286,7 +348,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line139",
+      "field": "line145",
       "original": [],
       "replacement": [
         "(two or any even number of trials balances positions); the report includes"
@@ -296,7 +358,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line140",
+      "field": "line146",
       "original": [],
       "replacement": [
         "flags, target, host, exact samples, median and range.",
@@ -307,7 +369,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line141",
+      "field": "line147",
       "original": [],
       "replacement": [
         "not physical native cache evidence.",
@@ -318,7 +380,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line142",
+      "field": "line148",
       "original": [],
       "replacement": [
         "always helpful, and do not report a physical cache miss count from"
@@ -328,7 +390,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line143",
+      "field": "line149",
       "original": [],
       "replacement": [
         "a listing or elapsed samples."
@@ -2074,10 +2136,12 @@
         "Check the remaining extent before forming the pointer; a prefetch hint need not warm the cache.",
         "This model computes future indices only.",
         "Neither the inline example nor the sweep issues an explicit prefetch instruction.",
-        "For an actual optional native comparison, run python3 tools/check_prefetch.py --compiler gcc (see native/performance-checks/README.md).",
-        "Predict valid future positions for five elements and distance four, then change the count, distance and seed.",
-        "The separately built hint/no-hint variants must produce identical independently checked sums and visit counts.",
-        "Inspect linked instructions on a qualified target; optional --measure is a host elapsed comparison, not proof of cache warming or physical throughput.",
+        "For an optional native comparison, download and extract the course source bundle online from Browser Linux (no guest boot needed).",
+        "In an external native POSIX terminal at the extracted course root, run python3 tools/check_prefetch.py --compiler gcc --elements 5 --distance 4 --seed 7 --repetitions 2.",
+        "Predict: source index 0 alone has a valid future index (4); both variants should visit 5 elements and sum to 45.",
+        "Change the count, distance or seed.",
+        "See native/performance-checks/README.md for a fresh --evidence-dir and inspect with.linked.txt against without.linked.txt on a qualified target.",
+        "The guest can exercise correctness only; optional --measure is a host elapsed comparison, not proof of cache warming or physical throughput.",
         "At checkpoint 11, the same learner-owned TinyDB operator benchmark in tools/bench_tinydb_operators.py compares fresh versus reused owned columns across a bounded corpus (see the typed joins project guide OPERATORS.md).",
         "It does not increase table capacity."
       ]

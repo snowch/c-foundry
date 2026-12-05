@@ -104,7 +104,13 @@ The result is a sampled profile, not a physical flame chart. Browser Linux and a
 
 ### Actual optional native hint versus no hint
 
-On a supported GCC/Clang native host, run this separate, small exercise:
+On a supported GCC/Clang native host, download the course source bundle online
+from Browser Linux without booting the guest, extract it and open a native
+terminal at its root. Start with five elements, distance four, seed seven: only
+index 0 has a valid look-ahead (index 4); predict sum 45 and five visits.
+Then change one input, run the comparison and inspect the linked text files
+with.linked.txt and without.linked.txt in a fresh evidence directory. This
+separate small exercise uses the same source in both variants:
 
 ```sh
 python3 tools/check_prefetch.py --compiler gcc --elements 257 --distance 32 --repetitions 2

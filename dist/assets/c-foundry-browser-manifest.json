@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1801145,
-  "sha256": "4b4719f2784cee1161b29b075bd8d18760394e279346c910b6ab2c9c6cb94411",
+  "bytes": 1801353,
+  "sha256": "4b47d679ff97361ea98a96badd6dd6a83c6a183d9f6a74b384d4399ee9abe627",
   "files": [
     {
       "path": "LICENSE",
@@ -6346,8 +6346,8 @@
     },
     {
       "path": "native/performance-checks/README.md",
-      "bytes": 9647,
-      "sha256": "1c9778e12d73d1872b932deb8e0b33214cade6b1bcdd23ef3aeaf7ffe9280931"
+      "bytes": 10096,
+      "sha256": "6a81392ec568515fa2aeee907f0c966dd485a6b36fdd5f92ec2e0e30f1dc2196"
     },
     {
       "path": "native/performance-checks/contract_driver.c",
