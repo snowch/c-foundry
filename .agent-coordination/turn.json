@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 194,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-05T08:05:18.972Z",
   "role": "review",
   "started_at": "2026-12-05T08:05:18.972Z",
-  "heartbeat_at": "2026-12-05T08:05:18.972Z",
-  "expires_at": "2026-12-05T08:25:18.972Z",
-  "finished_at": null,
-  "outcome": "Owner requests merge when ready, #145 exact integrated CI success: independent guarded merge and publication verification",
+  "heartbeat_at": "2026-12-05T08:07:36.502Z",
+  "expires_at": null,
+  "finished_at": "2026-12-05T08:07:36.502Z",
+  "outcome": "#145 independent expected-head guarded squash merged main91b17dfa exact reviewed tree, 16/16 CI, deployment 47497367048 running, E2/E3 unblocked for accepted-base integration; no other PR mutation.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -193,7 +193,10 @@
     "https://github.com/snowch/c-foundry/pull/145#issuecomment-7433717786",
     "https://github.com/snowch/c-foundry/pull/145#issuecomment-7433719178",
     "https://github.com/snowch/c-foundry/actions/runs/47491180272",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7433753904"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7433753904",
+    "https://github.com/snowch/c-foundry/pull/145#issuecomment-7434631816",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7434635048",
+    "https://github.com/snowch/c-foundry/actions/runs/47497367048"
   ],
   "recovery_history": [
     {
@@ -215,5 +218,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-05T08:05:18.972Z"
+  "updated_at": "2026-12-05T08:07:36.502Z"
 }
