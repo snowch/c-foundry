@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1588163,
-  "sha256": "3be6ee109baf3d420d92e67c0e31da8f5968b8ed97ba116ebf9315efffbeec76",
+  "bytes": 1588178,
+  "sha256": "838f07e60507c135c407b4041489ee8aecfb3c9fb87b4eaf0971dd779a98381a",
   "files": [
     {
       "path": "LICENSE",
@@ -5586,8 +5586,8 @@
     },
     {
       "path": "tools/check_examples.py",
-      "bytes": 12273,
-      "sha256": "c95b0d5631df9448f1e9ff45de315bc5322f9cd3f0cc9035db932d0f37a941bc"
+      "bytes": 12311,
+      "sha256": "f75e2169bd30ea75fc96e4dd9493ce39cc0cf5592e19d3d02d27b634b36cf841"
     },
     {
       "path": "tools/check_file_errors.py",

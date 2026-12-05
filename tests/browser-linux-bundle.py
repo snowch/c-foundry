@@ -3,6 +3,8 @@
 import hashlib
 import io
 import json
+import subprocess
+import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 
@@ -32,6 +34,7 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
         assert chapter['execution']['mode']==('both' if chapter['id']=='os-ipc' else 'linux')
         for topic in chapter['topics']:
             assert f"c-foundry/native/examples/{chapter['id']}-{topic['id']}/main.c" in names
+    assert 'c-foundry/tools/check_examples.py' in names
     assert 'c-foundry/tools/check_os_e24.py' in names
     assert 'c-foundry/tools/check_os_loopback.py' in names
     for i in range(1,4):
@@ -46,6 +49,16 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
         assert 'c-foundry/native/projects/tinydb/'+file in names
     assert 'c-foundry/tools/check_tinydb_column.py' in names
     assert 'c-foundry/tools/check_tinydb_analytics.py' in names
+# The learner-facing Part 11 practice command must be accepted by the exact
+# downloadable native example runner, without a stale manually maintained limit.
+checker=[sys.executable,str(root/'tools/check_examples.py')]
+choices='{'+','.join(map(str,range(1,len(course['parts'])+1)))+'}'
+help_text=subprocess.run(checker+['--help'],capture_output=True,text=True,check=True).stdout
+assert '--part '+choices in help_text,help_text
+for invalid in (0,len(course['parts'])+1):
+    result=subprocess.run(checker+['--part',str(invalid)],capture_output=True,text=True)
+    assert result.returncode==2 and 'invalid choice' in result.stderr,result.stderr
+print('PASS example runner accepts all current curriculum part choices, including Part 11')
 source_index=json.loads((root/'dist/assets/browser-linux-sources.json').read_text())
 assert source_index['format']==1
 assert 'native/projects/tinydb/column.c' in source_index['files']
