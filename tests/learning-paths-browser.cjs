@@ -175,6 +175,6 @@ const checkpoints=[
   await journey(models.find(e=>e.id==='placement'),'tap');
   await go('#/capstone/tinydb-checkpoint-nine');await expect(page.locator('#tinydb-checkpoint-nine')).toBeFocused();
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS named learning paths: 18 standalone architecture routes, 19 embedded model links, 9 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
+  console.log('PASS named learning paths: 21 standalone architecture routes, 19 embedded model links, 9 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
