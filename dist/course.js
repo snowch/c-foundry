@@ -2399,10 +2399,76 @@ window.COURSE = {
       "status": "ready"
     },
     {
+      "id": "columnar-pipeline",
+      "title": "Composing columnar operators",
+      "part": 10,
+      "number": 61,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Intersect inclusive range masks",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Gather stable row identities",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Check with an independent row oracle",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoint 10.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the isolated operator illustration inline; use Browser Linux for the actual learner-owned project."
+      },
+      "workspace": "native/chapters/columnar-pipeline",
+      "command": "make chapter CHAPTER=columnar-pipeline",
+      "status": "ready"
+    },
+    {
+      "id": "columnar-aggregates",
+      "title": "Filtered column aggregates",
+      "part": 10,
+      "number": 62,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Reduce selected scores",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Retain a snapshot, refresh an app action",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Count work without claiming hardware speed",
+          "status": "ready"
+        }
+      ],
+      "project": "Extend your existing TinyDB at checkpoint 10.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run the isolated operator illustration inline; use Browser Linux for the actual learner-owned project."
+      },
+      "workspace": "native/chapters/columnar-aggregates",
+      "command": "make chapter CHAPTER=columnar-aggregates",
+      "status": "ready"
+    },
+    {
       "id": "richer-queries",
       "title": "Richer queries",
       "part": 10,
-      "number": 61,
+      "number": 63,
       "topics": [
         {
           "id": "1",
@@ -2435,7 +2501,7 @@ window.COURSE = {
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 62,
+      "number": 64,
       "topics": [
         {
           "id": "1",
@@ -2468,7 +2534,7 @@ window.COURSE = {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 63,
+      "number": 65,
       "topics": [
         {
           "id": "1",
@@ -2501,7 +2567,7 @@ window.COURSE = {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 64,
+      "number": 66,
       "topics": [
         {
           "id": "1",
@@ -2534,7 +2600,7 @@ window.COURSE = {
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 65,
+      "number": 67,
       "topics": [
         {
           "id": "1",
@@ -2567,7 +2633,7 @@ window.COURSE = {
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 66,
+      "number": 68,
       "topics": [
         {
           "id": "1",

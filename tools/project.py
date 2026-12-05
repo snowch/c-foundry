@@ -7,33 +7,33 @@ from project_profile import execute_project
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
-parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app', 'tinydb-column'])
+parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app', 'tinydb-column', 'tinydb-analytics'])
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
 parser.add_argument('--sanitize', action='store_true')
 args = parser.parse_args()
-folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app', 'tinydb-column') else args.project)
+folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app', 'tinydb-column', 'tinydb-analytics') else args.project)
 modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],
            'tinydb-query': ['table.c', 'query.c'],
            'tinydb-persistence': ['table.c', 'query.c', 'persistence.c'],
            'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],
            'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],
            'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c'],
-           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c'], 'tinydb-column': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c', 'column.c']}[args.project]
+           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c'], 'tinydb-column': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c', 'column.c'], 'tinydb-analytics': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c', 'column.c', 'analytics.c']}[args.project]
 source_folder = folder / '.reference' if args.reference else folder
-sources = [str(folder / "planner-index-observer.c" if args.project == "tinydb-planner" and module == "index.c" else source_folder / module) for module in modules]
+sources = [str(folder / "planner-index-observer.c" if args.project == "tinydb-planner" and module == "index.c" else folder / "analytics-column-observer.c" if args.project == "tinydb-analytics" and module == "column.c" else source_folder / module) for module in modules]
 test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',
               'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c', 'tinydb-planner': 'planner-tests.c',
-              'tinydb-recovery': 'recovery-tests.c', 'tinydb-app': 'app-tests.c', 'tinydb-column': 'column-tests.c'}
+              'tinydb-recovery': 'recovery-tests.c', 'tinydb-app': 'app-tests.c', 'tinydb-column': 'column-tests.c', 'tinydb-analytics': 'analytics-tests.c'}
 test_source = folder / test_names.get(args.project, 'tests.c')
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)
 binary = build / ('sanitized' if args.sanitize else 'tests')
-flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1'] + (['-DDB_COLUMN_REQUIRE_REFERENCE_PATH'] if args.project == 'tinydb-column' and args.reference else [])
+flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1'] + (['-DDB_COLUMN_REQUIRE_REFERENCE_PATH'] if args.project in ('tinydb-column', 'tinydb-analytics') and args.reference else [])
 if args.sanitize:
     flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
 compiler = shlex.split(args.compiler)
-compile_flags = flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)]
+compile_flags = flags + (['-I', str(source_folder)] if args.project in ('tinydb-planner', 'tinydb-analytics') else []) + ['-I', str(folder)]
 inputs = sources + [str(test_source)]
 result = execute_project(compiler + compile_flags + inputs + ['-o', str(binary)], binary,
                          project=args.project, reference=args.reference, compiler=compiler,
