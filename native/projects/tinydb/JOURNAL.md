@@ -97,3 +97,7 @@ complete learner archive. Restore in separate fresh matching guest,
 verify source bytes and rerun prior project contracts plus new targets.
 Do not unpack original bundle over learner work. Actual current-version
 fresh offline guest verification mandatory after accepted-base integration.
+
+Continue to checkpoint 16 in [SERVICE.md](SERVICE.md): an actual finite
+local framed stream service offers INSERT to this same journal owner and
+executes SELECT on a copied snapshot.

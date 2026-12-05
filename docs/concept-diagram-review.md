@@ -752,13 +752,23 @@ The seven examples are intermediate illustrations tied to the actual learner-own
 
 ## F4 retained history and verified journal (provisional F3-dependent)
 
-- retained-versions/1: literal old/fresh ID-and-score lists explain owned copies; actual caller additionally compares complete names and generation.
-- retained-versions/2: accessible three-generation table identifies pinned/current entries and conservative horizon; no diagram suggesting row-level MVCC.
-- retained-versions/3: two-field staged capacity output isolates all-or-nothing publication; actual same-owner test includes live app, history, log and mutex.
-- journal-replay/1: explicit spaced byte string and length, with chosen endian and score position; no native-layout artwork.
-- journal-replay/2: accessible actual independent boundary table shows status/commits/stop; never label available fixture as a physical torn write.
-- journal-replay/3: exact named-row equality comparison illustrates same-count negative; actual recovery collaborator required.
-- verified-checkpoint/1: distinct old versus candidate output and actual failed-readback test, no claimed physical atomic rename.
-- verified-checkpoint/2: exact before/reset/next metadata output; old base and copied log receipt, no disk log truncation or persisted generation.
+- [retained-versions/1](https://snowch.github.io/c-foundry/#/chapter/retained-versions/1): literal old/fresh ID-and-score lists explain owned copies; actual caller additionally compares complete names and generation.
+- [retained-versions/2](https://snowch.github.io/c-foundry/#/chapter/retained-versions/2): accessible three-generation table identifies pinned/current entries and conservative horizon; no diagram suggesting row-level MVCC.
+- [retained-versions/3](https://snowch.github.io/c-foundry/#/chapter/retained-versions/3): two-field staged capacity output isolates all-or-nothing publication; actual same-owner test includes live app, history, log and mutex.
+- [journal-replay/1](https://snowch.github.io/c-foundry/#/chapter/journal-replay/1): explicit spaced byte string and length, with chosen endian and score position; no native-layout artwork.
+- [journal-replay/2](https://snowch.github.io/c-foundry/#/chapter/journal-replay/2): accessible actual independent boundary table shows status/commits/stop; never label available fixture as a physical torn write.
+- [journal-replay/3](https://snowch.github.io/c-foundry/#/chapter/journal-replay/3): exact named-row equality comparison illustrates same-count negative; actual recovery collaborator required.
+- [verified-checkpoint/1](https://snowch.github.io/c-foundry/#/chapter/verified-checkpoint/1): distinct old versus candidate output and actual failed-readback test, no claimed physical atomic rename.
+- [verified-checkpoint/2](https://snowch.github.io/c-foundry/#/chapter/verified-checkpoint/2): exact before/reset/next metadata output; old base and copied log receipt, no disk log truncation or persisted generation.
 
 All eight examples have varied actual transfer predictions/edits, independent durable markers and responsive CSS viewports. Actual F4 native same-owner contract and actual browser route/source parity are separate checks, not physical device or crash evidence.
+
+## Actual bounded local TinyDB stream service (F5 provisional)
+
+- [service-frames/1](https://snowch.github.io/c-foundry/#/chapter/service-frames/1): show actual consumed counts and deferred copied output; no packet diagram implying read boundaries.
+- [service-frames/2](https://snowch.github.io/c-foundry/#/chapter/service-frames/2): explicit coalesced frame values and invalid-length preserved output; no speculative recovery arrow.
+- [service-frames/3](https://snowch.github.io/c-foundry/#/chapter/service-frames/3): accessible exact hex field table distinguishes length from score; use actual portable reference decoder.
+- [local-db-service/1](https://snowch.github.io/c-foundry/#/chapter/local-db-service/1): actual journal commit and copied SELECT generation output; no toy server diagram.
+- [local-db-service/2](https://snowch.github.io/c-foundry/#/chapter/local-db-service/2): exact local byte response and split counts; avoid implying packet boundaries.
+- [local-db-service/3](https://snowch.github.io/c-foundry/#/chapter/local-db-service/3): actual two connected local clients and same copied row; no remote topology.
+- [local-db-service/4](https://snowch.github.io/c-foundry/#/chapter/local-db-service/4): show actual generation versus zero complete replies; no rollback or exactly-once claim.
