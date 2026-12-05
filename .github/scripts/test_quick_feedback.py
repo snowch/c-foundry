@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from quick_feedback import classify, guest_commands, plan, SMOKE, verify
+from quick_feedback import classify, guest_commands, plan, SMOKE, EXTRA, verify
 from pages_ci import GUEST_SHARDS, JOB_NAMES, run_checks
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +25,14 @@ class Selection(unittest.TestCase):
         self.assertEqual(classify([("M", NOTE)])["selected"], list(SMOKE))
         self.assertEqual(classify([("M", UPLOAD)])["selected"], [*SMOKE, "guest-upload-checks"])
         self.assertEqual(classify([("M", SHARED), ("M", UPLOAD)])["selected"],
-                         [*SMOKE, "guest-upload-checks", "guest-architecture-checks", "guest-checks"])
+                         [*SMOKE, "guest-upload-checks", "guest-simd-checks", "guest-performance-checks",
+                          "guest-architecture-checks", "guest-checks"])
+        for shared in (SHARED, "tests/guest-project-profile.cjs",
+                       "tests/cache-geometry-guest-evidence.cjs", "tests/tlb-guest-evidence.cjs"):
+            with self.subTest(shared=shared):
+                self.assertEqual(classify([("M", shared)])["selected"],
+                                 [*SMOKE, "guest-simd-checks", "guest-performance-checks",
+                                  "guest-architecture-checks", "guest-checks"])
         self.assertEqual(classify([("M", "tests/help-practice-browser.cjs")])["selected"],
                          [*SMOKE, "guest-help-checks"])
         for path in FULL:
@@ -40,7 +47,9 @@ class Selection(unittest.TestCase):
         commands = guest_commands(decision)
         self.assertEqual(commands, [
             ["node", "tests/linux-upload-guest.cjs"],
-            ["node", "tests/self-hosted-linux.cjs", "c", "architecture"],
+            ["node", "tests/self-hosted-linux.cjs", "c", "simd"],
+            ["node", "tests/self-hosted-linux.cjs", "c", "performance"],
+            ["node", "tests/self-hosted-linux.cjs", "c", "machine"],
             ["node", "tests/self-hosted-linux.cjs", "c", "tinydb"]])
         self.assertEqual(guest_commands(classify([("M", NOTE)])), [])
         executed = []
@@ -73,7 +82,9 @@ class Selection(unittest.TestCase):
         self.assertIn("node tests/quick-feedback-guest.cjs", workflow)
         self.assertIn("cancel-in-progress: true", workflow)
         self.assertEqual(set(GUEST_SHARDS),
-                         {"guest-upload-checks", "guest-help-checks", "guest-checks", "guest-architecture-checks"})
+                         {"guest-upload-checks", "guest-help-checks", "guest-checks", "guest-architecture-checks",
+                          "guest-simd-checks", "guest-performance-checks"})
+        self.assertCountEqual(EXTRA, GUEST_SHARDS)
 
 
 class ActualGit(unittest.TestCase):

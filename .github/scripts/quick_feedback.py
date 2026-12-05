@@ -13,18 +13,20 @@ REF = re.compile(r"refs/heads/feedback/[A-Za-z0-9][A-Za-z0-9_./-]*")
 NOTES = frozenset("docs/ci/" + name for name in (
     "critical-path.md", "derived-artifacts.md", "guest-shards.md",
     "project-object-cache.md", "project-profile.md", "quick-feedback.md"))
+# Every self-hosted mode imports these helpers at process start. Keep
+# conservative all-mode coverage rather than infer a dependency from a name.
+SELF_HOSTED = ("guest-simd-checks", "guest-performance-checks",
+               "guest-architecture-checks", "guest-checks")
 AFFECTED = {
     "tests/linux-upload-guest.cjs": ("guest-upload-checks",),
     "tests/help-practice-browser.cjs": ("guest-help-checks",),
-    # Both modes import these helpers at process start; cannot infer one
-    # mode is independent from a filename mentioning TinyDB/architecture.
-    "tests/tinydb-guest-evidence.cjs": ("guest-architecture-checks", "guest-checks"),
-    "tests/guest-project-profile.cjs": ("guest-architecture-checks", "guest-checks"),
-    "tests/cache-geometry-guest-evidence.cjs": ("guest-architecture-checks", "guest-checks"),
-    "tests/tlb-guest-evidence.cjs": ("guest-architecture-checks", "guest-checks"),
+    "tests/tinydb-guest-evidence.cjs": SELF_HOSTED,
+    "tests/guest-project-profile.cjs": SELF_HOSTED,
+    "tests/cache-geometry-guest-evidence.cjs": SELF_HOSTED,
+    "tests/tlb-guest-evidence.cjs": SELF_HOSTED,
 }
 SMOKE = ("static", "native-smoke", "browser-smoke", "guest-smoke")
-EXTRA = ("guest-upload-checks", "guest-help-checks", "guest-architecture-checks", "guest-checks")
+EXTRA = ("guest-upload-checks", "guest-help-checks", *SELF_HOSTED)
 
 
 def git(*args):

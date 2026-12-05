@@ -24,7 +24,9 @@ class PagesCI(unittest.TestCase):
         self.assertEqual(old_guest, GUEST_LOCAL)
         self.assertEqual({name: plan[name] for name in GUEST_SHARDS}, {
             "guest-upload-checks": [["node", "tests/linux-upload-guest.cjs"]],
-            "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "architecture"]],
+            "guest-simd-checks": [["node", "tests/self-hosted-linux.cjs", "c", "simd"]],
+            "guest-performance-checks": [["node", "tests/self-hosted-linux.cjs", "c", "performance"]],
+            "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "machine"]],
             "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb"]],
             "guest-help-checks": [["node", "tests/help-practice-browser.cjs"]],
         })
@@ -73,6 +75,28 @@ class PagesCI(unittest.TestCase):
         self.assertEqual(runner.count("journey.begin('bootstrap')"), 1)
         self.assertEqual(runner.count("journey.complete()"), 1)
         self.assertEqual(runner.count("journey.verify()"), 1)
+        # The invoked JS test checks all these hosted modes for exactly-once
+        # substantive coverage and repeated bootstrap.
+        hosted_modes = [command[-1] for command in GUEST_SHARDS.values()
+                        if command[:3] == GUEST_LOCAL[1]]
+        self.assertCountEqual(hosted_modes, ["simd", "performance", "machine", "tinydb"])
+
+    def test_same_ref_pr_only_cancellation(self):
+        workflow = Path(".github/workflows/pages.yml").read_text()
+        concurrency = workflow.split("\nconcurrency:\n", 1)[1].split("\njobs:\n", 1)[0]
+        settings = re.findall(r"^  (group|cancel-in-progress): (.+)$", concurrency, re.M)
+        self.assertEqual(settings, [
+            ("group", "c-foundry-${{ github.ref }}"),
+            ("cancel-in-progress", "${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}"),
+        ])
+        # The exact expression must exclude non-PR events and all retries.
+        # This checks the configuration, not GitHub's scheduling order: a stale
+        # first-attempt PR event can still cancel a running same-ref run.
+        # Keep main-only publication and the independent full PR workflow.
+        self.assertIn("push:\n    branches: [main]", workflow)
+        self.assertIn("pull_request:\n    branches: [main]", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("  deploy:\n    if: github.ref == 'refs/heads/main'", workflow)
 
     def test_actual_workflow_shards_and_gate(self):
         workflow = Path(".github/workflows/pages.yml").read_text()

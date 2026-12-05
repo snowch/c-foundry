@@ -86,3 +86,64 @@ head with no authored collision before integration. The missing pinned
 Alpine inputs/cold build, historical-only release retention audit,
 and later conservative intermediate quick-feedback path remain
 separate unaccepted work. No merge/branch protection relaxation.
+
+## Second architecture partition (local candidate, hosted verification pending)
+
+On the current nine-module workload, the 4 December 2026 clean full
+PR runs 47415740984 (#141) and 47415728170 (#139 on the prior
+base) took 58m10s and 73m59s wall-clock, respectively, including
+queue. Their architecture guest command took 3027s and 3878s.
+Decoded logs show the following stage durations (seconds, rounded):
+
+| Stage | #141 | #139 |
+|---|---:|---:|
+| Actual bootstrap | 55 | 61 |
+| SIMD foundations and applications | 962 | 1154 |
+| Performance, advanced C, POSIX, restored-object control | 1061 | 1527 |
+| Machine architecture/TSan | 887 | 1066 |
+| Floating-point/GDB/manual | 61 | 70 |
+| Separate cumulative TinyDB and archive command | 2647 | 3363 |
+
+The stages already have checked entry/completion boundaries. The
+SIMD and performance/OS checker scripts compile independent scratch
+inputs, not artifacts left by another stage. The machine checker and
+manual/debugger sequence stays together. Every mode starts a fresh
+browser context, new guest, transfers edited source and executes the real
+compiler bootstrap; no host prebuild, passing result, learner work or
+reference executable is shared. The cumulative TinyDB sequence keeps its
+actual edited/downloaded source, archive, network denial, fresh guest and
+restored contracts exactly as before.
+
+| Prior hosted architecture command/stage | Required shard now | Mode |
+|---|---|---|
+| Bootstrap | Four self-hosted jobs | Repeated real bootstrap |
+| simd-foundations | guest-simd-checks | c simd |
+| performance (all included OS/native-control stages) | guest-performance-checks | c performance |
+| architecture and manual | guest-architecture-checks | c machine |
+| tinydb and archive (unchanged) | guest-checks | c tinydb |
+| upload/isolation (unchanged) | guest-upload-checks | original command |
+| help/manual practice (unchanged) | guest-help-checks | original command |
+
+The original local full mode and former diagnostic `c architecture`
+command remain available. No substantive runner code, package script,
+compiler command, assertion or timeout changes. Each added job stores
+uniquely named evidence and verifies exact site bytes as all other site
+jobs do. The stable aggregate now requires success from all eight exact
+package job names and matching site fingerprints from seven site jobs;
+native, portable/exchange and main deployment dependencies do not change.
+The advisory classifier includes all four self-hosted modes for shared
+helpers imported even when a mode's substantive stage does not call
+them; unknown changes still require full coverage.
+
+The mapping suite verifies actual workflow/gate dependencies, retained
+command manifest, exact complete stage coverage (non-bootstrap exactly
+once), fresh mode failure/missing controls, conservative advisory
+mapping, and rejection of cancelled, skipped, missing or mismatched site
+jobs. Local mapping fixtures are not a live guest/hosted acceptance
+claim. Required exact-head hosted run and independent review still
+needed. Splitting adds two runner setups and real bootstraps; the
+dependent cumulative TinyDB command alone already took roughly 44–56
+minutes in these two samples, so this may only remove the architecture
+critical path rather than achieve the 25–45-minute aim. Measure actual
+queue/runtime, independent setup and raw job-minutes versus equivalent
+work, not theoretical savings or billing. No protection/gate relaxation.
