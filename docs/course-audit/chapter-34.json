@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 34,
   "part": 7,
-  "reviewedItems": 785,
+  "reviewedItems": 794,
   "routes": {
     "#/chapter/hardening-tinydb": {
       "prerequisites": [],
@@ -42,7 +42,7 @@
       "prerequisites": [
         "Interpret portability suite and hosted artifacts"
       ],
-      "reviewedItems": 503
+      "reviewedItems": 512
     }
   },
   "rationales": {
@@ -58,7 +58,8 @@
     "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks.",
     "appMatrix": "Retain all accepted portability checks and add eight-module application assembly on the same actual platform.",
     "column-portability": "Verify the actual nine-module selected source and strict reference path in both automatic and forced-portable variants without reducing existing portability requirements.",
-    "f1": "Retain the existing portable contract and explicitly include the shared tenth-module actual caller."
+    "f1": "Retain the existing portable contract and explicitly include the shared tenth-module actual caller.",
+    "f2": "Extend independent portability target to typed operators with both automatic and forced-portable column collaborators; preserve prior gates."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -70,7 +71,8 @@
     "recoveryMatrix": "The project targets remain separate. The portability runner compiles and runs the same literal reference recovery caller in an isolated directory.",
     "appMatrix": "Compile all eight reference modules and the independent caller on the supported portability target; require actual assembled contract result.",
     "column-portability": "tools/check_portability.py compiles and executes the same independent literal column caller on actual supported compiler targets.",
-    "f1": "tools/check_portability.py checks actual reference auto and forced-portable builds."
+    "f1": "tools/check_portability.py checks actual reference auto and forced-portable builds.",
+    "f2": "Current actual check_portability.py and independent eleven-module contract; accepted-base and hosted verification remain mandatory."
   },
   "fields": [
     {"route": "#/chapter/hardening-tinydb", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Turn a portability claim into a contract and testable evidence.", "Turn portability and correctness claims into verifiable contracts."], ["s2", "rewrite", "Audit the real TinyDB CLI, then build a small codec-and-file slice whose database bytes can be exchanged across supported hosts.", "Use a bounded eight-row TDB1 slice of TinyDB with the same codec in each fixture."], ["a3", "add", null, "Check arithmetic before allocation, validate before publishing a replacement table, compare complete logical rows and independently specified octets, and distinguish strict builds and instrumentation from proofs."]]},
@@ -605,6 +607,15 @@
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line248", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry analytics ') as work:"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line249", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 10' in run(analytics, cwd=work)"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line250", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "print('PASS TinyDB ten-module composed analytics, auto and forced portable')"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line252", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "operators_sources = replay_sources + [tinydb / 'operators-app-observer.c',"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line253", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "    tinydb / '.reference' / 'column.c', tinydb / 'operators-analytics-adapter.c',"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line254", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "    tinydb / '.reference' / 'operators.c', tinydb / 'operators-tests.c']"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line255", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line256", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "    operators = compile_sources('tinydb-eleven-module-operators-'+variant, operators_sources,"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line257", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "                                defines=defines, includes=[tinydb / '.reference', tinydb])"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line258", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry operators ') as work:"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line259", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 11' in run(operators, cwd=work)"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line260", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "print('PASS TinyDB eleven-module typed operators, auto and forced portable')"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_release_fixture.py", "field": "line1", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "#!/usr/bin/env python3"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_release_fixture.py", "field": "line2", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "\"\"\"Check only the independently specified original two-row teaching artifact.\"\"\""]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_release_fixture.py", "field": "line3", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "import argparse"]]},

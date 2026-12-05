@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
 const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics']);
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all ten restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all eleven restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -75,7 +75,7 @@ console.log('PASS current compiler target/macro reference oracle: i586, x86-64, 
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
-const {assertAnalyticsJourney,assertAnalyticsStarter}=require('./tinydb-guest-evidence.cjs');
+const {assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter}=require('./tinydb-guest-evidence.cjs');
 const analyticsLines=[
  'analytics range: masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90; fresh count=6 sum=513',
  'analytics oracle: 5151 ranges x 2 modes; all counts 0..16; max sum=1600',
@@ -87,3 +87,17 @@ assert.throws(()=>assertAnalyticsJourney(analyticsLines.map(s=>s.replace('sum=42
 assertAnalyticsStarter(['FAIL line 75: db_column_analytics(snapshot,lo,hi,mode,&actual)==DB_OK']);
 assert.throws(()=>assertAnalyticsStarter(['Build failed.']));
 console.log('PASS exact composed analytics frame and intentional-starter controls');
+
+const operatorLines=[
+ 'operators selection: IDs=30,50,60,80 count=4 estimates=9,1 first candidates=7,5 AUTO=score',
+ 'operators join: pairs=6 nested comparisons=20 merge runs=4 row-sort=10 pair-sort=12',
+ 'operators hash: 4 buckets, 5 build rows, 16 candidate probes, 4 exact pairs; collision-only no match',
+ 'operators oracle: full 256 pairs, all row counts 0..16, owned rows, invalid/failure preservation',
+ 'PASS TinyDB checkpoint 11: typed selection, both access orders, nested, merge and hash joins'
+];
+assertOperatorsJourney(operatorLines);
+assert.throws(()=>assertOperatorsJourney(operatorLines.slice(1)));
+assert.throws(()=>assertOperatorsJourney(operatorLines.map(s=>s.replace('16 candidate probes','15 candidate probes'))));
+assertOperatorsStarter(['FAIL line 74: db_app_select(app,&spec,&actual).phase==SELECT_DONE']);
+assert.throws(()=>assertOperatorsStarter(['FAIL line 75: wrong check']));
+console.log('PASS exact operators frame and intentional-starter controls');

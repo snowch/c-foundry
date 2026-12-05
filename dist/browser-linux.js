@@ -16,6 +16,7 @@
     if(chapter.id==='ship')result.add('make project PROJECT=tinydb-app');
     if(chapter.id==='richer-queries')result.add('make project PROJECT=tinydb-column');
     if(['columnar-pipeline','columnar-aggregates'].includes(chapter.id))result.add('make project PROJECT=tinydb-analytics');
+    if(['typed-selection','typed-joins'].includes(chapter.id))result.add('make project PROJECT=tinydb-operators');
     for(const topic of chapter.topics){const t=data.topics[topic.id];const command=t.command||`make example EXAMPLE=${chapter.id}-${topic.id}`;result.add(command);result.add(command+' RUN_ONLY=1');if(t.lab)result.add(t.lab.command);}
     if(data.nativePractice)result.add(`make project PROJECT=${data.nativePractice.id}`);
     if(data.practicePlan)result.add(data.practicePlan.command||`make example EXAMPLE=${data.practicePlan.example}`);
@@ -76,7 +77,8 @@
     'tinydb-recovery':'native/projects/tinydb/recovery.c',
     'tinydb-app':'native/projects/tinydb/app.c',
     'tinydb-column':'native/projects/tinydb/column.c',
-    'tinydb-analytics':'native/projects/tinydb/analytics.c'
+    'tinydb-analytics':'native/projects/tinydb/analytics.c',
+    'tinydb-operators':'native/projects/tinydb/operators.c'
   };
   function defaultSource(){
     const {chapter,command}=sourceContext;
