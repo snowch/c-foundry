@@ -10,7 +10,17 @@ if(!folder)throw Error('Set RISCV_EXPORT_DIR to the two files saved by architect
   const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
   const page=await context.newPage();
   await page.goto('https://snowch.github.io/riscv-assembly-lab/playground/',{timeout:90000,waitUntil:'domcontentloaded'});
-  const importSource=async(file)=>{await page.locator('#project-file').setInputFiles(file);await expect(page.locator('#import-project-kind')).toHaveValue('c');await page.locator('#import-project-form button[type=submit]').click();};
+  let firstImport=true;
+  const importSource=async(file)=>{
+   if(firstImport){
+    firstImport=false;
+    await page.getByText('Tools',{exact:true}).first().click();
+    await page.getByText('Projects',{exact:true}).first().click();
+    await page.getByText('Project actions',{exact:true}).first().click();
+    await expect(page.locator('#import-file')).toBeVisible();
+    const chooser=page.waitForEvent('filechooser');
+    await page.locator('#import-file').click();await (await chooser).setFiles(file);
+   }else await page.locator('#project-file').setInputFiles(file);await expect(page.locator('#import-project-kind')).toHaveValue('c');await page.locator('#import-project-form button[type=submit]').click();};
   const run=async(first)=>{
    await page.locator('#run').click();
    if(first){const cont=page.getByRole('button',{name:'Continue run',exact:true});await cont.waitFor({state:'visible',timeout:10000});await cont.click();}

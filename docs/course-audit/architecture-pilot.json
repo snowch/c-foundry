@@ -2150,7 +2150,27 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Under RV64 LP64D, unsigned long is 64 bits. The supplied caller passes a = 7 in a0 and b = 5 in a1. Keep this freestanding function named lesson with the same two parameters; do not add main, system headers or library calls. Predict the result and the value in a0 after return. The starter uses multiplication by 2 and addition of 3; change the multiplier to 3 and predict again. Unsigned arithmetic is modulo 2 to the power 64; these small inputs do not wrap.",
+      "replacement": "Under RV64 LP64D, unsigned long is 64 bits. The supplied caller passes a = 7 in a0 and b = 5 in a1. Keep the full freestanding signature",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/riscv-listings",
+      "source": "dist/architecture.js",
+      "field": "root/section[5]/p[1]/code[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "unsigned long lesson(unsigned long a, unsigned long b)",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/riscv-listings",
+      "source": "dist/architecture.js",
+      "field": "root/section[5]/p[1]/#text[2]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "when editing its body; do not add main, system headers or library calls. Predict the result and the value in a0 after return. The starter uses multiplication by 2 and addition of 3; change the multiplier to 3 and predict again. Unsigned arithmetic is modulo 2 to the power 64; these small inputs do not wrap.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2310,7 +2330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Download the starter draft above. In the new tab open Tools → Projects → Import file, choose the .c download, check Import as: C function, then Open imported project. This creates a separate project and retains older projects.",
+      "replacement": "Download the starter draft above. In the new tab open Tools → Projects → Project actions → Import file, choose the .c download, check Import as: C function, then Open imported project. This creates a separate project and retains older projects.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -2460,7 +2480,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Keep both source files and both project exports. Switch back to the still-open C Foundry tab; no course or transfer progress is marked by visiting the lab. If you cannot reach the external site offline, keep editing and exporting here. A separately downloaded Lab offline copy may work, but C Foundry does not install or cache it for you.",
+      "replacement": "Keep both source files and both project exports (Tools → Projects → Project actions → Export project). Switch back to the still-open C Foundry tab; no course or transfer progress is marked by visiting the lab. If you cannot reach the external site offline, keep editing and exporting here. A separately downloaded Lab offline copy may work, but C Foundry does not install or cache it for you.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
