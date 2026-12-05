@@ -1,0 +1,84 @@
+{
+  "package": "@live-codes/clang-wasm",
+  "version": "0.3.0",
+  "packageIntegrity": "sha512-huXYRvmE1hwZfykw71W9/5N0Yz0yFhOPreg5cZaWGp29IY+v4w04vXUpXPPJxUftnNF41DzPG4LgoWGFeSxV9g==",
+  "llvmRevision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
+  "files": {
+    "LICENSE": {
+      "bytes": 1505,
+      "sha256": "cccf6b6fdb3dc9d59be406ad89f05b44aa54a233f75ebc302aee6f6563f2f617"
+    },
+    "LICENSE.browser-wasi-shim": {
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "LICENSE.cloudlibc": {
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0"
+    },
+    "LICENSE.fflate": {
+      "bytes": 1069,
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    "LICENSE.llvm": {
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    "LICENSE.musl": {
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    "LICENSE.musl-fts": {
+      "bytes": 1514,
+      "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046"
+    },
+    "LICENSE.wasi-libc": {
+      "bytes": 910,
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a"
+    },
+    "LICENSE.wasi-libc.LICENSE-APACHE": {
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "LICENSE.wasi-libc.LICENSE-APACHE-LLVM": {
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "LICENSE.wasi-libc.LICENSE-MIT": {
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "THIRD-PARTY-NOTICES.md": {
+      "bytes": 6443,
+      "sha256": "3fcb0bb5521ed2a4e769794a2c27413b62f3f7a2decb11e395a7e484eadb6ae2"
+    },
+    "bin/clang.wasm.gz": {
+      "bytes": 15721977,
+      "sha256": "b1174438d9a67b7ff11e623541b9a0572c024a9e798084b9b021dd9da2da0874"
+    },
+    "bin/lld.wasm.gz": {
+      "bytes": 7837837,
+      "sha256": "f842a9b5df3c6d326f0260bfd313c11c2e22bc8b8ae0387deede9a4af55779cd"
+    },
+    "bin/memfs.wasm.gz": {
+      "bytes": 38702,
+      "sha256": "cbca9e27ceafbca840603a39fc71e4f83bfb085237c8eab84fd0401ac76806c7"
+    },
+    "bin/sysroot.tar.gz": {
+      "bytes": 5401380,
+      "sha256": "195e8083bace1baf86014f134a210db354cd77825988eaac7d262161cf496c4f"
+    },
+    "clang-wasm-toolchain.global.js": {
+      "bytes": 297894,
+      "sha256": "dfc2459e4e99d2b3e57485c68a129b4ebb1e7e24c0f8d15a070e114a029831f5"
+    },
+    "runtime-manifest.v1.json": {
+      "bytes": 876,
+      "sha256": "1420808d0391ff2d8a2fdf2a9f6bbce8f728e06b1ed1651029ed80b226101444"
+    },
+    "wasm_simd128.h": {
+      "bytes": 83675,
+      "sha256": "93a4905ac462809f5a5d970286e0ef7cca11b27726c2e8461304e7bc701f9db7"
+    }
+  }
+}

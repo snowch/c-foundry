@@ -184,7 +184,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 The same predicate can use different instruction families, but only when the compilation and execution environment support them.
 
-The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.
+The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 29 MB additional download on first use unless saved offline). The other inline lessons and the command workspace retain their original portable compiler. A browser engine must support the module feature before instantiation; the runner checks that separately and compiles your current C with the original portable profile if the engine lacks SIMD128. The target label and module SHA-256 in Console identify the new compilation, not the branch actually entered. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.
 
 ### Observe the compiled target and portable path
 
@@ -322,7 +322,7 @@ n=8: 0 2 4 5 7
 n=9: 0 2 4 5 7 8
 ```
 
-NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.
+NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. For the inline experiment, insert `#define REPORT_PATH 1` on the first line and run. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Add `#define FORCE_PORTABLE 1` above the first line to force the scalar source branch; the positions must remain identical and both entry counts must become zero. Entry counts describe calls in this program, not measured instruction throughput.
 
 **Watch for:** A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe. Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator.
 

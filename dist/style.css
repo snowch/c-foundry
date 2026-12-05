@@ -72,7 +72,7 @@ input[type=radio] { width:20px; height:20px; accent-color:#557346; flex-shrink:0
 #editor-tools { margin:0; }
 #editor-tools summary { cursor:pointer; color:#d6e6d8; }
 #editor-tools div { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-#editor-save-warning,#output-context { margin:0; padding:8px 14px; color:#ffdfc0; font-size:15px; }
+#editor-save-warning,#output-context { overflow-wrap:anywhere; margin:0; padding:8px 14px; color:#ffdfc0; font-size:15px; }
 #output-context { padding:0 0 10px; }
 .editor-toolbar button { background:transparent; color:#ccdbcf; border:1px solid transparent; }
 .editor-toolbar button:hover { background:#35473a; }

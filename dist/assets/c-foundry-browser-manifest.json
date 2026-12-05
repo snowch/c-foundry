@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1573541,
-  "sha256": "195e5a5ab8333816eef0e96c080c788bd1c141a1fd5d3e64f96bd4a48e2af40e",
+  "bytes": 1577153,
+  "sha256": "76ae5599fdd646d9be70706807193ea5576a289559c3d678c05639469de481f5",
   "files": [
     {
       "path": "LICENSE",
@@ -730,6 +730,11 @@
       "sha256": "18bfee422c93823e7ccae52699c94683b24f1d214dd2029c96fa15d75aa577c6"
     },
     {
+      "path": "docs/wasm-simd128-profile.md",
+      "bytes": 6624,
+      "sha256": "8e8c3dbd60dcc9e668697047cccbb45b72f4359b8b3b351772df124683c6787b"
+    },
+    {
       "path": "native/admission-checks/README.md",
       "bytes": 2180,
       "sha256": "aca5e816f9d44b0cb1ace9400cc3bac598430495adbf30a27f80c22bc3ed52ea"
@@ -1291,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 21603,
-      "sha256": "efdf3bc2d4e755fa1303059cc93d9c3d9be6831ee5abde4772280a2a59d749a7"
+      "bytes": 22298,
+      "sha256": "b044e4fe8f22278a83e371f7d2400c89380485cda1f2597ea3e633fbd00e1144"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -5713,6 +5718,11 @@
       "path": "tools/check_simd_applications.py",
       "bytes": 9901,
       "sha256": "4694d3a4a45b4ff465397bc82913dd717e2a18232bd35cfca664eae87253c1aa"
+    },
+    {
+      "path": "tools/check_simd_assets.cjs",
+      "bytes": 1301,
+      "sha256": "bf84a01a1ad146bc29ef4f303e3e84eb159224d58db44ebe24743f47751d7443"
     },
     {
       "path": "tools/check_simd_foundations.py",

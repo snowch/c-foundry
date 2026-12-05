@@ -362,7 +362,7 @@
         const results=data.results;
         $('output').textContent=(data.diagnostics?'Compiler diagnostics:\n'+data.diagnostics+'\n\n':'')+(results[0].actual||'(no output)');
         $('engine-status').textContent=mode==='check'?'Practice checks finished':'Run finished';
-        hasOutput=true;outputContext();state.results[runLesson.id]={output:$('output').textContent};save();
+        hasOutput=true;outputContext(data.target?(data.target.engine?`${data.target.compiler} · ${data.target.triple} · SIMD128 target (-msimd128, -O0). Module SHA-256: ${data.target.sha256}. A target alone does not prove the vector branch ran.`:data.target.reason):'');state.results[runLesson.id]={output:$('output').textContent};save();
         if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:{...runSnapshot,output:results[0].actual}}));
         if(mode==='check') {
           const passed=results.filter(r=>r.pass).length;
@@ -396,7 +396,7 @@
     if(!hasOutput)$('output').textContent='Preparing the local C compiler…';
     $('test-results').textContent=check?'Compiling and running the checks…':'Run Check output to test this version of your code.'; $('test-count').textContent=''; consoleTab('output');
     timer=setTimeout(()=>stop('Compiler preparation timed out. Check your connection and try again.'),120000);
-    const request={code:sourceFiles()['main.c'],files:runLesson.files?sourceFiles():undefined,input:$('stdin').value,tests:check?runLesson.tests:undefined};runSnapshot={lessonId:runLesson.id,code:request.code,input:request.input};
+    const request={profile:runLesson.profile,code:sourceFiles()['main.c'],files:runLesson.files?sourceFiles():undefined,input:$('stdin').value,tests:check?runLesson.tests:undefined};runSnapshot={lessonId:runLesson.id,code:request.code,input:request.input};
     if (mode === 'run') window.dispatchEvent(new CustomEvent('c-foundry:program-start', {detail: runSnapshot}));
     try { getWorker().postMessage(request); }
     catch(error){stop('Unable to start the compiler: '+error.message);}
