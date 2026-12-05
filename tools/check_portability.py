@@ -248,3 +248,13 @@ for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),
     with tempfile.TemporaryDirectory(prefix='c foundry analytics ') as work:
         assert 'PASS TinyDB checkpoint 10' in run(analytics, cwd=work)
 print('PASS TinyDB ten-module composed analytics, auto and forced portable')
+
+operators_sources = replay_sources + [tinydb / 'operators-app-observer.c',
+    tinydb / '.reference' / 'column.c', tinydb / 'operators-analytics-adapter.c',
+    tinydb / '.reference' / 'operators.c', tinydb / 'operators-tests.c']
+for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:
+    operators = compile_sources('tinydb-eleven-module-operators-'+variant, operators_sources,
+                                defines=defines, includes=[tinydb / '.reference', tinydb])
+    with tempfile.TemporaryDirectory(prefix='c foundry operators ') as work:
+        assert 'PASS TinyDB checkpoint 11' in run(operators, cwd=work)
+print('PASS TinyDB eleven-module typed operators, auto and forced portable')

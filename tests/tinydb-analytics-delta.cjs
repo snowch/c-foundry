@@ -4,7 +4,7 @@ const base='4e4561075696b62615cad6cbb87c3efb6f73a444',inventory='docs/course-aud
 const key=r=>JSON.stringify([r.source,r.field]);
 const map=rows=>new Map(rows.filter(r=>r.replacement!==null).map(r=>[key(r),r.replacement]));
 function verify({write=false,baseline=false}={}){
- const current=map(JSON.parse(fs.readFileSync(inventory,'utf8')).items);let prior=new Map(current),removedPriorPositions=[];
+ const current=map(require('./tinydb-operators-delta.cjs').verify({baseline:write||baseline}));let prior=new Map(current),removedPriorPositions=[];
  if(write){
   prior.clear();for(const [k,v] of map(JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items))prior.set(k,v);
   removedPriorPositions=[...prior.keys()].flatMap((k,i)=>current.has(k)?[]:[[k,i]]);

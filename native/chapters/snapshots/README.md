@@ -1,4 +1,4 @@
-# Chapter 66: Snapshots and versioned records
+# Chapter 68: Snapshots and versioned records
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Use committed sequence numbers to choose one-key versions. Check inclusive creat
 - Separate visibility from physical version storage.
 - Protect old versions while any reader can still observe them.
 
-## 66.1 Snapshot reads
+## 68.1 Snapshot reads
 
 A snapshot read chooses versions according to a stable committed-time boundary, not according to the latest value at each statement.
 
@@ -128,7 +128,7 @@ make example EXAMPLE=snapshots-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 66.2 An introduction to MVCC
+## 68.2 An introduction to MVCC
 
 Multi-version concurrency control (MVCC) stores multiple committed versions and uses a visibility rule to decide which one a reader sees. It does not by itself solve write conflicts or serializability.
 
@@ -267,7 +267,7 @@ make example EXAMPLE=snapshots-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 66.3 Visibility rules and reclaiming old versions
+## 68.3 Visibility rules and reclaiming old versions
 
 Old versions can be reclaimed only when no active snapshot may still need them. Version retention is a concurrency and lifetime problem.
 

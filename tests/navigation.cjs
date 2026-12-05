@@ -44,11 +44,11 @@ const { chromium, expect } = require("playwright/test"),
       parts = await page.evaluate(() => COURSE.parts);
     // Independent post-reorder oracle, not a second view derived from COURSE.
     const simd=['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch'];
-    const advanced=['columnar-pipeline','columnar-aggregates','richer-queries','multi-client','isolation','snapshots','maintenance','reliability'];
+    const advanced=['columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','snapshots','maintenance','reliability'];
     assert.deepEqual(parts.slice(8),['SIMD programming in C','Performance engineering','Advanced TinyDB']);
     assert.deepEqual(chapters.slice(47).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,48+i,i<7?8:i<13?9:10]));
-    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,282);
-    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,77);
+    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,289);
+    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,79);
     await go('#/part/11');
     const checkpoint=page.locator('#foundry-lab-page .foundry-lab-intro .lab-primary');
     await expect(checkpoint).toHaveAttribute('href','#/capstone/tinydb-checkpoint-nine');
@@ -174,7 +174,7 @@ const { chromium, expect } = require("playwright/test"),
         visited++;
       }
     }
-    assert.equal(visited, 282);
+    assert.equal(visited, 289);
     // A learner-created second for loop must not change which loop the quiz asks about.
     await go('#/chapter/control-flow/3');
     const loopStarter=await page.locator('#editor').inputValue();
@@ -285,10 +285,10 @@ const { chromium, expect } = require("playwright/test"),
       'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
       'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
       'atomics','concurrent-storage','simd-lanes','simd-compiler','simd-memory','simd-reductions',
-      'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','multi-client','isolation','snapshots','maintenance','reliability'
+      'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','snapshots','maintenance','reliability'
     ].map(id=>'#/chapter/'+id+'/practice');
     assert.deepEqual(visitedProjects,expectedProjects);
-    assert.equal(visitedProjects.length,60);
+    assert.equal(visitedProjects.length,62);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {
@@ -331,7 +331,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(workers, 0, "Navigation must not start the code runner");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS all 11 part overviews and legacy URLs, 68 chapters/282 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
+      "PASS all 11 part overviews and legacy URLs, 70 chapters/289 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
     );
   } finally {
     await context.close();

@@ -42,6 +42,17 @@ permissions, package scripts, native/platform gate or Pages artifact changes.
   failure/rejection checks remain in force. No time saving follows
   automatically from these counts.
 
+The eleven-module F2 scope extends the same ownership: 60 invocations/435
+logical TUs = learner 38/281 + reference 22/154, and restored 11/77.
+The two CP11 operator adapters use the actual reference-first include
+directory in the reference guest; exact app.c and analytics.c checkout
+digests are verified before each compiler invocation. The independent
+typed selection, nested/merge/hash join, bounded collision and all-pairs
+oracles run in each required role. No new cross-role state or result reuse.
+The exact provisional F1 PR #155 base also includes the independent POSIX
+partition below; F2 preserves its ten dependencies, nine site fingerprints
+and twenty successful PR contexts without changing the workflow.
+
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
 fail-closed aggregate. The aggregate requests nine exact successful
@@ -61,7 +72,7 @@ test execution only 3–4s. #149 old cumulative job passed nine restored
 contracts and no-origin recovery, although the overall #149 run failed
 other independent checks. No new hosted execution was initiated here.
 
-F1 increases cumulative logical TUs to 363; future F2–F5 increase them to 435, 597, 835 and 937.
+F1/F2 increase cumulative logical TUs to 363/435; future F3–F5 increase them to 597, 835 and 937.
 Rerun exact phase ownership on each actual accepted base (including
 analytics/operator adapters, same journal-owner and service flags, and all
 new independent reference and restored oracles). The purpose is to provide
