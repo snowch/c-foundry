@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 200,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-05T15:16:28.504Z",
+  "epoch": 201,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-05T15:58:04.761Z",
   "role": "implementation",
-  "started_at": "2026-12-05T15:16:28.504Z",
-  "heartbeat_at": "2026-12-05T15:37:18.621Z",
-  "expires_at": null,
-  "finished_at": "2026-12-05T15:37:18.621Z",
-  "outcome": "All18 exact #148 success and raw gate verified, predecessor #147 single timeout retry in progress. Replayed F1\u2013F5 and G3/G4 durable; P2A/P2B authored and independently corrected durable final provisional refs. HOLD predecessor publication/integration, P2B newest browser, full actual gates. Release implementation lease; goal active, monitor read only.",
+  "started_at": "2026-12-05T15:58:04.761Z",
+  "heartbeat_at": "2026-12-05T15:58:04.761Z",
+  "expires_at": "2026-12-05T16:18:04.761Z",
+  "finished_at": null,
+  "outcome": "Prepare P2A/P2B and G1\u2013G4 full provisional F5 integration while #147 exact publication retry nears terminal; no merge until review lease and actual publication.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -246,5 +246,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T15:37:18.621Z"
+  "updated_at": "2026-12-05T15:58:04.761Z"
 }
