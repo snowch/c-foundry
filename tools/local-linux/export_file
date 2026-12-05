@@ -3,6 +3,24 @@ set -eu
 if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then echo 'Use export_file /path/to/file' >&2; exit 2; fi
 name=$(basename "$1")
 case "$name" in *[!A-Za-z0-9_.-]*|'') echo 'Use a filename containing letters, numbers, dots, underscores or hyphens.' >&2;exit 2;;esac
-name="export-$(date +%s)-$name"
-cp "$1" "/exchange/$name"
-printf '\n__FOUNDRY_EXPORT__:%s\n' "$name"
+# A unique share file means repeated exports cannot accidentally deliver a
+# different invocation's data. Publish the marker only after a complete copy.
+expected=$(wc -c < "$1")
+# Reserve the identifier on the guest filesystem. Both copies into the
+# exchange and reads from it use the existing transfer path.
+temp=$(mktemp /tmp/export-XXXXXXXX)
+trap 'rm -f "$temp"' EXIT
+exchange="/exchange/${temp##*/}"
+if ! cp "$1" "$exchange"; then
+  rm -f "$exchange"
+  echo 'Export failed copying file. Keep your work and retry.' >&2
+  exit 1
+fi
+# Report the actual byte length for the browser's read-completeness check.
+size=$(wc -c < "$exchange")
+if [ "$size" -ne "$expected" ] || [ "$(wc -c < "$1")" -ne "$expected" ]; then
+  rm -f "$exchange"
+  echo 'Export failed: file length changed during copy. Keep your work and retry.' >&2
+  exit 1
+fi
+printf '\n__FOUNDRY_EXPORT__:%s:%s:%s\n' "${exchange##*/}" "$size" "$name"
