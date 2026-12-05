@@ -1,6 +1,6 @@
 # C Foundry: all labs in the browser
 
-The course has two browser runtimes. Compatible examples use the inline C compiler and command workspace. Linux-backed examples and projects use [Browser Linux](https://snowch.github.io/c-foundry/#/linux), including every Part 8 concurrency lesson and both optional GDB investigations. No account or local installation is required for the course.
+The course has two browser runtimes. Compatible examples use the inline C compiler and command workspace. Linux-backed examples and projects use [Browser Linux](https://snowch.github.io/c-foundry/#/linux), including Part 8 POSIX lessons and both optional GDB investigations. The portable frame decoder in Chapter 42 also runs inline. No account or local installation is required for the course.
 
 ## Start a Linux lab
 
