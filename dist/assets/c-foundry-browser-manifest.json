@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1521248,
-  "sha256": "cd03c86886d3d3aa27714bcb6566a608a02f59d8b053b4ee7ab8554cec93fefd",
+  "bytes": 1522231,
+  "sha256": "f902a8ec13c79e4ea2f5f68bdcaff95e9ad5044eb82d14cb280d68a8c51321e7",
   "files": [
     {
       "path": "LICENSE",
@@ -658,6 +658,11 @@
       "path": "docs/content-review-2026-11.md",
       "bytes": 11900,
       "sha256": "40cb1286925e6273ce9f4ff71771d7b97357b00c7086f36bcc3745b5bc618ea9"
+    },
+    {
+      "path": "docs/course-discovery-design.md",
+      "bytes": 2455,
+      "sha256": "a55b4c00de384036a7317d596b3a13aaeb9bc6cdd747156a9b9b9ca5d0d98c2b"
     },
     {
       "path": "docs/course-style.md",
@@ -5701,8 +5706,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 10153,
-      "sha256": "726f0ea19bc36d2c48a4d92d7587abf912d481768e2f5d4a01bc9949c6023a58"
+      "bytes": 10290,
+      "sha256": "38b2ce2130cf150d2b7059829177152ca2a7639dbafbfbde9675a29b48bda542"
     },
     {
       "path": "tools/standards.py",
