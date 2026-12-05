@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 210,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-05T21:10:53.683Z",
+  "epoch": 211,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-05T21:52:12.398Z",
   "role": "implementation",
-  "started_at": "2026-12-05T21:10:53.683Z",
-  "heartbeat_at": "2026-12-05T21:24:59.297Z",
-  "expires_at": null,
-  "finished_at": "2026-12-05T21:24:59.297Z",
-  "outcome": "#149 merged, publication active. Owner context/navigation correction #150 exact dual approvals and hosted CI active. F1+capacity actual #149 reanchor durable, hold #150 acceptance before curriculum. Release lease, goal active.",
+  "started_at": "2026-12-05T21:52:12.398Z",
+  "heartbeat_at": "2026-12-05T21:52:12.398Z",
+  "expires_at": "2026-12-05T22:12:12.398Z",
+  "finished_at": null,
+  "outcome": "Owner requests issue actual editable C\u2192Wasm SIMD; audit residual execution gaps, reconcile current #150 failures and #149 publication.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -278,5 +278,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T21:24:59.297Z"
+  "updated_at": "2026-12-05T21:52:12.398Z"
 }
