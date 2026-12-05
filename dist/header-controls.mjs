@@ -26,7 +26,7 @@ const symbols = {
     viewBox: "0 0 16 16",
     body: '<path d="M8 1.5a6.5 6.5 0 1 0 6.5 6.5H12a4 4 0 1 1-4-4V1.5Z"/>',
   },
-  neutral: { viewBox: "0 0 16 16", body: '<path d="M4 7h8v2H4z"/>' },
+  neutral: { viewBox: "0 0 16 16", body: '<circle cx="8" cy="8" r="3.5"/>' },
   pause: { viewBox: "0 0 16 16", body: '<path d="M4 3h3v10H4zM9 3h3v10H9z"/>' },
   warning: { viewBox: "0 0 16 16", body: '<path d="M7 2h2v8H7zM7 12h2v2H7z"/>' },
   info: {
