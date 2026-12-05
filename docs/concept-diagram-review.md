@@ -749,3 +749,16 @@ The seven examples are intermediate illustrations tied to the actual learner-own
 | [69.3 Collect unique tickets and close safely](https://snowch.github.io/c-foundry/#/chapter/bounded-coordinator/3) | Show exact exhaustion/stale outcome and sentinel result; no drawing equating physical slots with ticket identity. |
 | [70.1 Split aligned column slices and reassemble](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/1) | Use the accessible two-slice masks/count/sum table and full actual ordered result including tail; no hardware or simultaneous-execution picture. |
 | [70.2 Verify ordinary fallback and joined results](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/2) | Check actual cut, job flag, exact row-oracle result and edited boundary at eight rows, not a physical throughput plot. |
+
+## F4 retained history and verified journal (provisional F3-dependent)
+
+- [retained-versions/1](https://snowch.github.io/c-foundry/#/chapter/retained-versions/1): literal old/fresh ID-and-score lists explain owned copies; actual caller additionally compares complete names and generation.
+- [retained-versions/2](https://snowch.github.io/c-foundry/#/chapter/retained-versions/2): accessible three-generation table identifies pinned/current entries and conservative horizon; no diagram suggesting row-level MVCC.
+- [retained-versions/3](https://snowch.github.io/c-foundry/#/chapter/retained-versions/3): two-field staged capacity output isolates all-or-nothing publication; actual same-owner test includes live app, history, log and mutex.
+- [journal-replay/1](https://snowch.github.io/c-foundry/#/chapter/journal-replay/1): explicit spaced byte string and length, with chosen endian and score position; no native-layout artwork.
+- [journal-replay/2](https://snowch.github.io/c-foundry/#/chapter/journal-replay/2): accessible actual independent boundary table shows status/commits/stop; never label available fixture as a physical torn write.
+- [journal-replay/3](https://snowch.github.io/c-foundry/#/chapter/journal-replay/3): exact named-row equality comparison illustrates same-count negative; actual recovery collaborator required.
+- [verified-checkpoint/1](https://snowch.github.io/c-foundry/#/chapter/verified-checkpoint/1): distinct old versus candidate output and actual failed-readback test, no claimed physical atomic rename.
+- [verified-checkpoint/2](https://snowch.github.io/c-foundry/#/chapter/verified-checkpoint/2): exact before/reset/next metadata output; old base and copied log receipt, no disk log truncation or persisted generation.
+
+All eight examples have varied actual transfer predictions/edits, independent durable markers and responsive CSS viewports. Actual F4 native same-owner contract and actual browser route/source parity are separate checks, not physical device or crash evidence.

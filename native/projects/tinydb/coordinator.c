@@ -39,3 +39,18 @@ DbCoordStatus db_parallel_analytics(const DbOwnedSnapshot *snapshot, int lo, int
        compose complete result; ordinary path if cut=0. */
     (void)snapshot; (void)lo; (void)hi; (void)mode; (void)out; return unfinished();
 }
+
+#ifdef DB_COORDINATOR_JOURNAL
+/* F4: extend your completed coordinator under this optional compile mode.
+ * The same worker/lock/queue must own a journal rather than publish to the
+ * old plain state. Read JOURNAL.md and journal-coordinator.h. */
+#include "journal-coordinator.h"
+DbJournalOwnerStatus db_coordinator_create_journal(const DbOwnedSnapshot *i,const char *b,size_t l,uintmax_t p,uintmax_t t,DbCoordinator **o){(void)i;(void)b;(void)l;(void)p;(void)t;(void)o;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbCoordStatus db_coordinator_collect_journal(DbCoordinator *c,uintmax_t t,bool w,DbJournalReply *o){(void)c;(void)t;(void)w;(void)o;return (DbCoordStatus){.code=COORD_STATE};}
+DbJournalOwnerStatus db_coordinator_journal_pin(DbCoordinator *c,DbPinHandle *o){(void)c;(void)o;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbJournalOwnerStatus db_coordinator_journal_read(DbCoordinator *c,DbPinHandle h,DbOwnedSnapshot *o){(void)c;(void)h;(void)o;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbJournalOwnerStatus db_coordinator_journal_release(DbCoordinator *c,DbPinHandle h){(void)c;(void)h;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbJournalOwnerStatus db_coordinator_journal_reclaim(DbCoordinator *c,size_t *r){(void)c;(void)r;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbJournalOwnerStatus db_coordinator_journal_log_copy(DbCoordinator *c,DbRetiredJournal *o){(void)c;(void)o;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+DbJournalOwnerStatus db_coordinator_journal_checkpoint(DbCoordinator *c,const char *p,DbRetiredJournal *o){(void)c;(void)p;(void)o;return (DbJournalOwnerStatus){.coordination={.code=COORD_STATE}};}
+#endif
