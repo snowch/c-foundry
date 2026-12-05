@@ -713,3 +713,14 @@ transfer status over responsive emulated viewports and both themes.
 | [43.1 A loopback listener and connected sockets](https://snowch.github.io/c-foundry/#/chapter/os-loopback/1) | Use the actual listener/client/accepted descriptor ownership table and observed assigned-port check; no generic external network topology, fixed port or assertion that writability proves connection success. |
 | [43.2 Framed bytes over loopback TCP](https://snowch.github.io/c-foundry/#/chapter/os-loopback/2) | Reuse the earlier frame contract and show distinct pending/published and two-direction EOF states; no assumption that TCP writes, reads or packets preserve application frames. |
 | [43.3 Incomplete EOF and bounded connection teardown](https://snowch.github.io/c-foundry/#/chapter/os-loopback/3) | Retain the actual prior complete payload, rejected pending frame and reverse reply, with the bounded outcome/cleanup table; no rollback or production service claim. |
+
+## Advanced TinyDB — composed column analytics (F1)
+
+| Reading | Contextual decision |
+| --- | --- |
+| [61.1 Intersect inclusive range masks](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/1) | Use the accessible three-batch score/mask table and exact actual C output, including the single active tail lane. The edited upper bound removes the exclusion mask; do not depict a fixed four-row tail or imply a particular machine instruction. |
+| [61.2 Gather stable row identities](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/2) | Show the exact storage index:ID pairs before and after the mask edit. A diagram sorted by ID would conceal the required original order and the nonzero batch base. |
+| [61.3 Check with an independent row oracle](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/3) | Compare the literal ordered index fixture with direct row predicates and actual mismatch after reordering. No picture should imply that equal count, membership or sum proves equal ordered results. |
+| [62.1 Reduce selected scores](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/1) | Retain the exact count/sum/min/max/presence output and separate empty versus selected-zero transfer. A bar chart would hide the empty distinction because both can have zero numeric fields. |
+| [62.2 Retain a snapshot, refresh an app action](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/2) | Keep the before/after copied value output and literal full-project old/fresh result. This bounded example copies values, not a concurrently shared row pointer; no fabricated concurrency timeline. |
+| [62.3 Count work without claiming hardware speed](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/3) | Show the exact logical calls, comparisons, mask intersections, lane checks, reductions and payload elements. No throughput plot for a sixteen-row bound or inference about physical cache or instruction behavior. |

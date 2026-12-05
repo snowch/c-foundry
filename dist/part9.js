@@ -1,4 +1,203 @@
 window.PART_NINE = {
+  "columnar-pipeline": {
+    "intro": "Compose the existing copied-column threshold operator into an inclusive score range. Work from actual TinyDB checkpoint 9, not a new database. These runnable bounded illustrations isolate individual operator stages; the checkpoint uses the real column.c and assembled application.",
+    "outcomes": [
+      "Compose two threshold masks without attempting a threshold outside the score domain.",
+      "Gather stable row identities from live lanes in their original order.",
+      "Use an independent row-first oracle to check the composed result."
+    ],
+    "topics": {
+      "1": {
+        "intro": "An inclusive interval is an intersection of two predicates.",
+        "explanation": "The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80. In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane. For [lo,hi], intersect the lower mask with the complement of >=hi+1. When hi=100, no valid row is above it; set the excluded mask to zero. Both masks refer to the same copied snapshot. This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>. Revisit <a href=\"#/chapter/simd-selection/1\">the SIMD stable mask selection</a> and <a href=\"#/chapter/simd-dispatch/1\">guarded filter dispatch</a> before composing calls.",
+        "code": "#include <stdio.h>\nunsigned threshold(const int *scores, size_t lanes, int bound) {\n    unsigned mask=0;\n    for(size_t j=0;j<lanes;++j)\n        if(scores[j]>=bound) mask|=1u<<j;\n    return mask;\n}\nint main(void) {\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    const int lo=80, hi=90;\n    for(size_t base=0;base<9;base+=4) {\n        size_t lanes=9-base<4?9-base:4;\n        unsigned lower=threshold(scores+base,lanes,lo);\n        unsigned above=hi<100?threshold(scores+base,lanes,hi+1):0;\n        printf(\"%u & ~%u = %u\\n\",lower,above,lower & ~above);\n    }\n}\n",
+        "expected": "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1",
+        "walkthrough": "The second batch starts at index 4. Its score 100 (bit 0) satisfies the lower predicate but is excluded by the upper bound. The final batch has one live lane. The lower mask bounds the complement to valid lanes.",
+        "pitfall": "Using >=hi instead of >=hi+1 loses upper-bound equality. A complement alone has bits for nonexistent lanes.",
+        "question": "For inclusive [80,100], what supplies the upper-exclusion mask?",
+        "choices": [
+          "Call the threshold filter with 101, then complement its result.",
+          "Use zero; the accepted score domain has no above-100 row.",
+          "Use all one bits for above, so every valid lower bit survives."
+        ],
+        "answer": 1,
+        "why": "The existing filter accepts 0..100 only. No valid score exceeds 100, so the excluded mask is zero. All one bits would remove every lower bit.",
+        "tryit": "Change hi from 90 to 100. Expect 5 & ~0 = 5, 11 & ~0 = 11, 1 & ~0 = 1. Explain why the 100 row returns.",
+        "prediction": "Which batches have an upper-exclusion bit for [80,90]?",
+        "input": "",
+        "exampleTable": {
+          "caption": "Four logical lanes per batch; the final batch has one lane",
+          "headings": [
+            "Base",
+            "Scores",
+            ">=80",
+            ">=91",
+            "Range"
+          ],
+          "rows": [
+            [
+              "0",
+              "90,20,90,0",
+              "5",
+              "0",
+              "5"
+            ],
+            [
+              "4",
+              "100,80,79,85",
+              "11",
+              "1",
+              "10"
+            ],
+            [
+              "8",
+              "80",
+              "1",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "A mask is not yet the selected records.",
+        "explanation": "Each batch mask is relative to its own base. Visit live lanes in ascending order, reconstruct base+lane, and copy the ID from that position. Equal scores do not combine rows; each ID is distinct. The fixed mask fixture here is the preceding lesson’s [80,90] output. In the actual checkpoint compute masks rather than hardcoding them. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const unsigned masks[]={5,10,1};\n    size_t count=0;\n    for(size_t base=0;base<9;base+=4) {\n        size_t lanes=9-base<4?9-base:4;\n        for(size_t lane=0;lane<lanes;++lane) {\n            if(!(masks[base/4] & (1u<<lane))) continue;\n            size_t index=base+lane;\n            printf(\"%s%zu:%d\",count?\" \":\"\",index,ids[index]);\n            ++count;\n        }\n    }\n    printf(\"\\ncount=%zu\\n\",count);\n}\n",
+        "expected": "0:30 2:50 5:60 7:80 8:90\ncount=5",
+        "walkthrough": "Mask 10 is binary 1010, so lanes 1 and 3 in the second batch select global indices 5 and 7. The third mask selects index 8. These copied IDs retain storage order, not sorted ID order.",
+        "pitfall": "Using lane instead of base+lane repeats the first four positions. Iterating all four lanes in a tail can read past the logical rows.",
+        "question": "Batch base 4 has mask 10, binary 1010. Which two index:ID pairs are selected?",
+        "choices": [
+          "1:10 and 3:20 — use the lane number directly.",
+          "4:40 and 6:70 — read bit positions from the opposite end.",
+          "5:60 and 7:80 — add the batch base to lanes 1 and 3."
+        ],
+        "answer": 2,
+        "why": "Bit 0 corresponds to the earliest row in the batch. Bits 1 and 3 select global indices 5 and 7, which contain IDs 60 and 80.",
+        "tryit": "Change masks to {7,10,1}, simulating the fresh update of ID 10 to score 88. Expect 0:30 1:10 2:50 5:60 7:80 8:90 and count=6.",
+        "prediction": "Predict each index and ID before running.",
+        "input": ""
+      },
+      "3": {
+        "intro": "Test the result using a different algorithm, not a second run of the same operator.",
+        "explanation": "The independent checkpoint caller walks the actual DbTable.rows directly. In this small excerpt the copied expected indices are the mask-gather result from the previous example. The row-first selection uses the direct inequalities >=lo and <=hi and compares order as well as count. A matching sum alone cannot establish correct membership or storage order. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    const size_t observed[]={0,2,5,7,8};\n    size_t expected[9],count=0;\n    for(size_t i=0;i<9;++i)\n        if(scores[i]>=80 && scores[i]<=90) expected[count++]=i;\n    int matches=count==sizeof observed/sizeof observed[0];\n    for(size_t i=0;matches && i<count;++i)\n        if(expected[i]!=observed[i]) matches=0;\n    printf(\"row_count=%zu ordered_match=%d\\n\",count,matches);\n}\n",
+        "expected": "row_count=5 ordered_match=1",
+        "walkthrough": "The loop does not rely on masks or the column filter. The hand-supplied result here is compared against independently determined global positions. The actual caller observes real collaborator calls and sweeps all 5151 valid range pairs in both modes.",
+        "pitfall": "Comparing sets or total counts would miss reordered IDs. Reusing the mask builder to construct expected masks can reproduce the same bug.",
+        "question": "The observed indices are 2,0,5,7,8, not 0,2,5,7,8. Which independent check detects the error?",
+        "choices": [
+          "Count and sum; equal scores can never have distinct row identities.",
+          "Compare the complete ordered index sequence to the row-first oracle.",
+          "Sort both lists first, then compare only their membership."
+        ],
+        "answer": 1,
+        "why": "The observed list has the same membership and sum, but swaps equal-score rows. Only the ordered identity comparison detects that particular error.",
+        "tryit": "Change observed to {2,0,5,7,8}; expect row_count=5 ordered_match=0. Membership and sum would still agree, but storage order does not.",
+        "prediction": "Would swapping equal-score positions be detected?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Design and test ordered range selection before reducing scores.",
+      "tasks": [
+        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting.",
+        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match.",
+        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree. Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold.",
+        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+      ],
+      "checks": [
+        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits.",
+        "The row-first oracle must detect a reordered selection even when count and sum are unchanged.",
+        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
+      ],
+      "example": "columnar-pipeline-3"
+    }
+  },
+  "columnar-aggregates": {
+    "intro": "Reduce selected scores to count, sum, extrema and explicit empty state, then connect a fresh action to the same assembled app. Interpret the bounded work without inferring physical hardware speed.",
+    "outcomes": [
+      "Compute unsigned aggregates over selected scores and distinguish empty from zero.",
+      "Compare old copied snapshot and fresh typed app action after a real table edit.",
+      "Count logical workload separately from setup, validation and physical measurement."
+    ],
+    "topics": {
+      "1": {
+        "intro": "Only selected rows contribute to aggregates.",
+        "explanation": "Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\nint main(void) {\n    const unsigned scores[]={90,20,90,0,100,80,79,85,80};\n    const size_t selected[]={0,2,5,7,8};\n    size_t count=5;\n    unsigned sum=0,min=0,max=0;\n    bool has_rows=false;\n    for(size_t j=0;j<count;++j) {\n        unsigned x=scores[selected[j]];\n        sum+=x;\n        if(!has_rows || x<min) min=x;\n        if(!has_rows || x>max) max=x;\n        has_rows=true;\n    }\n    printf(\"count=%zu sum=%u min=%u max=%u has_rows=%d\\n\",\n           count,sum,min,max,has_rows);\n}\n",
+        "expected": "count=5 sum=425 min=80 max=90 has_rows=1",
+        "walkthrough": "The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row.",
+        "pitfall": "Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence.",
+        "question": "Which complete result represents exactly one selected score of zero?",
+        "choices": [
+          "count=1 sum=0 min=0 max=0 has_rows=1",
+          "count=0 sum=0 min=0 max=0 has_rows=0",
+          "count=1 sum=0 min=100 max=0 has_rows=0"
+        ],
+        "answer": 0,
+        "why": "A selected zero initializes both extrema to zero and makes has_rows true. Empty selection has no rows and uses the explicitly documented zero extrema.",
+        "tryit": "Change count=5 to count=0 and expect count=0 sum=0 min=0 max=0 has_rows=0. Then use selected[]={3} and count=1 to produce the zero-score row with has_rows=1.",
+        "prediction": "What are min and max before and after the first selected score?",
+        "input": ""
+      },
+      "2": {
+        "intro": "A new action must observe the actual current table, while an owned copy retains older values.",
+        "explanation": "This value-copy illustration models just two fields of the actual snapshot ownership; the full project uses DbApp.table and copies all active IDs and scores with validation. In the real test the app inserts nine rows through its established SQL grammar, retains an owned snapshot, updates ID 10 via db_update, then compares old and fresh range results independently. This is not new SQL or a concurrent snapshot protocol. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id; int score; } CopiedField;\nint main(void) {\n    CopiedField live={10,20};\n    CopiedField retained=live;\n    live.score=88;\n    CopiedField fresh=live;\n    printf(\"retained %d:%d selected=%d\\n\",retained.id,retained.score,\n           retained.score>=80 && retained.score<=90);\n    printf(\"fresh %d:%d selected=%d\\n\",fresh.id,fresh.score,\n           fresh.score>=80 && fresh.score<=90);\n}\n",
+        "expected": "retained 10:20 selected=0\nfresh 10:88 selected=1",
+        "walkthrough": "The earlier copy still stores 20. The new copy stores 88 and adds this row to the accepted range, increasing count from five to six and sum from 425 to 513 in the full project.",
+        "pitfall": "A borrowed row pointer is not an owned snapshot. A fresh app action must recopy the current table, rather than retain a static snapshot.",
+        "question": "After updating ID 10 from score 20 to 88, which [80,90] results should the actual app return?",
+        "choices": [
+          "Both retained and fresh count 6, sum 513; the retained copy follows live values.",
+          "Both count 5, sum 425; a new action can reuse the old snapshot.",
+          "Retained count 5, sum 425; fresh count 6, sum 513."
+        ],
+        "answer": 2,
+        "why": "A retained owned snapshot preserves the old score. A fresh snapshot copies the updated app table and adds the score88 row to the range.",
+        "tryit": "Change live.score=88 to live.score=100. Expect fresh 10:100 selected=0: it satisfies >=80 but is above 90. Complete the actual checkpoint and compare the retained and fresh action result.",
+        "prediction": "Predict whether ID 10 joins [80,90] after its update.",
+        "input": ""
+      },
+      "3": {
+        "intro": "Count bounded source-level work before interpreting performance.",
+        "explanation": "The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>. Revisit <a href=\"#/chapter/perf-method/1\">equivalent work before timing</a> and <a href=\"#/chapter/perf-intensity/2\">logical payload versus physical traffic</a>.",
+        "code": "#include <stdio.h>\n#include <stdint.h>\nint main(void) {\n    const size_t rows=9,selected=5;\n    const int hi=90;\n    const size_t calls=hi<100?2:1;\n    printf(\"rows=%zu filter_calls=%zu logical_threshold_tests=%zu\\n\",\n           rows,calls,rows*calls);\n    printf(\"mask_intersections=%zu lane_checks=%zu reductions=%zu\\n\",\n           (rows+3)/4,rows,selected);\n    printf(\"payload_elements=%zu\\n\",2*rows);\n}\n",
+        "expected": "rows=9 filter_calls=2 logical_threshold_tests=18\nmask_intersections=3 lane_checks=9 reductions=5\npayload_elements=18",
+        "walkthrough": "These are source-level counts for the known fixture, not measured instructions. A compiler with 4-byte int and int32_t copies 72 logical bytes for the 18 elements. The real pipeline also pays validation, copies and intermediate collection.",
+        "pitfall": "A four-lane mask does not mean the operation runs four times faster. An emulator or tiny working set provides no physical bandwidth or cache conclusion.",
+        "question": "Changing hi from 90 to 100 makes selected count six. Which logical work changes?",
+        "choices": [
+          "All nine lane checks disappear, because every row satisfies the lower bound.",
+          "Threshold tests drop from 18 to 9 and reductions rise from 5 to 6; three batch intersections remain.",
+          "Physical memory transactions are exactly halved and speed necessarily doubles."
+        ],
+        "answer": 1,
+        "why": "The upper filter is skipped, but lower filtering, valid-lane gathering and selected reductions still run. These counts exclude intermediate validation, compiler behavior and physical traffic.",
+        "tryit": "Change hi=90 to hi=100 and selected=5 to selected=6. Expect filter_calls=1 logical_threshold_tests=9, mask_intersections=3 lane_checks=9 reductions=6, payload_elements=18. Explain why the mask intersection count does not change.",
+        "prediction": "How many source-level threshold comparisons disappear at hi=100?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Extend your actual learner-owned TinyDB with filtered aggregates and a fresh app action.",
+      "tasks": [
+        "Run the aggregate example for empty and one selected zero score; distinguish has_rows.",
+        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.",
+        "Use db_column_snapshot on the current app each invocation; compare the retained and fresh range with the independent caller.",
+        "Run make project PROJECT=tinydb-analytics in Browser Linux. Initial learner failure is expected. Read the caller, fix your source, rerun, and export analytics.c plus the full ten-module archive."
+      ],
+      "checks": [
+        "Expect range [80,90] count 5 sum 425 min 80 max 90; after actual score 88 update the fresh count is 6 and sum is 513 while old snapshot is unchanged.",
+        "All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result.",
+        "Separate copied payload and work counts from physical timings, and restore all ten edited modules before deleting a backup."
+      ],
+      "example": "columnar-aggregates-3",
+      "command": "make project PROJECT=tinydb-analytics",
+      "workspace": "native/projects/tinydb"
+    }
+  },
   "multi-client": {
     "intro": "Serialize requests from distinct client sessions through a bounded copied-value queue and one state owner. Verify identities and execution replies, protect transaction ownership, and distinguish blocking, immediate rejection, timeout and duplicate-request policies. These are bounded native or inline in-memory models, not a network server or durable acknowledgement protocol.",
     "outcomes": [
@@ -612,7 +811,7 @@ window.PART_NINE = {
     }
   },
   "richer-queries": {
-    "intro": "Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project.",
+    "intro": "Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Before these query experiments, complete your copied column snapshot and inclusive filter at checkpoint 9, then composed range and filtered aggregates at checkpoint 10 of Your TinyDB project.",
     "outcomes": [
       "Use a composite key consistently for ordering and lookup.",
       "Bind typed parameters rather than concatenating SQL strings.",
@@ -621,7 +820,7 @@ window.PART_NINE = {
     "topics": {
       "1": {
         "intro": "Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.",
-        "explanation": "The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 52.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See <a href=\"#/capstone/tinydb-checkpoint-nine\">checkpoint 9</a> after SIMD layout.",
+        "explanation": "The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; The third reading of this chapter instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See <a href=\"#/capstone/tinydb-checkpoint-nine\">checkpoint 9</a> after SIMD layout.",
         "code": "#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <string.h>\n\ntypedef struct { unsigned tenant,id; const char *name; } Customer;\nint compare_key(const Customer *a,unsigned tenant,unsigned id){\n    if(a->tenant!=tenant)return(a->tenant>tenant)-(a->tenant<tenant);\n    return(a->id>id)-(a->id<id);\n}\nconst Customer *lookup_customer(const Customer *rows,size_t n,unsigned tenant,unsigned id){\n    size_t lo=0,hi=n;\n    while(lo<hi){\n        size_t mid=lo+(hi-lo)/2;\n        if(compare_key(&rows[mid],tenant,id)<0)lo=mid+1;else hi=mid;\n    }\n    return lo<n&&compare_key(&rows[lo],tenant,id)==0?&rows[lo]:NULL;\n}\ntypedef struct { bool prepared,bound; unsigned tenant,id; } Prepared;\nbool prepare(Prepared *p,const char *sql){\n    *p=(Prepared){0};\n    if(strcmp(sql,\"SELECT name FROM people WHERE tenant = ? AND id = ?;\")!=0)return false;\n    p->prepared=true;return true;\n}\nbool bind(Prepared *p,unsigned tenant,unsigned id){\n    if(!p->prepared||!tenant||!id)return false;\n    p->tenant=tenant;p->id=id;p->bound=true;return true;\n}\nconst Customer *execute_prepared(const Prepared *p,const Customer *rows,size_t n){\n    return p->prepared&&p->bound?lookup_customer(rows,n,p->tenant,p->id):NULL;\n}\nint main(void){\n    const Customer customers[]={{1,1,\"Ada\"},{1,2,\"Grace\"},{2,1,\"Ken\"}};\n    Prepared p;\n    if(!prepare(&p,\"SELECT name FROM people WHERE tenant = ? AND id = ?;\"))return 1;\n    bool unbound=!execute_prepared(&p,customers,3);\n    if(!bind(&p,1,2))return 1;\n    Prepared before=p;\n    bool invalid=!bind(&p,0,1)&&p.prepared==before.prepared&&p.bound==before.bound&&\n        p.tenant==before.tenant&&p.id==before.id;\n    Prepared wrong=p;\n    bool shape=!prepare(&wrong,\"SELECT name FROM people;\")&&!wrong.prepared&&!wrong.bound&&wrong.tenant==0&&wrong.id==0;\n    const Customer *row=execute_prepared(&p,customers,3);\n    if(!row)return 1;\n    printf(\"unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\\n\",unbound,invalid,shape);\n    printf(\"prepared=%s\\n\",row->name);\n    Prepared absent=p;\n    bool missing=bind(&absent,2,2)&&!execute_prepared(&absent,customers,3);\n    bool original_preserved=p.prepared==before.prepared&&p.bound==before.bound&&\n        p.tenant==before.tenant&&p.id==before.id&&execute_prepared(&p,customers,3)==row;\n    printf(\"missing_bound=%d original_preserved=%d\\n\",missing,original_preserved);\n    if(!unbound||!invalid||!shape||!missing||!original_preserved)return 1;\n    struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};\n    size_t matches=0;\n    for(size_t i=0;i<4;++i){\n        row=lookup_customer(customers,3,orders[i].tenant,orders[i].person);\n        if(row){\n            ++matches;\n            printf(\"join=%u:%u:%u:%s:%u\\n\",orders[i].order,row->tenant,row->id,row->name,orders[i].total);\n        }\n    }\n    printf(\"matches=%zu missing=%zu\\n\",matches,4-matches);\n    return 0;\n}\n",
         "expected": "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1",
         "walkthrough": "The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; the separate missing-bound and original-preserved flags are both1. Each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.",
@@ -755,11 +954,11 @@ window.PART_NINE = {
         "Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser. Verify the separate absent-key bound copy preserves the original successful binding and result.",
         "Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score. Verify the independent 0/9 fixture and all interior bins.",
         "Run the nested/indexed edit with missing target; compare every canonical pair before counts. Add a separate duplicate request and tenant case and independently list expected pairs.",
-        "Choose Open Browser Linux and run make check-examples PART=11. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting. Save all nine modules in your archive and verify in a separate fresh guest."
+        "Choose Open Browser Linux and run make check-examples PART=11. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Retain the preceding checkpoint 9 column.c and checkpoint 10 analytics.c in your existing learner-owned app; rerun make project PROJECT=tinydb-column and make project PROJECT=tinydb-analytics. Save all ten modules in your archive and verify in a separate fresh guest."
       ],
       "checks": [
         "Check complete order and query/row pair identities, not only counts. Independent lookup and comparison rules must preserve tenant distinctions.",
-        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O. In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths. Check old snapshot versus fresh action and unchanged outputs on rejected input."
+        "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O. In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths. Check old snapshot versus fresh action and unchanged outputs on rejected input. At checkpoint 10, compare composed range masks and exact filtered count/sum/min/max/presence against the independent row oracle."
       ],
       "example": "richer-queries-3",
       "command": "make check-examples PART=11"

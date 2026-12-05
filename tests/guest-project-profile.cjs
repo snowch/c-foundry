@@ -10,7 +10,7 @@ function expectedRecords(modules,phase){
  for(const [index,[project]] of modules.entries()){
   const add=(compiler,reference,pass)=>{
    const inputs=modules.slice(0,index+1).map(([,source])=>prefix+
-    (project==='tinydb-planner'&&source==='index.c'?'planner-index-observer.c':(reference?'.reference/':'')+source));
+    (project==='tinydb-planner'&&source==='index.c'?'planner-index-observer.c':project==='tinydb-analytics'&&source==='column.c'?'analytics-column-observer.c':(reference?'.reference/':'')+source));
    inputs.push(prefix+(project==='tinydb'?'tests.c':project.slice('tinydb-'.length)+'-tests.c'));
    expected.push({project,compiler,reference,pass,inputs});
   };
@@ -43,13 +43,15 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
   assert.equal(r.sanitize,false);assert.deepEqual(r.inputs,want.inputs,'Wrong selected translation-unit path/order');
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
   const headers=Object.keys(r.project_header_sha256);
-  assert.ok([8,9,10].includes(headers.length));
+  assert.ok([8,9,10,12].includes(headers.length));
+  if(modules.length===10)assert.equal(headers.length,12);
   if(modules.length===7)assert.equal(headers.length,8);
   if(modules.length===8)assert.equal(headers.length,9);
   if(modules.length===9)assert.equal(headers.length,10);
   assert.ok(headers.every(file=>file.startsWith("native/projects/tinydb/")&&file.endsWith(".h")));
   if(modules.length>=8)assert.ok(headers.includes("native/projects/tinydb/app.h"));
   if(modules.length>=9)assert.ok(headers.includes("native/projects/tinydb/column.h"));
+  if(modules.length===10)for(const name of ["analytics.h","analytics-column-observer.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const name of ["table.h","query.h","persistence.h","pager.h","index.h","planner.h","planner-index-observer.h","recovery.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const digest of Object.values(r.project_header_sha256))assert.match(digest,/^[0-9a-f]{64}$/);
   for(const file of r.inputs){
@@ -61,12 +63,12 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
    seenUnits.add(key);
   }
   const baseFlags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1'];
-  if(want.project==='tinydb-column'&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
+  if(['tinydb-column','tinydb-analytics'].includes(want.project)&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
   assert.deepEqual(r.flags.slice(0,baseFlags.length),baseFlags,'Wrong effective compiler flags/order');
   const includes=r.flags.slice(baseFlags.length);
   const folder=includes.at(-1);
   assert.ok(typeof folder==='string'&&folder.startsWith('/')&&folder.endsWith('/native/projects/tinydb'),'Wrong project include path');
-  const expectedIncludes=want.project==='tinydb-planner'?['-I',folder+(want.reference?'/.reference':''),'-I',folder]:['-I',folder];
+  const expectedIncludes=['tinydb-planner','tinydb-analytics'].includes(want.project)?['-I',folder+(want.reference?'/.reference':''),'-I',folder]:['-I',folder];
   assert.deepEqual(includes,expectedIncludes,'Wrong effective include path/order or extra flags');
   assert.equal(r.compile_exit,0,'Project compiler/link did not succeed');
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
