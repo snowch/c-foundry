@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 203,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-05T16:11:30.006Z",
   "role": "implementation",
   "started_at": "2026-12-05T16:11:30.006Z",
-  "heartbeat_at": "2026-12-05T16:11:30.006Z",
-  "expires_at": "2026-12-05T16:31:30.006Z",
-  "finished_at": null,
-  "outcome": "Actual #148 accepted main; re-anchor E2/E3+publication links against exact squash main, open single curriculum PR after focus checks; finish local durable P2/G checkpoints. #148 actual publication active before next merge.",
+  "heartbeat_at": "2026-12-05T16:20:45.694Z",
+  "expires_at": null,
+  "finished_at": "2026-12-05T16:20:45.694Z",
+  "outcome": "#148 merged independently exact, publication active. #149 current-base authored/dual independent approved, full CI active; P2/G and G4C corrective checkpoints durable. Release lease while hosted gates run; goal active, HOLD guarded next merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -219,7 +219,12 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7441051988",
     "https://github.com/snowch/c-foundry/pull/148#issuecomment-7441085435",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7441086423",
-    "https://github.com/snowch/c-foundry/actions/runs/47540376181"
+    "https://github.com/snowch/c-foundry/actions/runs/47540376181",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7441228498",
+    "https://github.com/snowch/c-foundry/pull/149#issuecomment-7441197074",
+    "https://github.com/snowch/c-foundry/pull/149#issuecomment-7441212345",
+    "https://github.com/snowch/c-foundry/pull/149#issuecomment-7441216097",
+    "https://github.com/snowch/c-foundry/actions/runs/47540872328"
   ],
   "recovery_history": [
     {
@@ -250,5 +255,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-05T16:11:30.006Z"
+  "updated_at": "2026-12-05T16:20:45.694Z"
 }
