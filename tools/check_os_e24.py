@@ -180,8 +180,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", default="gcc")
     parser.add_argument("--chapter", choices=("readiness", "ipc", "both"), default="both")
-    parser.add_argument("--learner-edited", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--learner-edited", action="store_true")
+    mode.add_argument("--phase", choices=("full", "core", "run-only-readiness", "run-only-ipc",
+                                            "learner-cli-readiness", "learner-cli-ipc"),
+                      default="full", help="Internal host/guest CI phase; default runs every contract")
     args = parser.parse_args()
+    if args.phase != "full" and args.chapter != "both":
+        parser.error("CI phases require both chapters")
     cases = {id: case for id, case in CASES.items()
              if args.chapter == "both" or id.startswith(args.chapter)}
     sources = {id: lesson(id).read_text() for id in cases}
@@ -204,48 +210,52 @@ def main():
         def probe(code, caller, prefix=""):
             return prefix + "\n#define main lesson_main\n" + code + "\n#undef main\n" + caller
 
-        for id, (old, new, original, edited) in cases.items():
-            code = sources[id]
+        if args.phase in ("full", "core"):
+            for id, (old, new, original, edited) in cases.items():
+                code = sources[id]
+                if args.learner_edited:
+                    result = run(code)
+                    if result != (0, edited, ""):
+                        raise SystemExit(f"os-{id}: expected {edited!r}, got {result!r}. "
+                                         "Check the documented edit. Sources were not changed.")
+                else:
+                    check(code, original)
+                    check(substitute(code, old, new), edited)
+                    # Original and edited literal oracles must discriminate.
+                    assert run(substitute(code, old, new)) != (0, original, "")
+                    print("PASS E2.4 original and literal edit: os-" + id)
             if args.learner_edited:
-                result = run(code)
-                if result != (0, edited, ""):
-                    raise SystemExit(f"os-{id}: expected {edited!r}, got {result!r}. "
-                                     "Check the documented edit. Sources were not changed.")
-            else:
-                check(code, original)
-                check(substitute(code, old, new), edited)
-                # Original and edited literal oracles must discriminate.
-                assert run(substitute(code, old, new)) != (0, original, "")
-                print("PASS E2.4 original and literal edit: os-" + id)
-        if args.learner_edited:
-            print("PASS E2.4 documented learner edits; sources unchanged")
+                print("PASS E2.4 documented learner edits; sources unchanged")
+                return
+
+            if "readiness-2" in cases:
+                code = sources["readiness-2"]
+                literal = "PASS independent retry offsets, boundedness and publication"
+                check(probe(code, RETRY_PROBE), literal)
+                # Safe wrong-result mutation: overwrite an earlier result on timeout.
+                wrong = substitute(code, "case TIMEOUT: return EXPIRED;",
+                                   "case TIMEOUT: out[0] = 'X'; return EXPIRED;")
+                assert run(probe(wrong, RETRY_PROBE)) != (0, literal, "")
+                print("PASS E2.4 independent retry failure and boundedness oracle")
+            if "ipc-1" in cases:
+                literal = "PASS literal frame split, binary, length and preserved output contract"
+                for id in ("ipc-1", "ipc-2"):
+                    code = sources[id]
+                    check(probe(code, FRAME_PROBE), literal)
+                    # Reject a legal max-length value: no out-of-bounds mutation.
+                    wrong = substitute(code, "in[i] > LIMIT", "in[i] >= LIMIT")
+                    assert run(probe(wrong, FRAME_PROBE)) != (0, literal, "")
+                print("PASS E2.4 independent framing oracle on both decoder copies")
+                code = sources["ipc-3"]
+                literal = "PASS independently observed ownership, acquisition and cleanup errors"
+                check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)
+                wrong = substitute(code, "if (result == OK) { out[0]",
+                                   "if (result == OK || result == EXPIRED) { out[0]")
+                assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, "")
+                print("PASS E2.4 independent resource ownership and failed publication oracle")
+        if args.phase == "core":
             return
 
-        if "readiness-2" in cases:
-            code = sources["readiness-2"]
-            literal = "PASS independent retry offsets, boundedness and publication"
-            check(probe(code, RETRY_PROBE), literal)
-            # Safe wrong-result mutation: overwrite an earlier result on timeout.
-            wrong = substitute(code, "case TIMEOUT: return EXPIRED;",
-                               "case TIMEOUT: out[0] = 'X'; return EXPIRED;")
-            assert run(probe(wrong, RETRY_PROBE)) != (0, literal, "")
-            print("PASS E2.4 independent retry failure and boundedness oracle")
-        if "ipc-1" in cases:
-            literal = "PASS literal frame split, binary, length and preserved output contract"
-            for id in ("ipc-1", "ipc-2"):
-                code = sources[id]
-                check(probe(code, FRAME_PROBE), literal)
-                # Reject a legal max-length value: no out-of-bounds mutation.
-                wrong = substitute(code, "in[i] > LIMIT", "in[i] >= LIMIT")
-                assert run(probe(wrong, FRAME_PROBE)) != (0, literal, "")
-            print("PASS E2.4 independent framing oracle on both decoder copies")
-            code = sources["ipc-3"]
-            literal = "PASS independently observed ownership, acquisition and cleanup errors"
-            check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)
-            wrong = substitute(code, "if (result == OK) { out[0]",
-                               "if (result == OK || result == EXPIRED) { out[0]")
-            assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, "")
-            print("PASS E2.4 independent resource ownership and failed publication oracle")
         # Actual edited CLI runs on a disposable copy, not a generated result.
         tree = scratch / "learner"
         tool = tree / "tools/check_os_e24.py"
@@ -267,6 +277,8 @@ def main():
                     "SANITIZE", "KEEP_FILES"):
             env.pop(key, None)
         for id, (_, _, _, edited) in cases.items():
+            if args.phase != "full" and args.phase != "run-only-" + id.split("-")[0]:
+                continue
             made = subprocess.run(["make", "example", "EXAMPLE=os-" + id,
                                    "RUN_ONLY=1", "CC=" + args.compiler],
                                   cwd=tree, env=env, capture_output=True,
@@ -274,8 +286,13 @@ def main():
             assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == (
                 0, edited, "")
         assert all(path.read_text() == code for path, code in edited_sources.items())
+        if args.phase.startswith("run-only-"):
+            print("PASS E2.4 actual edited Run Only and preserved sources: " + args.phase.removeprefix("run-only-"))
+            return
         chapters = ("readiness", "ipc") if args.chapter == "both" else (args.chapter,)
         for chapter in chapters:
+            if args.phase != "full" and args.phase != "learner-cli-" + chapter:
+                continue
             cmd = ["python3", str(tool), "--compiler", args.compiler,
                    "--chapter", chapter, "--learner-edited"]
             p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
@@ -291,7 +308,11 @@ def main():
             assert all(path.read_text() == code for path, code in edited_sources.items()
                        if path != bad)
             bad.write_text(edited_sources[bad])
-        print("PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources")
+        if args.phase == "full":
+            print("PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources")
+        else:
+            print("PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources: " +
+                  args.phase.removeprefix("learner-cli-"))
 
 
 if __name__ == "__main__":

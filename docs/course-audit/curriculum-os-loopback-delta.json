@@ -1,6 +1,6 @@
 {
   "baseline": "7916beab0ad5a289601bcd5179e51aafba76bc36",
-  "scope": "One E3 loopback TCP prerequisite chapter; exact current route/ordinal and changed-field delta, prior history preserved. Exact internal E2.4 predecessor of combined local E2.4/E3 candidate; Actual accepted #148 squash f5f8bbac retains #147 squash d511ae219 and earlier #139, #146, #144 and #145.",
+  "scope": "One E3 loopback TCP prerequisite chapter; exact current route/ordinal and changed-field delta, prior history preserved. Exact internal E2.4 predecessor of combined local E2.4/E3 candidate; Actual accepted #148 squash f5f8bbac retains #147 squash d511ae219 and earlier #139, #146, #144 and #145. Includes exact scoped E2.4/E3 checker phase isolation for hosted emulated CPU deadlines; full learner coverage and historical E2.4 predecessor retained.",
   "items": [
     {
       "chapter": "atomics",
@@ -180,6 +180,1562 @@
       ],
       "replacement": [
         "Next lesson · Chapter 43A loopback listener and connected sockets"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line183",
+      "original": [
+        "    parser.add_argument(\"--learner-edited\", action=\"store_true\")"
+      ],
+      "replacement": [
+        "    mode = parser.add_mutually_exclusive_group()"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line184",
+      "original": [
+        "    args = parser.parse_args()"
+      ],
+      "replacement": [
+        "    mode.add_argument(\"--learner-edited\", action=\"store_true\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line185",
+      "original": [
+        "    cases = {id: case for id, case in CASES.items()"
+      ],
+      "replacement": [
+        "    mode.add_argument(\"--phase\", choices=(\"full\", \"core\", \"run-only-readiness\", \"run-only-ipc\","
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line186",
+      "original": [
+        "             if args.chapter == \"both\" or id.startswith(args.chapter)}"
+      ],
+      "replacement": [
+        "                                            \"learner-cli-readiness\", \"learner-cli-ipc\"),"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line187",
+      "original": [
+        "    sources = {id: lesson(id).read_text() for id in cases}"
+      ],
+      "replacement": [
+        "                      default=\"full\", help=\"Internal host/guest CI phase; default runs every contract\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line188",
+      "original": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-e24-\") as temp:"
+      ],
+      "replacement": [
+        "    args = parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line189",
+      "original": [
+        "        scratch = pathlib.Path(temp)"
+      ],
+      "replacement": [
+        "    if args.phase != \"full\" and args.chapter != \"both\":"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line190",
+      "original": [
+        "        src, exe = scratch / \"main.c\", scratch / \"example\""
+      ],
+      "replacement": [
+        "        parser.error(\"CI phases require both chapters\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line191",
+      "original": [
+        "        cc = shlex.split(args.compiler)"
+      ],
+      "replacement": [
+        "    cases = {id: case for id, case in CASES.items()"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line192",
+      "original": [],
+      "replacement": [
+        "             if args.chapter == \"both\" or id.startswith(args.chapter)}"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line193",
+      "original": [
+        "        def run(source):"
+      ],
+      "replacement": [
+        "    sources = {id: lesson(id).read_text() for id in cases}"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line194",
+      "original": [
+        "            src.write_text(source)"
+      ],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-e24-\") as temp:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line195",
+      "original": [
+        "            subprocess.run(cc + FLAGS + [str(src), \"-o\", str(exe)], check=True, timeout=60)"
+      ],
+      "replacement": [
+        "        scratch = pathlib.Path(temp)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line196",
+      "original": [
+        "            p = subprocess.run([str(exe)], cwd=scratch, timeout=15,"
+      ],
+      "replacement": [
+        "        src, exe = scratch / \"main.c\", scratch / \"example\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line197",
+      "original": [
+        "                               capture_output=True, text=True)"
+      ],
+      "replacement": [
+        "        cc = shlex.split(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line198",
+      "original": [
+        "            return p.returncode, p.stdout.strip(), p.stderr"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line199",
+      "original": [],
+      "replacement": [
+        "        def run(source):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line200",
+      "original": [
+        "        def check(code, expected):"
+      ],
+      "replacement": [
+        "            src.write_text(source)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line201",
+      "original": [
+        "            result = run(code)"
+      ],
+      "replacement": [
+        "            subprocess.run(cc + FLAGS + [str(src), \"-o\", str(exe)], check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line202",
+      "original": [
+        "            assert result == (0, expected, \"\"), (expected, result)"
+      ],
+      "replacement": [
+        "            p = subprocess.run([str(exe)], cwd=scratch, timeout=15,"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line203",
+      "original": [],
+      "replacement": [
+        "                               capture_output=True, text=True)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line204",
+      "original": [
+        "        def probe(code, caller, prefix=\"\"):"
+      ],
+      "replacement": [
+        "            return p.returncode, p.stdout.strip(), p.stderr"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line205",
+      "original": [
+        "            return prefix + \"\\n#define main lesson_main\\n\" + code + \"\\n#undef main\\n\" + caller"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line206",
+      "original": [],
+      "replacement": [
+        "        def check(code, expected):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line207",
+      "original": [
+        "        for id, (old, new, original, edited) in cases.items():"
+      ],
+      "replacement": [
+        "            result = run(code)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line208",
+      "original": [
+        "            code = sources[id]"
+      ],
+      "replacement": [
+        "            assert result == (0, expected, \"\"), (expected, result)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line209",
+      "original": [
+        "            if args.learner_edited:"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line210",
+      "original": [
+        "                result = run(code)"
+      ],
+      "replacement": [
+        "        def probe(code, caller, prefix=\"\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line211",
+      "original": [
+        "                if result != (0, edited, \"\"):"
+      ],
+      "replacement": [
+        "            return prefix + \"\\n#define main lesson_main\\n\" + code + \"\\n#undef main\\n\" + caller"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line212",
+      "original": [
+        "                    raise SystemExit(f\"os-{id}: expected {edited!r}, got {result!r}. \""
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line213",
+      "original": [
+        "                                     \"Check the documented edit. Sources were not changed.\")"
+      ],
+      "replacement": [
+        "        if args.phase in (\"full\", \"core\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line214",
+      "original": [
+        "            else:"
+      ],
+      "replacement": [
+        "            for id, (old, new, original, edited) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line215",
+      "original": [
+        "                check(code, original)"
+      ],
+      "replacement": [
+        "                code = sources[id]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line216",
+      "original": [
+        "                check(substitute(code, old, new), edited)"
+      ],
+      "replacement": [
+        "                if args.learner_edited:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line217",
+      "original": [
+        "                # Original and edited literal oracles must discriminate."
+      ],
+      "replacement": [
+        "                    result = run(code)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line218",
+      "original": [
+        "                assert run(substitute(code, old, new)) != (0, original, \"\")"
+      ],
+      "replacement": [
+        "                    if result != (0, edited, \"\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line219",
+      "original": [
+        "                print(\"PASS E2.4 original and literal edit: os-\" + id)"
+      ],
+      "replacement": [
+        "                        raise SystemExit(f\"os-{id}: expected {edited!r}, got {result!r}. \""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line220",
+      "original": [
+        "        if args.learner_edited:"
+      ],
+      "replacement": [
+        "                                         \"Check the documented edit. Sources were not changed.\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line221",
+      "original": [
+        "            print(\"PASS E2.4 documented learner edits; sources unchanged\")"
+      ],
+      "replacement": [
+        "                else:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line222",
+      "original": [
+        "            return"
+      ],
+      "replacement": [
+        "                    check(code, original)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line223",
+      "original": [],
+      "replacement": [
+        "                    check(substitute(code, old, new), edited)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line224",
+      "original": [
+        "        if \"readiness-2\" in cases:"
+      ],
+      "replacement": [
+        "                    # Original and edited literal oracles must discriminate."
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line225",
+      "original": [
+        "            code = sources[\"readiness-2\"]"
+      ],
+      "replacement": [
+        "                    assert run(substitute(code, old, new)) != (0, original, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line226",
+      "original": [
+        "            literal = \"PASS independent retry offsets, boundedness and publication\""
+      ],
+      "replacement": [
+        "                    print(\"PASS E2.4 original and literal edit: os-\" + id)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line227",
+      "original": [
+        "            check(probe(code, RETRY_PROBE), literal)"
+      ],
+      "replacement": [
+        "            if args.learner_edited:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line228",
+      "original": [
+        "            # Safe wrong-result mutation: overwrite an earlier result on timeout."
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 documented learner edits; sources unchanged\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line229",
+      "original": [
+        "            wrong = substitute(code, \"case TIMEOUT: return EXPIRED;\","
+      ],
+      "replacement": [
+        "                return"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line230",
+      "original": [
+        "                               \"case TIMEOUT: out[0] = 'X'; return EXPIRED;\")"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line231",
+      "original": [
+        "            assert run(probe(wrong, RETRY_PROBE)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "            if \"readiness-2\" in cases:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line232",
+      "original": [
+        "            print(\"PASS E2.4 independent retry failure and boundedness oracle\")"
+      ],
+      "replacement": [
+        "                code = sources[\"readiness-2\"]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line233",
+      "original": [
+        "        if \"ipc-1\" in cases:"
+      ],
+      "replacement": [
+        "                literal = \"PASS independent retry offsets, boundedness and publication\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line234",
+      "original": [
+        "            literal = \"PASS literal frame split, binary, length and preserved output contract\""
+      ],
+      "replacement": [
+        "                check(probe(code, RETRY_PROBE), literal)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line235",
+      "original": [
+        "            for id in (\"ipc-1\", \"ipc-2\"):"
+      ],
+      "replacement": [
+        "                # Safe wrong-result mutation: overwrite an earlier result on timeout."
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line236",
+      "original": [
+        "                code = sources[id]"
+      ],
+      "replacement": [
+        "                wrong = substitute(code, \"case TIMEOUT: return EXPIRED;\","
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line237",
+      "original": [
+        "                check(probe(code, FRAME_PROBE), literal)"
+      ],
+      "replacement": [
+        "                                   \"case TIMEOUT: out[0] = 'X'; return EXPIRED;\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line238",
+      "original": [
+        "                # Reject a legal max-length value: no out-of-bounds mutation."
+      ],
+      "replacement": [
+        "                assert run(probe(wrong, RETRY_PROBE)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line239",
+      "original": [
+        "                wrong = substitute(code, \"in[i] > LIMIT\", \"in[i] >= LIMIT\")"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent retry failure and boundedness oracle\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line240",
+      "original": [
+        "                assert run(probe(wrong, FRAME_PROBE)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "            if \"ipc-1\" in cases:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line241",
+      "original": [
+        "            print(\"PASS E2.4 independent framing oracle on both decoder copies\")"
+      ],
+      "replacement": [
+        "                literal = \"PASS literal frame split, binary, length and preserved output contract\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line242",
+      "original": [
+        "            code = sources[\"ipc-3\"]"
+      ],
+      "replacement": [
+        "                for id in (\"ipc-1\", \"ipc-2\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line243",
+      "original": [
+        "            literal = \"PASS independently observed ownership, acquisition and cleanup errors\""
+      ],
+      "replacement": [
+        "                    code = sources[id]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line244",
+      "original": [
+        "            check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)"
+      ],
+      "replacement": [
+        "                    check(probe(code, FRAME_PROBE), literal)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line245",
+      "original": [
+        "            wrong = substitute(code, \"if (result == OK) { out[0]\","
+      ],
+      "replacement": [
+        "                    # Reject a legal max-length value: no out-of-bounds mutation."
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line246",
+      "original": [
+        "                               \"if (result == OK || result == EXPIRED) { out[0]\")"
+      ],
+      "replacement": [
+        "                    wrong = substitute(code, \"in[i] > LIMIT\", \"in[i] >= LIMIT\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line247",
+      "original": [
+        "            assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "                    assert run(probe(wrong, FRAME_PROBE)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line248",
+      "original": [
+        "            print(\"PASS E2.4 independent resource ownership and failed publication oracle\")"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent framing oracle on both decoder copies\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line249",
+      "original": [
+        "        # Actual edited CLI runs on a disposable copy, not a generated result."
+      ],
+      "replacement": [
+        "                code = sources[\"ipc-3\"]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line250",
+      "original": [
+        "        tree = scratch / \"learner\""
+      ],
+      "replacement": [
+        "                literal = \"PASS independently observed ownership, acquisition and cleanup errors\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line251",
+      "original": [
+        "        tool = tree / \"tools/check_os_e24.py\""
+      ],
+      "replacement": [
+        "                check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line252",
+      "original": [
+        "        tool.parent.mkdir(parents=True)"
+      ],
+      "replacement": [
+        "                wrong = substitute(code, \"if (result == OK) { out[0]\","
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line253",
+      "original": [
+        "        tool.write_text(pathlib.Path(__file__).read_text())"
+      ],
+      "replacement": [
+        "                                   \"if (result == OK || result == EXPIRED) { out[0]\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line254",
+      "original": [
+        "        edited_sources = {}"
+      ],
+      "replacement": [
+        "                assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line255",
+      "original": [
+        "        for id, (old, new, _, _) in cases.items():"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent resource ownership and failed publication oracle\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line256",
+      "original": [
+        "            path = tree / lesson(id).relative_to(ROOT)"
+      ],
+      "replacement": [
+        "        if args.phase == \"core\":"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line257",
+      "original": [
+        "            path.parent.mkdir(parents=True)"
+      ],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line258",
+      "original": [
+        "            edited_sources[path] = substitute(sources[id], old, new)"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line259",
+      "original": [
+        "            path.write_text(edited_sources[path])"
+      ],
+      "replacement": [
+        "        # Actual edited CLI runs on a disposable copy, not a generated result."
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line260",
+      "original": [
+        "        # Test the actual documented Run Only commands after edits, not just"
+      ],
+      "replacement": [
+        "        tree = scratch / \"learner\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line261",
+      "original": [
+        "        # the checker. Keep make's inherited recursive flags out of the copy."
+      ],
+      "replacement": [
+        "        tool = tree / \"tools/check_os_e24.py\""
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line262",
+      "original": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
+      ],
+      "replacement": [
+        "        tool.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line263",
+      "original": [
+        "                         \"native/examples/tests.json\"):"
+      ],
+      "replacement": [
+        "        tool.write_text(pathlib.Path(__file__).read_text())"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line264",
+      "original": [
+        "            shutil.copyfile(ROOT / relative, tree / relative)"
+      ],
+      "replacement": [
+        "        edited_sources = {}"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line265",
+      "original": [
+        "        env = os.environ.copy()"
+      ],
+      "replacement": [
+        "        for id, (old, new, _, _) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line266",
+      "original": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
+      ],
+      "replacement": [
+        "            path = tree / lesson(id).relative_to(ROOT)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line267",
+      "original": [
+        "                    \"SANITIZE\", \"KEEP_FILES\"):"
+      ],
+      "replacement": [
+        "            path.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line268",
+      "original": [
+        "            env.pop(key, None)"
+      ],
+      "replacement": [
+        "            edited_sources[path] = substitute(sources[id], old, new)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line269",
+      "original": [
+        "        for id, (_, _, _, edited) in cases.items():"
+      ],
+      "replacement": [
+        "            path.write_text(edited_sources[path])"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line270",
+      "original": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=os-\" + id,"
+      ],
+      "replacement": [
+        "        # Test the actual documented Run Only commands after edits, not just"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line271",
+      "original": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ],
+      "replacement": [
+        "        # the checker. Keep make's inherited recursive flags out of the copy."
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line272",
+      "original": [
+        "                                  cwd=tree, env=env, capture_output=True,"
+      ],
+      "replacement": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line273",
+      "original": [
+        "                                  text=True, timeout=90)"
+      ],
+      "replacement": [
+        "                         \"native/examples/tests.json\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line274",
+      "original": [
+        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == ("
+      ],
+      "replacement": [
+        "            shutil.copyfile(ROOT / relative, tree / relative)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line275",
+      "original": [
+        "                0, edited, \"\")"
+      ],
+      "replacement": [
+        "        env = os.environ.copy()"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line276",
+      "original": [
+        "        assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ],
+      "replacement": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line277",
+      "original": [
+        "        chapters = (\"readiness\", \"ipc\") if args.chapter == \"both\" else (args.chapter,)"
+      ],
+      "replacement": [
+        "                    \"SANITIZE\", \"KEEP_FILES\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line278",
+      "original": [
+        "        for chapter in chapters:"
+      ],
+      "replacement": [
+        "            env.pop(key, None)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line279",
+      "original": [
+        "            cmd = [\"python3\", str(tool), \"--compiler\", args.compiler,"
+      ],
+      "replacement": [
+        "        for id, (_, _, _, edited) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line280",
+      "original": [
+        "                   \"--chapter\", chapter, \"--learner-edited\"]"
+      ],
+      "replacement": [
+        "            if args.phase != \"full\" and args.phase != \"run-only-\" + id.split(\"-\")[0]:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line281",
+      "original": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ],
+      "replacement": [
+        "                continue"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line282",
+      "original": [
+        "            assert (p.returncode, p.stdout.strip(), p.stderr) == ("
+      ],
+      "replacement": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=os-\" + id,"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line283",
+      "original": [
+        "                0, \"PASS E2.4 documented learner edits; sources unchanged\", \"\")"
+      ],
+      "replacement": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line284",
+      "original": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ],
+      "replacement": [
+        "                                  cwd=tree, env=env, capture_output=True,"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line285",
+      "original": [
+        "            bad_id = next(id for id in cases if id.startswith(chapter))"
+      ],
+      "replacement": [
+        "                                  text=True, timeout=90)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line286",
+      "original": [
+        "            bad = tree / lesson(bad_id).relative_to(ROOT)"
+      ],
+      "replacement": [
+        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line287",
+      "original": [
+        "            bad.write_text(sources[bad_id])"
+      ],
+      "replacement": [
+        "                0, edited, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line288",
+      "original": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line289",
+      "original": [
+        "            assert p.returncode == 1 and \"Sources were not changed\" in p.stderr"
+      ],
+      "replacement": [
+        "        if args.phase.startswith(\"run-only-\"):"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line290",
+      "original": [
+        "            assert bad.read_text() == sources[bad_id]"
+      ],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited Run Only and preserved sources: \" + args.phase.removeprefix(\"run-only-\"))"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line291",
+      "original": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items()"
+      ],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line292",
+      "original": [
+        "                       if path != bad)"
+      ],
+      "replacement": [
+        "        chapters = (\"readiness\", \"ipc\") if args.chapter == \"both\" else (args.chapter,)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line293",
+      "original": [
+        "            bad.write_text(edited_sources[bad])"
+      ],
+      "replacement": [
+        "        for chapter in chapters:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line294",
+      "original": [
+        "        print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources\")"
+      ],
+      "replacement": [
+        "            if args.phase != \"full\" and args.phase != \"learner-cli-\" + chapter:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line295",
+      "original": [],
+      "replacement": [
+        "                continue"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line296",
+      "original": [],
+      "replacement": [
+        "            cmd = [\"python3\", str(tool), \"--compiler\", args.compiler,"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line297",
+      "original": [
+        "if __name__ == \"__main__\":"
+      ],
+      "replacement": [
+        "                   \"--chapter\", chapter, \"--learner-edited\"]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line298",
+      "original": [
+        "    main()"
+      ],
+      "replacement": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line299",
+      "original": [],
+      "replacement": [
+        "            assert (p.returncode, p.stdout.strip(), p.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line300",
+      "original": [],
+      "replacement": [
+        "                0, \"PASS E2.4 documented learner edits; sources unchanged\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line301",
+      "original": [],
+      "replacement": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line302",
+      "original": [],
+      "replacement": [
+        "            bad_id = next(id for id in cases if id.startswith(chapter))"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line303",
+      "original": [],
+      "replacement": [
+        "            bad = tree / lesson(bad_id).relative_to(ROOT)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line304",
+      "original": [],
+      "replacement": [
+        "            bad.write_text(sources[bad_id])"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line305",
+      "original": [],
+      "replacement": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line306",
+      "original": [],
+      "replacement": [
+        "            assert p.returncode == 1 and \"Sources were not changed\" in p.stderr"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line307",
+      "original": [],
+      "replacement": [
+        "            assert bad.read_text() == sources[bad_id]"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line308",
+      "original": [],
+      "replacement": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items()"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line309",
+      "original": [],
+      "replacement": [
+        "                       if path != bad)"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "            bad.write_text(edited_sources[bad])"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line311",
+      "original": [],
+      "replacement": [
+        "        if args.phase == \"full\":"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line312",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources\")"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line313",
+      "original": [],
+      "replacement": [
+        "        else:"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line314",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources: \" +"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line315",
+      "original": [],
+      "replacement": [
+        "                  args.phase.removeprefix(\"learner-cli-\"))"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line318",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-ipc",
+      "route": "#/chapter/os-ipc/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line319",
+      "original": [],
+      "replacement": [
+        "    main()"
       ]
     },
     {
@@ -4321,7 +5877,7 @@
       "field": "line258",
       "original": [],
       "replacement": [
-        "    parser.add_argument(\"--learner-edited\", action=\"store_true\")"
+        "    mode = parser.add_mutually_exclusive_group()"
       ]
     },
     {
@@ -4331,7 +5887,7 @@
       "field": "line259",
       "original": [],
       "replacement": [
-        "    args = parser.parse_args()"
+        "    mode.add_argument(\"--learner-edited\", action=\"store_true\")"
       ]
     },
     {
@@ -4351,7 +5907,7 @@
       "field": "line260",
       "original": [],
       "replacement": [
-        "    cc = shlex.split(args.compiler)"
+        "    mode.add_argument(\"--phase\", choices=(\"full\", \"core\", \"run-only\", \"learner-cli\"),"
       ]
     },
     {
@@ -4361,7 +5917,7 @@
       "field": "line261",
       "original": [],
       "replacement": [
-        "    files = {n: {p.name: p.read_text() for p in lesson(n).iterdir()"
+        "                      default=\"full\", help=\"Internal host/guest CI phase; default runs every contract\")"
       ]
     },
     {
@@ -4371,7 +5927,7 @@
       "field": "line262",
       "original": [],
       "replacement": [
-        "                 if p.suffix in (\".c\", \".h\")} for n in CASES}"
+        "    args = parser.parse_args()"
       ]
     },
     {
@@ -4381,7 +5937,7 @@
       "field": "line263",
       "original": [],
       "replacement": [
-        "    # Same implementations used in every lesson; do not silently duplicate or"
+        "    cc = shlex.split(args.compiler)"
       ]
     },
     {
@@ -4391,7 +5947,7 @@
       "field": "line264",
       "original": [],
       "replacement": [
-        "    # drift from the accepted earlier portable decoder."
+        "    files = {n: {p.name: p.read_text() for p in lesson(n).iterdir()"
       ]
     },
     {
@@ -4401,7 +5957,7 @@
       "field": "line265",
       "original": [],
       "replacement": [
-        "    assert all(files[n][\"local.c\"] == files[1][\"local.c\"] and"
+        "                 if p.suffix in (\".c\", \".h\")} for n in CASES}"
       ]
     },
     {
@@ -4411,7 +5967,7 @@
       "field": "line266",
       "original": [],
       "replacement": [
-        "               files[n][\"local.h\"] == files[1][\"local.h\"] for n in CASES)"
+        "    # Same implementations used in every lesson; do not silently duplicate or"
       ]
     },
     {
@@ -4421,7 +5977,7 @@
       "field": "line267",
       "original": [],
       "replacement": [
-        "    for name in (\"frame.h\", \"framed.h\"):"
+        "    # drift from the accepted earlier portable decoder."
       ]
     },
     {
@@ -4431,7 +5987,7 @@
       "field": "line268",
       "original": [],
       "replacement": [
-        "        assert files[2][name] == files[3][name]"
+        "    assert all(files[n][\"local.c\"] == files[1][\"local.c\"] and"
       ]
     },
     {
@@ -4441,7 +5997,7 @@
       "field": "line269",
       "original": [],
       "replacement": [
-        "    prior = (ROOT / \"native/examples/os-ipc-1/main.c\").read_text()"
+        "               files[n][\"local.h\"] == files[1][\"local.h\"] for n in CASES)"
       ]
     },
     {
@@ -4461,7 +6017,7 @@
       "field": "line270",
       "original": [],
       "replacement": [
-        "    decoder = prior[prior.index(\"enum { LIMIT\"):prior.index(\"\\nint main(void)\")].rstrip()"
+        "    for name in (\"frame.h\", \"framed.h\"):"
       ]
     },
     {
@@ -4471,7 +6027,7 @@
       "field": "line271",
       "original": [],
       "replacement": [
-        "    expected_header = (\"#ifndef FRAME_H\\n#define FRAME_H\\n\\n#include <stddef.h>\\n\\n\""
+        "        assert files[2][name] == files[3][name]"
       ]
     },
     {
@@ -4481,7 +6037,7 @@
       "field": "line272",
       "original": [],
       "replacement": [
-        "                       \"/* Extracted unchanged from os-ipc/1; only the header wrapper is new. */\\n\""
+        "    prior = (ROOT / \"native/examples/os-ipc-1/main.c\").read_text()"
       ]
     },
     {
@@ -4491,7 +6047,7 @@
       "field": "line273",
       "original": [],
       "replacement": [
-        "                       + decoder + \"\\n\\n#endif\\n\")"
+        "    decoder = prior[prior.index(\"enum { LIMIT\"):prior.index(\"\\nint main(void)\")].rstrip()"
       ]
     },
     {
@@ -4501,7 +6057,17 @@
       "field": "line274",
       "original": [],
       "replacement": [
-        "    assert files[2][\"frame.h\"] == expected_header"
+        "    expected_header = (\"#ifndef FRAME_H\\n#define FRAME_H\\n\\n#include <stddef.h>\\n\\n\""
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line275",
+      "original": [],
+      "replacement": [
+        "                       \"/* Extracted unchanged from os-ipc/1; only the header wrapper is new. */\\n\""
       ]
     },
     {
@@ -4511,7 +6077,7 @@
       "field": "line276",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix=\"foundry-loopback-\") as directory:"
+        "                       + decoder + \"\\n\\n#endif\\n\")"
       ]
     },
     {
@@ -4521,17 +6087,17 @@
       "field": "line277",
       "original": [],
       "replacement": [
-        "        scratch = pathlib.Path(directory)"
+        "    assert files[2][\"frame.h\"] == expected_header"
       ]
     },
     {
       "chapter": "os-loopback",
       "route": "#/chapter/os-loopback/practice",
       "source": "tools/check_os_loopback.py",
-      "field": "line278",
+      "field": "line279",
       "original": [],
       "replacement": [
-        "        exe = scratch / \"example\""
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-loopback-\") as directory:"
       ]
     },
     {
@@ -4541,7 +6107,7 @@
       "field": "line280",
       "original": [],
       "replacement": [
-        "        def run(selected, probe=False):"
+        "        scratch = pathlib.Path(directory)"
       ]
     },
     {
@@ -4551,17 +6117,7 @@
       "field": "line281",
       "original": [],
       "replacement": [
-        "            for name, content in selected.items():"
-      ]
-    },
-    {
-      "chapter": "os-loopback",
-      "route": "#/chapter/os-loopback/practice",
-      "source": "tools/check_os_loopback.py",
-      "field": "line282",
-      "original": [],
-      "replacement": [
-        "                (scratch / name).write_text(content)"
+        "        exe = scratch / \"example\""
       ]
     },
     {
@@ -4571,7 +6127,7 @@
       "field": "line283",
       "original": [],
       "replacement": [
-        "            if probe:"
+        "        def run(selected, probe=False):"
       ]
     },
     {
@@ -4581,7 +6137,7 @@
       "field": "line284",
       "original": [],
       "replacement": [
-        "                (scratch / \"probe.c\").write_text(PROBE)"
+        "            for name, content in selected.items():"
       ]
     },
     {
@@ -4591,7 +6147,7 @@
       "field": "line285",
       "original": [],
       "replacement": [
-        "                source = [\"probe.c\"]"
+        "                (scratch / name).write_text(content)"
       ]
     },
     {
@@ -4601,7 +6157,7 @@
       "field": "line286",
       "original": [],
       "replacement": [
-        "            else:"
+        "            if probe:"
       ]
     },
     {
@@ -4611,7 +6167,7 @@
       "field": "line287",
       "original": [],
       "replacement": [
-        "                source = [\"main.c\", \"local.c\"]"
+        "                (scratch / \"probe.c\").write_text(PROBE)"
       ]
     },
     {
@@ -4621,7 +6177,7 @@
       "field": "line288",
       "original": [],
       "replacement": [
-        "            subprocess.run(cc + FLAGS + source + [\"-o\", str(exe)], cwd=scratch,"
+        "                source = [\"probe.c\"]"
       ]
     },
     {
@@ -4631,7 +6187,7 @@
       "field": "line289",
       "original": [],
       "replacement": [
-        "                           check=True, timeout=60)"
+        "            else:"
       ]
     },
     {
@@ -4641,7 +6197,7 @@
       "field": "line290",
       "original": [],
       "replacement": [
-        "            result = subprocess.run([str(exe)], cwd=scratch, capture_output=True,"
+        "                source = [\"main.c\", \"local.c\"]"
       ]
     },
     {
@@ -4651,7 +6207,7 @@
       "field": "line291",
       "original": [],
       "replacement": [
-        "                                    text=True, timeout=15)"
+        "            subprocess.run(cc + FLAGS + source + [\"-o\", str(exe)], cwd=scratch,"
       ]
     },
     {
@@ -4661,7 +6217,17 @@
       "field": "line292",
       "original": [],
       "replacement": [
-        "            return result.returncode, result.stdout.strip(), result.stderr"
+        "                           check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line293",
+      "original": [],
+      "replacement": [
+        "            result = subprocess.run([str(exe)], cwd=scratch, capture_output=True,"
       ]
     },
     {
@@ -4671,7 +6237,7 @@
       "field": "line294",
       "original": [],
       "replacement": [
-        "        for n, (old, new, original, edited) in CASES.items():"
+        "                                    text=True, timeout=15)"
       ]
     },
     {
@@ -4681,17 +6247,7 @@
       "field": "line295",
       "original": [],
       "replacement": [
-        "            selected = files[n]"
-      ]
-    },
-    {
-      "chapter": "os-loopback",
-      "route": "#/chapter/os-loopback/practice",
-      "source": "tools/check_os_loopback.py",
-      "field": "line296",
-      "original": [],
-      "replacement": [
-        "            if args.learner_edited:"
+        "            return result.returncode, result.stdout.strip(), result.stderr"
       ]
     },
     {
@@ -4701,7 +6257,7 @@
       "field": "line297",
       "original": [],
       "replacement": [
-        "                observed = run(selected)"
+        "        if args.phase in (\"full\", \"core\"):"
       ]
     },
     {
@@ -4711,7 +6267,7 @@
       "field": "line298",
       "original": [],
       "replacement": [
-        "                if observed != (0, edited, \"\"):"
+        "            for n, (old, new, original, edited) in CASES.items():"
       ]
     },
     {
@@ -4721,7 +6277,7 @@
       "field": "line299",
       "original": [],
       "replacement": [
-        "                    raise SystemExit(f\"Lesson {n}: expected {edited!r}, got {observed!r}. \""
+        "                selected = files[n]"
       ]
     },
     {
@@ -4751,7 +6307,7 @@
       "field": "line300",
       "original": [],
       "replacement": [
-        "                                     \"Check the documented main.c edit; sources were not changed.\")"
+        "                if args.learner_edited:"
       ]
     },
     {
@@ -4761,7 +6317,7 @@
       "field": "line301",
       "original": [],
       "replacement": [
-        "            else:"
+        "                    observed = run(selected)"
       ]
     },
     {
@@ -4771,7 +6327,7 @@
       "field": "line302",
       "original": [],
       "replacement": [
-        "                assert run(selected) == (0, original, \"\")"
+        "                    if observed != (0, edited, \"\"):"
       ]
     },
     {
@@ -4781,7 +6337,7 @@
       "field": "line303",
       "original": [],
       "replacement": [
-        "                mutation = {**selected, \"main.c\": substitute(selected[\"main.c\"], old, new)}"
+        "                        raise SystemExit(f\"Lesson {n}: expected {edited!r}, got {observed!r}. \""
       ]
     },
     {
@@ -4791,7 +6347,7 @@
       "field": "line304",
       "original": [],
       "replacement": [
-        "                observed = run(mutation)"
+        "                                         \"Check the documented main.c edit; sources were not changed.\")"
       ]
     },
     {
@@ -4801,7 +6357,7 @@
       "field": "line305",
       "original": [],
       "replacement": [
-        "                assert observed == (0, edited, \"\") and observed != (0, original, \"\")"
+        "                else:"
       ]
     },
     {
@@ -4811,7 +6367,7 @@
       "field": "line306",
       "original": [],
       "replacement": [
-        "                print(f\"PASS E3 original and literal edit: os-loopback-{n}\")"
+        "                    assert run(selected) == (0, original, \"\")"
       ]
     },
     {
@@ -4821,7 +6377,7 @@
       "field": "line307",
       "original": [],
       "replacement": [
-        "        if args.learner_edited:"
+        "                    mutation = {**selected, \"main.c\": substitute(selected[\"main.c\"], old, new)}"
       ]
     },
     {
@@ -4831,7 +6387,7 @@
       "field": "line308",
       "original": [],
       "replacement": [
-        "            print(\"PASS E3 documented learner edits; sources unchanged\")"
+        "                    observed = run(mutation)"
       ]
     },
     {
@@ -4841,7 +6397,7 @@
       "field": "line309",
       "original": [],
       "replacement": [
-        "            return"
+        "                    assert observed == (0, edited, \"\") and observed != (0, original, \"\")"
       ]
     },
     {
@@ -4858,10 +6414,20 @@
       "chapter": "os-loopback",
       "route": "#/chapter/os-loopback/practice",
       "source": "tools/check_os_loopback.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "                    print(f\"PASS E3 original and literal edit: os-loopback-{n}\")"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
       "field": "line311",
       "original": [],
       "replacement": [
-        "        selected = files[2]"
+        "            if args.learner_edited:"
       ]
     },
     {
@@ -4871,7 +6437,7 @@
       "field": "line312",
       "original": [],
       "replacement": [
-        "        assert run(selected, True) == (0, EXPECTED_PROBE, \"\")"
+        "                print(\"PASS E3 documented learner edits; sources unchanged\")"
       ]
     },
     {
@@ -4881,17 +6447,7 @@
       "field": "line313",
       "original": [],
       "replacement": [
-        "        # Wildcard mutation is guarded BEFORE the actual bind call; it never"
-      ]
-    },
-    {
-      "chapter": "os-loopback",
-      "route": "#/chapter/os-loopback/practice",
-      "source": "tools/check_os_loopback.py",
-      "field": "line314",
-      "original": [],
-      "replacement": [
-        "        # opens a wildcard listener or connects to an external endpoint."
+        "                return"
       ]
     },
     {
@@ -4901,7 +6457,7 @@
       "field": "line315",
       "original": [],
       "replacement": [
-        "        for name, old, new in ("
+        "            selected = files[2]"
       ]
     },
     {
@@ -4911,7 +6467,7 @@
       "field": "line316",
       "original": [],
       "replacement": [
-        "            (\"local.c\", \"htonl(INADDR_LOOPBACK) }\\n    };\", \"htonl(INADDR_ANY) }\\n    };\"),"
+        "            assert run(selected, True) == (0, EXPECTED_PROBE, \"\")"
       ]
     },
     {
@@ -4921,7 +6477,7 @@
       "field": "line317",
       "original": [],
       "replacement": [
-        "            (\"local.c\", \"error != 0) return 0;\", \"error < 0) return 0;\"),"
+        "            # Wildcard mutation is guarded BEFORE the actual bind call; it never"
       ]
     },
     {
@@ -4931,7 +6487,7 @@
       "field": "line318",
       "original": [],
       "replacement": [
-        "            (\"local.c\", \"write(fd, bytes + sent, request)\", \"write(fd, bytes, request)\"),"
+        "            # opens a wildcard listener or connects to an external endpoint."
       ]
     },
     {
@@ -4941,7 +6497,7 @@
       "field": "line319",
       "original": [],
       "replacement": [
-        "            (\"framed.h\", \"end(d) ? BOUNDARY_OK : INCOMPLETE\", \"end(d) ? BOUNDARY_OK : BOUNDARY_OK\"),"
+        "            for name, old, new in ("
       ]
     },
     {
@@ -4961,7 +6517,7 @@
       "field": "line320",
       "original": [],
       "replacement": [
-        "            (\"local.c\", \"if (!release(&link->peer, closed)) ok = 0;\", \"/* omitted peer release */\"),"
+        "                (\"local.c\", \"htonl(INADDR_LOOPBACK) }\\n    };\", \"htonl(INADDR_ANY) }\\n    };\"),"
       ]
     },
     {
@@ -4971,7 +6527,7 @@
       "field": "line321",
       "original": [],
       "replacement": [
-        "        ):"
+        "                (\"local.c\", \"error != 0) return 0;\", \"error < 0) return 0;\"),"
       ]
     },
     {
@@ -4981,7 +6537,7 @@
       "field": "line322",
       "original": [],
       "replacement": [
-        "            wrong = {**selected, name: substitute(selected[name], old, new)}"
+        "                (\"local.c\", \"write(fd, bytes + sent, request)\", \"write(fd, bytes, request)\"),"
       ]
     },
     {
@@ -4991,7 +6547,7 @@
       "field": "line323",
       "original": [],
       "replacement": [
-        "            assert run(wrong, True) != (0, EXPECTED_PROBE, \"\")"
+        "                (\"framed.h\", \"end(d) ? BOUNDARY_OK : INCOMPLETE\", \"end(d) ? BOUNDARY_OK : BOUNDARY_OK\"),"
       ]
     },
     {
@@ -5001,7 +6557,17 @@
       "field": "line324",
       "original": [],
       "replacement": [
-        "        print(\"PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls\")"
+        "                (\"local.c\", \"if (!release(&link->peer, closed)) ok = 0;\", \"/* omitted peer release */\"),"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line325",
+      "original": [],
+      "replacement": [
+        "            ):"
       ]
     },
     {
@@ -5011,7 +6577,7 @@
       "field": "line326",
       "original": [],
       "replacement": [
-        "        # Follow the actual learner workflow in a disposable tree."
+        "                wrong = {**selected, name: substitute(selected[name], old, new)}"
       ]
     },
     {
@@ -5021,7 +6587,7 @@
       "field": "line327",
       "original": [],
       "replacement": [
-        "        tree = scratch / \"learner\""
+        "                assert run(wrong, True) != (0, EXPECTED_PROBE, \"\")"
       ]
     },
     {
@@ -5031,17 +6597,7 @@
       "field": "line328",
       "original": [],
       "replacement": [
-        "        tool = tree / \"tools/check_os_loopback.py\""
-      ]
-    },
-    {
-      "chapter": "os-loopback",
-      "route": "#/chapter/os-loopback/practice",
-      "source": "tools/check_os_loopback.py",
-      "field": "line329",
-      "original": [],
-      "replacement": [
-        "        tool.parent.mkdir(parents=True)"
+        "            print(\"PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls\")"
       ]
     },
     {
@@ -5051,7 +6607,7 @@
       "field": "line330",
       "original": [],
       "replacement": [
-        "        tool.write_text(pathlib.Path(__file__).read_text())"
+        "        if args.phase == \"core\":"
       ]
     },
     {
@@ -5061,17 +6617,7 @@
       "field": "line331",
       "original": [],
       "replacement": [
-        "        originals = {}"
-      ]
-    },
-    {
-      "chapter": "os-loopback",
-      "route": "#/chapter/os-loopback/practice",
-      "source": "tools/check_os_loopback.py",
-      "field": "line332",
-      "original": [],
-      "replacement": [
-        "        for n, (old, new, _, _) in CASES.items():"
+        "            return"
       ]
     },
     {
@@ -5081,7 +6627,7 @@
       "field": "line333",
       "original": [],
       "replacement": [
-        "            target = tree / lesson(n).relative_to(ROOT)"
+        "        # Follow the actual learner workflow in a disposable tree."
       ]
     },
     {
@@ -5091,7 +6637,7 @@
       "field": "line334",
       "original": [],
       "replacement": [
-        "            target.mkdir(parents=True)"
+        "        tree = scratch / \"learner\""
       ]
     },
     {
@@ -5101,7 +6647,7 @@
       "field": "line335",
       "original": [],
       "replacement": [
-        "            for name, code in files[n].items():"
+        "        tool = tree / \"tools/check_os_loopback.py\""
       ]
     },
     {
@@ -5111,7 +6657,7 @@
       "field": "line336",
       "original": [],
       "replacement": [
-        "                if name == \"main.c\":"
+        "        tool.parent.mkdir(parents=True)"
       ]
     },
     {
@@ -5121,7 +6667,7 @@
       "field": "line337",
       "original": [],
       "replacement": [
-        "                    code = substitute(code, old, new)"
+        "        tool.write_text(pathlib.Path(__file__).read_text())"
       ]
     },
     {
@@ -5131,7 +6677,7 @@
       "field": "line338",
       "original": [],
       "replacement": [
-        "                path = target / name"
+        "        originals = {}"
       ]
     },
     {
@@ -5141,7 +6687,7 @@
       "field": "line339",
       "original": [],
       "replacement": [
-        "                path.write_text(code)"
+        "        for n, (old, new, _, _) in CASES.items():"
       ]
     },
     {
@@ -5151,7 +6697,7 @@
       "field": "line340",
       "original": [],
       "replacement": [
-        "                originals[path] = code"
+        "            target = tree / lesson(n).relative_to(ROOT)"
       ]
     },
     {
@@ -5161,7 +6707,7 @@
       "field": "line341",
       "original": [],
       "replacement": [
-        "        earlier = tree / \"native/examples/os-ipc-1/main.c\""
+        "            target.mkdir(parents=True)"
       ]
     },
     {
@@ -5171,7 +6717,7 @@
       "field": "line342",
       "original": [],
       "replacement": [
-        "        earlier.parent.mkdir(parents=True)"
+        "            for name, code in files[n].items():"
       ]
     },
     {
@@ -5181,7 +6727,7 @@
       "field": "line343",
       "original": [],
       "replacement": [
-        "        earlier.write_text(prior)"
+        "                if name == \"main.c\":"
       ]
     },
     {
@@ -5191,7 +6737,7 @@
       "field": "line344",
       "original": [],
       "replacement": [
-        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
+        "                    code = substitute(code, old, new)"
       ]
     },
     {
@@ -5201,7 +6747,7 @@
       "field": "line345",
       "original": [],
       "replacement": [
-        "                         \"native/examples/tests.json\"):"
+        "                path = target / name"
       ]
     },
     {
@@ -5211,7 +6757,7 @@
       "field": "line346",
       "original": [],
       "replacement": [
-        "            shutil.copyfile(ROOT / relative, tree / relative)"
+        "                path.write_text(code)"
       ]
     },
     {
@@ -5221,7 +6767,7 @@
       "field": "line347",
       "original": [],
       "replacement": [
-        "        env = os.environ.copy()"
+        "                originals[path] = code"
       ]
     },
     {
@@ -5231,7 +6777,7 @@
       "field": "line348",
       "original": [],
       "replacement": [
-        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
+        "        earlier = tree / \"native/examples/os-ipc-1/main.c\""
       ]
     },
     {
@@ -5241,7 +6787,7 @@
       "field": "line349",
       "original": [],
       "replacement": [
-        "                    \"SANITIZE\", \"KEEP_FILES\"):"
+        "        earlier.parent.mkdir(parents=True)"
       ]
     },
     {
@@ -5261,7 +6807,7 @@
       "field": "line350",
       "original": [],
       "replacement": [
-        "            env.pop(key, None)"
+        "        earlier.write_text(prior)"
       ]
     },
     {
@@ -5271,7 +6817,7 @@
       "field": "line351",
       "original": [],
       "replacement": [
-        "        for n, (_, _, _, expected) in CASES.items():"
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
       ]
     },
     {
@@ -5281,7 +6827,7 @@
       "field": "line352",
       "original": [],
       "replacement": [
-        "            made = subprocess.run([\"make\", \"example\", f\"EXAMPLE=os-loopback-{n}\","
+        "                         \"native/examples/tests.json\"):"
       ]
     },
     {
@@ -5291,7 +6837,7 @@
       "field": "line353",
       "original": [],
       "replacement": [
-        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+        "            shutil.copyfile(ROOT / relative, tree / relative)"
       ]
     },
     {
@@ -5301,7 +6847,7 @@
       "field": "line354",
       "original": [],
       "replacement": [
-        "                                  cwd=tree, env=env, capture_output=True, text=True, timeout=90)"
+        "        env = os.environ.copy()"
       ]
     },
     {
@@ -5311,7 +6857,7 @@
       "field": "line355",
       "original": [],
       "replacement": [
-        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == (0, expected, \"\")"
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
       ]
     },
     {
@@ -5321,7 +6867,7 @@
       "field": "line356",
       "original": [],
       "replacement": [
-        "        cmd = [\"python3\", str(tool), \"--compiler\", args.compiler, \"--learner-edited\"]"
+        "                    \"SANITIZE\", \"KEEP_FILES\"):"
       ]
     },
     {
@@ -5331,7 +6877,7 @@
       "field": "line357",
       "original": [],
       "replacement": [
-        "        result = subprocess.run(cmd, capture_output=True, text=True, timeout=150)"
+        "            env.pop(key, None)"
       ]
     },
     {
@@ -5341,7 +6887,7 @@
       "field": "line358",
       "original": [],
       "replacement": [
-        "        assert (result.returncode, result.stdout.strip(), result.stderr) == ("
+        "        for n, (_, _, _, expected) in CASES.items():"
       ]
     },
     {
@@ -5351,7 +6897,7 @@
       "field": "line359",
       "original": [],
       "replacement": [
-        "            0, \"PASS E3 documented learner edits; sources unchanged\", \"\")"
+        "            if args.phase == \"learner-cli\":"
       ]
     },
     {
@@ -5371,7 +6917,7 @@
       "field": "line360",
       "original": [],
       "replacement": [
-        "        assert all(path.read_text() == code for path, code in originals.items())"
+        "                continue"
       ]
     },
     {
@@ -5381,7 +6927,7 @@
       "field": "line361",
       "original": [],
       "replacement": [
-        "        bad = tree / lesson(3).relative_to(ROOT) / \"main.c\""
+        "            made = subprocess.run([\"make\", \"example\", f\"EXAMPLE=os-loopback-{n}\","
       ]
     },
     {
@@ -5391,7 +6937,7 @@
       "field": "line362",
       "original": [],
       "replacement": [
-        "        bad.write_text(files[3][\"main.c\"])"
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
       ]
     },
     {
@@ -5401,7 +6947,7 @@
       "field": "line363",
       "original": [],
       "replacement": [
-        "        result = subprocess.run(cmd, capture_output=True, text=True, timeout=150)"
+        "                                  cwd=tree, env=env, capture_output=True, text=True, timeout=90)"
       ]
     },
     {
@@ -5411,7 +6957,7 @@
       "field": "line364",
       "original": [],
       "replacement": [
-        "        assert result.returncode == 1 and \"sources were not changed\" in result.stderr"
+        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == (0, expected, \"\")"
       ]
     },
     {
@@ -5421,7 +6967,7 @@
       "field": "line365",
       "original": [],
       "replacement": [
-        "        assert bad.read_text() == files[3][\"main.c\"]"
+        "        if args.phase == \"run-only\":"
       ]
     },
     {
@@ -5431,7 +6977,7 @@
       "field": "line366",
       "original": [],
       "replacement": [
-        "        assert all(path.read_text() == code for path, code in originals.items() if path != bad)"
+        "            assert all(path.read_text() == code for path, code in originals.items())"
       ]
     },
     {
@@ -5441,7 +6987,27 @@
       "field": "line367",
       "original": [],
       "replacement": [
-        "        print(\"PASS E3 actual edited CLI accepts all documented changes, rejects wrong result, preserves sources\")"
+        "            print(\"PASS E3 actual edited Run Only and preserved sources\")"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line368",
+      "original": [],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line369",
+      "original": [],
+      "replacement": [
+        "        cmd = [\"python3\", str(tool), \"--compiler\", args.compiler, \"--learner-edited\"]"
       ]
     },
     {
@@ -5461,7 +7027,7 @@
       "field": "line370",
       "original": [],
       "replacement": [
-        "if __name__ == \"__main__\":"
+        "        result = subprocess.run(cmd, capture_output=True, text=True, timeout=150)"
       ]
     },
     {
@@ -5471,7 +7037,87 @@
       "field": "line371",
       "original": [],
       "replacement": [
-        "    main()"
+        "        assert (result.returncode, result.stdout.strip(), result.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line372",
+      "original": [],
+      "replacement": [
+        "            0, \"PASS E3 documented learner edits; sources unchanged\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line373",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in originals.items())"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line374",
+      "original": [],
+      "replacement": [
+        "        bad = tree / lesson(3).relative_to(ROOT) / \"main.c\""
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line375",
+      "original": [],
+      "replacement": [
+        "        bad.write_text(files[3][\"main.c\"])"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line376",
+      "original": [],
+      "replacement": [
+        "        result = subprocess.run(cmd, capture_output=True, text=True, timeout=150)"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line377",
+      "original": [],
+      "replacement": [
+        "        assert result.returncode == 1 and \"sources were not changed\" in result.stderr"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line378",
+      "original": [],
+      "replacement": [
+        "        assert bad.read_text() == files[3][\"main.c\"]"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line379",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in originals.items() if path != bad)"
       ]
     },
     {
@@ -5482,6 +7128,36 @@
       "original": [],
       "replacement": [
         "PROBE = r'''"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line380",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E3 actual edited CLI accepts all documented changes, rejects wrong result, preserves sources\")"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line383",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-loopback",
+      "route": "#/chapter/os-loopback/practice",
+      "source": "tools/check_os_loopback.py",
+      "field": "line384",
+      "original": [],
+      "replacement": [
+        "    main()"
       ]
     },
     {
@@ -6528,6 +8204,1562 @@
       ],
       "replacement": [
         "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line183",
+      "original": [
+        "    parser.add_argument(\"--learner-edited\", action=\"store_true\")"
+      ],
+      "replacement": [
+        "    mode = parser.add_mutually_exclusive_group()"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line184",
+      "original": [
+        "    args = parser.parse_args()"
+      ],
+      "replacement": [
+        "    mode.add_argument(\"--learner-edited\", action=\"store_true\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line185",
+      "original": [
+        "    cases = {id: case for id, case in CASES.items()"
+      ],
+      "replacement": [
+        "    mode.add_argument(\"--phase\", choices=(\"full\", \"core\", \"run-only-readiness\", \"run-only-ipc\","
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line186",
+      "original": [
+        "             if args.chapter == \"both\" or id.startswith(args.chapter)}"
+      ],
+      "replacement": [
+        "                                            \"learner-cli-readiness\", \"learner-cli-ipc\"),"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line187",
+      "original": [
+        "    sources = {id: lesson(id).read_text() for id in cases}"
+      ],
+      "replacement": [
+        "                      default=\"full\", help=\"Internal host/guest CI phase; default runs every contract\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line188",
+      "original": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-e24-\") as temp:"
+      ],
+      "replacement": [
+        "    args = parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line189",
+      "original": [
+        "        scratch = pathlib.Path(temp)"
+      ],
+      "replacement": [
+        "    if args.phase != \"full\" and args.chapter != \"both\":"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line190",
+      "original": [
+        "        src, exe = scratch / \"main.c\", scratch / \"example\""
+      ],
+      "replacement": [
+        "        parser.error(\"CI phases require both chapters\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line191",
+      "original": [
+        "        cc = shlex.split(args.compiler)"
+      ],
+      "replacement": [
+        "    cases = {id: case for id, case in CASES.items()"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line192",
+      "original": [],
+      "replacement": [
+        "             if args.chapter == \"both\" or id.startswith(args.chapter)}"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line193",
+      "original": [
+        "        def run(source):"
+      ],
+      "replacement": [
+        "    sources = {id: lesson(id).read_text() for id in cases}"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line194",
+      "original": [
+        "            src.write_text(source)"
+      ],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-e24-\") as temp:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line195",
+      "original": [
+        "            subprocess.run(cc + FLAGS + [str(src), \"-o\", str(exe)], check=True, timeout=60)"
+      ],
+      "replacement": [
+        "        scratch = pathlib.Path(temp)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line196",
+      "original": [
+        "            p = subprocess.run([str(exe)], cwd=scratch, timeout=15,"
+      ],
+      "replacement": [
+        "        src, exe = scratch / \"main.c\", scratch / \"example\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line197",
+      "original": [
+        "                               capture_output=True, text=True)"
+      ],
+      "replacement": [
+        "        cc = shlex.split(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line198",
+      "original": [
+        "            return p.returncode, p.stdout.strip(), p.stderr"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line199",
+      "original": [],
+      "replacement": [
+        "        def run(source):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line200",
+      "original": [
+        "        def check(code, expected):"
+      ],
+      "replacement": [
+        "            src.write_text(source)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line201",
+      "original": [
+        "            result = run(code)"
+      ],
+      "replacement": [
+        "            subprocess.run(cc + FLAGS + [str(src), \"-o\", str(exe)], check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line202",
+      "original": [
+        "            assert result == (0, expected, \"\"), (expected, result)"
+      ],
+      "replacement": [
+        "            p = subprocess.run([str(exe)], cwd=scratch, timeout=15,"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line203",
+      "original": [],
+      "replacement": [
+        "                               capture_output=True, text=True)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line204",
+      "original": [
+        "        def probe(code, caller, prefix=\"\"):"
+      ],
+      "replacement": [
+        "            return p.returncode, p.stdout.strip(), p.stderr"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line205",
+      "original": [
+        "            return prefix + \"\\n#define main lesson_main\\n\" + code + \"\\n#undef main\\n\" + caller"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line206",
+      "original": [],
+      "replacement": [
+        "        def check(code, expected):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line207",
+      "original": [
+        "        for id, (old, new, original, edited) in cases.items():"
+      ],
+      "replacement": [
+        "            result = run(code)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line208",
+      "original": [
+        "            code = sources[id]"
+      ],
+      "replacement": [
+        "            assert result == (0, expected, \"\"), (expected, result)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line209",
+      "original": [
+        "            if args.learner_edited:"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line210",
+      "original": [
+        "                result = run(code)"
+      ],
+      "replacement": [
+        "        def probe(code, caller, prefix=\"\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line211",
+      "original": [
+        "                if result != (0, edited, \"\"):"
+      ],
+      "replacement": [
+        "            return prefix + \"\\n#define main lesson_main\\n\" + code + \"\\n#undef main\\n\" + caller"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line212",
+      "original": [
+        "                    raise SystemExit(f\"os-{id}: expected {edited!r}, got {result!r}. \""
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line213",
+      "original": [
+        "                                     \"Check the documented edit. Sources were not changed.\")"
+      ],
+      "replacement": [
+        "        if args.phase in (\"full\", \"core\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line214",
+      "original": [
+        "            else:"
+      ],
+      "replacement": [
+        "            for id, (old, new, original, edited) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line215",
+      "original": [
+        "                check(code, original)"
+      ],
+      "replacement": [
+        "                code = sources[id]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line216",
+      "original": [
+        "                check(substitute(code, old, new), edited)"
+      ],
+      "replacement": [
+        "                if args.learner_edited:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line217",
+      "original": [
+        "                # Original and edited literal oracles must discriminate."
+      ],
+      "replacement": [
+        "                    result = run(code)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line218",
+      "original": [
+        "                assert run(substitute(code, old, new)) != (0, original, \"\")"
+      ],
+      "replacement": [
+        "                    if result != (0, edited, \"\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line219",
+      "original": [
+        "                print(\"PASS E2.4 original and literal edit: os-\" + id)"
+      ],
+      "replacement": [
+        "                        raise SystemExit(f\"os-{id}: expected {edited!r}, got {result!r}. \""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line220",
+      "original": [
+        "        if args.learner_edited:"
+      ],
+      "replacement": [
+        "                                         \"Check the documented edit. Sources were not changed.\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line221",
+      "original": [
+        "            print(\"PASS E2.4 documented learner edits; sources unchanged\")"
+      ],
+      "replacement": [
+        "                else:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line222",
+      "original": [
+        "            return"
+      ],
+      "replacement": [
+        "                    check(code, original)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line223",
+      "original": [],
+      "replacement": [
+        "                    check(substitute(code, old, new), edited)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line224",
+      "original": [
+        "        if \"readiness-2\" in cases:"
+      ],
+      "replacement": [
+        "                    # Original and edited literal oracles must discriminate."
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line225",
+      "original": [
+        "            code = sources[\"readiness-2\"]"
+      ],
+      "replacement": [
+        "                    assert run(substitute(code, old, new)) != (0, original, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line226",
+      "original": [
+        "            literal = \"PASS independent retry offsets, boundedness and publication\""
+      ],
+      "replacement": [
+        "                    print(\"PASS E2.4 original and literal edit: os-\" + id)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line227",
+      "original": [
+        "            check(probe(code, RETRY_PROBE), literal)"
+      ],
+      "replacement": [
+        "            if args.learner_edited:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line228",
+      "original": [
+        "            # Safe wrong-result mutation: overwrite an earlier result on timeout."
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 documented learner edits; sources unchanged\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line229",
+      "original": [
+        "            wrong = substitute(code, \"case TIMEOUT: return EXPIRED;\","
+      ],
+      "replacement": [
+        "                return"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line230",
+      "original": [
+        "                               \"case TIMEOUT: out[0] = 'X'; return EXPIRED;\")"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line231",
+      "original": [
+        "            assert run(probe(wrong, RETRY_PROBE)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "            if \"readiness-2\" in cases:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line232",
+      "original": [
+        "            print(\"PASS E2.4 independent retry failure and boundedness oracle\")"
+      ],
+      "replacement": [
+        "                code = sources[\"readiness-2\"]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line233",
+      "original": [
+        "        if \"ipc-1\" in cases:"
+      ],
+      "replacement": [
+        "                literal = \"PASS independent retry offsets, boundedness and publication\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line234",
+      "original": [
+        "            literal = \"PASS literal frame split, binary, length and preserved output contract\""
+      ],
+      "replacement": [
+        "                check(probe(code, RETRY_PROBE), literal)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line235",
+      "original": [
+        "            for id in (\"ipc-1\", \"ipc-2\"):"
+      ],
+      "replacement": [
+        "                # Safe wrong-result mutation: overwrite an earlier result on timeout."
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line236",
+      "original": [
+        "                code = sources[id]"
+      ],
+      "replacement": [
+        "                wrong = substitute(code, \"case TIMEOUT: return EXPIRED;\","
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line237",
+      "original": [
+        "                check(probe(code, FRAME_PROBE), literal)"
+      ],
+      "replacement": [
+        "                                   \"case TIMEOUT: out[0] = 'X'; return EXPIRED;\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line238",
+      "original": [
+        "                # Reject a legal max-length value: no out-of-bounds mutation."
+      ],
+      "replacement": [
+        "                assert run(probe(wrong, RETRY_PROBE)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line239",
+      "original": [
+        "                wrong = substitute(code, \"in[i] > LIMIT\", \"in[i] >= LIMIT\")"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent retry failure and boundedness oracle\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line240",
+      "original": [
+        "                assert run(probe(wrong, FRAME_PROBE)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "            if \"ipc-1\" in cases:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line241",
+      "original": [
+        "            print(\"PASS E2.4 independent framing oracle on both decoder copies\")"
+      ],
+      "replacement": [
+        "                literal = \"PASS literal frame split, binary, length and preserved output contract\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line242",
+      "original": [
+        "            code = sources[\"ipc-3\"]"
+      ],
+      "replacement": [
+        "                for id in (\"ipc-1\", \"ipc-2\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line243",
+      "original": [
+        "            literal = \"PASS independently observed ownership, acquisition and cleanup errors\""
+      ],
+      "replacement": [
+        "                    code = sources[id]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line244",
+      "original": [
+        "            check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)"
+      ],
+      "replacement": [
+        "                    check(probe(code, FRAME_PROBE), literal)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line245",
+      "original": [
+        "            wrong = substitute(code, \"if (result == OK) { out[0]\","
+      ],
+      "replacement": [
+        "                    # Reject a legal max-length value: no out-of-bounds mutation."
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line246",
+      "original": [
+        "                               \"if (result == OK || result == EXPIRED) { out[0]\")"
+      ],
+      "replacement": [
+        "                    wrong = substitute(code, \"in[i] > LIMIT\", \"in[i] >= LIMIT\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line247",
+      "original": [
+        "            assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, \"\")"
+      ],
+      "replacement": [
+        "                    assert run(probe(wrong, FRAME_PROBE)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line248",
+      "original": [
+        "            print(\"PASS E2.4 independent resource ownership and failed publication oracle\")"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent framing oracle on both decoder copies\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line249",
+      "original": [
+        "        # Actual edited CLI runs on a disposable copy, not a generated result."
+      ],
+      "replacement": [
+        "                code = sources[\"ipc-3\"]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line250",
+      "original": [
+        "        tree = scratch / \"learner\""
+      ],
+      "replacement": [
+        "                literal = \"PASS independently observed ownership, acquisition and cleanup errors\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line251",
+      "original": [
+        "        tool = tree / \"tools/check_os_e24.py\""
+      ],
+      "replacement": [
+        "                check(probe(code, OWNER_PROBE, OWNER_PREFIX), literal)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line252",
+      "original": [
+        "        tool.parent.mkdir(parents=True)"
+      ],
+      "replacement": [
+        "                wrong = substitute(code, \"if (result == OK) { out[0]\","
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line253",
+      "original": [
+        "        tool.write_text(pathlib.Path(__file__).read_text())"
+      ],
+      "replacement": [
+        "                                   \"if (result == OK || result == EXPIRED) { out[0]\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line254",
+      "original": [
+        "        edited_sources = {}"
+      ],
+      "replacement": [
+        "                assert run(probe(wrong, OWNER_PROBE, OWNER_PREFIX)) != (0, literal, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line255",
+      "original": [
+        "        for id, (old, new, _, _) in cases.items():"
+      ],
+      "replacement": [
+        "                print(\"PASS E2.4 independent resource ownership and failed publication oracle\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line256",
+      "original": [
+        "            path = tree / lesson(id).relative_to(ROOT)"
+      ],
+      "replacement": [
+        "        if args.phase == \"core\":"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line257",
+      "original": [
+        "            path.parent.mkdir(parents=True)"
+      ],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line258",
+      "original": [
+        "            edited_sources[path] = substitute(sources[id], old, new)"
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line259",
+      "original": [
+        "            path.write_text(edited_sources[path])"
+      ],
+      "replacement": [
+        "        # Actual edited CLI runs on a disposable copy, not a generated result."
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line260",
+      "original": [
+        "        # Test the actual documented Run Only commands after edits, not just"
+      ],
+      "replacement": [
+        "        tree = scratch / \"learner\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line261",
+      "original": [
+        "        # the checker. Keep make's inherited recursive flags out of the copy."
+      ],
+      "replacement": [
+        "        tool = tree / \"tools/check_os_e24.py\""
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line262",
+      "original": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
+      ],
+      "replacement": [
+        "        tool.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line263",
+      "original": [
+        "                         \"native/examples/tests.json\"):"
+      ],
+      "replacement": [
+        "        tool.write_text(pathlib.Path(__file__).read_text())"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line264",
+      "original": [
+        "            shutil.copyfile(ROOT / relative, tree / relative)"
+      ],
+      "replacement": [
+        "        edited_sources = {}"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line265",
+      "original": [
+        "        env = os.environ.copy()"
+      ],
+      "replacement": [
+        "        for id, (old, new, _, _) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line266",
+      "original": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
+      ],
+      "replacement": [
+        "            path = tree / lesson(id).relative_to(ROOT)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line267",
+      "original": [
+        "                    \"SANITIZE\", \"KEEP_FILES\"):"
+      ],
+      "replacement": [
+        "            path.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line268",
+      "original": [
+        "            env.pop(key, None)"
+      ],
+      "replacement": [
+        "            edited_sources[path] = substitute(sources[id], old, new)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line269",
+      "original": [
+        "        for id, (_, _, _, edited) in cases.items():"
+      ],
+      "replacement": [
+        "            path.write_text(edited_sources[path])"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line270",
+      "original": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=os-\" + id,"
+      ],
+      "replacement": [
+        "        # Test the actual documented Run Only commands after edits, not just"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line271",
+      "original": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ],
+      "replacement": [
+        "        # the checker. Keep make's inherited recursive flags out of the copy."
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line272",
+      "original": [
+        "                                  cwd=tree, env=env, capture_output=True,"
+      ],
+      "replacement": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\","
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line273",
+      "original": [
+        "                                  text=True, timeout=90)"
+      ],
+      "replacement": [
+        "                         \"native/examples/tests.json\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line274",
+      "original": [
+        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == ("
+      ],
+      "replacement": [
+        "            shutil.copyfile(ROOT / relative, tree / relative)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line275",
+      "original": [
+        "                0, edited, \"\")"
+      ],
+      "replacement": [
+        "        env = os.environ.copy()"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line276",
+      "original": [
+        "        assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ],
+      "replacement": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\","
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line277",
+      "original": [
+        "        chapters = (\"readiness\", \"ipc\") if args.chapter == \"both\" else (args.chapter,)"
+      ],
+      "replacement": [
+        "                    \"SANITIZE\", \"KEEP_FILES\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line278",
+      "original": [
+        "        for chapter in chapters:"
+      ],
+      "replacement": [
+        "            env.pop(key, None)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line279",
+      "original": [
+        "            cmd = [\"python3\", str(tool), \"--compiler\", args.compiler,"
+      ],
+      "replacement": [
+        "        for id, (_, _, _, edited) in cases.items():"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line280",
+      "original": [
+        "                   \"--chapter\", chapter, \"--learner-edited\"]"
+      ],
+      "replacement": [
+        "            if args.phase != \"full\" and args.phase != \"run-only-\" + id.split(\"-\")[0]:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line281",
+      "original": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ],
+      "replacement": [
+        "                continue"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line282",
+      "original": [
+        "            assert (p.returncode, p.stdout.strip(), p.stderr) == ("
+      ],
+      "replacement": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=os-\" + id,"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line283",
+      "original": [
+        "                0, \"PASS E2.4 documented learner edits; sources unchanged\", \"\")"
+      ],
+      "replacement": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line284",
+      "original": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ],
+      "replacement": [
+        "                                  cwd=tree, env=env, capture_output=True,"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line285",
+      "original": [
+        "            bad_id = next(id for id in cases if id.startswith(chapter))"
+      ],
+      "replacement": [
+        "                                  text=True, timeout=90)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line286",
+      "original": [
+        "            bad = tree / lesson(bad_id).relative_to(ROOT)"
+      ],
+      "replacement": [
+        "            assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line287",
+      "original": [
+        "            bad.write_text(sources[bad_id])"
+      ],
+      "replacement": [
+        "                0, edited, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line288",
+      "original": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line289",
+      "original": [
+        "            assert p.returncode == 1 and \"Sources were not changed\" in p.stderr"
+      ],
+      "replacement": [
+        "        if args.phase.startswith(\"run-only-\"):"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line290",
+      "original": [
+        "            assert bad.read_text() == sources[bad_id]"
+      ],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited Run Only and preserved sources: \" + args.phase.removeprefix(\"run-only-\"))"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line291",
+      "original": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items()"
+      ],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line292",
+      "original": [
+        "                       if path != bad)"
+      ],
+      "replacement": [
+        "        chapters = (\"readiness\", \"ipc\") if args.chapter == \"both\" else (args.chapter,)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line293",
+      "original": [
+        "            bad.write_text(edited_sources[bad])"
+      ],
+      "replacement": [
+        "        for chapter in chapters:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line294",
+      "original": [
+        "        print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources\")"
+      ],
+      "replacement": [
+        "            if args.phase != \"full\" and args.phase != \"learner-cli-\" + chapter:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line295",
+      "original": [],
+      "replacement": [
+        "                continue"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line296",
+      "original": [],
+      "replacement": [
+        "            cmd = [\"python3\", str(tool), \"--compiler\", args.compiler,"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line297",
+      "original": [
+        "if __name__ == \"__main__\":"
+      ],
+      "replacement": [
+        "                   \"--chapter\", chapter, \"--learner-edited\"]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line298",
+      "original": [
+        "    main()"
+      ],
+      "replacement": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line299",
+      "original": [],
+      "replacement": [
+        "            assert (p.returncode, p.stdout.strip(), p.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line300",
+      "original": [],
+      "replacement": [
+        "                0, \"PASS E2.4 documented learner edits; sources unchanged\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line301",
+      "original": [],
+      "replacement": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items())"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line302",
+      "original": [],
+      "replacement": [
+        "            bad_id = next(id for id in cases if id.startswith(chapter))"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line303",
+      "original": [],
+      "replacement": [
+        "            bad = tree / lesson(bad_id).relative_to(ROOT)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line304",
+      "original": [],
+      "replacement": [
+        "            bad.write_text(sources[bad_id])"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line305",
+      "original": [],
+      "replacement": [
+        "            p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line306",
+      "original": [],
+      "replacement": [
+        "            assert p.returncode == 1 and \"Sources were not changed\" in p.stderr"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line307",
+      "original": [],
+      "replacement": [
+        "            assert bad.read_text() == sources[bad_id]"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line308",
+      "original": [],
+      "replacement": [
+        "            assert all(path.read_text() == code for path, code in edited_sources.items()"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line309",
+      "original": [],
+      "replacement": [
+        "                       if path != bad)"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "            bad.write_text(edited_sources[bad])"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line311",
+      "original": [],
+      "replacement": [
+        "        if args.phase == \"full\":"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line312",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources\")"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line313",
+      "original": [],
+      "replacement": [
+        "        else:"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line314",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources: \" +"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line315",
+      "original": [],
+      "replacement": [
+        "                  args.phase.removeprefix(\"learner-cli-\"))"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line318",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-readiness",
+      "route": "#/chapter/os-readiness/practice",
+      "source": "tools/check_os_e24.py",
+      "field": "line319",
+      "original": [],
+      "replacement": [
+        "    main()"
       ]
     }
   ]

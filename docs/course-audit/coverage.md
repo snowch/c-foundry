@@ -11,11 +11,11 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
-| 8. Concurrency in C | 10 | 29 | 49 | 4202 |
+| 8. Concurrency in C | 10 | 29 | 49 | 4254 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2314 |
-| **Total** | **66** | **276** | **418** | **26443** |
+| **Total** | **66** | **276** | **418** | **26495** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -61,9 +61,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [38. Processes, pipes, and child status](chapter-38.json) | 4 | 230 |
 | [39. File descriptors and partial I/O](chapter-39.json) | 4 | 288 |
 | [40. Mapped files, visibility and synchronization](chapter-40.json) | 4 | 330 |
-| [41. Readiness, nonblocking I/O and signals](chapter-41.json) | 5 | 549 |
-| [42. Local streams, framing and bounded exchanges](chapter-42.json) | 5 | 581 |
-| [43. IPv4 loopback TCP connections and framing](chapter-43.json) | 5 | 696 |
+| [41. Readiness, nonblocking I/O and signals](chapter-41.json) | 5 | 569 |
+| [42. Local streams, framing and bounded exchanges](chapter-42.json) | 5 | 601 |
+| [43. IPv4 loopback TCP connections and framing](chapter-43.json) | 5 | 708 |
 | [44. Threads, lifetimes, and shared state](chapter-44.json) | 5 | 259 |
 | [45. Locks and coordination](chapter-45.json) | 5 | 376 |
 | [46. Atomics and the C memory model](chapter-46.json) | 6 | 317 |

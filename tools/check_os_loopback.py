@@ -255,7 +255,10 @@ EXPECTED_PROBE = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", default="gcc")
-    parser.add_argument("--learner-edited", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--learner-edited", action="store_true")
+    mode.add_argument("--phase", choices=("full", "core", "run-only", "learner-cli"),
+                      default="full", help="Internal host/guest CI phase; default runs every contract")
     args = parser.parse_args()
     cc = shlex.split(args.compiler)
     files = {n: {p.name: p.read_text() for p in lesson(n).iterdir()
@@ -291,37 +294,41 @@ def main():
                                     text=True, timeout=15)
             return result.returncode, result.stdout.strip(), result.stderr
 
-        for n, (old, new, original, edited) in CASES.items():
-            selected = files[n]
+        if args.phase in ("full", "core"):
+            for n, (old, new, original, edited) in CASES.items():
+                selected = files[n]
+                if args.learner_edited:
+                    observed = run(selected)
+                    if observed != (0, edited, ""):
+                        raise SystemExit(f"Lesson {n}: expected {edited!r}, got {observed!r}. "
+                                         "Check the documented main.c edit; sources were not changed.")
+                else:
+                    assert run(selected) == (0, original, "")
+                    mutation = {**selected, "main.c": substitute(selected["main.c"], old, new)}
+                    observed = run(mutation)
+                    assert observed == (0, edited, "") and observed != (0, original, "")
+                    print(f"PASS E3 original and literal edit: os-loopback-{n}")
             if args.learner_edited:
-                observed = run(selected)
-                if observed != (0, edited, ""):
-                    raise SystemExit(f"Lesson {n}: expected {edited!r}, got {observed!r}. "
-                                     "Check the documented main.c edit; sources were not changed.")
-            else:
-                assert run(selected) == (0, original, "")
-                mutation = {**selected, "main.c": substitute(selected["main.c"], old, new)}
-                observed = run(mutation)
-                assert observed == (0, edited, "") and observed != (0, original, "")
-                print(f"PASS E3 original and literal edit: os-loopback-{n}")
-        if args.learner_edited:
-            print("PASS E3 documented learner edits; sources unchanged")
-            return
+                print("PASS E3 documented learner edits; sources unchanged")
+                return
 
-        selected = files[2]
-        assert run(selected, True) == (0, EXPECTED_PROBE, "")
-        # Wildcard mutation is guarded BEFORE the actual bind call; it never
-        # opens a wildcard listener or connects to an external endpoint.
-        for name, old, new in (
-            ("local.c", "htonl(INADDR_LOOPBACK) }\n    };", "htonl(INADDR_ANY) }\n    };"),
-            ("local.c", "error != 0) return 0;", "error < 0) return 0;"),
-            ("local.c", "write(fd, bytes + sent, request)", "write(fd, bytes, request)"),
-            ("framed.h", "end(d) ? BOUNDARY_OK : INCOMPLETE", "end(d) ? BOUNDARY_OK : BOUNDARY_OK"),
-            ("local.c", "if (!release(&link->peer, closed)) ok = 0;", "/* omitted peer release */"),
-        ):
-            wrong = {**selected, name: substitute(selected[name], old, new)}
-            assert run(wrong, True) != (0, EXPECTED_PROBE, "")
-        print("PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls")
+            selected = files[2]
+            assert run(selected, True) == (0, EXPECTED_PROBE, "")
+            # Wildcard mutation is guarded BEFORE the actual bind call; it never
+            # opens a wildcard listener or connects to an external endpoint.
+            for name, old, new in (
+                ("local.c", "htonl(INADDR_LOOPBACK) }\n    };", "htonl(INADDR_ANY) }\n    };"),
+                ("local.c", "error != 0) return 0;", "error < 0) return 0;"),
+                ("local.c", "write(fd, bytes + sent, request)", "write(fd, bytes, request)"),
+                ("framed.h", "end(d) ? BOUNDARY_OK : INCOMPLETE", "end(d) ? BOUNDARY_OK : BOUNDARY_OK"),
+                ("local.c", "if (!release(&link->peer, closed)) ok = 0;", "/* omitted peer release */"),
+            ):
+                wrong = {**selected, name: substitute(selected[name], old, new)}
+                assert run(wrong, True) != (0, EXPECTED_PROBE, "")
+            print("PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls")
+
+        if args.phase == "core":
+            return
 
         # Follow the actual learner workflow in a disposable tree.
         tree = scratch / "learner"
@@ -349,10 +356,16 @@ def main():
                     "SANITIZE", "KEEP_FILES"):
             env.pop(key, None)
         for n, (_, _, _, expected) in CASES.items():
+            if args.phase == "learner-cli":
+                continue
             made = subprocess.run(["make", "example", f"EXAMPLE=os-loopback-{n}",
                                    "RUN_ONLY=1", "CC=" + args.compiler],
                                   cwd=tree, env=env, capture_output=True, text=True, timeout=90)
             assert (made.returncode, made.stdout.splitlines()[-1], made.stderr) == (0, expected, "")
+        if args.phase == "run-only":
+            assert all(path.read_text() == code for path, code in originals.items())
+            print("PASS E3 actual edited Run Only and preserved sources")
+            return
         cmd = ["python3", str(tool), "--compiler", args.compiler, "--learner-edited"]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=150)
         assert (result.returncode, result.stdout.strip(), result.stderr) == (

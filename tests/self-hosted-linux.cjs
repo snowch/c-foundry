@@ -6,6 +6,7 @@ const {verifyGuestInputLibraries}=require('./guest-input-libraries.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
+const {verifyGuestOsPhases}=require('./guest-os-phases.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
@@ -168,14 +169,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
     await runTinydbStage(send,frame,perfReport,'os_mapping_'+cc,'python3 -u tools/check_os_mapping.py --compiler '+cc,240000,{compiler:cc},'test-results/performance-guest.json',lines=>{
      for(const marker of ['PASS E2.3 shared mapping original/edit and bounded rejections','PASS E2.3 actual mapping and synchronization failures','PASS E2.3 private original/edit and shared discriminator','PASS E2.3 actual learner CLI accepts both edits, rejects wrong bytes, preserves sources'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
-    await runTinydbStage(send,frame,perfReport,'os_e24_'+cc,'python3 -u tools/check_os_e24.py --compiler '+cc,420000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const id of ['os-readiness-1','os-readiness-2','os-readiness-3','os-ipc-1','os-ipc-2','os-ipc-3'])assert.equal(lines.filter(line=>line==='PASS E2.4 original and literal edit: '+id).length,1);
-     for(const marker of ['PASS E2.4 independent retry failure and boundedness oracle','PASS E2.4 independent framing oracle on both decoder copies','PASS E2.4 independent resource ownership and failed publication oracle','PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources'])assert.equal(lines.filter(line=>line===marker).length,1);
-    });
-    await runTinydbStage(send,frame,perfReport,'os_loopback_'+cc,'python3 -u tools/check_os_loopback.py --compiler '+cc,420000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const id of ['os-loopback-1','os-loopback-2','os-loopback-3'])assert.equal(lines.filter(line=>line==='PASS E3 original and literal edit: '+id).length,1);
-     for(const marker of ['PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls','PASS E3 actual edited CLI accepts all documented changes, rejects wrong result, preserves sources'])assert.equal(lines.filter(line=>line===marker).length,1);
-    });
+    await verifyGuestOsPhases(send,frame,perfReport,cc);
    }
    await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls','python3 -u tools/check_project_object_reuse.py',420000,{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{
     assert.equal(lines.filter(line=>line.startsWith('PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes')).length,1);
