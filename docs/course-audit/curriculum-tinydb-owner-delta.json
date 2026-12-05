@@ -4705,6 +4705,18 @@
       ]
     },
     {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line37",
+      "original": [
+        "   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback'].includes(chapter.id)?exampleReadme.trimEnd()+'\\n':exampleReadme);}"
+      ],
+      "replacement": [
+        "   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter.id)?exampleReadme.trimEnd()+'\\n':exampleReadme);}"
+      ]
+    },
+    {
       "chapter": "portable-c",
       "route": "#/chapter/portable-c/practice",
       "source": "tools/check_portability.py",
