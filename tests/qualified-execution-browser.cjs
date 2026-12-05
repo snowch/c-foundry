@@ -22,7 +22,7 @@ const editSource=(file,original)=>{
 };
 
 (async()=>{
-  const {server,url}=await start({root:'.build/site'});
+  const {server,url}=await start({root:process.env.QUALIFIED_SITE_ROOT||'.build/site'});
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
   const external=fs.mkdtempSync(path.join(os.tmpdir(),'cf-qualified-export-'));
   let originClosed=false;
@@ -38,7 +38,8 @@ const editSource=(file,original)=>{
       await page.goto(url+'#/chapter/'+route);
       const content=page.locator('.topic-content');
       await expect(content).toContainText('c-foundry/docs/qualified-execution.md');
-      await expect(content).toContainText('Download course source bundle (optional); do not start the guest');
+      await expect(content).toContainText('While online, open Browser Linux only to choose Download course source bundle (optional); do not start the guest');
+      await expect(content.getByRole('link',{name:'Read the standalone guide'})).toBeVisible();
       await expect(content).toContainText('Download edited file, not Run edited source in Linux');
       await expect(content).toContainText('browser Back returns to this lesson');
       await expect(content).toContainText(text);
@@ -60,6 +61,10 @@ const editSource=(file,original)=>{
       await link.focus();await page.keyboard.press('Enter');
       await expect(page.locator('#linux-bundle')).toBeVisible();
     }
+    const onlineArchive=page.waitForEvent('download');
+    await page.locator('#linux-bundle').click();
+    assert.deepEqual(fs.readFileSync(await(await onlineArchive).path()),fs.readFileSync('dist/assets/c-foundry-browser.tar.gz'));
+    console.log('PASS exact online source archive download without guest boot');
     await page.setViewportSize({width:390,height:900});
     const tools=page.locator('#linux-source-tools'),select=page.locator('#linux-source-file'),editor=page.locator('#linux-source-code'),status=page.locator('#linux-source-status');
     if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').tap();
@@ -100,14 +105,16 @@ const editSource=(file,original)=>{
       await expect(editor).toHaveValue(fs.readFileSync(path.join(external,file),'utf8'));
       await expect(status).toContainText('Browser draft restored');
     }
-    // The guide is in this actual cached source archive. The learner does
-    // not need to boot the guest merely to obtain the standalone notes.
-    const bundleDownload=page.waitForEvent('download');
-    await page.locator('#linux-bundle').click();
-    assert.deepEqual(fs.readFileSync(await(await bundleDownload).path()),fs.readFileSync('dist/assets/c-foundry-browser.tar.gz'));
-    assert.equal(await page.locator('iframe').count(),0);
-    console.log('PASS exact cached source archive downloaded with refused origin and no guest boot');
+    // Navigate to the actual small guide asset from the saved course;
+    // ordinary browser download links need not work with a refused origin.
     await page.goto(url+'#/chapter/simd-dispatch/2');
+    await expect(page.locator('.topic-content')).toContainText('external QEMU, not the i586 guest');
+    await page.getByRole('link',{name:'Read the standalone guide'}).click();
+    await expect(page.locator('body')).toContainText('Optional practical experiments: qualified AArch64 SIMD and C diagnostics');
+    assert.equal((await page.locator('body').innerText()).trim(),fs.readFileSync('docs/qualified-execution.md','utf8').trim());
+    assert.equal(await page.locator('iframe').count(),0);
+    console.log('PASS exact standalone guide read with refused origin and no guest boot');
+    await page.goBack();
     await expect(page.locator('.topic-content')).toContainText('external QEMU, not the i586 guest');
     assert.deepEqual(errors,[]);
     await context.close();

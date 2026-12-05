@@ -17,7 +17,7 @@ TinyDB, course completion, or the normal browser exercises.
 
 ## Prepare the editable sources
 
-If you have the course repository checkout, work at its root. Otherwise open
+If you have the course repository checkout, work at its root. Otherwise, while online, open
 the course's Browser Linux page and choose **Download course source bundle
 (optional)**. Transfer the archive to an external Linux computer. In its
 terminal, adjust the archive path below if your browser saved it elsewhere:
@@ -278,7 +278,11 @@ Use **Download edited file** for each changed file and overwrite only the
 corresponding file in your copied directory on external Linux. Do not choose
 Run edited source in Linux for NEON/SVE or sanitizers: the displayed course
 command runs the selected existing i586 exercise, not the external target.
-The source-only course archive supplies all unchanged companions. To prepare
+The source-only course archive supplies all unchanged companions. Download
+that archive while online; the browser's ordinary archive download link
+may not complete without an origin. The lesson's direct **Read the
+standalone guide** link is part of the cached release and needs no guest.
+To prepare
 the current release while online, open **App status**, choose **Save offline
 copy**, and wait for “Downloaded and ready to use offline”. In that cached
 offline course the draft/source editor and downloads are usable; actual

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1589439,
-  "sha256": "8723425c5af9cd264f7bbeb92aaa06d7bc1582637d1e651808821d6521fc4eaa",
+  "bytes": 1589732,
+  "sha256": "e887c2e03242ee818c1eb015712fc23c14fd7e5f1858fe19b64031d4f2f2adb9",
   "files": [
     {
       "path": "LICENSE",
@@ -691,8 +691,8 @@
     },
     {
       "path": "docs/qualified-execution.md",
-      "bytes": 16653,
-      "sha256": "7f49447a64b3b5afc8fc297a582a6bf03c69e3e86610c70d54122ce33cfb8e15"
+      "bytes": 16890,
+      "sha256": "b59d75a8ac93a2b512b88f252d67f3a7d827fedc544145e945e09bb0ef2cf445"
     },
     {
       "path": "docs/review.md",
@@ -1046,8 +1046,8 @@
     },
     {
       "path": "native/chapters/files-bytes/README.md",
-      "bytes": 38114,
-      "sha256": "7a836b36a57eb8e58bdea4092e46e4d055133197c09ffe066477dc0db5fd82e7"
+      "bytes": 38290,
+      "sha256": "b6fd4574dcca920c2a873af09e830a8ee0bb08238a6ecacd82ecd0bd02215577"
     },
     {
       "path": "native/chapters/first-program/README.md",
@@ -1296,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 22385,
-      "sha256": "8294d163a86724b417b2814fc91c8ff0138c1a92d88635d15ef1581b6f5e6c3a"
+      "bytes": 22561,
+      "sha256": "22a617f3c4c138c8eb8e14d56dde0ab615b34eb3b467d9bba947e1a39644537b"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -2316,8 +2316,8 @@
     },
     {
       "path": "native/examples/files-bytes-5/README.md",
-      "bytes": 5136,
-      "sha256": "e45a8ff6f0e64f14caffc470be53cd3dae82af87dc4e6a422938415be3f801b8"
+      "bytes": 5312,
+      "sha256": "7a020163ee8c4bba553d3e2d16b8244997d9dcd34bc454fb7afd55a223e08ba7"
     },
     {
       "path": "native/examples/files-bytes-5/main.c",
@@ -5936,8 +5936,8 @@
     },
     {
       "path": "tools/sync_readings.cjs",
-      "bytes": 8783,
-      "sha256": "73bde39d79f860582978bcae355ba6b3ebd2db66f2b062edc8e6007074687d84"
+      "bytes": 8935,
+      "sha256": "fea31f590fb9a4fb2268e22fba0c6de4c907db4e1c9e0131a689c63c4760a83d"
     }
   ]
 }

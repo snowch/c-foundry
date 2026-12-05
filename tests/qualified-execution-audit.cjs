@@ -33,6 +33,7 @@ const index=JSON.parse(fs.readFileSync('dist/assets/browser-linux-sources.json',
 const manifest=JSON.parse(fs.readFileSync('dist/assets/c-foundry-browser-manifest.json','utf8')).files;
 const evidence=fs.readFileSync(directory+'evidence.txt','utf8');
 const guide=fs.readFileSync('docs/qualified-execution.md','utf8');
+assert.equal(fs.readFileSync('dist/assets/qualified-execution-guide.txt','utf8'),guide,'direct release guide must exactly mirror canonical source');
 for(const file of ['driver.c','packed.h','neon.c','sve.c','leak.c','arithmetic.c','sync.c']) {
   const name=directory+file,source=fs.readFileSync(name,'utf8'),hash=crypto.createHash('sha256').update(source).digest('hex');
   assert.equal(index[name],source);
