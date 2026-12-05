@@ -2,11 +2,11 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 16,
   "part": 4,
-  "reviewedItems": 438,
+  "reviewedItems": 509,
   "routes": {
     "#/chapter/lists": {
       "prerequisites": [],
-      "reviewedItems": 8
+      "reviewedItems": 10
     },
     "#/chapter/lists/1": {
       "prerequisites": [
@@ -38,6 +38,13 @@
       ],
       "reviewedItems": 36
     },
+    "#/lesson/list-extract": {
+      "prerequisites": [
+        "Use pointer slots and linked node identity",
+        "Revisit linked lists, removal and ownership (lessons 2–4)"
+      ],
+      "reviewedItems": 69
+    },
     "#/chapter/lists/practice": {
       "prerequisites": [
         "Own heap nodes",
@@ -54,14 +61,16 @@
     "chapter3": "Redirect the correct live slot before releasing an owned node and validate absence and endpoints.",
     "chapter4": "State validity after growth and position-changing operations without evaluating an ended allocation pointer.",
     "chapter5": "Compare identical values through the same array and successor paths, with measured link steps only.",
-    "chapter6": "Verify owned singly linked removal and independent local doubly linked detachment, including all endpoints."
+    "chapter6": "Verify owned singly linked removal and independent local doubly linked detachment, including all endpoints.",
+    "g4a": "Add independent bounded collection transfer on unfamiliar caller-owned fixtures; keep explicit practice marks and output checks separate and preserve the existing workshop."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=4 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "g4a": "Actual browser C TODO starter, variant edit, wrong-result, draft/export/offline checks in tests/collection-transfer-browser.cjs; separate native caller linked to selected source in tools/check_collection_transfer.py."
   },
   "fields": [
     {"route": "#/chapter/lists", "source": "dist/part4.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Choose a sequence representation by its operation costs, ownership rules, and access patterns.", "Compare a growable array with a chain of linked nodes."], ["a2", "add", null, "Learn how edits change a sequence, which saved access paths remain valid, and what each representation costs."]]},
@@ -394,7 +403,7 @@
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.p.14", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "PreviousLocality, memory overhead, and operation costs"]]},
+    {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "PreviousDetach one matching list node"]]},
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 17Array-backed stack operations"]]},
     {"route": "#/chapter/lists/1", "source": "dist/part4.js", "field": "topics.1.code.output.line35", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "length=%zu capacity=%zu last=%d\\n", null]]},
     {"route": "#/chapter/lists/1", "source": "dist/concepts.js", "field": "vector.title", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["s1", "remove", "Length and capacity answer different questions", null]]},
@@ -467,6 +476,61 @@
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.label.12", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.nav.14.aria-label", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
     {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "remove", "PreviousLocality, memory overhead, and operation costs", null]]},
-    {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 17Array-backed and linked implementations", null]]}
+    {"route": "#/chapter/lists/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 17Array-backed and linked implementations", null]]},
+    {"route": "#/chapter/lists", "source": "dist/part4.js", "field": "practiceIntro", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop."], ["a2", "add", null, "Output checks and your explicit practice mark remain separate."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.title", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Detach one matching list node"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.time", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "20 min"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tag", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Independent collection transfer"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.concept", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Detach the first matching borrowed node without replacing its identity or freeing it."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.body", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Review linked node structure, pointer-slot removal and ownership and lifetime."], ["a2", "add", null, "These nodes belong to the caller, not the detach function."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.detail", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The caller supplies a valid acyclic chain of zero to six live local nodes."], ["a2", "add", null, "Input integers must be representable as int; the fixture is not an arbitrary-number parser."], ["a3", "add", null, "The head slot and every predecessor next slot are possible links to redirect."], ["a4", "add", null, "Return the actual first matching Node pointer and clear only its next link; do not allocate, free, copy or change node values or labels."], ["a5", "add", null, "On missing value, return NULL and leave the list unchanged."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.task", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Predict the labelled sequence in the box before checking the answer."], ["a2", "add", null, "Complete only detach_first."], ["a3", "add", null, "Input is n, target, then n integer values; labels 1…n identify the actual caller-owned nodes."], ["a4", "add", null, "Run the sample, then try a missing value and a singleton."], ["a5", "add", null, "Choose Check output; the compiled starter intentionally fails matching cases."], ["a6", "add", null, "Review the optional reference after attempting the TODO."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.hint", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Track a pointer to the slot that points at the current node, starting with head. If it matches, save that node, replace the slot with its successor, then clear the detached next."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.line13", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "TODO: reconnect the slot that points to the first matching node."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.line17", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Identify a returned/traversed pointer by its actual live object, not"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.line18", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "by a copied label."], ["a2", "add", null, "Never dereference a pointer outside this fixture."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.output.line41", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=%d remaining="]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.output.line50", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "%s%d"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.output.line54", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "-"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.code.output.line60", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, " next_null=%d unchanged=%d valid=%d\\n"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.line23", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Identify a returned/traversed pointer by its actual live object, not"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.line24", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "by a copied label."], ["a2", "add", null, "Never dereference a pointer outside this fixture."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.output.line47", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=%d remaining="]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.output.line56", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "%s%d"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.output.line60", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "-"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.solution.output.line66", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, " next_null=%d unchanged=%d valid=%d\\n"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "5 9 7 9 9 2 9"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.0.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Duplicate first match"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.0.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "5 9 7 9 9 2 9"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.0.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=2 remaining=1,3,4,5 next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.1.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Head removal"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.1.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "5 7 7 9 9 2 9"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.1.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=1 remaining=2,3,4,5 next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.2.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Tail removal"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.2.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "3 2 7 9 2"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.2.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=3 remaining=1,2 next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.3.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Singleton"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.3.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "1 -4 -4"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.3.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=1 remaining=- next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.4.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Missing value"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.4.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "3 9 1 2 3"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.4.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=0 remaining=1,2,3 next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.5.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Empty list"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.5.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "0 9"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.5.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=0 remaining=- next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.6.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Six nodes, zero and negative values"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.6.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "6 0 0 -1 0 2 0 -1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.tests.6.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "detached=1 remaining=2,3,4,5,6 next_null=1 unchanged=1 valid=1"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.assessment", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The fixture compares the returned and traversed pointers with known live nodes, bounds traversal and checks unchanged labels/values."], ["a2", "add", null, "Finite output cases and the maintainer native caller audit of pristine/reference/sample edits (not your arbitrary draft) do not prove all memory safety or algorithm properties; never free the local fixture nodes."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.title", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Prediction fixture"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.note", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Unfamiliar input, different from the graded sample below."], ["a2", "add", null, "Predict before checking the answer."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.code.line1", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Before: caller owns all four nodes."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.code.line2", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "target = 8; values may repeat."]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.html", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "head → [1:5] → [2:8] → [3:8] → [4:0] → NULL"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.question", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Which detached label and remaining labels should target 8 produce?"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.choices.0", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Return label 3; keep 1,2,4"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.choices.1", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Return label 2; keep 1,3,4"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.choices.2", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Return a copied node and keep 1,2,3,4"]]},
+    {"route": "#/lesson/list-extract", "source": "dist/lessons.js", "field": "list-extract.example.why", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The contract selects the first matching object, not all equal values or a copy."], ["a2", "add", null, "Redirect the predecessor slot and clear label 2’s next; every caller-owned node stays alive."]]}
   ]
 }

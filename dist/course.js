@@ -736,7 +736,9 @@ window.COURSE = {
         }
       ],
       "project": "Implement list operations and compare them with a dynamic array.",
-      "labs": [],
+      "labs": [
+        "list-extract"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."
@@ -778,7 +780,9 @@ window.COURSE = {
         }
       ],
       "project": "Build a circular queue and use a stack to evaluate expressions.",
-      "labs": [],
+      "labs": [
+        "queue-move"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."
@@ -825,7 +829,9 @@ window.COURSE = {
         }
       ],
       "project": "Build a hash table that remains correct through collisions and resizing.",
-      "labs": [],
+      "labs": [
+        "probe-lookup"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."
@@ -872,7 +878,9 @@ window.COURSE = {
         }
       ],
       "project": "Schedule tasks with a priority queue and investigate tree balance.",
-      "labs": [],
+      "labs": [
+        "task-choice"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."
@@ -919,7 +927,9 @@ window.COURSE = {
         }
       ],
       "project": "Find routes in a graph and explain the cost of its representation.",
-      "labs": [],
+      "labs": [
+        "ready-order"
+      ],
       "execution": {
         "mode": "browser",
         "reason": "Edit, compile, and run the worked examples directly in this browser."

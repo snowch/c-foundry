@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 317 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 317 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **252 examples run inline; the remaining 65 run in Browser Linux.** Twenty-two separate practice exercises provide 134 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch, including actual two-ISA compiler listings, live-mask population count, staged shuffle/scatter, and AVX512F/SVE/Wasm capability evidence. See [the foundations](docs/simd-foundations-coverage.md), [application evidence](docs/simd-applications-coverage.md), and [compiler/SIMD depth](docs/compiler-simd-depth.md).
 
@@ -16,9 +16,9 @@ Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization ev
 | 6 | 5 | 32 | Pages, indexes, planning, recovery, optional GDB repair |
 | 7 | 7 | 33 | Standards, numeric boundaries, portability, file exchange and advanced C |
 | 8 | 10 | 29 | Processes, descriptor I/O, mapped files, readiness, signals, local framed streams and loopback TCP, threads, locks, atomics and concurrent storage |
-| 9 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
+| 9 | 7 | 20 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
 | 10 | 6 | 13 | Performance engineering: equivalent work, compiler evidence, locality, counters, scaling, arithmetic intensity and optional native timing |
-| 11 | 6 | 18 | Advanced TinyDB: copied columns and richer queries, multiple clients, isolation, snapshots, maintenance, reliability |
+| 11 | 18 | 54 | Advanced TinyDB: copied columns, typed queries and joins, transactions, coordinator, snapshots, retained versions, verified journal and bounded local framed service |
 
 ## Everything runs in a browser
 
@@ -110,7 +110,7 @@ The optional developer targets `make sanitize` and `make tsan` require suitable 
 
 Run `node tools/sync_readings.cjs` after content changes to regenerate the native reading mirrors, example sources, manifest, and fixture. This preserves student TODO modules. Then run `python3 tools/build_browser_linux.py` to rebuild the deterministic browser course archive. `npm test` verifies both the bundled Wasm program and Linux archive reproducibility.
 
-GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 247 inline examples and 97 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
+GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 252 inline examples and 134 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
 
 Finite green suites do not prove complexity, correctness for every input, race freedom for every schedule, physical storage durability, or production readiness. Physical tablets and browser versions still require ongoing device testing.
 

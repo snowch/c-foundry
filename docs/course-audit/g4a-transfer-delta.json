@@ -1,0 +1,1628 @@
+{
+  "issue": 13,
+  "baseline": "6c6b09386722a0db2bdc9a73d49537883f1c6adf",
+  "scope": "Three new standalone Part 4 graded transfer routes and their actual overview/workshop navigation. Exact authored delta item bytes unchanged on exact provisional capacity-aware G1/G2 predecessor on P2AB/F5; overlapping chapters are absent, existing readings and workshop plans preserved. Requires re-anchor to accepted predecessor.",
+  "items": [
+    {
+      "chapter": "lists",
+      "route": "#/chapter/lists/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousLocality, memory overhead, and operation costs"
+      ],
+      "replacement": [
+        "PreviousDetach one matching list node"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/chapter/lists",
+      "source": "dist/part4.js",
+      "field": "practiceIntro",
+      "original": [],
+      "replacement": [
+        "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop.",
+        "Output checks and your explicit practice mark remain separate."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.title",
+      "original": [],
+      "replacement": [
+        "Detach one matching list node"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.time",
+      "original": [],
+      "replacement": [
+        "20 min"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tag",
+      "original": [],
+      "replacement": [
+        "Independent collection transfer"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.concept",
+      "original": [],
+      "replacement": [
+        "Detach the first matching borrowed node without replacing its identity or freeing it."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.body",
+      "original": [],
+      "replacement": [
+        "Review linked node structure, pointer-slot removal and ownership and lifetime.",
+        "These nodes belong to the caller, not the detach function."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.detail",
+      "original": [],
+      "replacement": [
+        "The caller supplies a valid acyclic chain of zero to six live local nodes.",
+        "Input integers must be representable as int; the fixture is not an arbitrary-number parser.",
+        "The head slot and every predecessor next slot are possible links to redirect.",
+        "Return the actual first matching Node pointer and clear only its next link; do not allocate, free, copy or change node values or labels.",
+        "On missing value, return NULL and leave the list unchanged."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.task",
+      "original": [],
+      "replacement": [
+        "Predict the labelled sequence in the box before checking the answer.",
+        "Complete only detach_first.",
+        "Input is n, target, then n integer values; labels 1…n identify the actual caller-owned nodes.",
+        "Run the sample, then try a missing value and a singleton.",
+        "Choose Check output; the compiled starter intentionally fails matching cases.",
+        "Review the optional reference after attempting the TODO."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.hint",
+      "original": [],
+      "replacement": [
+        "Track a pointer to the slot that points at the current node, starting with head. If it matches, save that node, replace the slot with its successor, then clear the detached next."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.line13",
+      "original": [],
+      "replacement": [
+        "TODO: reconnect the slot that points to the first matching node."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.line17",
+      "original": [],
+      "replacement": [
+        "Identify a returned/traversed pointer by its actual live object, not"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.line18",
+      "original": [],
+      "replacement": [
+        "by a copied label.",
+        "Never dereference a pointer outside this fixture."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.output.line41",
+      "original": [],
+      "replacement": [
+        "detached=%d remaining="
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.output.line50",
+      "original": [],
+      "replacement": [
+        "%s%d"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.output.line54",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.code.output.line60",
+      "original": [],
+      "replacement": [
+        " next_null=%d unchanged=%d valid=%d\\n"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.line23",
+      "original": [],
+      "replacement": [
+        "Identify a returned/traversed pointer by its actual live object, not"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.line24",
+      "original": [],
+      "replacement": [
+        "by a copied label.",
+        "Never dereference a pointer outside this fixture."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.output.line47",
+      "original": [],
+      "replacement": [
+        "detached=%d remaining="
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.output.line56",
+      "original": [],
+      "replacement": [
+        "%s%d"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.output.line60",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.solution.output.line66",
+      "original": [],
+      "replacement": [
+        " next_null=%d unchanged=%d valid=%d\\n"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.input",
+      "original": [],
+      "replacement": [
+        "5 9 7 9 9 2 9"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.0.name",
+      "original": [],
+      "replacement": [
+        "Duplicate first match"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.0.input",
+      "original": [],
+      "replacement": [
+        "5 9 7 9 9 2 9"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.0.expected",
+      "original": [],
+      "replacement": [
+        "detached=2 remaining=1,3,4,5 next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.1.name",
+      "original": [],
+      "replacement": [
+        "Head removal"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.1.input",
+      "original": [],
+      "replacement": [
+        "5 7 7 9 9 2 9"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.1.expected",
+      "original": [],
+      "replacement": [
+        "detached=1 remaining=2,3,4,5 next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.2.name",
+      "original": [],
+      "replacement": [
+        "Tail removal"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.2.input",
+      "original": [],
+      "replacement": [
+        "3 2 7 9 2"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.2.expected",
+      "original": [],
+      "replacement": [
+        "detached=3 remaining=1,2 next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.3.name",
+      "original": [],
+      "replacement": [
+        "Singleton"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.3.input",
+      "original": [],
+      "replacement": [
+        "1 -4 -4"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.3.expected",
+      "original": [],
+      "replacement": [
+        "detached=1 remaining=- next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.4.name",
+      "original": [],
+      "replacement": [
+        "Missing value"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.4.input",
+      "original": [],
+      "replacement": [
+        "3 9 1 2 3"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.4.expected",
+      "original": [],
+      "replacement": [
+        "detached=0 remaining=1,2,3 next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.5.name",
+      "original": [],
+      "replacement": [
+        "Empty list"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.5.input",
+      "original": [],
+      "replacement": [
+        "0 9"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.5.expected",
+      "original": [],
+      "replacement": [
+        "detached=0 remaining=- next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.6.name",
+      "original": [],
+      "replacement": [
+        "Six nodes, zero and negative values"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.6.input",
+      "original": [],
+      "replacement": [
+        "6 0 0 -1 0 2 0 -1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.tests.6.expected",
+      "original": [],
+      "replacement": [
+        "detached=1 remaining=2,3,4,5,6 next_null=1 unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.assessment",
+      "original": [],
+      "replacement": [
+        "The fixture compares the returned and traversed pointers with known live nodes, bounds traversal and checks unchanged labels/values.",
+        "Finite output cases and the maintainer native caller audit of pristine/reference/sample edits (not your arbitrary draft) do not prove all memory safety or algorithm properties; never free the local fixture nodes."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.code.line1",
+      "original": [],
+      "replacement": [
+        "Before: caller owns all four nodes."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.code.line2",
+      "original": [],
+      "replacement": [
+        "target = 8; values may repeat."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.html",
+      "original": [],
+      "replacement": [
+        "head → [1:5] → [2:8] → [3:8] → [4:0] → NULL"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.question",
+      "original": [],
+      "replacement": [
+        "Which detached label and remaining labels should target 8 produce?"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.choices.0",
+      "original": [],
+      "replacement": [
+        "Return label 3; keep 1,2,4"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.choices.1",
+      "original": [],
+      "replacement": [
+        "Return label 2; keep 1,3,4"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.choices.2",
+      "original": [],
+      "replacement": [
+        "Return a copied node and keep 1,2,3,4"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.why",
+      "original": [],
+      "replacement": [
+        "The contract selects the first matching object, not all equal values or a copy.",
+        "Redirect the predecessor slot and clear label 2’s next; every caller-owned node stays alive."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/chapter/queues/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousExpression evaluation"
+      ],
+      "replacement": [
+        "PreviousMove one item between bounded rings"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/chapter/queues",
+      "source": "dist/part4.js",
+      "field": "practiceIntro",
+      "original": [],
+      "replacement": [
+        "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop.",
+        "Output checks and your explicit practice mark remain separate."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.title",
+      "original": [],
+      "replacement": [
+        "Move one item between bounded rings"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.time",
+      "original": [],
+      "replacement": [
+        "20 min"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tag",
+      "original": [],
+      "replacement": [
+        "Independent collection transfer"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.concept",
+      "original": [],
+      "replacement": [
+        "Move the source front to the destination tail in one all-or-none sequential operation."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.body",
+      "original": [],
+      "replacement": [
+        "Review circular buffers and bounded rejection.",
+        "Two separate caller-owned rings have initialized slots, head and count."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.detail",
+      "original": [],
+      "replacement": [
+        "Each ring has capacity four.",
+        "The moved output designates a separate caller-owned int, disjoint from both rings; all input integers fit int.",
+        "Count controls logical membership; the next destination slot is (head + count) modulo capacity.",
+        "Move only when the source is nonempty and the destination has room.",
+        "On success copy the moved int to the output, advance source head/count and increment destination count.",
+        "On rejection leave both complete rings and the output sentinel unchanged.",
+        "This is a single-threaded contract, not synchronization or hardware atomicity."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.task",
+      "original": [],
+      "replacement": [
+        "Predict the unfamiliar state below.",
+        "Fill only move_front.",
+        "Input is source head/count, destination head/count, then each ring’s logical values in FIFO order.",
+        "Run the sample and inspect both full sequences, then try full destination or empty source.",
+        "Check output on all cases; the starter intentionally fails moves but correctly rejects some cases.",
+        "Read the optional reference after attempting."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.hint",
+      "original": [],
+      "replacement": [
+        "Reject before removing anything. Read the source front and compute the destination tail while both counts are valid, then publish the two updates and output."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.line12",
+      "original": [],
+      "replacement": [
+        "TODO: check both preconditions before changing either ring or output."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line37",
+      "original": [],
+      "replacement": [
+        " %s_head=%u %s_count=%u %s="
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line38",
+      "original": [],
+      "replacement": [
+        "invalid"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line39",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line41",
+      "original": [],
+      "replacement": [
+        "%s%d"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line53",
+      "original": [],
+      "replacement": [
+        "ok=%d moved=%d"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.code.output.line56",
+      "original": [],
+      "replacement": [
+        " rejected_unchanged=%d valid=%d\\n"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line43",
+      "original": [],
+      "replacement": [
+        " %s_head=%u %s_count=%u %s="
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line44",
+      "original": [],
+      "replacement": [
+        "invalid"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line45",
+      "original": [],
+      "replacement": [
+        "-"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line47",
+      "original": [],
+      "replacement": [
+        "%s%d"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line59",
+      "original": [],
+      "replacement": [
+        "ok=%d moved=%d"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.solution.output.line62",
+      "original": [],
+      "replacement": [
+        " rejected_unchanged=%d valid=%d\\n"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.input",
+      "original": [],
+      "replacement": [
+        "3 3 2 2 10 20 30 4 5"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.0.name",
+      "original": [],
+      "replacement": [
+        "Wrapped source and destination"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.0.input",
+      "original": [],
+      "replacement": [
+        "3 3 2 2 10 20 30 4 5"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.0.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 moved=10 src_head=0 src_count=2 src=20,30 dst_head=2 dst_count=3 dst=4,5,10 rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.1.name",
+      "original": [],
+      "replacement": [
+        "Destination full"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.1.input",
+      "original": [],
+      "replacement": [
+        "1 2 3 4 -8 0 1 2 3 4"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.1.expected",
+      "original": [],
+      "replacement": [
+        "ok=0 moved=-999 src_head=1 src_count=2 src=-8,0 dst_head=3 dst_count=4 dst=1,2,3,4 rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.2.name",
+      "original": [],
+      "replacement": [
+        "Source empty"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.2.input",
+      "original": [],
+      "replacement": [
+        "2 0 0 2 5 6"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.2.expected",
+      "original": [],
+      "replacement": [
+        "ok=0 moved=-999 src_head=2 src_count=0 src=- dst_head=0 dst_count=2 dst=5,6 rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.3.name",
+      "original": [],
+      "replacement": [
+        "Both empty"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.3.input",
+      "original": [],
+      "replacement": [
+        "3 0 1 0"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.3.expected",
+      "original": [],
+      "replacement": [
+        "ok=0 moved=-999 src_head=3 src_count=0 src=- dst_head=1 dst_count=0 dst=- rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.4.name",
+      "original": [],
+      "replacement": [
+        "Singleton into last free slot"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.4.input",
+      "original": [],
+      "replacement": [
+        "3 1 1 3 -7 2 2 0"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.4.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 moved=-7 src_head=0 src_count=0 src=- dst_head=1 dst_count=4 dst=2,2,0,-7 rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.5.name",
+      "original": [],
+      "replacement": [
+        "Repeated zeros"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.5.input",
+      "original": [],
+      "replacement": [
+        "0 2 3 1 0 0 -1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.tests.5.expected",
+      "original": [],
+      "replacement": [
+        "ok=1 moved=0 src_head=1 src_count=1 src=0 dst_head=3 dst_count=2 dst=-1,0 rejected_unchanged=1 valid=1"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.assessment",
+      "original": [],
+      "replacement": [
+        "The harness compares full logical sequences, head/count and all named fields/slots on rejection, not struct padding.",
+        "The maintainer native caller audits pristine/reference/sample-edit variants, not your arbitrary draft; no concurrency or memory-safety proof follows from the finite checks."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.code.line1",
+      "original": [],
+      "replacement": [
+        "capacity = 4; move_front(&source, &destination, &out);"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.html",
+      "original": [],
+      "replacement": [
+        "source: head=2 count=2 [8, 9]",
+        "destination: head=1 count=4 [1, 2, 3, 4]",
+        "out = -999"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.question",
+      "original": [],
+      "replacement": [
+        "What should happen in this unfamiliar full-destination case?"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.choices.0",
+      "original": [],
+      "replacement": [
+        "Remove 8, return false, keep output"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.choices.1",
+      "original": [],
+      "replacement": [
+        "Replace destination’s front with 8"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.choices.2",
+      "original": [],
+      "replacement": [
+        "Return false; leave both rings and out unchanged"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.why",
+      "original": [],
+      "replacement": [
+        "The destination is full.",
+        "Both preconditions must be checked before popping source; a rejected move cannot lose a caller-owned value or overwrite its sentinel."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/chapter/hash-tables/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "PreviousA word-frequency index"
+      ],
+      "replacement": [
+        "PreviousFind a key past a tombstone"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/chapter/hash-tables",
+      "source": "dist/part4.js",
+      "field": "practiceIntro",
+      "original": [],
+      "replacement": [
+        "First try the independent graded transfer task on unfamiliar data, then keep extending your original workshop.",
+        "Output checks and your explicit practice mark remain separate."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.title",
+      "original": [],
+      "replacement": [
+        "Find a key past a tombstone"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.time",
+      "original": [],
+      "replacement": [
+        "20 min"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tag",
+      "original": [],
+      "replacement": [
+        "Independent collection transfer"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.concept",
+      "original": [],
+      "replacement": [
+        "Look up a positive integer in a fixed eight-slot open-addressed table."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.body",
+      "original": [],
+      "replacement": [
+        "Review open addressing, tombstones and bounded worst-case work.",
+        "No new insertion, allocation or resize is needed."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.detail",
+      "original": [],
+      "replacement": [
+        "The input table is caller-owned and unchanged.",
+        "The index and probes outputs designate separate unsigned objects, disjoint from the table and each other.",
+        "Input target and slot keys fit int; the fixture does not parse arbitrary-sized numbers.",
+        "The home index is key modulo eight.",
+        "Inspect at most eight slots in wraparound order.",
+        "EMPTY terminates a missing search; DELETED is a tombstone with possibly stale key bytes, not a live match and not a stopping condition.",
+        "Set probes to the number of actual examined slots on both outcomes.",
+        "Copy the matching live slot index only on success; preserve it on failure."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.task",
+      "original": [],
+      "replacement": [
+        "Predict the unfamiliar lookup below before checking.",
+        "Fill only probe_lookup.",
+        "Input is a positive target then eight state/key pairs in physical order: E empty, L live, D deleted.",
+        "Run the sample and try a stale deleted key and a full-table miss.",
+        "Choose Check output; the starter deliberately fails probe counts/matches.",
+        "Inspect the optional reference after attempting."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.hint",
+      "original": [],
+      "replacement": [
+        "For step 0 through seven, derive the index from home plus step modulo capacity. Count the probe before deciding whether to stop or match; only LIVE keys match."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.code.line11",
+      "original": [],
+      "replacement": [
+        "TODO: inspect at most CAPACITY slots, wrapping after the last slot."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.code.output.line35",
+      "original": [],
+      "replacement": [
+        "found=%d index=%u probes=%u table_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.solution.output.line43",
+      "original": [],
+      "replacement": [
+        "found=%d index=%u probes=%u table_unchanged=%d\\n"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.input",
+      "original": [],
+      "replacement": [
+        "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.0.name",
+      "original": [],
+      "replacement": [
+        "Wrapped match beyond tombstone"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.0.input",
+      "original": [],
+      "replacement": [
+        "22 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.0.expected",
+      "original": [],
+      "replacement": [
+        "found=1 index=0 probes=3 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.1.name",
+      "original": [],
+      "replacement": [
+        "Missing collision stops on empty"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.1.input",
+      "original": [],
+      "replacement": [
+        "30 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.1.expected",
+      "original": [],
+      "replacement": [
+        "found=0 index=99 probes=4 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.2.name",
+      "original": [],
+      "replacement": [
+        "Home match"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.2.input",
+      "original": [],
+      "replacement": [
+        "6 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.2.expected",
+      "original": [],
+      "replacement": [
+        "found=1 index=6 probes=1 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.3.name",
+      "original": [],
+      "replacement": [
+        "Stale deleted key not a hit"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.3.input",
+      "original": [],
+      "replacement": [
+        "14 L 22 E 0 E 0 E 0 E 0 E 0 L 6 D 14"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.3.expected",
+      "original": [],
+      "replacement": [
+        "found=0 index=99 probes=4 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.4.name",
+      "original": [],
+      "replacement": [
+        "All deleted slots"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.4.input",
+      "original": [],
+      "replacement": [
+        "5 D 8 D 9 D 10 D 11 D 12 D 13 D 14 D 15"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.4.expected",
+      "original": [],
+      "replacement": [
+        "found=0 index=99 probes=8 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.5.name",
+      "original": [],
+      "replacement": [
+        "Full occupied miss"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.5.input",
+      "original": [],
+      "replacement": [
+        "24 L 8 L 9 L 10 L 11 L 12 L 13 L 14 L 15"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.5.expected",
+      "original": [],
+      "replacement": [
+        "found=0 index=99 probes=8 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.6.name",
+      "original": [],
+      "replacement": [
+        "Wrap from last physical slot"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.6.input",
+      "original": [],
+      "replacement": [
+        "23 L 23 E 0 E 0 E 0 E 0 E 0 E 0 L 15"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.6.expected",
+      "original": [],
+      "replacement": [
+        "found=1 index=0 probes=2 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.7.name",
+      "original": [],
+      "replacement": [
+        "Empty home immediately"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.7.input",
+      "original": [],
+      "replacement": [
+        "3 E 0 E 0 E 0 E 0 E 0 E 0 E 0 E 0"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.tests.7.expected",
+      "original": [],
+      "replacement": [
+        "found=0 index=99 probes=1 table_unchanged=1"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.assessment",
+      "original": [],
+      "replacement": [
+        "Probe counts are logical slot examinations, not hardware memory/cache events or measured complexity.",
+        "The fixture compares literal results and unchanged table fields; a maintainer native caller audits full missing/wrapped cases on pristine/reference/sample-edit variants, not your arbitrary draft.",
+        "Output checks are not proof of a specific algorithm or memory safety."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.code.line1",
+      "original": [],
+      "replacement": [
+        "Find key 17; home = 17 % 8 = 1."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.html",
+      "original": [],
+      "replacement": [
+        "Physical slot 0  1  2  3  4  5  6  7",
+        "State         E  D  L  E  E  E  E  E",
+        "Key           0 17 17  0  0  0  0  0"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.question",
+      "original": [],
+      "replacement": [
+        "What does the lookup report when slot 1 is deleted and slot 2 is live?"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.choices.0",
+      "original": [],
+      "replacement": [
+        "Found slot 2 after two probes"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.choices.1",
+      "original": [],
+      "replacement": [
+        "Missing after one probe"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.choices.2",
+      "original": [],
+      "replacement": [
+        "Found slot 1 after one probe"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.why",
+      "original": [],
+      "replacement": [
+        "The stale key in the tombstone is not a live entry.",
+        "Continue to slot 2, count both examinations and publish only the live matching index."
+      ]
+    }
+  ],
+  "authoredBaseline": "079eb4d27ac28fe767aa831a2beca1a3c78f9cda"
+}
