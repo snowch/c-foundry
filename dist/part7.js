@@ -680,19 +680,22 @@ window.PART_SEVEN = {
         "expected": "maximum=1 value=4294967295\noverflow_rejected=1 retained=7\nsign_rejected=1 sign_retained=7",
         "walkthrough": "The maximum accepted value is 4294967295. Reset the sentinel before testing 4294967296 and again before testing -1. The second and third calls reject for different reasons while preserving their own sentinel. Conversion and printf are separate statements.",
         "pitfall": "Atoi cannot distinguish a valid zero from a conversion failure and does not provide a safe overflow policy. Checking errno without checking consumption and the destination range is also incomplete.",
-        "question": "Why check value against UINT32_MAX after strtoumax succeeds?",
+        "question": "Starting with output 12, the parser receives 4294967296 as ten digits. What is the result?",
         "choices": [
-          "The conversion type may have a wider range than the destination",
-          "Successful conversion automatically validates every narrower type"
+          "Accept and wrap to zero",
+          "Reject and retain 12",
+          "Accept because every digit is decimal"
         ],
-        "answer": 0,
-        "why": "Conversion success establishes a uintmax_t value, not that it fits the database field.",
+        "answer": 1,
+        "why": "A successful wide conversion can still exceed UINT32_MAX. The output is assigned only after every check succeeds, so it stays 12. Leading zeros alone are accepted; an empty span is not.",
         "tryit": "Save your current draft before restoring or editing, and paste it back when finished. Replace 4294967296 with 0000000001 in the second call; leave the length 10. Run code: overflow_rejected=0 retained=1; sign_rejected=1 sign_retained=7. For an empty span use length 0. Explain the difference between accepted leading zeros and rejected non-digits.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
-        }
+        },
+        "prediction": "Before checking, start with output 7. Predict the accepted value for the digit span 0000000012, then whether 4294967296 and an empty span replace it. Which check matters after conversion?",
+        "delayedRetrieval": true
       },
       "9": {
         "intro": "Distinguish EOF from an I/O error, and treat a text-stream position as a saved cookie rather than an arithmetic byte offset.",
@@ -701,16 +704,19 @@ window.PART_SEVEN = {
         "expected": "revisited=1 clean_eof=1",
         "walkthrough": "The first fgets reads Ada. fgetpos saves the position immediately before Grace; a second fgets reads Grace, fsetpos restores the saved position and the third read retrieves the same line. The fgetc loop reaches EOF and explicitly checks both indicators. fclose is checked even after a failed operation.",
         "pitfall": "Feof predicts nothing about the next read: it is set only after a read reaches EOF. Also, ISO C fseek uses long; very large database files may need a wider, platform-specific seek adapter.",
-        "question": "What is the portable way to reuse a text-stream position?",
+        "question": "The last declared record has four payload bytes, but fgets or fgetc reaches clean EOF after only three. What should a bounded loader do?",
         "choices": [
-          "Save and restore it with fgetpos/fsetpos",
-          "Subtract arbitrary text-mode offsets and treat the result as byte length"
+          "Accept because feof is true",
+          "Retry unchanged bytes until EOF clears",
+          "Reject the truncated record and preserve the previous valid data"
         ],
-        "answer": 0,
-        "why": "The position representation can carry implementation-specific stream state and need not be an arithmetic byte offset.",
+        "answer": 2,
+        "why": "Clean EOF after a complete expected record can be normal. Here one declared byte is missing, so the record is incomplete even if ferror is false. Preserve the last valid table, and do not treat fpos_t as a byte count.",
         "tryit": "Save your current draft before restoring or editing, and paste it back when finished. In Browser Linux select native/examples/portable-c-9/main.c. Change Ada\\nGrace\\n to Ada\\nLinus, with no final newline. Run edited source in Linux. Expect revisited=1 clean_eof=1. Explain why both reads can still retrieve the final complete record before the EOF test.",
         "input": "",
-        "runtime": "native"
+        "runtime": "native",
+        "prediction": "Suppose a record needs exactly four payload bytes. Predict the difference between clean EOF after all four bytes and clean EOF after only three. Which stream indicators separate read error from exhaustion?",
+        "delayedRetrieval": true
       }
     },
     "practicePlan": {

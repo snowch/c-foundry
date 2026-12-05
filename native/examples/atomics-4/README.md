@@ -58,6 +58,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Keep the volatile object local and let its loop count to 7. Keep the four joined workers and their original atomic increments. Predict both printed counts and which object actually requires synchronization.
+
 Output:
 
 ```text
@@ -68,14 +70,15 @@ The local loop contributes 3 to its own object. The independent relaxed atomic c
 
 **Watch for:** An observed correct result from a volatile shared counter does not establish a valid synchronization contract.
 
-**Check:** Can volatile replace a mutex or atomic operation for shared increments?
+**Check:** The local volatile loop runs seven times and four joined workers each perform 1000 relaxed atomic increments. Which outcome and interpretation is correct?
 
-1. Yes
-2. No
+1. Both totals are 7 because volatile orders every access
+2. The shared counter must be volatile to reach 4000
+3. Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility
 
 <details><summary>Answer</summary>
 
-No. It supplies neither the required atomic update nor the inter-thread ordering relationship.
+Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility. Only main accesses local; volatile does not make a shared increment indivisible or establish happens-before. The atomic counter accumulates four times 1000 and is read after joins. This is a valid comparison without a deliberately executed data race.
 
 </details>
 

@@ -256,19 +256,22 @@ window.PART_EIGHT = {
         "expected": "input=21 result=42",
         "walkthrough": "main initializes {21,0}, creates one worker, joins it, then reads the completed result 42. The dependency diagram is an ordering model, not a recording of time spent waiting.",
         "pitfall": "Detaching a worker does not extend the lifetime of its borrowed argument. If a worker can outlive main's scope, design a longer-lived owner and a completion or ownership-transfer protocol. Never use a pointer after its object lifetime ends.",
-        "question": "When may the Job object passed to the worker leave main’s scope?",
+        "question": "A caller passes an automatic Job with input 13 to the same doubling worker. Creation succeeds. When is reading its completed result 26 justified?",
         "choices": [
-          "Immediately after pthread_create returns",
-          "After its worker has finished and been joined"
+          "After a successful join while the object remains alive",
+          "As soon as pthread_create returns",
+          "As soon as the pointer is copied to the worker argument"
         ],
-        "answer": 1,
-        "why": "Creation does not imply the worker has completed its accesses.",
+        "answer": 0,
+        "why": "Creation does not establish worker completion or extend the object lifetime. Successful join orders the completed writes before main reads result, so the doubled value is 26.",
         "tryit": "Select native/examples/threads-2/main.c in Browser Linux. Change Job job = {21, 0} to {12, 0}; run edited source. Expect input=12 result=24. Point to the statement that establishes completed worker access before main reads result.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "prediction": "Revisit the worker lifetime before a coordinator task: if an initialized Job has input 13 and result 0, what result can main read after a successful join? Why is creation alone not enough?",
+        "delayedRetrieval": true
       },
       "3": {
         "intro": "Conflicting accesses target the same memory location and at least one modifies it. A C data race occurs when conflicting accesses are in different threads, at least one is non-atomic, and neither happens before the other. A logical lost update can occur even when every access is synchronized.",
@@ -277,13 +280,14 @@ window.PART_EIGHT = {
         "expected": "separate=1 whole=2 expected=2",
         "walkthrough": "The split run prints 1 for two attempts of +1; whole prints 2. The barrier schedules the dependency (both initial snapshots complete) but not the order in which the workers later acquire the lock. The displayed table is one permitted ordering with equivalent final value if A and B are interchanged.",
         "pitfall": "Race-free individual reads and writes do not guarantee the application operation is indivisible. Do not remove locks: ordinary C conflicting unsynchronized non-atomic access can have undefined behavior. Do not try an ordinary unsynchronized shared-array write to demonstrate a problem. Output that looks correct cannot prove thread safety.",
-        "question": "Why does separate=1 show a logical lost update rather than an ordinary C data race?",
+        "question": "Both mutex-protected split reads see zero before either writes; each worker adds 3. Which results follow?",
         "choices": [
-          "Each worker access to value holds gate, but the second write uses the old snapshot",
-          "Any result smaller than the expected total proves an unsynchronized memory access"
+          "Split 6, whole 6",
+          "Split 3, whole 6",
+          "Split 0, whole 3"
         ],
-        "answer": 0,
-        "why": "Both snapshots and both writes are mutex-protected, so the shared accesses are ordered. The second write uses the stale zero after the first write; the application operation is not indivisible. Whole-increment locking keeps the read, addition and write under one acquisition.",
+        "answer": 1,
+        "why": "Each split write stores the same stale zero plus 3. The whole lock serializes the read-modify-write and therefore reaches 6. All shared accesses remain synchronized; this is a logical lost update, not evidence of an ordinary C data race.",
         "tryit": "In Browser Linux select native/examples/threads-3/main.c. Change increment from 1 to 2 (keep all locks and the barrier). Run edited source: separate=2 whole=4 expected=4. Then restore 1. Explain why both runs are synchronized, yet only whole reaches the expected sum.",
         "input": "",
         "runtime": "native",
@@ -324,7 +328,9 @@ window.PART_EIGHT = {
               "2"
             ]
           ]
-        }
+        },
+        "prediction": "Use the existing rendezvous and locks with both increments changed to 3. Predict split and whole totals before looking at the comparison. Why is neither a measurement of scheduling time?",
+        "delayedRetrieval": true
       }
     },
     "practicePlan": {
@@ -359,13 +365,14 @@ window.PART_EIGHT = {
         "expected": "wait_entered=1 result=42",
         "walkthrough": "waiting is a small demonstration handshake, separate from the ready predicate that protects the actual payload. Both threads use while, not if, because a wait may return without the predicate becoming true. The output proves the worker entered the waiting path and computed the supplied result; it does not measure wait time, wake count or fairness.",
         "pitfall": "Do not hold the mutex and busy-wait for a flag that another thread needs that mutex to change. Do not rely on a notification as a stored item. A nonzero pthread result terminates this small demonstration process; a production owner needs cleanup and cancellation policies.",
-        "question": "What lets the consumer proceed after pthread_cond_wait returns?",
+        "question": "A consumer wakes, reacquires gate, and sees ready is false. The producer has not published payload 9. What is correct?",
         "choices": [
-          "The protected ready predicate is true",
-          "Any wakeup, even when ready remains false"
+          "Double the current payload and publish 18",
+          "Assume a signal means the predicate is true",
+          "Wait again in the while loop; only consume after ready is true"
         ],
-        "answer": 0,
-        "why": "A condition wait reacquires the mutex; the loop must test the actual predicate again.",
+        "answer": 2,
+        "why": "A wakeup is not publication. The worker rechecks the protected predicate while holding gate. Once payload 9 and ready are published and observed, the result is 18; no schedule is inferred.",
         "tryit": "In Browser Linux select native/examples/coordination-1/main.c. Change payload = 21 to payload = 12; run edited source: wait_entered=1 result=24. Keep both while loops and all synchronization. Explain why the ready flag, not waiting, permits the worker to consume.",
         "input": "",
         "runtime": "native",
@@ -401,7 +408,9 @@ window.PART_EIGHT = {
               "joins; reads result"
             ]
           ]
-        }
+        },
+        "prediction": "Repeat the publication example in your head with payload 9. Predict the result after ready becomes true under the lock. If changed signals while ready is still false, what must the worker do?",
+        "delayedRetrieval": true
       },
       "2": {
         "intro": "Add a bounded ring queue now that the single item handoff is understood. A producer may wait for space; a consumer may wait for an item. Closing changes both predicates.",
@@ -410,13 +419,14 @@ window.PART_EIGHT = {
         "expected": "ids=1,2,3,4,5,6,7,8\ncapacity=4 received=8 fifo=1 sum=36\nclosed_offer_rejected=1 drained=1 empty_preserved=1",
         "walkthrough": "The producer admits eight values in order and closes. The consumer records each value until closed-and-empty. Main joins both, prints all eight IDs and verifies FIFO, then tests an independently initialized one-item queue: close twice, reject another offer, drain 11 and reject an empty take while retaining 77. Whether either thread had to wait in the first run depends on scheduling.",
         "pitfall": "A notification may arrive before a waiter begins or may wake a thread whose predicate is still false. The state under lock is the source of truth. Equal count and sum alone do not prove all IDs arrived once and in order. The queue itself is not a starvation or cancellation guarantee.",
-        "question": "What does taking from an empty closed queue do?",
+        "question": "A queue closes with admitted items 6 then 9. Which sequence follows its take contract?",
         "choices": [
-          "Return false and leave the caller output unchanged",
-          "Wait forever for another producer"
+          "Take 6 then 9; empty closed take fails and preserves 77",
+          "All takes fail immediately on close",
+          "Take 9 then 6; empty closed take writes zero"
         ],
         "answer": 0,
-        "why": "The actual wait condition requires the queue to be open. Close wakes all waiters and permits existing items to drain.",
+        "why": "Close prevents new offers but does not discard admitted items. The consumer drains FIFO, then closed-and-empty returns false without changing its caller output. The result does not reveal wait counts or fairness.",
         "tryit": "In Browser Linux select native/examples/coordination-2/queue.h, change WORK_CAP = 4 to 3 and run edited source. Expect capacity=3, the same ordered IDs, fifo=1, sum=36, and all shutdown flags 1. Try capacity=1 separately; don't use zero capacity. Explain why a full open queue waits and a closed full queue rejects.",
         "input": "",
         "runtime": "native",
@@ -427,7 +437,9 @@ window.PART_EIGHT = {
           "main.c": "#define _POSIX_C_SOURCE 200809L\n#include \"queue.h\"\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nenum { WORK_ITEMS = 8 };\ntypedef struct {\n    WorkQueue *queue;\n    int ids[WORK_ITEMS];\n    size_t count;\n    long sum;\n} Work;\n\nvoid *produce(void *arg) {\n    Work *w = arg;\n    for (int i = 1; i <= WORK_ITEMS; ++i)\n        if (!offer_work(w->queue, i)) return NULL;\n    close_work(w->queue);\n    return NULL;\n}\nvoid *consume(void *arg) {\n    Work *w = arg;\n    int value;\n    while (take_work(w->queue, &value)) {\n        if (w->count == WORK_ITEMS) exit(1);\n        w->ids[w->count++] = value;\n        w->sum += value;\n    }\n    return NULL;\n}\nint main(void) {\n    WorkQueue q; init_work(&q);\n    Work work = {.queue = &q};\n    pthread_t producer, consumer;\n    CHECK(pthread_create(&consumer, NULL, consume, &work));\n    CHECK(pthread_create(&producer, NULL, produce, &work));\n    CHECK(pthread_join(producer, NULL));\n    CHECK(pthread_join(consumer, NULL));\n    bool fifo = work.count == WORK_ITEMS;\n    printf(\"ids=\");\n    for (size_t i = 0; i < work.count; ++i) {\n        printf(\"%s%d\", i ? \",\" : \"\", work.ids[i]);\n        if (work.ids[i] != (int)i + 1) fifo = false;\n    }\n    printf(\"\\ncapacity=%d received=%zu fifo=%d sum=%ld\\n\", WORK_CAP, work.count, fifo, work.sum);\n    destroy_work(&q);\n\n    init_work(&q);\n    if (!offer_work(&q, 11)) return 1;\n    close_work(&q); close_work(&q);\n    bool rejected = !offer_work(&q, 22);\n    int out = 77;\n    bool drained = take_work(&q, &out) && out == 11;\n    out = 77;\n    bool empty_preserved = !take_work(&q, &out) && out == 77;\n    printf(\"closed_offer_rejected=%d drained=%d empty_preserved=%d\\n\", rejected, drained, empty_preserved);\n    destroy_work(&q);\n    return 0;\n}\n",
           "queue.h": "#ifndef CF_WORK_QUEUE_H\n#define CF_WORK_QUEUE_H\n#include <pthread.h>\n#include <stdbool.h>\n#include <stddef.h>\n\nenum { WORK_CAP = 4 };\n_Static_assert(WORK_CAP > 0, \"queue capacity must be positive\");\ntypedef struct {\n    int data[WORK_CAP];\n    size_t head, count;\n    bool closed;\n    pthread_mutex_t lock;\n    pthread_cond_t ready, space;\n} WorkQueue;\n\nvoid init_work(WorkQueue *q);\nbool offer_work(WorkQueue *q, int value);\nbool take_work(WorkQueue *q, int *out);\nvoid close_work(WorkQueue *q);\nvoid destroy_work(WorkQueue *q);\n#endif\n",
           "queue.c": "#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nvoid init_work(WorkQueue *q) {\n    q->head = q->count = 0; q->closed = false;\n    CHECK(pthread_mutex_init(&q->lock, NULL));\n    CHECK(pthread_cond_init(&q->ready, NULL));\n    CHECK(pthread_cond_init(&q->space, NULL));\n}\nbool offer_work(WorkQueue *q, int value) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    while (q->count == WORK_CAP && !q->closed)\n        CHECK(pthread_cond_wait(&q->space, &q->lock));\n    if (q->closed) {\n        CHECK(pthread_mutex_unlock(&q->lock));\n        return false;\n    }\n    q->data[(q->head + q->count) % WORK_CAP] = value;\n    ++q->count;\n    CHECK(pthread_cond_signal(&q->ready));\n    CHECK(pthread_mutex_unlock(&q->lock));\n    return true;\n}\nbool take_work(WorkQueue *q, int *out) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    while (!q->count && !q->closed)\n        CHECK(pthread_cond_wait(&q->ready, &q->lock));\n    if (!q->count) {\n        CHECK(pthread_mutex_unlock(&q->lock));\n        return false;\n    }\n    *out = q->data[q->head];\n    q->head = (q->head + 1) % WORK_CAP;\n    --q->count;\n    CHECK(pthread_cond_signal(&q->space));\n    CHECK(pthread_mutex_unlock(&q->lock));\n    return true;\n}\nvoid close_work(WorkQueue *q) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    q->closed = true;\n    CHECK(pthread_cond_broadcast(&q->ready));\n    CHECK(pthread_cond_broadcast(&q->space));\n    CHECK(pthread_mutex_unlock(&q->lock));\n}\nvoid destroy_work(WorkQueue *q) {\n    CHECK(pthread_cond_destroy(&q->ready));\n    CHECK(pthread_cond_destroy(&q->space));\n    CHECK(pthread_mutex_destroy(&q->lock));\n}\n"
-        }
+        },
+        "prediction": "Imagine a closed queue with two admitted items 6 and 9 and output initialized to 77. Predict the first two successful takes and a third take after resetting output to 77. Does close discard items?",
+        "delayedRetrieval": true
       },
       "3": {
         "intro": "Lock ordering prevents circular wait when every path follows the same global order. It does not by itself guarantee fairness or eliminate every blocking failure.",
@@ -593,19 +605,22 @@ window.PART_EIGHT = {
         "expected": "published=42 twice=84",
         "walkthrough": "The release publishes value=42 and twice=84; acquire observes true, then main reads those fields. The model is an ordering dependency, not a measured scheduler trace.",
         "pitfall": "A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee. A successful join before the reads is a separate valid protocol; it cannot order reads that already happened before join.",
-        "question": "To publish payload safely, which load must read the true value written by ready’s release store?",
+        "question": "The writer stores ordinary fields 19 and 38, then release-stores true to ready. The reader observes that true with acquire. Which statement is justified?",
         "choices": [
-          "The acquire load of ready",
-          "Any unrelated relaxed counter load"
+          "A relaxed load of another counter would establish the same publication",
+          "The reader can read 19 and 38 through the release/acquire happens-before chain",
+          "Every read of ready, even false, publishes the payload"
         ],
-        "answer": 0,
-        "why": "The acquire load of ready must observe the true written by the release store. Loads that still read false do not yet establish this payload-publication relationship.",
+        "answer": 1,
+        "why": "Only observing the true value from the release establishes the stated synchronizes-with chain before the ordinary payload reads. The object remains alive and the writer does not write again; join concludes its lifetime.",
         "tryit": "In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads. For a separate valid join-completion variant, restore 42. In main.c replace the while (!atomic_load_explicit(&ready, memory_order_acquire)) loop (including sched_yield()), the following int value/twice declaration, and the following CHECK(pthread_join(writer, NULL)); with exactly two statements in this order: CHECK(pthread_join(writer, NULL)); then int value = payload.value, twice = payload.twice;. Run edited source. Expected published=42 twice=84. In this variant the successful join establishes completion before both reads; no polling occurs. Do not weaken the flag synchronization when using the original read-before-join path.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "prediction": "For a one-shot payload changed to value 19 and twice 38, predict the ordinary values after the acquire observes true from the release. Which dependency protects the two reads before join?",
+        "delayedRetrieval": true
       },
       "4": {
         "intro": "volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.",
@@ -614,19 +629,22 @@ window.PART_EIGHT = {
         "expected": "local_volatile=3 atomic_total=4000",
         "walkthrough": "The local loop contributes 3 to its own object. The independent relaxed atomic counter contributes 4000 after joins; no other thread accesses local and no ordinary unsynchronized writes are executed.",
         "pitfall": "An observed correct result from a volatile shared counter does not establish a valid synchronization contract.",
-        "question": "Can volatile replace a mutex or atomic operation for shared increments?",
+        "question": "The local volatile loop runs seven times and four joined workers each perform 1000 relaxed atomic increments. Which outcome and interpretation is correct?",
         "choices": [
-          "Yes",
-          "No"
+          "Both totals are 7 because volatile orders every access",
+          "The shared counter must be volatile to reach 4000",
+          "Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility"
         ],
-        "answer": 1,
-        "why": "It supplies neither the required atomic update nor the inter-thread ordering relationship.",
+        "answer": 2,
+        "why": "Only main accesses local; volatile does not make a shared increment indivisible or establish happens-before. The atomic counter accumulates four times 1000 and is read after joins. This is a valid comparison without a deliberately executed data race.",
         "tryit": "Change the local loop bound from 3 to 5. Run edited source: local_volatile=5 atomic_total=4000. Which variable is local, which receives worker updates, and why does volatile not provide inter-thread synchronization?",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "prediction": "Keep the volatile object local and let its loop count to 7. Keep the four joined workers and their original atomic increments. Predict both printed counts and which object actually requires synchronization.",
+        "delayedRetrieval": true
       }
     },
     "practicePlan": {

@@ -40,6 +40,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Revisit the worker lifetime before a coordinator task: if an initialized Job has input 13 and result 0, what result can main read after a successful join? Why is creation alone not enough?
+
 Output:
 
 ```text
@@ -58,14 +60,15 @@ The one Job object remains alive throughout worker access. Thread scheduling and
 
 **Watch for:** Detaching a worker does not extend the lifetime of its borrowed argument. If a worker can outlive main's scope, design a longer-lived owner and a completion or ownership-transfer protocol. Never use a pointer after its object lifetime ends.
 
-**Check:** When may the Job object passed to the worker leave main’s scope?
+**Check:** A caller passes an automatic Job with input 13 to the same doubling worker. Creation succeeds. When is reading its completed result 26 justified?
 
-1. Immediately after pthread_create returns
-2. After its worker has finished and been joined
+1. After a successful join while the object remains alive
+2. As soon as pthread_create returns
+3. As soon as the pointer is copied to the worker argument
 
 <details><summary>Answer</summary>
 
-After its worker has finished and been joined. Creation does not imply the worker has completed its accesses.
+After a successful join while the object remains alive. Creation does not establish worker completion or extend the object lifetime. Successful join orders the completed writes before main reads result, so the doubled value is 26.
 
 </details>
 

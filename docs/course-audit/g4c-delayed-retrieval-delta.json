@@ -1,0 +1,594 @@
+{
+  "issue": 13,
+  "baseline": "f337cd66ff829f14a4da47fa0181d49c1366fa41",
+  "scope": "Eight genuinely missing prediction readings, varied independent unseen-state checks and native prediction field; original source/commands and prior audits retained. Exact provisional combined G3/G4 with focus correction; actual accepted predecessor re-anchor required.",
+  "items": [
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.0",
+      "original": [
+        "The acquire load of ready"
+      ],
+      "replacement": [
+        "A relaxed load of another counter would establish the same publication"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.1",
+      "original": [
+        "Any unrelated relaxed counter load"
+      ],
+      "replacement": [
+        "The reader can read 19 and 38 through the release/acquire happens-before chain"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Every read of ready, even false, publishes the payload"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "For a one-shot payload changed to value 19 and twice 38, predict the ordinary values after the acquire observes true from the release.",
+        "Which dependency protects the two reads before join?"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.question",
+      "original": [
+        "To publish payload safely, which load must read the true value written by ready’s release store?"
+      ],
+      "replacement": [
+        "The writer stores ordinary fields 19 and 38, then release-stores true to ready.",
+        "The reader observes that true with acquire.",
+        "Which statement is justified?"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.why",
+      "original": [
+        "The acquire load of ready must observe the true written by the release store.",
+        "Loads that still read false do not yet establish this payload-publication relationship."
+      ],
+      "replacement": [
+        "Only observing the true value from the release establishes the stated synchronizes-with chain before the ordinary payload reads.",
+        "The object remains alive and the writer does not write again; join concludes its lifetime."
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.choices.0",
+      "original": [
+        "Yes"
+      ],
+      "replacement": [
+        "Both totals are 7 because volatile orders every access"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.choices.1",
+      "original": [
+        "No"
+      ],
+      "replacement": [
+        "The shared counter must be volatile to reach 4000"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "Local 7 and shared 4000; the shared atomic updates, not volatile, supply indivisibility"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "Keep the volatile object local and let its loop count to 7.",
+        "Keep the four joined workers and their original atomic increments.",
+        "Predict both printed counts and which object actually requires synchronization."
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.question",
+      "original": [
+        "Can volatile replace a mutex or atomic operation for shared increments?"
+      ],
+      "replacement": [
+        "The local volatile loop runs seven times and four joined workers each perform 1000 relaxed atomic increments.",
+        "Which outcome and interpretation is correct?"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.why",
+      "original": [
+        "It supplies neither the required atomic update nor the inter-thread ordering relationship."
+      ],
+      "replacement": [
+        "Only main accesses local; volatile does not make a shared increment indivisible or establish happens-before.",
+        "The atomic counter accumulates four times 1000 and is read after joins.",
+        "This is a valid comparison without a deliberately executed data race."
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.0",
+      "original": [
+        "The protected ready predicate is true"
+      ],
+      "replacement": [
+        "Double the current payload and publish 18"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.1",
+      "original": [
+        "Any wakeup, even when ready remains false"
+      ],
+      "replacement": [
+        "Assume a signal means the predicate is true"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Wait again in the while loop; only consume after ready is true"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Repeat the publication example in your head with payload 9.",
+        "Predict the result after ready becomes true under the lock.",
+        "If changed signals while ready is still false, what must the worker do?"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.question",
+      "original": [
+        "What lets the consumer proceed after pthread_cond_wait returns?"
+      ],
+      "replacement": [
+        "A consumer wakes, reacquires gate, and sees ready is false.",
+        "The producer has not published payload 9.",
+        "What is correct?"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.why",
+      "original": [
+        "A condition wait reacquires the mutex; the loop must test the actual predicate again."
+      ],
+      "replacement": [
+        "A wakeup is not publication.",
+        "The worker rechecks the protected predicate while holding gate.",
+        "Once payload 9 and ready are published and observed, the result is 18; no schedule is inferred."
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.0",
+      "original": [
+        "Return false and leave the caller output unchanged"
+      ],
+      "replacement": [
+        "Take 6 then 9; empty closed take fails and preserves 77"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.1",
+      "original": [
+        "Wait forever for another producer"
+      ],
+      "replacement": [
+        "All takes fail immediately on close"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Take 9 then 6; empty closed take writes zero"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Imagine a closed queue with two admitted items 6 and 9 and output initialized to 77.",
+        "Predict the first two successful takes and a third take after resetting output to 77.",
+        "Does close discard items?"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.question",
+      "original": [
+        "What does taking from an empty closed queue do?"
+      ],
+      "replacement": [
+        "A queue closes with admitted items 6 then 9.",
+        "Which sequence follows its take contract?"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.why",
+      "original": [
+        "The actual wait condition requires the queue to be open.",
+        "Close wakes all waiters and permits existing items to drain."
+      ],
+      "replacement": [
+        "Close prevents new offers but does not discard admitted items.",
+        "The consumer drains FIFO, then closed-and-empty returns false without changing its caller output.",
+        "The result does not reveal wait counts or fairness."
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.choices.0",
+      "original": [
+        "The conversion type may have a wider range than the destination"
+      ],
+      "replacement": [
+        "Accept and wrap to zero"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.choices.1",
+      "original": [
+        "Successful conversion automatically validates every narrower type"
+      ],
+      "replacement": [
+        "Reject and retain 12"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.choices.2",
+      "original": [],
+      "replacement": [
+        "Accept because every digit is decimal"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.prediction",
+      "original": [],
+      "replacement": [
+        "Before checking, start with output 7.",
+        "Predict the accepted value for the digit span 0000000012, then whether 4294967296 and an empty span replace it.",
+        "Which check matters after conversion?"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.question",
+      "original": [
+        "Why check value against UINT32_MAX after strtoumax succeeds?"
+      ],
+      "replacement": [
+        "Starting with output 12, the parser receives 4294967296 as ten digits.",
+        "What is the result?"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/8",
+      "source": "dist/part7.js",
+      "field": "topics.8.why",
+      "original": [
+        "Conversion success establishes a uintmax_t value, not that it fits the database field."
+      ],
+      "replacement": [
+        "A successful wide conversion can still exceed UINT32_MAX.",
+        "The output is assigned only after every check succeeds, so it stays 12.",
+        "Leading zeros alone are accepted; an empty span is not."
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.choices.0",
+      "original": [
+        "Save and restore it with fgetpos/fsetpos"
+      ],
+      "replacement": [
+        "Accept because feof is true"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.choices.1",
+      "original": [
+        "Subtract arbitrary text-mode offsets and treat the result as byte length"
+      ],
+      "replacement": [
+        "Retry unchanged bytes until EOF clears"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.choices.2",
+      "original": [],
+      "replacement": [
+        "Reject the truncated record and preserve the previous valid data"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.prediction",
+      "original": [],
+      "replacement": [
+        "Suppose a record needs exactly four payload bytes.",
+        "Predict the difference between clean EOF after all four bytes and clean EOF after only three.",
+        "Which stream indicators separate read error from exhaustion?"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.question",
+      "original": [
+        "What is the portable way to reuse a text-stream position?"
+      ],
+      "replacement": [
+        "The last declared record has four payload bytes, but fgets or fgetc reaches clean EOF after only three.",
+        "What should a bounded loader do?"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/9",
+      "source": "dist/part7.js",
+      "field": "topics.9.why",
+      "original": [
+        "The position representation can carry implementation-specific stream state and need not be an arithmetic byte offset."
+      ],
+      "replacement": [
+        "Clean EOF after a complete expected record can be normal.",
+        "Here one declared byte is missing, so the record is incomplete even if ferror is false.",
+        "Preserve the last valid table, and do not treat fpos_t as a byte count."
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.0",
+      "original": [
+        "Immediately after pthread_create returns"
+      ],
+      "replacement": [
+        "After a successful join while the object remains alive"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.1",
+      "original": [
+        "After its worker has finished and been joined"
+      ],
+      "replacement": [
+        "As soon as pthread_create returns"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "As soon as the pointer is copied to the worker argument"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Revisit the worker lifetime before a coordinator task: if an initialized Job has input 13 and result 0, what result can main read after a successful join?",
+        "Why is creation alone not enough?"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.question",
+      "original": [
+        "When may the Job object passed to the worker leave main’s scope?"
+      ],
+      "replacement": [
+        "A caller passes an automatic Job with input 13 to the same doubling worker.",
+        "Creation succeeds.",
+        "When is reading its completed result 26 justified?"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.why",
+      "original": [
+        "Creation does not imply the worker has completed its accesses."
+      ],
+      "replacement": [
+        "Creation does not establish worker completion or extend the object lifetime.",
+        "Successful join orders the completed writes before main reads result, so the doubled value is 26."
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.0",
+      "original": [
+        "Each worker access to value holds gate, but the second write uses the old snapshot"
+      ],
+      "replacement": [
+        "Split 6, whole 6"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.1",
+      "original": [
+        "Any result smaller than the expected total proves an unsynchronized memory access"
+      ],
+      "replacement": [
+        "Split 3, whole 6"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Split 0, whole 3"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Use the existing rendezvous and locks with both increments changed to 3.",
+        "Predict split and whole totals before looking at the comparison.",
+        "Why is neither a measurement of scheduling time?"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.question",
+      "original": [
+        "Why does separate=1 show a logical lost update rather than an ordinary C data race?"
+      ],
+      "replacement": [
+        "Both mutex-protected split reads see zero before either writes; each worker adds 3.",
+        "Which results follow?"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/3",
+      "source": "dist/part8.js",
+      "field": "topics.3.why",
+      "original": [
+        "Both snapshots and both writes are mutex-protected, so the shared accesses are ordered.",
+        "The second write uses the stale zero after the first write; the application operation is not indivisible.",
+        "Whole-increment locking keeps the read, addition and write under one acquisition."
+      ],
+      "replacement": [
+        "Each split write stores the same stale zero plus 3.",
+        "The whole lock serializes the read-modify-write and therefore reaches 6.",
+        "All shared accesses remain synchronized; this is a logical lost update, not evidence of an ordinary C data race."
+      ]
+    }
+  ]
+}
