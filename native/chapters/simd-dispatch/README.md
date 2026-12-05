@@ -834,7 +834,10 @@ int main(void) {
         puts("SKIP SVE runtime: active vector length unavailable");
         return 77;
     }
-    printf("SVE active vector bytes=%d\n",vl & PR_SVE_VL_LEN_MASK);
+    unsigned active_bytes = (unsigned)vl & PR_SVE_VL_LEN_MASK;
+    if (!active_bytes || active_bytes > 256 || active_bytes % 16 != 0) return 1;
+    unsigned lanes = active_bytes / 4;
+    printf("SVE active vector bytes=%u\n",active_bytes);
 #endif
     const int32_t fixture[] = {-1,0,1,-2,INT32_MIN,INT32_MAX,0,-1,2};
     for (unsigned n = 0; n <= 9; ++n) {
@@ -850,12 +853,30 @@ int main(void) {
         if (actual != expected) return 2;
         printf("n=%u count=%u\n",n,actual);
     }
+#ifdef SVE_RUNTIME
+    /* These exact allocations cross the active vector width twice. */
+    const unsigned sizes[] = {lanes-1,lanes,lanes+1,2*lanes+3};
+    for (unsigned k=0; k<4; ++k) {
+        unsigned n = sizes[k];
+        int32_t *p = malloc(n*sizeof *p);
+        if (!p) return 1;
+        unsigned expected = 0;
+        for (unsigned i=0; i<n; ++i) {
+            p[i] = fixture[i%9];
+            if (p[i] >= 0) ++expected;
+        }
+        unsigned actual = count_nonnegative(p,n);
+        free(p);
+        if (actual != expected) return 2;
+        printf("SVE boundary n=%u count=%u\n",n,actual);
+    }
+#endif
     return 0;
 }
 #endif
 ```
 
-**Predict before running:** At n=4 how many nonnegative values exist, independent of vector width? If a variable-width group ends before index 3, why is the next group needed?
+**Predict before running:** At n=5 how many nonnegative values exist? With the minimum 128-bit SVE vector (four int32 lanes), which index needs the next predicated group?
 
 Output:
 
@@ -872,7 +893,7 @@ n=8 count=4
 n=9 count=5
 ```
 
-The independent expected counts for prefixes 0 through 9 follow selected positions 1,2,5,6,8. The kernel handles zero without accessing memory. SVE uses no assumed four-lane width; its predication also protects a short tail. The Wasm full-width loop checks n-i >= 4 before loading and handles the suffix separately. A native x86 Linux VM may supply AVX512F but cannot execute SVE; a cross listing is evidence only. A Wasm engine feature probe is different from whether the C compiler emits SIMD or a module actually instantiates.
+The independent expected counts for prefixes 0 through 9 follow selected positions 1,2,5,6,8. The kernel handles zero without accessing memory. SVE uses no assumed four-lane width; its predication also protects a short tail. The Wasm full-width loop checks n-i >= 4 before loading and handles the suffix separately. A native x86 Linux VM may supply AVX512F but cannot execute SVE; a cross listing is evidence only. A Wasm engine feature probe is different from whether the C compiler emits SIMD or a module actually instantiates. On native SVE the four additional exact-sized arrays cross the active lane count (VL-1, VL, VL+1, twice VL+3), so even a wide active VL is tested across multiple vectors. These extra results appear only in the guarded native driver.
 
 **Watch for:** Do not run a target-specific module on an engine that cannot validate it, or call SVE without OS support. The actual inline runner and emulated Browser Linux guest are not physical CPU performance evidence.
 

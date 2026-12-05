@@ -830,6 +830,9 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   const f5=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-tinydb-service-delta.json','utf8'));
   const f5Rows=new Map(f5.items.map(r=>[keyOf(r),r]));assert.equal(f5Rows.size,f5.items.length);
   assert.equal(f2Rows.size,f2.items.length);
+  const p2a=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-compiler-simd-depth-delta.json','utf8'));
+  assert.equal(new Set(p2a.items.map(keyOf)).size,p2a.items.length);
+  assert.ok(p2a.items.every(r=>['simd-compiler','simd-selection','simd-dispatch','maintenance'].includes(r.chapter)));
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -846,7 +849,20 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   }
   for (const [chapterId, number] of ledgers) {
     const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
-    const chapter = collect(chapterId);
+    const currentChapter = collect(chapterId);
+    // Reverse the new exact successor before replaying all accepted historical
+    // chains. Reconcile the current ledger separately, never overwrite history.
+    const chapter={...currentChapter,rows:new Map(currentChapter.rows)};
+    const depth=p2a.items.filter(r=>r.chapter===chapterId);
+    for(const r of depth){
+      const id=chapter.key(r.route,r.source,r.field);
+      assert.notDeepEqual(r.original,r.replacement);
+      assert.deepEqual(chapter.rows.get(id)?.sentences||[],r.replacement);
+      if(r.original.length)chapter.rows.set(id,{route:r.route,source:r.source,field:r.field,sentences:r.original});
+      else chapter.rows.delete(id);
+    }
+    if(mode==='--compiler-simd-depth-baseline'||mode==='--baseline')
+      verifyDelta(collect(chapterId,p2a.baseline),currentChapter,depth,chapterId);
     const changed = reorder.items.filter(r=>r.chapter===chapterId);
     for(const r of changed){
       const later=performanceRows.get(keyOf(r));
@@ -909,9 +925,9 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     if(mode==='--tinydb-service-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f5.baseline),chapter,service,chapterId);
     if(mode==='--tinydb-journal-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f4.baseline),collect(chapterId,f5.baseline),journal,chapterId);
     if(mode==='--typed-operators-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f2.baseline),collect(chapterId,f3.baseline),operators,chapterId);
-    reconcile(chapter, chapterId, audit, mode === '--baseline');
+    reconcile(currentChapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
-      audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
+      audit.reviewedItems + ' current items on ' + currentChapter.routes.length + ' routes');
   }
 
   const chapterId = 'first-program';

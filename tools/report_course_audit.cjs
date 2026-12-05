@@ -48,6 +48,7 @@ const lines=[
  '',
  '## Other audited surfaces',
  '',
+ '- [Compiler and SIMD evidence depth](../compiler-simd-depth.md): actual x86-64/AArch64 compiler listings, live population count, staged shuffle/scatter, guarded AVX512F tails and scalable SVE/Wasm; [Exact provisional curriculum delta](curriculum-compiler-simd-depth-delta.json) and [machine route link](architecture-compiler-depth-delta.json).',
  '- [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).',
  '- [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).',
  '- [POSIX mapped files](os-mapping-editorial-decisions.md): chapter 40; bounded shared and private mapping, independent file bytes and synchronization scope. [Exact E2.3 delta](curriculum-os-mapping-delta.json).',

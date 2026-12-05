@@ -311,7 +311,7 @@ plus_one:                               // @plus_one
 
 
 $ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -march=armv8-a+sve -DLISTING_ONLY -S native/examples/simd-dispatch-5.c -o listing.s
-sha256 0b5123cb66f1ae18c3e48c74edf60d90ebc25f2c427ac3d5510cd5fa434c3a52 native/examples/simd-dispatch-5.c
+sha256 d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f native/examples/simd-dispatch-5.c
 	.text
 	.file	"simd-dispatch-5.c"
 	.globl	count_nonnegative               // -- Begin function count_nonnegative
@@ -348,7 +348,7 @@ count_nonnegative:                      // @count_nonnegative
 
 
 $ clang -target wasm32-unknown-unknown -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -msimd128 -DLISTING_ONLY -S native/examples/simd-dispatch-5.c -o listing.s
-sha256 0b5123cb66f1ae18c3e48c74edf60d90ebc25f2c427ac3d5510cd5fa434c3a52 native/examples/simd-dispatch-5.c
+sha256 d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f native/examples/simd-dispatch-5.c
 	.text
 	.file	"simd-dispatch-5.c"
 	.functype	count_nonnegative (i32, i64) -> (i32)

@@ -2,7 +2,7 @@
   "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
   "chapter": 49,
   "part": 9,
-  "reviewedItems": 138,
+  "reviewedItems": 214,
   "routes": {
     "#/chapter/simd-compiler": {
       "prerequisites": [
@@ -10,7 +10,7 @@
         "#/chapter/c-guarantees/2",
         "#/chapter/c-guarantees/3"
       ],
-      "reviewedItems": 8
+      "reviewedItems": 9
     },
     "#/chapter/simd-compiler/1": {
       "prerequisites": [
@@ -28,13 +28,23 @@
       ],
       "reviewedItems": 37
     },
+    "#/chapter/simd-compiler/3": {
+      "prerequisites": [
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/2",
+        "#/chapter/c-guarantees/3",
+        "#/architecture/pointer",
+        "#/architecture/call"
+      ],
+      "reviewedItems": 73
+    },
     "#/chapter/simd-compiler/practice": {
       "prerequisites": [
         "#/chapter/simd-lanes",
         "#/chapter/c-guarantees/2",
         "#/chapter/c-guarantees/3"
       ],
-      "reviewedItems": 36
+      "reviewedItems": 38
     }
   },
   "rationales": {
@@ -44,7 +54,8 @@
     "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits.",
     "reviewCorrection": "Distinguish compact endpoint illustration from full-array correctness evidence and give the learner an actual edited caller compilation/listing path without replacing their draft.",
     "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences.",
-    "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences."
+    "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences.",
+    "p2a": "Explicit residual compiler/SIMD depth: actual dual ISA/ABI listing, live-bit oracle, staged permutation and target capability separated from verified execution; preserve prior authored decisions."
   },
   "evidence": {
     "native": "Native mirrored source and independent literal original/edited outputs: tools/check_simd_foundations.py; actual local GCC -O0/-O2/-O3.",
@@ -53,7 +64,8 @@
     "review": "Authored reading and practice inspected against the literal C examples and lesson-specific numerical/bounds contracts.",
     "reviewCorrection": "Full native literal arrays and interior-only corruption control in tools/check_simd_foundations.py at O0/O2/O3; actual temporary-copy compiler/listing helper exercised by native and guest checks; browser original and edited full-array observations.",
     "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
-    "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately."
+    "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately.",
+    "p2a": "tools/check_compiler_simd_depth.py, recorded complete Clang listings with exact source hashes, literal independent browser checks in tests/compiler-simd-depth-browser.cjs; provisional author evidence, independent review and guest pending."
   },
   "fields": [
     {"route": "#/chapter/simd-compiler", "source": "dist/part10.js", "field": "intro", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "Separate C semantics, optimization decisions and actual target instructions."], ["a2", "add", null, "Learn to inspect a compiler without assuming a particular optimization."]]},
@@ -145,16 +157,59 @@
     {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.5", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Run both readings and compare reference outputs."]]},
     {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Use the documented compiler-report commands against both native examples."], ["a2", "add", null, "Record compiler identity and target."]]},
     {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Change the starting value in the alias example from 1 to 10."], ["a2", "add", null, "Predict the second array before running."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.h2.8", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Implement your changes"]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.p.9", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "The editor continues your saved draft of the chapter example."], ["a2", "add", null, "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Check your work"]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.11", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Both disjoint paths produce the same elementwise output."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.12", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Exact in-place alias is used only by the ordinary C function."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "A report or listing is evidence for that invocation, not a universal SIMD or speed claim."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.p.14", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Mark practice complete"]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "PreviousRestricted pointers and valid overlap"]]},
-    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "e3", "evidence": "e3", "items": [["a1", "add", null, "Next lesson · Chapter 50Contiguous elements and safe bounds"]]}
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.12", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Both disjoint paths produce the same elementwise output."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Exact in-place alias is used only by the ordinary C function."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "PreviousSame C, two ISAs and ABIs"]]},
+    {"route": "#/chapter/simd-compiler", "source": "dist/part10.js", "field": "outcomes.3", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Contrast actual x86-64 System V and AArch64 AAPCS64 compiler listings from one valid C function."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/course.js", "field": "topics.3.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Same C, two ISAs and ABIs"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.code.line1", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Only valid writable unsigned objects are passed to add_read."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.code.output.line12", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "stored=%u returned=%u\\n"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.intro", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The same valid C source has different register assignments and instruction spellings on x86-64 and AArch64."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.explanation", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Read Pointer load/store and Function calls and return first."], ["a2", "add", null, "Both use a recorded x86-64 System V listing and step through architectural state."], ["a3", "add", null, "Here, the unsigned add-and-read function updates a live writable object and returns its new value."], ["a4", "add", null, "Unsigned addition wraps when necessary."], ["a5", "add", null, "LISTING_ONLY omits just the driver and its standard library include so the identical function can be compiled for a second target without a foreign system library."], ["a6", "add", null, "A listing is not execution."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.expected", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "stored=17 returned=17"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.walkthrough", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The stored value and returned value must both be 17."], ["a2", "add", null, "On the recorded x86-64 Linux System V ABI the pointer arrives in RDI, the unsigned argument in ESI, and the unsigned result in EAX; on the AArch64 Linux AAPCS64 ABI these are X0, W1 and W0 respectively."], ["a3", "add", null, "The pointer is 64 bits, the unsigned object 32 bits on both recorded targets."], ["a4", "add", null, "The -O0 listings save incoming values on the stack; the -O2 listings reduce the work to register arithmetic and one memory update."], ["a5", "add", null, "In the separate caller example the x86 call saves the return address on the stack; AArch64 bl writes the link register X30 (a non-leaf function may save it)."], ["a6", "add", null, "Both ABIs require suitable stack alignment at calls."], ["a7", "add", null, "AArch64 Linux is not every ARM ABI, and macOS uses platform-specific conventions; the exact listing and compiler flags matter."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.pitfall", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Do not identify an ISA with a particular ABI or assume a compiler must create a frame for every C function."], ["a2", "add", null, "The recorded cross-target assembly was not executed on ARM hardware."], ["a3", "add", null, "Browser Linux emulates a guest x86 target, inline compilation targets WebAssembly, and a native Linux VM does not prove physical performance."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.prediction", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "If the starting value is 30 and the argument is 7, what must be returned and what must be stored on either target?"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.question", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "In the recorded AArch64 ABI, where does the unsigned result arrive?"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.choices.0", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "W0"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.choices.1", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "RDI"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.choices.2", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The first stack argument"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.why", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0."], ["a2", "add", null, "X0 initially held the pointer; the register may be reused."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.tryit", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Change value to 30 and predict stored=37 returned=37."], ["a2", "add", null, "Then inspect both -O0 and -O2 native/cross listings."], ["a3", "add", null, "Mark where the pointer lives, where the value loads/adds/stores, and how each result reaches the caller."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.0.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Read the two actual optimized functions"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.0.body", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "These are complete instruction bodies for Clang 19.1.7, -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DLISTING_ONLY, x86_64-linux-gnu and aarch64-linux-gnu."], ["a2", "add", null, "What: the x86 add reads the object as a memory operand; the ARM ldr reads it into W9 before register arithmetic and str writes it back."], ["a3", "add", null, "Why: the same C update and result can use different ISA operations."], ["a4", "add", null, "Trace the initial value 10 and the argument 7 to the returned register and stored object."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.0.command", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "x86-64 System V · add_read\nmovl %esi, %eax\naddl (%rdi), %eax\nmovl %eax, (%rdi)\nretq\n\nAArch64 AAPCS64 · add_read\nldr w9, [x0]\nmov x8, x0\nadd w0, w9, w1\nstr w0, [x8]\nret"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.1.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Compare the actual -O0 and -O2 stack use"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.1.body", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "At -O0 x86 uses RBP and spills both arguments; AArch64 explicitly reserves 16 bytes and saves X0 and W1."], ["a2", "add", null, "At -O2 neither leaf needs these argument spills."], ["a3", "add", null, "In the separate -O2 caller, x86 pushq supplies alignment space and callq pushes the continuation; AArch64 stp saves X29/X30 and bl places the continuation into X30."], ["a4", "add", null, "This evidence is not a trace of a physical CPU."], ["a5", "add", null, "Identify the return result in EAX/W0."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.1.command", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "x86-64 -O0 excerpt\nmovq %rdi, -8(%rbp)\nmovl %esi, -12(%rbp)\n\nAArch64 -O0 excerpt\nsub sp, sp, #16\nstr x0, [sp, #8]\nstr w1, [sp, #4]\n\nx86-64 -O2 double_next\npushq %rax\ncallq plus_one@PLT\naddl %eax, %eax\npopq %rcx\nretq\n\nAArch64 -O2 double_next\nstp x29, x30, [sp, #-16]!\nmov x29, sp\nbl plus_one\nlsl w0, w0, #1\nldp x29, x30, [sp], #16\nret"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.2.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Actual native and cross compiler evidence"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.2.body", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Download the complete recorded listings below, including both optimization levels for add_read, double_next and plus_one, source hashes, flags and the compiler identity."], ["a2", "add", null, "The host process is a KVM x86-64 Linux virtual machine."], ["a3", "add", null, "The native unsigned add and actual separate-call driver results are verified independently; cross assembly is explicitly not execution."], ["a4", "add", null, "The native source archive includes native/architecture/compiler-depth/clang-19-listings.txt."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.2.command", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "python3 tools/check_compiler_simd_depth.py --compiler cc --cross-compiler clang"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.3.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Native x86-64 and AArch64 hosts"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.guide.3.body", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Run the same checker on a compatible native Linux or macOS host with a working C17 compiler."], ["a2", "add", null, "Record its target and OS."], ["a3", "add", null, "The default correctness phase does not require an ARM machine."], ["a4", "add", null, "If cross clang is absent, the checker reports a skip; do not claim that target was executed or infer the Apple ABI from Linux AAPCS64."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.artifact.href", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "assets/compiler-depth-listings.txt"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/part10.js", "field": "topics.3.artifact.label", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "links.behavior.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Course notes: behavior categories"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "links.behavior.note", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Distinguish undefined, unspecified, and implementation-defined behavior."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "links.warnings.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Course notes: warning options"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "links.warnings.note", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Look up a diagnostic option and the conditions it reports."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "external.behavior.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "C reference: behavior categories"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/references.js", "field": "external.warnings.title", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "GCC manual: warning options"]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "transfer.empty", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "No transfer check recorded."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "transfer.wrong", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Not quite."], ["a2", "add", null, "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0."], ["a3", "add", null, "X0 initially held the pointer; the register may be reused."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "transfer.saved", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Transfer checked previously in this browser."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "transfer.correct", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Correct."], ["a2", "add", null, "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0."], ["a3", "add", null, "X0 initially held the pointer; the register may be reused."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "transfer.cleared", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "No transfer check recorded."]]},
+    {"route": "#/chapter/simd-compiler/3", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Check your understanding"]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/part10.js", "field": "project.tasks.3", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "From the two-ISA reading, compare pointer/argument/result registers at -O0 and -O2 and distinguish native execution from cross assembly."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "From the two-ISA reading, compare pointer/argument/result registers at -O0 and -O2 and distinguish native execution from cross assembly."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.h2.9", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Implement your changes"]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.p.10", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The editor continues your saved draft of the chapter example."], ["a2", "add", null, "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.h2.11", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Check your work"]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.li.14", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "A report or listing is evidence for that invocation, not a universal SIMD or speed claim."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.p.15", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.label.16", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Mark practice complete"]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.nav.18.aria-label", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Lesson sequence"]]},
+    {"route": "#/chapter/simd-compiler/practice", "source": "dist/readings.js", "field": "project.a.20", "severity": "none", "rationale": "p2a", "evidence": "p2a", "items": [["a1", "add", null, "Next lesson · Chapter 50Contiguous elements and safe bounds"]]}
   ]
 }

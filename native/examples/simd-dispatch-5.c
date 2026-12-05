@@ -58,7 +58,10 @@ int main(void) {
         puts("SKIP SVE runtime: active vector length unavailable");
         return 77;
     }
-    printf("SVE active vector bytes=%d\n",vl & PR_SVE_VL_LEN_MASK);
+    unsigned active_bytes = (unsigned)vl & PR_SVE_VL_LEN_MASK;
+    if (!active_bytes || active_bytes > 256 || active_bytes % 16 != 0) return 1;
+    unsigned lanes = active_bytes / 4;
+    printf("SVE active vector bytes=%u\n",active_bytes);
 #endif
     const int32_t fixture[] = {-1,0,1,-2,INT32_MIN,INT32_MAX,0,-1,2};
     for (unsigned n = 0; n <= 9; ++n) {
@@ -74,6 +77,24 @@ int main(void) {
         if (actual != expected) return 2;
         printf("n=%u count=%u\n",n,actual);
     }
+#ifdef SVE_RUNTIME
+    /* These exact allocations cross the active vector width twice. */
+    const unsigned sizes[] = {lanes-1,lanes,lanes+1,2*lanes+3};
+    for (unsigned k=0; k<4; ++k) {
+        unsigned n = sizes[k];
+        int32_t *p = malloc(n*sizeof *p);
+        if (!p) return 1;
+        unsigned expected = 0;
+        for (unsigned i=0; i<n; ++i) {
+            p[i] = fixture[i%9];
+            if (p[i] >= 0) ++expected;
+        }
+        unsigned actual = count_nonnegative(p,n);
+        free(p);
+        if (actual != expected) return 2;
+        printf("SVE boundary n=%u count=%u\n",n,actual);
+    }
+#endif
     return 0;
 }
 #endif
