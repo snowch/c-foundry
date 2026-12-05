@@ -2,11 +2,50 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
-  const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
+  const context=await browser.newContext({viewport:{width:820,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
+  await page.goto(url+'#/course/contents/3/searching');
+  const contentsView=page.locator('#course-catalogue'), selected=contentsView.locator('.outline-part[open]');
+  await expect(selected.locator('h3')).toHaveText('Learn to reason about algorithms');
+  const sorting=selected.locator('[data-outline-chapter="sorting"]');
+  await sorting.locator('summary').focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/contents\/3\/sorting$/);
+  await expect(selected.locator('.outline-chapter[open]')).toHaveCount(1);
+  await sorting.locator('li a').first().click();await page.goBack();
+  await expect(sorting).toHaveAttribute('open','');
+  await page.reload();await expect(sorting.locator('li a').first()).toBeVisible();
+  const search=contentsView.getByRole('searchbox');
+  await search.fill('pointer');
+  await expect(contentsView.locator('#contents-results a').first()).toContainText(/pointer/i);
+  const result=contentsView.locator('#contents-results a').first();
+  await result.click();
+  await page.goBack();await expect(search).toHaveValue('pointer');await expect(result).toBeVisible();
+  await page.reload();await expect(search).toHaveValue('pointer');await expect(result).toBeVisible();
+  await search.fill('');await expect(sorting.locator('li a').first()).toBeVisible();
+  await sorting.locator('summary').click();await expect(selected.locator('.outline-chapter[open]')).toHaveCount(0);
+  await selected.locator(':scope > summary').click();
+  await expect(page).toHaveURL(/#\/course\/contents$/);await expect(selected).toHaveCount(0);
+  await page.reload();await expect(selected).toHaveCount(0);
+  await page.goBack();await expect(selected).toHaveAttribute('data-outline-part','3');
+  await page.goForward();await expect(selected).toHaveCount(0);
+  for(const invalid of ['/99','/3/first-program','/3/searching/extra']) {
+   await page.goto(url+'#/course/contents'+invalid);
+   await expect(page.getByRole('heading',{level:1,name:'Contents location not found'})).toBeVisible();
+   await page.getByRole('link',{name:'Browse all parts'}).click();await expect(selected).toHaveCount(0);
+  }
+  await contentsView.locator('[data-outline-part="3"] > summary').click();
+  await page.setViewportSize({width:390,height:900});
+  await selected.locator('.contents-all-parts').click();
+  await expect(contentsView.locator('.outline-part > summary:visible')).toHaveCount(11);
+  await contentsView.locator('[data-outline-part="2"] > summary').click();
+  await expect(selected.locator('h3')).toHaveText('Understand memory and practical C');
+  await expect(selected.locator('.contents-all-parts')).toBeFocused();
+  await page.setViewportSize({width:820,height:900});
   await page.goto(url+'#/chapter/first-program/6');
   const draft='// retained navigation draft\nint main(void){return 0;}';
+  await page.getByRole('button',{name:'Open editor'}).click();
+  await expect(page.locator('#editor')).toBeFocused();
   await page.locator('#editor').fill(draft);
   const button=page.locator('#course-menu-button'),panel=page.locator('#course-contents'),part2=panel.locator('[data-outline-part="2"]'),part2Summary=part2.locator(':scope > summary'),progress=page.locator('#course-row-progress');
   await expect(progress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
@@ -14,6 +53,15 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const c=await page.evaluate(()=>{const cs=COURSE.chapters.filter(c=>c.part===1);const c=cs.find((c,i)=>i>0&&authoredLessons.practices(c).length);return {id:c.id,topic:c.topics[0].id,practice:authoredLessons.practices(c)[0]};});
   const href='#/chapter/'+c.id+'/'+c.topic,chapter=panel.locator('[data-outline-chapter="'+c.id+'"]'),reading=chapter.locator('.outline-chapter-body > ol > li > a[href="'+href+'"]'),practice=chapter.locator('.outline-chapter-body > ol > li > a[href="'+c.practice.href+'"]'),workspaces=panel.locator('.outline-workspaces');
   await button.tap();
+  await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
+  const fullLink=panel.getByRole('link',{name:'Open full course contents'});
+  await expect(fullLink).toHaveAttribute('href','#/course/contents/1/first-program');
+  await part2Summary.click();await chapter.locator('summary').click();
+  await expect(fullLink).toHaveAttribute('href','#/course/contents/2/'+c.id);
+  await fullLink.click();await expect(selected).toHaveAttribute('data-outline-part','2');
+  await expect(selected.locator('.outline-chapter[open]')).toHaveAttribute('data-outline-chapter',c.id);
+  await expect(fullLink).toHaveCount(0);
+  await page.goBack();await expect(page.locator('#editor')).toHaveValue(draft);await button.tap();
   const rows=panel.locator('.outline-part'),part1=rows.first(),part1Summary=part1.locator(':scope > summary');
   const expected=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,chapters:COURSE.chapters.filter(c=>c.part===i&&c.status==='ready').map(c=>({id:c.id,title:c.title,number:c.number,lessons:c.topics.map((t,j)=>({href:'#/chapter/'+c.id+'/'+t.id,title:t.title,number:j+1})),practices:authoredLessons.practices(c)}))})));
   await expect(rows).toHaveCount(expected.length);
@@ -39,7 +87,11 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await button.click();await button.click();await expect(panel.locator('.outline-part[open]')).toHaveCount(0);
   await part2Summary.focus();await page.keyboard.press('Enter');await expect(part2).toHaveAttribute('open','');
   await page.keyboard.press('Space');await expect(panel.locator('.outline-part[open]')).toHaveCount(0);
-  await part2Summary.tap();await expect(part2Summary).toBeFocused();await expect(part2.locator('.outline-part-overview')).toHaveAttribute('href','#/part/2');
+  await part2Summary.tap();
+  await expect(part1Summary).toHaveAttribute('aria-current','location');
+  await expect(page.locator('#location-title')).toHaveText('Finding and reading C documentation');
+  await expect(part2.locator('.contents-kicker').first()).toContainText('Part 2');
+  await expect(part2Summary).toBeFocused();await expect(part2.locator('.outline-part-overview')).toHaveAttribute('href','#/part/2');
   await chapter.locator('summary').click();await workspaces.locator('summary').click();
   await expect(reading).toHaveCount(1);await expect(practice).toHaveCount(1);
   await reading.focus();await expect(reading).toBeFocused();
@@ -64,8 +116,12 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
    await expect(button).toHaveAttribute('aria-expanded','true');await expect(part2).toHaveAttribute('open','');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   const lastPart=await rows.last().locator(':scope > summary').boundingBox();
+   const detail=await part2.locator('.outline-detail-heading').boundingBox();
+   if(width>680)assert.ok(detail.x>=lastPart.x+lastPart.width-1,'Chapters sit beside the part index');
+   else {assert.equal(lastPart,null);await expect(part2.locator('.contents-all-parts')).toBeVisible();}
    const box=await button.boundingBox();assert.ok(box.height>=44);
-   for(const row of await panel.locator('.outline-part > summary,.outline-part[open] .outline-chapter > summary').all()){
+   for(const row of await panel.locator('.outline-part > summary:visible,.outline-part[open] .outline-chapter > summary').all()){
     const b=await row.boundingBox();assert.ok(b&&b.height>=44);
     assert.equal(await row.evaluate(el=>el.scrollWidth>el.clientWidth),false);
    }
@@ -74,12 +130,15 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   // 200% browser zoom. This is not physical tablet or OS font-size testing.
   await page.setViewportSize({width:640,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(button).toBeFocused();
+  await page.setViewportSize({width:820,height:900});
   await button.click();await panel.locator('[data-outline-part="1"] > summary').click();const original=panel.locator('a[href="#/chapter/first-program/6"]');
   await expect(original).toHaveAttribute('aria-current','page');await original.click();await expect(panel).toBeHidden();await expect(page.locator('main>section:not([hidden]) h1').first()).toBeFocused();
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});await context.setOffline(true);await page.reload();await expect(page.locator('#editor')).toHaveValue(draft);
   await button.click();await part2Summary.click();await expect(practice).toHaveAttribute('data-completed','true');
-  await page.goto(url+'#/course');await button.click();
-  await expect(part1).toHaveAttribute('open','');await expect(panel.locator('[aria-current=page]')).toHaveCount(0);
+  await page.goto(url+'#/course');await expect(page.locator('#course-open-editor')).toBeHidden();await button.click();
+  await expect(panel.locator('.outline-part[open]')).toHaveCount(0);
+  await expect(page.locator('#course-breadcrumbs')).toHaveText('Course overview');
+  await expect(panel.locator('[aria-current=page]')).toHaveCount(0);
   const all=await page.evaluate(()=>COURSE.chapters.filter(c=>c.status==='ready').flatMap(c=>c.topics.map(t=>c.id+'/'+t.id)));
   await page.evaluate(ids=>ids.forEach(id=>localStorage.setItem('c-foundry:lesson-done:v1:'+id,'true')),all);
   await page.reload();await button.click();
