@@ -208,14 +208,16 @@ window.PART_TEN = {
     "outcomes": [
       "Compare actual compiler output at different optimization levels.",
       "State the non-overlap contract for a restricted pointer.",
-      "Keep a valid ordinary C fallback for overlapping operands."
+      "Keep a valid ordinary C fallback for overlapping operands.",
+      "Contrast actual x86-64 System V and AArch64 AAPCS64 compiler listings from one valid C function."
     ],
     "practicePlan": {
       "goal": "Compare compiler decisions for two valid array loops.",
       "tasks": [
         "Run both readings and compare reference outputs.",
         "Use the documented compiler-report commands against both native examples. Record compiler identity and target.",
-        "Change the starting value in the alias example from 1 to 10. Predict the second array before running."
+        "Change the starting value in the alias example from 1 to 10. Predict the second array before running.",
+        "From the two-ISA reading, compare pointer/argument/result registers at -O0 and -O2 and distinguish native execution from cross assembly."
       ],
       "checks": [
         "Both disjoint paths produce the same elementwise output.",
@@ -284,6 +286,50 @@ window.PART_TEN = {
         "why": "Only distinct initialized input and separate destination satisfy this contract.",
         "tryit": "Change the first 1 in input to 10. All three lines should start with 13. Restore after the run.",
         "input": ""
+      },
+      "3": {
+        "code": "/* Only valid writable unsigned objects are passed to add_read. */\nunsigned add_read(unsigned *p, unsigned q) {\n    *p += q;\n    return *p;\n}\n\n#ifndef LISTING_ONLY\n#include <stdio.h>\nint main(void) {\n    unsigned value = 10;\n    unsigned result = add_read(&value,7);\n    printf(\"stored=%u returned=%u\\n\",value,result);\n    return 0;\n}\n#endif\n",
+        "input": "",
+        "intro": "The same valid C source has different register assignments and instruction spellings on x86-64 and AArch64.",
+        "explanation": "Read <a href=\"#/architecture/pointer\">Pointer load/store</a> and <a href=\"#/architecture/call\">Function calls and return</a> first. Both use a recorded x86-64 System V listing and step through architectural state. Here, the unsigned add-and-read function updates a live writable object and returns its new value. Unsigned addition wraps when necessary. LISTING_ONLY omits just the driver and its standard library include so the identical function can be compiled for a second target without a foreign system library. A listing is not execution.",
+        "expected": "stored=17 returned=17",
+        "walkthrough": "The stored value and returned value must both be 17. On the recorded x86-64 Linux System V ABI the pointer arrives in RDI, the unsigned argument in ESI, and the unsigned result in EAX; on the AArch64 Linux AAPCS64 ABI these are X0, W1 and W0 respectively. The pointer is 64 bits, the unsigned object 32 bits on both recorded targets. The -O0 listings save incoming values on the stack; the -O2 listings reduce the work to register arithmetic and one memory update. In the separate caller example the x86 call saves the return address on the stack; AArch64 bl writes the link register X30 (a non-leaf function may save it). Both ABIs require suitable stack alignment at calls. AArch64 Linux is not every ARM ABI, and macOS uses platform-specific conventions; the exact listing and compiler flags matter.",
+        "pitfall": "Do not identify an ISA with a particular ABI or assume a compiler must create a frame for every C function. The recorded cross-target assembly was not executed on ARM hardware. Browser Linux emulates a guest x86 target, inline compilation targets WebAssembly, and a native Linux VM does not prove physical performance.",
+        "prediction": "If the starting value is 30 and the argument is 7, what must be returned and what must be stored on either target?",
+        "question": "In the recorded AArch64 ABI, where does the unsigned result arrive?",
+        "choices": [
+          "W0",
+          "RDI",
+          "The first stack argument"
+        ],
+        "answer": 0,
+        "why": "The recorded AAPCS64 convention returns this 32-bit unsigned value in W0. X0 initially held the pointer; the register may be reused.",
+        "tryit": "Change value to 30 and predict stored=37 returned=37. Then inspect both -O0 and -O2 native/cross listings. Mark where the pointer lives, where the value loads/adds/stores, and how each result reaches the caller.",
+        "guide": [
+          {
+            "title": "Read the two actual optimized functions",
+            "body": "These are complete instruction bodies for Clang 19.1.7, -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DLISTING_ONLY, x86_64-linux-gnu and aarch64-linux-gnu. What: the x86 add reads the object as a memory operand; the ARM ldr reads it into W9 before register arithmetic and str writes it back. Why: the same C update and result can use different ISA operations. Trace the initial value 10 and the argument 7 to the returned register and stored object.",
+            "command": "x86-64 System V · add_read\nmovl %esi, %eax\naddl (%rdi), %eax\nmovl %eax, (%rdi)\nretq\n\nAArch64 AAPCS64 · add_read\nldr w9, [x0]\nmov x8, x0\nadd w0, w9, w1\nstr w0, [x8]\nret"
+          },
+          {
+            "title": "Compare the actual -O0 and -O2 stack use",
+            "body": "At -O0 x86 uses RBP and spills both arguments; AArch64 explicitly reserves 16 bytes and saves X0 and W1. At -O2 neither leaf needs these argument spills. In the separate -O2 caller, x86 pushq supplies alignment space and callq pushes the continuation; AArch64 stp saves X29/X30 and bl places the continuation into X30. This evidence is not a trace of a physical CPU. Identify the return result in EAX/W0.",
+            "command": "x86-64 -O0 excerpt\nmovq %rdi, -8(%rbp)\nmovl %esi, -12(%rbp)\n\nAArch64 -O0 excerpt\nsub sp, sp, #16\nstr x0, [sp, #8]\nstr w1, [sp, #4]\n\nx86-64 -O2 double_next\npushq %rax\ncallq plus_one@PLT\naddl %eax, %eax\npopq %rcx\nretq\n\nAArch64 -O2 double_next\nstp x29, x30, [sp, #-16]!\nmov x29, sp\nbl plus_one\nlsl w0, w0, #1\nldp x29, x30, [sp], #16\nret"
+          },
+          {
+            "title": "Actual native and cross compiler evidence",
+            "body": "Download the complete recorded listings below, including both optimization levels for add_read, double_next and plus_one, source hashes, flags and the compiler identity. The host process is a KVM x86-64 Linux virtual machine. The native unsigned add and actual separate-call driver results are verified independently; cross assembly is explicitly not execution. The native source archive includes native/architecture/compiler-depth/clang-19-listings.txt.",
+            "command": "python3 tools/check_compiler_simd_depth.py --compiler cc --cross-compiler clang"
+          },
+          {
+            "title": "Native x86-64 and AArch64 hosts",
+            "body": "Run the same checker on a compatible native Linux or macOS host with a working C17 compiler. Record its target and OS. The default correctness phase does not require an ARM machine. If cross clang is absent, the checker reports a skip; do not claim that target was executed or infer the Apple ABI from Linux AAPCS64."
+          }
+        ],
+        "artifact": {
+          "href": "assets/compiler-depth-listings.txt",
+          "label": "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"
+        }
       }
     }
   },
@@ -538,14 +584,18 @@ window.PART_TEN = {
     "outcomes": [
       "Map bits relative to their own batch base.",
       "Gather only valid positions and preserve stable order.",
-      "Accumulate selected scores with explicit bounds."
+      "Accumulate selected scores with explicit bounds.",
+      "Count only live mask bits.",
+      "Distinguish shuffle and scatter maps; validate a complete permutation before publishing output."
     ],
     "practicePlan": {
       "goal": "Build and check a stable selection over a column.",
       "tasks": [
         "Predict the masks, original positions, IDs and sum.",
         "Change the inclusive threshold from 80 to 81.",
-        "Check empty, exact-width, all-selected and none-selected inputs."
+        "Check empty, exact-width, all-selected and none-selected inputs.",
+        "Predict the live-mask count for 0xA5 with five live lanes.",
+        "Trace the shuffle and scatter maps; try the edited permutation and verify that rejected maps preserve output."
       ],
       "checks": [
         "The original selected positions are 0,2,4,5,7,8.",
@@ -669,6 +719,99 @@ window.PART_TEN = {
         "why": "The ID array at index 5 contains 60.",
         "tryit": "Change limit to 81. Predict IDs 30 50 40 80, count 4, sum 365.",
         "input": ""
+      },
+      "3": {
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n\n/* A mask represents at most eight lanes. Bits beyond live do not select rows. */\nstatic bool count_live(uint32_t mask, unsigned live, unsigned *out) {\n    if (live > 8) return false;\n    unsigned count = 0;\n    for (unsigned i = 0; i < live; ++i)\n        count += (mask >> i) & 1u;\n    *out = count;\n    return true;\n}\nint main(void) {\n    const uint32_t mask = 0xa5;\n    unsigned count = 99;\n    if (!count_live(mask,8,&count)) return 1;\n    printf(\"8 live: %u\\n\",count);\n    if (!count_live(mask,5,&count)) return 1;\n    printf(\"5 live: %u\\n\",count);\n    if (!count_live(mask,0,&count)) return 1;\n    printf(\"0 live: %u\\n\",count);\n    if (count_live(mask,9,&count)) return 1;\n    printf(\"invalid width preserves count: %u\\n\",count);\n    return 0;\n}\n",
+        "input": "",
+        "intro": "Population count is the number of 1 bits, not the list of their positions. Exclude inactive tail lanes.",
+        "explanation": "A mask of 0xa5 has bits at lanes 0, 2, 5 and 7. With five live lanes only bits 0 through 4 belong to the current array suffix; the live mask is 0x05. This portable count loop examines only those live bits. It needs no optional hardware POPCNT instruction. A compiler may choose a population-count instruction only under a suitable target contract.",
+        "expected": "8 live: 4\n5 live: 2\n0 live: 0\ninvalid width preserves count: 0",
+        "walkthrough": "For 8 live lanes all four set bits count. For 5 live lanes bits 5 and 7 cannot contribute. With no live lanes, there is nothing to examine. An invalid width is rejected before modifying the result. The count alone cannot recover the stable selection positions.",
+        "pitfall": "Do not count all set bits of a tail mask or use a population count as a row identity. A machine POPCNT feature or compiler builtin does not imply AVX-512 vector population count support.",
+        "prediction": "For mask 0xff and five live lanes, predict the population count independently of eight-lane count.",
+        "question": "Which lanes contribute for 0xa5 with five live lanes?",
+        "choices": [
+          "0, 2",
+          "0, 2, 5, 7",
+          "5, 7"
+        ],
+        "answer": 0,
+        "why": "Only bit positions 0 through 4 are live; bits 5 and 7 are outside the suffix.",
+        "tryit": "Change 0xa5 to 0xff, predict 8, 5 and 0; then try 0x00. Explain why neither case gives a list of row positions."
+      },
+      "4": {
+        "code": "#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>\n\nenum { MAX_LANES = 4 };\n/* Contract: n <= 4; map_n == n; arrays have n initialized inputs or\n * n writable outputs, in distinct non-overlapping buffers. Zero uses NULL.\n * Both maps must be permutations of 0..n-1. Failure writes no output. */\nstatic bool permute(const int *in, size_t n, const size_t *map,\n                    size_t map_n, int *out, bool scatter) {\n    if (n > MAX_LANES || map_n != n) return false;\n    bool seen[MAX_LANES] = {false};\n    int staged[MAX_LANES];\n    for (size_t i = 0; i < n; ++i) {\n        size_t k = map[i];\n        if (k >= n || seen[k]) return false;\n        seen[k] = true;\n        if (scatter) staged[k] = in[i];\n        else staged[i] = in[k];\n    }\n    /* Every destination has exactly one value now. */\n    for (size_t i = 0; i < n; ++i) out[i] = staged[i];\n    return true;\n}\nstatic void print_values(const char *label, const int *p, size_t n) {\n    printf(\"%s:\",label);\n    for (size_t i = 0; i < n; ++i) printf(\" %d\",p[i]);\n    puts(\"\");\n}\nint main(void) {\n    const int values[] = {11,22,33,44};\n    const size_t shuffle[] = {2,0,3,1};\n    const size_t destinations[] = {3,1,0,2};\n    const size_t duplicate[] = {3,1,1,2};\n    const size_t outside[] = {3,1,4,2};\n    int shuffled[4], out[4];\n    if (!permute(values,4,shuffle,4,shuffled,false) ||\n        !permute(shuffled,4,destinations,4,out,true)) return 1;\n    print_values(\"shuffle\",shuffled,4);\n    print_values(\"scatter\",out,4);\n    if (permute(shuffled,4,duplicate,4,out,true) ||\n        permute(shuffled,4,outside,4,out,true) ||\n        permute(shuffled,4,destinations,3,out,true)) return 1;\n    print_values(\"after rejected maps\",out,4);\n    if (!permute(NULL,0,NULL,0,NULL,true)) return 1;\n    puts(\"empty succeeds\");\n    return 0;\n}\n",
+        "input": "",
+        "intro": "A shuffle selects input lanes in a new order; a scatter routes each input value to its named destination. Their index maps have opposite meanings.",
+        "explanation": "Building on stable gather, the shuffle contract here is a permutation: out[i] = in[map[i]]. Scatter uses out[map[i]] = in[i]. Both maps in this exercise contain each index exactly once. n is the logical number of initialized input elements and writable output elements, never more than four; map length must equal n. The buffers are distinct. Zero needs no reads or writes. The staged array is private until every index and duplicate check succeeds; this is all-or-nothing for a single caller, not a concurrent atomic publication.",
+        "expected": "shuffle: 33 11 44 22\nscatter: 44 11 22 33\nafter rejected maps: 44 11 22 33\nempty succeeds",
+        "walkthrough": "Shuffle reads lanes 2,0,3,1 to produce 33,11,44,22. Scatter routes 33 to slot 3, 11 to slot 1, 44 to slot 0 and 22 to slot 2. A duplicate leaves one destination missing and might otherwise overwrite another. Rejecting an out-of-range index, duplicate or wrong length never publishes the private staged data. This is a bounded portable permutation, not a claim that the compiler emitted a shuffle/scatter instruction.",
+        "pitfall": "Do not use map_n as an array capacity guarantee or skip collision validation. General gather may allow duplicates and a different scatter contract might define last-writer wins, but neither is this contract. Never load nonexistent lanes to fill a batch.",
+        "prediction": "On paper, trace both maps by writing the source and destination index for each of the four values. Predict after the invalid calls.",
+        "question": "Why does scatter postpone the copy into out?",
+        "choices": [
+          "To hide duplicate writes permanently",
+          "To preserve the old output if a later map entry is invalid",
+          "To fill inactive lanes from memory"
+        ],
+        "answer": 1,
+        "why": "Validation and staging must finish successfully before any destination becomes visible to the caller.",
+        "tryit": "Change the shuffle map to {1,3,0,2}; predict shuffle 22 44 11 33 and scatter 11 44 33 22. Use the same invalid map calls; the output must remain unchanged.",
+        "sourceTrace": {
+          "title": "Trace staging and collision rejection",
+          "scope": "Follow the original scatter on the shuffled values 33,11,44,22, then the duplicate destination call. This model is not a live view of edited source or machine execution. A dash means no initialized staged value; it is not read.",
+          "stateLabels": [
+            "Operation",
+            "Staged slots 0,1,2,3",
+            "Visible output"
+          ],
+          "steps": [
+            {
+              "line": 18,
+              "what": "Route source lane 0, value 33, to destination 3.",
+              "why": "The first destination is 3 and has not appeared before.",
+              "values": [
+                "valid scatter",
+                "—, —, —, 33",
+                "not yet initialized"
+              ],
+              "output": ""
+            },
+            {
+              "line": 18,
+              "what": "Route source lanes 1, 2 and 3 to destinations 1, 0 and 2.",
+              "why": "Each is a distinct in-range destination; all four staged slots are initialized.",
+              "values": [
+                "valid scatter",
+                "44, 11, 22, 33",
+                "not yet initialized"
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Copy every staged slot to the output array.",
+              "why": "All four map entries passed before publication.",
+              "values": [
+                "valid scatter",
+                "44, 11, 22, 33",
+                "44, 11, 22, 33"
+              ],
+              "output": "scatter: 44 11 22 33"
+            },
+            {
+              "line": 16,
+              "what": "Reject the second occurrence of destination 1 in the next call.",
+              "why": "The private array is incomplete and is never copied to out.",
+              "values": [
+                "duplicate scatter",
+                "—, 11, —, 33",
+                "44, 11, 22, 33"
+              ],
+              "output": "after rejected maps: 44 11 22 33"
+            }
+          ]
+        }
       }
     }
   },
@@ -677,14 +820,18 @@ window.PART_TEN = {
     "outcomes": [
       "Distinguish compile-time target support and runtime feature checks.",
       "Compare an actual packed predicate and forced scalar route.",
-      "Explain fixed versus scalable vector widths."
+      "Explain fixed versus scalable vector widths.",
+      "Distinguish AVX512F masks and separate AVX-512 subsets.",
+      "Compare actual SVE and Wasm compilation with native capability and the scalar result."
     ],
     "practicePlan": {
       "goal": "Compare scalar and supported target paths with a complete output oracle.",
       "tasks": [
         "Run the portable result in the browser.",
         "Build the native examples with the documented target guards and print the observed path.",
-        "Change limit to 81 and compare all prefix lengths."
+        "Change limit to 81 and compare all prefix lengths.",
+        "Compare AVX512F automatic and forced portable paths at every prefix 0 through 17.",
+        "Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip."
       ],
       "checks": [
         "Scalar and selected path agree element by element.",
@@ -771,6 +918,67 @@ window.PART_TEN = {
             "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-3.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-3.c -o \"$d/scalar\"\n\"$d/scalar\""
           }
         ]
+      },
+      "4": {
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(FORCE_PORTABLE)\n#include <immintrin.h>\n#define CAN_BUILD_AVX512F 1\n#endif\n\n#ifdef REPORT_PATH\nstatic unsigned wide_entries;\n#endif\n/* Contract: 1 <= n <= 16; exactly n initialized int32_t elements. */\nstatic unsigned scalar_mask(const int32_t *p, size_t n, int32_t limit) {\n    unsigned bits = 0;\n    for (size_t i = 0; i < n; ++i)\n        if (p[i] >= limit) bits |= 1u << i;\n    return bits;\n}\n#ifdef CAN_BUILD_AVX512F\n__attribute__((target(\"avx512f\")))\nstatic unsigned wide_mask(const int32_t *p, size_t n, int32_t limit) {\n#ifdef REPORT_PATH\n    ++wide_entries;\n#endif\n    /* 32-bit unsigned shift, n at most 16 on this guarded target. */\n    __mmask16 live = (__mmask16)((1u << n)-1u);\n    __m512i v = _mm512_maskz_loadu_epi32(live,p);\n    return _mm512_mask_cmpge_epi32_mask(live,v,_mm512_set1_epi32(limit));\n}\n#endif\nstatic bool available(void) {\n#ifdef CAN_BUILD_AVX512F\n    return __builtin_cpu_supports(\"avx512f\") != 0;\n#else\n    return false;\n#endif\n}\n/* Output length at least n; input/output distinct; n=0 allows NULL. */\nstatic size_t select_rows(const int32_t *p, size_t n, int32_t limit,\n                          size_t *out, bool force_scalar) {\n    size_t count = 0, i = 0;\n    bool use_wide = !force_scalar && available();\n    while (i < n) {\n        size_t live = n-i < 16 ? n-i : 16;\n        unsigned mask;\n#ifdef CAN_BUILD_AVX512F\n        if (use_wide) mask = wide_mask(p+i,live,limit);\n        else\n#else\n        (void)use_wide;\n#endif\n        mask = scalar_mask(p+i,live,limit);\n        for (size_t k = 0; k < live; ++k)\n            if (mask & (1u << k)) out[count++] = i+k;\n        i += live;\n    }\n    return count;\n}\nint main(void) {\n    const int32_t fixture[] = {-1,0,1,-2,INT32_MIN,INT32_MAX,0,-1,2,\n                               -3,1,0,-4,3,-5,0,1};\n    const int32_t limit = 0;\n#ifdef REPORT_PATH\n    unsigned forced = 0, automatic = 0;\n#endif\n    for (size_t n = 0; n <= 17; ++n) {\n        int32_t *p = n ? malloc(n*sizeof *p) : NULL;\n        size_t *a = n ? malloc(n*sizeof *a) : NULL;\n        size_t *b = n ? malloc(n*sizeof *b) : NULL;\n        if (n && (!p || !a || !b)) {\n            free(p); free(a); free(b); return 1;\n        }\n        for (size_t k = 0; k < n; ++k) p[k] = fixture[k];\n#ifdef REPORT_PATH\n        unsigned before = wide_entries;\n#endif\n        size_t na = select_rows(p,n,limit,a,true);\n#ifdef REPORT_PATH\n        forced += wide_entries-before;\n        before = wide_entries;\n#endif\n        size_t nb = select_rows(p,n,limit,b,false);\n#ifdef REPORT_PATH\n        automatic += wide_entries-before;\n#endif\n        bool equal = na == nb && na <= n;\n        for (size_t k = 0; equal && k < na; ++k) equal = a[k] == b[k];\n        if (equal) {\n            printf(\"n=%zu:\",n);\n            for (size_t k = 0; k < nb; ++k) printf(\" %zu\",b[k]);\n            puts(\"\");\n        }\n        free(p); free(a); free(b);\n        if (!equal) return 2;\n    }\n#ifdef REPORT_PATH\n    printf(\"capability=%s packed-auto=%u packed-forced=%u\\n\",\n           available() ? \"AVX512F runtime supported\" : \"portable scalar\",\n           automatic,forced);\n#endif\n    return 0;\n}\n",
+        "input": "",
+        "intro": "An AVX512F masked load can select live lanes of a bounded suffix, when the running CPU and OS support the optional feature.",
+        "explanation": "SSE2 has 128-bit packed integer instructions; AVX introduced 256-bit floating-point vectors, while AVX2 adds 256-bit integer operations. AVX512F includes 512-bit int32 operations and mask registers, but does not imply BW (byte/word), VL (128/256-bit encodings) or VPOPCNTDQ (vector population count). Compile only the specialized x86-64 GCC/Clang function with target(\"avx512f\"). The baseline program checks the runtime capability (including OS vector state) before dispatch. In the fallback, an ordinary C loop checks each initialized element. The wide function masks both the load and comparison: zero-filled inactive lanes would otherwise satisfy a nonnegative predicate. It handles up to sixteen lanes at once, including tails.",
+        "expected": "n=0:\nn=1:\nn=2: 1\nn=3: 1 2\nn=4: 1 2\nn=5: 1 2\nn=6: 1 2 5\nn=7: 1 2 5 6\nn=8: 1 2 5 6\nn=9: 1 2 5 6 8\nn=10: 1 2 5 6 8\nn=11: 1 2 5 6 8 10\nn=12: 1 2 5 6 8 10 11\nn=13: 1 2 5 6 8 10 11\nn=14: 1 2 5 6 8 10 11 13\nn=15: 1 2 5 6 8 10 11 13\nn=16: 1 2 5 6 8 10 11 13 15\nn=17: 1 2 5 6 8 10 11 13 15 16",
+        "walkthrough": "For all prefix lengths from zero through seventeen the example allocates exactly n input and output elements, uses NULL for zero, and compares every selected original position. At n=17, there is one sixteen-lane batch and a one-lane masked suffix. With REPORT_PATH, a supported automatic path enters the wide function 18 times across the 17 nonempty prefixes; forced scalar always enters zero times. A separate literal result oracle checks both paths, including negative values and the equal zero threshold.",
+        "pitfall": "Do not enable -mavx512f globally or call wide_mask for n=0. Mask capability is not measured speed, and neither the cross compiler listing nor an unsupported guest proves execution. The inline browser runs an ordinary C fallback unless a specifically guarded supported target exists.",
+        "prediction": "Predict n=17 positions for threshold zero. Which tail lane is live? Predict the original index of that lane.",
+        "question": "What two operations must respect the live mask?",
+        "choices": [
+          "The load and the comparison",
+          "The load only",
+          "The print only"
+        ],
+        "answer": 0,
+        "why": "The load must not read beyond the initialized input, and the comparison must not select masked-off zeros as rows.",
+        "tryit": "Change limit to 1. Predict n=17: 2 5 8 10 13 16. Compare complete prefixes in both paths and record the diagnostics.",
+        "guide": [
+          {
+            "title": "Native optional dispatch and forced fallback",
+            "body": "Compile at the baseline target. REPORT_PATH distinguishes capability and actual entries. An unsupported target must report zero entries and still satisfy the same output. Do not add a global optional ISA flag.",
+            "command": "d=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-4.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-4.c -o \"$d/scalar\"\n\"$d/scalar\""
+          }
+        ]
+      },
+      "5": {
+        "code": "#include <stdint.h>\n/* n <= 1000; n initialized elements; NULL allowed for zero. */\n#ifndef DRIVER_ONLY\n#if defined(__ARM_FEATURE_SVE) && defined(LISTING_ONLY)\n#include <arm_sve.h>\nunsigned count_nonnegative(const int32_t *a, uint64_t n) {\n    uint64_t i = 0;\n    unsigned count = 0;\n    while (i < n) {\n        svbool_t live = svwhilelt_b32(i,n);\n        svint32_t v = svld1_s32(live,a+i);\n        count += (unsigned)svcntp_b32(live,svcmpge_n_s32(live,v,0));\n        i += svcntw();\n    }\n    return count;\n}\n#elif defined(__wasm_simd128__)\n#include <wasm_simd128.h>\nunsigned count_nonnegative(const int32_t *a, uint64_t n) {\n    uint64_t i = 0;\n    unsigned count = 0;\n    for (; n-i >= 4; i += 4) {\n        v128_t selected = wasm_i32x4_ge(wasm_v128_load(a+i),wasm_i32x4_splat(0));\n        unsigned bits = (unsigned)wasm_i32x4_bitmask(selected);\n        for (unsigned k = 0; k < 4; ++k) count += (bits >> k) & 1u;\n    }\n    for (; i < n; ++i) if (a[i] >= 0) ++count;\n    return count;\n}\n#else\nunsigned count_nonnegative(const int32_t *a, uint64_t n) {\n    unsigned count = 0;\n    for (uint64_t i = 0; i < n; ++i) if (a[i] >= 0) ++count;\n    return count;\n}\n#endif\n#endif /* DRIVER_ONLY */\n\n#ifndef LISTING_ONLY\n#include <stdio.h>\n#include <stdlib.h>\n#ifdef SVE_RUNTIME\n#include <sys/auxv.h>\n#include <asm/hwcap.h>\n#include <sys/prctl.h>\n#endif\n\nunsigned count_nonnegative(const int32_t *, uint64_t);\nint main(void) {\n#ifdef SVE_RUNTIME\n    /* This driver is compiled at the default AArch64 Linux target. */\n    if (!(getauxval(AT_HWCAP) & HWCAP_SVE)) {\n        puts(\"SKIP SVE runtime: OS capability unavailable\");\n        return 77;\n    }\n    int vl = prctl(PR_SVE_GET_VL);\n    if (vl < 0) {\n        puts(\"SKIP SVE runtime: active vector length unavailable\");\n        return 77;\n    }\n    unsigned active_bytes = (unsigned)vl & PR_SVE_VL_LEN_MASK;\n    if (!active_bytes || active_bytes > 256 || active_bytes % 16 != 0) return 1;\n    unsigned lanes = active_bytes / 4;\n    printf(\"SVE active vector bytes=%u\\n\",active_bytes);\n#endif\n    const int32_t fixture[] = {-1,0,1,-2,INT32_MIN,INT32_MAX,0,-1,2};\n    for (unsigned n = 0; n <= 9; ++n) {\n        int32_t *p = n ? malloc(n*sizeof *p) : NULL;\n        if (n && !p) return 1;\n        unsigned expected = 0;\n        for (unsigned i = 0; i < n; ++i) {\n            p[i] = fixture[i];\n            if (fixture[i] >= 0) ++expected;\n        }\n        unsigned actual = count_nonnegative(p,n);\n        free(p);\n        if (actual != expected) return 2;\n        printf(\"n=%u count=%u\\n\",n,actual);\n    }\n#ifdef SVE_RUNTIME\n    /* These exact allocations cross the active vector width twice. */\n    const unsigned sizes[] = {lanes-1,lanes,lanes+1,2*lanes+3};\n    for (unsigned k=0; k<4; ++k) {\n        unsigned n = sizes[k];\n        int32_t *p = malloc(n*sizeof *p);\n        if (!p) return 1;\n        unsigned expected = 0;\n        for (unsigned i=0; i<n; ++i) {\n            p[i] = fixture[i%9];\n            if (p[i] >= 0) ++expected;\n        }\n        unsigned actual = count_nonnegative(p,n);\n        free(p);\n        if (actual != expected) return 2;\n        printf(\"SVE boundary n=%u count=%u\\n\",n,actual);\n    }\n#endif\n    return 0;\n}\n#endif\n",
+        "input": "",
+        "intro": "NEON and Wasm SIMD use fixed-width vectors; SVE chooses a scalable vector length at execution. Test the compiler target separately from the runtime.",
+        "explanation": "NEON on AArch64 has fixed 128-bit vectors, as does Wasm SIMD. The optional SVE kernel instead uses svcntw() to discover active 32-bit lanes, svwhilelt_b32 to mark live positions and a predicated load and comparison followed by svcntp_b32. The Wasm path uses a fixed four-element full load and scalar suffix. With neither compile-time feature the ordinary C loop runs. LISTING_ONLY builds just the kernel for cross evidence. On supported native AArch64 Linux the isolated SVE-targeted object is linked with a baseline DRIVER_ONLY driver that checks OS HWCAP_SVE and reports active vector bytes before calling it. Never enable SVE globally in a baseline binary.",
+        "expected": "n=0 count=0\nn=1 count=0\nn=2 count=1\nn=3 count=2\nn=4 count=2\nn=5 count=2\nn=6 count=3\nn=7 count=4\nn=8 count=4\nn=9 count=5",
+        "walkthrough": "The independent expected counts for prefixes 0 through 9 follow selected positions 1,2,5,6,8. The kernel handles zero without accessing memory. SVE uses no assumed four-lane width; its predication also protects a short tail. The Wasm full-width loop checks n-i >= 4 before loading and handles the suffix separately. A native x86 Linux VM may supply AVX512F but cannot execute SVE; a cross listing is evidence only. A Wasm engine feature probe is different from whether the C compiler emits SIMD or a module actually instantiates. On native SVE the four additional exact-sized arrays cross the active lane count (VL-1, VL, VL+1, twice VL+3), so even a wide active VL is tested across multiple vectors. These extra results appear only in the guarded native driver.",
+        "pitfall": "Do not run a target-specific module on an engine that cannot validate it, or call SVE without OS support. The actual inline runner and emulated Browser Linux guest are not physical CPU performance evidence.",
+        "prediction": "At n=5 how many nonnegative values exist? With the minimum 128-bit SVE vector (four int32 lanes), which index needs the next predicated group?",
+        "question": "If the active SVE length changes, what must stay invariant?",
+        "choices": [
+          "Four lanes per loop",
+          "The selected count for the same input",
+          "The number of machine instructions"
+        ],
+        "answer": 1,
+        "why": "The C selection contract is independent of vector width; predication and the loop preserve the logical range.",
+        "tryit": "Change the first -1 to 0 and predict counts 0,1,2,3,3,3,4,5,5,6. Run the scalar example; reproduce both compile-only listings and record any explicitly skipped native capability.",
+        "guide": [
+          {
+            "title": "Read compiled target instructions, not just feature names",
+            "body": "The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask. These are extracts from the actual complete listings. The Wasm compiler implements signed >= 0 as signed > -1. Neither listing was linked or executed for this record. The actual browser inline compiler may still produce a scalar module even if the engine supports SIMD.",
+            "command": "SVE (AArch64)\ncntw x10\nwhilelo p0.s, x9, x1\nld1w { z0.s }, p0/z, [x0, x9, lsl #2]\ncmpge p1.s, p0/z, z0.s, #0\ncntp x11, p0, p1.s\n\nWasm SIMD\nv128.load 0:p2align=0\nv128.const -1, -1, -1, -1\ni32x4.gt_s\ni32x4.bitmask"
+          },
+          {
+            "title": "Capability matrix and cross-target compilation",
+            "body": "Use the script to compile the actual source for SVE and Wasm SIMD, independently of the scalar result. A compatible native AArch64 Linux compiler/driver may also run the guarded path; absence is an explicit skip. The recorded Wasm and SVE listings are not evidence of physical execution.",
+            "command": "python3 tools/check_compiler_simd_depth.py --compiler cc --cross-compiler clang"
+          }
+        ],
+        "artifact": {
+          "href": "assets/compiler-depth-listings.txt",
+          "label": "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"
+        }
       }
     }
   }

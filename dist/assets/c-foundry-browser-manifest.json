@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1722309,
-  "sha256": "465422d2b14c0857bacd4c267aadfeb0d0b9a3b2467c469cc568028b75e16849",
+  "bytes": 1744743,
+  "sha256": "8d8aeebbc3705894381ee56febf3f9799bd87789fa7d750727533a5e4983a472",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 6813,
-      "sha256": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733"
+      "bytes": 6940,
+      "sha256": "2e086dd7892227bcc29a35f90125b5c9baefc08dbe248a1dfa937126dec9bb7a"
     },
     {
       "path": "README.md",
-      "bytes": 16145,
-      "sha256": "cda4e1f0057322e4b0551007e16ca3cb0c996aa7b70b97f0577c7b58658e04e2"
+      "bytes": 16336,
+      "sha256": "194fc7a2c755274bc8d9dadc7dd5d2a89e10c00b7df3afe879c52230e8edd8b1"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -635,6 +635,11 @@
       "sha256": "6f85e8efd53a4e6fb17df1302a04ed782b93daa390b27dc11721bf91eca05cac"
     },
     {
+      "path": "docs/compiler-simd-depth.md",
+      "bytes": 6371,
+      "sha256": "3377a77c8bd2e5f06dbfbc21264061a9f5d5373c22eb9dfe08fa7535e1eeb6d4"
+    },
+    {
       "path": "docs/concept-diagram-review.md",
       "bytes": 110185,
       "sha256": "6e0af6574b7351a2bae5b42ae06557ef0a0090006f7982e283be09920cac3228"
@@ -706,8 +711,8 @@
     },
     {
       "path": "docs/simd-applications-coverage.md",
-      "bytes": 7594,
-      "sha256": "4a0cf14b9f169869fedfbd8e2e443d9f93ef1b649dde8e78e3274f1fa1b3d40e"
+      "bytes": 7958,
+      "sha256": "ccaaf90d3a7cdfb3220ef3720d48e222dc8e027ca998ffb302c25e103ee0eb34"
     },
     {
       "path": "docs/simd-foundations-coverage.md",
@@ -833,6 +838,11 @@
       "path": "native/architecture/coherence.c",
       "bytes": 470,
       "sha256": "89d1e9ea9ee4e654335a30f7391b8a5b409259770b2686525708e7183993f928"
+    },
+    {
+      "path": "native/architecture/compiler-depth/clang-19-listings.txt",
+      "bytes": 16954,
+      "sha256": "d48a64f8fffcf6b4ad96d2b709e38a8e752cdaad89277f4459b28c8ed003dc34"
     },
     {
       "path": "native/architecture/driver.c",
@@ -1321,13 +1331,13 @@
     },
     {
       "path": "native/chapters/simd-compiler/README.md",
-      "bytes": 10381,
-      "sha256": "a8ea0b6e5eb2602cab906bb79a61235df4d0643036124d04c998a84dbd4b2999"
+      "bytes": 17171,
+      "sha256": "f6ea89f9a61c1ef3f5def6653f5c59b6a1b5d184dff0dd50f7ef1c695bb64429"
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 21603,
-      "sha256": "efdf3bc2d4e755fa1303059cc93d9c3d9be6831ee5abde4772280a2a59d749a7"
+      "bytes": 37736,
+      "sha256": "91ec0294c673322e4ed9c22f42bf6c0b450b02f8d23b3b827b54150466902af2"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -1351,8 +1361,8 @@
     },
     {
       "path": "native/chapters/simd-selection/README.md",
-      "bytes": 8660,
-      "sha256": "19270fafa8ea9783d1b4db5d0404bd41079f4bea2ec925930fe70ae38a191c1e"
+      "bytes": 18528,
+      "sha256": "f653ec9735c9439c88679572f4044ef1a45fe890a91e536265362830a03abdf4"
     },
     {
       "path": "native/chapters/snapshot-workers/README.md",
@@ -1471,8 +1481,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 86969,
-      "sha256": "317579f3a6046979cc2a5df6ffb492f01043e8f351b345d3517abbcb614c1a7d"
+      "bytes": 87597,
+      "sha256": "76832d0637a4d3357f578c9204281dfd17c9572e6a59f4faccf12116d7e198ea"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -4825,6 +4835,11 @@
       "sha256": "5d79ee7d268aaafd8b734d1be971b3a53cf71fe263e36a6c5b2545361a8f10e5"
     },
     {
+      "path": "native/examples/simd-compiler-3.c",
+      "bytes": 342,
+      "sha256": "cb02f11e6e8a3694ab0fe3cf0e86cd04e2dc4213934f42d098d41efd3e8864a1"
+    },
+    {
       "path": "native/examples/simd-dispatch-1.c",
       "bytes": 2610,
       "sha256": "1469a398cc536f16b24f9ae0b268cdf0432cf7d5e326e1c60bf63b7e50f5388c"
@@ -4838,6 +4853,16 @@
       "path": "native/examples/simd-dispatch-3.c",
       "bytes": 2873,
       "sha256": "18343ac0f5966e466545a2b5d7088a51bcd0d075ad59d7e6426a04e0061b6e4d"
+    },
+    {
+      "path": "native/examples/simd-dispatch-4.c",
+      "bytes": 3284,
+      "sha256": "afea7fd7bdf3c86158a8f87555b28e1368ca099ec17c292d096044f35e226a7b"
+    },
+    {
+      "path": "native/examples/simd-dispatch-5.c",
+      "bytes": 3188,
+      "sha256": "d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f"
     },
     {
       "path": "native/examples/simd-lanes-1.c",
@@ -4888,6 +4913,16 @@
       "path": "native/examples/simd-selection-2.c",
       "bytes": 1093,
       "sha256": "9cfe5ee86a8c89bd6a96aef90183eb1465f745a5a17430b3077d84eed26bff42"
+    },
+    {
+      "path": "native/examples/simd-selection-3.c",
+      "bytes": 813,
+      "sha256": "786246abb1e817216bc37ec9be2c7c6d37c4d6b93c8212eee28a0f9ad842e79f"
+    },
+    {
+      "path": "native/examples/simd-selection-4.c",
+      "bytes": 1804,
+      "sha256": "05c0678877601ba69628bb24915818cc089adcf33592a766391b0af211f2bf20"
     },
     {
       "path": "native/examples/snapshot-workers-1/README.md",
@@ -5246,8 +5281,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 80760,
-      "sha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c"
+      "bytes": 82021,
+      "sha256": "0ad90b4d266c313a5be4f4497215dac744de8a886e5a44d3ceffbcb1c933c622"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -6900,6 +6935,11 @@
       "sha256": "d775b4001a20da21984421231211cafa681f267d72eb5b16694b6fe7d80aa638"
     },
     {
+      "path": "tools/check_compiler_simd_depth.py",
+      "bytes": 18992,
+      "sha256": "690cb9bbb5ea9f951f03204fd8229699b6298df97e5b12b8768f900d738948fa"
+    },
+    {
       "path": "tools/check_contention.py",
       "bytes": 2134,
       "sha256": "6fd07a5fe8be44a5b08f1b6ad166d55fb958420ce5dd61730c7c7135b0f3c4a1"
@@ -7241,8 +7281,8 @@
     },
     {
       "path": "tools/lab.py",
-      "bytes": 5535,
-      "sha256": "67eef1c4032bd22c9e58026f5c8048f1bd30929ae21e023f6b478c33cc87d38e"
+      "bytes": 5531,
+      "sha256": "5078ad0049754e94c0c64da30a93b993ee21d0d5f383c330d6bcb224de6130f0"
     },
     {
       "path": "tools/local-linux/build.py",
@@ -7306,8 +7346,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 12219,
-      "sha256": "23af6c51103e0a8fb583a5fdb8cfdf3cb4b61f199b55b27241828d0933bc4c34"
+      "bytes": 12567,
+      "sha256": "a9af2f1f30fe2d9dd2edd76444c3264e3fff73faafb9ee80d1a0031574549f19"
     },
     {
       "path": "tools/standards.py",

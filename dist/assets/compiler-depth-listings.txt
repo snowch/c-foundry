@@ -1,0 +1,579 @@
+Compiler output, not a runtime trace or physical measurement.
+Host process: Linux-6.18.64-x86_64-with-glibc2.41
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+Native compiler: Debian clang version 19.1.7 (3+b1)
+Native target: x86_64-pc-linux-gnu
+Native default-target correctness flags: -std=c17 -Wall -Wextra -Wpedantic -Werror '-O0 or -O2'
+Native independent AVX512F runtime capability: True
+Actual REPORT_PATH: capability=AVX512F runtime supported packed-auto=18 packed-forced=0
+sha256 afea7fd7bdf3c86158a8f87555b28e1368ca099ec17c292d096044f35e226a7b native/examples/simd-dispatch-4.c
+Cross compiler:
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /workspace/scratch/sol-f1/.cache/native-clang/root/usr/lib/llvm-19/bin
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -DLISTING_ONLY -S native/examples/simd-compiler-3.c -o listing.s
+sha256 cb02f11e6e8a3694ab0fe3cf0e86cd04e2dc4213934f42d098d41efd3e8864a1 native/examples/simd-compiler-3.c
+	.text
+	.file	"simd-compiler-3.c"
+	.globl	add_read                        # -- Begin function add_read
+	.p2align	4, 0x90
+	.type	add_read,@function
+add_read:                               # @add_read
+# %bb.0:
+	pushq	%rbp
+	movq	%rsp, %rbp
+	movq	%rdi, -8(%rbp)
+	movl	%esi, -12(%rbp)
+	movl	-12(%rbp), %ecx
+	movq	-8(%rbp), %rax
+	addl	(%rax), %ecx
+	movl	%ecx, (%rax)
+	movq	-8(%rbp), %rax
+	movl	(%rax), %eax
+	popq	%rbp
+	retq
+.Lfunc_end0:
+	.size	add_read, .Lfunc_end0-add_read
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -S native/architecture/call-caller.c -o listing.s
+sha256 6d2588086b6ebca7e82184e634b8c8b9397b647b5de46889103320268992bfc8 native/architecture/call-caller.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-caller.c"
+	.globl	double_next                     # -- Begin function double_next
+	.p2align	4, 0x90
+	.type	double_next,@function
+double_next:                            # @double_next
+# %bb.0:
+	pushq	%rbp
+	movq	%rsp, %rbp
+	subq	$16, %rsp
+	movl	%edi, -4(%rbp)
+	movl	-4(%rbp), %edi
+	callq	plus_one@PLT
+	shll	%eax
+	addq	$16, %rsp
+	popq	%rbp
+	retq
+.Lfunc_end0:
+	.size	double_next, .Lfunc_end0-double_next
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+	.addrsig_sym plus_one
+
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -S native/architecture/call-callee.c -o listing.s
+sha256 a0cf367b46f7e82a8772e81043270fbc5cdb3f5a6997c3ad7a154c9ddeec7514 native/architecture/call-callee.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-callee.c"
+	.globl	plus_one                        # -- Begin function plus_one
+	.p2align	4, 0x90
+	.type	plus_one,@function
+plus_one:                               # @plus_one
+# %bb.0:
+	pushq	%rbp
+	movq	%rsp, %rbp
+	movl	%edi, -4(%rbp)
+	movl	-4(%rbp), %eax
+	addl	$1, %eax
+	popq	%rbp
+	retq
+.Lfunc_end0:
+	.size	plus_one, .Lfunc_end0-plus_one
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DLISTING_ONLY -S native/examples/simd-compiler-3.c -o listing.s
+sha256 cb02f11e6e8a3694ab0fe3cf0e86cd04e2dc4213934f42d098d41efd3e8864a1 native/examples/simd-compiler-3.c
+	.text
+	.file	"simd-compiler-3.c"
+	.globl	add_read                        # -- Begin function add_read
+	.p2align	4, 0x90
+	.type	add_read,@function
+add_read:                               # @add_read
+# %bb.0:
+	movl	%esi, %eax
+	addl	(%rdi), %eax
+	movl	%eax, (%rdi)
+	retq
+.Lfunc_end0:
+	.size	add_read, .Lfunc_end0-add_read
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -S native/architecture/call-caller.c -o listing.s
+sha256 6d2588086b6ebca7e82184e634b8c8b9397b647b5de46889103320268992bfc8 native/architecture/call-caller.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-caller.c"
+	.globl	double_next                     # -- Begin function double_next
+	.p2align	4, 0x90
+	.type	double_next,@function
+double_next:                            # @double_next
+# %bb.0:
+	pushq	%rax
+	callq	plus_one@PLT
+	addl	%eax, %eax
+	popq	%rcx
+	retq
+.Lfunc_end0:
+	.size	double_next, .Lfunc_end0-double_next
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target x86_64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -S native/architecture/call-callee.c -o listing.s
+sha256 a0cf367b46f7e82a8772e81043270fbc5cdb3f5a6997c3ad7a154c9ddeec7514 native/architecture/call-callee.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-callee.c"
+	.globl	plus_one                        # -- Begin function plus_one
+	.p2align	4, 0x90
+	.type	plus_one,@function
+plus_one:                               # @plus_one
+# %bb.0:
+                                        # kill: def $edi killed $edi def $rdi
+	leal	1(%rdi), %eax
+	retq
+.Lfunc_end0:
+	.size	plus_one, .Lfunc_end0-plus_one
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -DLISTING_ONLY -S native/examples/simd-compiler-3.c -o listing.s
+sha256 cb02f11e6e8a3694ab0fe3cf0e86cd04e2dc4213934f42d098d41efd3e8864a1 native/examples/simd-compiler-3.c
+	.text
+	.file	"simd-compiler-3.c"
+	.globl	add_read                        // -- Begin function add_read
+	.p2align	2
+	.type	add_read,@function
+add_read:                               // @add_read
+// %bb.0:
+	sub	sp, sp, #16
+	str	x0, [sp, #8]
+	str	w1, [sp, #4]
+	ldr	w10, [sp, #4]
+	ldr	x9, [sp, #8]
+	ldr	w8, [x9]
+	add	w8, w8, w10
+	str	w8, [x9]
+	ldr	x8, [sp, #8]
+	ldr	w0, [x8]
+	add	sp, sp, #16
+	ret
+.Lfunc_end0:
+	.size	add_read, .Lfunc_end0-add_read
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -S native/architecture/call-caller.c -o listing.s
+sha256 6d2588086b6ebca7e82184e634b8c8b9397b647b5de46889103320268992bfc8 native/architecture/call-caller.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-caller.c"
+	.globl	double_next                     // -- Begin function double_next
+	.p2align	2
+	.type	double_next,@function
+double_next:                            // @double_next
+// %bb.0:
+	sub	sp, sp, #32
+	stp	x29, x30, [sp, #16]             // 16-byte Folded Spill
+	add	x29, sp, #16
+	stur	w0, [x29, #-4]
+	ldur	w0, [x29, #-4]
+	bl	plus_one
+	lsl	w0, w0, #1
+	ldp	x29, x30, [sp, #16]             // 16-byte Folded Reload
+	add	sp, sp, #32
+	ret
+.Lfunc_end0:
+	.size	double_next, .Lfunc_end0-double_next
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+	.addrsig_sym plus_one
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -S native/architecture/call-callee.c -o listing.s
+sha256 a0cf367b46f7e82a8772e81043270fbc5cdb3f5a6997c3ad7a154c9ddeec7514 native/architecture/call-callee.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-callee.c"
+	.globl	plus_one                        // -- Begin function plus_one
+	.p2align	2
+	.type	plus_one,@function
+plus_one:                               // @plus_one
+// %bb.0:
+	sub	sp, sp, #16
+	str	w0, [sp, #12]
+	ldr	w8, [sp, #12]
+	add	w0, w8, #1
+	add	sp, sp, #16
+	ret
+.Lfunc_end0:
+	.size	plus_one, .Lfunc_end0-plus_one
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -DLISTING_ONLY -S native/examples/simd-compiler-3.c -o listing.s
+sha256 cb02f11e6e8a3694ab0fe3cf0e86cd04e2dc4213934f42d098d41efd3e8864a1 native/examples/simd-compiler-3.c
+	.text
+	.file	"simd-compiler-3.c"
+	.globl	add_read                        // -- Begin function add_read
+	.p2align	2
+	.type	add_read,@function
+add_read:                               // @add_read
+// %bb.0:
+	ldr	w9, [x0]
+	mov	x8, x0
+	add	w0, w9, w1
+	str	w0, [x8]
+	ret
+.Lfunc_end0:
+	.size	add_read, .Lfunc_end0-add_read
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -S native/architecture/call-caller.c -o listing.s
+sha256 6d2588086b6ebca7e82184e634b8c8b9397b647b5de46889103320268992bfc8 native/architecture/call-caller.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-caller.c"
+	.globl	double_next                     // -- Begin function double_next
+	.p2align	2
+	.type	double_next,@function
+double_next:                            // @double_next
+// %bb.0:
+	stp	x29, x30, [sp, #-16]!           // 16-byte Folded Spill
+	mov	x29, sp
+	bl	plus_one
+	lsl	w0, w0, #1
+	ldp	x29, x30, [sp], #16             // 16-byte Folded Reload
+	ret
+.Lfunc_end0:
+	.size	double_next, .Lfunc_end0-double_next
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -S native/architecture/call-callee.c -o listing.s
+sha256 a0cf367b46f7e82a8772e81043270fbc5cdb3f5a6997c3ad7a154c9ddeec7514 native/architecture/call-callee.c
+sha256 20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7 native/architecture/call.h
+	.text
+	.file	"call-callee.c"
+	.globl	plus_one                        // -- Begin function plus_one
+	.p2align	2
+	.type	plus_one,@function
+plus_one:                               // @plus_one
+// %bb.0:
+	add	w0, w0, #1
+	ret
+.Lfunc_end0:
+	.size	plus_one, .Lfunc_end0-plus_one
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target aarch64-linux-gnu -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -march=armv8-a+sve -DLISTING_ONLY -S native/examples/simd-dispatch-5.c -o listing.s
+sha256 d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f native/examples/simd-dispatch-5.c
+	.text
+	.file	"simd-dispatch-5.c"
+	.globl	count_nonnegative               // -- Begin function count_nonnegative
+	.p2align	2
+	.type	count_nonnegative,@function
+count_nonnegative:                      // @count_nonnegative
+// %bb.0:
+	cbz	x1, .LBB0_4
+// %bb.1:
+	mov	x9, xzr
+	mov	w8, wzr
+	cntw	x10
+.LBB0_2:                                // =>This Inner Loop Header: Depth=1
+	whilelo	p0.s, x9, x1
+	ld1w	{ z0.s }, p0/z, [x0, x9, lsl #2]
+	add	x9, x9, x10
+	cmpge	p1.s, p0/z, z0.s, #0
+	cmp	x9, x1
+	cntp	x11, p0, p1.s
+	add	w8, w8, w11
+	b.lo	.LBB0_2
+// %bb.3:
+	mov	w0, w8
+	ret
+.LBB0_4:
+	mov	w0, wzr
+	ret
+.Lfunc_end0:
+	.size	count_nonnegative, .Lfunc_end0-count_nonnegative
+                                        // -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+
+
+$ clang -target wasm32-unknown-unknown -ffreestanding -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -msimd128 -DLISTING_ONLY -S native/examples/simd-dispatch-5.c -o listing.s
+sha256 d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f native/examples/simd-dispatch-5.c
+	.text
+	.file	"simd-dispatch-5.c"
+	.functype	count_nonnegative (i32, i64) -> (i32)
+	.section	.text.count_nonnegative,"",@
+	.hidden	count_nonnegative               # -- Begin function count_nonnegative
+	.globl	count_nonnegative
+	.type	count_nonnegative,@function
+count_nonnegative:                      # @count_nonnegative
+	.functype	count_nonnegative (i32, i64) -> (i32)
+	.local  	i64, i32, i64, i32, i32, i64, v128, i64
+# %bb.0:
+	block   	
+	block   	
+	local.get	1
+	i64.const	4
+	i64.ge_u
+	br_if   	0                               # 0: down to label1
+# %bb.1:
+	i64.const	0
+	local.set	2
+	i32.const	0
+	local.set	3
+	br      	1                               # 1: down to label0
+.LBB0_2:
+	end_block                               # label1:
+	local.get	1
+	i64.const	-4
+	i64.and 
+	local.set	2
+	i32.const	0
+	local.set	3
+	local.get	1
+	local.set	4
+	local.get	0
+	local.set	5
+.LBB0_3:                                # =>This Inner Loop Header: Depth=1
+	loop    	                                # label2:
+	local.get	5
+	v128.load	0:p2align=0
+	v128.const	-1, -1, -1, -1
+	i32x4.gt_s
+	i32x4.bitmask
+	local.tee	6
+	i32.const	3
+	i32.shr_u
+	local.get	6
+	i32.const	2
+	i32.shr_u
+	i32.const	1
+	i32.and 
+	local.get	6
+	i32.const	1
+	i32.shr_u
+	i32.const	1
+	i32.and 
+	local.get	6
+	i32.const	1
+	i32.and 
+	local.get	3
+	i32.add 
+	i32.add 
+	i32.add 
+	i32.add 
+	local.set	3
+	local.get	5
+	i32.const	16
+	i32.add 
+	local.set	5
+	local.get	4
+	i64.const	-4
+	i64.add 
+	local.tee	4
+	i64.const	3
+	i64.gt_u
+	br_if   	0                               # 0: up to label2
+.LBB0_4:
+	end_loop
+	end_block                               # label0:
+	block   	
+	local.get	1
+	local.get	2
+	i64.le_u
+	br_if   	0                               # 0: down to label3
+# %bb.5:
+	block   	
+	local.get	1
+	local.get	2
+	i64.sub 
+	local.tee	7
+	i64.const	3
+	i64.le_u
+	br_if   	0                               # 0: down to label4
+# %bb.6:
+	v128.const	0, 0, 0, 0
+	local.get	3
+	i32x4.replace_lane	0
+	local.set	8
+	local.get	0
+	local.get	2
+	i32.wrap_i64
+	i32.const	2
+	i32.shl 
+	i32.add 
+	local.set	6
+	local.get	2
+	local.get	1
+	i64.const	3
+	i64.and 
+	local.tee	9
+	i64.add 
+	local.get	1
+	i64.sub 
+	local.set	4
+	local.get	2
+	local.get	7
+	local.get	9
+	i64.sub 
+	i64.add 
+	local.set	2
+.LBB0_7:                                # =>This Inner Loop Header: Depth=1
+	loop    	                                # label5:
+	local.get	8
+	local.get	6
+	v128.load	0:p2align=2
+	v128.const	-1, -1, -1, -1
+	i32x4.gt_s
+	i32x4.sub
+	local.set	8
+	local.get	6
+	i32.const	16
+	i32.add 
+	local.set	6
+	local.get	4
+	i64.const	4
+	i64.add 
+	local.tee	4
+	i64.const	0
+	i64.ne  
+	br_if   	0                               # 0: up to label5
+# %bb.8:
+	end_loop
+	local.get	8
+	local.get	8
+	local.get	8
+	i8x16.shuffle	8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 0, 1, 2, 3
+	i32x4.add
+	local.tee	8
+	local.get	8
+	local.get	8
+	i8x16.shuffle	4, 5, 6, 7, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3
+	i32x4.add
+	i32x4.extract_lane	0
+	local.set	3
+	local.get	9
+	i64.eqz
+	br_if   	1                               # 1: down to label3
+.LBB0_9:
+	end_block                               # label4:
+	local.get	1
+	local.get	2
+	i64.sub 
+	local.set	4
+	local.get	0
+	local.get	2
+	i32.wrap_i64
+	i32.const	2
+	i32.shl 
+	i32.add 
+	local.set	6
+.LBB0_10:                               # =>This Inner Loop Header: Depth=1
+	loop    	                                # label6:
+	local.get	3
+	local.get	6
+	i32.load	0
+	i32.const	-1
+	i32.xor 
+	i32.const	31
+	i32.shr_u
+	i32.add 
+	local.set	3
+	local.get	6
+	i32.const	4
+	i32.add 
+	local.set	6
+	local.get	4
+	i64.const	-1
+	i64.add 
+	local.tee	4
+	i64.const	0
+	i64.ne  
+	br_if   	0                               # 0: up to label6
+.LBB0_11:
+	end_loop
+	end_block                               # label3:
+	local.get	3
+                                        # fallthrough-return
+	end_function
+                                        # -- End function
+	.ident	"Debian clang version 19.1.7 (3+b1)"
+	.section	.custom_section.producers,"",@
+	.int8	1
+	.int8	12
+	.ascii	"processed-by"
+	.int8	1
+	.int8	12
+	.ascii	"Debian clang"
+	.int8	13
+	.ascii	"19.1.7 (3+b1)"
+	.section	.text.count_nonnegative,"",@
+	.section	.custom_section.target_features,"",@
+	.int8	5
+	.int8	43
+	.int8	10
+	.ascii	"multivalue"
+	.int8	43
+	.int8	15
+	.ascii	"mutable-globals"
+	.int8	43
+	.int8	15
+	.ascii	"reference-types"
+	.int8	43
+	.int8	8
+	.ascii	"sign-ext"
+	.int8	43
+	.int8	7
+	.ascii	"simd128"
+	.section	.text.count_nonnegative,"",@
+

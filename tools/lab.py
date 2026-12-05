@@ -96,7 +96,7 @@ else:
     print('make example EXAMPLE=values-1  Compare the example with its original output')
     print('make example EXAMPLE=values-1 RUN_ONLY=1  Print the result of the current source')
     print('make project PROJECT=record-store  Run your Part 2 project checks')
-    print('make check-examples        Compile and run all 312 authored programs')
+    print('make check-examples        Compile and run all authored programs')
     print('make debug-lab LAB=basics   Optional GDB investigation; use LAB=tinydb for repair')
     print('make debug-gdb LAB=basics   Launch the guided GDB session')
     print('make debug-check LAB=basics  Run student regression checks (initially fail)')

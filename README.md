@@ -2,9 +2,9 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 312 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 317 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
 
-Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
+Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch, including actual two-ISA compiler listings, live-mask population count, staged shuffle/scatter, and AVX512F/SVE/Wasm capability evidence. See [the foundations](docs/simd-foundations-coverage.md), [application evidence](docs/simd-applications-coverage.md), and [compiler/SIMD depth](docs/compiler-simd-depth.md).
 
 | Part | Chapters | Lessons | Focus |
 | --- | ---: | ---: | --- |
