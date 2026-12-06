@@ -1,0 +1,21 @@
+UNAVAILABLE host compiler, no substitute: clang
+PASS actual host gcc: os-processes/1 starter / edited / original replay
+PASS actual host gcc: os-processes/2 starter / edited / original replay
+PASS actual host gcc: os-fd-io/1 starter / edited / original replay
+PASS actual host gcc: os-fd-io/2 starter / edited / original replay
+PASS actual host gcc: os-readiness/1 starter / edited / original replay
+PASS actual host gcc: os-readiness/2 starter / edited / original replay
+PASS actual host gcc: os-readiness/3 starter / edited / original replay
+PASS actual host gcc: os-ipc/2 starter / edited / original replay
+PASS actual host gcc: os-ipc/3 starter / edited / original replay
+PASS actual host gcc: os-loopback/1 starter / edited / original replay
+PASS actual host gcc: os-loopback/2 starter / edited / original replay
+PASS actual host gcc: os-loopback/3 starter / edited / original replay
+PASS actual host gcc controlled result: child-only-status-change
+PASS actual host gcc controlled result: truncated-pipe
+PASS actual host gcc controlled result: scripted-second-write-error
+PASS actual host gcc controlled result: changed-script-does-not-meet-contract
+PASS actual host gcc controlled result: incomplete-local-pair-frame
+PASS actual host gcc controlled result: complete-local-loopback-frame-in-incomplete-lesson
+PASS actual host gcc: compiler error, bounded own process cleanup, recovered build/run
+PASS 12 distinct NE4 actual host pairs per compiler; original sources unchanged

@@ -1,0 +1,29 @@
+=== check_os_processes.py (original unchanged) ===
+PASS E2 independent original/edit: os-processes-1
+PASS E2 independent original/edit: os-processes-2
+PASS E2 controlled fork/exec failure and truncated pipe rejection
+PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-1
+PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-2
+=== check_os_fd_io.py (original unchanged) ===
+PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor
+PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection
+PASS E2.2 scripted write original/edit and literal accepted bytes
+PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection
+PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected
+=== check_os_e24.py (original unchanged) ===
+PASS E2.4 original and literal edit: os-readiness-1
+PASS E2.4 original and literal edit: os-readiness-2
+PASS E2.4 original and literal edit: os-readiness-3
+PASS E2.4 original and literal edit: os-ipc-1
+PASS E2.4 original and literal edit: os-ipc-2
+PASS E2.4 original and literal edit: os-ipc-3
+PASS E2.4 independent retry failure and boundedness oracle
+PASS E2.4 independent framing oracle on both decoder copies
+PASS E2.4 independent resource ownership and failed publication oracle
+PASS E2.4 actual edited CLI accepts edits, rejects wrong bytes, preserves sources
+=== check_os_loopback.py (original unchanged) ===
+PASS E3 original and literal edit: os-loopback-1
+PASS E3 original and literal edit: os-loopback-2
+PASS E3 original and literal edit: os-loopback-3
+PASS E3 independent endpoint, frame, timeout and acquired-descriptor oracle; five safe wrong-result controls
+PASS E3 actual edited CLI accepts all documented changes, rejects wrong result, preserves sources

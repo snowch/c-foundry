@@ -1,0 +1,44 @@
+{
+  "status": "host-native qualification only; guest/browser/deployment HOLD",
+  "originalBase": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "originalPreparation": "25efae476693625092d96cb37cee78ab4e0e28f1",
+  "correctionCommit": "da5fa3c3e00d991e2c36d45d4d6ac20da4256036",
+  "correctionParent": "25efae476693625092d96cb37cee78ab4e0e28f1",
+  "correctionTree": "ac68391ff838308b661d2ddc128d06db7fef43ca",
+  "incrementalBundleRef": "refs/heads/prepare-ne3-corrected",
+  "bundleVerifiedAndImported": true,
+  "originalBundleRef": "HEAD",
+  "rawCorrectedReceiptSha256": "d5c3b9d43b36260f8e458582002e3142b3784b153ea0177f71666610fc01374a",
+  "files": [
+    {
+      "path": "ne3.bundle",
+      "bytes": 18372,
+      "sha256": "696be8c29b768d21fe7206e1495237b5c63706c702783098dab3841cd01d8b44"
+    },
+    {
+      "path": "ne3-correction.bundle",
+      "bytes": 1304,
+      "sha256": "2d2c526e4489c0c4f839c53684d4e47c6355678c55c1f3ebf5acf8b62d0b941a"
+    },
+    {
+      "path": "corrected-host.log",
+      "bytes": 2609,
+      "sha256": "eefef54d2f0f425bd45a9f927500360b22c669308af0b40069a90e722570d633"
+    },
+    {
+      "path": "corrected-host-receipts.json.gz",
+      "bytes": 4768,
+      "sha256": "375a66a1463c53809c3078491efdb4f98ae72795c1d359e082cbd6ac7eb6933e"
+    },
+    {
+      "path": "corrected-route-data.log",
+      "bytes": 176,
+      "sha256": "78a4bc68531e1d038e7fd0a3d264036d3cc82218a1250219b4794f0ff11cd954"
+    },
+    {
+      "path": "corrected-bundle-verify.log",
+      "bytes": 531,
+      "sha256": "8acbcef844e13d0be33070953fc4d782065fe3307ae77544997a1afeb3216943"
+    }
+  ]
+}

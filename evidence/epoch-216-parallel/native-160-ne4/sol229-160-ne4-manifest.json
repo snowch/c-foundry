@@ -1,0 +1,12 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "commit": "0b4a5001f2fed5b2769b0b53fd63a02f96e7edac",
+  "tree": "028b5434a49e6df3d4e40db142140e4ed85b3e96",
+  "scope": "NE4 source preparation and genuine host GCC only, guest/browser/offline/deployment pending; Clang not installed",
+  "files": {
+    "sol229-160-ne4.bundle": "4015c327cb7776a2bf0c435c31c93fbd0b686d7e4a606a0a0e8ae0c54620fdae",
+    "sol229-160-ne4-host-receipts.json": "6b6e77cdfb86a78d5bfcb57c29a11ab6bffba441fa5e6c31ed0e85349000f607",
+    "sol229-160-ne4-host.log": "6db3d1e91488ab0c1e48e6a700245243d83fb331d990a828ca4fccbd15ed3844",
+    "sol229-160-ne4-original-checks.log": "554aa1c622c89fe0f18391b156aa95ee14705ccfbcab032290a78a8ab4952bdd"
+  }
+}
