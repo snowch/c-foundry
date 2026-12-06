@@ -1,0 +1,351 @@
+{
+  "actual_corrected_p2b": "22233d1a1723f38ce1ed54e285bb06baf736c623",
+  "final": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+  "tree": "1ae75b6e76995dc77673e2b10eeea4d61de0f392",
+  "commits": [
+    {
+      "index": 1,
+      "old_commit": "f28da538c0472275be962682224ac308ac7982e8",
+      "old_tree": "126d306f20626d6df8152b3b664bea934e3d2745",
+      "new_commit": "79ec19db243e0e3b69073643565a01598fcd6aaa",
+      "new_tree": "e8d3ae11d61caa13047286d46d2b91b25ab41f11",
+      "parent": "22233d1a1723f38ce1ed54e285bb06baf736c623",
+      "old_authored_paths": 21,
+      "corrected_paths": 59,
+      "inherited_overlap": [
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz"
+      ],
+      "retargeted_paths": [],
+      "archive_regenerated": [
+        8,
+        1478,
+        1773390
+      ]
+    },
+    {
+      "index": 2,
+      "old_commit": "b7a00dbdf1f5a9de2ab6660047826c857861571e",
+      "old_tree": "d5cfce514f64f73c0469690648437bc26a2d6556",
+      "new_commit": "65ebceb09c7d380abcac8922d4f62dee58dea5bf",
+      "new_tree": "20982f967a8eba6ee2b62a4c977343d5dc9cfe5e",
+      "parent": "79ec19db243e0e3b69073643565a01598fcd6aaa",
+      "old_authored_paths": 62,
+      "corrected_paths": 61,
+      "inherited_overlap": [
+        "dist/assets/browser-linux-sources.json",
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [
+        "docs/course-audit/g4a-transfer-delta.json",
+        "docs/course-audit/g4b-transfer-delta.json"
+      ],
+      "archive_regenerated": [
+        8,
+        1493,
+        1798728
+      ]
+    },
+    {
+      "index": 3,
+      "old_commit": "77debaa1c74c910200833584c0e3643a7c6b64f5",
+      "old_tree": "2f1ca7b749f01daa7690cccee44c7ca674e44a3e",
+      "new_commit": "aee96f59d1341ea0ba4e5e879b252ccbaa66b168",
+      "new_tree": "7d584601bf84f821bf7c59c9fffe52a456334fc9",
+      "parent": "65ebceb09c7d380abcac8922d4f62dee58dea5bf",
+      "old_authored_paths": 2,
+      "corrected_paths": 61,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 4,
+      "old_commit": "7efd3b6a1112425bbc6a7f07dbc6d2b027247c1e",
+      "old_tree": "a1c6426daf8bf722ea30ab9ac7859512766d9f97",
+      "new_commit": "6d9502499e7d4883afd04898af5242f03fd08943",
+      "new_tree": "f0431b7b1a51ea1cd47c9b61fc504a5d3c863438",
+      "parent": "aee96f59d1341ea0ba4e5e879b252ccbaa66b168",
+      "old_authored_paths": 27,
+      "corrected_paths": 62,
+      "inherited_overlap": [
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/course-audit/chapter-33.json",
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [
+        "docs/course-audit/g4c-delayed-retrieval-delta.json"
+      ],
+      "archive_regenerated": [
+        8,
+        1493,
+        1802194
+      ]
+    },
+    {
+      "index": 5,
+      "old_commit": "82145adc06c79091e34cc2ed69fa2ade4c8e1931",
+      "old_tree": "e36eff7963c006cd7b2a0d4ff2ff8c40b09b697c",
+      "new_commit": "6f61a93e4a384eb729d29086f291a4058087ee63",
+      "new_tree": "324a9d30d1187894bdb215111506c695c1c723bf",
+      "parent": "6d9502499e7d4883afd04898af5242f03fd08943",
+      "old_authored_paths": 2,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 6,
+      "old_commit": "b96863d194fd7a935471169c5a8334377ebb1e37",
+      "old_tree": "88afde204f124ff19e312adb8a21ee81bdcf9857",
+      "new_commit": "6ab250f4e837e45d3a5812bc4fe4ee2160f800c7",
+      "new_tree": "ecfbff4949c888030b6e74371d20785a68856f7b",
+      "parent": "6f61a93e4a384eb729d29086f291a4058087ee63",
+      "old_authored_paths": 1,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 7,
+      "old_commit": "37bd2adc8880ee7e14e104eb2f006930077778fc",
+      "old_tree": "c9f157d1fb1029290a1487d00881aeb0851256e8",
+      "new_commit": "c3aada0c43fc83a18d07978aab76d88747d3595d",
+      "new_tree": "ae7a25306503cb9d1f499db55f1e69f413b42738",
+      "parent": "6ab250f4e837e45d3a5812bc4fe4ee2160f800c7",
+      "old_authored_paths": 1,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 8,
+      "old_commit": "bdcae486984675af67603f2fabe395701c5cbc53",
+      "old_tree": "9fc63e91e9fe172401865d584dca235b6edc9d11",
+      "new_commit": "9a6513d84a65c4f6870718bb465afd1e73d824ee",
+      "new_tree": "7728b744c65b97d040ef5779c0729705c876735e",
+      "parent": "c3aada0c43fc83a18d07978aab76d88747d3595d",
+      "old_authored_paths": 1,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 9,
+      "old_commit": "aa65153c3a3c8345d5c405a162c0d2d6dee35258",
+      "old_tree": "2d1ed6cc37e485b27c88e179b79528bac1d1b376",
+      "new_commit": "9a9797c257840d22ee5a04328a13016f8d56262c",
+      "new_tree": "2db7c41c852391d590b17b0a9f9ce2cfccd2640b",
+      "parent": "9a6513d84a65c4f6870718bb465afd1e73d824ee",
+      "old_authored_paths": 1,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 10,
+      "old_commit": "1a1784e782f6c0926b4ce4359978d9e99e05c334",
+      "old_tree": "323080cc916ed9609d4892b44247f056b9640c1d",
+      "new_commit": "08424680e8b111b2d56e57c446ac3a98256af4cf",
+      "new_tree": "f0b68d1164e899ab183b4907b70e56b9dc86b521",
+      "parent": "9a9797c257840d22ee5a04328a13016f8d56262c",
+      "old_authored_paths": 1,
+      "corrected_paths": 62,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 11,
+      "old_commit": "1ac2ce74605510abb4608a243e4ecdb130b881db",
+      "old_tree": "7e308a3fe52f478dbc668ca20656662be156e9e9",
+      "new_commit": "e166a8a62f7d45ab2b3176bb25182fee4ca34013",
+      "new_tree": "529fd353a9be819822b6431fdf1c0bfcd055716b",
+      "parent": "08424680e8b111b2d56e57c446ac3a98256af4cf",
+      "old_authored_paths": 19,
+      "corrected_paths": 64,
+      "inherited_overlap": [
+        ".github/workflows/pages.yml",
+        "dist/assets/browser-linux-sources.json",
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [
+        "docs/course-audit/native-prefetch-delta.json",
+        "docs/course-audit/native-prefetch-evidence.md"
+      ],
+      "archive_regenerated": [
+        8,
+        1497,
+        1807907
+      ]
+    },
+    {
+      "index": 12,
+      "old_commit": "590acc570d6cad989475711209fdff72a2727036",
+      "old_tree": "948b7c2d242a679157809fc781ae8158d98e3323",
+      "new_commit": "f65488e35e3071e36bb14d3e23ff6e8ce0163682",
+      "new_tree": "267ee7ed01913e7af4aaaeedc922ee13221ea83a",
+      "parent": "e166a8a62f7d45ab2b3176bb25182fee4ca34013",
+      "old_authored_paths": 12,
+      "corrected_paths": 64,
+      "inherited_overlap": [
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [],
+      "archive_regenerated": [
+        8,
+        1497,
+        1808927
+      ]
+    },
+    {
+      "index": 13,
+      "old_commit": "5de19c6144401638c1e631f879b581996a8b97b3",
+      "old_tree": "a63cd37681a281f15795c7a9f84aaa677fcfb83a",
+      "new_commit": "90a3e9165cc30b26cc67fe8dfe21b98038752eef",
+      "new_tree": "ece07da38d68b201c44f7b22059d5335959886c4",
+      "parent": "f65488e35e3071e36bb14d3e23ff6e8ce0163682",
+      "old_authored_paths": 5,
+      "corrected_paths": 64,
+      "inherited_overlap": [
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 14,
+      "old_commit": "23078203245f49fe8ac414e1afb64d2bf6675e38",
+      "old_tree": "ea008804654c4f041352bc236561928241970f02",
+      "new_commit": "76d54684fd91f0791e019e5a7367cc1bd40a21fe",
+      "new_tree": "9fd9663098da123e4d4c723832ecec6ceb4e9e60",
+      "parent": "90a3e9165cc30b26cc67fe8dfe21b98038752eef",
+      "old_authored_paths": 11,
+      "corrected_paths": 64,
+      "inherited_overlap": [
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/course-audit/coverage.md"
+      ],
+      "retargeted_paths": [],
+      "archive_regenerated": [
+        8,
+        1497,
+        1808988
+      ]
+    },
+    {
+      "index": 15,
+      "old_commit": "fdabb54a984b290089bf579bfdbc36c1166b808b",
+      "old_tree": "8f241bb262e08b48c39b0ec6b991605c3f45002d",
+      "new_commit": "3493f3e057534e4007100888813c9295b307acc1",
+      "new_tree": "2069af111ee84e173924c1ba7ea90a96e58ae0b9",
+      "parent": "76d54684fd91f0791e019e5a7367cc1bd40a21fe",
+      "old_authored_paths": 82,
+      "corrected_paths": 66,
+      "inherited_overlap": [
+        "dist/assets/browser-linux-sources.json",
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/compiler-simd-depth.md",
+        "docs/concept-diagram-review.md",
+        "docs/course-audit/coverage.md",
+        "docs/course-audit/shared-manual-navigation.json"
+      ],
+      "retargeted_paths": [
+        "docs/course-audit/curriculum-wasm-simd-delta.json",
+        "docs/wasm-simd128-profile.md"
+      ],
+      "archive_regenerated": [
+        9,
+        1503,
+        1829175
+      ]
+    },
+    {
+      "index": 16,
+      "old_commit": "eb19249bc163d136fa53ef0f65c0a2164ec7b94c",
+      "old_tree": "260dd6149aa1bc0265aea0a28369b4e01c19b4a9",
+      "new_commit": "9395db169bccf453b1e997ccd564ef9cf4ac51be",
+      "new_tree": "2524d1aeb4ce075ef3976e3c2bdb6cbe82c5737a",
+      "parent": "3493f3e057534e4007100888813c9295b307acc1",
+      "old_authored_paths": 4,
+      "corrected_paths": 66,
+      "inherited_overlap": [],
+      "retargeted_paths": [],
+      "archive_regenerated": null
+    },
+    {
+      "index": 17,
+      "old_commit": "ffb74f42af0f69c427dab39e10037dc7dfd15c85",
+      "old_tree": "9793cd52350a7f1e3b00fab1c280a3f29f7b139d",
+      "new_commit": "c822339eb07734b48c0853739edc5ac755160270",
+      "new_tree": "977b4740ed64657cb5b3a45213a13c997edfcd8b",
+      "parent": "9395db169bccf453b1e997ccd564ef9cf4ac51be",
+      "old_authored_paths": 24,
+      "corrected_paths": 68,
+      "inherited_overlap": [],
+      "retargeted_paths": [
+        "docs/course-audit/architecture-riscv-integration-delta.json",
+        "tests/architecture-riscv-integration-delta.cjs"
+      ],
+      "archive_regenerated": null
+    },
+    {
+      "index": 18,
+      "old_commit": "6f74af359e747880456e8e24aad6b166d435b505",
+      "old_tree": "c8cd54e269bf442c0bbd3e22db24533300458c3a",
+      "new_commit": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+      "new_tree": "1ae75b6e76995dc77673e2b10eeea4d61de0f392",
+      "parent": "c822339eb07734b48c0853739edc5ac755160270",
+      "old_authored_paths": 42,
+      "corrected_paths": 69,
+      "inherited_overlap": [
+        ".github/workflows/pages.yml",
+        "dist/assets/browser-linux-sources.json",
+        "dist/assets/c-foundry-browser-manifest.json",
+        "dist/assets/c-foundry-browser.tar.gz",
+        "docs/compiler-simd-depth.md",
+        "docs/course-audit/chapter-10.json",
+        "docs/course-audit/chapter-72.json",
+        "docs/course-audit/coverage.md",
+        "docs/course-audit/shared-manual-navigation.json"
+      ],
+      "retargeted_paths": [
+        "docs/course-audit/curriculum-qualified-execution-current-delta.json"
+      ],
+      "archive_regenerated": [
+        9,
+        1515,
+        1852817
+      ]
+    }
+  ],
+  "boundaries": {
+    "g1g2": "79ec19db243e0e3b69073643565a01598fcd6aaa",
+    "g4ab": "65ebceb09c7d380abcac8922d4f62dee58dea5bf",
+    "g-complete": "08424680e8b111b2d56e57c446ac3a98256af4cf",
+    "prefetch": "e166a8a62f7d45ab2b3176bb25182fee4ca34013",
+    "p0": "76d54684fd91f0791e019e5a7367cc1bd40a21fe",
+    "151": "9395db169bccf453b1e997ccd564ef9cf4ac51be",
+    "152-authored-intermediate": "c822339eb07734b48c0853739edc5ac755160270",
+    "153-final": "97e52d92ec9eca2b9834578c38f3440304eded4c"
+  },
+  "bundle": "/workspace/scratch/sol222-downstream-actual159-prepared/downstream-actual159.bundle",
+  "bundle_sha256": "ba2d152c4f6cbb53b545c4155eff1cb797d8ead17ab99eb17e0447744ed93328",
+  "repository": "/workspace/scratch/sol222-downstream-actual159.git",
+  "intentional_reanchor_correction": "At final #153 only: capacity fixture requires exact two original+qualified scalar commands with explicit named/order and negative controls; original caps/peer gate/role and authored workflow commands retained.",
+  "note": "Local exact history only. No remote write. Required actual accepted gates and authorized transport remain external. #152 authored intermediate remains intentionally unregenerated as original."
+}
