@@ -70,6 +70,7 @@ static void codec(void){
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/time.h>
+#include <arpa/inet.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <pthread.h>
@@ -92,9 +93,13 @@ static void pair(int sockets[2]){CHECK(socketpair(AF_UNIX,SOCK_STREAM,0,sockets)
  * Connect to an already listening local socket and bounded accept readiness. */
 static void tcp_pair(int sockets[2]){
     int listener=socket(AF_INET,SOCK_STREAM,0);CHECK(listener>=0);
-    struct sockaddr_in address={.sin_family=AF_INET,.sin_addr={.s_addr=htonl(INADDR_LOOPBACK)}};
+    struct sockaddr_in address={.sin_family=AF_INET};
+    CHECK(inet_pton(AF_INET,"127.0.0.1",&address.sin_addr)==1);
     CHECK(bind(listener,(struct sockaddr *)&address,sizeof address)==0&&listen(listener,1)==0);
-    socklen_t n=sizeof address;CHECK(getsockname(listener,(struct sockaddr *)&address,&n)==0&&address.sin_port!=0&&ntohl(address.sin_addr.s_addr)==INADDR_LOOPBACK);
+    const unsigned char loopback[]={127,0,0,1}; /* Independent network-byte oracle. */
+    address=(struct sockaddr_in){0};socklen_t n=sizeof address;
+    CHECK(getsockname(listener,(struct sockaddr *)&address,&n)==0&&n>=sizeof address&&address.sin_family==AF_INET&&address.sin_port!=0);
+    CHECK(sizeof address.sin_addr.s_addr==sizeof loopback&&!memcmp(&address.sin_addr.s_addr,loopback,sizeof loopback));
     int client=socket(AF_INET,SOCK_STREAM,0);CHECK(client>=0);timeout_fd(client);
     int flags=fcntl(client,F_GETFL);CHECK(flags>=0&&fcntl(client,F_SETFL,flags|O_NONBLOCK)==0);
     if(connect(client,(struct sockaddr *)&address,sizeof address)<0){

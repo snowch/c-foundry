@@ -69,6 +69,7 @@ bool db_response_decode(const DbServicePayload *p,DbServiceResponse *out){
 }
 
 #ifdef DB_SERVICE_POSIX
+#include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <netinet/in.h>
@@ -131,7 +132,7 @@ static bool local_endpoint(int fd,bool peer){
     if(address.ss_family==AF_UNIX)return true;
     if(address.ss_family==AF_INET&&length>=sizeof(struct sockaddr_in)){
         struct sockaddr_in ipv4;memcpy(&ipv4,&address,sizeof ipv4);
-        return ntohl(ipv4.sin_addr.s_addr)==INADDR_LOOPBACK;
+        return ntohl(ipv4.sin_addr.s_addr)==UINT32_C(0x7f000001); /* Exactly 127.0.0.1. */
     }
     return false;
 }

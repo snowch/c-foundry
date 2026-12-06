@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Two real local clients observe committed state, not an unbounded daemon.
 
-Revisit [a loopback listener and connected sockets](https://snowch.github.io/c-foundry/#/chapter/os-loopback/1): bind IPv4 127.0.0.1 to port zero, discover the actual assigned port, connect nonblocking to that endpoint, wait for accept readiness and close the listener. Also open an AF_UNIX pair. The actual service accepts at most two connected descriptors. Both request copied SELECT after a completed INSERT. There is no arbitrary host, fixed public port or external endpoint. Complete the learner module at [checkpoint 16](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-sixteen). This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source.
+Revisit [a loopback listener and connected sockets](https://snowch.github.io/c-foundry/#/chapter/os-loopback/1): bind IPv4 127.0.0.1 to port zero using checked POSIX inet_pton, discover the actual assigned port, connect nonblocking to that endpoint, wait for accept readiness and close the listener. Also open an AF_UNIX pair. The actual service accepts at most two connected descriptors. Both request copied SELECT after a completed INSERT. There is no arbitrary host, fixed public port or external endpoint. Complete the learner module at [checkpoint 16](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-sixteen). This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source.
 
 ### main.c
 
@@ -39,13 +39,15 @@ static int socket_timeouts(int fd){
     struct timeval timeout={.tv_sec=4};return setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof timeout)==0&&setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof timeout)==0;
 }
 
+#include <arpa/inet.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <fcntl.h>
 #include <errno.h>
 static int tcp_pair(int fd[2]){
     int listener=socket(AF_INET,SOCK_STREAM,0);if(listener<0)return 0;
-    struct sockaddr_in local={.sin_family=AF_INET,.sin_addr={.s_addr=htonl(INADDR_LOOPBACK)}};
+    struct sockaddr_in local={.sin_family=AF_INET};
+    if(inet_pton(AF_INET,"127.0.0.1",&local.sin_addr)!=1)return 0;
     socklen_t n=sizeof local;if(bind(listener,(struct sockaddr *)&local,n)||listen(listener,1)||getsockname(listener,(struct sockaddr *)&local,&n)||!local.sin_port)return 0;
     fd[0]=socket(AF_INET,SOCK_STREAM,0);if(fd[0]<0||!socket_timeouts(fd[0]))return 0;
     int flags=fcntl(fd[0],F_GETFL);if(flags<0||fcntl(fd[0],F_SETFL,flags|O_NONBLOCK))return 0;

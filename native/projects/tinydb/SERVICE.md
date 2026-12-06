@@ -46,9 +46,11 @@ change generation/log.
 
 The caller establishes only connected AF_UNIX local streams or IPv4
 127.0.0.1 loopback streams (both endpoints checked); for the actual TCP
-comparison use a local isolated listener on port zero, inspect the assigned
-port, connect to that known endpoint, accept after bounded readiness, and
-close the listener. This library does not connect to arbitrary endpoints.
+comparison bind a local isolated listener to port zero with checked POSIX
+`inet_pton(AF_INET, "127.0.0.1", ...)`, inspect its assigned port and actual
+loopback address, connect to that known endpoint, accept after bounded
+readiness, and close the listener. This library does not connect to arbitrary
+endpoints.
 No exposed interface, network scanning, public service or protocol-wide
 security claim. The caller starts one journal owner before handing the
 service one or two distinct owned connected stream descriptors (no aliases

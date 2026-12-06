@@ -1319,7 +1319,7 @@
       "chapter": "local-db-service",
       "route": "#/chapter/local-db-service/3",
       "source": "dist/part9.js",
-      "field": "topics.3.code.output.line58",
+      "field": "topics.3.code.output.line60",
       "original": [],
       "replacement": [
         "clients=2 replies=%zu,%zu same=%d score=%u\\n"
@@ -1342,7 +1342,7 @@
       "field": "topics.3.explanation",
       "original": [],
       "replacement": [
-        "Revisit a loopback listener and connected sockets: bind IPv4 127.0.0.1 to port zero, discover the actual assigned port, connect nonblocking to that endpoint, wait for accept readiness and close the listener.",
+        "Revisit a loopback listener and connected sockets: bind IPv4 127.0.0.1 to port zero using checked POSIX inet_pton, discover the actual assigned port, connect nonblocking to that endpoint, wait for accept readiness and close the listener.",
         "Also open an AF_UNIX pair.",
         "The actual service accepts at most two connected descriptors.",
         "Both request copied SELECT after a completed INSERT.",
@@ -1355,7 +1355,7 @@
       "chapter": "local-db-service",
       "route": "#/chapter/local-db-service/3",
       "source": "dist/part9.js",
-      "field": "topics.3.files.main.c.output.line58",
+      "field": "topics.3.files.main.c.output.line60",
       "original": [],
       "replacement": [
         "clients=2 replies=%zu,%zu same=%d score=%u\\n"

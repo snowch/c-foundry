@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1728723,
-  "sha256": "434bd06c5c196fd4224305350deafae4c4a87775dbb863bf4f03c02ea0838727",
+  "bytes": 1728866,
+  "sha256": "744037fd0a8f851695fa57d9ad3f55270a116c8c3807acc9c3160d6c797f13a9",
   "files": [
     {
       "path": "LICENSE",
@@ -1106,8 +1106,8 @@
     },
     {
       "path": "native/chapters/local-db-service/README.md",
-      "bytes": 33864,
-      "sha256": "45d11bf76b6356911fdbec86a4cdcc899ba39dad0ed1cb166cacb20c13a3b3fa"
+      "bytes": 33941,
+      "sha256": "9d2348bbbe97cc3b5de9262c4a0f59c1555e563653207b678234b833e135ae3f"
     },
     {
       "path": "native/chapters/maintenance/README.md",
@@ -3191,13 +3191,13 @@
     },
     {
       "path": "native/examples/local-db-service-3/README.md",
-      "bytes": 9489,
-      "sha256": "733fb5cf3b4f99d4dcd7b5654922b7659a7eef282e02b2873fa34077aefa747b"
+      "bytes": 9566,
+      "sha256": "b6d6ccced93d1493656091219a63e2eaaffff53fea74cb57478934f6710e096d"
     },
     {
       "path": "native/examples/local-db-service-3/main.c",
-      "bytes": 3722,
-      "sha256": "384f31d35495d1b72814b568a9f36fa1178f229e56b85ea9c59831eccd14eb73"
+      "bytes": 3769,
+      "sha256": "e1bae3e20266bced851bd5c2db923981b0170770ecc51730ff607c3934af2253"
     },
     {
       "path": "native/examples/local-db-service-3/reference_analytics.c",
@@ -6441,8 +6441,8 @@
     },
     {
       "path": "native/projects/tinydb/.reference/service.c",
-      "bytes": 11340,
-      "sha256": "01298dff0fac41c8d3facb82969f803bcf0769aa720332b0f100697dcffc1bdc"
+      "bytes": 11393,
+      "sha256": "4229c7daf0291d44028e3692e243a40f9ca670d73e685415fbd687a56e5d154b"
     },
     {
       "path": "native/projects/tinydb/.reference/table.c",
@@ -6526,8 +6526,8 @@
     },
     {
       "path": "native/projects/tinydb/SERVICE.md",
-      "bytes": 6407,
-      "sha256": "7b172165ab0ab52ff808003662c1d22d592a88692c790bb6a094e8425e4698b2"
+      "bytes": 6494,
+      "sha256": "4b664e728c11d2a3b9b5a6cbb8ede897bb48a2233865914f1ef501f0522bb1c1"
     },
     {
       "path": "native/projects/tinydb/TRANSACTION.md",
@@ -6806,8 +6806,8 @@
     },
     {
       "path": "native/projects/tinydb/service-tests.c",
-      "bytes": 16150,
-      "sha256": "29596c0ed5293ad7d580d0ebac75e4256989ec058cbbc14b723a0865c9fe29e6"
+      "bytes": 16437,
+      "sha256": "7afda4cd87ed7430f0e2dadc67000926ade468650f3238feb63a19e4690c34fa"
     },
     {
       "path": "native/projects/tinydb/service.c",

@@ -75554,7 +75554,7 @@
       "field": "line 49",
       "kind": "guide",
       "original": null,
-      "replacement": "comparison use a local isolated listener on port zero, inspect the assigned",
+      "replacement": "comparison bind a local isolated listener to port zero with checked POSIX",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75563,7 +75563,7 @@
       "field": "line 50",
       "kind": "guide",
       "original": null,
-      "replacement": "port, connect to that known endpoint, accept after bounded readiness, and",
+      "replacement": "`inet_pton(AF_INET, \"127.0.0.1\", ...)`, inspect its assigned port and actual",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75572,7 +75572,7 @@
       "field": "line 51",
       "kind": "guide",
       "original": null,
-      "replacement": "close the listener. This library does not connect to arbitrary endpoints.",
+      "replacement": "loopback address, connect to that known endpoint, accept after bounded",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75581,7 +75581,7 @@
       "field": "line 52",
       "kind": "guide",
       "original": null,
-      "replacement": "No exposed interface, network scanning, public service or protocol-wide",
+      "replacement": "readiness, and close the listener. This library does not connect to arbitrary",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75590,7 +75590,7 @@
       "field": "line 53",
       "kind": "guide",
       "original": null,
-      "replacement": "security claim. The caller starts one journal owner before handing the",
+      "replacement": "endpoints.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75599,7 +75599,7 @@
       "field": "line 54",
       "kind": "guide",
       "original": null,
-      "replacement": "service one or two distinct owned connected stream descriptors (no aliases",
+      "replacement": "No exposed interface, network scanning, public service or protocol-wide",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75608,7 +75608,7 @@
       "field": "line 55",
       "kind": "guide",
       "original": null,
-      "replacement": "or simultaneous use of those descriptors by other threads). Validation",
+      "replacement": "security claim. The caller starts one journal owner before handing the",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75617,7 +75617,7 @@
       "field": "line 56",
       "kind": "guide",
       "original": null,
-      "replacement": "failure transfers none; accepted descriptors are consumed and closed even",
+      "replacement": "service one or two distinct owned connected stream descriptors (no aliases",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75626,7 +75626,7 @@
       "field": "line 57",
       "kind": "guide",
       "original": null,
-      "replacement": "if thread creation fails. Each worker reads at most four complete requests,",
+      "replacement": "or simultaneous use of those descriptors by other threads). Validation",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75635,7 +75635,7 @@
       "field": "line 58",
       "kind": "guide",
       "original": null,
-      "replacement": "with a monotonic absolute socket-I/O deadline, nonblocking readiness and",
+      "replacement": "failure transfers none; accepted descriptors are consumed and closed even",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75644,7 +75644,7 @@
       "field": "line 59",
       "kind": "guide",
       "original": null,
-      "replacement": "offset advancement, clean EOF/partial frame status. The bounded worker/job",
+      "replacement": "if thread creation fails. Each worker reads at most four complete requests,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75653,7 +75653,7 @@
       "field": "line 60",
       "kind": "guide",
       "original": null,
-      "replacement": "count and actual four reserved queue slots are separate limits. Each worker",
+      "replacement": "with a monotonic absolute socket-I/O deadline, nonblocking readiness and",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75662,7 +75662,7 @@
       "field": "line 61",
       "kind": "guide",
       "original": null,
-      "replacement": "waits for its own copied journal reply; this logical owner wait is not an",
+      "replacement": "offset advancement, clean EOF/partial frame status. The bounded worker/job",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75671,7 +75671,7 @@
       "field": "line 62",
       "kind": "guide",
       "original": null,
-      "replacement": "OS scheduling or wall-clock guarantee. No forced cancellation. Unexpected owner-lock/collection failure after admission may leave a ticket or outcome unresolved: WIRE_ERROR is not rollback proof. The owner controller must resolve the uncertain lifecycle rather than destroy a possibly live owner. The ordinary valid lifecycle is tested separately. Workers",
+      "replacement": "count and actual four reserved queue slots are separate limits. Each worker",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75680,7 +75680,16 @@
       "field": "line 63",
       "kind": "guide",
       "original": null,
-      "replacement": "block SIGPIPE in their own thread only; no global signal disposition change.",
+      "replacement": "waits for its own copied journal reply; this logical owner wait is not an",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 64",
+      "kind": "guide",
+      "original": null,
+      "replacement": "OS scheduling or wall-clock guarantee. No forced cancellation. Unexpected owner-lock/collection failure after admission may leave a ticket or outcome unresolved: WIRE_ERROR is not rollback proof. The owner controller must resolve the uncertain lifecycle rather than destroy a possibly live owner. The ordinary valid lifecycle is tested separately. Workers",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75689,16 +75698,7 @@
       "field": "line 65",
       "kind": "guide",
       "original": null,
-      "replacement": "After the finite client workers have joined, close admission to the actual",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 66",
-      "kind": "guide",
-      "original": null,
-      "replacement": "owner, allow its worker to drain, collect any outstanding admitted replies,",
+      "replacement": "block SIGPIPE in their own thread only; no global signal disposition change.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75707,7 +75707,7 @@
       "field": "line 67",
       "kind": "guide",
       "original": null,
-      "replacement": "join and only then destroy. This is cooperative finite local shutdown, not",
+      "replacement": "After the finite client workers have joined, close admission to the actual",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75716,7 +75716,7 @@
       "field": "line 68",
       "kind": "guide",
       "original": null,
-      "replacement": "an indefinitely accepting daemon. The small worked standalone programs exit immediately on exceptional setup or I/O failure, so process exit reclaims their descriptors; this is not explicit cleanup on every error path. The library itself explicitly closes accepted descriptors. The caller owns the owner lifetime; the",
+      "replacement": "owner, allow its worker to drain, collect any outstanding admitted replies,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75725,7 +75725,7 @@
       "field": "line 69",
       "kind": "guide",
       "original": null,
-      "replacement": "service consumes only accepted connected descriptors. The independent",
+      "replacement": "join and only then destroy. This is cooperative finite local shutdown, not",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75734,7 +75734,7 @@
       "field": "line 70",
       "kind": "guide",
       "original": null,
-      "replacement": "socketpair and loopback caller checks real partial byte transfers, full",
+      "replacement": "an indefinitely accepting daemon. The small worked standalone programs exit immediately on exceptional setup or I/O failure, so process exit reclaims their descriptors; this is not explicit cleanup on every error path. The library itself explicitly closes accepted descriptors. The caller owns the owner lifetime; the",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75743,7 +75743,7 @@
       "field": "line 71",
       "kind": "guide",
       "original": null,
-      "replacement": "literal responses, capacity, actual journal copy/replay and checked",
+      "replacement": "service consumes only accepted connected descriptors. The independent",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75752,7 +75752,7 @@
       "field": "line 72",
       "kind": "guide",
       "original": null,
-      "replacement": "checkpoint. A valid INSERT with partial/failed output transfer still",
+      "replacement": "socketpair and loopback caller checks real partial byte transfers, full",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75761,7 +75761,7 @@
       "field": "line 73",
       "kind": "guide",
       "original": null,
-      "replacement": "commits; client receives no complete acknowledgement and outcome is",
+      "replacement": "literal responses, capacity, actual journal copy/replay and checked",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75770,7 +75770,7 @@
       "field": "line 74",
       "kind": "guide",
       "original": null,
-      "replacement": "unknown. Never automatically retry/roll back or claim exactly-once",
+      "replacement": "checkpoint. A valid INSERT with partial/failed output transfer still",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75779,7 +75779,16 @@
       "field": "line 75",
       "kind": "guide",
       "original": null,
-      "replacement": "network delivery. Explicitly observe a later SELECT instead.",
+      "replacement": "commits; client receives no complete acknowledgement and outcome is",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 76",
+      "kind": "guide",
+      "original": null,
+      "replacement": "unknown. Never automatically retry/roll back or claim exactly-once",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75788,7 +75797,7 @@
       "field": "line 77",
       "kind": "guide",
       "original": null,
-      "replacement": "## Build and recover",
+      "replacement": "network delivery. Explicitly observe a later SELECT instead.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75797,16 +75806,7 @@
       "field": "line 79",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 80",
-      "kind": "guide",
-      "original": null,
-      "replacement": "make project PROJECT=tinydb-service",
+      "replacement": "## Build and recover",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75815,7 +75815,7 @@
       "field": "line 81",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-service REFERENCE=1",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75824,7 +75824,7 @@
       "field": "line 82",
       "kind": "guide",
       "original": null,
-      "replacement": "python3 tools/check_tinydb_f5.py --compiler gcc",
+      "replacement": "make project PROJECT=tinydb-service",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75833,7 +75833,16 @@
       "field": "line 83",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "make project PROJECT=tinydb-service REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 84",
+      "kind": "guide",
+      "original": null,
+      "replacement": "python3 tools/check_tinydb_f5.py --compiler gcc",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75842,16 +75851,7 @@
       "field": "line 85",
       "kind": "guide",
       "original": null,
-      "replacement": "Ordinary first command intentionally fails while your source is unfinished.",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 86",
-      "kind": "guide",
-      "original": null,
-      "replacement": "Read `service.h` and the independent `service-tests.c`; retain every prior",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75860,7 +75860,7 @@
       "field": "line 87",
       "kind": "guide",
       "original": null,
-      "replacement": "implementation. Separate REFERENCE=1 never overwrites your work. The",
+      "replacement": "Ordinary first command intentionally fails while your source is unfinished.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75869,7 +75869,16 @@
       "field": "line 88",
       "kind": "guide",
       "original": null,
-      "replacement": "portable codec can be compiled without POSIX support from your source:",
+      "replacement": "Read `service.h` and the independent `service-tests.c`; retain every prior",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 89",
+      "kind": "guide",
+      "original": null,
+      "replacement": "implementation. Separate REFERENCE=1 never overwrites your work. The",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75878,16 +75887,7 @@
       "field": "line 90",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 91",
-      "kind": "guide",
-      "original": null,
-      "replacement": "cc -std=c17 -Wall -Wextra -Wpedantic -Werror -I native/projects/tinydb \\",
+      "replacement": "portable codec can be compiled without POSIX support from your source:",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75896,7 +75896,7 @@
       "field": "line 92",
       "kind": "guide",
       "original": null,
-      "replacement": "native/projects/tinydb/service.c native/projects/tinydb/service-tests.c -o codec",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75905,7 +75905,7 @@
       "field": "line 93",
       "kind": "guide",
       "original": null,
-      "replacement": "./codec",
+      "replacement": "cc -std=c17 -Wall -Wextra -Wpedantic -Werror -I native/projects/tinydb \\",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75914,7 +75914,16 @@
       "field": "line 94",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "native/projects/tinydb/service.c native/projects/tinydb/service-tests.c -o codec",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 95",
+      "kind": "guide",
+      "original": null,
+      "replacement": "./codec",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75923,16 +75932,7 @@
       "field": "line 96",
       "kind": "guide",
       "original": null,
-      "replacement": "Edit the INSERT score10→11, predict changed SELECT bytes (score byte 0b)",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 97",
-      "kind": "guide",
-      "original": null,
-      "replacement": "and update an independent new fixture; the original tests stay unchanged.",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75941,7 +75941,7 @@
       "field": "line 98",
       "kind": "guide",
       "original": null,
-      "replacement": "A native wrong-result checker deliberately rejects changed response fields,",
+      "replacement": "Edit the INSERT score10→11, predict changed SELECT bytes (score byte 0b)",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75950,7 +75950,16 @@
       "field": "line 99",
       "kind": "guide",
       "original": null,
-      "replacement": "status mapping, incomplete EOF and incorrect response accounting.",
+      "replacement": "and update an independent new fixture; the original tests stay unchanged.",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 100",
+      "kind": "guide",
+      "original": null,
+      "replacement": "A native wrong-result checker deliberately rejects changed response fields,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75959,16 +75968,7 @@
       "field": "line 101",
       "kind": "guide",
       "original": null,
-      "replacement": "Use actual checked F4 checkpoint from the closed/drained/joined owner and",
-      "disposition": "add",
-      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
-    },
-    {
-      "source": "native/projects/tinydb/SERVICE.md",
-      "field": "line 102",
-      "kind": "guide",
-      "original": null,
-      "replacement": "restart from the verified TDB3 base; generation is supplied owner metadata,",
+      "replacement": "status mapping, incomplete EOF and incorrect response accounting.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75977,7 +75977,7 @@
       "field": "line 103",
       "kind": "guide",
       "original": null,
-      "replacement": "not encoded in the file. No physical durability, TLS/authentication,",
+      "replacement": "Use actual checked F4 checkpoint from the closed/drained/joined owner and",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75986,7 +75986,7 @@
       "field": "line 104",
       "kind": "guide",
       "original": null,
-      "replacement": "production safety, performance or remote-commit guarantee. Export",
+      "replacement": "restart from the verified TDB3 base; generation is supplied owner metadata,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -75995,13 +75995,31 @@
       "field": "line 105",
       "kind": "guide",
       "original": null,
-      "replacement": "`service.c` and the full sixteen-module archive; import in a separate",
+      "replacement": "not encoded in the file. No physical durability, TLS/authentication,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
     {
       "source": "native/projects/tinydb/SERVICE.md",
       "field": "line 106",
+      "kind": "guide",
+      "original": null,
+      "replacement": "production safety, performance or remote-commit guarantee. Export",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 107",
+      "kind": "guide",
+      "original": null,
+      "replacement": "`service.c` and the full sixteen-module archive; import in a separate",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/SERVICE.md",
+      "field": "line 108",
       "kind": "guide",
       "original": null,
       "replacement": "fresh guest and rerun every ordinary checkpoint using your own sources.",
@@ -77318,7 +77336,7 @@
       "field": "line 73",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <netinet/in.h>",
+      "replacement": "#include <arpa/inet.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77327,7 +77345,7 @@
       "field": "line 74",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <poll.h>",
+      "replacement": "#include <netinet/in.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77336,7 +77354,7 @@
       "field": "line 75",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <pthread.h>",
+      "replacement": "#include <poll.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77345,7 +77363,7 @@
       "field": "line 76",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <errno.h>",
+      "replacement": "#include <pthread.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77354,7 +77372,7 @@
       "field": "line 77",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <fcntl.h>",
+      "replacement": "#include <errno.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77363,7 +77381,7 @@
       "field": "line 78",
       "kind": "C source",
       "original": null,
-      "replacement": "static void timeout_fd(int fd){",
+      "replacement": "#include <fcntl.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77372,7 +77390,7 @@
       "field": "line 79",
       "kind": "C source",
       "original": null,
-      "replacement": "struct timeval t={.tv_sec=4};CHECK(setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&t,sizeof t)==0&&setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&t,sizeof t)==0);",
+      "replacement": "static void timeout_fd(int fd){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77381,7 +77399,7 @@
       "field": "line 80",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "struct timeval t={.tv_sec=4};CHECK(setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&t,sizeof t)==0&&setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&t,sizeof t)==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77390,7 +77408,7 @@
       "field": "line 81",
       "kind": "C source",
       "original": null,
-      "replacement": "static void send_all(int fd,const unsigned char *p,size_t n){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77399,7 +77417,7 @@
       "field": "line 82",
       "kind": "C source",
       "original": null,
-      "replacement": "while(n){ssize_t k=send(fd,p,n,0);CHECK(k>0);p+=k;n-=(size_t)k;}",
+      "replacement": "static void send_all(int fd,const unsigned char *p,size_t n){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77408,7 +77426,7 @@
       "field": "line 83",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "while(n){ssize_t k=send(fd,p,n,0);CHECK(k>0);p+=k;n-=(size_t)k;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77417,7 +77435,7 @@
       "field": "line 84",
       "kind": "C source",
       "original": null,
-      "replacement": "static void read_exact(int fd,const unsigned char *expected,size_t n){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77426,7 +77444,7 @@
       "field": "line 85",
       "kind": "C source",
       "original": null,
-      "replacement": "unsigned char got[256]={0};CHECK(n<=sizeof got);size_t done=0;",
+      "replacement": "static void read_exact(int fd,const unsigned char *expected,size_t n){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77435,7 +77453,7 @@
       "field": "line 86",
       "kind": "C source",
       "original": null,
-      "replacement": "while(done<n){ssize_t k=recv(fd,got+done,n-done,0);CHECK(k>0);done+=(size_t)k;}",
+      "replacement": "unsigned char got[256]={0};CHECK(n<=sizeof got);size_t done=0;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77444,7 +77462,7 @@
       "field": "line 87",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(!memcmp(got,expected,n));",
+      "replacement": "while(done<n){ssize_t k=recv(fd,got+done,n-done,0);CHECK(k>0);done+=(size_t)k;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77453,7 +77471,7 @@
       "field": "line 88",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "CHECK(!memcmp(got,expected,n));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77462,7 +77480,7 @@
       "field": "line 89",
       "kind": "C source",
       "original": null,
-      "replacement": "static void eof(int fd){unsigned char x;CHECK(recv(fd,&x,1,0)==0);CHECK(close(fd)==0);}",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77471,7 +77489,7 @@
       "field": "line 90",
       "kind": "C source",
       "original": null,
-      "replacement": "static void pair(int sockets[2]){CHECK(socketpair(AF_UNIX,SOCK_STREAM,0,sockets)==0);timeout_fd(sockets[0]);timeout_fd(sockets[1]);}",
+      "replacement": "static void eof(int fd){unsigned char x;CHECK(recv(fd,&x,1,0)==0);CHECK(close(fd)==0);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77480,7 +77498,7 @@
       "field": "line 91",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Real loopback-only TCP communication, no fixed port/external endpoint.",
+      "replacement": "static void pair(int sockets[2]){CHECK(socketpair(AF_UNIX,SOCK_STREAM,0,sockets)==0);timeout_fd(sockets[0]);timeout_fd(sockets[1]);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77489,7 +77507,7 @@
       "field": "line 92",
       "kind": "C source",
       "original": null,
-      "replacement": "* Connect to an already listening local socket and bounded accept readiness. */",
+      "replacement": "/* Real loopback-only TCP communication, no fixed port/external endpoint.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77498,7 +77516,7 @@
       "field": "line 93",
       "kind": "C source",
       "original": null,
-      "replacement": "static void tcp_pair(int sockets[2]){",
+      "replacement": "* Connect to an already listening local socket and bounded accept readiness. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77507,7 +77525,7 @@
       "field": "line 94",
       "kind": "C source",
       "original": null,
-      "replacement": "int listener=socket(AF_INET,SOCK_STREAM,0);CHECK(listener>=0);",
+      "replacement": "static void tcp_pair(int sockets[2]){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77516,7 +77534,7 @@
       "field": "line 95",
       "kind": "C source",
       "original": null,
-      "replacement": "struct sockaddr_in address={.sin_family=AF_INET,.sin_addr={.s_addr=htonl(INADDR_LOOPBACK)}};",
+      "replacement": "int listener=socket(AF_INET,SOCK_STREAM,0);CHECK(listener>=0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77525,7 +77543,7 @@
       "field": "line 96",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(bind(listener,(struct sockaddr *)&address,sizeof address)==0&&listen(listener,1)==0);",
+      "replacement": "struct sockaddr_in address={.sin_family=AF_INET};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77534,7 +77552,7 @@
       "field": "line 97",
       "kind": "C source",
       "original": null,
-      "replacement": "socklen_t n=sizeof address;CHECK(getsockname(listener,(struct sockaddr *)&address,&n)==0&&address.sin_port!=0&&ntohl(address.sin_addr.s_addr)==INADDR_LOOPBACK);",
+      "replacement": "CHECK(inet_pton(AF_INET,\"127.0.0.1\",&address.sin_addr)==1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77543,7 +77561,7 @@
       "field": "line 98",
       "kind": "C source",
       "original": null,
-      "replacement": "int client=socket(AF_INET,SOCK_STREAM,0);CHECK(client>=0);timeout_fd(client);",
+      "replacement": "CHECK(bind(listener,(struct sockaddr *)&address,sizeof address)==0&&listen(listener,1)==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77552,7 +77570,7 @@
       "field": "line 99",
       "kind": "C source",
       "original": null,
-      "replacement": "int flags=fcntl(client,F_GETFL);CHECK(flags>=0&&fcntl(client,F_SETFL,flags|O_NONBLOCK)==0);",
+      "replacement": "const unsigned char loopback[]={127,0,0,1}; /* Independent network-byte oracle. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77561,7 +77579,7 @@
       "field": "line 100",
       "kind": "C source",
       "original": null,
-      "replacement": "if(connect(client,(struct sockaddr *)&address,sizeof address)<0){",
+      "replacement": "address=(struct sockaddr_in){0};socklen_t n=sizeof address;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77570,7 +77588,7 @@
       "field": "line 101",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(errno==EINPROGRESS);struct pollfd connected={.fd=client,.events=POLLOUT};CHECK(poll(&connected,1,3000)==1);",
+      "replacement": "CHECK(getsockname(listener,(struct sockaddr *)&address,&n)==0&&n>=sizeof address&&address.sin_family==AF_INET&&address.sin_port!=0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77579,7 +77597,7 @@
       "field": "line 102",
       "kind": "C source",
       "original": null,
-      "replacement": "int error=0;socklen_t size=sizeof error;CHECK(getsockopt(client,SOL_SOCKET,SO_ERROR,&error,&size)==0&&error==0);",
+      "replacement": "CHECK(sizeof address.sin_addr.s_addr==sizeof loopback&&!memcmp(&address.sin_addr.s_addr,loopback,sizeof loopback));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77588,7 +77606,7 @@
       "field": "line 103",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "int client=socket(AF_INET,SOCK_STREAM,0);CHECK(client>=0);timeout_fd(client);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77597,7 +77615,7 @@
       "field": "line 104",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(fcntl(client,F_SETFL,flags)==0);",
+      "replacement": "int flags=fcntl(client,F_GETFL);CHECK(flags>=0&&fcntl(client,F_SETFL,flags|O_NONBLOCK)==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77606,7 +77624,7 @@
       "field": "line 105",
       "kind": "C source",
       "original": null,
-      "replacement": "struct pollfd p={.fd=listener,.events=POLLIN};CHECK(poll(&p,1,3000)==1&&(p.revents&POLLIN));",
+      "replacement": "if(connect(client,(struct sockaddr *)&address,sizeof address)<0){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77615,7 +77633,7 @@
       "field": "line 106",
       "kind": "C source",
       "original": null,
-      "replacement": "int server=accept(listener,NULL,NULL);CHECK(server>=0&&close(listener)==0);timeout_fd(server);sockets[0]=client;sockets[1]=server;",
+      "replacement": "CHECK(errno==EINPROGRESS);struct pollfd connected={.fd=client,.events=POLLOUT};CHECK(poll(&connected,1,3000)==1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77624,7 +77642,7 @@
       "field": "line 107",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "int error=0;socklen_t size=sizeof error;CHECK(getsockopt(client,SOL_SOCKET,SO_ERROR,&error,&size)==0&&error==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77633,7 +77651,7 @@
       "field": "line 108",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbCoordinator *new_owner(const char *path,size_t log_limit,size_t rows){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77642,7 +77660,7 @@
       "field": "line 109",
       "kind": "C source",
       "original": null,
-      "replacement": "DbOwnedSnapshot initial={0};db_app_init(&initial.app);",
+      "replacement": "CHECK(fcntl(client,F_SETFL,flags)==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77651,7 +77669,7 @@
       "field": "line 110",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t k=0;k<rows;++k)CHECK(db_insert(&initial.app.table,(int)(100+k),\"row\",70)==DB_OK);",
+      "replacement": "struct pollfd p={.fd=listener,.events=POLLIN};CHECK(poll(&p,1,3000)==1&&(p.revents&POLLIN));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77660,7 +77678,7 @@
       "field": "line 111",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_save(&initial.app.table,path)==FILE_OK);",
+      "replacement": "int server=accept(listener,NULL,NULL);CHECK(server>=0&&close(listener)==0);timeout_fd(server);sockets[0]=client;sockets[1]=server;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77669,7 +77687,7 @@
       "field": "line 112",
       "kind": "C source",
       "original": null,
-      "replacement": "DbCoordinator *owner=NULL;DbJournalOwnerStatus s=db_coordinator_create_journal(&initial,path,log_limit,UINTMAX_MAX,UINTMAX_MAX,&owner);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77678,7 +77696,7 @@
       "field": "line 113",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(s.coordination.code==COORD_OK&&s.journal.code==JOURNAL_OK&&owner);",
+      "replacement": "static DbCoordinator *new_owner(const char *path,size_t log_limit,size_t rows){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77687,7 +77705,7 @@
       "field": "line 114",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_coordinator_start(owner).code==COORD_OK);return owner;",
+      "replacement": "DbOwnedSnapshot initial={0};db_app_init(&initial.app);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77696,7 +77714,7 @@
       "field": "line 115",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "for(size_t k=0;k<rows;++k)CHECK(db_insert(&initial.app.table,(int)(100+k),\"row\",70)==DB_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77705,7 +77723,7 @@
       "field": "line 116",
       "kind": "C source",
       "original": null,
-      "replacement": "static void stopped(DbCoordinator *owner){CHECK(db_coordinator_close(owner).code==COORD_OK&&db_coordinator_join(owner).code==COORD_OK);}",
+      "replacement": "CHECK(db_save(&initial.app.table,path)==FILE_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77714,7 +77732,7 @@
       "field": "line 117",
       "kind": "C source",
       "original": null,
-      "replacement": "static void destroy(DbCoordinator **owner){CHECK(db_coordinator_destroy(owner).code==COORD_OK&&!*owner);}",
+      "replacement": "DbCoordinator *owner=NULL;DbJournalOwnerStatus s=db_coordinator_create_journal(&initial,path,log_limit,UINTMAX_MAX,UINTMAX_MAX,&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77723,7 +77741,7 @@
       "field": "line 118",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbServiceResponse dispatch(DbCoordinator *owner,const unsigned char *frame,size_t n){",
+      "replacement": "CHECK(s.coordination.code==COORD_OK&&s.journal.code==JOURNAL_OK&&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77732,7 +77750,7 @@
       "field": "line 119",
       "kind": "C source",
       "original": null,
-      "replacement": "DbServicePayload p={.length=n-2};CHECK(n>=3&&n<=130);memcpy(p.bytes,frame+2,n-2);",
+      "replacement": "CHECK(db_coordinator_start(owner).code==COORD_OK);return owner;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77741,7 +77759,7 @@
       "field": "line 120",
       "kind": "C source",
       "original": null,
-      "replacement": "DbServiceResponse r={0};CHECK(db_service_dispatch(owner,&p,&r));return r;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77750,7 +77768,7 @@
       "field": "line 121",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "static void stopped(DbCoordinator *owner){CHECK(db_coordinator_close(owner).code==COORD_OK&&db_coordinator_join(owner).code==COORD_OK);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77759,7 +77777,7 @@
       "field": "line 122",
       "kind": "C source",
       "original": null,
-      "replacement": "typedef struct {DbCoordinator *owner;int fds[2];size_t count;unsigned timeout;DbServiceReport reports[2];bool ok;} Request;",
+      "replacement": "static void destroy(DbCoordinator **owner){CHECK(db_coordinator_destroy(owner).code==COORD_OK&&!*owner);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77768,7 +77786,7 @@
       "field": "line 123",
       "kind": "C source",
       "original": null,
-      "replacement": "static void *serve_clients(void *opaque){Request *r=opaque;r->ok=db_service_serve_clients(r->owner,r->fds,r->count,r->timeout,r->reports);return NULL;}",
+      "replacement": "static DbServiceResponse dispatch(DbCoordinator *owner,const unsigned char *frame,size_t n){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77777,7 +77795,7 @@
       "field": "line 124",
       "kind": "C source",
       "original": null,
-      "replacement": "static void started(Request *r,pthread_t *thread){CHECK(pthread_create(thread,NULL,serve_clients,r)==0);}",
+      "replacement": "DbServicePayload p={.length=n-2};CHECK(n>=3&&n<=130);memcpy(p.bytes,frame+2,n-2);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77786,7 +77804,7 @@
       "field": "line 125",
       "kind": "C source",
       "original": null,
-      "replacement": "static void joined(Request *r,pthread_t thread){CHECK(pthread_join(thread,NULL)==0&&r->ok);}",
+      "replacement": "DbServiceResponse r={0};CHECK(db_service_dispatch(owner,&p,&r));return r;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77795,7 +77813,7 @@
       "field": "line 126",
       "kind": "C source",
       "original": null,
-      "replacement": "static void verify_replay(DbCoordinator *owner,uintmax_t generation,size_t count){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77804,7 +77822,7 @@
       "field": "line 127",
       "kind": "C source",
       "original": null,
-      "replacement": "DbOwnedSnapshot snapshot={0};DbRetiredJournal journal={0};CHECK(db_coordinator_snapshot(owner,&snapshot).code==COORD_OK&&snapshot.generation==generation&&snapshot.app.table.count==count);",
+      "replacement": "typedef struct {DbCoordinator *owner;int fds[2];size_t count;unsigned timeout;DbServiceReport reports[2];bool ok;} Request;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77813,7 +77831,7 @@
       "field": "line 128",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_coordinator_journal_log_copy(owner,&journal).coordination.code==COORD_OK);",
+      "replacement": "static void *serve_clients(void *opaque){Request *r=opaque;r->ok=db_service_serve_clients(r->owner,r->fds,r->count,r->timeout,r->reports);return NULL;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77822,7 +77840,7 @@
       "field": "line 129",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTable replay={0};DbRecoveryResult result={0};CHECK(db_recover(&replay,journal.base_path,journal.log,journal.length,&result)==DB_RECOVERY_OK);",
+      "replacement": "static void started(Request *r,pthread_t *thread){CHECK(pthread_create(thread,NULL,serve_clients,r)==0);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77831,7 +77849,7 @@
       "field": "line 130",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(result.commits==generation-journal.base_generation&&replay.count==snapshot.app.table.count);",
+      "replacement": "static void joined(Request *r,pthread_t thread){CHECK(pthread_join(thread,NULL)==0&&r->ok);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77840,7 +77858,7 @@
       "field": "line 131",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=0;i<replay.count;++i)CHECK(replay.rows[i].id==snapshot.app.table.rows[i].id&&replay.rows[i].score==snapshot.app.table.rows[i].score&&!strcmp(replay.rows[i].name,snapshot.app.table.rows[i].name));",
+      "replacement": "static void verify_replay(DbCoordinator *owner,uintmax_t generation,size_t count){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77849,7 +77867,7 @@
       "field": "line 132",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "DbOwnedSnapshot snapshot={0};DbRetiredJournal journal={0};CHECK(db_coordinator_snapshot(owner,&snapshot).code==COORD_OK&&snapshot.generation==generation&&snapshot.app.table.count==count);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77858,7 +77876,7 @@
       "field": "line 133",
       "kind": "C source",
       "original": null,
-      "replacement": "static void stream(void){",
+      "replacement": "CHECK(db_coordinator_journal_log_copy(owner,&journal).coordination.code==COORD_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77867,7 +77885,7 @@
       "field": "line 134",
       "kind": "C source",
       "original": null,
-      "replacement": "DbCoordinator *owner=new_owner(\"service-base.tdb\",4096,0);int first[2],second[2];pair(first);tcp_pair(second);",
+      "replacement": "DbTable replay={0};DbRecoveryResult result={0};CHECK(db_recover(&replay,journal.base_path,journal.log,journal.length,&result)==DB_RECOVERY_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77876,7 +77894,7 @@
       "field": "line 135",
       "kind": "C source",
       "original": null,
-      "replacement": "DbServiceReport untouched={.end=SERVICE_IO,.requests=99,.responses=98};",
+      "replacement": "CHECK(result.commits==generation-journal.base_generation&&replay.count==snapshot.app.table.count);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77885,7 +77903,7 @@
       "field": "line 136",
       "kind": "C source",
       "original": null,
-      "replacement": "int same[]={first[1],first[1]};CHECK(!db_service_serve_clients(owner,same,2,3000,&untouched)&&untouched.requests==99);",
+      "replacement": "for(size_t i=0;i<replay.count;++i)CHECK(replay.rows[i].id==snapshot.app.table.rows[i].id&&replay.rows[i].score==snapshot.app.table.rows[i].score&&!strcmp(replay.rows[i].name,snapshot.app.table.rows[i].name));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77894,7 +77912,7 @@
       "field": "line 137",
       "kind": "C source",
       "original": null,
-      "replacement": "Request r={.owner=owner,.fds={first[1],second[1]},.count=2,.timeout=5000};pthread_t worker;service_test_io(true,0);started(&r,&worker);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77903,7 +77921,7 @@
       "field": "line 138",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Independent handshake: client 2 observes client 1's acknowledged commit,",
+      "replacement": "static void stream(void){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77912,7 +77930,7 @@
       "field": "line 139",
       "kind": "C source",
       "original": null,
-      "replacement": "* not an assumed OS packet boundary or sleep. */",
+      "replacement": "DbCoordinator *owner=new_owner(\"service-base.tdb\",4096,0);int first[2],second[2];pair(first);tcp_pair(second);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77921,7 +77939,7 @@
       "field": "line 140",
       "kind": "C source",
       "original": null,
-      "replacement": "send_all(first[0],a,1);unsigned char tail[sizeof a+sizeof b-3];memcpy(tail,a+1,sizeof a-2);memcpy(tail+sizeof a-2,b,sizeof b-1);",
+      "replacement": "DbServiceReport untouched={.end=SERVICE_IO,.requests=99,.responses=98};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77930,7 +77948,7 @@
       "field": "line 141",
       "kind": "C source",
       "original": null,
-      "replacement": "send_all(first[0],tail,sizeof tail);read_exact(first[0],insert_select,sizeof insert_select);",
+      "replacement": "int same[]={first[1],first[1]};CHECK(!db_service_serve_clients(owner,same,2,3000,&untouched)&&untouched.requests==99);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77939,7 +77957,7 @@
       "field": "line 142",
       "kind": "C source",
       "original": null,
-      "replacement": "unsigned char all[sizeof c+sizeof d+sizeof b-3+3];size_t off=0;",
+      "replacement": "Request r={.owner=owner,.fds={first[1],second[1]},.count=2,.timeout=5000};pthread_t worker;service_test_io(true,0);started(&r,&worker);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77948,7 +77966,7 @@
       "field": "line 143",
       "kind": "C source",
       "original": null,
-      "replacement": "memcpy(all+off,c,sizeof c-1);off+=sizeof c-1;memcpy(all+off,d,sizeof d-1);off+=sizeof d-1;memcpy(all+off,b,sizeof b-1);off+=sizeof b-1;",
+      "replacement": "/* Independent handshake: client 2 observes client 1's acknowledged commit,",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77957,7 +77975,7 @@
       "field": "line 144",
       "kind": "C source",
       "original": null,
-      "replacement": "all[off++]=0;all[off++]=1;all[off++]='?';CHECK(off==sizeof all);",
+      "replacement": "* not an assumed OS packet boundary or sleep. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77966,7 +77984,7 @@
       "field": "line 145",
       "kind": "C source",
       "original": null,
-      "replacement": "send_all(second[0],all,sizeof all);read_exact(second[0],duplicate_missing_select_invalid,sizeof duplicate_missing_select_invalid);eof(second[0]);",
+      "replacement": "send_all(first[0],a,1);unsigned char tail[sizeof a+sizeof b-3];memcpy(tail,a+1,sizeof a-2);memcpy(tail+sizeof a-2,b,sizeof b-1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77975,7 +77993,7 @@
       "field": "line 146",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char nul_and_partial[]={0,3,'S',0,'Q',0,5,'x'};const unsigned char invalid[]={0,1,2};",
+      "replacement": "send_all(first[0],tail,sizeof tail);read_exact(first[0],insert_select,sizeof insert_select);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77984,7 +78002,7 @@
       "field": "line 147",
       "kind": "C source",
       "original": null,
-      "replacement": "send_all(first[0],nul_and_partial,sizeof nul_and_partial);CHECK(shutdown(first[0],SHUT_WR)==0);read_exact(first[0],invalid,sizeof invalid);eof(first[0]);",
+      "replacement": "unsigned char all[sizeof c+sizeof d+sizeof b-3+3];size_t off=0;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -77993,7 +78011,7 @@
       "field": "line 148",
       "kind": "C source",
       "original": null,
-      "replacement": "joined(&r,worker);CHECK(r.reports[0].end==SERVICE_TRUNCATED&&r.reports[0].requests==3&&r.reports[0].responses==3);",
+      "replacement": "memcpy(all+off,c,sizeof c-1);off+=sizeof c-1;memcpy(all+off,d,sizeof d-1);off+=sizeof d-1;memcpy(all+off,b,sizeof b-1);off+=sizeof b-1;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78002,7 +78020,7 @@
       "field": "line 149",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(r.reports[1].end==SERVICE_LIMIT&&r.reports[1].requests==4&&r.reports[1].responses==4);",
+      "replacement": "all[off++]=0;all[off++]=1;all[off++]='?';CHECK(off==sizeof all);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78011,7 +78029,7 @@
       "field": "line 150",
       "kind": "C source",
       "original": null,
-      "replacement": "size_t reads,writes;service_test_counts(&reads,&writes);CHECK(reads>100&&writes>20);",
+      "replacement": "send_all(second[0],all,sizeof all);read_exact(second[0],duplicate_missing_select_invalid,sizeof duplicate_missing_select_invalid);eof(second[0]);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78020,7 +78038,7 @@
       "field": "line 151",
       "kind": "C source",
       "original": null,
-      "replacement": "verify_replay(owner,1,1);DbOwnedSnapshot now;CHECK(db_coordinator_snapshot(owner,&now).code==COORD_OK);",
+      "replacement": "const unsigned char nul_and_partial[]={0,3,'S',0,'Q',0,5,'x'};const unsigned char invalid[]={0,1,2};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78029,7 +78047,7 @@
       "field": "line 152",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(now.app.table.rows[0].id==8&&now.app.table.rows[0].score==10&&!strcmp(now.app.table.rows[0].name,\"Lin\"));",
+      "replacement": "send_all(first[0],nul_and_partial,sizeof nul_and_partial);CHECK(shutdown(first[0],SHUT_WR)==0);read_exact(first[0],invalid,sizeof invalid);eof(first[0]);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78038,7 +78056,7 @@
       "field": "line 153",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char exact_log[]={84,68,76,49,1,1,0,2,1,0,8,0,0,0,10,3,'L','i','n',5,1,0};",
+      "replacement": "joined(&r,worker);CHECK(r.reports[0].end==SERVICE_TRUNCATED&&r.reports[0].requests==3&&r.reports[0].responses==3);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78047,7 +78065,7 @@
       "field": "line 154",
       "kind": "C source",
       "original": null,
-      "replacement": "DbRetiredJournal log;CHECK(db_coordinator_journal_log_copy(owner,&log).coordination.code==COORD_OK&&log.length==sizeof exact_log&&!memcmp(log.log,exact_log,sizeof exact_log));",
+      "replacement": "CHECK(r.reports[1].end==SERVICE_LIMIT&&r.reports[1].requests==4&&r.reports[1].responses==4);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78056,7 +78074,7 @@
       "field": "line 155",
       "kind": "C source",
       "original": null,
-      "replacement": "stopped(owner);DbRetiredJournal retired={0};CHECK(db_coordinator_journal_checkpoint(owner,\"service-checkpoint.tdb\",&retired).journal.code==JOURNAL_OK&&retired.length==sizeof exact_log);",
+      "replacement": "size_t reads,writes;service_test_counts(&reads,&writes);CHECK(reads>100&&writes>20);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78065,7 +78083,7 @@
       "field": "line 156",
       "kind": "C source",
       "original": null,
-      "replacement": "destroy(&owner);DbTable restored={0};CHECK(db_load(&restored,\"service-checkpoint.tdb\")==FILE_OK&&restored.count==1&&restored.rows[0].id==8);",
+      "replacement": "verify_replay(owner,1,1);DbOwnedSnapshot now;CHECK(db_coordinator_snapshot(owner,&now).code==COORD_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78074,7 +78092,7 @@
       "field": "line 157",
       "kind": "C source",
       "original": null,
-      "replacement": "DbOwnedSnapshot restart={.app={.table=restored},.generation=1};CHECK(db_coordinator_create_journal(&restart,\"service-checkpoint.tdb\",4096,UINTMAX_MAX,UINTMAX_MAX,&owner).coordination.code==COORD_OK);",
+      "replacement": "CHECK(now.app.table.rows[0].id==8&&now.app.table.rows[0].score==10&&!strcmp(now.app.table.rows[0].name,\"Lin\"));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78083,7 +78101,7 @@
       "field": "line 158",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_coordinator_start(owner).code==COORD_OK);DbServiceResponse response=dispatch(owner,b,sizeof b-1);",
+      "replacement": "const unsigned char exact_log[]={84,68,76,49,1,1,0,2,1,0,8,0,0,0,10,3,'L','i','n',5,1,0};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78092,7 +78110,7 @@
       "field": "line 159",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(response.code==WIRE_SELECT_OK&&response.row.id==8&&response.row.score==10&&!strcmp(response.row.name,\"Lin\"));",
+      "replacement": "DbRetiredJournal log;CHECK(db_coordinator_journal_log_copy(owner,&log).coordination.code==COORD_OK&&log.length==sizeof exact_log&&!memcmp(log.log,exact_log,sizeof exact_log));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78101,7 +78119,7 @@
       "field": "line 160",
       "kind": "C source",
       "original": null,
-      "replacement": "verify_replay(owner,1,1);stopped(owner);destroy(&owner);",
+      "replacement": "stopped(owner);DbRetiredJournal retired={0};CHECK(db_coordinator_journal_checkpoint(owner,\"service-checkpoint.tdb\",&retired).journal.code==JOURNAL_OK&&retired.length==sizeof exact_log);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78110,7 +78128,7 @@
       "field": "line 161",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"service streams: local socketpair + IPv4 loopback, 1-byte I/O/EINTR/EAGAIN, two clients, literal replies, journal replay and verified restart generation=1\");",
+      "replacement": "destroy(&owner);DbTable restored={0};CHECK(db_load(&restored,\"service-checkpoint.tdb\")==FILE_OK&&restored.count==1&&restored.rows[0].id==8);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78119,7 +78137,7 @@
       "field": "line 162",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "DbOwnedSnapshot restart={.app={.table=restored},.generation=1};CHECK(db_coordinator_create_journal(&restart,\"service-checkpoint.tdb\",4096,UINTMAX_MAX,UINTMAX_MAX,&owner).coordination.code==COORD_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78128,7 +78146,7 @@
       "field": "line 163",
       "kind": "C source",
       "original": null,
-      "replacement": "static void pressure(void){",
+      "replacement": "CHECK(db_coordinator_start(owner).code==COORD_OK);DbServiceResponse response=dispatch(owner,b,sizeof b-1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78137,7 +78155,7 @@
       "field": "line 164",
       "kind": "C source",
       "original": null,
-      "replacement": "DbCoordinator *owner=new_owner(\"service-pressure.tdb\",4096,0);",
+      "replacement": "CHECK(response.code==WIRE_SELECT_OK&&response.row.id==8&&response.row.score==10&&!strcmp(response.row.name,\"Lin\"));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78146,7 +78164,7 @@
       "field": "line 165",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTransaction request={.count=1,.ops={{DB_TXN_DELETE,99,\"\",0}}};uintmax_t tickets[4];",
+      "replacement": "verify_replay(owner,1,1);stopped(owner);destroy(&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78155,7 +78173,7 @@
       "field": "line 166",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t k=0;k<4;++k)CHECK(db_coordinator_offer(owner,&request,&tickets[k]).code==COORD_OK);",
+      "replacement": "puts(\"service streams: local socketpair + IPv4 loopback, 1-byte I/O/EINTR/EAGAIN, two clients, literal replies, journal replay and verified restart generation=1\");",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78164,7 +78182,7 @@
       "field": "line 167",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_BUSY);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78173,7 +78191,7 @@
       "field": "line 168",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t k=0;k<4;++k){DbJournalReply reply;CHECK(db_coordinator_collect_journal(owner,tickets[k],true,&reply).code==COORD_OK&&reply.status.code==JOURNAL_VERSION);}",
+      "replacement": "static void pressure(void){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78182,7 +78200,7 @@
       "field": "line 169",
       "kind": "C source",
       "original": null,
-      "replacement": "verify_replay(owner,0,0);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_INSERT_OK);",
+      "replacement": "DbCoordinator *owner=new_owner(\"service-pressure.tdb\",4096,0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78191,7 +78209,7 @@
       "field": "line 170",
       "kind": "C source",
       "original": null,
-      "replacement": "verify_replay(owner,1,1);stopped(owner);destroy(&owner);",
+      "replacement": "DbTransaction request={.count=1,.ops={{DB_TXN_DELETE,99,\"\",0}}};uintmax_t tickets[4];",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78200,7 +78218,7 @@
       "field": "line 171",
       "kind": "C source",
       "original": null,
-      "replacement": "owner=new_owner(\"service-full.tdb\",4096,16);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_DB_FULL);verify_replay(owner,0,16);stopped(owner);destroy(&owner);",
+      "replacement": "for(size_t k=0;k<4;++k)CHECK(db_coordinator_offer(owner,&request,&tickets[k]).code==COORD_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78209,7 +78227,7 @@
       "field": "line 172",
       "kind": "C source",
       "original": null,
-      "replacement": "owner=new_owner(\"service-log-full.tdb\",4,0);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_BUSY);verify_replay(owner,0,0);stopped(owner);destroy(&owner);",
+      "replacement": "CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_BUSY);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78218,7 +78236,7 @@
       "field": "line 173",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"service capacity: reserved queue pressure and journal full => BUSY; actual table full => DB_FULL; no mutation on rejection\");",
+      "replacement": "for(size_t k=0;k<4;++k){DbJournalReply reply;CHECK(db_coordinator_collect_journal(owner,tickets[k],true,&reply).code==COORD_OK&&reply.status.code==JOURNAL_VERSION);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78227,7 +78245,7 @@
       "field": "line 174",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "verify_replay(owner,0,0);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_INSERT_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78236,7 +78254,7 @@
       "field": "line 175",
       "kind": "C source",
       "original": null,
-      "replacement": "static void failures(void){",
+      "replacement": "verify_replay(owner,1,1);stopped(owner);destroy(&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78245,7 +78263,7 @@
       "field": "line 176",
       "kind": "C source",
       "original": null,
-      "replacement": "DbCoordinator *owner=new_owner(\"service-errors.tdb\",4096,0);int fds[2];pair(fds);",
+      "replacement": "owner=new_owner(\"service-full.tdb\",4096,16);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_DB_FULL);verify_replay(owner,0,16);stopped(owner);destroy(&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78254,7 +78272,7 @@
       "field": "line 177",
       "kind": "C source",
       "original": null,
-      "replacement": "service_test_io(false,1);Request r={.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};pthread_t thread;",
+      "replacement": "owner=new_owner(\"service-log-full.tdb\",4,0);CHECK(dispatch(owner,a,sizeof a-1).code==WIRE_BUSY);verify_replay(owner,0,0);stopped(owner);destroy(&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78263,7 +78281,7 @@
       "field": "line 178",
       "kind": "C source",
       "original": null,
-      "replacement": "started(&r,&thread);send_all(fds[0],a,sizeof a-1);eof(fds[0]);joined(&r,thread);",
+      "replacement": "puts(\"service capacity: reserved queue pressure and journal full => BUSY; actual table full => DB_FULL; no mutation on rejection\");",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78272,7 +78290,7 @@
       "field": "line 179",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(r.reports[0].end==SERVICE_IO&&r.reports[0].requests==1&&r.reports[0].responses==0);verify_replay(owner,1,1);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78281,7 +78299,7 @@
       "field": "line 180",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(dispatch(owner,b,sizeof b-1).code==WIRE_SELECT_OK);",
+      "replacement": "static void failures(void){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78290,7 +78308,7 @@
       "field": "line 181",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char next[]=\"\\0\\x29\"\"INSERT INTO people VALUES (9, 'Lin', 10);\";",
+      "replacement": "DbCoordinator *owner=new_owner(\"service-errors.tdb\",4096,0);int fds[2];pair(fds);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78299,7 +78317,7 @@
       "field": "line 182",
       "kind": "C source",
       "original": null,
-      "replacement": "pair(fds);service_test_io(true,3);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};",
+      "replacement": "service_test_io(false,1);Request r={.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};pthread_t thread;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78308,7 +78326,7 @@
       "field": "line 183",
       "kind": "C source",
       "original": null,
-      "replacement": "started(&r,&thread);send_all(fds[0],next,sizeof next-1);",
+      "replacement": "started(&r,&thread);send_all(fds[0],a,sizeof a-1);eof(fds[0]);joined(&r,thread);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78317,7 +78335,7 @@
       "field": "line 184",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char first_byte[]={0};read_exact(fds[0],first_byte,1);eof(fds[0]);joined(&r,thread);",
+      "replacement": "CHECK(r.reports[0].end==SERVICE_IO&&r.reports[0].requests==1&&r.reports[0].responses==0);verify_replay(owner,1,1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78326,7 +78344,7 @@
       "field": "line 185",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(r.reports[0].end==SERVICE_IO&&r.reports[0].requests==1&&r.reports[0].responses==0);verify_replay(owner,2,2);",
+      "replacement": "CHECK(dispatch(owner,b,sizeof b-1).code==WIRE_SELECT_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78335,7 +78353,7 @@
       "field": "line 186",
       "kind": "C source",
       "original": null,
-      "replacement": "service_test_io(false,0);const unsigned char bad[]={0,129};pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};",
+      "replacement": "const unsigned char next[]=\"\\0\\x29\"\"INSERT INTO people VALUES (9, 'Lin', 10);\";",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78344,7 +78362,7 @@
       "field": "line 187",
       "kind": "C source",
       "original": null,
-      "replacement": "started(&r,&thread);send_all(fds[0],bad,sizeof bad);eof(fds[0]);joined(&r,thread);",
+      "replacement": "pair(fds);service_test_io(true,3);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78353,7 +78371,7 @@
       "field": "line 188",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(r.reports[0].end==SERVICE_BAD_FRAME&&r.reports[0].requests==0);",
+      "replacement": "started(&r,&thread);send_all(fds[0],next,sizeof next-1);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78362,7 +78380,7 @@
       "field": "line 189",
       "kind": "C source",
       "original": null,
-      "replacement": "pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};started(&r,&thread);",
+      "replacement": "const unsigned char first_byte[]={0};read_exact(fds[0],first_byte,1);eof(fds[0]);joined(&r,thread);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78371,7 +78389,7 @@
       "field": "line 190",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(shutdown(fds[0],SHUT_WR)==0);eof(fds[0]);joined(&r,thread);CHECK(r.reports[0].end==SERVICE_EOF&&r.reports[0].requests==0);",
+      "replacement": "CHECK(r.reports[0].end==SERVICE_IO&&r.reports[0].requests==1&&r.reports[0].responses==0);verify_replay(owner,2,2);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78380,7 +78398,7 @@
       "field": "line 191",
       "kind": "C source",
       "original": null,
-      "replacement": "pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=20};started(&r,&thread);",
+      "replacement": "service_test_io(false,0);const unsigned char bad[]={0,129};pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78389,7 +78407,7 @@
       "field": "line 192",
       "kind": "C source",
       "original": null,
-      "replacement": "joined(&r,thread);CHECK(r.reports[0].end==SERVICE_TIMEOUT&&r.reports[0].requests==0);eof(fds[0]);",
+      "replacement": "started(&r,&thread);send_all(fds[0],bad,sizeof bad);eof(fds[0]);joined(&r,thread);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78398,7 +78416,7 @@
       "field": "line 193",
       "kind": "C source",
       "original": null,
-      "replacement": "verify_replay(owner,2,2);stopped(owner);destroy(&owner);",
+      "replacement": "CHECK(r.reports[0].end==SERVICE_BAD_FRAME&&r.reports[0].requests==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78407,7 +78425,7 @@
       "field": "line 194",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"service failures: zero/partial response EPIPE leaves generation=2 and no complete acknowledgements; invalid length, clean EOF and bounded timeout dispatch nothing\");",
+      "replacement": "pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=3000};started(&r,&thread);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78416,7 +78434,7 @@
       "field": "line 195",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "CHECK(shutdown(fds[0],SHUT_WR)==0);eof(fds[0]);joined(&r,thread);CHECK(r.reports[0].end==SERVICE_EOF&&r.reports[0].requests==0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78425,7 +78443,7 @@
       "field": "line 196",
       "kind": "C source",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "pair(fds);r=(Request){.owner=owner,.fds={fds[1]},.count=1,.timeout=20};started(&r,&thread);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78434,7 +78452,7 @@
       "field": "line 197",
       "kind": "C source",
       "original": null,
-      "replacement": "int main(void){",
+      "replacement": "joined(&r,thread);CHECK(r.reports[0].end==SERVICE_TIMEOUT&&r.reports[0].requests==0);eof(fds[0]);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78443,7 +78461,7 @@
       "field": "line 198",
       "kind": "C source",
       "original": null,
-      "replacement": "codec();",
+      "replacement": "verify_replay(owner,2,2);stopped(owner);destroy(&owner);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78452,7 +78470,7 @@
       "field": "line 199",
       "kind": "C source",
       "original": null,
-      "replacement": "#ifdef DB_SERVICE_POSIX",
+      "replacement": "puts(\"service failures: zero/partial response EPIPE leaves generation=2 and no complete acknowledgements; invalid length, clean EOF and bounded timeout dispatch nothing\");",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78461,7 +78479,7 @@
       "field": "line 200",
       "kind": "C source",
       "original": null,
-      "replacement": "stream();pressure();failures();puts(\"PASS TinyDB checkpoint 16: bounded local stream service, actual journal owner and verified restart\");",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78470,7 +78488,7 @@
       "field": "line 201",
       "kind": "C source",
       "original": null,
-      "replacement": "#else",
+      "replacement": "#endif",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78479,7 +78497,7 @@
       "field": "line 202",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB portable service frame and response codec\");",
+      "replacement": "int main(void){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -78488,13 +78506,58 @@
       "field": "line 203",
       "kind": "C source",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "codec();",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
     {
       "source": "native/projects/tinydb/service-tests.c",
       "field": "line 204",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#ifdef DB_SERVICE_POSIX",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/service-tests.c",
+      "field": "line 205",
+      "kind": "C source",
+      "original": null,
+      "replacement": "stream();pressure();failures();puts(\"PASS TinyDB checkpoint 16: bounded local stream service, actual journal owner and verified restart\");",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/service-tests.c",
+      "field": "line 206",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#else",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/service-tests.c",
+      "field": "line 207",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB portable service frame and response codec\");",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/service-tests.c",
+      "field": "line 208",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/service-tests.c",
+      "field": "line 209",
       "kind": "C source",
       "original": null,
       "replacement": "}",
@@ -79127,7 +79190,7 @@
       "field": "line 72",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <errno.h>",
+      "replacement": "#include <arpa/inet.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79136,7 +79199,7 @@
       "field": "line 73",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <fcntl.h>",
+      "replacement": "#include <errno.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79145,7 +79208,7 @@
       "field": "line 74",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <netinet/in.h>",
+      "replacement": "#include <fcntl.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79154,7 +79217,7 @@
       "field": "line 75",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <poll.h>",
+      "replacement": "#include <netinet/in.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79163,7 +79226,7 @@
       "field": "line 76",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <pthread.h>",
+      "replacement": "#include <poll.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79172,7 +79235,7 @@
       "field": "line 77",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <signal.h>",
+      "replacement": "#include <pthread.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79181,7 +79244,7 @@
       "field": "line 78",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <stdlib.h>",
+      "replacement": "#include <signal.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79190,7 +79253,7 @@
       "field": "line 79",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <sys/socket.h>",
+      "replacement": "#include <stdlib.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79199,7 +79262,7 @@
       "field": "line 80",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <time.h>",
+      "replacement": "#include <sys/socket.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79208,7 +79271,7 @@
       "field": "line 81",
       "kind": "C source",
       "original": null,
-      "replacement": "#include <unistd.h>",
+      "replacement": "#include <time.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79217,7 +79280,7 @@
       "field": "line 82",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbWireCode db_wire(DbStatus status,DbWireCode ok){",
+      "replacement": "#include <unistd.h>",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79226,7 +79289,7 @@
       "field": "line 83",
       "kind": "C source",
       "original": null,
-      "replacement": "switch(status){",
+      "replacement": "static DbWireCode db_wire(DbStatus status,DbWireCode ok){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79235,7 +79298,7 @@
       "field": "line 84",
       "kind": "C source",
       "original": null,
-      "replacement": "case DB_OK:return ok;case DB_INVALID:return WIRE_INVALID;case DB_DUPLICATE:return WIRE_DUPLICATE;",
+      "replacement": "switch(status){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79244,7 +79307,7 @@
       "field": "line 85",
       "kind": "C source",
       "original": null,
-      "replacement": "case DB_FULL:return WIRE_DB_FULL;case DB_NOT_FOUND:return WIRE_NOT_FOUND;default:return WIRE_ERROR;",
+      "replacement": "case DB_OK:return ok;case DB_INVALID:return WIRE_INVALID;case DB_DUPLICATE:return WIRE_DUPLICATE;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79253,7 +79316,7 @@
       "field": "line 86",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "case DB_FULL:return WIRE_DB_FULL;case DB_NOT_FOUND:return WIRE_NOT_FOUND;default:return WIRE_ERROR;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79271,7 +79334,7 @@
       "field": "line 88",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbWireCode owner_wire(DbCoordStatus s){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79280,7 +79343,7 @@
       "field": "line 89",
       "kind": "C source",
       "original": null,
-      "replacement": "return s.code==COORD_FULL||s.code==COORD_EXHAUSTED||s.code==COORD_CLOSED?WIRE_BUSY:WIRE_ERROR;",
+      "replacement": "static DbWireCode owner_wire(DbCoordStatus s){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79289,7 +79352,7 @@
       "field": "line 90",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "return s.code==COORD_FULL||s.code==COORD_EXHAUSTED||s.code==COORD_CLOSED?WIRE_BUSY:WIRE_ERROR;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79298,7 +79361,7 @@
       "field": "line 91",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbWireCode reply_wire(DbJournalStatus s){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79307,7 +79370,7 @@
       "field": "line 92",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.code==JOURNAL_OK)return WIRE_INSERT_OK;",
+      "replacement": "static DbWireCode reply_wire(DbJournalStatus s){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79316,7 +79379,7 @@
       "field": "line 93",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.code==JOURNAL_FULL||s.code==JOURNAL_EXHAUSTED)return WIRE_BUSY;",
+      "replacement": "if(s.code==JOURNAL_OK)return WIRE_INSERT_OK;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79325,7 +79388,7 @@
       "field": "line 94",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.code==JOURNAL_VERSION){",
+      "replacement": "if(s.code==JOURNAL_FULL||s.code==JOURNAL_EXHAUSTED)return WIRE_BUSY;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79334,7 +79397,7 @@
       "field": "line 95",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.version_status.code==VERSION_TXN)return db_wire(s.version_status.db_status,WIRE_ERROR);",
+      "replacement": "if(s.code==JOURNAL_VERSION){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79343,7 +79406,7 @@
       "field": "line 96",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.version_status.code==VERSION_FULL||s.version_status.code==VERSION_EXHAUSTED)return WIRE_BUSY;",
+      "replacement": "if(s.version_status.code==VERSION_TXN)return db_wire(s.version_status.db_status,WIRE_ERROR);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79352,7 +79415,7 @@
       "field": "line 97",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "if(s.version_status.code==VERSION_FULL||s.version_status.code==VERSION_EXHAUSTED)return WIRE_BUSY;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79361,7 +79424,7 @@
       "field": "line 98",
       "kind": "C source",
       "original": null,
-      "replacement": "return WIRE_ERROR;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79370,7 +79433,7 @@
       "field": "line 99",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "return WIRE_ERROR;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79379,7 +79442,7 @@
       "field": "line 100",
       "kind": "C source",
       "original": null,
-      "replacement": "bool db_service_dispatch(DbCoordinator *owner,const DbServicePayload *request,DbServiceResponse *out){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79388,7 +79451,7 @@
       "field": "line 101",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!owner||!request||!out||!request->length||request->length>DB_SERVICE_PAYLOAD)return false;",
+      "replacement": "bool db_service_dispatch(DbCoordinator *owner,const DbServicePayload *request,DbServiceResponse *out){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79397,7 +79460,7 @@
       "field": "line 102",
       "kind": "C source",
       "original": null,
-      "replacement": "DbServiceResponse result={.code=WIRE_INVALID};char sql[DB_SERVICE_PAYLOAD+1]={0};DbQuery query;",
+      "replacement": "if(!owner||!request||!out||!request->length||request->length>DB_SERVICE_PAYLOAD)return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79406,7 +79469,7 @@
       "field": "line 103",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!memchr(request->bytes,0,request->length)){",
+      "replacement": "DbServiceResponse result={.code=WIRE_INVALID};char sql[DB_SERVICE_PAYLOAD+1]={0};DbQuery query;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79415,7 +79478,7 @@
       "field": "line 104",
       "kind": "C source",
       "original": null,
-      "replacement": "memcpy(sql,request->bytes,request->length);",
+      "replacement": "if(!memchr(request->bytes,0,request->length)){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79424,7 +79487,7 @@
       "field": "line 105",
       "kind": "C source",
       "original": null,
-      "replacement": "if(db_parse(sql,&query)==DB_OK){",
+      "replacement": "memcpy(sql,request->bytes,request->length);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79433,7 +79496,7 @@
       "field": "line 106",
       "kind": "C source",
       "original": null,
-      "replacement": "if(query.kind==QUERY_INSERT){",
+      "replacement": "if(db_parse(sql,&query)==DB_OK){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79442,7 +79505,7 @@
       "field": "line 107",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTransaction txn={.count=1,.ops={{.kind=DB_TXN_INSERT,.id=query.id,.score=query.score}}};",
+      "replacement": "if(query.kind==QUERY_INSERT){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79451,7 +79514,7 @@
       "field": "line 108",
       "kind": "C source",
       "original": null,
-      "replacement": "memcpy(txn.ops[0].name,query.name,sizeof query.name);",
+      "replacement": "DbTransaction txn={.count=1,.ops={{.kind=DB_TXN_INSERT,.id=query.id,.score=query.score}}};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79460,7 +79523,7 @@
       "field": "line 109",
       "kind": "C source",
       "original": null,
-      "replacement": "uintmax_t ticket;DbCoordStatus s=db_coordinator_offer(owner,&txn,&ticket);",
+      "replacement": "memcpy(txn.ops[0].name,query.name,sizeof query.name);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79469,7 +79532,7 @@
       "field": "line 110",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.code!=COORD_OK)result.code=owner_wire(s);",
+      "replacement": "uintmax_t ticket;DbCoordStatus s=db_coordinator_offer(owner,&txn,&ticket);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79478,7 +79541,7 @@
       "field": "line 111",
       "kind": "C source",
       "original": null,
-      "replacement": "else {",
+      "replacement": "if(s.code!=COORD_OK)result.code=owner_wire(s);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79487,7 +79550,7 @@
       "field": "line 112",
       "kind": "C source",
       "original": null,
-      "replacement": "DbJournalReply reply;",
+      "replacement": "else {",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79496,7 +79559,7 @@
       "field": "line 113",
       "kind": "C source",
       "original": null,
-      "replacement": "s=db_coordinator_collect_journal(owner,ticket,true,&reply);",
+      "replacement": "DbJournalReply reply;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79505,7 +79568,7 @@
       "field": "line 114",
       "kind": "C source",
       "original": null,
-      "replacement": "result.code=s.code==COORD_OK?reply_wire(reply.status):WIRE_ERROR;",
+      "replacement": "s=db_coordinator_collect_journal(owner,ticket,true,&reply);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79514,7 +79577,7 @@
       "field": "line 115",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "result.code=s.code==COORD_OK?reply_wire(reply.status):WIRE_ERROR;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79523,7 +79586,7 @@
       "field": "line 116",
       "kind": "C source",
       "original": null,
-      "replacement": "}else if(query.kind==QUERY_SELECT){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79532,7 +79595,7 @@
       "field": "line 117",
       "kind": "C source",
       "original": null,
-      "replacement": "DbOwnedSnapshot snapshot;DbCoordStatus s=db_coordinator_snapshot(owner,&snapshot);",
+      "replacement": "}else if(query.kind==QUERY_SELECT){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79541,7 +79604,7 @@
       "field": "line 118",
       "kind": "C source",
       "original": null,
-      "replacement": "if(s.code!=COORD_OK)result.code=owner_wire(s);",
+      "replacement": "DbOwnedSnapshot snapshot;DbCoordStatus s=db_coordinator_snapshot(owner,&snapshot);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79550,7 +79613,7 @@
       "field": "line 119",
       "kind": "C source",
       "original": null,
-      "replacement": "else result.code=db_wire(db_execute(&snapshot.app.table,&query,&result.row),WIRE_SELECT_OK);",
+      "replacement": "if(s.code!=COORD_OK)result.code=owner_wire(s);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79559,7 +79622,7 @@
       "field": "line 120",
       "kind": "C source",
       "original": null,
-      "replacement": "}else result.code=WIRE_ERROR;",
+      "replacement": "else result.code=db_wire(db_execute(&snapshot.app.table,&query,&result.row),WIRE_SELECT_OK);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79568,7 +79631,7 @@
       "field": "line 121",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "}else result.code=WIRE_ERROR;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79586,7 +79649,7 @@
       "field": "line 123",
       "kind": "C source",
       "original": null,
-      "replacement": "*out=result;return true;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79595,7 +79658,7 @@
       "field": "line 124",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "*out=result;return true;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79604,7 +79667,7 @@
       "field": "line 125",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Explicit connected endpoint admission: AF_UNIX pair or IPv4 loopback on",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79613,7 +79676,7 @@
       "field": "line 126",
       "kind": "C source",
       "original": null,
-      "replacement": "* both ends; no listener, arbitrary destination or external interface. */",
+      "replacement": "/* Explicit connected endpoint admission: AF_UNIX pair or IPv4 loopback on",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79622,7 +79685,7 @@
       "field": "line 127",
       "kind": "C source",
       "original": null,
-      "replacement": "static bool local_endpoint(int fd,bool peer){",
+      "replacement": "* both ends; no listener, arbitrary destination or external interface. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79631,7 +79694,7 @@
       "field": "line 128",
       "kind": "C source",
       "original": null,
-      "replacement": "struct sockaddr_storage address={0};socklen_t length=sizeof address;",
+      "replacement": "static bool local_endpoint(int fd,bool peer){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79640,7 +79703,7 @@
       "field": "line 129",
       "kind": "C source",
       "original": null,
-      "replacement": "int rc=peer?getpeername(fd,(struct sockaddr *)&address,&length):getsockname(fd,(struct sockaddr *)&address,&length);",
+      "replacement": "struct sockaddr_storage address={0};socklen_t length=sizeof address;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79649,7 +79712,7 @@
       "field": "line 130",
       "kind": "C source",
       "original": null,
-      "replacement": "if(rc<0)return false;",
+      "replacement": "int rc=peer?getpeername(fd,(struct sockaddr *)&address,&length):getsockname(fd,(struct sockaddr *)&address,&length);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79658,7 +79721,7 @@
       "field": "line 131",
       "kind": "C source",
       "original": null,
-      "replacement": "if(address.ss_family==AF_UNIX)return true;",
+      "replacement": "if(rc<0)return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79667,7 +79730,7 @@
       "field": "line 132",
       "kind": "C source",
       "original": null,
-      "replacement": "if(address.ss_family==AF_INET&&length>=sizeof(struct sockaddr_in)){",
+      "replacement": "if(address.ss_family==AF_UNIX)return true;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79676,7 +79739,7 @@
       "field": "line 133",
       "kind": "C source",
       "original": null,
-      "replacement": "struct sockaddr_in ipv4;memcpy(&ipv4,&address,sizeof ipv4);",
+      "replacement": "if(address.ss_family==AF_INET&&length>=sizeof(struct sockaddr_in)){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79685,7 +79748,7 @@
       "field": "line 134",
       "kind": "C source",
       "original": null,
-      "replacement": "return ntohl(ipv4.sin_addr.s_addr)==INADDR_LOOPBACK;",
+      "replacement": "struct sockaddr_in ipv4;memcpy(&ipv4,&address,sizeof ipv4);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79694,7 +79757,7 @@
       "field": "line 135",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "return ntohl(ipv4.sin_addr.s_addr)==UINT32_C(0x7f000001); /* Exactly 127.0.0.1. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79703,7 +79766,7 @@
       "field": "line 136",
       "kind": "C source",
       "original": null,
-      "replacement": "return false;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79712,7 +79775,7 @@
       "field": "line 137",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79721,7 +79784,7 @@
       "field": "line 138",
       "kind": "C source",
       "original": null,
-      "replacement": "static bool local_stream(int fd){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79730,7 +79793,7 @@
       "field": "line 139",
       "kind": "C source",
       "original": null,
-      "replacement": "int type=0;socklen_t length=sizeof type;",
+      "replacement": "static bool local_stream(int fd){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79739,7 +79802,7 @@
       "field": "line 140",
       "kind": "C source",
       "original": null,
-      "replacement": "return fd>=0&&getsockopt(fd,SOL_SOCKET,SO_TYPE,&type,&length)==0&&type==SOCK_STREAM&&",
+      "replacement": "int type=0;socklen_t length=sizeof type;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79748,7 +79811,7 @@
       "field": "line 141",
       "kind": "C source",
       "original": null,
-      "replacement": "local_endpoint(fd,false)&&local_endpoint(fd,true);",
+      "replacement": "return fd>=0&&getsockopt(fd,SOL_SOCKET,SO_TYPE,&type,&length)==0&&type==SOCK_STREAM&&",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79757,7 +79820,7 @@
       "field": "line 142",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "local_endpoint(fd,false)&&local_endpoint(fd,true);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79766,7 +79829,7 @@
       "field": "line 143",
       "kind": "C source",
       "original": null,
-      "replacement": "static bool now_ms(uint64_t *out){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79775,7 +79838,7 @@
       "field": "line 144",
       "kind": "C source",
       "original": null,
-      "replacement": "struct timespec ts;if(clock_gettime(CLOCK_MONOTONIC,&ts)!=0||ts.tv_sec<0)return false;",
+      "replacement": "static bool now_ms(uint64_t *out){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79784,7 +79847,7 @@
       "field": "line 145",
       "kind": "C source",
       "original": null,
-      "replacement": "if((uintmax_t)ts.tv_sec>UINT64_MAX/1000u-1)return false;",
+      "replacement": "struct timespec ts;if(clock_gettime(CLOCK_MONOTONIC,&ts)!=0||ts.tv_sec<0)return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79793,7 +79856,7 @@
       "field": "line 146",
       "kind": "C source",
       "original": null,
-      "replacement": "*out=(uint64_t)ts.tv_sec*1000u+(uint64_t)ts.tv_nsec/1000000u;return true;",
+      "replacement": "if((uintmax_t)ts.tv_sec>UINT64_MAX/1000u-1)return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79802,7 +79865,7 @@
       "field": "line 147",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "*out=(uint64_t)ts.tv_sec*1000u+(uint64_t)ts.tv_nsec/1000000u;return true;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79811,7 +79874,7 @@
       "field": "line 148",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbServiceEnd readiness(int fd,short events,uint64_t deadline,bool *ready){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79820,7 +79883,7 @@
       "field": "line 149",
       "kind": "C source",
       "original": null,
-      "replacement": "*ready=false;",
+      "replacement": "static DbServiceEnd readiness(int fd,short events,uint64_t deadline,bool *ready){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79829,7 +79892,7 @@
       "field": "line 150",
       "kind": "C source",
       "original": null,
-      "replacement": "for(;;){",
+      "replacement": "*ready=false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79838,7 +79901,7 @@
       "field": "line 151",
       "kind": "C source",
       "original": null,
-      "replacement": "uint64_t now;if(!now_ms(&now))return SERVICE_SYSTEM;",
+      "replacement": "for(;;){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79847,7 +79910,7 @@
       "field": "line 152",
       "kind": "C source",
       "original": null,
-      "replacement": "if(now>=deadline)return SERVICE_TIMEOUT;",
+      "replacement": "uint64_t now;if(!now_ms(&now))return SERVICE_SYSTEM;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79856,7 +79919,7 @@
       "field": "line 153",
       "kind": "C source",
       "original": null,
-      "replacement": "struct pollfd p={.fd=fd,.events=events};int rc=poll(&p,1,(int)(deadline-now));",
+      "replacement": "if(now>=deadline)return SERVICE_TIMEOUT;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79865,7 +79928,7 @@
       "field": "line 154",
       "kind": "C source",
       "original": null,
-      "replacement": "if(rc<0){if(errno==EINTR)continue;return SERVICE_IO;}",
+      "replacement": "struct pollfd p={.fd=fd,.events=events};int rc=poll(&p,1,(int)(deadline-now));",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79874,7 +79937,7 @@
       "field": "line 155",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!rc)return SERVICE_TIMEOUT;",
+      "replacement": "if(rc<0){if(errno==EINTR)continue;return SERVICE_IO;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79883,7 +79946,7 @@
       "field": "line 156",
       "kind": "C source",
       "original": null,
-      "replacement": "if(p.revents&POLLNVAL)return SERVICE_IO;",
+      "replacement": "if(!rc)return SERVICE_TIMEOUT;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79892,7 +79955,7 @@
       "field": "line 157",
       "kind": "C source",
       "original": null,
-      "replacement": "if(p.revents&(events|POLLHUP|POLLERR)){*ready=true;return SERVICE_EOF;}",
+      "replacement": "if(p.revents&POLLNVAL)return SERVICE_IO;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79901,7 +79964,7 @@
       "field": "line 158",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "if(p.revents&(events|POLLHUP|POLLERR)){*ready=true;return SERVICE_EOF;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79919,7 +79982,7 @@
       "field": "line 160",
       "kind": "C source",
       "original": null,
-      "replacement": "static DbServiceEnd send_frame(int fd,const DbServiceFrame *frame,uint64_t deadline,bool *sent){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79928,7 +79991,7 @@
       "field": "line 161",
       "kind": "C source",
       "original": null,
-      "replacement": "*sent=false;size_t offset=0;",
+      "replacement": "static DbServiceEnd send_frame(int fd,const DbServiceFrame *frame,uint64_t deadline,bool *sent){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79937,7 +80000,7 @@
       "field": "line 162",
       "kind": "C source",
       "original": null,
-      "replacement": "while(offset<frame->length){",
+      "replacement": "*sent=false;size_t offset=0;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79946,7 +80009,7 @@
       "field": "line 163",
       "kind": "C source",
       "original": null,
-      "replacement": "bool ready;DbServiceEnd end=readiness(fd,POLLOUT,deadline,&ready);if(!ready)return end;",
+      "replacement": "while(offset<frame->length){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79955,7 +80018,7 @@
       "field": "line 164",
       "kind": "C source",
       "original": null,
-      "replacement": "ssize_t n=send(fd,frame->bytes+offset,frame->length-offset,0);",
+      "replacement": "bool ready;DbServiceEnd end=readiness(fd,POLLOUT,deadline,&ready);if(!ready)return end;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79964,7 +80027,7 @@
       "field": "line 165",
       "kind": "C source",
       "original": null,
-      "replacement": "if(n<0&&(errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK))continue;",
+      "replacement": "ssize_t n=send(fd,frame->bytes+offset,frame->length-offset,0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79973,7 +80036,7 @@
       "field": "line 166",
       "kind": "C source",
       "original": null,
-      "replacement": "if(n<=0)return SERVICE_IO;",
+      "replacement": "if(n<0&&(errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK))continue;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79982,7 +80045,7 @@
       "field": "line 167",
       "kind": "C source",
       "original": null,
-      "replacement": "offset+=(size_t)n;",
+      "replacement": "if(n<=0)return SERVICE_IO;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -79991,7 +80054,7 @@
       "field": "line 168",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "offset+=(size_t)n;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80000,7 +80063,7 @@
       "field": "line 169",
       "kind": "C source",
       "original": null,
-      "replacement": "*sent=true;return SERVICE_EOF;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80009,7 +80072,7 @@
       "field": "line 170",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "*sent=true;return SERVICE_EOF;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80018,7 +80081,7 @@
       "field": "line 171",
       "kind": "C source",
       "original": null,
-      "replacement": "typedef struct { DbCoordinator *owner;int fd;unsigned timeout;DbServiceReport report; } Job;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80027,7 +80090,7 @@
       "field": "line 172",
       "kind": "C source",
       "original": null,
-      "replacement": "static void *serve(void *opaque){",
+      "replacement": "typedef struct { DbCoordinator *owner;int fd;unsigned timeout;DbServiceReport report; } Job;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80036,7 +80099,7 @@
       "field": "line 173",
       "kind": "C source",
       "original": null,
-      "replacement": "Job *j=opaque;DbServiceReport *r=&j->report;r->end=SERVICE_SYSTEM;",
+      "replacement": "static void *serve(void *opaque){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80045,7 +80108,7 @@
       "field": "line 174",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Block SIGPIPE only in this short-lived worker; no process-global",
+      "replacement": "Job *j=opaque;DbServiceReport *r=&j->report;r->end=SERVICE_SYSTEM;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80054,7 +80117,7 @@
       "field": "line 175",
       "kind": "C source",
       "original": null,
-      "replacement": "* disposition change. A failed send is an ordinary I/O outcome. */",
+      "replacement": "/* Block SIGPIPE only in this short-lived worker; no process-global",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80063,7 +80126,7 @@
       "field": "line 176",
       "kind": "C source",
       "original": null,
-      "replacement": "sigset_t set;if(sigemptyset(&set)||sigaddset(&set,SIGPIPE)||pthread_sigmask(SIG_BLOCK,&set,NULL))goto done;",
+      "replacement": "* disposition change. A failed send is an ordinary I/O outcome. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80072,7 +80135,7 @@
       "field": "line 177",
       "kind": "C source",
       "original": null,
-      "replacement": "int flags=fcntl(j->fd,F_GETFL);",
+      "replacement": "sigset_t set;if(sigemptyset(&set)||sigaddset(&set,SIGPIPE)||pthread_sigmask(SIG_BLOCK,&set,NULL))goto done;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80081,7 +80144,7 @@
       "field": "line 178",
       "kind": "C source",
       "original": null,
-      "replacement": "if(flags<0||fcntl(j->fd,F_SETFL,flags|O_NONBLOCK)<0){r->end=SERVICE_IO;goto done;}",
+      "replacement": "int flags=fcntl(j->fd,F_GETFL);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80090,7 +80153,7 @@
       "field": "line 179",
       "kind": "C source",
       "original": null,
-      "replacement": "uint64_t now;if(!now_ms(&now)||now>UINT64_MAX-j->timeout)goto done;",
+      "replacement": "if(flags<0||fcntl(j->fd,F_SETFL,flags|O_NONBLOCK)<0){r->end=SERVICE_IO;goto done;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80099,7 +80162,7 @@
       "field": "line 180",
       "kind": "C source",
       "original": null,
-      "replacement": "const uint64_t deadline=now+j->timeout;",
+      "replacement": "uint64_t now;if(!now_ms(&now)||now>UINT64_MAX-j->timeout)goto done;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80108,7 +80171,7 @@
       "field": "line 181",
       "kind": "C source",
       "original": null,
-      "replacement": "DbFrameDecoder decoder={0};unsigned char input[DB_SERVICE_FRAME];",
+      "replacement": "const uint64_t deadline=now+j->timeout;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80117,7 +80180,7 @@
       "field": "line 182",
       "kind": "C source",
       "original": null,
-      "replacement": "while(r->requests<DB_SERVICE_FRAMES_PER_CLIENT){",
+      "replacement": "DbFrameDecoder decoder={0};unsigned char input[DB_SERVICE_FRAME];",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80126,7 +80189,7 @@
       "field": "line 183",
       "kind": "C source",
       "original": null,
-      "replacement": "bool ready;r->end=readiness(j->fd,POLLIN,deadline,&ready);if(!ready)goto done;",
+      "replacement": "while(r->requests<DB_SERVICE_FRAMES_PER_CLIENT){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80135,7 +80198,7 @@
       "field": "line 184",
       "kind": "C source",
       "original": null,
-      "replacement": "ssize_t n=recv(j->fd,input,sizeof input,0);",
+      "replacement": "bool ready;r->end=readiness(j->fd,POLLIN,deadline,&ready);if(!ready)goto done;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80144,7 +80207,7 @@
       "field": "line 185",
       "kind": "C source",
       "original": null,
-      "replacement": "if(n<0&&(errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK))continue;",
+      "replacement": "ssize_t n=recv(j->fd,input,sizeof input,0);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80153,7 +80216,7 @@
       "field": "line 186",
       "kind": "C source",
       "original": null,
-      "replacement": "if(n<0){r->end=SERVICE_IO;goto done;}",
+      "replacement": "if(n<0&&(errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK))continue;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80162,7 +80225,7 @@
       "field": "line 187",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!n){r->end=db_frame_eof(&decoder)==FRAME_EOF?SERVICE_EOF:SERVICE_TRUNCATED;goto done;}",
+      "replacement": "if(n<0){r->end=SERVICE_IO;goto done;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80171,7 +80234,7 @@
       "field": "line 188",
       "kind": "C source",
       "original": null,
-      "replacement": "size_t offset=0;",
+      "replacement": "if(!n){r->end=db_frame_eof(&decoder)==FRAME_EOF?SERVICE_EOF:SERVICE_TRUNCATED;goto done;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80180,7 +80243,7 @@
       "field": "line 189",
       "kind": "C source",
       "original": null,
-      "replacement": "while(offset<(size_t)n&&r->requests<DB_SERVICE_FRAMES_PER_CLIENT){",
+      "replacement": "size_t offset=0;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80189,7 +80252,7 @@
       "field": "line 190",
       "kind": "C source",
       "original": null,
-      "replacement": "size_t used=0;DbServicePayload request;DbFrameStatus status=db_frame_feed(&decoder,input+offset,(size_t)n-offset,&used,&request);",
+      "replacement": "while(offset<(size_t)n&&r->requests<DB_SERVICE_FRAMES_PER_CLIENT){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80198,7 +80261,7 @@
       "field": "line 191",
       "kind": "C source",
       "original": null,
-      "replacement": "offset+=used;",
+      "replacement": "size_t used=0;DbServicePayload request;DbFrameStatus status=db_frame_feed(&decoder,input+offset,(size_t)n-offset,&used,&request);",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80207,7 +80270,7 @@
       "field": "line 192",
       "kind": "C source",
       "original": null,
-      "replacement": "if(status==FRAME_INVALID){r->end=SERVICE_BAD_FRAME;goto done;}",
+      "replacement": "offset+=used;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80216,7 +80279,7 @@
       "field": "line 193",
       "kind": "C source",
       "original": null,
-      "replacement": "if(status==FRAME_READY){",
+      "replacement": "if(status==FRAME_INVALID){r->end=SERVICE_BAD_FRAME;goto done;}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80225,7 +80288,7 @@
       "field": "line 194",
       "kind": "C source",
       "original": null,
-      "replacement": "DbServiceResponse response;DbServicePayload payload;DbServiceFrame frame;",
+      "replacement": "if(status==FRAME_READY){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80234,7 +80297,7 @@
       "field": "line 195",
       "kind": "C source",
       "original": null,
-      "replacement": "++r->requests;",
+      "replacement": "DbServiceResponse response;DbServicePayload payload;DbServiceFrame frame;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80243,7 +80306,7 @@
       "field": "line 196",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!db_service_dispatch(j->owner,&request,&response)||!db_response_encode(&response,&payload)||!db_frame_encode(&payload,&frame)){",
+      "replacement": "++r->requests;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80252,7 +80315,7 @@
       "field": "line 197",
       "kind": "C source",
       "original": null,
-      "replacement": "r->end=SERVICE_SYSTEM;goto done;",
+      "replacement": "if(!db_service_dispatch(j->owner,&request,&response)||!db_response_encode(&response,&payload)||!db_frame_encode(&payload,&frame)){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80261,7 +80324,7 @@
       "field": "line 198",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "r->end=SERVICE_SYSTEM;goto done;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80270,7 +80333,7 @@
       "field": "line 199",
       "kind": "C source",
       "original": null,
-      "replacement": "bool sent;r->end=send_frame(j->fd,&frame,deadline,&sent);if(!sent)goto done;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80279,7 +80342,7 @@
       "field": "line 200",
       "kind": "C source",
       "original": null,
-      "replacement": "++r->responses;",
+      "replacement": "bool sent;r->end=send_frame(j->fd,&frame,deadline,&sent);if(!sent)goto done;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80288,7 +80351,7 @@
       "field": "line 201",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "++r->responses;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80315,7 +80378,7 @@
       "field": "line 204",
       "kind": "C source",
       "original": null,
-      "replacement": "r->end=SERVICE_LIMIT;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80324,7 +80387,7 @@
       "field": "line 205",
       "kind": "C source",
       "original": null,
-      "replacement": "done:",
+      "replacement": "r->end=SERVICE_LIMIT;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80333,7 +80396,7 @@
       "field": "line 206",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Never retry close after EINTR; the descriptor may already be closed. */",
+      "replacement": "done:",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80342,7 +80405,7 @@
       "field": "line 207",
       "kind": "C source",
       "original": null,
-      "replacement": "(void)shutdown(j->fd,SHUT_RDWR);(void)close(j->fd);return NULL;",
+      "replacement": "/* Never retry close after EINTR; the descriptor may already be closed. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80351,7 +80414,7 @@
       "field": "line 208",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "(void)shutdown(j->fd,SHUT_RDWR);(void)close(j->fd);return NULL;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80360,7 +80423,7 @@
       "field": "line 209",
       "kind": "C source",
       "original": null,
-      "replacement": "bool db_service_serve_clients(DbCoordinator *owner,const int *fds,size_t count,unsigned timeout,DbServiceReport *reports){",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80369,7 +80432,7 @@
       "field": "line 210",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!owner||!fds||!reports||!count||count>DB_SERVICE_CLIENTS||!timeout||timeout>5000)return false;",
+      "replacement": "bool db_service_serve_clients(DbCoordinator *owner,const int *fds,size_t count,unsigned timeout,DbServiceReport *reports){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80378,7 +80441,7 @@
       "field": "line 211",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=0;i<count;++i){",
+      "replacement": "if(!owner||!fds||!reports||!count||count>DB_SERVICE_CLIENTS||!timeout||timeout>5000)return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80387,7 +80450,7 @@
       "field": "line 212",
       "kind": "C source",
       "original": null,
-      "replacement": "if(!local_stream(fds[i]))return false;",
+      "replacement": "for(size_t i=0;i<count;++i){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80396,7 +80459,7 @@
       "field": "line 213",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t k=0;k<i;++k)if(fds[i]==fds[k])return false;",
+      "replacement": "if(!local_stream(fds[i]))return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80405,7 +80468,7 @@
       "field": "line 214",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "for(size_t k=0;k<i;++k)if(fds[i]==fds[k])return false;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80414,7 +80477,7 @@
       "field": "line 215",
       "kind": "C source",
       "original": null,
-      "replacement": "Job jobs[DB_SERVICE_CLIENTS]={0};pthread_t threads[DB_SERVICE_CLIENTS];size_t created=0;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80423,7 +80486,7 @@
       "field": "line 216",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=0;i<count;++i){",
+      "replacement": "Job jobs[DB_SERVICE_CLIENTS]={0};pthread_t threads[DB_SERVICE_CLIENTS];size_t created=0;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80432,7 +80495,7 @@
       "field": "line 217",
       "kind": "C source",
       "original": null,
-      "replacement": "jobs[i]=(Job){.owner=owner,.fd=fds[i],.timeout=timeout,.report={.end=SERVICE_SYSTEM}};",
+      "replacement": "for(size_t i=0;i<count;++i){",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80441,7 +80504,7 @@
       "field": "line 218",
       "kind": "C source",
       "original": null,
-      "replacement": "if(pthread_create(&threads[i],NULL,serve,&jobs[i])!=0)break;",
+      "replacement": "jobs[i]=(Job){.owner=owner,.fd=fds[i],.timeout=timeout,.report={.end=SERVICE_SYSTEM}};",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80450,7 +80513,7 @@
       "field": "line 219",
       "kind": "C source",
       "original": null,
-      "replacement": "++created;",
+      "replacement": "if(pthread_create(&threads[i],NULL,serve,&jobs[i])!=0)break;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80459,7 +80522,7 @@
       "field": "line 220",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "++created;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80468,7 +80531,7 @@
       "field": "line 221",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=created;i<count;++i){jobs[i].report.end=SERVICE_SYSTEM;(void)close(fds[i]);}",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80477,7 +80540,7 @@
       "field": "line 222",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Joining actual created jobs is essential before stack/output reuse.",
+      "replacement": "for(size_t i=created;i<count;++i){jobs[i].report.end=SERVICE_SYSTEM;(void)close(fds[i]);}",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80486,7 +80549,7 @@
       "field": "line 223",
       "kind": "C source",
       "original": null,
-      "replacement": "* A real join failure cannot establish termination; fail fast. */",
+      "replacement": "/* Joining actual created jobs is essential before stack/output reuse.",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80495,7 +80558,7 @@
       "field": "line 224",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=0;i<created;++i)if(pthread_join(threads[i],NULL)!=0)abort();",
+      "replacement": "* A real join failure cannot establish termination; fail fast. */",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80504,7 +80567,7 @@
       "field": "line 225",
       "kind": "C source",
       "original": null,
-      "replacement": "for(size_t i=0;i<count;++i)reports[i]=jobs[i].report;",
+      "replacement": "for(size_t i=0;i<created;++i)if(pthread_join(threads[i],NULL)!=0)abort();",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80513,7 +80576,7 @@
       "field": "line 226",
       "kind": "C source",
       "original": null,
-      "replacement": "return true;",
+      "replacement": "for(size_t i=0;i<count;++i)reports[i]=jobs[i].report;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
@@ -80522,13 +80585,22 @@
       "field": "line 227",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "return true;",
       "disposition": "add",
       "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
     },
     {
       "source": "native/projects/tinydb/.reference/service.c",
       "field": "line 228",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify bounded portable literal wire bytes, actual journal owner dispatch, copied SELECT, local-only finite socket transport, partial acknowledgements and independent state/restart checks; no remote safety or durability claim."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/service.c",
+      "field": "line 229",
       "kind": "C source",
       "original": null,
       "replacement": "#endif",
