@@ -161,10 +161,10 @@ def compile_project(command, binary, *, project, reference, sanitize, compiler, 
     """Only opt-in restored runs call this. Never reuse the linked test binary."""
     evidence.update(schema=1, mode="fallback", units=[], linked=False, link_ms=None, preprocess_attempts=0, identity_ms=None)
     try:
-        if not eligible(compiler, flags, reference, sanitize, project):
-            raise ValueError("unsupported invocation")
         cache = cache_directory(os.environ[ENV])
         evidence["scope"] = cache.name
+        if not eligible(compiler, flags, reference, sanitize, project):
+            raise ValueError("unsupported invocation")
         started = time.monotonic_ns()
         cc, identity = compiler_identity()
         evidence["identity_ms"] = (time.monotonic_ns()-started)/1_000_000

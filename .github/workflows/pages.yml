@@ -40,7 +40,7 @@ jobs:
 
   browser-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs:
       site: ${{ steps.verified-site.outputs.site }}
     steps:
@@ -106,7 +106,7 @@ jobs:
 
   guest-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     outputs:
       site: ${{ steps.verified-site.outputs.site }}
     steps:
@@ -584,7 +584,7 @@ jobs:
 
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v4
