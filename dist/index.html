@@ -366,6 +366,26 @@ make project PROJECT=tinydb-column</pre>
 <p>Export your edited ninth module and full archive of the current nine modules. Restore into a separate fresh guest. Rerun all nine contracts, including the fresh application action, before deleting any backup.</p>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/column.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-ten">
+<h2 id="tinydb-checkpoint-ten">Checkpoint 10: compose a column range and aggregates</h2>
+<p>Complete checkpoint 9 in your current learner-owned TinyDB, then study <a href="#/chapter/columnar-pipeline">composing columnar operators</a> and <a href="#/chapter/columnar-aggregates">filtered column aggregates</a>. Add a typed C action using the actual column filter and application table. No new SQL, table or backend.</p>
+<h3>1. Predict the inclusive interval</h3>
+<p>Reuse the nine rows listed above. For [80,90], predict lower masks for ≥80 and exclusion masks for ≥91, then intersect, gather in storage order and reduce selected scores. What changes at upper bound 100?</p>
+<details><summary>Compare the composed prediction</summary><p>Lower masks 5, 11, 1; excluded masks 0, 1, 0; combined masks 5, 10, 1. Indices 0, 2, 5, 7, 8; IDs 30, 50, 60, 80, 90; count 5, sum 425, min 80, max 90. At upper bound 100 skip the excluded filter; 101 is outside its domain.</p></details>
+<p>Update ID 10 to score 88. Predict the old snapshot and fresh action. An empty range-selection result has has_rows false and zero sum/min/max; a selected zero has has_rows true.</p>
+<details><summary>Compare old and fresh analytics</summary><p>The old snapshot still returns count 5 and sum 425. Fresh masks 7, 10, 1; IDs 30, 10, 50, 60, 80, 90; count 6, sum 513, min 80, max 90.</p></details>
+<h3>2. Build the actual tenth module</h3>
+<p>Open <a href="#/linux/columnar-aggregates/make%20project%20PROJECT%3Dtinydb-analytics">Browser Linux</a>. Read <code>native/projects/tinydb/ANALYTICS.md</code>, <code>analytics.h</code> and independent <code>analytics-tests.c</code>. Preserve your nine prior modules. Use the real existing filter, gather only live indices, reduce in a separate candidate and publish only on success. Take a new owned snapshot on each app action.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/analytics.c
+make project PROJECT=tinydb-analytics</pre>
+<p>The independent caller walks the actual table rows, tests every valid range in both modes, and observes actual collaborator calls and injected failures. The guarded native x86-64 SSE2 reference checks both packed predicates and masked horizontal SUM of complete four-lane batches, with scalar tails. Ordinary learner code may use portable C. A successful run prints “PASS TinyDB checkpoint 10”. There are at most sixteen rows; source-level work counts do not establish hardware cache or bandwidth speedup.</p>
+<details><summary>Separate checkpoint 10 reference run</summary><p>After your attempt, compare the explicit reference against the same caller. It will not replace your source.</p><pre>make project PROJECT=tinydb-analytics REFERENCE=1</pre></details>
+<p><strong>Optional native packed SUM experiment:</strong> After the portable learner contract passes, follow <code>ANALYTICS.md</code> to export your verified current work archive, apply <a href="#/chapter/simd-reductions/1">horizontal SIMD reduction</a> in your own <code>analytics.c</code> on an external x86-64 SSE2 host, and import only that edited module back. The i586 Browser Linux guest runs the portable source; downloading the original course source bundle does not carry your learner edits.</p>
+<h3>3. Export and restore your work</h3>
+<p>Export the tenth edited module and the full ten-module archive. Restore into a fresh separate guest and rerun all ten learner contracts before deleting backups.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/analytics.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>

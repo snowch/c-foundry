@@ -1,23 +1,25 @@
 const assert=require('node:assert/strict');
-const {randomBytes}=require('node:crypto');
+const {randomBytes,createHash}=require('node:crypto');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 
 function expectedRecords(modules,phase){
- assert.ok(['cumulative','restored'].includes(phase));
+ assert.ok(['cumulative','learner','reference','restored'].includes(phase));
  const expected=[];
  const prefix="native/projects/tinydb/";
  for(const [index,[project]] of modules.entries()){
   const add=(compiler,reference,pass)=>{
    const inputs=modules.slice(0,index+1).map(([,source])=>prefix+
-    (project==='tinydb-planner'&&source==='index.c'?'planner-index-observer.c':(reference?'.reference/':'')+source));
+    (project==='tinydb-planner'&&source==='index.c'?'planner-index-observer.c':project==='tinydb-analytics'&&source==='column.c'?'analytics-column-observer.c':(reference?'.reference/':'')+source));
    inputs.push(prefix+(project==='tinydb'?'tests.c':project.slice('tinydb-'.length)+'-tests.c'));
    expected.push({project,compiler,reference,pass,inputs});
   };
   if(phase==='restored'){add('gcc',false,true);continue;}
   for(const compiler of ['gcc','clang']){
-   add(compiler,false,false);add(compiler,true,true);
+   if(phase!=='reference')add(compiler,false,false);
+   if(phase!=='learner')add(compiler,true,true);
   }
+  if(phase==='reference')continue;
   add('gcc',false,true);
   if(index>=6)add('clang',false,true);
  }
@@ -41,13 +43,15 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
   assert.equal(r.sanitize,false);assert.deepEqual(r.inputs,want.inputs,'Wrong selected translation-unit path/order');
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
   const headers=Object.keys(r.project_header_sha256);
-  assert.ok([8,9,10].includes(headers.length));
+  assert.ok([8,9,10,13].includes(headers.length));
+  if(modules.length===10)assert.equal(headers.length,13);
   if(modules.length===7)assert.equal(headers.length,8);
   if(modules.length===8)assert.equal(headers.length,9);
   if(modules.length===9)assert.equal(headers.length,10);
   assert.ok(headers.every(file=>file.startsWith("native/projects/tinydb/")&&file.endsWith(".h")));
   if(modules.length>=8)assert.ok(headers.includes("native/projects/tinydb/app.h"));
   if(modules.length>=9)assert.ok(headers.includes("native/projects/tinydb/column.h"));
+  if(modules.length===10)for(const name of ["analytics.h","analytics-column-observer.h","analytics-packed-observer.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const name of ["table.h","query.h","persistence.h","pager.h","index.h","planner.h","planner-index-observer.h","recovery.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const digest of Object.values(r.project_header_sha256))assert.match(digest,/^[0-9a-f]{64}$/);
   for(const file of r.inputs){
@@ -59,12 +63,12 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
    seenUnits.add(key);
   }
   const baseFlags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1'];
-  if(want.project==='tinydb-column'&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
+  if(['tinydb-column','tinydb-analytics'].includes(want.project)&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
   assert.deepEqual(r.flags.slice(0,baseFlags.length),baseFlags,'Wrong effective compiler flags/order');
   const includes=r.flags.slice(baseFlags.length);
   const folder=includes.at(-1);
   assert.ok(typeof folder==='string'&&folder.startsWith('/')&&folder.endsWith('/native/projects/tinydb'),'Wrong project include path');
-  const expectedIncludes=want.project==='tinydb-planner'?['-I',folder+(want.reference?'/.reference':''),'-I',folder]:['-I',folder];
+  const expectedIncludes=['tinydb-planner','tinydb-analytics'].includes(want.project)?['-I',folder+(want.reference?'/.reference':''),'-I',folder]:['-I',folder];
   assert.deepEqual(includes,expectedIncludes,'Wrong effective include path/order or extra flags');
   assert.equal(r.compile_exit,0,'Project compiler/link did not succeed');
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
@@ -132,6 +136,19 @@ async function startProjectObjectCache(send,frame){
  return scope;
 }
 
+// Reference-only guest sources and adapters must be the exact checkout bytes,
+ // not learner edits, cached binaries, or substituted already-passing sources.
+async function verifyReferenceInputs(report){
+ assert.equal(report.phase,'reference');
+ const digests=new Map();
+ for(const record of report.records){
+  assert.equal(record.reference,true);
+  for(const [file,digest] of Object.entries({...record.input_sha256,...record.project_header_sha256})){
+   if(!digests.has(file))digests.set(file,createHash('sha256').update(await fs.readFile(file)).digest('hex'));
+   assert.equal(digest,digests.get(file),'Wrong exact reference checkout input bytes: '+file);
+  }
+ }
+}
 async function collectProjectProfile(page,send,file,modules,phase,output='test-results/tinydb-project-profile-'+phase+'.json',options={}){
  assert.match(file,/^\/tmp\/foundry-project-profile-[0-9a-f]{32}\.jsonl$/);
  const downloaded=page.waitForEvent('download',{timeout:90000});
@@ -140,10 +157,11 @@ async function collectProjectProfile(page,send,file,modules,phase,output='test-r
  assert.equal(download.suggestedFilename(),path.basename(file));
  const raw=await fs.readFile(await download.path(),'utf8');
  const report=verifyProfile(raw,modules,phase,options);
+ if(phase==='reference')await verifyReferenceInputs(report);
  await fs.mkdir(path.dirname(output),{recursive:true});
  await fs.writeFile(output,JSON.stringify(report,null,2));
  console.log('TinyDB actual project profile '+JSON.stringify({phase,invocations:report.records.length,...report.totals}));
  return report;
 }
 
-module.exports={expectedRecords,verifyProfile,startProjectProfile,startProjectObjectCache,collectProjectProfile};
+module.exports={expectedRecords,verifyProfile,verifyReferenceInputs,startProjectProfile,startProjectObjectCache,collectProjectProfile};

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
-const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column']);
+const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10}=require('./tinydb-guest-evidence.cjs');
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all nine restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all ten restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -58,6 +58,121 @@ assert.throws(()=>columnReferenceCommand('cc'),/Known guest reference compiler/)
 for(const cc of ['gcc','clang'])assert.match(columnReferenceCommand(cc),new RegExp(cc+' -dumpmachine.*'+cc+' -std=c17.*-DDB_COLUMN_REQUIRE_REFERENCE_PATH -dM -E.*&& make project PROJECT=tinydb-column REFERENCE=1 CC='+cc));
 console.log('PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence');
 
+
+const {assertAnalyticsJourney,assertAnalyticsStarter}=require('./tinydb-guest-evidence.cjs');
+const analyticsLines=[
+ 'analytics range: masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90; fresh count=6 sum=513',
+ 'analytics oracle: 5151 ranges x 2 modes; all counts 0..16; max sum=1600',
+ 'analytics oracle: all 16 full-batch masks',
+ 'PASS TinyDB checkpoint 10: composed masks, row oracle, aggregates, fresh action and rejection'
+];
+assertAnalyticsJourney(analyticsLines);
+assert.throws(()=>assertAnalyticsJourney(analyticsLines.slice(1)));
+assert.throws(()=>assertAnalyticsJourney(analyticsLines.map(s=>s.replace('sum=425','sum=424'))));
+assert.throws(()=>assertAnalyticsJourney(analyticsLines.filter(s=>!s.includes('16 full-batch masks'))));
+assertAnalyticsStarter(['FAIL line 75: db_column_analytics(snapshot,lo,hi,mode,&actual)==DB_OK']);
+assert.throws(()=>assertAnalyticsStarter(['Build failed.']));
+console.log('PASS exact composed analytics frame and intentional-starter controls');
+
+// The early reference stage must consume CURRENT output rather than an
+// echoed command, replayed markers, a wrong, missing or duplicate result.
+const earlyRefs=[
+ ['tinydb',['PASS TinyDB checkpoint 1: copy ownership, validation, insert/find/update/delete, order, capacity, failure invariants and reuse']],
+ ['tinydb-query',['PASS TinyDB checkpoint 2: complete syntax, bounded integers/names, failed parse output, real table dispatch and failure invariants']],
+ ['tinydb-persistence',['PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination']],
+ ['tinydb-pager',['PASS independent page/slot offsets: 27, 5, 121','PASS TinyDB checkpoint 4: packed pages, stable locators, validation and cumulative modules']],
+ ['tinydb-index',['PASS independent separators 5,30,45; sorted leaves, literal locators and inclusive ranges','PASS TinyDB checkpoint 5: bounded index, copied rows and inclusive ranges']],
+ ['tinydb-planner',['PASS independent estimates 9/8, 9/9, 9/16; ordered keys and outer counts','PASS independent observed point/range calls, no scan or stale calls','PASS TinyDB checkpoint 6: snapshot-bound planning and copied ordered results']]
+];
+for(const [project,lines] of earlyRefs){
+ assertEarlyReference(project,lines);
+ assert.throws(()=>assertEarlyReference(project,lines.slice(1)),/Missing\/duplicate/);
+ assert.throws(()=>assertEarlyReference(project,[...lines,lines[0]]),/Missing\/duplicate/);
+}
+assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
+
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-role-'));
+ try{
+  const expected=[...earlyRefs,['tinydb-recovery',[pass]],['tinydb-app',appLines],['tinydb-column',i586],['tinydb-analytics',['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]]]
+   .flatMap(([project,lines])=>['gcc','clang'].map(cc=>({project,cc,lines})));
+  const analyticsColumnDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/column.c')).digest('hex');
+  const commands=[];let raw='',index=0;
+  const fake={
+   async waitForFunction(fn,markers){
+    const want=expected[index++];
+    const command=commands.at(-1);
+    assert.ok(want,'Unexpected extra reference command');
+    assert.match(command,new RegExp('make project PROJECT='+want.project+' REFERENCE=1 CC='+want.cc));
+    assert.doesNotMatch(command,/\bcp |starter\.log|verification edit|export_file/);
+    if(want.project==='tinydb-analytics'){
+     assert.ok(command.includes(analyticsColumnDigest));
+     assert.match(command,/native\/projects\/tinydb\/\.reference\/column\.c.*sha256sum -c - && make project/);
+    }
+    raw=[markers.begin,...want.lines,markers.end+'0',''].join('\r\n');
+    return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+   },
+   async evaluate(){return raw;}
+  };
+  const file=path.join(tmp,'references.json');
+  await verifyTinydbReferences(async(command)=>commands.push(command),fake,file);
+  const report=JSON.parse(await fs.readFile(file,'utf8'));
+  assert.equal(commands.length,20);assert.equal(index,20);
+  assert.deepEqual(report.stages.map(s=>[s.project,s.compiler,s.phase,s.exitCode]),expected.map(w=>[w.project,w.cc,'reference',0]));
+  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(16).fill(240000)],'Preserve each historical checkpoint reference wait cap');
+  for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10]){
+   await assert.rejects(checkpoint(async()=>{throw Error('must not send');},fake,{stages:[]},file,'typo'),/Unknown TinyDB role/);
+  }
+  console.log('PASS exact independent 20 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection');
+ }finally{await fs.rm(tmp,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exitCode=1});
+
+// The new checkpoint must preserve exact phase ownership in both the
+// historical local path and the stateful learner-only required path.
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-analytics-role-'));
+ try{
+  for(const role of ['all','learner','reference']){
+   const file=path.join(tmp,role+'.json'),report={stages:[],lastCompleted:null};
+   const expected=[];
+   for(const cc of ['gcc','clang']){
+    if(role!=='reference')expected.push({phase:'starter',cc,lines:['FAIL line 75: db_column_analytics(snapshot,lo,hi,mode,&actual)==DB_OK']});
+    if(role!=='learner')expected.push({phase:'reference',cc,lines:['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]});
+   }
+   if(role!=='reference')expected.push({phase:'edit-source',lines:[]},...['gcc','clang'].map(cc=>({phase:'edited',cc,lines:analyticsLines})));
+   let raw='',index=0,command;
+   const fake={
+    async waitForFunction(fn,markers){
+     const want=expected[index++];
+     assert.ok(want,'Unexpected analytics command');
+     if(want.phase==='edit-source'){
+      assert.match(command,/cp native\/projects\/tinydb\/\.reference\/analytics\.c native\/projects\/tinydb\/analytics\.c/);
+     }else{
+      assert.match(command,new RegExp('make project PROJECT=tinydb-analytics '+(want.phase==='reference'?'REFERENCE=1 ':'')+'CC='+want.cc));
+      if(want.phase!=='reference')assert.doesNotMatch(command,/REFERENCE=1/);
+     }
+     raw=[markers.begin,...want.lines,markers.end+'0',''].join('\r\n');
+     return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+    },
+    async evaluate(){return raw;}
+   };
+   await verifyCheckpoint10(async cmd=>{command=cmd},fake,report,file,role);
+   assert.equal(index,expected.length);
+   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler]),expected.map(w=>[w.phase,w.cc]));
+  }
+  // A genuine framed analytics PASS without the indirect reference digest
+  // cannot stand in for the exact reference column input.
+  const noDigest={
+   async waitForFunction(fn,markers){
+    const raw=[markers.begin,...analyticsLines,markers.end+'0',''].join('\r\n');
+    return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+   },
+   async evaluate(){return '';}
+  };
+  await assert.rejects(verifyCheckpoint10(async()=>{},noDigest,{stages:[]},path.join(tmp,'missing-digest.json'),'reference'),/Exact indirect reference column digest required/);
+  console.log('PASS checkpoint 10 exact all/learner/reference order; missing indirect source digest rejected');
+ }finally{await fs.rm(tmp,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exitCode=1});
 
 (async()=>{
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-evidence-')),file=path.join(tmp,'restore.json'),report={stages:[],lastCompleted:null};

@@ -8,13 +8,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+root = Path(__file__).resolve().parent.parent
+course = json.loads((root / 'native/course.json').read_text())
 parser = argparse.ArgumentParser()
-parser.add_argument('--part', type=int, choices=range(1, 11))
+parser.add_argument('--part', type=int, choices=range(1, len(course['parts']) + 1))
 parser.add_argument('--sanitize', action='store_true')
 parser.add_argument('--compiler', default='gcc')
 args = parser.parse_args()
-root = Path(__file__).resolve().parent.parent
-chapters = json.loads((root / 'native/course.json').read_text())['chapters']
+chapters = course['chapters']
 ids = {c['id'] for c in chapters if args.part is None or c['part'] == args.part - 1}
 tests = json.loads((root / 'native/examples/tests.json').read_text())
 build = root / '.build/examples' / Path(shlex.split(args.compiler)[0]).name

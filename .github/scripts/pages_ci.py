@@ -23,8 +23,10 @@ GUEST_SHARDS = {
     "guest-upload-checks": GUEST_LOCAL[0],
     "guest-simd-checks": GUEST_LOCAL[1] + ("simd",),
     "guest-performance-checks": GUEST_LOCAL[1] + ("performance",),
+    "guest-os-checks": GUEST_LOCAL[1] + ("os",),
     "guest-architecture-checks": GUEST_LOCAL[1] + ("machine",),
-    "guest-checks": GUEST_LOCAL[1] + ("tinydb",),
+    "guest-checks": GUEST_LOCAL[1] + ("tinydb-learner",),
+    "guest-reference-checks": GUEST_LOCAL[1] + ("tinydb-reference",),
     "guest-help-checks": GUEST_LOCAL[2],
 }
 JOB_NAMES = ("static-checks", "browser-checks", *GUEST_SHARDS)

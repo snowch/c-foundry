@@ -15,8 +15,8 @@ NOTES = frozenset("docs/ci/" + name for name in (
     "project-object-cache.md", "project-profile.md", "quick-feedback.md"))
 # Every self-hosted mode imports these helpers at process start. Keep
 # conservative all-mode coverage rather than infer a dependency from a name.
-SELF_HOSTED = ("guest-simd-checks", "guest-performance-checks",
-               "guest-architecture-checks", "guest-checks")
+SELF_HOSTED = ("guest-simd-checks", "guest-performance-checks", "guest-os-checks",
+               "guest-architecture-checks", "guest-checks", "guest-reference-checks")
 AFFECTED = {
     "tests/linux-upload-guest.cjs": ("guest-upload-checks",),
     "tests/help-practice-browser.cjs": ("guest-help-checks",),

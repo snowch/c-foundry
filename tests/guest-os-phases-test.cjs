@@ -2,7 +2,7 @@
 // contracts, plus fail-closed marker checks and exact guest invocation order.
 const assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
-const {guestOsPhases,assertPhase,verifyGuestOsPhases}=require('./guest-os-phases.cjs');
+const {guestOsPhases,assertPhase,verifyGuestOsPhases,verifyGuestOsChecks}=require('./guest-os-phases.cjs');
 
 function check(args){
  const r=spawnSync('python3',['-u',...args],{encoding:'utf8',timeout:120000});
@@ -59,6 +59,41 @@ function check(args){
    failed++;verify([]);
   }),/Exact ordered/);
   assert.equal(failed,1,'No later phase after failed evidence');
+  // Exercise the same complete sequence used by the actual selected OS
+  // stage. Host checker stdout is real; only the guest transport is replaced.
+  const core=[
+   {label:'os_processes_'+cc, command:'python3 -u tools/check_os_processes.py --compiler '+cc,timeout:180000,fields:{compiler:cc}},
+   {label:'os_fd_io_'+cc, command:'python3 -u tools/check_os_fd_io.py --compiler '+cc,timeout:240000,fields:{compiler:cc}},
+   {label:'os_mapping_'+cc, command:'python3 -u tools/check_os_mapping.py --compiler '+cc,timeout:240000,fields:{compiler:cc}}
+  ];
+  const all=[...core,...phases];
+  const outputs=[...core.map(p=>check(p.command.split(' ').slice(2))),...actual];
+  const allSeen=[];
+  await verifyGuestOsChecks(null,null,{},cc,undefined,async(_send,_frame,_report,label,command,timeout,fields,file,verify)=>{
+   const expected=all[allSeen.length],lines=outputs[allSeen.length];
+   assert.deepEqual({label,command,timeout,fields},{label:expected.label,command:expected.command,timeout:expected.timeout,fields:expected.fields});
+   assert.equal(file,'test-results/os-guest.json');
+   verify(lines);
+   // Every required original/edit, wrong-result, Run Only and CLI marker
+   // must still reject omission, duplication and unrelated evidence.
+   for(const marker of lines.filter(line=>line.startsWith('PASS '))){
+    assert.throws(()=>verify(lines.filter(line=>line!==marker)));
+    assert.throws(()=>verify([...lines,marker]));
+   }
+   assert.throws(()=>verify(['PASS unrelated result']));
+   allSeen.push(label);
+  });
+  assert.deepEqual(allSeen,all.map(p=>p.label));
+  assert.equal(new Set(allSeen).size,11);
+  for(const failAt of [0,2,3,10]){
+   let invoked=0;
+   await assert.rejects(verifyGuestOsChecks(null,null,{},cc,undefined,async(_send,_frame,_report,_label,_command,_timeout,_fields,_file,verify)=>{
+    const index=invoked++;
+    verify(index===failAt?[]:outputs[index]);
+   }));
+   assert.equal(invoked,failAt+1,'No later OS contract after failed evidence');
+  }
+  await assert.rejects(verifyGuestOsChecks(null,null,{},'unknown'),/Unknown guest compiler/);
   for(const tool of ['e24','loopback']){
    for(const flags of [['--phase','unknown'],['--phase','core','--learner-edited']]){
     const r=spawnSync('python3',['tools/check_os_'+tool+'.py','--compiler',cc,...flags],{encoding:'utf8'});
@@ -66,6 +101,6 @@ function check(args){
     assert.equal(r.stdout,'');
    }
   }
-  console.log('PASS '+cc+' original full and separate OS core, Run Only and learner CLI phase evidence; missing/duplicate/wrong/out-of-order and fail-closed controls');
+  console.log('PASS '+cc+' all eleven actual checker outputs, original full and separate OS core, Run Only and learner CLI phase evidence; missing/duplicate/wrong/out-of-order and fail-closed controls');
  }
 })().catch(error=>{console.error(error);process.exitCode=1});

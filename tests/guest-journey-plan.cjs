@@ -6,12 +6,15 @@ const {performance}=require('node:perf_hooks');
 
 const plans=Object.freeze({
  c:Object.freeze({
-  all:Object.freeze(['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive']),
+  all:Object.freeze(['bootstrap','simd-foundations','performance','os','architecture','tinydb','manual','archive']),
   // Retain the former all-architecture diagnostic command for local use.
-  architecture:Object.freeze(['bootstrap','simd-foundations','performance','architecture','manual']),
+  architecture:Object.freeze(['bootstrap','simd-foundations','performance','os','architecture','manual']),
   tinydb:Object.freeze(['bootstrap','tinydb','archive']),
+  'tinydb-learner':Object.freeze(['bootstrap','tinydb','archive']),
+  'tinydb-reference':Object.freeze(['bootstrap','tinydb-reference']),
   simd:Object.freeze(['bootstrap','simd-foundations']),
   performance:Object.freeze(['bootstrap','performance']),
+  os:Object.freeze(['bootstrap','os']),
   machine:Object.freeze(['bootstrap','architecture','manual'])
  }),
  go:Object.freeze({all:Object.freeze(['bootstrap','archive'])})
@@ -42,7 +45,7 @@ function createGuestJourney(kind,mode='all',now=()=>performance.now()){
   complete(){finish('success');},
   async run(name,task){
    // A typo must not silently omit a required journey.
-   assert.ok(plans[kind].all.includes(name),'Unknown guest stage: '+name);
+   assert.ok(Object.values(plans[kind]).some(stages=>stages.includes(name)),'Unknown guest stage: '+name);
    if(!plan.includes(name))return;
    begin(name);
    try{await task();finish('success');}

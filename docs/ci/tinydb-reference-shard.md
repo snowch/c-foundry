@@ -1,0 +1,79 @@
+# Bounded independent TinyDB reference shard (#104)
+
+This package is staged against the corrected #149 candidate, not accepted main.
+No timeout, compiler flags, learner command, substantive contract, runner
+permissions, package scripts, native/platform gate or Pages artifact changes.
+
+## Ownership
+
+- Existing local default `node tests/self-hosted-linux.cjs c` and local
+  diagnostic `c tinydb` retain the full cumulative order (starter rejection,
+  independent reference and edited checks, followed by real work recovery).
+- Required `guest-checks` selects `c tinydb-learner`. It runs both compilers'
+  real intended starter failures, each previously required edited check in
+  checkpoint order, exact module downloads, and the same actual archive
+  export, fresh offline guest, wrong-name/oversize negative controls, real
+  upload and restored contracts. All edited sources are now verified by
+  SHA-256 of the literal expected bytes rather than just an edit marker.
+- Required `guest-reference-checks` selects `c tinydb-reference`. It repeats
+  the real bootstrap, runs the two actual reference invocations per checkpoint
+  in a separate disposable guest, and preserves independently expected output,
+  including column target/macro evidence. The reference source path is selected
+  by the original project driver. The planner observer's angle include selects
+  the reference first through the original include order. The downloaded
+  profile must have exact checkout source/adapter/header byte identities.
+- Roles are independent: no guest state, learner data, generated objects,
+  compiled binaries, artifacts, successful result, or browser state passes
+  between them. Existing restored-phase private object pilot remains strictly
+  within the fresh recovery guest, after module digest validation.
+- On the prior nine-module scope, original cumulative profile 48 invocations/297
+  logical translation units = stateful learner 30/189 + reference 18/108.
+  The full restored profile remains nine invocations/54 logical units with
+  unchanged fresh link, test and reuse-lineage obligations.
+- The ten-module F1 cumulative profile is 54 invocations/363 logical
+  translation units = stateful learner 34/233 + reference 20/130. The
+  restored profile remains the ten real contracts (10/65); its independent
+  analytics observer selects the exact reference column through the
+  reference-first include order for the reference job and the edited
+  portable column in the learner/restore journey. The reference guest
+  additionally checks the indirect column source against the checkout
+  SHA-256 before each analytics compiler invocation. The existing strict
+  observed dispatch, exhaustive row oracle, exact ordered aggregate and
+  failure/rejection checks remain in force. No time saving follows
+  automatically from these counts.
+
+Each required shard builds the exact checkout, checks site identity before and
+after, uses a distinct diagnostic artifact and reports to the same stable
+fail-closed aggregate. The aggregate requests nine exact successful
+dependencies and eight equal site identities. Native and all eight platform/
+exchange contexts remain required, as do the unchanged main-only publication
+dependencies. Total expected PR success contexts: nineteen, deploy skipped.
+The advisory planner conservatively includes both TinyDB roles for shared
+helpers; unknown source/workflow changes still require the full workflow.
+
+## Actual prior evidence (not a benchmark of this package)
+
+Nine-module #148 PR run 47525601301 / main 47540376181 / old #149
+47540872328 cumulative guest commands were 54:47 / 73:29 / 74:27.
+The #148 main job took 74:29 with a 90-minute cap. Actual compiler/link was
+2522s versus 3403s versus 3438s for the same 48/297 cumulative profile;
+test execution only 3–4s. #149 old cumulative job passed nine restored
+contracts and no-origin recovery, although the overall #149 run failed
+other independent checks. No new hosted execution was initiated here.
+
+F1 increases cumulative logical TUs to 363; future F2–F5 increase them to 435, 597, 835 and 937.
+Rerun exact phase ownership on each actual accepted base (including
+analytics/operator adapters, same journal-owner and service flags, and all
+new independent reference and restored oracles). The purpose is to provide
+near-term capacity, not declare the 25–45m aim met. Even this separation
+may be inadequate by F3. Measure per-project/compiler/phase, actual runner
+queue and raw runner minutes, same-work warm/cold variation, fresh links and
+new restored POSIX fallback. No arbitrary timeout increase, assumed
+parallel hosted capacity, or gate relaxation. Do not hold curriculum
+indefinitely for speculative optimization. Never treat this staging checkpoint
+as merge approval or publication.
+
+The later optional [independent POSIX guest partition](os-guest-shard.md)
+adds a peer job without changing the reference or learner roles. On that
+combined preview the aggregate expects ten dependency successes, nine
+identical fingerprints and twenty successful PR contexts.

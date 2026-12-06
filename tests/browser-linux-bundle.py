@@ -3,6 +3,8 @@
 import hashlib
 import io
 import json
+import subprocess
+import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 
@@ -32,6 +34,7 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
         assert chapter['execution']['mode']==('both' if chapter['id']=='os-ipc' else 'linux')
         for topic in chapter['topics']:
             assert f"c-foundry/native/examples/{chapter['id']}-{topic['id']}/main.c" in names
+    assert 'c-foundry/tools/check_examples.py' in names
     assert 'c-foundry/tools/check_os_e24.py' in names
     assert 'c-foundry/tools/check_os_loopback.py' in names
     for i in range(1,4):
@@ -42,12 +45,25 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
             assert 'c-foundry/native/debugging/'+lab+'/'+file in names
     for project in ('record-store','binary-record','tinydb'):
         assert 'c-foundry/native/projects/'+project+'/tests.c' in names
-    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c','planner-index-observer.h','planner-index-observer.c','recovery.c','recovery.h','recovery-tests.c','RECOVERY.md','.reference/recovery.c','app.c','app.h','app-tests.c','APP.md','.reference/app.c','column.c','column.h','column-tests.c','COLUMN.md','.reference/column.c','.reference/column-portable.c'):
+    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c','planner-index-observer.h','planner-index-observer.c','recovery.c','recovery.h','recovery-tests.c','RECOVERY.md','.reference/recovery.c','app.c','app.h','app-tests.c','APP.md','.reference/app.c','column.c','column.h','column-tests.c','COLUMN.md','.reference/column.c','.reference/column-portable.c','analytics.c','analytics.h','analytics-tests.c','ANALYTICS.md','.reference/analytics.c','analytics-column-observer.c','analytics-column-observer.h','analytics-packed-observer.h'):
         assert 'c-foundry/native/projects/tinydb/'+file in names
     assert 'c-foundry/tools/check_tinydb_column.py' in names
+    assert 'c-foundry/tools/check_tinydb_analytics.py' in names
+# The learner-facing Part 11 practice command must be accepted by the exact
+# downloadable native example runner, without a stale manually maintained limit.
+checker=[sys.executable,str(root/'tools/check_examples.py')]
+choices='{'+','.join(map(str,range(1,len(course['parts'])+1)))+'}'
+help_text=subprocess.run(checker+['--help'],capture_output=True,text=True,check=True).stdout
+assert '--part '+choices in help_text,help_text
+for invalid in (0,len(course['parts'])+1):
+    result=subprocess.run(checker+['--part',str(invalid)],capture_output=True,text=True)
+    assert result.returncode==2 and 'invalid choice' in result.stderr,result.stderr
+print('PASS example runner accepts all current curriculum part choices, including Part 11')
 source_index=json.loads((root/'dist/assets/browser-linux-sources.json').read_text())
 assert source_index['format']==1
 assert 'native/projects/tinydb/column.c' in source_index['files']
+assert 'native/projects/tinydb/analytics.c' in source_index['files']
+assert 'native/projects/tinydb/analytics-packed-observer.h' in source_index['files']
 for path,code in source_index['files'].items():
     assert path.startswith('native/') and Path(path).suffix in {'.c','.h'}
     assert code==(root/path).read_text()
