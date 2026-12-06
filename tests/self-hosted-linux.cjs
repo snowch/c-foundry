@@ -6,7 +6,7 @@ const {verifyGuestInputLibraries}=require('./guest-input-libraries.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
-const {verifyGuestOsPhases}=require('./guest-os-phases.cjs');
+const {verifyGuestOsChecks}=require('./guest-os-phases.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
@@ -160,21 +160,18 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      for(const name of ['pointer shape','pointee const','pointer const','unsupported generic','opaque type'])assert.equal(lines.filter(line=>line==='PASS E1 compile-only diagnostic: '+name).length,1);
      for(const marker of ['PASS E1 controlled allocation failure retains output','PASS E1 separate translation units and opaque caller','PASS E1 static archive link','PASS E1 opaque first/last, rejected indices and zero-length owner','PASS E1 safe wrong-status setter rejected','PASS E1 opaque controlled allocation failure and exact release accounting'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
-    await runTinydbStage(send,frame,perfReport,'os_processes_'+cc,'python3 -u tools/check_os_processes.py --compiler '+cc,180000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const marker of ['PASS E2 independent original/edit: os-processes-1','PASS E2 independent original/edit: os-processes-2','PASS E2 controlled fork/exec failure and truncated pipe rejection','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-1','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-2'])assert.equal(lines.filter(line=>line===marker).length,1);
-    });
-    await runTinydbStage(send,frame,perfReport,'os_fd_io_'+cc,'python3 -u tools/check_os_fd_io.py --compiler '+cc,240000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const marker of ['PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor','PASS E2.2 scripted write original/edit and literal accepted bytes','PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected','PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection','PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection'])assert.equal(lines.filter(line=>line===marker).length,1);
-    });
-    await runTinydbStage(send,frame,perfReport,'os_mapping_'+cc,'python3 -u tools/check_os_mapping.py --compiler '+cc,240000,{compiler:cc},'test-results/performance-guest.json',lines=>{
-     for(const marker of ['PASS E2.3 shared mapping original/edit and bounded rejections','PASS E2.3 actual mapping and synchronization failures','PASS E2.3 private original/edit and shared discriminator','PASS E2.3 actual learner CLI accepts both edits, rejects wrong bytes, preserves sources'])assert.equal(lines.filter(line=>line===marker).length,1);
-    });
-    await verifyGuestOsPhases(send,frame,perfReport,cc);
    }
    await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls','python3 -u tools/check_project_object_reuse.py',420000,{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{
     assert.equal(lines.filter(line=>line.startsWith('PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes')).length,1);
    });
    console.log('PASS real guest GCC/Clang count-only performance originals, edits and separate-TU correctness');
+   });
+   await journey.run('os',async()=>{
+   const osReport={stages:[],lastCompleted:null};
+   for(const cc of ['gcc','clang']){
+    await verifyGuestOsChecks(send,frame,osReport,cc);
+   }
+   console.log('PASS real guest GCC/Clang POSIX and loopback originals, edits and independent controls');
    });
    await journey.run('architecture',async()=>{
    await send('cd /root/work/c-foundry && python3 tools/check_machine_build.py --compiler gcc && python3 tools/check_machine_build.py --compiler clang && echo __BUILD_ARTIFACTS_PASSED__');

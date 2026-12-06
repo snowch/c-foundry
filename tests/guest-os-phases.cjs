@@ -40,8 +40,24 @@ function guestOsPhases(cc){
 function assertPhase(lines,markers){
  assert.deepEqual(lines.filter(line=>line.startsWith('PASS ')),markers,'Exact ordered current OS phase markers required');
 }
-async function verifyGuestOsPhases(send,frame,report,cc,file='test-results/performance-guest.json',runStage=runTinydbStage){
+async function verifyGuestOsPhases(send,frame,report,cc,file='test-results/os-guest.json',runStage=runTinydbStage){
  for(const {label,command,timeout,fields,markers} of guestOsPhases(cc))
   await runStage(send,frame,report,label,command,timeout,fields,file,lines=>assertPhase(lines,markers));
 }
-module.exports={guestOsPhases,assertPhase,verifyGuestOsPhases};
+// All eleven previously required POSIX commands per compiler remain in
+// their original order, with the same guest command, timeout and evidence
+// assertion. These checkers use independent temporary workspaces.
+async function verifyGuestOsChecks(send,frame,report,cc,file='test-results/os-guest.json',runStage=runTinydbStage){
+ assert.ok(['gcc','clang'].includes(cc),'Unknown guest compiler');
+ await runStage(send,frame,report,'os_processes_'+cc,'python3 -u tools/check_os_processes.py --compiler '+cc,180000,{compiler:cc},file,lines=>{
+     for(const marker of ['PASS E2 independent original/edit: os-processes-1','PASS E2 independent original/edit: os-processes-2','PASS E2 controlled fork/exec failure and truncated pipe rejection','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-1','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-2'])assert.equal(lines.filter(line=>line===marker).length,1);
+ });
+ await runStage(send,frame,report,'os_fd_io_'+cc,'python3 -u tools/check_os_fd_io.py --compiler '+cc,240000,{compiler:cc},file,lines=>{
+     for(const marker of ['PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor','PASS E2.2 scripted write original/edit and literal accepted bytes','PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected','PASS E2.2 actual short-positive truncated frame and wrong-read-advance rejection','PASS E2.2 exact symbolic success/EIO/EAGAIN result and wrong-error rejection'])assert.equal(lines.filter(line=>line===marker).length,1);
+ });
+ await runStage(send,frame,report,'os_mapping_'+cc,'python3 -u tools/check_os_mapping.py --compiler '+cc,240000,{compiler:cc},file,lines=>{
+     for(const marker of ['PASS E2.3 shared mapping original/edit and bounded rejections','PASS E2.3 actual mapping and synchronization failures','PASS E2.3 private original/edit and shared discriminator','PASS E2.3 actual learner CLI accepts both edits, rejects wrong bytes, preserves sources'])assert.equal(lines.filter(line=>line===marker).length,1);
+ });
+ await verifyGuestOsPhases(send,frame,report,cc,file,runStage);
+}
+module.exports={guestOsPhases,assertPhase,verifyGuestOsPhases,verifyGuestOsChecks};
