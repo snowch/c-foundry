@@ -1,0 +1,1299 @@
+{
+  "kind": "host-native-only",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "strictFlags": [
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-O1",
+    "-g"
+  ],
+  "compilers": {
+    "gcc": {
+      "available": true,
+      "version": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "variants": [
+        {
+          "route": "ship/5",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086",
+          "sourceFiles": {
+            "main.c": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-5/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-firfc5qq/example"
+            ],
+            "exit": 0,
+            "stdout": "stream_closed=1 rows=1 equal=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/5",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "c5159bcc3f42586407351030e7cfb22f3cc018a5d1b501dc81c92afbc4e96403",
+          "sourceFiles": {
+            "main.c": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-5/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-46h59f5f/example"
+            ],
+            "exit": 0,
+            "stdout": "stream_closed=1 rows=2 equal=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/5",
+          "variant": "duplicate-rejected",
+          "file": "main.c",
+          "sourceSha256": "0bb1323f89d4d0b7aed172277360afa52eee84be48fe30d1c18894bdd48d9b6f",
+          "sourceFiles": {
+            "main.c": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-5/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-dunn33ae/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/6",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb",
+          "sourceFiles": {
+            "main.c": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-6/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-vzfbudw9/example"
+            ],
+            "exit": 0,
+            "stdout": "version=2 rejected=1 status=bad header retained=1 rows=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/6",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "e585bf8765d5399503eaf3191993b753cf5053038eef73b9178a404b9da3348c",
+          "sourceFiles": {
+            "main.c": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-6/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-42g60dqe/example"
+            ],
+            "exit": 0,
+            "stdout": "version=3 rejected=1 status=bad header retained=1 rows=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/6",
+          "variant": "supported-empty",
+          "file": "main.c",
+          "sourceSha256": "d30dc80164ec72d30c78f41cf92cae077e7fdc2fe884c79f0edd0fbd77f976e4",
+          "sourceFiles": {
+            "main.c": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-6/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-gcl6d2w_/example"
+            ],
+            "exit": 0,
+            "stdout": "version=1 rejected=0 status=ok retained=0 rows=0\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/7",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334",
+          "sourceFiles": {
+            "main.c": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334"
+          },
+          "independentFixture": {
+            "bytes": 88,
+            "sha256": "ed63aea9015b1dbd5f08a571105f7c09dd34d30525ad1faddc828436122a306a"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-7/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-h7jm26xs/example"
+            ],
+            "exit": 0,
+            "stdout": "release fixture rows=2 bytes=88 equal=1 exact=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/7",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "b9e29166de49f08f859eebc96a0bee59ff4665c797515c6a99391f112bf1bde9",
+          "sourceFiles": {
+            "main.c": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334"
+          },
+          "independentFixture": {
+            "bytes": 128,
+            "sha256": "bde64d5d86fa7f575911c0e644059dc5b0b8d3a67883b9348a392492335021c5"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-7/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-9zwe0o1n/example"
+            ],
+            "exit": 0,
+            "stdout": "release fixture rows=3 bytes=128 equal=1 exact=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/7",
+          "variant": "insert-only-old-oracle",
+          "file": "main.c",
+          "sourceSha256": "c6fa7553fffcf61af4baa5a8c6e4ea802947de732268258fadbe39104e39cff8",
+          "sourceFiles": {
+            "main.c": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-7/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-c18j11dk/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "ship/7",
+          "variant": "wrong-independent-byte",
+          "file": "main.c",
+          "sourceSha256": "3984307229bc987f9785d003e1dabc4730708d2eb62a535f395b63feff7a3044",
+          "sourceFiles": {
+            "main.c": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/ship-7/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-88lml845/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/8",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59",
+          "sourceFiles": {
+            "main.c": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-8/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-3lgqq7_d/example"
+            ],
+            "exit": 0,
+            "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/8",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "828d7aac9e7d3ff5792bf06cb31ddeed5a321350bc7da4c244df9b06fcfc2c44",
+          "sourceFiles": {
+            "main.c": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-8/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-k9n0sobn/example"
+            ],
+            "exit": 0,
+            "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740994 small_increment_lost=0 lost=2 spacing=2\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/8",
+          "variant": "four-increment",
+          "file": "main.c",
+          "sourceSha256": "3db90781341fd5b16ffdc18e141e56fd6508ca21502bf8afadcc761be9b883c3",
+          "sourceFiles": {
+            "main.c": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-8/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-_wphd8z4/example"
+            ],
+            "exit": 0,
+            "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740996 small_increment_lost=0 lost=4 spacing=2\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/9",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20",
+          "sourceFiles": {
+            "main.c": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-9/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-qec7gdl6/example"
+            ],
+            "exit": 0,
+            "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nnan_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/9",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "6b1edee4ccc1b87cc59db332ed67aeaf767dd66460add81d6fc97dbe0571a1e2",
+          "sourceFiles": {
+            "main.c": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-9/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-be5zxto8/example"
+            ],
+            "exit": 0,
+            "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\ninf_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/9",
+          "variant": "malformed",
+          "file": "main.c",
+          "sourceSha256": "d52b57d360c46c758cb4c86ca17f1cad5e83535dfb7a7482ce191f56eb43faec",
+          "sourceFiles": {
+            "main.c": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-9/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-5_lm2tuk/example"
+            ],
+            "exit": 0,
+            "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nmalformed_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/9",
+          "variant": "separate-finite-probe",
+          "file": "main.c",
+          "sourceSha256": "0477fc9e32dd1be8a97b0259900d8bddcb54d62d9b940eafa9555d8e3f3d8470",
+          "sourceFiles": {
+            "main.c": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-9/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-z_qhzm70/example"
+            ],
+            "exit": 0,
+            "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nprobe_accepted=1 value=0.50\nfinite_accepted=1 value=-1.25\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/10",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783",
+          "sourceFiles": {
+            "main.c": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-10/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-do874i3c/example"
+            ],
+            "exit": 0,
+            "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/10",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "141548b1c22ed44efce48588e31dbb0c957bf720babddffe571950993dd46db4",
+          "sourceFiles": {
+            "main.c": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-10/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-4r2cn4aj/example"
+            ],
+            "exit": 0,
+            "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=0 finite_subnormal=1 lost_is_subnormal=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "c-guarantees/10",
+          "variant": "wrong-capability-guard",
+          "file": "main.c",
+          "sourceSha256": "45e1adc7957a74671eb31ee4c1c042ccab9366fbcc54bd2680413cfabffb8bb9",
+          "sourceFiles": {
+            "main.c": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/c-guarantees-10/main.c",
+              "-lm",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-i4zip9sm/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/1",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581",
+          "sourceFiles": {
+            "main.c": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-1/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-vrsen09s/example"
+            ],
+            "exit": 0,
+            "stdout": "portable\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/1",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "4ee733870a677fa050496be8fb45375d1be50c29a393586cc752e51efba36ae0",
+          "sourceFiles": {
+            "main.c": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-1/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-gpst6tvb/example"
+            ],
+            "exit": 0,
+            "stdout": "still portable\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/1",
+          "variant": "compile-failed",
+          "file": "main.c",
+          "sourceSha256": "a0cd82db0b48f51d79f4b38b829b3624f89d2f57d23e654393fd6e92cd078616",
+          "sourceFiles": {
+            "main.c": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-1/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "native/examples/portable-c-1/main.c: In function 'main':\nnative/examples/portable-c-1/main.c:6:32: error: expected ')' before 'file'\n    6 |     int ok = fputs(\"portable\\n\" file) >= 0 && fflush(file) == 0 && fseek(file, 0, SEEK_SET) == 0;\n      |                   ~            ^~~~~\n      |                                )\nnative/examples/portable-c-1/main.c:6:14: error: too few arguments to function 'fputs'\n    6 |     int ok = fputs(\"portable\\n\" file) >= 0 && fflush(file) == 0 && fseek(file, 0, SEEK_SET) == 0;\n      |              ^~~~~\nIn file included from native/examples/portable-c-1/main.c:1:\n/usr/include/stdio.h:707:12: note: declared here\n  707 | extern int fputs (const char *__restrict __s, FILE *__restrict __stream)\n      |            ^~~~~\n"
+          },
+          "status": "build-failed"
+        },
+        {
+          "route": "portable-c/4",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+          "sourceFiles": {
+            "core.c": "5eac4124546c04d2838561907be90dcfbab2d2cfbd59d5d5e2e595cf8844b03c",
+            "host.c": "68b9a0fed8c4a98edfb247226036380c91ca07889fada4edefd1441836099ad3",
+            "main.c": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+            "sink.h": "051b562676d407f7edf28c5d80385677d341447c5323bd4a14aa649d375b42e8"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-4/main.c",
+              "native/examples/portable-c-4/core.c",
+              "native/examples/portable-c-4/host.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-qccnbq3a/example"
+            ],
+            "exit": 0,
+            "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/4",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "a439098ddd37fe04fda259a9f6451e72eb3402ce64d84bf5ad273c37dc203115",
+          "sourceFiles": {
+            "core.c": "5eac4124546c04d2838561907be90dcfbab2d2cfbd59d5d5e2e595cf8844b03c",
+            "host.c": "68b9a0fed8c4a98edfb247226036380c91ca07889fada4edefd1441836099ad3",
+            "main.c": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+            "sink.h": "051b562676d407f7edf28c5d80385677d341447c5323bd4a14aa649d375b42e8"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-4/main.c",
+              "native/examples/portable-c-4/core.c",
+              "native/examples/portable-c-4/host.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-hua7em6q/example"
+            ],
+            "exit": 0,
+            "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=0 short_bytes=4 prefix_ok=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/4",
+          "variant": "three-bytes-still-partial",
+          "file": "main.c",
+          "sourceSha256": "a1fcab6fe29f7bfcec6416be678dcfa40583827e1ee8d923604a5cd402efc203",
+          "sourceFiles": {
+            "core.c": "5eac4124546c04d2838561907be90dcfbab2d2cfbd59d5d5e2e595cf8844b03c",
+            "host.c": "68b9a0fed8c4a98edfb247226036380c91ca07889fada4edefd1441836099ad3",
+            "main.c": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+            "sink.h": "051b562676d407f7edf28c5d80385677d341447c5323bd4a14aa649d375b42e8"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-4/main.c",
+              "native/examples/portable-c-4/core.c",
+              "native/examples/portable-c-4/host.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-10gjec78/example"
+            ],
+            "exit": 0,
+            "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=3 prefix_ok=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/9",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955",
+          "sourceFiles": {
+            "main.c": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-9/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-houwgjnq/example"
+            ],
+            "exit": 0,
+            "stdout": "revisited=1 clean_eof=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/9",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "246c45a3ed94b5cf41a957b055b4df31524a4fdb919b39b6d11b28848dba6bf1",
+          "sourceFiles": {
+            "main.c": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-9/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-uaw3a_2a/example"
+            ],
+            "exit": 0,
+            "stdout": "revisited=1 clean_eof=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/9",
+          "variant": "missing-second-record",
+          "file": "main.c",
+          "sourceSha256": "921dc7d9753a40a6ca513fadc9a142554cacdef51f437851fde1b937d7faecba",
+          "sourceFiles": {
+            "main.c": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-9/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-o5cukqpr/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "portable-c/9",
+          "variant": "observe-record",
+          "file": "main.c",
+          "sourceSha256": "a2f0074a7eb5b97ea401402c83fee8f76e5edfd15fbf698f3b2e332254c3d0b5",
+          "sourceFiles": {
+            "main.c": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/portable-c-9/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-vpryl6nt/example"
+            ],
+            "exit": 0,
+            "stdout": "revisited=1 clean_eof=1\nsecond=Linus again=Linus\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "hardening-tinydb/2",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+          "sourceFiles": {
+            "codec.c": "83369221e7a906175bb62688bd836ac6e5dfb087824a09886cc071d8f65a2745",
+            "main.c": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+            "portable.h": "54ee9be0fab383b7116f5db82f3f8aebe09aca2623b97c704b8ee87c1b25ef0a"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/hardening-tinydb-2/main.c",
+              "native/examples/hardening-tinydb-2/codec.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-mn1pswiq/example"
+            ],
+            "exit": 0,
+            "stdout": "accepted=0 preserved=1 count=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "hardening-tinydb/2",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "be19c4143979637ab061b93b82e5e7478195ee21c48094f9b9d56e16c13f28ea",
+          "sourceFiles": {
+            "codec.c": "83369221e7a906175bb62688bd836ac6e5dfb087824a09886cc071d8f65a2745",
+            "main.c": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+            "portable.h": "54ee9be0fab383b7116f5db82f3f8aebe09aca2623b97c704b8ee87c1b25ef0a"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/hardening-tinydb-2/main.c",
+              "native/examples/hardening-tinydb-2/codec.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-ikzd_jfs/example"
+            ],
+            "exit": 0,
+            "stdout": "accepted=1 preserved=0 count=0\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        },
+        {
+          "route": "hardening-tinydb/2",
+          "variant": "unsupported-two",
+          "file": "main.c",
+          "sourceSha256": "ca742b61ac792d7f59592b86f2f0ae9769174c825f6bfc2a7db775e96c9ac699",
+          "sourceFiles": {
+            "codec.c": "83369221e7a906175bb62688bd836ac6e5dfb087824a09886cc071d8f65a2745",
+            "main.c": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+            "portable.h": "54ee9be0fab383b7116f5db82f3f8aebe09aca2623b97c704b8ee87c1b25ef0a"
+          },
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/hardening-tinydb-2/main.c",
+              "native/examples/hardening-tinydb-2/codec.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-t77m4383/example"
+            ],
+            "exit": 0,
+            "stdout": "accepted=0 preserved=1 count=1\n",
+            "stderr": ""
+          },
+          "status": "ran"
+        }
+      ],
+      "workspaceControls": {
+        "release": {
+          "build": {
+            "command": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/persistence-5/main.c",
+              "-o",
+              "example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          "run": {
+            "command": [
+              "/dev/shm/ne3-release-9f9i4dbg/example"
+            ],
+            "exit": 0,
+            "stdout": "exported=1 imported=1 rows=2 equal=1\n",
+            "stderr": ""
+          },
+          "check": {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "/dev/shm/native-ne3-prep/tools/check_release_fixture.py",
+              "/dev/shm/ne3-release-9f9i4dbg/run/people.tdb"
+            ],
+            "exit": 0,
+            "stdout": "PASS original TDB1 fixture: 88 bytes; ID1 Ada90; ID2 Grace80\n",
+            "stderr": ""
+          },
+          "actualArtifactHex": "54444231012802000100000041646100000000000000000000000000000000000000000000000000000000005a00000002000000477261636500000000000000000000000000000000000000000000000000000050000000",
+          "sha256": "ed63aea9015b1dbd5f08a571105f7c09dd34d30525ad1faddc828436122a306a"
+        },
+        "readerCompatibility": {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "/dev/shm/native-ne3-prep/tools/check_reader_compatibility.py",
+            "--compiler",
+            "/usr/bin/gcc"
+          ],
+          "exit": 0,
+          "stdout": "PASS canonical-empty: CLI accept; audit accept\nPASS canonical-one: CLI accept; audit accept\nPASS canonical-eight: CLI accept; audit accept\nPASS canonical-nine: CLI accept; audit reject/preserve\nPASS canonical-128: CLI accept; audit reject/preserve\nPASS noncanonical-padding: CLI accept; audit reject/preserve\nPASS malformed-utf8: CLI reject; audit reject/preserve\nPASS unknown-version: CLI reject; audit reject/preserve\n",
+          "stderr": ""
+        }
+      }
+    },
+    "clang": {
+      "available": false
+    }
+  }
+}
