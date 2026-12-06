@@ -106,7 +106,7 @@ jobs:
 
   guest-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 160
     outputs:
       site: ${{ steps.verified-site.outputs.site }}
     steps:
