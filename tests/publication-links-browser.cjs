@@ -96,6 +96,8 @@ async function main() {
       assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'), release.id);
       const download = page.locator('#linux-bundle');
       assert.equal(await download.getAttribute('download'), 'c-foundry-browser.tar.gz');
+      assert.equal(await download.getAttribute('aria-describedby'), 'linux-bundle-status');
+      assert.equal(await page.locator('#linux-bundle-status').getAttribute('role'), 'status');
       const archive = await checkLink(page, download, bundle, null, offline);
       assert.equal(archive.bytes, bundleIdentity.bytes);
       assert.equal(archive.sha256, bundleIdentity.sha256);
@@ -122,15 +124,24 @@ async function main() {
         'manuals/NOTICE.md', /# Bundled Linux manual pages[\s\S]*Linux man-pages 6.16/, offline);
       assert.ok(await reader.locator('a[href^="#/manual/"]').count(), 'Hash-relative manual navigation is preserved');
     }
+    async function downloadExact(page, activate) {
+      const link = page.locator('#linux-bundle'), before = page.url();
+      const [download] = await Promise.all([page.waitForEvent('download'), activate(link)]);
+      assert.equal(download.suggestedFilename(), 'c-foundry-browser.tar.gz');
+      assert.equal(await download.failure(), null, 'Browser must finish the actual file download, not just emit an event');
+      assert.deepEqual(await fs.readFile(await download.path()), expectedArchive);
+      assert.equal(page.url(), before, 'Downloading must not navigate away from the lab');
+      pinned(await link.evaluate(el => el.href), url, release.id, bundle);
+    }
+    async function checkRequested(page) {
+      assert.match(await page.locator('#linux-bundle-status').textContent(), /Download requested.*Check your browser/);
+      assert.equal(await page.locator('#linux-bundle').getAttribute('aria-disabled'), null);
+    }
     // Direct hash load, and a separate home-to-Linux route transition.
     const direct = await online.newPage();
     await direct.goto(url + '#/linux');
     await checkLinux(direct);
-    const downloaded = direct.waitForEvent('download');
-    await direct.locator('#linux-bundle').click();
-    const download = await downloaded;
-    assert.equal(download.suggestedFilename(), 'c-foundry-browser.tar.gz');
-    assert.deepEqual(await fs.readFile(await download.path()), expectedArchive);
+    await downloadExact(direct, link => link.click());
     const route = await online.newPage();
     await route.goto(url + '#/course');
     await route.locator('#linux-nav').click();
@@ -142,7 +153,7 @@ async function main() {
 
     // Use the actual Save offline copy action and a fresh offline page, not an
     // artificial cache seeded by the test. Locally stored drafts remain intact.
-    const saved = await browser.newContext({viewport: {width: 390, height: 844}});
+    const saved = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true});
     const page = await saved.newPage();
     await page.goto(url + '#/chapter/first-program/1');
     await page.locator('#editor').fill('#include <stdio.h>\nint main(void){puts("keep draft");return 0;}\n');
@@ -152,6 +163,12 @@ async function main() {
       null, {timeout: 120000});
     await page.locator('#app-status-close').click();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    // A controlled online document also downloads exactly the current bytes.
+    await page.goto(url + '#/linux');
+    await checkLinux(page);
+    await downloadExact(page, link => link.press('Enter'));
+    await checkRequested(page);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'linux-bundle');
     // navigator.onLine is a browser connectivity hint, not proof of actual
     // origin reachability (in particular for a new page in an offline context).
     // First prove the actual pinned archive can be reached independently;
@@ -168,13 +185,74 @@ async function main() {
     console.log('Origin independently refused connection; fresh page navigator.onLine=' +
       await offlinePage.evaluate(() => navigator.onLine));
     await checkLinux(offlinePage, true);
+    await downloadExact(offlinePage, link => link.tap());
+    await checkRequested(offlinePage);
     await checkManual(offlinePage, true);
     await offlinePage.locator('#linux-nav').click();
     await checkLinux(offlinePage, true);
+    await downloadExact(offlinePage, link => link.press('Enter'));
+    await checkRequested(offlinePage);
+    assert.equal(await offlinePage.evaluate(() => document.activeElement.id), 'linux-bundle');
+    console.log('PASS actual refused-origin downloads by touch and keyboard, exact current-release bytes');
+
+    // The archive was verified before disconnecting. Simulate later cache
+    // corruption without changing its length; a successful GET alone is not
+    // sufficient. Then evict it with the origin still unreachable. Neither
+    // attempt may export wrong bytes or claim that a download was requested.
+    const cacheName = `c-foundry:${url}:release-${release.id}`;
+    const cacheKey = new URL(bundle, url).href;
+    await offlinePage.evaluate(async ({cacheName, cacheKey}) => {
+      const cache = await caches.open(cacheName);
+      const response = await cache.match(cacheKey);
+      if (!response) throw Error('Saved archive missing before corruption control');
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      bytes[0] ^= 1;
+      await cache.put(cacheKey, new Response(bytes, {headers: response.headers}));
+    }, {cacheName, cacheKey});
+    let unexpectedDownloads = 0;
+    const unexpected = () => unexpectedDownloads++;
+    offlinePage.on('download', unexpected);
+    async function failedDownload() {
+      await offlinePage.locator('#linux-bundle').press('Enter');
+      await offlinePage.waitForFunction(() =>
+        document.querySelector('#linux-bundle-status').textContent.includes('Could not download') &&
+        !document.querySelector('#linux-bundle').hasAttribute('aria-disabled'));
+      const message = await offlinePage.locator('#linux-bundle-status').textContent();
+      assert.match(message, /Reconnect.*App status.*then try this link again/);
+      assert.doesNotMatch(message, /Download requested/);
+      assert.equal(await offlinePage.evaluate(() => document.activeElement.id), 'linux-bundle');
+      assert.equal(unexpectedDownloads, 0, 'No download may be dispatched for unavailable/incorrect bytes');
+      pinned(await offlinePage.locator('#linux-bundle').evaluate(el => el.href), url, release.id, bundle);
+    }
+    await failedDownload();
+    assert.equal(await offlinePage.evaluate(async ({cacheName, cacheKey}) =>
+      (await caches.open(cacheName)).delete(cacheKey), {cacheName, cacheKey}), true);
+    await failedDownload();
+    offlinePage.off('download', unexpected);
+    await offlinePage.goto(url + '#/chapter/first-program/1');
+    assert.match(await offlinePage.locator('#editor').inputValue(), /keep draft/);
+
+    // Bring the same origin back. The link can now retrieve the missing
+    // immutable asset and retry without a reload or replacing learner work.
+    await new Promise((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(Number(new URL(url).port), '127.0.0.1', () => {
+        server.off('error', reject);
+        resolve();
+      });
+    });
+    originStop = null;
+    await saved.setOffline(false);
+    assert.equal(await originStatus(probe + 'reconnected'), 200);
+    await offlinePage.locator('#linux-nav').click();
+    await downloadExact(offlinePage, link => link.press('Enter'));
+    await checkRequested(offlinePage);
+    assert.equal(await offlinePage.evaluate(() => document.activeElement.id), 'linux-bundle');
+    await checkLinux(offlinePage);
     await offlinePage.goto(url + '#/chapter/first-program/1');
     assert.match(await offlinePage.locator('#editor').inputValue(), /keep draft/);
     await saved.close();
-    console.log('PASS production Linux source bundle/download and runtime licence, dynamic manual source/licence, exactly one release prefix, duplicate 404 control, current offline bytes and preserved draft');
+    console.log('PASS production Linux source bundle/download and runtime licence, dynamic manual source/licence, exactly one release prefix, duplicate 404 control, actual offline downloads, corruption/eviction refusal, reconnect retry and preserved draft');
   } finally {
     await browser?.close();
     await stopOrigin();

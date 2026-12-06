@@ -31,3 +31,47 @@ No worker/cache protocol, release fingerprint selection, course content, guest
 runtime, or learner backup/restore behavior is changed. This is not a complete
 G runtime/discoverability review, a new public deployment check or physical
 device verification.
+
+## Actual offline source download activation
+
+Follow-up under the same #13 Package G finding, reviewed on corrected #150
+`b703622b50dd3f213fd20d1bf18e0dbd39104df9`. The earlier offline acceptance
+above checked the actual displayed URL using a page fetch, but that did not
+exercise the browser's native download navigation. On that source, the
+learner saved a complete fixture with **Save offline copy**, the independent
+HTTP probe changed from 200 to `ECONNREFUSED`, and a fresh controlled Chromium
+page still fetched and verified the archive. Activating the actual link on
+that page emitted a download with the expected filename, but its download
+failure was `canceled`; no file was saved.
+
+On a controlled published page, ordinary link activation now fetches the
+displayed release-pinned archive and its source-bundle manifest through the
+service worker. The link must match the release directory of the running
+Browser Linux script. Only when the archive's length and SHA-256 match that
+manifest does the page request a download of the resulting Blob with the
+existing filename. The visible status asks the learner to check their
+browser's downloads; it does not claim completion. Failed verification or
+retrieval does not steal focus and leaves the link retryable with an accessible status
+suggesting reconnection and App status repair. Uncontrolled online pages
+retain the native anchor, and the immutable href is never replaced by a Blob
+URL or an unversioned alias. Modified/native link actions are unchanged.
+
+The existing wired `tests/publication-links-browser.cjs` now also checks:
+
+* Uncontrolled online click and controlled online keyboard activation.
+* Fresh refused-origin saved page, 390 × 844 touchscreen activation, then
+  keyboard activation after visiting a manual and returning to Browser Linux.
+  Actual download completion, filename, and bytes must match the current
+  source archive, as well as the separate release and bundle manifest checks.
+* Same-length archive corruption and missing saved archive, with the origin
+  still refused, produce no download and accessible retry feedback while
+  retaining focus and the immutable link. Reconnection to the same origin
+  allows retry without a page reload; the lesson draft remains intact.
+
+Local acceptance used the real publication builder over the source-only
+`dist/` fixture with the exact generated runtime provenance notice; it did
+not assemble or boot the large Linux guest, exercise its work-archive export,
+test other browser engines, or deploy the public site. The ordinary
+`test:browser` build path continues to exercise the test over the complete
+production-built site. The optional course source download is distinct from
+Browser Linux's learner-work backup, which is unchanged.
