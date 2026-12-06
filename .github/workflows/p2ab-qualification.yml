@@ -1,0 +1,110 @@
+name: Optional exact P2A/B guest qualification
+
+# Branch-only isolated evidence, not a required workflow, no Pages deployment.
+on:
+  push:
+    branches: [experiment/p2ab-actual159-qualification]
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    name: optional P2 actual guest (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [simd-depth, performance-depth, learner-count-only]
+    steps:
+      - name: Check out exact launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: launcher
+      - name: Check out pinned actual F5 base
+        uses: actions/checkout@v4
+        with:
+          ref: cda543055b36840c1630209bb026e9f912623132
+          fetch-depth: 1
+          persist-credentials: false
+          path: candidate
+      - name: Import immutable evidence locally and verify exact A and B
+        working-directory: candidate
+        run: python3 ../launcher/experiments/p2ab-qualification/qualification.py import --evidence-dir "$RUNNER_TEMP/p2-proof"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact test dependencies
+        working-directory: candidate
+        run: npm ci
+      - name: Install Chromium and host dependencies
+        working-directory: candidate
+        run: npx playwright install --with-deps chromium
+      - name: Select locked Linux inputs
+        id: inputs
+        working-directory: candidate
+        run: |
+          python3 .github/scripts/pages_ci.py cache-paths > "$RUNNER_TEMP/p2-cache-paths"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          import os
+          lines=(Path(os.environ['RUNNER_TEMP'])/'p2-cache-paths').read_text().splitlines()
+          assert lines[0]=='paths<<EOF' and lines[-1]=='EOF'
+          assert all(Path(s).parts[:2]==('.cache','local-linux') for s in lines[1:-1])
+          print('paths<<EOF')
+          for s in lines[1:-1]: print('candidate/'+s)
+          print('EOF')
+          PY
+      - name: Restore validated locked input cache only (no write)
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('candidate/tools/local-linux/**') }}
+      - name: Verify immutable inputs and discard generated state
+        working-directory: candidate
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Verify canonical source archive and build exact B site
+        working-directory: candidate
+        run: |
+          python3 tools/build_browser_linux.py --check
+          npm run build
+      - name: Run optional scoped current actual guest (no full gate claim)
+        working-directory: candidate
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -o pipefail
+          python3 ../launcher/experiments/p2ab-qualification/qualification.py run --mode "$MODE" --evidence-dir "$RUNNER_TEMP/p2-proof" 2>&1 | tee "$RUNNER_TEMP/p2-proof/actual.log"
+      - name: Collect current raw evidence even on failure
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/p2-artifact/proof" "$RUNNER_TEMP/p2-artifact/test-results"
+          if test -d "$RUNNER_TEMP/p2-proof"; then cp -a "$RUNNER_TEMP/p2-proof/." "$RUNNER_TEMP/p2-artifact/proof/"; fi
+          if test -d candidate/test-results; then cp -a candidate/test-results/. "$RUNNER_TEMP/p2-artifact/test-results/"; fi
+      - name: Preserve raw current evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p2ab-qualification-${{ matrix.mode }}
+          path: ${{ runner.temp }}/p2-artifact/
+          if-no-files-found: error
+  qualification-union:
+    name: optional exact P2 scope union (not required CI)
+    needs: [qualification]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p2ab-qualification-*
+          path: ${{ runner.temp }}/p2-lanes
+      - name: Verify all exact scoped receipts and identical site identity
+        run: python3 experiments/p2ab-qualification/qualification.py union --evidence-dir "$RUNNER_TEMP/p2-lanes"
