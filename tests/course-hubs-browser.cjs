@@ -33,8 +33,11 @@ async function layout(page){
   ];
   await expect(page.locator('#hub-count')).toHaveText('0 / 11 parts complete (all readings marked, not mastery)');
   await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-catalogue h1')).toBeFocused();
-  await expect(page.locator('.outline-part > summary:visible')).toHaveCount(11);
-  await expect(page.locator('.outline-part[open]')).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/course\/contents\/1\/first-program$/);
+  await expect(page.locator('.outline-part > summary:visible')).toHaveCount(0);
+  await expect(page.locator('.outline-part[open]')).toHaveAttribute('data-outline-part','1');
+  await expect(page.locator('.outline-part[open] .outline-chapter[open]')).toHaveAttribute('data-outline-chapter','first-program');
+  await expect(page.locator('.outline-part[open] .contents-all-parts')).toBeVisible();
   await page.goBack();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
   // Independent prerequisite and boundary oracle for the current curriculum.

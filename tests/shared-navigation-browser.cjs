@@ -25,10 +25,24 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await search.fill('');await expect(sorting.locator('li a').first()).toBeVisible();
   await sorting.locator('summary').click();await expect(selected.locator('.outline-chapter[open]')).toHaveCount(0);
   await selected.locator(':scope > summary').click();
-  await expect(page).toHaveURL(/#\/course\/contents$/);await expect(selected).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/course\/contents\?view=parts$/);await expect(selected).toHaveCount(0);
   await page.reload();await expect(selected).toHaveCount(0);
   await page.goBack();await expect(selected).toHaveAttribute('data-outline-part','3');
   await page.goForward();await expect(selected).toHaveCount(0);
+  // A search on the explicit all-parts state keeps that state on clear/reload.
+  await search.fill('pointer');
+  await expect(page).toHaveURL(/contents\?view=parts&q=pointer$/);
+  await page.reload();await expect(search).toHaveValue('pointer');await expect(selected).toHaveCount(0);
+  await search.fill('');
+  await expect(search).toBeFocused();await expect(page).toHaveURL(/contents\?view=parts$/);
+  await expect(selected).toHaveCount(0);
+  // A bare entry with a shared query restores the default disclosure on clear.
+  await page.goto(url+'#/course/contents?q=pointer');
+  await expect(page).toHaveURL(/contents\/1\/first-program\?q=pointer$/);
+  await expect(search).toHaveValue('pointer');await expect(result).toBeVisible();
+  await search.fill('');
+  await expect(page).toHaveURL(/contents\/1\/first-program$/);
+  await expect(selected.locator('.outline-chapter[open]')).toHaveAttribute('data-outline-chapter','first-program');
   for(const invalid of ['/99','/3/first-program','/3/searching/extra']) {
    await page.goto(url+'#/course/contents'+invalid);
    await expect(page.getByRole('heading',{level:1,name:'Contents location not found'})).toBeVisible();
@@ -37,7 +51,9 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await contentsView.locator('[data-outline-part="3"] > summary').click();
   await page.setViewportSize({width:390,height:900});
   await selected.locator('.contents-all-parts').click();
+  await expect(page).toHaveURL(/contents\?view=parts$/);
   await expect(contentsView.locator('.outline-part > summary:visible')).toHaveCount(11);
+  await expect(contentsView.locator('[data-outline-part="3"] > summary')).toBeFocused();
   await contentsView.locator('[data-outline-part="2"] > summary').click();
   await expect(selected.locator('h3')).toHaveText('Understand memory and practical C');
   await expect(selected.locator('.contents-all-parts')).toBeFocused();
