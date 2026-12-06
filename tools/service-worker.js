@@ -640,9 +640,19 @@ self.addEventListener('fetch', event => {
     if (id) {
       const cache = await caches.open(cacheName(id)).catch(()=>null);
       let cached = await cache?.match(new URL(path, BASE)).catch(()=>null);
-      if(cached&&(event.request.mode==='navigate'||softNavigation)){
-        const original=(await manifest(id).catch(()=>null))?.files.find(file=>file.path===path);
-        if(original&&!await verified(cached.clone(),original)){cached=null;invalidateVerification(id);await broadcast({type:'STATUS_CHANGED'});}
+      // A native download activation retrieves these two small pinned assets
+      // for a Blob. Recheck their saved release receipt, not merely their
+      // consistency with each other; a stale archive+manifest pair must not
+      // be accepted. Keep ordinary non-navigation cache reads unchanged.
+      const sourceDownload = Boolean(pinned && (path==='assets/c-foundry-browser.tar.gz'||
+        path==='assets/c-foundry-browser-manifest.json'));
+      const sourceReceipt = sourceDownload ? await manifest(id).catch(()=>null) : null;
+      const sourceRelease = sourceReceipt?.id===id ? sourceReceipt : null;
+      if(cached&&(event.request.mode==='navigate'||softNavigation||sourceDownload)){
+        const original=(sourceDownload?sourceRelease:await manifest(id).catch(()=>null))?.files.find(file=>file.path===path);
+        if((sourceDownload&&!original)||(original&&!await verified(cached.clone(),original))){
+          cached=null;invalidateVerification(id);await broadcast({type:'STATUS_CHANGED'});
+        }
       }
       if (cached) return mediaRangeResponse(event.request.headers.get('Range'),cached);
       if(topNavigation&&!explicit&&!restartTarget&&!state.saved&&state.visited&&state.visited!==id){
@@ -651,7 +661,7 @@ self.addEventListener('fetch', event => {
       }
       // Missing assets from a selected release must never fall through to a
       // different root deployment. The immutable release URL may repair them.
-      const release = await manifest(id).catch(()=>null), file = release?.files.find(f => f.path === path);
+      const release = sourceDownload?sourceRelease:await manifest(id).catch(()=>null), file = release?.files.find(f => f.path === path);
       let response;
       try{response=await fetch(new URL(`releases/${id}/${path}`, BASE), { cache: 'no-store' });}
       catch(failure){if(!file)throw failure;}
