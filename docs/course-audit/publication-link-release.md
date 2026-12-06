@@ -47,9 +47,19 @@ failure was `canceled`; no file was saved.
 On a controlled published page, ordinary link activation now fetches the
 displayed release-pinned archive and its source-bundle manifest through the
 service worker. The link must match the release directory of the running
-Browser Linux script. Only when the archive's length and SHA-256 match that
-manifest does the page request a download of the resulting Blob with the
-existing filename. The visible status asks the learner to check their
+Browser Linux script. Both payloads must independently match the byte lengths
+and SHA-256 receipts in the release-pinned HTML. The builder derives those
+receipts from the exact bodies used for the fingerprint and release manifest;
+it does not copy the source manifest's claims or construct a second release
+identity. The page additionally checks the source manifest's stated archive
+identity before requesting a Blob download with the existing filename. This
+also protects a newly published page still controlled by an older worker.
+The current worker verifies these two pinned cache reads against the saved
+receipt for the requested release, using the same exact-hash repair path when
+bytes are missing or do not match. Other non-navigation cache reads, release
+selection and worker update coordination are unchanged.
+
+The visible status asks the learner to check their
 browser's downloads; it does not claim completion. Failed verification or
 retrieval does not steal focus and leaves the link retryable with an accessible status
 suggesting reconnection and App status repair. Uncontrolled online pages
@@ -63,10 +73,15 @@ The existing wired `tests/publication-links-browser.cjs` now also checks:
   keyboard activation after visiting a manual and returning to Browser Linux.
   Actual download completion, filename, and bytes must match the current
   source archive, as well as the separate release and bundle manifest checks.
-* Same-length archive corruption and missing saved archive, with the origin
-  still refused, produce no download and accessible retry feedback while
-  retaining focus and the immutable link. Reconnection to the same origin
-  allows retry without a page reload; the lesson draft remains intact.
+* Same-length archive corruption, a distinct internally valid tar/manifest
+  pair replacing both current saved entries, and a missing saved archive,
+  with the origin still refused, produce no download and accessible retry
+  feedback while retaining focus and the immutable link. The test also
+  feeds the actual stale cached pair to the real click handler using the
+  earlier worker's unverified cache-hit behavior: the independent page
+  receipts must still reject both successful responses. Reconnection to the
+  same origin repairs the missing archive and corrupt manifest and allows
+  retry without a page reload; the lesson draft remains intact.
 
 Local acceptance used the real publication builder over the source-only
 `dist/` fixture with the exact generated runtime provenance notice; it did

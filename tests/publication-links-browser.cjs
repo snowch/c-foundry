@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {get} = require('node:http');
+const {gzipSync, gunzipSync} = require('node:zlib');
 const {chromium} = require('playwright');
 const {start} = require('./server.cjs');
 
@@ -28,6 +29,34 @@ function originStatus(href) {
     request.once('error', reject);
     request.setTimeout(10000, () => request.destroy(new Error('Origin probe timed out')));
   });
+}
+
+// A distinct, internally consistent, valid source bundle, independent of Git
+// history (the required browser gate uses a shallow checkout). Change one
+// harmless README content byte, preserving the tar structure and file length,
+// and update both the archive identity and that file's entry in its manifest.
+async function differentBundle(archive, manifest) {
+  const readme = await fs.readFile('README.md');
+  const contents = gunzipSync(archive);
+  const offset = contents.indexOf(readme);
+  assert.ok(offset >= 0, 'Fixture archive contains the current README');
+  assert.equal(contents.indexOf(readme, offset + 1), -1, 'README is unique within the tar');
+  const changed = Buffer.from(readme);
+  const letter = changed.findIndex(byte => (byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122));
+  assert.ok(letter >= 0);
+  changed[letter] ^= 32;
+  changed.copy(contents, offset);
+  const otherArchive = gzipSync(contents, {level: 9});
+  const identity = JSON.parse(manifest);
+  const file = identity.files.find(entry => entry.path === 'README.md');
+  assert.equal(file.bytes, readme.length);
+  assert.equal(file.sha256, hash(readme));
+  file.sha256 = hash(changed);
+  identity.bytes = otherArchive.length;
+  identity.sha256 = hash(otherArchive);
+  assert.notEqual(identity.sha256, hash(archive));
+  assert.deepEqual(gunzipSync(otherArchive), contents);
+  return {archive: otherArchive, manifest: Buffer.from(JSON.stringify(identity, null, 2) + '\n')};
 }
 
 async function main() {
@@ -98,6 +127,12 @@ async function main() {
       assert.equal(await download.getAttribute('download'), 'c-foundry-browser.tar.gz');
       assert.equal(await download.getAttribute('aria-describedby'), 'linux-bundle-status');
       assert.equal(await page.locator('#linux-bundle-status').getAttribute('role'), 'status');
+      // Build-authored receipts must agree with the actual release manifest,
+      // not solely with a source manifest served by the same cache.
+      for (const [asset, prefix] of [[bundle, 'data-bundle'], [bundleManifest, 'data-bundle-manifest']]) {
+        assert.equal(await download.getAttribute(prefix + '-bytes'), String(entry(asset).bytes));
+        assert.equal(await download.getAttribute(prefix + '-sha256'), entry(asset).sha256);
+      }
       const archive = await checkLink(page, download, bundle, null, offline);
       assert.equal(archive.bytes, bundleIdentity.bytes);
       assert.equal(archive.sha256, bundleIdentity.sha256);
@@ -225,6 +260,60 @@ async function main() {
       pinned(await offlinePage.locator('#linux-bundle').evaluate(el => el.href), url, release.id, bundle);
     }
     await failedDownload();
+    const other = await differentBundle(expectedArchive, expectedManifest);
+    const manifestKey = new URL(bundleManifest, url).href;
+    await offlinePage.evaluate(async ({cacheName, entries}) => {
+      const cache = await caches.open(cacheName);
+      for (const [key, base64, type] of entries) {
+        const bytes = Uint8Array.from(atob(base64), ch => ch.charCodeAt(0));
+        await cache.put(key, new Response(bytes, {headers: {'Content-Type': type}}));
+      }
+    }, {cacheName, entries: [[cacheKey, other.archive.toString('base64'), 'application/gzip'],
+      [manifestKey, other.manifest.toString('base64'), 'application/json']]});
+    // Both cache records have been replaced by matching, internally valid
+    // bytes from a distinct bundle. The saved release receipt is unchanged.
+    // The current worker must reject each cached response independently.
+    const staleStatuses = await offlinePage.evaluate(async urls =>
+      Promise.all(urls.map(async href => (await fetch(href, {cache: 'no-store'})).status)),
+    [assetUrl(bundle), assetUrl(bundleManifest)]);
+    assert.deepEqual(staleStatuses, [503, 503]);
+    await failedDownload();
+
+    // Also exercise the independent page receipt against the precise cache
+    // read behaviour of an older active worker (which served unverified
+    // non-navigation cache hits). Return the real cached stale pair from
+    // the fetch adapter just for these two pinned URLs; the actual link
+    // handler must reject even a self-consistent successful response.
+    await offlinePage.evaluate(({cacheName, urls, keys}) => {
+      window.originalBundleFetch = window.fetch;
+      window.fetch = async (input, options) => {
+        const index = urls.indexOf(String(input));
+        if (index === -1) return window.originalBundleFetch(input, options);
+        return (await caches.open(cacheName)).match(keys[index]);
+      };
+    }, {cacheName, urls: [assetUrl(bundle), assetUrl(bundleManifest)], keys: [cacheKey, manifestKey]});
+    try {
+      const stale = await offlinePage.evaluate(async urls =>
+        Promise.all(urls.map(async href => {
+          const response = await fetch(href);
+          const bytes = await response.arrayBuffer();
+          const sha256 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+            byte => byte.toString(16).padStart(2, '0')).join('');
+          return {status: response.status, bytes: bytes.byteLength, sha256};
+        })), [assetUrl(bundle), assetUrl(bundleManifest)]);
+      assert.deepEqual(stale, [{status: 200, bytes: other.archive.length, sha256: hash(other.archive)},
+        {status: 200, bytes: other.manifest.length, sha256: hash(other.manifest)}]);
+      await failedDownload();
+    } finally {
+      await offlinePage.evaluate(() => {
+        window.fetch = window.originalBundleFetch;
+        delete window.originalBundleFetch;
+      });
+    }
+    console.log('PASS distinct self-consistent bundle pair refused by current worker and independently by running page receipt');
+
+    // Leave the stale manifest present to exercise exact on-demand repair of
+    // corruption alongside repair of the missing archive after reconnecting.
     assert.equal(await offlinePage.evaluate(async ({cacheName, cacheKey}) =>
       (await caches.open(cacheName)).delete(cacheKey), {cacheName, cacheKey}), true);
     await failedDownload();

@@ -65,6 +65,15 @@
   // URLs and native link actions (for example, opening in another tab).
   const bundleLink=$('linux-bundle'),bundleStatus=$('linux-bundle-status');
   let bundleDownloading=false;
+  async function verifiedBundleBytes(response,expectedBytes,expectedSha256){
+    if(!response.ok)throw Error('Source bundle unavailable');
+    const bytes=await response.arrayBuffer();
+    if(!/^\d+$/.test(expectedBytes||'')||bytes.byteLength!==Number(expectedBytes))
+      throw Error('Source bundle size does not match the running release');
+    const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(sha256!==expectedSha256)throw Error('Source bundle hash does not match the running release');
+    return bytes;
+  }
   bundleLink.addEventListener('click',async event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
        !navigator.serviceWorker?.controller||!document.querySelector('meta[name="gpu-release"]'))return;
@@ -78,10 +87,16 @@
       if(bundleLink.href!==href)throw Error('Source bundle link is not pinned to this release');
       const options={cache:'no-store',signal:AbortSignal.timeout(60000)};
       const [archiveResponse,manifestResponse]=await Promise.all([fetch(href,options),fetch(manifestHref,options)]);
-      if(!archiveResponse.ok||!manifestResponse.ok)throw Error('Source bundle unavailable');
-      const [bytes,identity]=await Promise.all([archiveResponse.arrayBuffer(),manifestResponse.json()]);
-      const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
-      if(identity.format!==1||identity.root!=='c-foundry'||identity.bytes!==bytes.byteLength||identity.sha256!==sha256)
+      // An internally consistent archive/manifest pair from another release
+      // is not enough. Check both against independent build receipts bound
+      // to this HTML, even if an older worker supplies unverified cache hits.
+      const {bundleBytes,bundleSha256,bundleManifestBytes,bundleManifestSha256}=bundleLink.dataset;
+      const [bytes,manifestBytes]=await Promise.all([
+        verifiedBundleBytes(archiveResponse,bundleBytes,bundleSha256),
+        verifiedBundleBytes(manifestResponse,bundleManifestBytes,bundleManifestSha256)
+      ]);
+      const identity=JSON.parse(new TextDecoder().decode(manifestBytes));
+      if(identity.format!==1||identity.root!=='c-foundry'||identity.bytes!==bytes.byteLength||identity.sha256!==bundleSha256)
         throw Error('Source bundle could not be verified');
       const url=URL.createObjectURL(new Blob([bytes],{type:'application/gzip'}));
       const download=document.createElement('a');download.href=url;download.download=bundleLink.download;
