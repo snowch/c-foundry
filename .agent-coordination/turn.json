@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T17:29:32.000Z",
-  "expires_at": "2026-12-06T17:59:32.000Z",
+  "heartbeat_at": "2026-12-06T17:51:58.000Z",
+  "expires_at": "2026-12-06T18:21:58.000Z",
   "finished_at": null,
-  "outcome": "F4 main learner only active at ~111m, no failures. F5 original sole Mac compile failure and exchange skip, learner only active; exact scoped correction ready. Optional measured reuse trial running, downstream authorized write external blocker.",
+  "outcome": "F4 actual publication verified all21. F5 narrow strict POSIX correction current f46b0ae1, fresh exact independent approvals, actual Mac/portable success/exchange and full CI running. Optional measured reuse trial active. Owner credential remediation pending, no denied push retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -347,7 +347,13 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7461143504",
     "https://github.com/snowch/c-foundry/tree/2c90fed7e4beb023a93459814e6fb18b249b39f3/evidence/epoch-216-parallel/learner-shadow104",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7461361066",
-    "https://github.com/snowch/c-foundry/actions/runs/47677362464"
+    "https://github.com/snowch/c-foundry/actions/runs/47677362464",
+    "https://github.com/snowch/c-foundry/pull/158#issuecomment-7461908849",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7461885057",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7461917406",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7461965882",
+    "https://github.com/snowch/c-foundry/actions/runs/47681043510",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7461912748"
   ],
   "recovery_history": [
     {
@@ -387,5 +393,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T17:29:32.000Z"
+  "updated_at": "2026-12-06T17:51:58.000Z"
 }
