@@ -21167,7 +21167,7 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/chapter/threads/1",
+      "replacement": "#/architecture/multicore/contexts",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21176,7 +21176,25 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "SMT: Hardware contexts and shared execution (embedded C lesson)",
+      "replacement": "SMT: Hardware contexts and shared execution",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/threads/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Concurrency versus parallelism",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21185,7 +21203,7 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/chapter/coordination/2",
+      "replacement": "#/architecture/multicore/placement",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21194,7 +21212,25 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "NUMA and first-touch placement (embedded C lesson)",
+      "replacement": "NUMA and first-touch placement",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/coordination/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Producer–consumer queues",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21203,7 +21239,7 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/chapter/atomics/2",
+      "replacement": "#/architecture/multicore/buffers",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21212,7 +21248,25 @@
       "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Store buffers, ordering and barriers (embedded C lesson)",
+      "replacement": "Store buffers, ordering and barriers",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/atomics/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Sequential consistency first",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -21824,13 +21878,22 @@
       "field": "part/section[1]/section[2]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[2]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[2]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[2]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "#/architecture/width",
@@ -21839,7 +21902,16 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[2]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 5: Integer ranges, signed overflow, and unsigned arithmetic",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Integer width: the same byte, signed or unsigned",
@@ -21848,16 +21920,34 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/small[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "See how the same stored bits can represent different integer values.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related computer architecture explorations",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "#/architecture/branch",
@@ -21866,7 +21956,16 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: if, else, and switch",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Branch: compare, next instruction, return",
@@ -21875,19 +21974,10 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/a[2]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/loop",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/small[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Loop control: comparison, backedge and accumulated result",
+      "replacement": "See how a comparison chooses the next instruction.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -21896,13 +21986,58 @@
       "field": "part/section[1]/section[3]/div[4]/a[3]@href",
       "kind": "label/link/state",
       "original": null,
+      "replacement": "#/architecture/loop",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 3: for and while loops",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Loop control: comparison, backedge and accumulated result",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Follow repeated instructions as they update a running result.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[4]@href",
+      "kind": "label/link/state",
+      "original": null,
       "replacement": "#/architecture/predictor",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[3]/div[4]/a[3]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[4]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 4: break and continue",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[4]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Branch prediction: one-bit and two-bit state",
@@ -21911,16 +22046,34 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[4]/small[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Explore why a CPU may predict branch direction to keep instructions moving.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related computer architecture explorations",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "#/architecture/call",
@@ -21929,10 +22082,28 @@
     },
     {
       "route": "#/part/1",
-      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 2: Passing arguments by value",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Function calls: argument, return address and result",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how a function receives an argument and returns a result.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -21941,25 +22112,16 @@
       "field": "part/section[1]/section[1]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[1]/div[4]/a[1]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/pointer",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/2",
-      "field": "part/section[1]/section[1]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[1]/div[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Pointer: address, load, add, store",
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -21968,13 +22130,58 @@
       "field": "part/section[1]/section[1]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
+      "replacement": "#/architecture/pointer",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Addresses, dereferencing, and null pointers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[2]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Pointer: address, load, add, store",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how reading and writing through a pointer changes a memory location.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
       "replacement": "#/architecture/stride",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[1]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[1]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 3: Arrays, pointers, and pointer arithmetic",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[3]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Array: element index, byte stride, load",
@@ -21983,28 +22190,28 @@
     },
     {
       "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[3]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how an array index becomes a byte address.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
       "field": "part/section[1]/section[2]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[2]/div[4]/a[1]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/virtual",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/2",
-      "field": "part/section[1]/section[2]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[2]/div[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22013,13 +22220,58 @@
       "field": "part/section[1]/section[2]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
+      "replacement": "#/architecture/virtual",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how a pointer uses a virtual address mapped to a page.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
       "replacement": "#/architecture/tlb",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[2]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[2]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[3]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Two-level translation and a teaching TLB",
@@ -22028,28 +22280,28 @@
     },
     {
       "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[3]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See why repeated address translations can reuse a cached result.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
       "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[3]/div[4]/a[1]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/layout",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/2",
-      "field": "part/section[1]/section[3]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Struct layout: member offsets, alignment and record stride",
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22058,13 +22310,58 @@
       "field": "part/section[1]/section[3]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
+      "replacement": "#/architecture/layout",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 3: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Struct layout: member offsets, alignment and record stride",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how C struct members occupy byte offsets in memory.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
       "replacement": "#/architecture/cache-geometry",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[3]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 3: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Cache geometry: sets, ways and miss types",
@@ -22073,16 +22370,34 @@
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/small[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "See why memory addresses can compete for space in a cache.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related computer architecture explorations",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "#/architecture/build",
@@ -22091,10 +22406,28 @@
     },
     {
       "route": "#/part/2",
-      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Header files and separate compilation",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Separate compilation: from C files to a running program",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how separate C source files become one running program.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22130,25 +22463,16 @@
       "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/5",
-      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/pipeline",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/5",
-      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[4]/div[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22157,16 +22481,34 @@
       "field": "part/section[1]/section[4]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/architecture/simd",
+      "replacement": "#/architecture/pipeline",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/5",
-      "field": "part/section[1]/section[4]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "SIMD: compare four scores and select rows",
+      "replacement": "Related C lesson 5: Simple aggregation",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See why independent operations can overlap while dependent operations wait.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22175,16 +22517,70 @@
       "field": "part/section[1]/section[4]/div[4]/a[3]@href",
       "kind": "label/link/state",
       "original": null,
+      "replacement": "#/architecture/simd",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 2: Filtering with WHERE",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[3]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD: compare four scores and select rows",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[3]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how a processor can compare several array values together.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[4]@href",
+      "kind": "label/link/state",
+      "original": null,
       "replacement": "#/architecture/locality",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/5",
-      "field": "part/section[1]/section[4]/div[4]/a[3]/#text[0]",
+      "field": "part/section[1]/section[4]/div[4]/a[4]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Table scans",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[4]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Cache lines: traversal order and spatial locality",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[4]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See why traversal order can change which cache lines are reused.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -22868,25 +23264,52 @@
       "field": "part/section[1]/section[7]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[7]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[7]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[7]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/architecture/multicore",
+      "replacement": "#/architecture/multicore/contexts",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[7]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[7]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Concurrency versus parallelism",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[7]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "SMT: Hardware contexts and shared execution",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[7]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how C threads can share the execution resources of a core.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23012,25 +23435,52 @@
       "field": "part/section[1]/section[8]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[8]/div[4]/a[1]@href",
+      "field": "part/section[1]/section[8]/div[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[8]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/architecture/multicore",
+      "replacement": "#/architecture/multicore/placement",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[8]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[8]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 2: Producer–consumer queues",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[8]/div[4]/a[2]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "NUMA and first-touch placement",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[8]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See why producer and consumer work may reach memory on different nodes.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23174,25 +23624,16 @@
       "field": "part/section[1]/section[9]/div[4]/strong[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Machine topics in this chapter",
+      "replacement": "Related computer architecture explorations",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[9]/div[4]/a[1]@href",
-      "kind": "label/link/state",
-      "original": null,
-      "replacement": "#/architecture/coherence",
-      "disposition": "add",
-      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
-    },
-    {
-      "route": "#/part/8",
-      "field": "part/section[1]/section[9]/div[4]/a[1]/#text[0]",
+      "field": "part/section[1]/section[9]/div[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Atomics: cache-line ownership and false sharing",
+      "replacement": "Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -23201,16 +23642,70 @@
       "field": "part/section[1]/section[9]/div[4]/a[2]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/architecture/multicore",
+      "replacement": "#/architecture/coherence",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/8",
-      "field": "part/section[1]/section[9]/div[4]/a[2]/#text[0]",
+      "field": "part/section[1]/section[9]/div[4]/a[2]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 1: Atomic operations and happens-before relationships",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[2]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Atomics: cache-line ownership and false sharing",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[2]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See how two C counters can share a cache line despite being separate objects.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/multicore/buffers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[3]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Related C lesson 2: Sequential consistency first",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[3]/span[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Store buffers, ordering and barriers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[9]/div[4]/a[3]/small[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "See why hardware visibility and C atomic ordering are related but distinct.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },

@@ -199,6 +199,7 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
  }
  // Actual multicore standalone page and each of the three chapter embeddings.
  holder.innerHTML=machine.render('multicore');walk('/architecture/multicore','dist/multicore-ui.js',holder);
+ for(const id of Object.keys(w.cMulticore.specs)){holder.innerHTML=machine.render('multicore',id);assert.equal(holder.querySelectorAll('[data-multicore]').length,1);assert.equal(holder.querySelector('[data-multicore]').dataset.multicore,id);walk('/architecture/multicore/'+id,'dist/multicore-ui.js',holder);}
  for(const [id,spec] of Object.entries(w.cMulticore.specs)){
   const [chapter,topic]=spec.anchor.split('/'),c=w.COURSE.chapters.find(c=>c.id===chapter),t=c.topics.find(t=>t.id===topic);
   for(const embedded of [false,true]){
@@ -247,6 +248,9 @@ else {
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);
   assert.ok(changed.items.some(r=>r.route.startsWith('/chapter/')&&r.replacement.includes(after)),'embedded dynamic state not collected');
  }
+ const contextChanged=inventory(architectureSource.replace('Return to chapter contents','Unreviewed return'));
+ assert.throws(()=>assert.deepEqual(contextChanged,recorded));
+ assert.ok(contextChanged.items.some(r=>r.route==='/architecture/branch'&&r.replacement==='Unreviewed return'));
  const changed=inventory(architectureSource,schedulerSource.replace('C has a usable result','Unreviewed scheduler ready result'));
  assert.throws(()=>assert.deepEqual(changed,recorded));
  assert.ok(changed.items.some(r=>r.route==='/chapter/execution/5'&&r.replacement.includes('Unreviewed scheduler ready result')));

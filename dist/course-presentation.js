@@ -143,7 +143,7 @@
   ].map(([id,title,keys])=>({id,title,entries:keys.flatMap(key=>{
     const spec=window.cMachine?.slices?.[key];
     if(!spec)return [];
-    return [{key,title:spec.title+(key==="pipeline"?" · out-of-order execution and retirement":""),href:"#/architecture/"+key,anchor:spec.anchor}];
+    return [{key,title:spec.title+(key==="pipeline"?" · out-of-order execution and retirement":""),href:"#/architecture/"+key,anchor:spec.anchor,purpose:spec.purpose}];
   })}));
   const multicore=window.cMulticore;
   // The accepted introduction already names the multicore destination.
@@ -152,7 +152,7 @@
   if(multicore&&window.cMachine)machineIntro.innerHTML=window.cMachine.render();
   const multicoreTitle=machineIntro.content.querySelector('a[href="#/architecture/multicore"]')?.textContent;
   const multicoreEntries=Object.entries(multicore?.specs||{}).map(([key,spec])=>({
-    key,title:(key==="contexts"?"SMT: ":"")+spec.title,href:"#/architecture/multicore",anchor:spec.anchor
+    key,title:(key==="contexts"?"SMT: ":"")+spec.title,href:"#/architecture/multicore/"+key,anchor:spec.anchor,purpose:spec.purpose
   }));
   const modelEntries=[...machineGroups.flatMap(g=>g.entries),...multicoreEntries];
   const checkpoints=[...document.querySelectorAll("#capstone-view .capstone-checkpoint h2[id]")].map(heading=>({
@@ -168,14 +168,17 @@
     };
     const arch=architecture?'<details class="learning-path" data-learning-path="architecture"><summary>Computer architecture · machine execution</summary><p>Explore the models alongside their C lessons. Model checks are separate from reading progress.</p><a data-path-destination href="#/architecture">'+escape(architecture.introduction.title)+'</a>'+
       groups.map(g=>'<details class="learning-path-group" data-path-group="'+g.id+'"><summary>'+escape(g.title)+'</summary><ul>'+g.entries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+
-        (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a href="#/chapter/'+escape(e.anchor)+'">'+escape(e.title)+' (embedded C lesson)</a></li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
+        (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
       '<p><a href="#/part/9">SIMD in C: foundations and applications (Part 9)</a></p></details>':"";
     const project=checkpoints.length?'<details class="learning-path" data-learning-path="tinydb"><summary>Your learner-owned TinyDB project</summary><p>Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.</p><a data-path-destination href="#/capstone">TinyDB project overview</a><ol>'+checkpoints.map(c=>'<li><a data-path-destination href="'+escape(c.href)+'">'+escape(c.title)+'</a></li>').join("")+'</ol></details>':"";
     return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+'</section>';
   }
   function chapterModels(chapter){
     const entries=modelEntries.filter(e=>e.anchor.split("/")[0]===chapter.id);
-    return entries.length?'<div class="chapter-model-links"><strong>Machine topics in this chapter</strong>'+entries.map(e=>'<a href="'+e.href+'">'+escape(e.title)+'</a>').join("")+'</div>':"";
+    return entries.length?'<div class="chapter-model-links"><strong>Related computer architecture explorations</strong><p>Explore how a computer carries out C code. These links open separate models, not another numbered C lesson.</p>'+entries.map(e=>{
+      const c=window.cMachine.lessonContext(e.anchor);
+      return '<a href="'+e.href+'"><small>Related C '+escape(c.lesson.charAt(0).toLowerCase()+c.lesson.slice(1))+'</small><span>'+escape(e.title)+'</span><small>'+escape(e.purpose)+'</small></a>';
+    }).join("")+'</div>':"";
   }
   const initialResume = $("course-start-link").getAttribute("href"),
     initialContinue = $("course-start-link").textContent.includes("Continue");
@@ -331,6 +334,7 @@
       (query.trim() ? "?" + new URLSearchParams({q:query}) : "");
   }
   function updateContentsLocation(replace = false) {
+    updateContentsProgress();
     const path = browsedContentsPath();
     $("contents-full-link").href = path;
     if (catalogueRoute() && location.hash !== path) {
@@ -369,8 +373,8 @@
       <div class="contents-search-row"><label class="contents-search"><span class="sr-only">Search lesson titles</span><input type="search" id="contents-search" placeholder="Search lesson titles"></label></div><section id="contents-results" aria-label="Lesson search results" hidden></section>
       <div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list" style="--part-count:${courseParts.length}">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}" style="--part-row:${p.number}">
-          <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
-          <div class="outline-part-body"><button type="button" class="contents-all-parts">All parts</button><p class="contents-kicker">Part ${p.number} of ${courseParts.length}</p><div class="outline-detail-heading"><h3>${escape(p.title)}</h3><a class="outline-part-overview" href="${p.href}">Part overview</a></div>
+          <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small><span class="outline-part-location" hidden>Open page</span></span>${materialSymbol('expand_more')}</summary>
+          <div class="outline-part-body"><button type="button" class="contents-all-parts">All parts</button><p class="contents-kicker">Browsing Part ${p.number} of ${courseParts.length}</p><div class="outline-detail-heading"><h3>${escape(p.title)}</h3><a class="outline-part-overview" href="${p.href}">Part overview</a></div>
           <p class="contents-scope">${p.chapters.length} chapters · ${p.lessons.length} lessons</p><h4 class="contents-kicker">Chapters</h4><div class="course-chapter-list">${p.chapters.map(c=>{
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
             return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">Ch ${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span><span class="chapter-length">${c.lessons.length} lessons</span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
@@ -401,6 +405,13 @@
     if(active)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  function updateContentsProgress() {
+    const browsed=outlineParts.find(entry=>entry.node.open)?.part;
+    const scoped=browsed?browsed.lessons:allReadings;
+    const progress=(browsed?"Part "+browsed.number:"Course")+
+      " progress: "+scoped.filter(l=>done(l.id)).length+" / "+scoped.length+" lessons marked complete";
+    if($("course-row-progress").textContent!==progress)$("course-row-progress").textContent=progress;
+  }
   function outline(reset=false) {
     const current=route();
     if(!outlineParts.length){initializeOutline();reset=true;}
@@ -409,6 +420,9 @@
       for(const {part,node} of outlineParts){
         node.open=part===current.part;
         const summary=node.querySelector('summary');
+        const marker=summary.querySelector('.outline-part-location');
+        marker.textContent=current.topic?'Your open lesson':'Open page';
+        marker.hidden=part!==current.part;
         if(part===current.part)summary.setAttribute('aria-current','location');
         else summary.removeAttribute('aria-current');
       }
@@ -427,10 +441,7 @@
     const legacy=!last() && initialContinue && initialResume?.startsWith("#/lesson/");
     resume.href=legacy?initialResume:target.lesson.href;
     resume.textContent=legacy?"Resume exercise":({Start:"Start first lesson",Continue:"Resume lesson",Review:"Review lessons"})[target.label];
-    const scoped=current.part?current.part.lessons:courseParts.flatMap(p=>p.lessons);
-    const progress=(current.part?"Part "+current.part.number:"Course")+
-      " progress: "+scoped.filter(l=>done(l.id)).length+" / "+scoped.length+" lessons marked complete";
-    if($("course-row-progress").textContent!==progress)$("course-row-progress").textContent=progress;
+    updateContentsProgress();
     // Update marks in place: neither disclosure state nor the focused DOM
     // node is replaced on reading/practice events (including cross-tab).
     for(const {part,count} of outlineParts)count.textContent=part.lessons.filter(l=>done(l.id)).length+" / "+part.lessons.length+" lessons marked complete";
@@ -763,6 +774,7 @@
       } else {
         if (part) part.node.open = true;
         if (chapter) chapter.node.open = true;
+        updateContentsProgress();
         const query = new URLSearchParams(location.hash.split("?").slice(1).join("?")).get("q");
         if (query) {
           $("contents-search").value = query;

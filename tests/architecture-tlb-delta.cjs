@@ -4,6 +4,7 @@ const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/cou
 const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);
 const currentMap=new Map(current.map(row=>[key(row),row.replacement]));
+require('./architecture-navigation-delta.cjs').beforeNavigation(currentMap);
 const multicore='docs/course-audit/architecture-multicore-delta.json';
 if(fs.existsSync(multicore)){for(const row of JSON.parse(fs.readFileSync(multicore,'utf8')).items){const id=key(row);assert.equal(currentMap.get(id)??null,row.replacement);if(row.original===null)currentMap.delete(id);else currentMap.set(id,row.original);}}
 const scheduler='docs/course-audit/architecture-scheduler-delta.json';
