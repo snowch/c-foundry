@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T19:32:11.000Z",
-  "expires_at": "2026-12-06T20:02:11.000Z",
+  "heartbeat_at": "2026-12-06T19:55:28.000Z",
+  "expires_at": "2026-12-06T20:25:28.000Z",
   "finished_at": null,
-  "outcome": "F5 latest18 successes, learner active. GPU Group/join actual independently verified simulator PASS, evidence durable. #160 first editor pilots actual host/source browser pass, independent resource/lifecycle/schema findings correction underway. Optional measured reuse actual verified, no adoption. Downstream authorized write unresolved.",
+  "outcome": "F5 latest learner sole active ~114m,18 successes. GPU group/join actual verified. #160 corrected pilot independently scoped PASS and actual read-only guest qualification active; separate host GDB protocol scoped PASS, guest remains unqualified. Normal downstream write unresolved.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -365,7 +365,10 @@
     "https://github.com/snowch/c-foundry/issues/154#issuecomment-7463471289",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7463469265",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7463474438",
-    "https://github.com/snowch/c-foundry/tree/025e09dc5b26816b8453117254e8626524a69a81/evidence/epoch-216-parallel/gpu-reuse-160"
+    "https://github.com/snowch/c-foundry/tree/025e09dc5b26816b8453117254e8626524a69a81/evidence/epoch-216-parallel/gpu-reuse-160",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7463671430",
+    "https://github.com/snowch/c-foundry/actions/runs/47693308245",
+    "https://github.com/snowch/c-foundry/blob/13cb4469e865ca0f714b6d384d491c00589e4560/evidence/epoch-216-parallel/gpu-reuse-160/160-pilot-correction.bundle"
   ],
   "recovery_history": [
     {
@@ -405,5 +408,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T19:32:11.000Z"
+  "updated_at": "2026-12-06T19:55:28.000Z"
 }
