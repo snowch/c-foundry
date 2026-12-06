@@ -1,0 +1,39 @@
+PASS optional GPU source export: 54 exact historical files, 58 archive members, 97249 bytes, SHA256 3d4837411d1564b8abbcb73b02afc3ee97bd7039a68fc3826434c83b3f3d4b8c
+PASS optional GPU source export: 54 exact historical files, 58 archive members, 97249 bytes, SHA256 3d4837411d1564b8abbcb73b02afc3ee97bd7039a68fc3826434c83b3f3d4b8c
+PASS optional GPU source export: 54 exact historical files, 58 archive members, 97249 bytes, SHA256 3d4837411d1564b8abbcb73b02afc3ee97bd7039a68fc3826434c83b3f3d4b8c
+PASS independent 54 historical identities, inactive workflow paths, no prior solved core module in export
+PASS verified optional GPU archive 3d4837411d1564b8abbcb73b02afc3ee97bd7039a68fc3826434c83b3f3d4b8c; wrote 58 files to NEW /dev/shm/optional-gpu-export-lr25ds71/pkg
+Optional GPU source unpack refused: Destination already exists; choose a fresh scratch directory
+Optional GPU source unpack refused: Archive bytes/SHA256 do not match manifest
+Optional GPU source unpack refused: Unsafe member path
+Optional GPU source unpack refused: Nonregular/duplicate/unexpected member
+Optional GPU source unpack refused: Nonregular/duplicate/unexpected member
+Optional GPU source unpack refused: Member metadata mismatch
+Optional GPU source unpack refused: Missing member
+Optional GPU source unpack refused: Unpack helper bytes do not match manifest
+Optional GPU source unpack refused: Not a real directory: /dev/shm/optional-gpu-export-lr25ds71/parent-symlink
+PASS unpack rejects collisions, corrupt digest, missing/malformed path, symlink, duplicate, mode and helper identity before writing
+No launch performed. On a provisioned x86-64 Linux Docker host, inspect OPTIONAL-GPU-README.md and explicitly launch the pinned external functional simulator gates.
+Optional GPU qualification preparation refused: Ordinary core source archive is not the exact known compatible release; use its exact source archive
+PASS TinyDB GPU extension native CPU owner snapshots (generations 0, 1)
+PASS TinyDB grouped actual CPU owner snapshots (generations 0, 1)
+PASS TinyDB GPU join native CPU coordinator snapshots, generations 0 and 1
+PASS exact extracted actual native reference filter/group/join + explicit unavailable, independent faults/owner checks
+This verifies source identity and containment, not completion of checkpoints or GPU execution.
+Optional GPU project copy refused: Scratch destination already exists
+Optional GPU project copy refused: Scratch must be outside original project
+Optional GPU project copy refused: Optional path already exists or collides: gpu.c; retain this project, use a fresh prior copy
+Optional GPU project copy refused: Symlink in project: gpu-note.h
+Optional GPU project copy refused: Provided predecessor contract differs: table.h. Keep your project; use a compatible scratch copy.
+PASS isolated scratch copy preserves every prior/edited/extra byte and mode; collision/symlink/header refusals
+FAIL TinyDB optional GPU milestone:63: compare(&result.analytics, &want)
+PASS TinyDB GPU extension native CPU owner snapshots (generations 0, 1)
+FAIL TinyDB optional GPU milestone:63: compare(&result.analytics, &want)
+GROUP FAIL:33: got->count == want->count
+PASS TinyDB grouped actual CPU owner snapshots (generations 0, 1)
+GROUP FAIL:34: got->sum == want->sum && got->min == want->min && got->max == want->max
+JOIN FAIL:20: got->count == want->count && got->left_count == want->left_count && got->right_count == want->right_count
+PASS TinyDB GPU join native CPU coordinator snapshots, generations 0 and 1
+JOIN FAIL:20: got->count == want->count && got->left_count == want->left_count && got->right_count == want->right_count
+PASS actual extracted learner host TODO edits, three compiled starter/semantic negative controls, actual CPU reference+learner results; CUDA source editable but no CUDA launch
+PASS independently checked optional export, native-only readiness and containment; current simulator qualification remains unrun
