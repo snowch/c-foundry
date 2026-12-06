@@ -90,3 +90,19 @@ test other browser engines, or deploy the public site. The ordinary
 `test:browser` build path continues to exercise the test over the complete
 production-built site. The optional course source download is distinct from
 Browser Linux's learner-work backup, which is unchanged.
+
+An additional local rolling-publication probe kept the actual predecessor
+worker from corrected #150 active while a newer worker waited on an open
+earlier tab. The new page staged its current release, then its two saved source
+records were replaced with the genuine, mutually consistent accepted #149
+archive/manifest from `88aa5dd9cb3f97acfaa0d156739effb4bffdbc3a`.
+With the origin independently refused, direct fetches through the predecessor
+worker returned 200 and the earlier archive SHA-256
+`195e5a5ab8333816eef0e96c080c788bd1c141a1fd5d3e64f96bd4a48e2af40e`,
+not the current `9edc6547e5208e9dc6a88266ac1fa0544c09821d0f227cbd6c5c7dd6423a770f`.
+The new page's keyboard action refused the pair without a download and kept
+focus. Reconnection and the actual **Update offline copy** action repaired
+the staged current release; the same newer page then downloaded the exact
+current bytes while the predecessor worker still controlled the open tabs
+and the earlier lesson draft remained intact. This probe is local source-only
+evidence, distinct from the history-independent required browser regression.
