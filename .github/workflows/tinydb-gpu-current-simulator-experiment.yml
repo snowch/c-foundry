@@ -1,6 +1,6 @@
 name: Read-only current TinyDB functional simulator evidence
 
-# Inactive local recipe until independently reviewed and explicitly authorized.
+# Exact isolated successor candidate to failed run 47705366793; independent review/authorization required.
 # No ordinary main, PR, required CI or Pages/deploy trigger.
 on:
   push:
@@ -21,12 +21,12 @@ jobs:
     timeout-minutes: 90
     env:
       LOCK_SHA256: f27699126f627423b896eff276fc2accd52d1c91e48a39cb6224712bef1931c9
-      RUN_SHA256: 7eceebeeab853570b59b328afc538b5989d0582bdaefa3b776f64da0b0fe51c0
+      RUN_SHA256: fa9162eb2ec30d979e701f00836cddc5f49d07f8ea478d3f3bc3cf390096de9c
     steps:
       - name: Check out only the isolated experiment launcher
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 1
+          fetch-depth: 2
           persist-credentials: false
       - name: Restore exact public read-only bundle chain and run current isolated functional gate
         shell: bash

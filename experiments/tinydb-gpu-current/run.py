@@ -24,6 +24,11 @@ ORIGIN = "https://github.com/snowch/c-foundry.git"
 TRIGGER = "refs/heads/experiment/216-tinydb-gpu-current"
 BASE = "cda543055b36840c1630209bb026e9f912623132"
 BASE_TREE = "4f363c7f7638aa261f6a720cbe11b42e52d1a96e"
+# Preserve the actual terminal failed experiment as history; this is its
+# isolated successor, not a rerun or a replacement of the product tree.
+FAILED_LAUNCHER = {"sha":"953b790ff9763f13280231165cb685df69a8c232",
+                   "tree":"15cb83b0e1adff4fde659a7874de40f0b95e7bb5","parent":BASE}
+FAILED_RUN = 47705366793
 TARGET = "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab"
 TARGET_TREE = "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957"
 EVIDENCE = {
@@ -258,7 +263,8 @@ def hosted_import(launcher, work, logs, lock):
     event = text(launcher, "rev-parse", "HEAD")
     raw = git(launcher, "cat-file", "commit", event)
     parents = [line[7:].decode() for line in raw.split(b"\n\n",1)[0].splitlines() if line.startswith(b"parent ")]
-    need(parents == [BASE], "launcher must be isolated single child of actual F5 main")
+    need(parents == [FAILED_LAUNCHER["sha"]], "launcher must be isolated sole successor to exact failed experiment")
+    identity(launcher, FAILED_LAUNCHER)
     need(os.geteuid() != 0, "host qualification must run as ordinary non-root user")
     repo = work / "import-repo"
     repo.mkdir()
@@ -270,6 +276,10 @@ def hosted_import(launcher, work, logs, lock):
     a,b=ls_tree(repo,BASE),ls_tree(launcher,event)
     need(not (set(a)-set(b)) and all(a[k]==b[k] for k in a) and
          sorted(set(b)-set(a))==sorted(LAUNCHER_PATHS), "launcher branch has unexpected product/required paths")
+    previous=ls_tree(launcher,FAILED_LAUNCHER["sha"])
+    need(set(previous)==set(b) and
+         sorted(k for k in previous if previous[k]!=b[k])==sorted(set(LAUNCHER_PATHS)-{"experiments/tinydb-gpu-current/lock.json"}),
+         "corrected launcher must modify exactly three prior launcher paths; immutable source lock unchanged")
     for owner, expected in lock["evidence"].items():
         fetch_exact(repo, expected["sha"])
         identity(repo, expected)
@@ -278,7 +288,8 @@ def hosted_import(launcher, work, logs, lock):
     import_bundles(repo, lock, work/"bundles",
                    lambda bundle, item: verify_blob(repo,lock["evidence"][bundle["evidence"]]["sha"],item))
     write_json(logs/"exact-import.json",{"launcher_commit":event,"launcher_tree":text(launcher,"rev-parse","HEAD^{tree}"),
-               "base":lock["base"],"evidence":lock["evidence"],"current":lock["target"],
+               "base":lock["base"],"failed_launcher":FAILED_LAUNCHER,"failed_run":FAILED_RUN,
+               "evidence":lock["evidence"],"current":lock["target"],
                "chain":lock["chain"],"bundles":[{"name":x["name"],"sha256":x["sha256"]} for x in lock["bundles"]]})
     return repo
 
@@ -637,15 +648,248 @@ def verify_build_and_cases(raw,expected,prepared,lock):
     return {"image_id":image,"cases":reports,"scope":"current external CPU-hosted CUDA functional simulation only"}
 
 
-def inspect_mount(path,expected_readonly):
+MOUNT_SENTINEL = "mount-proof.txt"
+MOUNT_SENTINEL_BYTES = b"writable evidence mount only\n"
+READONLY_PROBE = "mount-readonly-refusal-probe"
+
+
+def mount_unescape(field):
+    # Linux mountinfo encodes literal spaces, tabs, newlines and backslashes.
+    # Decode exactly these escapes only; unsupported fields fail closed.
+    need(not re.search(r"\\(?!040|011|012|134)",field),"invalid mountinfo escape")
+    return re.sub(r"\\(040|011|012|134)",lambda m:chr(int(m[1],8)),field)
+
+
+def parse_mountinfo(raw):
+    """Parse actual Linux mountinfo; no propagation inference from findmnt."""
+    result=[]
+    ids=set()
+    for line in raw.splitlines():
+        before,separator,after=line.partition(" - ")
+        need(separator==" - ","malformed mountinfo separator")
+        a,b=before.split(),after.split()
+        need(len(a)>=6 and len(b)==3 and a[0].isdigit() and a[1].isdigit() and
+             re.fullmatch(r"[0-9]+:[0-9]+",a[2]) and a[0] not in ids,"malformed or duplicate mountinfo record")
+        ids.add(a[0])
+        optional=a[6:]
+        result.append({"mount_id":int(a[0]),"parent_id":int(a[1]),"device":a[2],
+                       "root":mount_unescape(a[3]),"mount_point":mount_unescape(a[4]),
+                       "options":a[5].split(","),"optional_fields":optional,
+                       "private":not optional,
+                       "filesystem":b[0],"source":mount_unescape(b[1]),"super_options":b[2].split(",")})
+    need(result,"actual mountinfo empty")
+    return result
+
+
+def actual_mountinfo():
+    raw=Path("/proc/self/mountinfo").read_text(encoding="utf-8",errors="strict")
+    need(len(raw)<=8*1024**2,"actual mountinfo exceeds bound")
+    return parse_mountinfo(raw)
+
+
+def exact_mount_rows(rows,path):
+    return [row for row in rows if row["mount_point"]==str(path)]
+
+
+def nested_mount_rows(rows,path):
+    return [row for row in rows if Path(row["mount_point"])!=path and Path(row["mount_point"]).is_relative_to(path)]
+
+
+def scoped_mountinfo(paths,rows=None):
+    rows=actual_mountinfo() if rows is None else rows
+    observed={name:exact_mount_rows(rows,path) for name,path in paths.items()}
+    observed["backing_nested"]=nested_mount_rows(rows,paths["backing"])
+    observed["view_nested"]=nested_mount_rows(rows,paths["view"])
+    observed["evidence_nested"]=nested_mount_rows(rows,paths["evidence_source"])
+    return observed
+
+
+def require_private_mount(row):
+    # shared, master, propagate_from and unbindable all have optional fields.
+    # Unknown future propagation metadata also refuses instead of guessing.
+    need(row["private"] and not row["optional_fields"],
+         "owned mount propagation is not private: "+row["mount_point"])
+
+
+def inspect_mount(path,expected_readonly,owned_id=None,rows=None):
+    rows=actual_mountinfo() if rows is None else rows
+    exact=exact_mount_rows(rows,path)
+    need(len(exact)==1,"not a unique exact mountpoint: "+str(path))
+    row=exact[0]
+    if owned_id is not None:
+        need(row["mount_id"]==owned_id,"owned mount identity changed: "+str(path))
+    require_private_mount(row)
     raw=subprocess.check_output(["findmnt","--json","--output","TARGET,OPTIONS","--target",str(path)],text=True,timeout=30)
     entries=json.loads(raw)["filesystems"]
-    need(len(entries)==1 and Path(entries[0]["target"])==path,"not an exact mountpoint: "+str(path))
+    need(len(entries)==1 and Path(entries[0]["target"])==path,"findmnt exact mountpoint mismatch: "+str(path))
     options=set(entries[0]["options"].split(","))
-    need(("ro" if expected_readonly else "rw") in options and
-         ("rw" if expected_readonly else "ro") not in options,"wrong actual mount permission: "+str(path))
-    need(bool(os.statvfs(path).f_flag & os.ST_RDONLY)==expected_readonly,"effective statvfs read-only mismatch")
-    return entries[0]
+    want,other=("ro","rw") if expected_readonly else ("rw","ro")
+    need(want in options and other not in options and want in row["options"] and other not in row["options"],
+         "wrong actual mount permission: "+str(path))
+    actual_readonly=bool(os.statvfs(path).f_flag & os.ST_RDONLY)
+    need(actual_readonly==expected_readonly,"effective statvfs read-only mismatch: "+str(path))
+    return {"findmnt":entries[0],"mountinfo":row,"statvfs_readonly":actual_readonly}
+
+
+def directory_identity(path):
+    st=path.lstat()
+    need(stat.S_ISDIR(st.st_mode),"expected real directory: "+str(path))
+    names=sorted(p.name for p in path.iterdir())
+    need(len(names)<=MAX_FILES,"mount mapping directory listing exceeds bound")
+    sentinel=path/MOUNT_SENTINEL
+    value=None
+    if MOUNT_SENTINEL in names:
+        info=sentinel.lstat()
+        need(stat.S_ISREG(info.st_mode) and info.st_size<=4096,"nonregular/oversized mount mapping sentinel")
+        data=sentinel.read_bytes()
+        value={"device":info.st_dev,"inode":info.st_ino,"bytes":len(data),"sha256":sha(data),
+               "exact_payload":data==MOUNT_SENTINEL_BYTES}
+    return {"device":st.st_dev,"inode":st.st_ino,"entries":names,"sentinel":value,
+            "statvfs_readonly":bool(os.statvfs(path).f_flag & os.ST_RDONLY)}
+
+
+def mapping_snapshot(paths):
+    """Capture every independent mapping subcondition, even if one fails."""
+    result={}
+    for name,path in paths.items():
+        try:result[name]=directory_identity(path)
+        except Exception as error:result[name]={"capture_error":str(error)}
+    return result
+
+
+def mapping_conditions(observed,after_sentinel,fresh):
+    """Compare actual directory identities/listings and exact proof bytes."""
+    backing=observed["backing"]
+    view=observed["view"]
+    source=observed["evidence_source"]
+    output=observed["evidence_view"]
+    placeholder=observed["backing_placeholder"]
+    def identity(value):return (value.get("device"),value.get("inode"))
+    expected_sha=sha(MOUNT_SENTINEL_BYTES)
+    source_proof=source.get("sentinel")
+    output_proof=output.get("sentinel")
+    proof_ok=(isinstance(source_proof,dict) and isinstance(output_proof,dict) and
+              source_proof==output_proof and source_proof.get("bytes")==len(MOUNT_SENTINEL_BYTES) and
+              source_proof.get("sha256")==expected_sha and source_proof.get("exact_payload") is True)
+    no_errors=all("capture_error" not in item and isinstance(item.get("device"),int) and
+                  isinstance(item.get("inode"),int) and isinstance(item.get("entries"),list) and
+                  isinstance(item.get("statvfs_readonly"),bool) for item in observed.values())
+    return {
+        "all_direct_observations_present":no_errors,
+        "same_backing_and_view_directory":no_errors and identity(backing)==identity(view),
+        "same_evidence_directory":no_errors and identity(source)==identity(output),
+        "distinct_backing_placeholder_directory":no_errors and identity(placeholder)!=identity(output),
+        "backing_and_view_readonly":backing.get("statvfs_readonly") is True and view.get("statvfs_readonly") is True,
+        "backing_placeholder_readonly":placeholder.get("statvfs_readonly") is True,
+        "evidence_source_and_view_writable":source.get("statvfs_readonly") is False and output.get("statvfs_readonly") is False,
+        "backing_placeholder_empty":placeholder.get("entries")==[],
+        "backing_sentinel_invisible":placeholder.get("entries") is not None and
+                                     MOUNT_SENTINEL not in placeholder["entries"] and placeholder.get("sentinel") is None,
+        "evidence_listings_identical":source.get("entries") is not None and source.get("entries")==output.get("entries"),
+        "fresh_evidence_exact_listing":not fresh or source.get("entries")==([MOUNT_SENTINEL] if after_sentinel else []),
+        "exact_evidence_sentinel_mapping":proof_ok if after_sentinel else
+                                          source_proof is None and output_proof is None,
+    }
+
+
+def require_mapping(logs,name,paths,after_sentinel,fresh):
+    observed=mapping_snapshot(paths)
+    conditions=mapping_conditions(observed,after_sentinel,fresh)
+    write_json(logs/(name+".json"),{"observed":observed,"conditions":conditions,"after_sentinel":after_sentinel})
+    failed=[key for key,value in conditions.items() if not value]
+    need(not failed,"evidence/source mapping subcondition failure: "+", ".join(failed))
+
+
+def readonly_probe(placeholder,logs,name):
+    """Ordinary-user controlled new-file refusal at a verified RO placeholder.
+    Never write existing source bytes or change source modes. If an unexpected
+    writable mount permits creation, retain the empty probe as failure evidence.
+    """
+    path=placeholder/READONLY_PROBE
+    status={"uid":os.geteuid(),"path":str(path),"errno":None,"created":False,
+            "effective_readonly":bool(os.statvfs(placeholder).f_flag & os.ST_RDONLY),
+            "exists_before":path.exists() or path.is_symlink()}
+    if not status["effective_readonly"] or status["exists_before"]:
+        write_json(logs/(name+".json"),status)
+        raise RuntimeError("readonly probe requires actual RO placeholder and new path")
+    try:
+        fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    except OSError as error:
+        status["errno"]=error.errno
+        status["error"]=str(error)
+    else:
+        os.close(fd);status["created"]=True
+    status["exists_after"]=path.exists() or path.is_symlink()
+    status["refused_erofs"]=status["errno"]==errno.EROFS and not status["created"] and not status["exists_after"]
+    write_json(logs/(name+".json"),status)
+    need(status["refused_erofs"],"actual backing placeholder did not refuse new file with EROFS")
+
+
+def bind_owned(source,target,mounts,logs,name,paths,readonly):
+    """Only a new exact owned temporary mount. Nonrecursive private propagation."""
+    before=actual_mountinfo()
+    write_json(logs/(name+"-before-bind.json"),scoped_mountinfo(paths,before))
+    need(not exact_mount_rows(before,target),"refuse to bind an existing mountpoint: "+str(target))
+    # The command is only for these fresh invocation-owned paths. Record the
+    # resulting new exact mount ID even if its later validation fails.
+    failure=None
+    try:
+        subprocess.run(["sudo","-n","mount","--bind",str(source),str(target)],check=True,timeout=30)
+    except BaseException as error:
+        failure=error
+    try:
+        rows=actual_mountinfo()
+        exact=exact_mount_rows(rows,target)
+        if len(exact)==1:
+            mounts.append((target,exact[0]["mount_id"]))
+        write_json(logs/(name+"-after-bind.json"),scoped_mountinfo(paths,rows))
+    except Exception as error:
+        if failure is not None:
+            failure.add_note("Separate bind receipt failure: "+str(error))
+            raise failure
+        raise
+    if failure is not None:raise failure
+    need(len(exact)==1,"new bind mount not a unique exact mountpoint: "+str(target))
+    ident=exact[0]["mount_id"]
+    # Isolate the new bind only, BEFORE any child bind or simulator action.
+    # No rprivate, unshare, host/root propagation modification or fallback.
+    subprocess.run(["sudo","-n","mount","--make-private",str(target)],check=True,timeout=30)
+    private_rows=actual_mountinfo()
+    current=exact_mount_rows(private_rows,target)
+    write_json(logs/(name+"-private.json"),scoped_mountinfo(paths,private_rows))
+    need(len(current)==1 and current[0]["mount_id"]==ident,"new owned mount identity changed")
+    require_private_mount(current[0])
+    if readonly:
+        subprocess.run(["sudo","-n","mount","-o","remount,bind,ro",str(target)],check=True,timeout=30)
+    return inspect_mount(target,readonly,ident)
+
+
+def verify_mount_layout(paths,mounts,logs,name):
+    rows=actual_mountinfo()
+    scoped=scoped_mountinfo(paths,rows)
+    write_json(logs/(name+"-mountinfo.json"),scoped)
+    owned=dict(mounts)
+    need(len(owned)==3,"exactly three owned bind mounts required")
+    backing=inspect_mount(paths["backing"],True,owned[paths["backing"]],rows)
+    view=inspect_mount(paths["view"],True,owned[paths["view"]],rows)
+    output=inspect_mount(paths["evidence_view"],False,owned[paths["evidence_view"]],rows)
+    checks={"distinct_owned_mount_ids":len(set(owned.values()))==3,
+            "evidence_child_of_view":output["mountinfo"]["parent_id"]==view["mountinfo"]["mount_id"],
+            "no_backing_placeholder_submount":not scoped["backing_placeholder"],
+            "no_evidence_source_submount":not scoped["evidence_source"],
+            "no_backing_nested_mounts":not scoped["backing_nested"],
+            "only_owned_evidence_child_under_view":scoped["view_nested"]==[output["mountinfo"]],
+            "no_nested_evidence_source_mounts":not scoped["evidence_nested"]}
+    # Direct findmnt target for the placeholder must resolve to the actual
+    # readonly backing mount, independently of exact-mountpoint enumeration.
+    raw=subprocess.check_output(["findmnt","--json","--output","TARGET,OPTIONS","--target",str(paths["backing_placeholder"])],
+                                text=True,timeout=30)
+    entries=json.loads(raw)["filesystems"]
+    checks["placeholder_resolves_to_backing"]=len(entries)==1 and Path(entries[0]["target"])==paths["backing"]
+    checks["placeholder_effective_readonly"]=bool(os.statvfs(paths["backing_placeholder"]).f_flag & os.ST_RDONLY)
+    write_json(logs/(name+".json"),{"backing":backing,"source":view,"evidence":output,
+                                   "placeholder_findmnt":entries,"conditions":checks})
+    need(all(checks.values()),"mount layout subcondition failure: "+", ".join(k for k,v in checks.items() if not v))
 
 
 def host_preflight(work,lock,logs,env):
@@ -672,66 +916,95 @@ def host_preflight(work,lock,logs,env):
 
 @contextmanager
 def readonly_view(prepared,locked,evidence,inventory,logs):
-    """Actual separate RO source mounts, separate fresh RW evidence mount.
-
-    Provisioned host sudo mount capability is required; no alternative
-    bypass or chmod of exact source. Run simulator gates as ordinary user.
+    """Actual separate private RO source mounts + separate private RW evidence.
+    Only newly owned exact bind paths may be changed; never system propagation,
+    source modes, unrelated mounts or privileges. Gates remain ordinary user.
     """
     locked.mkdir()
     evidence.mkdir()
     (prepared/"test-results").mkdir()
+    output=locked/"test-results"
+    paths={"backing":prepared,"view":locked,"evidence_source":evidence,
+           "evidence_view":output,"backing_placeholder":prepared/"test-results"}
     mounts=[]
     original_error=None
+    sentinel_written=False
     try:
-        # Lock both the backing source path and the path actually used by
-        # historical runners, preserving the exact original source file modes.
-        subprocess.run(["sudo","-n","mount","--bind",str(prepared),str(prepared)],check=True,timeout=30)
-        mounts.append(prepared)
-        subprocess.run(["sudo","-n","mount","-o","remount,bind,ro",str(prepared)],check=True,timeout=30)
-        backing=inspect_mount(prepared,True)
-        subprocess.run(["sudo","-n","mount","--bind",str(prepared),str(locked)],check=True,timeout=30)
-        mounts.append(locked)
-        subprocess.run(["sudo","-n","mount","-o","remount,bind,ro",str(locked)],check=True,timeout=30)
-        first=inspect_mount(locked,True)
-        output=locked/"test-results"
-        subprocess.run(["sudo","-n","mount","--bind",str(evidence),str(output)],check=True,timeout=30)
-        mounts.append(output)
-        second=inspect_mount(output,False)
-        need(not list((prepared/"test-results").iterdir()),"original source evidence placeholder not empty")
-        need(not list(evidence.iterdir()),"qualification evidence destination not new")
-        need(tree_inventory(locked,exclude_test_results=True)==inventory,"locked source inventory changed")
-        write_json(logs/"readonly-mount-before.json",{"backing":backing,"source":first,"evidence":second})
-        # Prove the writable mounted path maps the isolated evidence dir only.
-        # No source-write probe; effective readonly is checked by findmnt/statvfs.
-        sentinel=output/"mount-proof.txt"
-        with sentinel.open("x") as file:file.write("writable evidence mount only\n")
-        need((evidence/"mount-proof.txt").read_bytes()==sentinel.read_bytes()
-             and not list((prepared/"test-results").iterdir()),"evidence mapping mismatch")
+        initial=scoped_mountinfo(paths)
+        write_json(logs/"readonly-initial-mountinfo.json",initial)
+        need(not any(initial.values()),"fresh temporary mount paths must initially have no exact mounts")
+        bind_owned(prepared,prepared,mounts,logs,"backing",paths,True)
+        bind_owned(prepared,locked,mounts,logs,"runner-view",paths,True)
+        bind_owned(evidence,output,mounts,logs,"evidence-view",paths,False)
+        # Capture individual mapping observations before requiring the layout.
+        # Even a propagated child bind or wrong mapping retains diagnostics.
+        require_mapping(logs,"readonly-mapping-before-sentinel",paths,False,True)
+        verify_mount_layout(paths,mounts,logs,"readonly-mount-before")
+        need(tree_inventory(prepared,exclude_test_results=True)==inventory and
+             tree_inventory(locked,exclude_test_results=True)==inventory,"pre-run readonly source inventory changed")
+        readonly_probe(paths["backing_placeholder"],logs,"readonly-backing-probe-before")
+        with (output/MOUNT_SENTINEL).open("xb") as file:file.write(MOUNT_SENTINEL_BYTES)
+        sentinel_written=True
+        require_mapping(logs,"readonly-mapping-after-sentinel",paths,True,True)
+        verify_mount_layout(paths,mounts,logs,"readonly-mount-after-sentinel")
+        print("PASS actual private readonly source and isolated writable evidence mapping",flush=True)
         yield locked
     except BaseException as error:
         original_error=error
         raise
     finally:
         failures=[]
-        if len(mounts)==3:
-            try:
-                current={"backing":inspect_mount(prepared,True),"source":inspect_mount(locked,True),
-                         "evidence":inspect_mount(locked/"test-results",False)}
-                need(tree_inventory(locked,exclude_test_results=True)==inventory,
-                     "locked source bytes/modes changed during gate")
-                write_json(logs/"readonly-mount-after.json",{**current,"source_inventory_equal":True})
+        def checked(fn):
+            try:fn()
             except Exception as error:failures.append(str(error))
-        for path in reversed(mounts):
+        # Independent observations after attempt, even if the gate or a
+        # different mapping assertion failed. Never replace first failure.
+        if len(mounts)==3:
+            checked(lambda:require_mapping(logs,"readonly-mapping-after-attempt",paths,sentinel_written,False))
+            checked(lambda:verify_mount_layout(paths,mounts,logs,"readonly-mount-after"))
+            def source_postcondition():
+                a=tree_inventory(prepared,exclude_test_results=True)
+                b=tree_inventory(locked,exclude_test_results=True)
+                status={"backing_inventory_equal":a==inventory,"view_inventory_equal":b==inventory}
+                write_json(logs/"readonly-source-after.json",status)
+                need(all(status.values()),"actual readonly supported source inventory changed after attempt")
+            checked(source_postcondition)
+            # Verify the direct placeholder still refuses writes after the
+            # entire gate, only if the currently observed mount is RO.
+            checked(lambda:readonly_probe(paths["backing_placeholder"],logs,"readonly-backing-probe-after"))
+        cleanup=[]
+        for path,ident in reversed(mounts):
+            item={"path":str(path),"owned_mount_id":ident}
             try:
-                # Unmount only the mountpoints created by this invocation.
+                rows=actual_mountinfo()
+                existing=exact_mount_rows(rows,path)
+                item["before"]=existing
+                item["nested_before"]=nested_mount_rows(rows,path)
+                need(len(existing)==1 and existing[0]["mount_id"]==ident,
+                     "refuse cleanup of changed/unowned mountpoint: "+str(path))
+                need(not item["nested_before"],"refuse parent cleanup with mounted descendants: "+str(path))
                 subprocess.run(["sudo","-n","umount",str(path)],check=True,timeout=30)
-            except Exception as error:failures.append("owned mount cleanup failure: "+str(error))
-        try:
-            need(tree_inventory(prepared,exclude_test_results=True)==inventory and
-                 not list((prepared/"test-results").iterdir()),"prepared source changed after gate")
-        except Exception as error:failures.append(str(error))
+                item["after"]=exact_mount_rows(actual_mountinfo(),path)
+                need(not item["after"],"owned mountpoint still mounted after cleanup: "+str(path))
+            except Exception as error:
+                item["error"]=str(error)
+                failures.append("owned mount cleanup failure: "+str(error))
+            cleanup.append(item)
+        def final_postcondition():
+            final=scoped_mountinfo(paths)
+            observed=mapping_snapshot({"backing":prepared,"backing_placeholder":paths["backing_placeholder"],
+                                       "view":locked,"evidence_source":evidence})
+            status={"all_scoped_mountpoints_unmounted":not any(final.values()),
+                    "prepared_inventory_equal":tree_inventory(prepared,exclude_test_results=True)==inventory,
+                    "backing_placeholder_empty":observed["backing_placeholder"].get("entries")==[],
+                    "view_empty":observed["view"].get("entries")==[]}
+            write_json(logs/"readonly-cleanup.json",{"owned_cleanup":cleanup,"final_mountinfo":final,
+                                                    "observed":observed,"conditions":status})
+            need(all(status.values()),"prepared source or owned mount cleanup postcondition failed")
+        checked(final_postcondition)
         if failures:
-            write_json(logs/"readonly-cleanup-failures.json",failures)
+            try:write_json(logs/"readonly-cleanup-failures.json",failures)
+            except Exception as error:failures.append("could not write cleanup failure receipt: "+str(error))
             if original_error is not None:
                 original_error.add_note("Separate source/mount postcondition failure(s): "+"; ".join(failures))
             else:

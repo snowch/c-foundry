@@ -4,8 +4,11 @@
 owner authorization.** This is not a normal CI workflow, a target branch
 write, a Pages/guest build or physical GPU/WebGPU qualification. Do not run
 on the space-constrained local executor. The actual future launcher branch
-must be the exact isolated single child of the pinned actual F5 main with
-only the four listed launcher files; no competing product PR or ordinary gate
+must be the exact isolated sole successor to the actual failed launcher
+953b790ff9763f13280231165cb685df69a8c232 (tree 15cb83b0e1adff4fde659a7874de40f0b95e7bb5),
+itself the exact single child of pinned actual F5 main. Only four launcher
+paths differ cumulatively; the three correction paths change and lock.json
+is unchanged; no competing product PR or ordinary gate
 modification. If main or any source/evidence pin changes, stop and review.
 
 ## Immutable source lock
@@ -43,13 +46,36 @@ Docker prune, unsafe flags, privilege bypass or alternate auth. Use new
 empty Docker config; first build has normal pinned public registry/network
 access as original recipe requires. No GPU mount or real physical accelerator.
 
-The actual prepared source backing path and separate runner view both use
-actual host read-only bind/remount, without chmod or changing exact source
-modes. Verify actual mountpoint options and effective statvfs readonly.
-Separately bind **fresh writable evidence** into the runner's expected
-test-results placeholder; verify actual separate RW mount and mapping while
-underlying source placeholder stays empty. Dedicated temp runtime outside
-source; prepared root intentionally outside an unrelated Git worktree.
+The first actual run 47705366793 (terminal failure, no Docker build) passed
+exact import, preparation, host capacity and effective mount RO/RW checks,
+but failed the combined evidence mapping assertion after writing its sentinel.
+The retained raw artifact proved intended evidence received the sentinel,
+not which other predicate failed. Shared bind propagation is a plausible
+hypothesis, not a measured root cause: prior receipts lacked propagation
+fields and separate mapping observations. Preserve the failed run.
+
+Corrected launcher establishes the exact new prepared backing and separate
+runner view bind mounts **private** using nonrecursive --make-private only
+on invocation-owned new temporary mounts, before creating child mounts.
+Both source binds remain actual read-only remounts; no chmod or mode change.
+Separate fresh writable evidence bind at the runner test-results placeholder
+also must be private. Verify independent Linux /proc/self/mountinfo unique
+owned IDs and absent propagation optional fields, findmnt and effective
+statvfs, exact parent-child mount relation, no propagation into the backing
+placeholder, and its actual nearest mount resolves to readonly backing.
+No mutation of any existing system mount or global propagation.
+
+Before/after writing a fresh exclusive sentinel, record all independent
+directory listings, device/inode identity, readonly flags, actual sentinel
+payload/hash and mapping subconditions. The actual backing placeholder must
+remain empty, sentinel invisible, and independently reject a controlled
+new-file open with EROFS as ordinary user (no data is written). The view
+and evidence source must be the same writable directory and sentinel inode,
+payload and listing, distinct from underlying placeholder; source inventory
+of both read-only paths unchanged. Missing propagation evidence, shared
+mounts, generic permission refusal, unexpected submount or mapping mismatch
+fails before Docker. Dedicated temp runtime outside source; prepared root
+intentionally outside an unrelated Git worktree.
 Execute both locked historical gates as normal user, with only explicit
 ordinary host env and fresh build receipt, actual pinned immutable current
 image labels/ID. Native C17 and CUDA C++17 compiled from exact selected source
@@ -72,10 +98,13 @@ log, compiler/runtime error, banner or CPU fallback is not qualification.
 Require actual build image and actual current log receipts; previous historic
 results are not imported as current evidence.
 
-Always independently recheck actual readonly backing/view source inventory
-after attempt, preserve initial failure and separate mount/postcondition
-failures. Clean only mountpoints owned by this invocation; no unrelated
-cleanup. Upload only bounded raw logs/attestations/receipts, never compiled
+Always independently recheck actual mount IDs/propagation, mapping, backing
+write refusal and both readonly inventories after attempt, preserve initial
+failure and separate mount/postcondition failures. Clean only mountpoints
+whose current exact IDs match those created by this invocation, in reverse
+order; verify no owned or propagated mountpoints remain, source inventory
+unchanged and mount placeholders empty. Cleanup failure fails qualification;
+no unrelated cleanup. Upload only bounded raw logs/attestations/receipts, never compiled
 objects, source checkout, images or site. 128 MiB aggregate with manifest
 and 800 selected files, 64 MiB/file; over-budget retains only small failure
 summary and fails evidence qualification. Artifact action is the sole
@@ -89,5 +118,6 @@ No local Docker build or launch. Test import/preparation with exact local
 bundles and only known base object store; actual source-only build,
 deterministic asset/native preparation, expected source receipt validation
 and controlled parser negatives can be independently repeated locally.
-Actual mount operation and actual current simulator are still unrun before
-review and authorized isolated hosted execution.
+Correction's actual private mount operations and current simulator are still
+unrun before review and newly authorized hosted execution. Controlled mapping
+logic and actual local mountinfo parsing are not hosted mount evidence.
