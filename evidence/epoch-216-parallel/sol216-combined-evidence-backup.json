@@ -1,0 +1,23 @@
+{
+  "name": "151152153-on-p0.bundle",
+  "prerequisite": "eb19249bc163d136fa53ef0f65c0a2164ec7b94c",
+  "head": "6f74af359e747880456e8e24aad6b166d435b505",
+  "size": 2279768,
+  "sha256": "6b9cdb29038f992d48a28d52b702a7a3c0563f2c4b5e3553f60ecbd73cd2d0eb",
+  "parts": [
+    {
+      "name": "151152153-on-p0.bundle.part-001",
+      "offset": 0,
+      "size": 1572864,
+      "sha256": "992a4c8b08a1990e7a4f3c06601c6bd5cd33e3b8d9891535fe1bc81286ba4d90",
+      "git_blob": "34665966067e690b626636a65148216981f4f0cb"
+    },
+    {
+      "name": "151152153-on-p0.bundle.part-002",
+      "offset": 1572864,
+      "size": 706904,
+      "sha256": "0d45a3014513dc6eb2150f812496a0b0a12af0c27af8473455d74eb0d996ec16",
+      "git_blob": "a6dfdbee42990f66b8f76c53fdde3df57c99764f"
+    }
+  ]
+}
