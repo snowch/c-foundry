@@ -1,0 +1,64 @@
+{
+  "actual_corrected_downstream": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+  "final": "9d79350d54f8058c7c6f3753619d2b48037b6048",
+  "tree": "c3914198f71ca144b75f97c158637c77e2d902db",
+  "commits": [
+    {
+      "label": "pilot",
+      "old_commit": "063c64effd3f716521fd98365e7513075ed464dd",
+      "old_tree": "e683c0f30e025f0745716f2eb14b68ce5cd620a9",
+      "new_commit": "8e1f1ac6d520dba28d1ab91941095f14b64bb640",
+      "new_tree": "57795cb88db816fe8afbabf4337e914483e3529f",
+      "parent": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+      "authored_paths": 18,
+      "inherited_paths": 69,
+      "archive_regenerated": [
+        1516,
+        1854432
+      ]
+    },
+    {
+      "label": "pilot-correction",
+      "old_commit": "408548211896ab89a79e13819046c57c9d8f8fbb",
+      "old_tree": "8d9a6deaf3748f656283c0cb4c9beddc3ca656d2",
+      "new_commit": "6c1806351e662cb46a4703e5f3bb6821a8b1dd02",
+      "new_tree": "e16e9f3bf7e5fa62bf08c9ec3070256dfb42801a",
+      "parent": "8e1f1ac6d520dba28d1ab91941095f14b64bb640",
+      "authored_paths": 13,
+      "inherited_paths": 69,
+      "archive_regenerated": [
+        1516,
+        1855525
+      ]
+    },
+    {
+      "label": "rollout",
+      "old_commit": "f1da7ebde6c256abf14fc3788d6ac88428a69d95",
+      "old_tree": "45a71eb16b4e573f08c857de28f8aea693d25dfb",
+      "new_commit": "e4ed8553ba9fde8306baa2fea6eab2830b2aa9c3",
+      "new_tree": "5d028c23cf0a4a4d9736bc029a22bedc426dec90",
+      "parent": "6c1806351e662cb46a4703e5f3bb6821a8b1dd02",
+      "authored_paths": 21,
+      "inherited_paths": 69,
+      "archive_regenerated": [
+        1516,
+        1855594
+      ]
+    },
+    {
+      "label": "rollout-retry",
+      "old_commit": "1cb55b5cc39c7a158668b65914f7005260d5d449",
+      "old_tree": "25ad438b5453ff29ecf4c32af26abafab13506b7",
+      "new_commit": "9d79350d54f8058c7c6f3753619d2b48037b6048",
+      "new_tree": "c3914198f71ca144b75f97c158637c77e2d902db",
+      "parent": "e4ed8553ba9fde8306baa2fea6eab2830b2aa9c3",
+      "authored_paths": 4,
+      "inherited_paths": 69,
+      "archive_regenerated": null
+    }
+  ],
+  "bundle": "/workspace/scratch/sol222-native160-actual159-prepared/native160-actual159.bundle",
+  "bundle_sha256": "d6afb2e067b322e65dbcadd5ba4fed91676dd47bc5b8d6df49cbfd3c9aac4c76",
+  "repository": "/dev/shm/sol222-native160-actual159.git",
+  "note": "Exact local four-stage history on corrected downstream; inherited69 paths only, three canonical archive regenerations, authored #160 route/runtime/draft/worker/ledger bytes exact. No GPU combine, no remote action; actual v3 guest and formal current CI HOLD."
+}
