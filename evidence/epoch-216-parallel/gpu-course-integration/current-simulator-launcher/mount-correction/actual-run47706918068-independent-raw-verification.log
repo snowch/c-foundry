@@ -1,0 +1,26 @@
+PASS exact ZIP SHA, all bounded raw artifacts 223 1742722
+ACTUAL summary status PASS_CURRENT_FUNCTIONAL_SIMULATOR failure: None
+PASS actual fresh isolated import exact parent/current 6 bundles and24 chain.
+PASS actual hosted source-only release and all155-file prepared inventory exact independent current.
+PASS actual host fresh independently derived13 current input receipts.
+readonly-mount-before {'distinct_owned_mount_ids': True, 'evidence_child_of_view': True, 'no_backing_placeholder_submount': True, 'no_evidence_source_submount': True, 'no_backing_nested_mounts': True, 'only_owned_evidence_child_under_view': True, 'no_nested_evidence_source_mounts': True, 'placeholder_resolves_to_backing': True, 'placeholder_effective_readonly': True}
+readonly-mount-after-sentinel {'distinct_owned_mount_ids': True, 'evidence_child_of_view': True, 'no_backing_placeholder_submount': True, 'no_evidence_source_submount': True, 'no_backing_nested_mounts': True, 'only_owned_evidence_child_under_view': True, 'no_nested_evidence_source_mounts': True, 'placeholder_resolves_to_backing': True, 'placeholder_effective_readonly': True}
+readonly-mount-after {'distinct_owned_mount_ids': True, 'evidence_child_of_view': True, 'no_backing_placeholder_submount': True, 'no_evidence_source_submount': True, 'no_backing_nested_mounts': True, 'only_owned_evidence_child_under_view': True, 'no_nested_evidence_source_mounts': True, 'placeholder_resolves_to_backing': True, 'placeholder_effective_readonly': True}
+readonly-mapping-before-sentinel {'all_direct_observations_present': True, 'same_backing_and_view_directory': True, 'same_evidence_directory': True, 'distinct_backing_placeholder_directory': True, 'backing_and_view_readonly': True, 'backing_placeholder_readonly': True, 'evidence_source_and_view_writable': True, 'backing_placeholder_empty': True, 'backing_sentinel_invisible': True, 'evidence_listings_identical': True, 'fresh_evidence_exact_listing': True, 'exact_evidence_sentinel_mapping': True}
+readonly-mapping-after-sentinel {'all_direct_observations_present': True, 'same_backing_and_view_directory': True, 'same_evidence_directory': True, 'distinct_backing_placeholder_directory': True, 'backing_and_view_readonly': True, 'backing_placeholder_readonly': True, 'evidence_source_and_view_writable': True, 'backing_placeholder_empty': True, 'backing_sentinel_invisible': True, 'evidence_listings_identical': True, 'fresh_evidence_exact_listing': True, 'exact_evidence_sentinel_mapping': True}
+readonly-mapping-after-attempt {'all_direct_observations_present': True, 'same_backing_and_view_directory': True, 'same_evidence_directory': True, 'distinct_backing_placeholder_directory': True, 'backing_and_view_readonly': True, 'backing_placeholder_readonly': True, 'evidence_source_and_view_writable': True, 'backing_placeholder_empty': True, 'backing_sentinel_invisible': True, 'evidence_listings_identical': True, 'fresh_evidence_exact_listing': True, 'exact_evidence_sentinel_mapping': True}
+PASS actual private mount layout and separate mapping, EROFS, source inventory and owned cleanup raw receipts.
+reference reference actual functional 36 named launch/execution/completion independent CPU+CUDA PASS
+starter starter real CPU semantic rejected / 0 CUDA launches
+edited-positive learner actual functional 36 named launch/execution/completion independent CPU+CUDA PASS
+edited-negative learner actual functional 2 named launch/execution/completion CUDA semantic negative
+phase0-regression reference actual functional 36 named launch/execution/completion independent CPU+CUDA PASS
+group/reference reference actual functional 42 named launch/execution/completion independent CPU+CUDA PASS
+group/starter starter real CPU semantic rejected / 0 CUDA launches
+group/edited-positive learner actual functional 42 named launch/execution/completion independent CPU+CUDA PASS
+group/edited-negative learner actual functional 3 named launch/execution/completion CUDA semantic negative
+join/reference reference actual functional 8 named launch/execution/completion independent CPU+CUDA PASS
+join/starter starter real CPU semantic rejected / 0 CUDA launches
+join/edited-positive learner actual functional 8 named launch/execution/completion independent CPU+CUDA PASS
+join/edited-negative learner actual functional 1 named launch/execution/completion CUDA semantic negative
+PASS all13 actual independent current semantic/source/launch/compiler receipts, actual image and CUDA-only edits. No physical GPU claim.
