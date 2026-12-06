@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T17:51:58.000Z",
-  "expires_at": "2026-12-06T18:21:58.000Z",
+  "heartbeat_at": "2026-12-06T18:12:17.000Z",
+  "expires_at": "2026-12-06T18:42:17.000Z",
   "finished_at": null,
-  "outcome": "F4 actual publication verified all21. F5 narrow strict POSIX correction current f46b0ae1, fresh exact independent approvals, actual Mac/portable success/exchange and full CI running. Optional measured reuse trial active. Owner credential remediation pending, no denied push retry.",
+  "outcome": "F4 actual public verified. F5 latest audit-only72d990e2 exact both approvals, actual Mac/exchange/static pass (10 successes), remaining native/browser/guest. Optional measured reuse trial active. P2 newest corrected source/history helper ready; authorized downstream write external blocker.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -353,7 +353,11 @@
     "https://github.com/snowch/c-foundry/pull/159#issuecomment-7461917406",
     "https://github.com/snowch/c-foundry/pull/159#issuecomment-7461965882",
     "https://github.com/snowch/c-foundry/actions/runs/47681043510",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7461912748"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7461912748",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7462110347",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7462139924",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7462149290",
+    "https://github.com/snowch/c-foundry/actions/runs/47682539720"
   ],
   "recovery_history": [
     {
@@ -393,5 +397,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T17:51:58.000Z"
+  "updated_at": "2026-12-06T18:12:17.000Z"
 }
