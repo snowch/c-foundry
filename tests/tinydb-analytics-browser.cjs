@@ -31,8 +31,17 @@ const answers={'columnar-pipeline/1':1,'columnar-pipeline/2':2,'columnar-pipelin
    await run(original);
    let changed=source;for(const [a,b] of edits){assert.ok(changed.includes(a));changed=changed.replace(a,b);}
    await editor.fill(changed);await run(expected);
-   // On the first aggregate lesson a zero-valued row must not look empty.
+   // On the first aggregate lesson the actual packed SUM table traces the
+   // two full masked batches and scalar tail, while the inline code is scalar.
    if(route==='columnar-aggregates/1'){
+    await expect(page.locator('.topic-content a[href="#/chapter/simd-reductions/1"]')).toHaveText('horizontal SIMD reduction');
+    const table=page.locator('.topic-content .lesson-table');
+    await expect(table.locator('caption')).toHaveText('Actual TinyDB range [80,90]: zero rejected lanes, reduce full batches, then add the live tail');
+    assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.querySelectorAll('th,td')].map(cell=>cell.textContent))),[
+     ['Base 0, mask 5','90, 0, 90, 0','180'],
+     ['Base 4, mask 10','0, 80, 0, 85','165'],
+     ['Base 8, mask 1','80 (scalar tail)','80']
+    ]);
     await editor.fill(source.replace('{0,2,5,7,8}','{3}').replace('count=5','count=1'));await run('count=1 sum=0 min=0 max=0 has_rows=1');
     await editor.fill(changed);
    }
