@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T15:44:53.000Z",
-  "expires_at": "2026-12-06T16:14:53.000Z",
+  "heartbeat_at": "2026-12-06T16:05:34.000Z",
+  "expires_at": "2026-12-06T16:35:34.000Z",
   "finished_at": null,
-  "outcome": "F4 #158 independently merged actual bc5474b1 all20 current gates incl16 restore, production active. F5 #159 exact actual-base ef0ba40a scoped pass, parallel CI queued, merge HOLD F4 publication. Optional shadow validation active.",
+  "outcome": "F4 production 15 successes, final four roles pending. F5 original actual Mac deterministic compile failure, narrow local portability correction independently scoped PASS, await all current outcomes before consolidation. Exact original bundle restore verified imports but ordinary branch push denied; owner informed, no further attempts pending authorized access.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -340,7 +340,10 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7460059404",
     "https://github.com/snowch/c-foundry/pull/159",
     "https://github.com/snowch/c-foundry/actions/runs/47668687073",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7460050832"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7460050832",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7460196831",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7460350392",
+    "https://github.com/snowch/c-foundry/actions/runs/47670154302"
   ],
   "recovery_history": [
     {
@@ -380,5 +383,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T15:44:53.000Z"
+  "updated_at": "2026-12-06T16:05:34.000Z"
 }
