@@ -43,7 +43,8 @@
     "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences.",
     "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences.",
     "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity.",
-    "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences."
+    "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences.",
+    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -54,7 +55,8 @@
     "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
     "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately.",
     "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately.",
-    "f2": "Actual F1 merge #155 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory."
+    "f2": "Actual F1 merge #155 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory.",
+    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
   },
   "fields": [
     {"route": "#/chapter/isolation", "source": "dist/part9.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Specify what readers may observe before changing locks.", "Test precise isolation guarantees before naming a database isolation level."], ["s2", "rewrite", "Race freedom and transaction isolation are related but different contracts.", "Use an actual POSIX reader/writer lock for one two-field invariant, then deterministic sequential schedules for stale version rejection and copied snapshots."], ["a3", "add", null, "The examples do not implement a full transactional database."]]},
@@ -277,7 +279,7 @@
     {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.label.28", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.nav.30.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousDefining and testing an isolation contract"]]},
-    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.32", "severity": "moderate", "rationale": "f2", "evidence": "f2", "items": [["a1", "add", null, "Next lesson · Chapter 68Snapshot reads"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.32", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["a1", "add", null, "Next lesson · Chapter 68Stage ordered typed operations"]]},
     {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line17", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "thread error %d\\n", null]]},
     {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line65", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "consistent=%d final_total=%d\\n", null]]},
     {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.output.line25", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "first=%d stale_rejected=%d value=%d version=%u\\n", null]]},

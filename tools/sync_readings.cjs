@@ -34,7 +34,7 @@ for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
   if(native){const dir='native/examples/'+id;fs.mkdirSync(dir,{recursive:true});for(const [name,code] of Object.entries(files))fs.writeFileSync(path.join(dir,name),code);tests[id][0].sources=Object.keys(files).filter(f=>f.endsWith('.c')).map(f=>id+'/'+f);const exampleReadme=`# ${topic.title}\n\nComplete Linux example, ready to edit and run in the browser terminal.\n\n${reading}`;
    // New E2.4/E3 mirrors use a single terminal newline. Preserve historical
    // export formatting for the existing examples.
-   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
+   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
   else fs.writeFileSync('native/examples/'+id+'.c',t.code);
   markdown+=reading;
  }
