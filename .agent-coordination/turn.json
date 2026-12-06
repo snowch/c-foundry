@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 215,
+  "epoch": 216,
   "status": "RUNNING",
-  "run_id": "implementation-2026-12-06T04:26:44.124Z",
+  "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
-  "started_at": "2026-12-06T04:26:44.124Z",
-  "heartbeat_at": "2026-12-06T11:25:30.000Z",
-  "expires_at": "2026-12-06T11:55:30.000Z",
+  "started_at": "2026-12-06T12:10:11.000Z",
+  "heartbeat_at": "2026-12-06T12:10:11.000Z",
+  "expires_at": "2026-12-06T12:40:11.000Z",
   "finished_at": null,
-  "outcome": "F3 #157 independently merged actual main2e3d2ba3, all20 fresh required checks/13 restore pass; production active. F4 actual-base prepared remote8dbf2676, scoped checks/reviews underway. GPU phase0 verified and evidence durable.",
+  "outcome": "Owner requests safe parallel independent work. F3 actual main merged, production active; F4 exact prepared/independent scoped reviews, overlap F4 PR CI while F3 publication pending, no F4 merge before actual publication. No competing lease/PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -307,7 +307,9 @@
     "https://github.com/snowch/c-foundry/pull/157#issuecomment-7456573370",
     "https://github.com/snowch/c-foundry/actions/runs/47643539030",
     "https://github.com/snowch/c-foundry/tree/prepared/epoch-215/f4-actual157",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7456566081"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7456566081",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7456592313",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7456615982"
   ],
   "recovery_history": [
     {
@@ -336,7 +338,16 @@
       "revoked_at": "2026-12-05T13:24:44.965Z",
       "reason": "Schema-2 lease expired after specialist usage-limit interruption; prior process completion not asserted. Exact #147 head/main and required gates independently rechecked.",
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
+    },
+    {
+      "revoked_run_id": "implementation-2026-12-06T04:26:44.124Z",
+      "role": "implementation",
+      "epoch": 215,
+      "started_at": "2026-12-06T04:26:44.124Z",
+      "revoked_at": "2026-12-06T12:10:11.000Z",
+      "reason": "Schema-2 lease expired during read-only production monitoring; prior process completion not asserted. Actual main and open PR state rechecked; owner requested safe parallel delivery.",
+      "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T11:25:30.000Z"
+  "updated_at": "2026-12-06T12:10:11.000Z"
 }
