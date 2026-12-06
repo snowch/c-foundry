@@ -386,6 +386,26 @@ make project PROJECT=tinydb-analytics</pre>
 <p>Export the tenth edited module and the full ten-module archive. Restore into a fresh separate guest and rerun all ten learner contracts before deleting backups.</p>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/analytics.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-eleven">
+<h2 id="tinydb-checkpoint-eleven">Checkpoint 11: typed selection and joins</h2>
+<p>Complete checkpoint 10 in your same learner-owned TinyDB. Revisit <a href="#/chapter/richer-queries">richer queries</a>, then study <a href="#/chapter/typed-selection">typed selection and access order</a> and <a href="#/chapter/typed-joins">typed joins and bounded work</a>. The two existing SQL statements do not change; compose actual range and analytics actions using typed C arguments.</p>
+<h3>1. Predict actual rows before choosing access order</h3>
+<p>Reuse the original nine-row scores above (before the score-88 transfer). For ID [20,80] and score [80,90], predict full sorted rows, first-predicate candidate counts, bounded estimates and AUTO choice. Estimate ID as the smaller of row count and inclusive ID width; estimate score candidates as the uniform ceiling of row count times score width divided by 101. Which estimate is wrong on this skewed data?</p>
+<details><summary>Compare typed selection</summary><p>IDs 30, 50, 60, 80; scores 90, 90, 80, 85. Actual first candidates: ID 7, score 5. Estimates 9 and 1; AUTO chooses score-first even though actual score candidates are five. Point ID [30,30] with unrestricted scores chooses ID-first; full domains tie at nine and choose ID-first. Both access orders return the same complete rows.</p></details>
+<h3>2. Predict each repeated-score pair</h3>
+<p>The independent right table has IDs/scores 7/90, 2/80, 9/90, 4/70, 6/85; select its full domain. Predict every matching left/right ID pair by score. What happens to output multiplicity if both tables have sixteen rows with the same score?</p>
+<details><summary>Compare ordered join pairs</summary><p>(30,7,90), (30,9,90), (50,7,90), (50,9,90), (60,2,80), (80,6,85). Full matching capacity is 256 pairs. Updating left ID 30 to score 88 and changing its name preserves the selection count but removes its two pairs. A previously returned owned row result is unchanged.</p></details>
+<h3>3. Implement the real eleventh module</h3>
+<p>Open <a href="#/linux/typed-joins/make%20project%20PROJECT%3Dtinydb-operators">Browser Linux</a>. Read <code>native/projects/tinydb/OPERATORS.md</code>, <code>operators.h</code> and independent <code>operators-tests.c</code>. Preserve all ten completed modules. Use actual db_app_range and db_app_analytics for the two selection orders, then actual typed selection on each join input. Implement nested, sorted-run merge and four-bucket hash strategies; a hash collision must still compare actual scores. Publish complete copied rows or pairs only after success.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/operators.c
+make project PROJECT=tinydb-operators</pre>
+<p>The separate caller checks complete row fields and exact pair identities, actual collaborator calls and failures, estimate/candidate counts, capacity 256 and every row count. The unfinished starter is expected to fail; correct learner code prints “PASS TinyDB checkpoint 11”.</p>
+<details><summary>Separate checkpoint 11 reference run</summary><p>After your attempt, run the explicit reference against the same caller; it never overwrites your learner files.</p><pre>make project PROJECT=tinydb-operators REFERENCE=1</pre></details>
+<h3>4. Compare bounded work and preserve your source</h3>
+<p>Nested pair comparisons, merge run-head comparisons, row sorting, hash build/probe and pair sorting count separate work. The bounded hash index uses four heads and sixteen index slots; this is not total join memory. The optional native benchmark records same-input repeat trials after independent equality checks; no hardware speed claim follows from sixteen rows or browser emulation. Export your edited module and current full eleven-module archive. Restore in a fresh matching guest and rerun all eleven learner contracts before deleting backups.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/operators.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>
