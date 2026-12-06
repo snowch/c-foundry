@@ -43,15 +43,15 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
   assert.equal(r.sanitize,false);assert.deepEqual(r.inputs,want.inputs,'Wrong selected translation-unit path/order');
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
   const headers=Object.keys(r.project_header_sha256);
-  assert.ok([8,9,10,12].includes(headers.length));
-  if(modules.length===10)assert.equal(headers.length,12);
+  assert.ok([8,9,10,13].includes(headers.length));
+  if(modules.length===10)assert.equal(headers.length,13);
   if(modules.length===7)assert.equal(headers.length,8);
   if(modules.length===8)assert.equal(headers.length,9);
   if(modules.length===9)assert.equal(headers.length,10);
   assert.ok(headers.every(file=>file.startsWith("native/projects/tinydb/")&&file.endsWith(".h")));
   if(modules.length>=8)assert.ok(headers.includes("native/projects/tinydb/app.h"));
   if(modules.length>=9)assert.ok(headers.includes("native/projects/tinydb/column.h"));
-  if(modules.length===10)for(const name of ["analytics.h","analytics-column-observer.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
+  if(modules.length===10)for(const name of ["analytics.h","analytics-column-observer.h","analytics-packed-observer.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const name of ["table.h","query.h","persistence.h","pager.h","index.h","planner.h","planner-index-observer.h","recovery.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const digest of Object.values(r.project_header_sha256))assert.match(digest,/^[0-9a-f]{64}$/);
   for(const file of r.inputs){

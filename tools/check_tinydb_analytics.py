@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checkpoint 10 acceptance with isolated edited modules and independent mutations."""
 import argparse
+import re
 import shutil
 import shlex
 import subprocess
@@ -39,8 +40,27 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-analytics-') as tmp:
         assert result.returncode==0 and 'PASS TinyDB checkpoint 10' in result.stdout,result.stdout
     def rejected(result):
         assert result.returncode!=0 and 'FAIL line ' in result.stdout,result.stdout
-    passed(run())
+    first = run()
+    passed(first)
+    packed_target = 'analytics packed SUM:' in first.stdout
+    print(first.stdout.strip())
     passed(run(portable=True))
+    if packed_target:
+        # Compile the actual analytics translation unit, not column.c. An
+        # observed route alone cannot establish packed machine arithmetic.
+        subprocess.run(shlex.split(args.compiler)+
+                       ['-std=c17','-O1','-Wall','-Wextra','-Wpedantic','-Werror',
+                        '-DDB_COLUMN_REQUIRE_REFERENCE_PATH','-I',str(work),
+                        '-S','analytics.c','-o','analytics.s'],
+                       cwd=work,check=True,timeout=60)
+        listing = (work/'analytics.s').read_text()
+        instructions = re.findall(r'^\s+(v?(?:pand[dq]?|andps|paddd|psrldq|pshufd))\b', listing, re.M)
+        assert sum(op.endswith('paddd') for op in instructions) >= 2, instructions
+        assert any('pand' in op or 'andps' in op for op in instructions), instructions
+        assert any(op.endswith(('psrldq','pshufd')) for op in instructions), instructions
+        print('PASS actual analytics SUM instruction listing:', ' '.join(instructions))
+    else:
+        print('Portable target: native analytics packed SUM not compiled; no ISA claim')
     for n in ('table','query','app','column','analytics'):
         put(n,starters[n].decode())
         rejected(run())
@@ -70,6 +90,24 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-analytics-') as tmp:
         put('analytics',source.replace(a,b,1))
         rejected(run(portable=True))
         print('PASS rejected analytics control:',label)
+    if packed_target:
+        native_controls=(
+            ('disabled packed stage', 'packed = mode == DB_COLUMN_AUTO',
+             'packed = false && mode == DB_COLUMN_AUTO'),
+            ('wrong packed subtotal', 'return (unsigned)_mm_cvtsi128_si32(values);',
+             'return (unsigned)_mm_cvtsi128_si32(values) + 1u;'),
+            ('wrong packed lane mask', 'mask & 4u ? -1 : 0',
+             'mask & 2u ? -1 : 0'),
+            ('omitted scalar tail sum', 'if (!packed) result.sum += score;',
+             'if (!packed && lanes == DB_COLUMN_LANES) result.sum += score;'),
+            ('duplicate packed and scalar addition', 'if (!packed) result.sum += score;',
+             'result.sum += score;'),
+        )
+        for label,a,b in native_controls:
+            assert source.count(a)==1,label
+            put('analytics',source.replace(a,b,1))
+            rejected(run())
+            print('PASS rejected native analytics control:',label)
     put('analytics',source)
     passed(run())
     passed(run(portable=True))

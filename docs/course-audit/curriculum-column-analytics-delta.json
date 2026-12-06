@@ -50,7 +50,7 @@
       "field": "outcomes.0",
       "original": [],
       "replacement": [
-        "Compute unsigned aggregates over selected scores and distinguish empty from zero."
+        "Compute unsigned aggregates and distinguish empty from zero; apply horizontal SUM to complete batches without double counting."
       ]
     },
     {
@@ -127,6 +127,136 @@
       "chapter": "columnar-aggregates",
       "route": "#/chapter/columnar-aggregates/1",
       "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Actual TinyDB range [80,90]: zero rejected lanes, reduce full batches, then add the live tail"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Batch and mask"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Selected score lanes"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "SUM contribution"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "Base 0, mask 5"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "90, 0, 90, 0"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "180"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "Base 4, mask 10"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "0, 80, 0, 85"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "165"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "Base 8, mask 1"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "80 (scalar tail)"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "80"
+      ]
+    },
+    {
+      "chapter": "columnar-aggregates",
+      "route": "#/chapter/columnar-aggregates/1",
+      "source": "dist/part9.js",
       "field": "topics.1.expected",
       "original": [],
       "replacement": [
@@ -143,7 +273,11 @@
         "Use the mask-gather indices from the first chapter to reduce unsigned scores.",
         "The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation.",
         "Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics.",
-        "Implement this stage in the existing learner project at checkpoint 10."
+        "Implement this stage in the existing learner project at checkpoint 10.",
+        "This inline example stays scalar.",
+        "The actual optional native reference applies horizontal SIMD reduction to the composed mask (not either threshold sum).",
+        "For each full batch, map mask bits to all-ones or zero 32-bit lanes, AND with the copied scores, then use packed adds to combine opposite lanes and adjacent partial sums.",
+        "The one-to-three-row tail remains scalar; gather, count, min, max and presence still use the stable selected-row loop."
       ]
     },
     {
@@ -164,7 +298,8 @@
       "original": [],
       "replacement": [
         "Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores.",
-        "A nonempty zero-score result and an empty result have the same numeric extrema but different presence."
+        "A nonempty zero-score result and an empty result have the same numeric extrema but different presence.",
+        "In the packed path, never read four scores from a partial batch or also add scores that already contributed to a packed subtotal."
       ]
     },
     {
@@ -174,7 +309,8 @@
       "field": "topics.1.prediction",
       "original": [],
       "replacement": [
-        "What are min and max before and after the first selected score?"
+        "What are min and max before and after the first selected score?",
+        "From masks 5, 10, 1, also predict the two four-lane subtotals and the scalar tail."
       ]
     },
     {
@@ -207,7 +343,9 @@
       "replacement": [
         "The first selected row initializes both extrema to 90.",
         "Later rows lower the minimum to 80.",
-        "Repeated scores contribute once per selected row."
+        "Repeated scores contribute once per selected row.",
+        "The same [80,90] range reduces two full batches and one scalar tail to 180 + 165 + 80 = 425.",
+        "Rejected lanes supply zero for SUM only; they are not selected rows and do not affect the extrema."
       ]
     },
     {
@@ -775,7 +913,8 @@
       "original": [],
       "replacement": [
         "The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work.",
-        "The final gather visits live lanes and reduces selected scores.",
+        "The final gather visits live lanes and computes count and extrema.",
+        "The logical selected-score SUM reductions count selected values, regardless of whether the actual native SUM uses two packed horizontal subtotals and a scalar tail or only scalar additions.",
         "A row oracle walks rows directly, potentially short-circuiting comparisons.",
         "A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic.",
         "With 16 rows at most, the project cannot establish physical cache or bandwidth improvement.",
@@ -1160,7 +1299,8 @@
       "original": [],
       "replacement": [
         "All 5151 valid ranges in both modes and every capacity must agree with the row oracle.",
-        "Invalid arguments and either failed collaborator call must preserve the prior result."
+        "Invalid arguments and either failed collaborator call must preserve the prior result.",
+        "The native x86-64 SSE2 reference separately observes actual full-batch SUM and checks its instruction listing; Browser Linux i586 runs the portable contract."
       ]
     },
     {
@@ -1220,7 +1360,8 @@
       "field": "project.tasks.1",
       "original": [],
       "replacement": [
-        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules."
+        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.",
+        "After the portable baseline passes, try its optional native packed SUM experiment on the same range masks, predicting the two subtotals and tail before comparing native and forced-portable results."
       ]
     },
     {
@@ -1353,7 +1494,8 @@
       "original": [],
       "replacement": [
         "All 5151 valid ranges in both modes and every capacity must agree with the row oracle.",
-        "Invalid arguments and either failed collaborator call must preserve the prior result."
+        "Invalid arguments and either failed collaborator call must preserve the prior result.",
+        "The native x86-64 SSE2 reference separately observes actual full-batch SUM and checks its instruction listing; Browser Linux i586 runs the portable contract."
       ]
     },
     {
@@ -1383,7 +1525,8 @@
       "field": "project.li.7",
       "original": [],
       "replacement": [
-        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules."
+        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.",
+        "After the portable baseline passes, try its optional native packed SUM experiment on the same range masks, predicting the two subtotals and tail before comparing native and forced-portable results."
       ]
     },
     {

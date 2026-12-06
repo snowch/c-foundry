@@ -6,7 +6,7 @@ Reduce selected scores to count, sum, extrema and explicit empty state, then con
 
 ## Outcomes
 
-- Compute unsigned aggregates over selected scores and distinguish empty from zero.
+- Compute unsigned aggregates and distinguish empty from zero; apply horizontal SUM to complete batches without double counting.
 - Compare old copied snapshot and fresh typed app action after a real table edit.
 - Count logical workload separately from setup, validation and physical measurement.
 
@@ -14,7 +14,7 @@ Reduce selected scores to count, sum, extrema and explicit empty state, then con
 
 Only selected rows contribute to aggregates.
 
-Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten).
+Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten). This inline example stays scalar. The actual optional native reference applies [horizontal SIMD reduction](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1) to the composed mask (not either threshold sum). For each full batch, map mask bits to all-ones or zero 32-bit lanes, AND with the copied scores, then use packed adds to combine opposite lanes and adjacent partial sums. The one-to-three-row tail remains scalar; gather, count, min, max and presence still use the stable selected-row loop.
 
 ### main.c
 
@@ -39,7 +39,7 @@ int main(void) {
 }
 ```
 
-**Predict before running:** What are min and max before and after the first selected score?
+**Predict before running:** What are min and max before and after the first selected score? From masks 5, 10, 1, also predict the two four-lane subtotals and the scalar tail.
 
 Output:
 
@@ -47,9 +47,17 @@ Output:
 count=5 sum=425 min=80 max=90 has_rows=1
 ```
 
-The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row.
+The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row. The same [80,90] range reduces two full batches and one scalar tail to 180 + 165 + 80 = 425. Rejected lanes supply zero for SUM only; they are not selected rows and do not affect the extrema.
 
-**Watch for:** Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence.
+**Actual TinyDB range [80,90]: zero rejected lanes, reduce full batches, then add the live tail**
+
+| Batch and mask | Selected score lanes | SUM contribution |
+| --- | --- | --- |
+| Base 0, mask 5 | 90, 0, 90, 0 | 180 |
+| Base 4, mask 10 | 0, 80, 0, 85 | 165 |
+| Base 8, mask 1 | 80 (scalar tail) | 80 |
+
+**Watch for:** Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence. In the packed path, never read four scores from a partial batch or also add scores that already contributed to a packed subtotal.
 
 **Check:** Which complete result represents exactly one selected score of zero?
 
@@ -163,7 +171,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Count bounded source-level work before interpreting performance.
 
-The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten). Revisit [equivalent work before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1) and [logical payload versus physical traffic](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/2).
+The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and computes count and extrema. The logical selected-score SUM reductions count selected values, regardless of whether the actual native SUM uses two packed horizontal subtotals and a scalar tail or only scalar additions. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten). Revisit [equivalent work before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1) and [logical payload versus physical traffic](https://snowch.github.io/c-foundry/#/chapter/perf-intensity/2).
 
 ### main.c
 
@@ -245,14 +253,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 Extend your actual learner-owned TinyDB with filtered aggregates and a fresh app action.
 
 1. Run the aggregate example for empty and one selected zero score; distinguish has_rows.
-2. Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.
+2. Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules. After the portable baseline passes, try its optional native packed SUM experiment on the same range masks, predicting the two subtotals and tail before comparing native and forced-portable results.
 3. Use db_column_snapshot on the current app each invocation; compare the retained and fresh range with the independent caller.
 4. Run make project PROJECT=tinydb-analytics in Browser Linux. Initial learner failure is expected. Read the caller, fix your source, rerun, and export analytics.c plus the full ten-module archive.
 
 ### Check your work
 
 - Expect range [80,90] count 5 sum 425 min 80 max 90; after actual score 88 update the fresh count is 6 and sum is 513 while old snapshot is unchanged.
-- All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result.
+- All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result. The native x86-64 SSE2 reference separately observes actual full-batch SUM and checks its instruction listing; Browser Linux i586 runs the portable contract.
 - Separate copied payload and work counts from physical timings, and restore all ten edited modules before deleting a backup.
 
 Audit command (checks the documented portable target, not every extension):

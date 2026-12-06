@@ -63,11 +63,13 @@ const {assertAnalyticsJourney,assertAnalyticsStarter}=require('./tinydb-guest-ev
 const analyticsLines=[
  'analytics range: masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90; fresh count=6 sum=513',
  'analytics oracle: 5151 ranges x 2 modes; all counts 0..16; max sum=1600',
+ 'analytics oracle: all 16 full-batch masks',
  'PASS TinyDB checkpoint 10: composed masks, row oracle, aggregates, fresh action and rejection'
 ];
 assertAnalyticsJourney(analyticsLines);
 assert.throws(()=>assertAnalyticsJourney(analyticsLines.slice(1)));
 assert.throws(()=>assertAnalyticsJourney(analyticsLines.map(s=>s.replace('sum=425','sum=424'))));
+assert.throws(()=>assertAnalyticsJourney(analyticsLines.filter(s=>!s.includes('16 full-batch masks'))));
 assertAnalyticsStarter(['FAIL line 75: db_column_analytics(snapshot,lo,hi,mode,&actual)==DB_OK']);
 assert.throws(()=>assertAnalyticsStarter(['Build failed.']));
 console.log('PASS exact composed analytics frame and intentional-starter controls');

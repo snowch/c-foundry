@@ -117,18 +117,27 @@ window.PART_NINE = {
   "columnar-aggregates": {
     "intro": "Reduce selected scores to count, sum, extrema and explicit empty state, then connect a fresh action to the same assembled app. Interpret the bounded work without inferring physical hardware speed.",
     "outcomes": [
-      "Compute unsigned aggregates over selected scores and distinguish empty from zero.",
+      "Compute unsigned aggregates and distinguish empty from zero; apply horizontal SUM to complete batches without double counting.",
       "Compare old copied snapshot and fresh typed app action after a real table edit.",
       "Count logical workload separately from setup, validation and physical measurement."
     ],
     "topics": {
       "1": {
         "intro": "Only selected rows contribute to aggregates.",
-        "explanation": "Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "explanation": "Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>. This inline example stays scalar. The actual optional native reference applies <a href=\"#/chapter/simd-reductions/1\">horizontal SIMD reduction</a> to the composed mask (not either threshold sum). For each full batch, map mask bits to all-ones or zero 32-bit lanes, AND with the copied scores, then use packed adds to combine opposite lanes and adjacent partial sums. The one-to-three-row tail remains scalar; gather, count, min, max and presence still use the stable selected-row loop.",
         "code": "#include <stdio.h>\n#include <stdbool.h>\nint main(void) {\n    const unsigned scores[]={90,20,90,0,100,80,79,85,80};\n    const size_t selected[]={0,2,5,7,8};\n    size_t count=5;\n    unsigned sum=0,min=0,max=0;\n    bool has_rows=false;\n    for(size_t j=0;j<count;++j) {\n        unsigned x=scores[selected[j]];\n        sum+=x;\n        if(!has_rows || x<min) min=x;\n        if(!has_rows || x>max) max=x;\n        has_rows=true;\n    }\n    printf(\"count=%zu sum=%u min=%u max=%u has_rows=%d\\n\",\n           count,sum,min,max,has_rows);\n}\n",
         "expected": "count=5 sum=425 min=80 max=90 has_rows=1",
-        "walkthrough": "The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row.",
-        "pitfall": "Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence.",
+        "walkthrough": "The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row. The same [80,90] range reduces two full batches and one scalar tail to 180 + 165 + 80 = 425. Rejected lanes supply zero for SUM only; they are not selected rows and do not affect the extrema.",
+        "exampleTable": {
+          "caption": "Actual TinyDB range [80,90]: zero rejected lanes, reduce full batches, then add the live tail",
+          "headings": ["Batch and mask", "Selected score lanes", "SUM contribution"],
+          "rows": [
+            ["Base 0, mask 5", "90, 0, 90, 0", "180"],
+            ["Base 4, mask 10", "0, 80, 0, 85", "165"],
+            ["Base 8, mask 1", "80 (scalar tail)", "80"]
+          ]
+        },
+        "pitfall": "Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence. In the packed path, never read four scores from a partial batch or also add scores that already contributed to a packed subtotal.",
         "question": "Which complete result represents exactly one selected score of zero?",
         "choices": [
           "count=1 sum=0 min=0 max=0 has_rows=1",
@@ -138,7 +147,7 @@ window.PART_NINE = {
         "answer": 0,
         "why": "A selected zero initializes both extrema to zero and makes has_rows true. Empty selection has no rows and uses the explicitly documented zero extrema.",
         "tryit": "Change count=5 to count=0 and expect count=0 sum=0 min=0 max=0 has_rows=0. Then use selected[]={3} and count=1 to produce the zero-score row with has_rows=1.",
-        "prediction": "What are min and max before and after the first selected score?",
+        "prediction": "What are min and max before and after the first selected score? From masks 5, 10, 1, also predict the two four-lane subtotals and the scalar tail.",
         "input": ""
       },
       "2": {
@@ -162,7 +171,7 @@ window.PART_NINE = {
       },
       "3": {
         "intro": "Count bounded source-level work before interpreting performance.",
-        "explanation": "The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>. Revisit <a href=\"#/chapter/perf-method/1\">equivalent work before timing</a> and <a href=\"#/chapter/perf-intensity/2\">logical payload versus physical traffic</a>.",
+        "explanation": "The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and computes count and extrema. The logical selected-score SUM reductions count selected values, regardless of whether the actual native SUM uses two packed horizontal subtotals and a scalar tail or only scalar additions. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>. Revisit <a href=\"#/chapter/perf-method/1\">equivalent work before timing</a> and <a href=\"#/chapter/perf-intensity/2\">logical payload versus physical traffic</a>.",
         "code": "#include <stdio.h>\n#include <stdint.h>\nint main(void) {\n    const size_t rows=9,selected=5;\n    const int hi=90;\n    const size_t calls=hi<100?2:1;\n    printf(\"rows=%zu filter_calls=%zu logical_threshold_tests=%zu\\n\",\n           rows,calls,rows*calls);\n    printf(\"mask_intersections=%zu lane_checks=%zu reductions=%zu\\n\",\n           (rows+3)/4,rows,selected);\n    printf(\"payload_elements=%zu\\n\",2*rows);\n}\n",
         "expected": "rows=9 filter_calls=2 logical_threshold_tests=18\nmask_intersections=3 lane_checks=9 reductions=5\npayload_elements=18",
         "walkthrough": "These are source-level counts for the known fixture, not measured instructions. A compiler with 4-byte int and int32_t copies 72 logical bytes for the 18 elements. The real pipeline also pays validation, copies and intermediate collection.",
@@ -184,13 +193,13 @@ window.PART_NINE = {
       "goal": "Extend your actual learner-owned TinyDB with filtered aggregates and a fresh app action.",
       "tasks": [
         "Run the aggregate example for empty and one selected zero score; distinguish has_rows.",
-        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.",
+        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules. After the portable baseline passes, try its optional native packed SUM experiment on the same range masks, predicting the two subtotals and tail before comparing native and forced-portable results.",
         "Use db_column_snapshot on the current app each invocation; compare the retained and fresh range with the independent caller.",
         "Run make project PROJECT=tinydb-analytics in Browser Linux. Initial learner failure is expected. Read the caller, fix your source, rerun, and export analytics.c plus the full ten-module archive."
       ],
       "checks": [
         "Expect range [80,90] count 5 sum 425 min 80 max 90; after actual score 88 update the fresh count is 6 and sum is 513 while old snapshot is unchanged.",
-        "All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result.",
+        "All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result. The native x86-64 SSE2 reference separately observes actual full-batch SUM and checks its instruction listing; Browser Linux i586 runs the portable contract.",
         "Separate copied payload and work counts from physical timings, and restore all ten edited modules before deleting a backup."
       ],
       "example": "columnar-aggregates-3",

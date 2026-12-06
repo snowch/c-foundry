@@ -9,7 +9,7 @@ function fixture(list,phase){
   const inputs=names.slice(0,idx+1).map((file,i)=>'native/projects/tinydb/'+(idx===5&&i===4?'planner-index-observer.c':idx===9&&i===8?'analytics-column-observer.c':(w.reference?'.reference/':'')+file));
   inputs.push('native/projects/tinydb/'+testNames[idx]);
   return {schema:1,project:w.project,compiler:[w.compiler],reference:w.reference,sanitize:false,inputs,
-   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length>=8?['app']:[]),...(list.length>=9?['column']:[]),...(list.length===10?['analytics','analytics-column-observer']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1',...(['tinydb-column','tinydb-analytics'].includes(w.project)&&w.reference?['-DDB_COLUMN_REQUIRE_REFERENCE_PATH']:[]),...((idx===5||idx===9)?['-I','/root/work/c-foundry/native/projects/tinydb'+(w.reference?'/.reference':'')]:[]),'-I','/root/work/c-foundry/native/projects/tinydb'],
+   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length>=8?['app']:[]),...(list.length>=9?['column']:[]),...(list.length===10?['analytics','analytics-column-observer','analytics-packed-observer']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1',...(['tinydb-column','tinydb-analytics'].includes(w.project)&&w.reference?['-DDB_COLUMN_REQUIRE_REFERENCE_PATH']:[]),...((idx===5||idx===9)?['-I','/root/work/c-foundry/native/projects/tinydb'+(w.reference?'/.reference':'')]:[]),'-I','/root/work/c-foundry/native/projects/tinydb'],
    compile_exit:0,test_exit:w.pass?0:1,compile_link_ms:20,test_run_ms:1};
  });
 }
@@ -20,7 +20,7 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modu
   assert.equal(report.records.length,phase==='restored'?list.length:phase==='reference'?2*list.length:phase==='learner'?3*list.length+Math.max(0,list.length-6):5*list.length+Math.max(0,list.length-6));
   assert.equal(report.totals.compileLinkMs,records.length*20);
   assert.equal(report.totals.testRunMs,records.length);
-  assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length+1+(list.length===10?1:0)));
+  assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length+1+(list.length===10?2:0)));
   assert.throws(()=>verifyProfile(jsonl(records.slice(1)),list,phase),/Wrong number/);
   assert.throws(()=>verifyProfile(jsonl(records).trimEnd(),list,phase),/incomplete/);
   if(list.length>=9&&phase==='cumulative'){
@@ -38,6 +38,9 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules.slice(0,9),modu
     const headers=structuredClone(records);
     delete headers[ref].project_header_sha256['native/projects/tinydb/analytics-column-observer.h'];
     assert.throws(()=>verifyProfile(jsonl(headers),list,phase));
+    const packedHeaders=structuredClone(records);
+    delete packedHeaders[ref].project_header_sha256['native/projects/tinydb/analytics-packed-observer.h'];
+    assert.throws(()=>verifyProfile(jsonl(packedHeaders),list,phase));
    }
   }
   for(const [name,value] of [['project','wrong'],['compiler',['wrong']],['reference',!records[0].reference],['inputs',[]],['inputs',['native/projects/tinydb/wrong.c',records[0].inputs[1]]],['input_sha256',{}],['project_header_sha256',{}],['flags',[]],['flags',[...records[0].flags,'-O2']],['compile_exit',1],['test_exit',records[0].test_exit===0?1:0],['compile_link_ms',null],['test_run_ms',-1]]){

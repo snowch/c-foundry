@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1589077,
-  "sha256": "7cee4ba0e48f29afa6d7a8d78965015d3d32f3a735a6d87437e46be76d990e09",
+  "bytes": 1593506,
+  "sha256": "e8d7847b256dd7a1cfad60bed7f1a5f7a5e64d64bac0ff7bb72650d9603535bd",
   "files": [
     {
       "path": "LICENSE",
@@ -1011,8 +1011,8 @@
     },
     {
       "path": "native/chapters/columnar-aggregates/README.md",
-      "bytes": 14148,
-      "sha256": "c9c1d4988e53cb4392b25abde41331339a55e98c74aae127f1fa3e23ef93ba2d"
+      "bytes": 15962,
+      "sha256": "f696625cf63bae5011ffaf937c2c290f507e13de50aa51542e1fc257373e7060"
     },
     {
       "path": "native/chapters/columnar-pipeline/README.md",
@@ -5261,8 +5261,8 @@
     },
     {
       "path": "native/projects/tinydb/.reference/analytics.c",
-      "bytes": 2057,
-      "sha256": "19bf2e4210577e8ae9ce76761e63c4994832a22958f231312969ebb51e34c036"
+      "bytes": 3742,
+      "sha256": "353c19cbbe39da4baf3ea4fd057b7b2f228d09af3c8e83a2bf25799758d0c878"
     },
     {
       "path": "native/projects/tinydb/.reference/app.c",
@@ -5316,8 +5316,8 @@
     },
     {
       "path": "native/projects/tinydb/ANALYTICS.md",
-      "bytes": 4863,
-      "sha256": "58a3d1575b5753d26786af4056e3597b795223f1a2ec798401d8a05577e0f34f"
+      "bytes": 9127,
+      "sha256": "17337722105949f5f881a1638f5242fc24c8b91891a6f10ddbcebf023f9e3473"
     },
     {
       "path": "native/projects/tinydb/APP.md",
@@ -5375,19 +5375,24 @@
       "sha256": "5734f21c95d5ba0f8d25d6def769955e6ab465ab68b8a420c6b6539b4427e8a4"
     },
     {
+      "path": "native/projects/tinydb/analytics-packed-observer.h",
+      "bytes": 418,
+      "sha256": "fcbc6d3dac4635fb60e135edcc64570cb0a40e3bb68846c65058e4fe043064d4"
+    },
+    {
       "path": "native/projects/tinydb/analytics-tests.c",
-      "bytes": 7819,
-      "sha256": "97a2f16a997a94c29598c1d27f2e977cf36213b2141d3bbbcd8c6452a6f183d1"
+      "bytes": 11143,
+      "sha256": "815e10f61b0bc32f2457671215fd7f3976137d809a8fa6d42ca22b292ffdef9f"
     },
     {
       "path": "native/projects/tinydb/analytics.c",
-      "bytes": 758,
-      "sha256": "2471bd2675fc49fe7d0e038fa9e888505ee259d03349c325718d46eb69541741"
+      "bytes": 1044,
+      "sha256": "cfc4bb760a670510f81633746c0e33204b1233df4f6863c224c0288e6374bfe1"
     },
     {
       "path": "native/projects/tinydb/analytics.h",
-      "bytes": 1191,
-      "sha256": "7b02fa0155d481ca337202bf10367855413abfe77efd8c11e9660798067761da"
+      "bytes": 1503,
+      "sha256": "e1b21b28f8ac02646a8828849e73fa5a9958fc05b006def055185c77d2843378"
     },
     {
       "path": "native/projects/tinydb/app-tests.c",
@@ -5811,8 +5816,8 @@
     },
     {
       "path": "tools/check_tinydb_analytics.py",
-      "bytes": 5880,
-      "sha256": "ea7161910fb0eefafcaa951970a10c68b0443d86974412a77b1c2bfe4f2466a5"
+      "bytes": 8055,
+      "sha256": "a27aeb734ce1aa23d8bb46b54f6ac877fa9fe9fdf385572c002cb65175a6e3a6"
     },
     {
       "path": "tools/check_tinydb_app.py",
