@@ -58927,6 +58927,1392 @@
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__service.c ~/work/c-foundry/native/projects/tinydb/service.c && cd ~/work/c-foundry && make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split a validated request frame",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split a validated request frame",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Consume coalesced frames and reject invalid length",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-2__main.c ~/work/c-foundry/native/examples/service-frames-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Consume coalesced frames and reject invalid length",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-2__main.c ~/work/c-foundry/native/examples/service-frames-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode exact copied response fields",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-3__main.c ~/work/c-foundry/native/examples/service-frames-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 77: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode exact copied response fields",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-3__main.c ~/work/c-foundry/native/examples/service-frames-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__service.c ~/work/c-foundry/native/projects/tinydb/service.c && cd ~/work/c-foundry && make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Dispatch SQL through the same journal owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Dispatch SQL through the same journal owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve one real local stream",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-2__main.c ~/work/c-foundry/native/examples/local-db-service-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve one real local stream",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-2__main.c ~/work/c-foundry/native/examples/local-db-service-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve two local clients with explicit ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-3__main.c ~/work/c-foundry/native/examples/local-db-service-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve two local clients with explicit ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-3__main.c ~/work/c-foundry/native/examples/local-db-service-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-return",
+      "original": null,
+      "replacement": "← Return to Commit versus reply delivery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-4__main.c ~/work/c-foundry/native/examples/local-db-service-4/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 78: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-4 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Commit versus reply delivery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-4__main.c ~/work/c-foundry/native/examples/local-db-service-4/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-4 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
     }
   ]
 }

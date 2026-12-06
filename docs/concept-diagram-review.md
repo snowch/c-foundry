@@ -762,3 +762,13 @@ The seven examples are intermediate illustrations tied to the actual learner-own
 - [verified-checkpoint/2](https://snowch.github.io/c-foundry/#/chapter/verified-checkpoint/2): exact before/reset/next metadata output; old base and copied log receipt, no disk log truncation or persisted generation.
 
 All eight examples have varied actual transfer predictions/edits, independent durable markers and responsive CSS viewports. Actual F4 native same-owner contract and actual browser route/source parity are separate checks, not physical device or crash evidence.
+
+## Actual bounded local TinyDB stream service (on exact F4 merge #158)
+
+- [service-frames/1](https://snowch.github.io/c-foundry/#/chapter/service-frames/1): show actual consumed counts and deferred copied output; no packet diagram implying read boundaries.
+- [service-frames/2](https://snowch.github.io/c-foundry/#/chapter/service-frames/2): explicit coalesced frame values and invalid-length preserved output; no speculative recovery arrow.
+- [service-frames/3](https://snowch.github.io/c-foundry/#/chapter/service-frames/3): accessible exact hex field table distinguishes length from score; use actual portable reference decoder.
+- [local-db-service/1](https://snowch.github.io/c-foundry/#/chapter/local-db-service/1): actual journal commit and copied SELECT generation output; no toy server diagram.
+- [local-db-service/2](https://snowch.github.io/c-foundry/#/chapter/local-db-service/2): exact local byte response and split counts; avoid implying packet boundaries.
+- [local-db-service/3](https://snowch.github.io/c-foundry/#/chapter/local-db-service/3): actual two connected local clients and same copied row; no remote topology.
+- [local-db-service/4](https://snowch.github.io/c-foundry/#/chapter/local-db-service/4): show actual generation versus zero complete replies; no rollback or exactly-once claim.

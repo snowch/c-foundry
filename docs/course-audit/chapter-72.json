@@ -47,7 +47,8 @@
     "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences.",
     "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim.",
     "f4": "Preserve prior historical original sentences; reconcile actual runner/navigation changes from adding F4.",
-    "f4-practice": "Keep generated native practice command labels accurate for the three cumulative F4 learner project contexts, while all earlier generated audit and example labels stay unchanged."
+    "f4-practice": "Keep generated native practice command labels accurate for the three cumulative F4 learner project contexts, while all earlier generated audit and example labels stay unchanged.",
+    "f5": "Verify actual bounded local stream codec, same journal owner, literal request and response data, separate acknowledgement and publication, selected learner source and no remote/production guarantee."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -61,7 +62,8 @@
     "f2": "Actual F1 merge #155 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory.",
     "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates.",
     "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Actual F3 merge #157 dependency; independent F4 hosted and guest verification remain mandatory.",
-    "f4-practice": "Exact generated native reading command parity and F4 practice route/source checkpoint tests; preserve earlier generator behavior."
+    "f4-practice": "Exact generated native reading command parity and F4 practice route/source checkpoint tests; preserve earlier generator behavior.",
+    "f5": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory on exact F4 merge #158; independent F5 hosted and offline acceptance remain separate release gates."
   },
   "fields": [
     {
@@ -8381,14 +8383,14 @@
       "source": "tools/lab.py",
       "field": "line99",
       "severity": "moderate",
-      "rationale": "f4",
-      "evidence": "f4",
+      "rationale": "f5",
+      "evidence": "f5",
       "items": [
         [
           "a1",
           "add",
           null,
-          "    print('make check-examples        Compile and run all 305 authored programs')"
+          "    print('make check-examples        Compile and run all 312 authored programs')"
         ]
       ]
     },
@@ -9085,14 +9087,14 @@
       "source": "tools/sync_readings.cjs",
       "field": "line37",
       "severity": "moderate",
-      "rationale": "f3",
-      "evidence": "f3",
+      "rationale": "f5",
+      "evidence": "f5",
       "items": [
         [
           "s1",
           "rewrite",
           " if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\\n\\n${p.goal}\\n\\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\\n')+'\\n\\n### Check your work\\n\\n'+p.checks.map(x=>'- '+x).join('\\n')+`\\n\\n${p.command?'Audit command (checks the documented portable target, not every extension)':'Baseline command (checks original output, not every extension)'}:\\n\\n\\`\\`\\`sh\\n${p.command||`make example EXAMPLE=${p.example}`}\\n\\`\\`\\`\\n\\n`;}",
-          "   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter.id)?exampleReadme.trimEnd()+'\\n':exampleReadme);}"
+          "   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers','service-frames','local-db-service'].includes(chapter.id)?exampleReadme.trimEnd()+'\\n':exampleReadme);}"
         ]
       ]
     },
@@ -9293,14 +9295,14 @@
       "source": "tools/sync_readings.cjs",
       "field": "line50",
       "severity": "moderate",
-      "rationale": "f4-practice",
-      "evidence": "f4-practice",
+      "rationale": "f5",
+      "evidence": "f5",
       "items": [
         [
           "a1",
           "add",
           null,
-          " if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\\n\\n${p.goal}\\n\\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\\n')+'\\n\\n### Check your work\\n\\n'+p.checks.map(x=>'- '+x).join('\\n')+`\\n\\n${p.command?(['retained-versions','journal-replay','verified-checkpoint'].includes(chapter.id)?'Learner checkpoint command (runs the actual cumulative project contract)':'Audit command (checks the documented portable target, not every extension)'):'Baseline command (checks original output, not every extension)'}:\\n\\n\\`\\`\\`sh\\n${p.command||`make example EXAMPLE=${p.example}`}\\n\\`\\`\\`\\n\\n`;}"
+          " if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\\n\\n${p.goal}\\n\\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\\n')+'\\n\\n### Check your work\\n\\n'+p.checks.map(x=>'- '+x).join('\\n')+`\\n\\n${p.command?(['service-frames','local-db-service','retained-versions','journal-replay','verified-checkpoint'].includes(chapter.id)?'Learner checkpoint command (runs the actual cumulative project contract)':'Audit command (checks the documented portable target, not every extension)'):'Baseline command (checks original output, not every extension)'}:\\n\\n\\`\\`\\`sh\\n${p.command||`make example EXAMPLE=${p.example}`}\\n\\`\\`\\`\\n\\n`;}"
         ]
       ]
     },
