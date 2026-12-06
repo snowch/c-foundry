@@ -68,6 +68,21 @@ workload and fallback obligations, not measured elapsed times. The
 F3 candidate on exact merged F2 #156 retains the combined F1/F2 POSIX partition and all twenty
 required success contexts.
 
+The fifteen-module F4 scope extends the same ownership: 88 invocations/835
+logical TUs = learner 56/537 + reference 32/298, and restored 16/149.
+The portable CP14/15 targets exclude the POSIX coordinator source exactly
+as the original native driver does. The CP15 persistence observer selects
+the actual reference-first include directory and verifies its indirect
+persistence.c checkout digest before each reference invocation. The
+same-owner caller is extra: it compiles all fifteen actual modules under
+the original pthread and DB_COORDINATOR_JOURNAL flags, two reference and
+two learner variants in the appropriate roles, retaining both native
+handoff and same-worker/lock oracles. The private restored scope starts
+only after all fifteen edited source digests, then sixteen fresh
+contract links/invocations including same-owner. Both POSIX contracts
+(30 logical TUs) must use the original compiler fallback. No cache
+eligibility expansion or cross-role state/result substitution.
+
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
 fail-closed aggregate. The aggregate requests nine exact successful
@@ -87,7 +102,7 @@ test execution only 3–4s. #149 old cumulative job passed nine restored
 contracts and no-origin recovery, although the overall #149 run failed
 other independent checks. No new hosted execution was initiated here.
 
-F1/F2/F3 increase cumulative logical TUs to 363/435/597; future F4/F5 increase them to 835/937.
+F1/F2/F3/F4 increase cumulative logical TUs to 363/435/597/835; future F5 increases them to 937.
 Rerun exact phase ownership on each actual accepted base (including
 analytics/operator/coordinator adapters, same journal-owner and service flags, and all
 new independent reference and restored oracles). The purpose is to provide

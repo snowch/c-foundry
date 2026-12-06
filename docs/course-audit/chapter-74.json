@@ -1,0 +1,2998 @@
+{
+  "baseline": "2e3d2ba3fc9362cdca8ff6c029333387a3649844",
+  "chapter": 74,
+  "part": 11,
+  "reviewedItems": 212,
+  "routes": {
+    "#/chapter/journal-replay": {
+      "prerequisites": [
+        "Complete typed history; read accepted TDB3 and TDL1 contract."
+      ],
+      "reviewedItems": 8
+    },
+    "#/chapter/journal-replay/1": {
+      "prerequisites": [
+        "Complete typed history; read accepted TDB3 and TDL1 contract."
+      ],
+      "reviewedItems": 42
+    },
+    "#/chapter/journal-replay/2": {
+      "prerequisites": [
+        "Complete typed history; read accepted TDB3 and TDL1 contract."
+      ],
+      "reviewedItems": 66
+    },
+    "#/chapter/journal-replay/3": {
+      "prerequisites": [
+        "Complete typed history; read accepted TDB3 and TDL1 contract."
+      ],
+      "reviewedItems": 39
+    },
+    "#/chapter/journal-replay/practice": {
+      "prerequisites": [
+        "Complete typed history; read accepted TDB3 and TDL1 contract."
+      ],
+      "reviewedItems": 57
+    }
+  },
+  "rationales": {
+    "f4": "Bounded owned versions, checked pin horizon and actual typed journal publication; independently complete recovery and save/readback before resetting only in-memory log; separate failure status and no physical durability claim."
+  },
+  "evidence": {
+    "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Actual F3 merge #157 dependency; independent F4 hosted and guest verification remain mandatory."
+  },
+  "fields": [
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Encode actual typed committed transactions into bounded TDL1 bytes and use the already implemented independent recovery parser."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Distinguish complete physical byte boundaries from logical commit and owner generation; no power-loss guarantee."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Encode explicit byte lengths and endian fields without casting structs."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict exact accepted recovery statuses, offsets and visible rows."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Require matching full rows and generation before choosing a checkpoint."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/course.js",
+      "field": "project",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Extend your existing TinyDB at checkpoints 14 and 15."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/course.js",
+      "field": "title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Journal bytes and independent recovery"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the bounded illustration inline; use Browser Linux for the actual learner-owned retained versions and journal."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Encode complete typed log records"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "An actual typed transaction becomes complete bounded TDL1 bytes."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Read write-ahead logging concepts and native/projects/tinydb/RECOVERY.md."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The old base is TDB3 with big-endian row IDs; TDL1 uses little-endian four-byte row IDs, two-byte nonzero per-log transaction ID and explicit score/name length."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Never write native struct padding."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "This excerpt encodes the known single UPDATE42/Eve71 transaction after verified reset; actual journal.c validates all typed operations and bounds, stages BEGIN/ops/COMMIT and only then publishes complete bytes."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Implement this stage in your same learner project at checkpoint 15."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line10",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "%s%02x"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line11",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "\\nlength=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "54 44 4c 31 01 01 00 03 01 00 2a 00 00 00 47 03 45 76 65 05 01 00\nlength=22"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "ID42 becomes bytes 2a 00 00 00; score71 becomes47 hex."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Three-byte BEGIN and COMMIT enclose the twelve-byte UPDATE; magic4 plus 18 bytes yields22."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Wrong endian or missing COMMIT cannot be treated as complete logical publication."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Log transaction ID is not total generation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change score71 to72."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Which byte changes?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "First transaction ID byte 01 becomes02."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Score byte 47 becomes48; length22 unchanged."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Row ID 2a becomes2b."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Only the one-byte score changes; length and IDs remain exactly the same."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change score=71 to score=72 and expect byte 48 in the score position, length22."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Then restore and compare actual learner journal caller."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict byte order of row ID42 and exact encoded length."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the precedence table, then check the operator’s own semantics."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the macros that describe the selected implementation’s ranges."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "How does explicit uint32_t byte encoding avoid native object layout assumptions?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Shifts and masked byte conversions produce the chosen endian order rather than writing native representation or padding."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Only the one-byte score changes; length and IDs remain exactly the same."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Only the one-byte score changes; length and IDs remain exactly the same."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict complete and incomplete replay"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A valid completed prefix and an open or short tail have different outcomes."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The actual independent fixture has base24 with 1/Ada90,7/Lin80, log47 with transaction1 UPDATE1/Ada91 and INSERT42/Eve70 then transaction2 DELETE7."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The actual accepted db_recover defines SHORT_TAIL at first incomplete record and OPEN_TAIL when an active transaction remains."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "This example is a literal expected-outcome table, not a recovery parser; actual project must invoke the existing parser and compare results independently."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Implement this stage in your same learner project at checkpoint 15."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line9",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "length=%zu status=%s commits=%zu stop=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "length=44 status=OPEN_TAIL commits=1 stop=44"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "At44 transaction2 DELETE is complete but COMMIT absent; only transaction1 visible."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "At46 COMMIT record is incomplete at44; status differs but same complete commit remains visible."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Do not expose staged uncommitted DELETE, or claim the already available fixture models actual torn disk writes."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "At length46 which exact result is correct?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OPEN_TAIL, commits2, stop46."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OK, commits1, stop46."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SHORT_TAIL, commits1, stop44."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The first incomplete record begins at44 and the only complete commit remains transaction1."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change length=44 to length=46."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Expect SHORT_TAIL commits1 stop44."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Then compare the actual native recovery caller for all six lengths."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Which rows remain visible before the second complete COMMIT?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.caption",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Independent expected replay boundaries"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Length"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Status"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Commits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.headings.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Stop"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OK"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.0.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "30"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SHORT_TAIL"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "0"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.1.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "19"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "34"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OK"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.2.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "34"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.3.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "44"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.3.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OPEN_TAIL"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.3.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.3.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "44"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.4.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "46"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.4.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SHORT_TAIL"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.4.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.4.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "44"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.5.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "47"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.5.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "OK"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.5.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "2"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.exampleTable.rows.5.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "47"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the precedence table, then check the operator’s own semantics."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the macros that describe the selected implementation’s ranges."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The first incomplete record begins at44 and the only complete commit remains transaction1."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The first incomplete record begins at44 and the only complete commit remains transaction1."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Validate full visible state before checkpoint"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Complete recovery is a necessary but insufficient checkpoint condition."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Checkpoint compares full copied app row identity, name, score and insertion order against actual accepted replay."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Complete OK and exact stop offset are required."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Check visible generation minus selected base generation equals complete commit count; do not compare independently constructed struct padding."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "This small direct equality illustration uses the actual final rows of the literal fixture."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "The real checkpoint performs this comparison after calling db_recover, not a manually constructed expected replay."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Implement this stage in your same learner project at checkpoint 15."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line12",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "complete commit match=%d\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "complete commit match=1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Both rows and generation count agree."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Changing even one score would fail equality; same count alone proves nothing."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A matching generation with wrong row fields, or complete prefix with wrong generation, cannot authorize resetting old log."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Which complete replay can authorize the next candidate step?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Exact full row fields/order and exact generation difference."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Same row count only."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Any short tail if at least one commit was complete."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Strict checkpoint eligibility additionally requires complete status/offset and matching live generation and rows."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change recovered Eve score70 to71, keeping row count and commit count."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Expect complete commit match=0."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Check actual checkpoint rejects different valid row."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What could equal row count conceal?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.operators.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the precedence table, then check the operator’s own semantics."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the macros that describe the selected implementation’s ranges."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "external.operators.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: operator precedence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: numeric limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Strict checkpoint eligibility additionally requires complete status/offset and matching live generation and rows."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Strict checkpoint eligibility additionally requires complete status/offset and matching live generation and rows."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement actual TDL1 staging and strict replay verification."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict base24 and log47 bytes; encode complete typed transactions only after actual F3 transaction staging succeeds."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check exact accepted replay outcomes at all six literal lengths; never duplicate db_recover."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use full row field/order and generation difference, reject log-full and mismatched prefixes; finish candidate publication in next chapter."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Complete47 matches actual g2, shorter prefix34 and open/short tails cannot authorize checkpoint of g2."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Invalid or rejected transaction preserves entire current app/history/log and generation output."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No actual disk durability or physical torn-write claim."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "journal-replay-3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Chapter 74 · Practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Extend your existing TinyDB at checkpoints 14 and 15"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement actual TDL1 staging and strict replay verification."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement these tasks in your actual learner project at checkpoint 15."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Begin actual TDL1 staging and replay here, retaining your fourteen prior edited modules."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Finish candidate selection in the next practice before expecting the whole contract to pass."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The page does not implement them automatically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "checkpoint 15"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict base24 and log47 bytes; encode complete typed transactions only after actual F3 transaction staging succeeds."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check exact accepted replay outcomes at all six literal lengths; never duplicate db_recover."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.14",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Complete47 matches actual g2, shorter prefix34 and open/short tails cannot authorize checkpoint of g2."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "make project PROJECT=tinydb-journal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/part9.js",
+      "field": "project.workspace",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "native/projects/tinydb"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.5",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "the next practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.6",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Your task"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use full row field/order and generation difference, reject log-full and mismatched prefixes; finish candidate publication in next chapter."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Inline warm-up (not the checkpoint)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.11",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "This inline editor continues your saved full-row comparison model from lesson 3."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "It does not run the actual recovery parser or encode the journal."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Edit it, choose Run code, and inspect Console."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "This is not your TinyDB project and the inline output is not a checkpoint check."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Use Browser Linux below to edit native/projects/tinydb/journal.c in your cumulative learner project."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.12",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "lesson 3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.13",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your work"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.15",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Invalid or rejected transaction preserves entire current app/history/log and generation output."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.16",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No actual disk durability or physical torn-write claim."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.17",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The project command checks your actual cumulative learner modules with the independent checkpoint caller."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The inline model output is not a checkpoint check."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.18.aria-label",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Execution environment"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.19",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run in Browser Linux"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.20",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose Open Browser Linux, then Run lab in Linux on that page."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The course prepares the tools and files automatically and sends the selected command to the terminal."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Wait for Linux is ready, then inspect the terminal output."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "No account or local installation is required."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.21",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the actual checkpoint 15 learner contract."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "In Edit a course file in this browser, select native/projects/tinydb/journal.c and choose Run edited source in Linux."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Retain your fourteen prior edited modules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.22",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "make project PROJECT=tinydb-journal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.23",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Open Browser Linux"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.24",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Copy command"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.25",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "View source and instructions"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.27",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The Linux system loads when you start it."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Its files are temporary; export a work archive before closing or reloading the terminal."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Browser environments and saving work →"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.28",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Browser environments and saving work →"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.29",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mark practice complete"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.31.aria-label",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Lesson sequence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "PreviousValidate full visible state before checkpoint"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/journal-replay/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "severity": "moderate",
+      "rationale": "f4",
+      "evidence": "f4",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Next lesson · Chapter 75Validate fresh candidate before selection"
+        ]
+      ]
+    }
+  ]
+}
