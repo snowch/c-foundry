@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T13:59:10.000Z",
-  "expires_at": "2026-12-06T14:29:10.000Z",
+  "heartbeat_at": "2026-12-06T14:20:46.000Z",
+  "expires_at": "2026-12-06T14:50:46.000Z",
   "finished_at": null,
-  "outcome": "F3 actual publication verified all21, exact targeted OS retry succeeded. F4 #158 exact18 successes, final learner active, predecessor hold cleared; independent merge guard active. F5 helper and downstream combined reviewed backup ready.",
+  "outcome": "F4 initial learner120 cap canceled after all56 invocations and15 digests/8 of16 restores; independent measured learner160-only correction current fcfe59b1, fresh exact run active. F3 public verified. Independent restore-sharding local feasibility completed; no mandatory gate changes.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -322,7 +322,9 @@
     "https://github.com/snowch/c-foundry/pull/157#issuecomment-7457891726",
     "https://github.com/snowch/c-foundry/pull/157#issuecomment-7458390878",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7458394526",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458371324"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458371324",
+    "https://github.com/snowch/c-foundry/pull/158#issuecomment-7458902930",
+    "https://github.com/snowch/c-foundry/actions/runs/47660197941"
   ],
   "recovery_history": [
     {
@@ -362,5 +364,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T13:59:10.000Z"
+  "updated_at": "2026-12-06T14:20:46.000Z"
 }
