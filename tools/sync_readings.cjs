@@ -34,7 +34,7 @@ for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
   if(native){const dir='native/examples/'+id;fs.mkdirSync(dir,{recursive:true});for(const [name,code] of Object.entries(files))fs.writeFileSync(path.join(dir,name),code);tests[id][0].sources=Object.keys(files).filter(f=>f.endsWith('.c')).map(f=>id+'/'+f);const exampleReadme=`# ${topic.title}\n\nComplete Linux example, ready to edit and run in the browser terminal.\n\n${reading}`;
    // New E2.4/E3 mirrors use a single terminal newline. Preserve historical
    // export formatting for the existing examples.
-   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
+   fs.writeFileSync(dir+'/README.md',['os-readiness','os-ipc','os-loopback','typed-transactions','bounded-coordinator','snapshot-workers','service-frames','local-db-service'].includes(chapter.id)?exampleReadme.trimEnd()+'\n':exampleReadme);}
   else fs.writeFileSync('native/examples/'+id+'.c',t.code);
   markdown+=reading;
  }
@@ -47,7 +47,7 @@ for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
   }
  }
  else if(content.nativePractice){markdown+=`## Chapter practice\n\nComplete the TODOs in \`native/projects/${content.nativePractice.id}\`. Initial failure is expected; see the project README.\n\n\`\`\`sh\nmake project PROJECT=${content.nativePractice.id}\n\`\`\`\n\n`;}
- if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\n\n${p.goal}\n\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n\n### Check your work\n\n'+p.checks.map(x=>'- '+x).join('\n')+`\n\n${p.command?(['retained-versions','journal-replay','verified-checkpoint'].includes(chapter.id)?'Learner checkpoint command (runs the actual cumulative project contract)':'Audit command (checks the documented portable target, not every extension)'):'Baseline command (checks original output, not every extension)'}:\n\n\`\`\`sh\n${p.command||`make example EXAMPLE=${p.example}`}\n\`\`\`\n\n`;}
+ if(content.practicePlan){const p=content.practicePlan;markdown+=`## Build it yourself\n\n${p.goal}\n\n`+p.tasks.map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n\n### Check your work\n\n'+p.checks.map(x=>'- '+x).join('\n')+`\n\n${p.command?(['service-frames','local-db-service','retained-versions','journal-replay','verified-checkpoint'].includes(chapter.id)?'Learner checkpoint command (runs the actual cumulative project contract)':'Audit command (checks the documented portable target, not every extension)'):'Baseline command (checks original output, not every extension)'}:\n\n\`\`\`sh\n${p.command||`make example EXAMPLE=${p.example}`}\n\`\`\`\n\n`;}
  markdown+=`Chapter workspace command: \`${chapter.command}\`.\n\nGenerated from dist/part${context.authoredLessons.sourcePart(chapter)}.js by tools/sync_readings.cjs. Full reading: https://snowch.github.io/c-foundry/#/chapter/${chapter.id}\n`;
  fs.writeFileSync(path.join(chapter.workspace,'README.md'),markdown);
 }

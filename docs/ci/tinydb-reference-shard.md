@@ -83,6 +83,19 @@ contract links/invocations including same-owner. Both POSIX contracts
 (30 logical TUs) must use the original compiler fallback. No cache
 eligibility expansion or cross-role state/result substitution.
 
+The sixteen-module F5 scope extends the same ownership: 94 invocations/937
+logical TUs = learner 60/605 + reference 34/332, and restored 17/166.
+The CP16 service test adapter uses the original reference-first include
+directory and validates the actual indirect service.c checkout SHA before
+each compiler invocation. The original pthread, DB_COORDINATOR_JOURNAL and
+DB_SERVICE_POSIX flags are retained. The stateful learner journey includes
+the same-owner caller before CP16, all sixteen exact edited source digests
+and seventeen fresh restored contracts, including all existing local-only
+service and verified restart outcomes. The 47 restored POSIX fallback TUs
+(14 coordinator, 16 journal-owner, 17 service) use the original strict
+compiler path without widened reuse. These are workload and fallback
+obligations, not measured elapsed times.
+
 Each required shard builds the exact checkout, checks site identity before and
 after, uses a distinct diagnostic artifact and reports to the same stable
 fail-closed aggregate. The aggregate requests nine exact successful
@@ -102,7 +115,7 @@ test execution only 3–4s. #149 old cumulative job passed nine restored
 contracts and no-origin recovery, although the overall #149 run failed
 other independent checks. No new hosted execution was initiated here.
 
-F1/F2/F3/F4 increase cumulative logical TUs to 363/435/597/835; future F5 increases them to 937.
+F1/F2/F3/F4/F5 increase cumulative logical TUs to 363/435/597/835/937.
 Rerun exact phase ownership on each actual accepted base (including
 analytics/operator/coordinator adapters, same journal-owner and service flags, and all
 new independent reference and restored oracles). The purpose is to provide

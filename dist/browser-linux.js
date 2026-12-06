@@ -18,6 +18,7 @@
     if(['columnar-pipeline','columnar-aggregates'].includes(chapter.id))result.add('make project PROJECT=tinydb-analytics');
     if(['typed-selection','typed-joins'].includes(chapter.id))result.add('make project PROJECT=tinydb-operators');
     if(chapter.id==='typed-transactions')result.add('make project PROJECT=tinydb-transaction');
+    if(['service-frames','local-db-service'].includes(chapter.id))result.add('make project PROJECT=tinydb-service');
     if(['bounded-coordinator','snapshot-workers'].includes(chapter.id))result.add('make project PROJECT=tinydb-coordinator');
     if(chapter.id==='retained-versions')result.add('make project PROJECT=tinydb-versions');
     if(['journal-replay','verified-checkpoint'].includes(chapter.id)){result.add('make project PROJECT=tinydb-journal');result.add('make project PROJECT=tinydb-journal-owner');}
@@ -85,6 +86,7 @@
     'tinydb-operators':'native/projects/tinydb/operators.c',
     'tinydb-transaction':'native/projects/tinydb/transaction.c',
     'tinydb-coordinator':'native/projects/tinydb/coordinator.c',
+    'tinydb-service':'native/projects/tinydb/service.c',
     'tinydb-versions':'native/projects/tinydb/versions.c',
     'tinydb-journal':'native/projects/tinydb/journal.c',
     'tinydb-journal-owner':'native/projects/tinydb/coordinator.c'
