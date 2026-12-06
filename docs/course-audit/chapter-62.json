@@ -2,7 +2,7 @@
   "baseline": "4e4561075696b62615cad6cbb87c3efb6f73a444",
   "chapter": 62,
   "part": 11,
-  "reviewedItems": 200,
+  "reviewedItems": 202,
   "routes": {
     "#/chapter/columnar-aggregates": {
       "prerequisites": [
@@ -32,7 +32,7 @@
       "prerequisites": [
         "Read all three operator lessons, then work independently on the same learner-owned TinyDB."
       ],
-      "reviewedItems": 58
+      "reviewedItems": 60
     }
   },
   "rationales": {
@@ -162,8 +162,8 @@
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules."]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Use db_column_snapshot on the current app each invocation; compare the retained and fresh range with the independent caller."]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.li.9", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Run make project PROJECT=tinydb-analytics in Browser Linux."], ["a2", "add", null, "Initial learner failure is expected."], ["a3", "add", null, "Read the caller, fix your source, rerun, and export analytics.c plus the full ten-module archive."]]},
-    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Implement your changes"]]},
-    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.p.11", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "The editor continues your saved draft of the chapter example."], ["a2", "add", null, "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
+    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Inline warm-up (not the checkpoint)"]]},
+    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.p.11", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "This editor continues your saved draft of the chapter example, not your TinyDB project."], ["a2", "add", null, "Edit it, choose Run code, and inspect Console."], ["a3", "add", null, "For the actual checkpoint 10, edit native/projects/tinydb/analytics.c in Browser Linux and run make project PROJECT=tinydb-analytics once range selection and aggregates are implemented."], ["a4", "add", null, "The inline output is not a checkpoint check."]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.h2.12", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Check your work"]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Expect range [80,90] count 5 sum 425 min 80 max 90; after actual score 88 update the fresh count is 6 and sum is 513 while old snapshot is unchanged."]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/readings.js", "field": "project.li.14", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "All 5151 valid ranges in both modes and every capacity must agree with the row oracle."], ["a2", "add", null, "Invalid arguments and either failed collaborator call must preserve the prior result."]]},
@@ -172,7 +172,7 @@
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.section.17.aria-label", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Execution environment"]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.h2.18", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Run in Browser Linux"]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.p.19", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Choose Open Browser Linux, then Run lab in Linux on that page."], ["a2", "add", null, "The course prepares the tools and files automatically and sends the selected command to the terminal."], ["a3", "add", null, "Wait for Linux is ready, then inspect the terminal output."], ["a4", "add", null, "No account or local installation is required."]]},
-    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.p.20", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Run the portable audit and inspect its independent fixtures in Browser Linux."]]},
+    {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.p.20", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Run the actual checkpoint 10 learner contract, not the inline illustration."], ["a2", "add", null, "In Edit a course file in this browser, select native/projects/tinydb/analytics.c and choose Run edited source in Linux."], ["a3", "add", null, "Retain your nine prior edited modules."]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.pre.21", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "make project PROJECT=tinydb-analytics"]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.a.22", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Open Browser Linux"]]},
     {"route": "#/chapter/columnar-aggregates/practice", "source": "dist/execution.js", "field": "project.button.23", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "Copy command"]]},

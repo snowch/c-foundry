@@ -93,8 +93,18 @@ const answers={'columnar-pipeline/1':1,'columnar-pipeline/2':2,'columnar-pipelin
   await open();await expect(editor).toHaveValue(changed);
   await page.goto(url+'#/chapter/columnar-aggregates/3');await expect(page.locator('[data-columnar-transfer]')).toHaveText('Transfer checked previously in this browser.');
   assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+  await page.goto(url+'#/chapter/columnar-pipeline/practice');
+  await expect(page.getByRole('heading',{name:'Inline warm-up (not the checkpoint)'})).toBeVisible();
+  await expect(page.locator('.practice-content')).toContainText('not your TinyDB project');
+  await expect(page.locator('.practice-content')).toContainText('native/projects/tinydb/analytics.c');
+  await expect(page.locator('.practice-content')).toContainText('make project PROJECT=tinydb-analytics');
+  await expect(page.locator('.practice-content')).toContainText('The inline output is not a checkpoint check.');
   await page.goto(url+'#/chapter/columnar-aggregates/practice');
   await expect(page.locator('.practice-content')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Inline warm-up (not the checkpoint)'})).toBeVisible();
+  await expect(page.locator('.practice-content')).toContainText('The inline output is not a checkpoint check.');
+  await expect(page.locator('.practice-content .execution-panel')).toContainText('Run the actual checkpoint 10 learner contract, not the inline illustration.');
+  await expect(page.locator('.practice-content .execution-panel')).toContainText('native/projects/tinydb/analytics.c');
   await expect(page.locator('.launch-command')).toHaveText('make project PROJECT=tinydb-analytics');
   // The practice uses the same saved inline draft as its last lesson.
   const practiceEditor=page.locator('#editor');

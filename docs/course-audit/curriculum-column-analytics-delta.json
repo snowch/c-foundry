@@ -1105,7 +1105,9 @@
       "field": "project.p.20",
       "original": [],
       "replacement": [
-        "Run the portable audit and inspect its independent fixtures in Browser Linux."
+        "Run the actual checkpoint 10 learner contract, not the inline illustration.",
+        "In Edit a course file in this browser, select native/projects/tinydb/analytics.c and choose Run edited source in Linux.",
+        "Retain your nine prior edited modules."
       ]
     },
     {
@@ -1300,7 +1302,7 @@
       "field": "project.h2.10",
       "original": [],
       "replacement": [
-        "Implement your changes"
+        "Inline warm-up (not the checkpoint)"
       ]
     },
     {
@@ -1433,10 +1435,10 @@
       "field": "project.p.11",
       "original": [],
       "replacement": [
-        "The editor continues your saved draft of the chapter example.",
-        "Changes here also appear when you return to that lesson.",
-        "Edit the source, choose Run code, and inspect Console.",
-        "Use Input for any test input your program reads."
+        "This editor continues your saved draft of the chapter example, not your TinyDB project.",
+        "Edit it, choose Run code, and inspect Console.",
+        "For the actual checkpoint 10, edit native/projects/tinydb/analytics.c in Browser Linux and run make project PROJECT=tinydb-analytics once range selection and aggregates are implemented.",
+        "The inline output is not a checkpoint check."
       ]
     },
     {
@@ -2842,7 +2844,7 @@
       "field": "project.h2.10",
       "original": [],
       "replacement": [
-        "Implement your changes"
+        "Inline warm-up (not the checkpoint)"
       ]
     },
     {
@@ -2973,10 +2975,10 @@
       "field": "project.p.11",
       "original": [],
       "replacement": [
-        "The editor continues your saved draft of the chapter example.",
-        "Changes here also appear when you return to that lesson.",
-        "Edit the source, choose Run code, and inspect Console.",
-        "Use Input for any test input your program reads."
+        "This editor continues your saved draft of the chapter example, not your TinyDB project.",
+        "Edit it, choose Run code, and inspect Console.",
+        "For the actual checkpoint 10, edit native/projects/tinydb/analytics.c in Browser Linux and run make project PROJECT=tinydb-analytics once range selection and aggregates are implemented.",
+        "The inline output is not a checkpoint check."
       ]
     },
     {

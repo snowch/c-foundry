@@ -91,6 +91,7 @@ function rationale(row){
  if(row.route==='README.md')return 'Match the self-hosted 32-bit v86 guest and automatic launcher to the actual runtime and current documentation.';
  if(row.kind==='illustration')return 'Retain the valid C pointer assignment and separate illustrative TinyDB row; the image introduces the journey rather than a complete program.';
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('reading-mark')||row.field.includes('practice/'))return 'Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status.';
+ if(row.route==='#/part/11'&&row.field.startsWith('resume/fresh'))return 'Expose the prerequisite copied-column checkpoint for a fresh Advanced TinyDB learner, without changing ordinary reading resume or review.';
  if(row.field.includes('resume'))return 'Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks.';
  if(row.route==='#/course'&&row.field.startsWith('outline/section[3]'))return 'Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels.';
  if(row.route==='#/course'&&row.field.startsWith('outline'))return 'Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page.';

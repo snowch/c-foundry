@@ -89,8 +89,10 @@ async function layout(page){
     await expect(page.locator('.course-companions')).toBeHidden();
     await expect(page.locator('.foundry-lab-intro')).toContainText(requirements[i]);
     if(i===10){
-     const checkpoint=page.locator('.foundry-lab-intro a[href="#/capstone/tinydb-checkpoint-nine"]');
-     await expect(checkpoint).toHaveText('Begin Advanced TinyDB: checkpoint 9 — filter copied columns');
+     const checkpoint=page.locator('.foundry-lab-intro .lab-primary');
+     await expect(checkpoint).toHaveAttribute('href','#/capstone/tinydb-checkpoint-nine');
+     await expect(checkpoint).toHaveText('Start with checkpoint 9: filter copied columns →');
+     await expect(page.getByRole('link',{name:'Start the first reading: Intersect inclusive range masks'})).toHaveAttribute('href','#/chapter/columnar-pipeline/1');
      await expect(page.locator('.foundry-lab-intro')).toContainText('The earlier eight checkpoints remain independent of SIMD.');
     }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'part '+(i+1)+' '+width+' '+theme);

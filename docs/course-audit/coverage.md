@@ -14,8 +14,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 8. Concurrency in C | 10 | 29 | 49 | 4254 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 8 | 24 | 40 | 2724 |
-| **Total** | **68** | **282** | **428** | **26925** |
+| 11. Advanced TinyDB | 8 | 24 | 40 | 2726 |
+| **Total** | **68** | **282** | **428** | **26927** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -82,7 +82,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [59. Parallel scaling and work partitioning](chapter-59.json) | 4 | 359 |
 | [60. Arithmetic intensity and resource bounds](chapter-60.json) | 4 | 141 |
 | [61. Composing columnar operators](chapter-61.json) | 5 | 208 |
-| [62. Filtered column aggregates](chapter-62.json) | 5 | 200 |
+| [62. Filtered column aggregates](chapter-62.json) | 5 | 202 |
 | [63. Richer queries](chapter-63.json) | 5 | 277 |
 | [64. Multiple clients, one safe writer](chapter-64.json) | 5 | 391 |
 | [65. Concurrent readers and isolation](chapter-65.json) | 5 | 327 |
@@ -106,7 +106,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [Machine execution path](architecture-pilot.json): 38039 current items across 40 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 7211 current items across 195 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 3036 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 3037 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 

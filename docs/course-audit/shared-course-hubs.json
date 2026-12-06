@@ -24803,7 +24803,7 @@
       "field": "part/section[0]/a[5]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/chapter/columnar-pipeline/1",
+      "replacement": "#/capstone/tinydb-checkpoint-nine",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -24812,40 +24812,49 @@
       "field": "part/section[0]/a[5]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Start: Intersect inclusive range masks →",
+      "replacement": "Start with checkpoint 9: filter copied columns →",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/a[0]@href",
+      "field": "part/section[0]/p[6]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD. Already have a working checkpoint 9?",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/11",
+      "field": "part/section[0]/p[6]/a[1]@href",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "#/capstone/tinydb-checkpoint-nine",
+      "replacement": "#/chapter/columnar-pipeline/1",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/a[0]/#text[0]",
+      "field": "part/section[0]/p[6]/a[1]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Begin Advanced TinyDB: checkpoint 9 — filter copied columns",
+      "replacement": "Start the first reading: Intersect inclusive range masks",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/#text[1]",
+      "field": "part/section[0]/p[6]/#text[2]",
       "kind": "interface",
       "original": null,
-      "replacement": ". Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD. Then",
+      "replacement": ". Then",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/a[2]@href",
+      "field": "part/section[0]/p[6]/a[3]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "#/capstone/tinydb-checkpoint-ten",
@@ -24854,7 +24863,7 @@
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/a[2]/#text[0]",
+      "field": "part/section[0]/p[6]/a[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "compose column ranges and aggregates at checkpoint 10",
@@ -24863,7 +24872,7 @@
     },
     {
       "route": "#/part/11",
-      "field": "part/section[0]/p[6]/#text[3]",
+      "field": "part/section[0]/p[6]/#text[4]",
       "kind": "interface",
       "original": null,
       "replacement": ".",
@@ -27719,18 +27728,18 @@
       "field": "resume/fresh",
       "kind": "interface",
       "original": null,
-      "replacement": "Start: Intersect inclusive range masks →",
+      "replacement": "Start with checkpoint 9: filter copied columns →",
       "disposition": "add",
-      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+      "rationale": "Expose the prerequisite copied-column checkpoint for a fresh Advanced TinyDB learner, without changing ordinary reading resume or review."
     },
     {
       "route": "#/part/11",
       "field": "resume/fresh/href",
       "kind": "link",
       "original": null,
-      "replacement": "#/chapter/columnar-pipeline/1",
+      "replacement": "#/capstone/tinydb-checkpoint-nine",
       "disposition": "add",
-      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+      "rationale": "Expose the prerequisite copied-column checkpoint for a fresh Advanced TinyDB learner, without changing ordinary reading resume or review."
     },
     {
       "route": "#/part/11",

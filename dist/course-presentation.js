@@ -243,7 +243,17 @@
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
       if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–10</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application, copied column filtering and composed range aggregates.</p>');
       if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.</p>');
-      if(part.number===11)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone/tinydb-checkpoint-nine">Begin Advanced TinyDB: checkpoint 9 — filter copied columns</a>. Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD. Then <a href="#/capstone/tinydb-checkpoint-ten">compose column ranges and aggregates at checkpoint 10</a>.</p>');
+      if(part.number===11){
+        const intro=partPage.querySelector('.foundry-lab-intro'),destination=foundryHub.destination(part.lessons,done,last());
+        // Checkpoint 9 is a project prerequisite, not a reading/completion mark.
+        // Keep the ordinary Continue/Review destination for an existing Part 11 learner.
+        if(destination.label==='Start'){
+          const primary=intro.querySelector('.lab-primary');
+          primary.href='#/capstone/tinydb-checkpoint-nine';
+          primary.textContent='Start with checkpoint 9: filter copied columns →';
+          intro.insertAdjacentHTML('beforeend','<p>Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD. Already have a working checkpoint 9? <a href="#/chapter/columnar-pipeline/1">Start the first reading: Intersect inclusive range masks</a>. Then <a href="#/capstone/tinydb-checkpoint-ten">compose column ranges and aggregates at checkpoint 10</a>.</p>');
+        }else intro.insertAdjacentHTML('beforeend','<p><a href="#/capstone/tinydb-checkpoint-nine">Review prerequisite: checkpoint 9 — filter copied columns</a>. Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD. Then <a href="#/capstone/tinydb-checkpoint-ten">compose column ranges and aggregates at checkpoint 10</a>.</p>');
+      }
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
         section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');
