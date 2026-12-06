@@ -111,3 +111,29 @@ and the new full-mask acceptance line. These are not actual restored guest
 execution. The accepted checkpoint 9 and earlier learner/reference C
 sources are unchanged. Independent browser/guest and merge gates remain
 separate.
+
+## Learner-owned transfer guide qualification
+
+The CP10 milestone and ANALYTICS.md now distinguish the optional external
+native experiment from the required portable guest contract, and direct
+learners to the actual current work archive rather than the original
+course source bundle. A source-only test fixture verified the documented
+archive/digest commands: the frozen bundle was unpacked in a disposable
+directory, the prior nine stand-in learner sources and portable analytics
+were given independently distinguishable edit comments, the ten-module
+student contract passed, and all ten SHA-256 entries were recorded.
+Export/extract was simulated with the exact `c-foundry/` archive layout.
+The external native student and reference commands passed and the compiler
+reported x86-64/SSE2. Only the stand-in learner analytics.c was then changed
+to the guarded implementation with a new marker; ordinary and forced-
+portable student commands passed and that actual learner file's assembly
+contained `pand, psrldq, paddd, psrldq, paddd`. All nine prior checksums
+matched. Copying back only the revised analytics.c preserved the nine
+digests and reproduced the exact new analytics SHA-256
+`46d1bd34a0e710abd095f40fe811918a9aa401db1a27a29b1fade9596b3770fe`.
+The simulated returned tree passed the portable learner contract, a new
+ten-source manifest matched on a second archive restoration, and all ten
+student contracts passed without selecting references in the restored
+tree. This validates the shell/archive procedure and native/portable
+source paths with simulated learner edits; it is **not** a real Browser
+Linux UI export/import journey or evidence that the i586 guest ran SSE2.

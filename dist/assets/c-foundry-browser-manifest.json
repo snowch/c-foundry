@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1593506,
-  "sha256": "e8d7847b256dd7a1cfad60bed7f1a5f7a5e64d64bac0ff7bb72650d9603535bd",
+  "bytes": 1594845,
+  "sha256": "4065fd335f1d3834e8eaaa4ec5153cf7f12be460fe762e3f05de7e1825953a2d",
   "files": [
     {
       "path": "LICENSE",
@@ -5316,8 +5316,8 @@
     },
     {
       "path": "native/projects/tinydb/ANALYTICS.md",
-      "bytes": 9127,
-      "sha256": "17337722105949f5f881a1638f5242fc24c8b91891a6f10ddbcebf023f9e3473"
+      "bytes": 13245,
+      "sha256": "0d6a0b8701fabc4271ec733ed9da9cbdaca07541efa5c01440ca79d3eb473bac"
     },
     {
       "path": "native/projects/tinydb/APP.md",

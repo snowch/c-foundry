@@ -379,8 +379,9 @@ make project PROJECT=tinydb-column</pre>
 <pre>cd ~/work/c-foundry
 nano native/projects/tinydb/analytics.c
 make project PROJECT=tinydb-analytics</pre>
-<p>The independent caller walks the actual table rows, tests every valid range in both modes, and observes actual collaborator calls and injected failures. The reference requires guarded compiled x86-64 SSE2 when supported; ordinary learner code may use portable C. A successful run prints “PASS TinyDB checkpoint 10”. There are at most sixteen rows; source-level work counts do not establish hardware cache or bandwidth speedup.</p>
+<p>The independent caller walks the actual table rows, tests every valid range in both modes, and observes actual collaborator calls and injected failures. The guarded native x86-64 SSE2 reference checks both packed predicates and masked horizontal SUM of complete four-lane batches, with scalar tails. Ordinary learner code may use portable C. A successful run prints “PASS TinyDB checkpoint 10”. There are at most sixteen rows; source-level work counts do not establish hardware cache or bandwidth speedup.</p>
 <details><summary>Separate checkpoint 10 reference run</summary><p>After your attempt, compare the explicit reference against the same caller. It will not replace your source.</p><pre>make project PROJECT=tinydb-analytics REFERENCE=1</pre></details>
+<p><strong>Optional native packed SUM experiment:</strong> After the portable learner contract passes, follow <code>ANALYTICS.md</code> to export your verified current work archive, apply <a href="#/chapter/simd-reductions/1">horizontal SIMD reduction</a> in your own <code>analytics.c</code> on an external x86-64 SSE2 host, and import only that edited module back. The i586 Browser Linux guest runs the portable source; downloading the original course source bundle does not carry your learner edits.</p>
 <h3>3. Export and restore your work</h3>
 <p>Export the tenth edited module and the full ten-module archive. Restore into a fresh separate guest and rerun all ten learner contracts before deleting backups.</p>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/analytics.c</pre>
