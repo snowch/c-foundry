@@ -1,0 +1,549 @@
+{
+  "base": "abfc35d390ac002866e8663c4f44c9e018df71d0",
+  "candidate": "a258017947277742184e4dd10ae959ab61c8bb15",
+  "tree": "79bab0eb104d79c5bc65e9a8573299c0c3147a09",
+  "scope": "Atomic shared registry/editor/worker integration of all43 independently prepared NE3\u20137 routes, exact63 total. Actual guest qualification HOLD; no CP proof, remote/release claim.",
+  "routes": [
+    {
+      "pkg": 3,
+      "id": "ship-5",
+      "route": "ship/5",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "ship-6",
+      "route": "ship/6",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "ship-7",
+      "route": "ship/7",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "c-guarantees-8",
+      "route": "c-guarantees/8",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "c-guarantees-9",
+      "route": "c-guarantees/9",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "c-guarantees-10",
+      "route": "c-guarantees/10",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "portable-c-1",
+      "route": "portable-c/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "portable-c-4",
+      "route": "portable-c/4",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "portable-c-9",
+      "route": "portable-c/9",
+      "file": "main.c"
+    },
+    {
+      "pkg": 3,
+      "id": "hardening-tinydb-2",
+      "route": "hardening-tinydb/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-processes-1",
+      "route": "os-processes/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-processes-2",
+      "route": "os-processes/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-fd-io-1",
+      "route": "os-fd-io/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-fd-io-2",
+      "route": "os-fd-io/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-readiness-1",
+      "route": "os-readiness/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-readiness-2",
+      "route": "os-readiness/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-readiness-3",
+      "route": "os-readiness/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-ipc-2",
+      "route": "os-ipc/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-ipc-3",
+      "route": "os-ipc/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-loopback-1",
+      "route": "os-loopback/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-loopback-2",
+      "route": "os-loopback/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 4,
+      "id": "os-loopback-3",
+      "route": "os-loopback/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "atomics-1",
+      "route": "atomics/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "atomics-2",
+      "route": "atomics/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "atomics-3",
+      "route": "atomics/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "atomics-4",
+      "route": "atomics/4",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "multi-client-1",
+      "route": "multi-client/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 5,
+      "id": "multi-client-3",
+      "route": "multi-client/3",
+      "file": "queue.h"
+    },
+    {
+      "pkg": 5,
+      "id": "isolation-1",
+      "route": "isolation/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "typed-transactions-1",
+      "route": "typed-transactions/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "typed-transactions-3",
+      "route": "typed-transactions/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "bounded-coordinator-1",
+      "route": "bounded-coordinator/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "bounded-coordinator-2",
+      "route": "bounded-coordinator/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "bounded-coordinator-3",
+      "route": "bounded-coordinator/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "snapshot-workers-1",
+      "route": "snapshot-workers/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 6,
+      "id": "snapshot-workers-2",
+      "route": "snapshot-workers/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "service-frames-1",
+      "route": "service-frames/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "service-frames-2",
+      "route": "service-frames/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "service-frames-3",
+      "route": "service-frames/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "local-db-service-1",
+      "route": "local-db-service/1",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "local-db-service-2",
+      "route": "local-db-service/2",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "local-db-service-3",
+      "route": "local-db-service/3",
+      "file": "main.c"
+    },
+    {
+      "pkg": 7,
+      "id": "local-db-service-4",
+      "route": "local-db-service/4",
+      "file": "main.c"
+    }
+  ],
+  "bundle": {
+    "path": "/workspace/scratch/sol233-160-advanced-integration.bundle",
+    "sha256": "03fd171c75a93b750fb7836ceb7caf675b122ba76f522f7550906c60bb5621ea",
+    "bytes": 217851
+  },
+  "sourceOnlyRelease": {
+    "id": "a5c14e39b703170e4aeac30ae99b357b0c1eaea35c24fabf66c853f03cf79673",
+    "date": "2026-12-06",
+    "receiptSha256": "5a76f19f79e62d8a0b44cbf007d732fa4e915de7e414c88a1b366b1cbaebbc82",
+    "files": 258,
+    "bytes": 56762858,
+    "siteFingerprint": "35f6a61a63785f7576d406569e11ec79578993a945478c352ebb718eb12d6a28"
+  },
+  "sharedRuntime": {
+    "rows": 4901,
+    "unchangedControlledFields": 2700,
+    "states": 188
+  },
+  "files": [
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "old": {
+        "blob": "cedd492dcf0dafd4a3d9323e2798190a40e3d276",
+        "bytes": 259775,
+        "sha256": "68c07d5a2cc82a8b26341102ce6986403a6f78713a40076e3f25190a0acd0138"
+      },
+      "new": {
+        "blob": "8237fd3b1c22bf634df99c38b1c45ed9b4ded66e",
+        "bytes": 259775,
+        "sha256": "110db8226914608b31436763d5946a795f0e25170850b500dea1f6fbc0135271"
+      }
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "old": {
+        "blob": "ad8307626aa0e146307a91a40e97797f373b670e",
+        "bytes": 1875257,
+        "sha256": "8b69117b56996179fe9796f52189ef372824601a163abd8d8a7f4cde46ce16f4"
+      },
+      "new": {
+        "blob": "b7ee955defad7cbf049fe5f40f0766c296329df3",
+        "bytes": 1875656,
+        "sha256": "f4c9d32e30b6c364f6d0fef95747436b86d3b0ebe9fef3ca13ebe6c52057f46f"
+      }
+    },
+    {
+      "path": "dist/assets/native-example-cases.json",
+      "old": null,
+      "new": {
+        "blob": "a118e452bc98cf4e324007d66645fa2300d82c03",
+        "bytes": 83453,
+        "sha256": "8fa11d5e00b07f0e34c631274f5f2b79e015712570cd3b395c843c1726d2948b"
+      }
+    },
+    {
+      "path": "dist/browser-linux.js",
+      "old": {
+        "blob": "1f84209a797641126ea918ffccbd7b19b6dcb160",
+        "bytes": 70783,
+        "sha256": "7f06245358d05b1de54e0c632dddfa8be7709756f2068c483c1dae935e497fca"
+      },
+      "new": {
+        "blob": "6950fc001824b88d855a5fd8a08ae17efc573d46",
+        "bytes": 76826,
+        "sha256": "6f01eed461bb46a46cb2344e4d630ff0f440d2dcea9cf24255d9b8f90ebd553f"
+      }
+    },
+    {
+      "path": "dist/course-style.css",
+      "old": {
+        "blob": "08d77d1cab328ed87191db603473c8b6f3cbf77f",
+        "bytes": 39078,
+        "sha256": "329cf7dd8f374f4cefbe17b1fd96c6ea0a92f0721220caa8acec0a2565ed82ed"
+      },
+      "new": {
+        "blob": "95854d52ecc52b1d90137bc16f2a0d0cba1b64c7",
+        "bytes": 39315,
+        "sha256": "c6b22383686b57045ef8879bd46b49c300f0793ac5a4e4cb405416e39b1d831a"
+      }
+    },
+    {
+      "path": "dist/index.html",
+      "old": {
+        "blob": "e2388d74bfab01764044a1b09f0db44174fc014e",
+        "bytes": 105899,
+        "sha256": "dd64e05dabbc256478f1c51c0b71a21e0760dd4d0287e2ef8b1563d2cebd0737"
+      },
+      "new": {
+        "blob": "c3ca457904b7d3c28c8babc4070b1cdaf6125ab1",
+        "bytes": 106168,
+        "sha256": "c31126b755796c914cc396c3ee6d97a04697209e5dd2b1ab46f9c493cfacc76a"
+      }
+    },
+    {
+      "path": "dist/linux/terminal.mjs",
+      "old": {
+        "blob": "e792d518ac6b4349fb12b32faa9a17146c7971fa",
+        "bytes": 19906,
+        "sha256": "afcd0e9a08f24d34d98336da45a7275685a99f44aa78ccea6261a74761f9a26f"
+      },
+      "new": {
+        "blob": "8433c8a87dab6022d24e30d847dde53b74696184",
+        "bytes": 21153,
+        "sha256": "970866cbe9b760802b3a1bdd15006495b8ae30630eb099ffe037d17bd6e7b6cf"
+      }
+    },
+    {
+      "path": "dist/readings.js",
+      "old": {
+        "blob": "964c41b2115b9f8c13188029b4a37ff7bfe48158",
+        "bytes": 45299,
+        "sha256": "7be32eb575dce5b8b4d019dd02a05d9fecc6716dc57c7c1eae57f410b0690803"
+      },
+      "new": {
+        "blob": "ddd0d4f25675b66eca4a2c6af927e64fefba8f83",
+        "bytes": 47668,
+        "sha256": "28bf35d10835c2751123ee41a7321047c9fcdfdd0b49af7c9e79083d443238e1"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-advanced-integration.md",
+      "old": null,
+      "new": {
+        "blob": "17d3685d01bb29e147adac07492ee255e5083175",
+        "bytes": 5157,
+        "sha256": "9a3433a35a65d2939e60f0433de768860899008ec0e989b9f610e4ce2d2e6daf"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "99ca29a24afba9ec8e0657660ceaa8e21b4c7ac6",
+        "bytes": 4082545,
+        "sha256": "f8e5dec2715e184c3a7423aa13f50cafe54ababe08cc7ef456953b4c25701bbb"
+      },
+      "new": {
+        "blob": "a4c9f0eabbfd31bf669be379d8d5ab27713b64a0",
+        "bytes": 4156177,
+        "sha256": "0870104e7b829dd9e4e26aad96960ae4b3e58f70d0fb00ed4a2866ccbdceffcd"
+      }
+    },
+    {
+      "path": "package.json",
+      "old": {
+        "blob": "3c6b71f2857539fd5d06824caefb4b847013d7a3",
+        "bytes": 6877,
+        "sha256": "8cbeb36530d88db62ef8496c71d0a616be67ab483a1d5b6acbe1fa1ec637b796"
+      },
+      "new": {
+        "blob": "dc3d9bf0de5e7bb1d2a2009c759ebcf14ea8cbce",
+        "bytes": 7253,
+        "sha256": "5f1855894cda9358e4d51ec89b53cd7fbff6600a954730518e88d031a563f499"
+      }
+    },
+    {
+      "path": "tests/native-advanced-adapter-worker.cjs",
+      "old": null,
+      "new": {
+        "blob": "873d8d3e3edac0be93a897c1ba1b571e5b08eea5",
+        "bytes": 3914,
+        "sha256": "3a40fd97fdd7b2e571ccff1a2dcbe7795bed8e8d637021a905af04ddaf9545ce"
+      }
+    },
+    {
+      "path": "tests/native-advanced-browser.cjs",
+      "old": null,
+      "new": {
+        "blob": "bd1d451133a15c700a593eb8b7d3f4008a20c1cd",
+        "bytes": 6582,
+        "sha256": "93714460b44e390ee615de497b0170f09c8e392007c87ee29a559396c61b1314"
+      }
+    },
+    {
+      "path": "tests/native-advanced-cases.cjs",
+      "old": null,
+      "new": {
+        "blob": "bf7e587d32766ae6b00e2eef94f468aaa8f51b8c",
+        "bytes": 2540,
+        "sha256": "5156c8f12674578e2796b3295624434cbe1fc4af4ca2dc7f661edb890992cc12"
+      }
+    },
+    {
+      "path": "tests/native-advanced-guest.cjs",
+      "old": null,
+      "new": {
+        "blob": "e1f40f59e750d152e21d8d73543151ead616dcdc",
+        "bytes": 7789,
+        "sha256": "775153e6675f1b8e0db77433fa5375b11da5c0286e9e3d9fc4cd6c49e7804301"
+      }
+    },
+    {
+      "path": "tests/native-advanced-host.cjs",
+      "old": null,
+      "new": {
+        "blob": "8e6dbe4d13e521c3084a697e51190b863faa44d4",
+        "bytes": 645,
+        "sha256": "729f9108f539a9ba34dddb69bbc2beeee6c50899d707b0dc35aad3f165f52071"
+      }
+    },
+    {
+      "path": "tests/native-advanced-presentation-browser.cjs",
+      "old": null,
+      "new": {
+        "blob": "c93feb94a87aa8839e525b98786eac232b5666ed",
+        "bytes": 5371,
+        "sha256": "768d053bcda207af40a4681cd11860ef3ab3b87ad688e9e8ac1c457495e1b294"
+      }
+    },
+    {
+      "path": "tests/native-advanced-worker.py",
+      "old": null,
+      "new": {
+        "blob": "b66d325f609c708218ca7327670b43d37614f135",
+        "bytes": 5267,
+        "sha256": "4e2107c775bd49fc17b1724450d48f97fe7c113f870a14985566e5c390da2dc0"
+      }
+    },
+    {
+      "path": "tests/native-ne2-presentation-browser.cjs",
+      "old": {
+        "blob": "fcb6b57b52919eab3b48e5560e8eb7d7dbe52f99",
+        "bytes": 7558,
+        "sha256": "288df7e1286f0ba03ab279586085577f8fa1d1ed43c49db57c6809b4a93476e3"
+      },
+      "new": {
+        "blob": "1164078b69a9e87f19c6962674911436d4aaddcf",
+        "bytes": 7599,
+        "sha256": "ebecc4eb9398d77452500c692b7f59f3eb46ae284328d8f28e875d753dca79ef"
+      }
+    },
+    {
+      "path": "tests/native-rollout-browser.cjs",
+      "old": {
+        "blob": "d68f78c9370519f51c81d50da735dbf6ae8936a7",
+        "bytes": 6462,
+        "sha256": "c5ffcce0b0a4f28691b715d3f3aa13c47fee507f275424dbc2ea7ba581651a41"
+      },
+      "new": {
+        "blob": "7795b964781c0a3f6f708a4b9f59756cf39c6288",
+        "bytes": 6520,
+        "sha256": "82fcf81ca77057af483ba04311807886e4d6c4b5cc76d78941f53b01a054a2b7"
+      }
+    },
+    {
+      "path": "tests/native-rollout-summary.cjs",
+      "old": {
+        "blob": "a879f4847eb1d5a366e5071319a44eb21b6e556b",
+        "bytes": 2380,
+        "sha256": "59950f664560faf7d5314c77bc1b5b6ecb903db6c9e86ba5cfab1876ffe5abfc"
+      },
+      "new": {
+        "blob": "eba386ecfc40f7edf42e733229570abdafa14975",
+        "bytes": 2447,
+        "sha256": "782c59bb3ab40fb95161ef28e3585e98aebc0376166fc8d5767f8440b8625021"
+      }
+    },
+    {
+      "path": "tools/build_browser_linux.py",
+      "old": {
+        "blob": "2ba2f484dcfc2965731b629f41a4ab050429413c",
+        "bytes": 2960,
+        "sha256": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627"
+      },
+      "new": {
+        "blob": "f7f52cb3cfb4d975292230e8efe23144f6345755",
+        "bytes": 3231,
+        "sha256": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934"
+      }
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "old": {
+        "blob": "658310d82d4254c562b4543d93220875b45f20ca",
+        "bytes": 27269,
+        "sha256": "06b5121d19163d7944408fad1be153f85ca61eb1edce795bb3a7e54f9e4f8f18"
+      },
+      "new": {
+        "blob": "799071cee8eae88a2b19b93c43bba68852beff5a",
+        "bytes": 28833,
+        "sha256": "7e0081c10b04827f5845409f98657cf14d78cdd272032883e3996ad06d9dd0f8"
+      }
+    }
+  ]
+}
