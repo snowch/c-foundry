@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T04:26:44.124Z",
   "role": "implementation",
   "started_at": "2026-12-06T04:26:44.124Z",
-  "heartbeat_at": "2026-12-06T10:45:11.000Z",
-  "expires_at": "2026-12-06T11:15:11.000Z",
+  "heartbeat_at": "2026-12-06T11:06:17.000Z",
+  "expires_at": "2026-12-06T11:36:17.000Z",
   "finished_at": null,
-  "outcome": "F3 current learner120 exact 16 successful required checks incl native16m58 and POSIX; learner/reference/browser active, no failures. Independent reviews/merge authority active.",
+  "outcome": "F3 current exact learner120 run18 successes; cumulative learner only then aggregate, no failures. Independent merge gate active; GPU phase0 independently verified.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -334,5 +334,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-06T10:45:11.000Z"
+  "updated_at": "2026-12-06T11:06:17.000Z"
 }
