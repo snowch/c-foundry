@@ -1,0 +1,126 @@
+{
+  "base": "2eec42590ada0993a82695a846ff418cab747ddf",
+  "base_tree": "293faa720c117d42743d01a23d0ee293e1ed33b8",
+  "head": "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab",
+  "head_tree": "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957",
+  "branch": "prepared/epoch216/optional-tinydb-gpu-export-permission-correction",
+  "scope": "Consolidated optional-source permission correction; full fail-closed directory capture and scratch/receipt parity, 54 historical source identities and ordinary archive/CI unchanged, fresh integrated simulator unrun",
+  "entries": [
+    {
+      "status": "M",
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "old": {
+        "blob": "87d612333e8ed71aee82b915455133af7cbaad7c",
+        "mode": "100644",
+        "bytes": 13769,
+        "sha256": "bbf2e203386c6716018029f8a702d6f062e824afea7c67c5a6ceaa50528db81e"
+      },
+      "new": {
+        "blob": "1a5bb10f054b6295ddb796d35c1069f81b2d85ed",
+        "mode": "100644",
+        "bytes": 13770,
+        "sha256": "07f697a781f67fb03ab18e524fd9cfbd63e2b5f356ed59e5badbc774e4e0da65"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "old": {
+        "blob": "5d4176a0aeeb6dc4c3fa5103b236cda21b52a0fb",
+        "mode": "100644",
+        "bytes": 97249,
+        "sha256": "3d4837411d1564b8abbcb73b02afc3ee97bd7039a68fc3826434c83b3f3d4b8c"
+      },
+      "new": {
+        "blob": "869702018de2af7cc371b0f0b7c223ab4f3a2171",
+        "mode": "100644",
+        "bytes": 99076,
+        "sha256": "b190d202cd687c1e4da15c1ddbcc7acd42de67de2dc3c222423984fe61d60ece"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/part12.html",
+      "old": {
+        "blob": "9f596d75d16476a53253883ce0e5e35df5a5195f",
+        "mode": "100644",
+        "bytes": 44503,
+        "sha256": "18da7f5cd1c89bd7f0357777d55b2d9f98d84bf067ac33140a821e89040e01de"
+      },
+      "new": {
+        "blob": "4725486ea8fbce46c192d8b0641261e3f2f45898",
+        "mode": "100644",
+        "bytes": 44861,
+        "sha256": "9431d6380d12a3d5ef6993ead379829acb51333e8ee7c567fea5eb5105a3531f"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/gpu/part12-course-integration.md",
+      "old": {
+        "blob": "209f00c83ae9a061fcddac1280d227c02c82b92d",
+        "mode": "100644",
+        "bytes": 9637,
+        "sha256": "3045fea2e1a12a2bc8f407a8202aa3585ef0a697a66327f7040f2c0404ca9b3f"
+      },
+      "new": {
+        "blob": "dc25e64284cc82630805bebc884483227795f538",
+        "mode": "100644",
+        "bytes": 9973,
+        "sha256": "f9a71b9b17f8b590c768abd06797dfd978a17fe12eba43c35a2be9e748ae1b16"
+      }
+    },
+    {
+      "status": "M",
+      "path": "optional/tinydb-gpu/OPTIONAL-GPU-README.md",
+      "old": {
+        "blob": "6f2fd286a5d3dcbe31206c6427729e1013b20769",
+        "mode": "100644",
+        "bytes": 10948,
+        "sha256": "0ef4cab6306fc567656bc1d17742dd6e3e4b88bfad5fc6064de430abdd47aa99"
+      },
+      "new": {
+        "blob": "f2f67a35364d9b838c80f3abce7235a53a46ccda",
+        "mode": "100644",
+        "bytes": 11857,
+        "sha256": "b5afc79a3709c19eb086f719823a86002c0166cc33efe5e0fedc98ac64ba7b29"
+      }
+    },
+    {
+      "status": "M",
+      "path": "optional/tinydb-gpu/apply_project.py",
+      "old": {
+        "blob": "de503aac05509ad1a4e8a29d6ddc5b8f1a64f0eb",
+        "mode": "100644",
+        "bytes": 9941,
+        "sha256": "917c354924680e8d3d3c93e044114eb9e1d5e5033052f503cd05640afb4d80f4"
+      },
+      "new": {
+        "blob": "f59ace4399d70403ef9000fe2f1dc9e8fb04f86e",
+        "mode": "100644",
+        "bytes": 14932,
+        "sha256": "bf73df3d1977956a3ee58574c741e53c53e1172bd491de51b21cdb1fcfac154b"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/optional-gpu-export.py",
+      "old": {
+        "blob": "dd3a7e5a4c511cb011d2e3d3ead65558e81b1ab8",
+        "mode": "100644",
+        "bytes": 15262,
+        "sha256": "2e84fb9991425521401edc02c1d03431b31bc0c1245df26306aef0964066c685"
+      },
+      "new": {
+        "blob": "c783491e227931e50b7da47da90d2c6b93162e56",
+        "mode": "100644",
+        "bytes": 24293,
+        "sha256": "1477fe3905d1e80be6c97e0e0383910824885d21226bb79084a4d061efa72659"
+      }
+    }
+  ],
+  "artifact_sha256": {
+    "optional-gpu-permission-correction.bundle": "c27a5878b1a65b5c5b92df555cc366a0d09edb5fe65038368d4d501936335a99",
+    "optional-gpu-permission-correction.patch": "624e1fc3f3414fadf1cbf1abaa742cb855748f22bae8fdb1c86e0e557da73c86"
+  }
+}

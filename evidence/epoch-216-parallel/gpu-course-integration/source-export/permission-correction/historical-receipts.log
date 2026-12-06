@@ -1,0 +1,10 @@
+PASS exact current exported snapshot equals historical actual before/container receipt phase0-regression 36
+PASS exact current exported snapshot equals historical actual before/container receipt group/reference 36
+PASS exact current exported snapshot equals historical actual before/container receipt group/starter 36
+PASS exact current exported snapshot equals historical actual before/container receipt group/edited-positive 36
+PASS exact current exported snapshot equals historical actual before/container receipt group/edited-negative 36
+PASS exact current exported snapshot equals historical actual before/container receipt join/reference 44
+PASS exact current exported snapshot equals historical actual before/container receipt join/starter 44
+PASS exact current exported snapshot equals historical actual before/container receipt join/edited-positive 44
+PASS exact current exported snapshot equals historical actual before/container receipt join/edited-negative 44
+PASS all 9 current exact exported compiler snapshots match prior independently retrieved actual combined GPGPU-Sim source receipts; no fresh launch

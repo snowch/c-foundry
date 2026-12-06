@@ -1,0 +1,8 @@
+uid 1000 mode000 nested dir exit 1 Optional GPU project copy refused: Cannot completely enumerate/read project directory private-drafts/hidden: [Errno 13] Permission denied: '/dev/shm/gpu-export-permission-controlled-receipt/native/projects/tinydb/private-drafts/hidden'
+Complete source-copy inventory receipt: /workspace/scratch/gpu-course-integration/source-export/permission-correction/controlled-copy-receipt.json
+PASS copied 99 untouched prior files, preserved 5 prior directory names and added 32 verified GPU files to NEW /dev/shm/gpu-export-permission-controlled-receipt/successful-scratch
+Prior complete inventory SHA256: e2845d4ebcc92fb8987eaa2e05a2a28b0d2d713e8b2367dcd6f0dc1f2d068014
+Scratch complete inventory SHA256: 97952762a0ee2ee2e5ac7512dca1c47a6944ddc2187b5536ea807efa04451686
+Prior learner .c files differing from starters: 0 (preserved; no reference substitution)
+This verifies source identity and containment, not completion of checkpoints or GPU execution.
+PASS independent durable complete before/after inventory file+directory receipt parity; prior 99 files 5 dirs; scratch 131 files 5 dirs; source unchanged

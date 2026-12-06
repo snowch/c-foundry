@@ -1,0 +1,3 @@
+PASS actual online keyboard downloads of exact release-pinned optional source/manifest/unpack helper and unchanged core archive; widths/themes
+PASS fresh verified offline same-origin source export and core archive exact bytes; no external page network requests or GPU launch
+PASS actual downloaded offline source bytes verified/unpacked, exact core prepared, actual native CPU filter reference compiled and passed; no page errors
