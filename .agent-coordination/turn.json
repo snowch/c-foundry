@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T23:28:41.000Z",
-  "expires_at": "2026-12-06T23:58:41.000Z",
+  "heartbeat_at": "2026-12-06T23:49:30.000Z",
+  "expires_at": "2026-12-07T00:19:30.000Z",
   "finished_at": null,
-  "outcome": "F5 actual main cda543 attempt2 sole learner active ~118m/18 retained; #161 exact successful18 peers retained inc actual browser+learner, reference-only attempt2 ~45m active, both approvals, HOLD F5 publication. #160 c10b actual full11 ONLINE+FRESH OFFLINE independently VERIFIED 33 pairs/4 real lifecycle receipts; all63 exact finalfcf6 independent source/host/UX PASS, actual 6 lane v4 launcher raw coverage oracle correction underway before launch. #154 actual current CPU-hosted GPGPU-Sim scoped PASS. Normal large-target Git transport external block. No repeated retries.",
+  "outcome": "F5 actual cda543 production blocked after two distinct Clang240s frame timeouts, no third retry. Old #161 head9095 all20 passed; necessary direct corrective successor #161 exact1ddfd405 treee87bc5c, 5 UX unchanged +3 eight-name bounded360 correction, full new CI47717962396 actual integration b0a4f0ab and new tech approval, learner review underway. User explicitly approved #104 part split; four-lane shared artifact pilot local, hosted launcher and independent heavy checkpoint-range prototype and bounded object reuse pilot underway, no required adoption. #160 actual full11 online/offline verified, final all63 source PASS, six-lane actual qualification47717196649 active. #154 current simulator actual scoped PASS. Normal large Git transport blocked.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -425,7 +425,14 @@
     "https://github.com/snowch/c-foundry/tree/f387f40fa62e05c9deaa96726d905af03e6a8101/evidence/epoch-216-parallel/native-160-all63",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7466943635",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7466795371",
-    "https://github.com/snowch/c-foundry/tree/86a5beb5a29d52c7606c860b5bb637ebb374e6c7/evidence/epoch-216-parallel/native-160-offline-startup"
+    "https://github.com/snowch/c-foundry/tree/86a5beb5a29d52c7606c860b5bb637ebb374e6c7/evidence/epoch-216-parallel/native-160-offline-startup",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7467176029",
+    "https://github.com/snowch/c-foundry/pull/161#issuecomment-7467271564",
+    "https://github.com/snowch/c-foundry/pull/161#issuecomment-7467316304",
+    "https://github.com/snowch/c-foundry/actions/runs/47717962396",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7467159109",
+    "https://github.com/snowch/c-foundry/actions/runs/47717196649",
+    "https://github.com/snowch/c-foundry/tree/724a88ba29554ce685c07f0a63b58f5fd803e66f/evidence/epoch-216-parallel"
   ],
   "recovery_history": [
     {
@@ -465,5 +472,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T23:28:41.000Z"
+  "updated_at": "2026-12-06T23:49:30.000Z"
 }
