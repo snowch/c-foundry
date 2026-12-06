@@ -1,0 +1,191 @@
+{
+  "base": "99ea2eb891809c7e511e9c585b11b703be09a5a2",
+  "candidate": "c10b97436b8d4c93c5fdb27ac05569354648e9e9",
+  "tree": "0f3a094bba56bb922e57deff03c538f5c56425d4",
+  "scope": "One-time shell-ready worker startup observation before unchanged per-request30s ownership; actual staged interpreter and import diagnostics, source/host controls; fresh online/offline guest qualification pending.",
+  "bundle": {
+    "path": "/workspace/scratch/sol232-160-offline-startup.bundle",
+    "bytes": 55140,
+    "sha256": "c8971012ab9e14513e490292280072eb474f57a0e51f71ea9f870e6d6d4d9205"
+  },
+  "sourceOnlyRelease": {
+    "id": "64a5df5a273b2e3eea8d1214443d86c55d7b2d25106852fd04dc405e91a0f414",
+    "receiptSha256": "72ce82e621ed134f3ed601522ccb8b590ad0ef35e0270082a706ef532aa110d4",
+    "files": 251,
+    "bytes": 56542002,
+    "commit": "c10b97436b8d4c93c5fdb27ac05569354648e9e9",
+    "date": "2026-12-06",
+    "siteFingerprint": "6059d02aff9ac4710c221db12b749cd85ed779aaeb621f5d057d6ce5fcba2df1"
+  },
+  "files": [
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "old": {
+        "blob": "70afea3ffa934897e789582bea9cddb414e8b8d4",
+        "bytes": 259128,
+        "sha256": "ba0d7c51b24e409babea4a5d65e7d462a307208bf74835047f05d811b67e8acb"
+      },
+      "new": {
+        "blob": "4d3b1fc64d0e4409d6bf698b396f8dd66bffbafb",
+        "bytes": 259128,
+        "sha256": "a7e923a4fb1f466d2fcdbfb69678a878558700ac4baed332adeb059a34ad8a5f"
+      }
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "old": {
+        "blob": "59b320e2724e0cbf604b17882c8106808e6d072a",
+        "bytes": 1857071,
+        "sha256": "a8ebc7ae6b41b153604bad639bab1160624e638f778843516d59b7c840d68949"
+      },
+      "new": {
+        "blob": "779882dddc5dae8cab9d13d8629bfc3bce6a6537",
+        "bytes": 1857456,
+        "sha256": "20af0bebbe5c9b2c7f28b8ced5990e551aff010d4d8efeac762d24b510dbd5b5"
+      }
+    },
+    {
+      "path": "dist/browser-linux.js",
+      "old": {
+        "blob": "7f773b1c9a8d5027bbf45b4a274f9ad488736ecf",
+        "bytes": 46003,
+        "sha256": "20725355daadea02c537e907086c9a4e8033e6dcfe8dd8b187ab65823c0ebfaa"
+      },
+      "new": {
+        "blob": "7f62eae7efee7e68d26271840edadd09a59e6a58",
+        "bytes": 46104,
+        "sha256": "362feb0a5a6279681103580a8908aa98a818db1814cb1dafce7de26b650ee657"
+      }
+    },
+    {
+      "path": "dist/linux/native-exchange.mjs",
+      "old": {
+        "blob": "46c068efab99bac4dfb29042a878ea0d0ed9801c",
+        "bytes": 11301,
+        "sha256": "d062541049968327b1d1b97794738cac185f0f298422d186dd8f33e9584cbebf"
+      },
+      "new": {
+        "blob": "5a7ed00654864eef326b74bded464b482e4469d2",
+        "bytes": 15639,
+        "sha256": "8695165ee84cf3b322e3b235e207ece168d0be51b78c351a08b873a44e451fcf"
+      }
+    },
+    {
+      "path": "dist/linux/terminal.mjs",
+      "old": {
+        "blob": "862904d637a605ab51b2670d72ea6f37869f9b56",
+        "bytes": 17125,
+        "sha256": "f57a6acea183b31f55521094cb34f69ec76b25644cf56e32516d115dd03f0b7e"
+      },
+      "new": {
+        "blob": "468cbf7d9ce661c48b00cfbee876434729e42a7c",
+        "bytes": 18344,
+        "sha256": "9ee56b70774f619c56d4c771fd1c668cd0dee69a4cdf29aa9848daa630b977c5"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-lesson-readiness-handshake.md",
+      "old": {
+        "blob": "10be2c213630caa878cc1f39691f56d74d7ec1ca",
+        "bytes": 8046,
+        "sha256": "c3080fbae2097757bdbf3428c84b1e1e9d67d3e6dd90e3e0248eac0c646ab9e7"
+      },
+      "new": {
+        "blob": "181645f08292d2b1267fd111ab7c46d2f3b5b7fc",
+        "bytes": 13076,
+        "sha256": "245f5f76b87a2a82095d6a9ab35afca112df9cae494daa138ab872edf509505e"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "5c62c8b527a263fc4b4a10d2084f3b7099edbe10",
+        "bytes": 3818482,
+        "sha256": "54f39696421e8eb394b7c01c7f6815143343ba227f67a0eb592a395d30f099e3"
+      },
+      "new": {
+        "blob": "1b1e302c3e28a6c33bf69ed0a02dbf73c3aa7a10",
+        "bytes": 3856450,
+        "sha256": "6f2e836ef8eaef78f348b778512c1a96563b8ff2809ff722bd0abf6431f41137"
+      }
+    },
+    {
+      "path": "tests/native-example-worker.py",
+      "old": {
+        "blob": "e6614a3b105cd2f27fc09c9f07210ba8625f8dbd",
+        "bytes": 10820,
+        "sha256": "10e6c684bb684c25a9be63e3ea61f9daa01e77d5e6558315fbed6dfd6be26460"
+      },
+      "new": {
+        "blob": "5562a8b2ce7309f531f811206f9545b0b955e997",
+        "bytes": 13913,
+        "sha256": "f29604538f86fcffb072d37cd32f474368dfdca172514b7b82b41917f8da6dcc"
+      }
+    },
+    {
+      "path": "tests/native-exchange.cjs",
+      "old": {
+        "blob": "1f6326dddd126cffb3067f38dafcac680a5774eb",
+        "bytes": 14986,
+        "sha256": "5e8cdd497505e1f80617af0dae9a1011717f9fd337d77dad07fe4decaf565630"
+      },
+      "new": {
+        "blob": "a5b3ee0b7e3cadbb2e7d9b632bad39cbe1058885",
+        "bytes": 20662,
+        "sha256": "24b74d0687eea92128825cb280efc093d98ad92c46d218e489966d2ecfd7b273"
+      }
+    },
+    {
+      "path": "tests/native-guest-diagnostics.cjs",
+      "old": {
+        "blob": "d248aa6ee706d0be2f95a864113925a1d53ea714",
+        "bytes": 5456,
+        "sha256": "c9fa36570ac85b7614fe3129af5a9980bdad2f3a737d4823c66ff157e31626a1"
+      },
+      "new": {
+        "blob": "8b44677a1e1e2f5cbfd75d06e434582b03b1183c",
+        "bytes": 6435,
+        "sha256": "dce7431fed9aacde84b7166413cb79f113c486d753581f04fdd3e5bbda38a370"
+      }
+    },
+    {
+      "path": "tests/runtime-state-fixtures.cjs",
+      "old": {
+        "blob": "c4068463d7b1c363801c132f6a18b72c7abc6b4b",
+        "bytes": 37925,
+        "sha256": "ad691fee3bef3b54568cdf374763c49b855d4a54b9fe21043c32c098c822736f"
+      },
+      "new": {
+        "blob": "e3e767ede9858ad9f47f270324a7634e81245368",
+        "bytes": 38392,
+        "sha256": "e7d4eef84e744542b2c5824a6f68822b4eb293be931ed66a8021b24a4528f027"
+      }
+    },
+    {
+      "path": "tools/local-linux/init",
+      "old": {
+        "blob": "5ffafd608db2f1f0f2d46c2f263806099a75152e",
+        "bytes": 1141,
+        "sha256": "e6c5edfcff8c97ea7cf43c3d6f02b3db9039836d415e9f34912a717d4c8740f3"
+      },
+      "new": {
+        "blob": "dc3236ede287a9266f3429c06d99996974f3690a",
+        "bytes": 1787,
+        "sha256": "7e3c3da83c8d779c35abb53680f9af629ba0bb83ccd136ae2c1b2e216bf436d6"
+      }
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "old": {
+        "blob": "31ebbed124b6415b399b340d2e5290c21c8bc325",
+        "bytes": 16095,
+        "sha256": "18bbe93307a5d3a79b8d032f7c8afdb9917a09cedac35e22bd300eb1ed0d8f56"
+      },
+      "new": {
+        "blob": "000f7bd88307b402ddec0f2373041e996e06b99c",
+        "bytes": 17402,
+        "sha256": "88544eb27d606ff9968b09d569d0e1601ab49bd21dd19b64d4df44f4b5e05a63"
+      }
+    }
+  ]
+}
