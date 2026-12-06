@@ -40,6 +40,13 @@ const portable='capability=portable scalar packed-auto=0 packed-forced=0';
   const report='#define REPORT_PATH 1\n';
   const a=await run(report+source);assert.ok(isPacked(inspect(a)));assert.equal(a.results[0].actual,original+'\n'+packed);
   console.log(`PASS Chromium current-source SIMD compare/mask/tails, cold ${a.elapsedMs.toFixed(1)}ms, ${a.artifactBytes.length} B module ${a.target.sha256}`);
+  // Independently verify the actual frontend's predefined macros, not the
+  // wrapper's target label alone, and run the wholly unchanged source too.
+  const compilerIdentity=await run('#include <stdio.h>\nint main(void){printf("clang=%d.%d.%d target-wasm32=%d target-simd128=%d pointer-bytes=%zu C-version=%ld\\n",__clang_major__,__clang_minor__,__clang_patchlevel__,__wasm32__,__wasm_simd128__,sizeof(void *),(long)__STDC_VERSION__);return 0;}');
+  inspect(compilerIdentity);assert.equal(compilerIdentity.results[0].actual,'clang=22.1.8 target-wasm32=1 target-simd128=1 pointer-bytes=4 C-version=201710');
+  const unchanged=await run(source);assert.ok(isPacked(inspect(unchanged)));assert.equal(unchanged.results[0].actual,original);
+  console.log('PASS actual compiler macros and unchanged original source');
+
   const edit=source.replace('limit = 80','limit = 81');assert.notEqual(edit,source);
   const b=await run(report+edit);assert.ok(isPacked(inspect(b)));assert.equal(b.results[0].actual,changed+'\n'+packed);assert.notEqual(a.target.sha256,b.target.sha256);
   const c=await run(report+'#define FORCE_PORTABLE 1\n'+edit);assert.equal(isPacked(inspect(c)),false);assert.equal(c.results[0].actual,changed+'\n'+portable);
@@ -79,12 +86,13 @@ const portable='capability=portable scalar packed-auto=0 packed-forced=0';
    const src=fs.readFileSync(`native/examples/simd-dispatch-${id}.c`,'utf8'),edit=src.replace(from,to);assert.notEqual(edit,src);
    const packedPath=`SIMD128 compiled=1 vector batches=${batches}`,scalarPath='SIMD128 compiled=0 vector batches=0';
    const checks=wat=>instructions.every(op=>wat.includes(op));
+   const plain=await run(src);assert.ok(checks(inspect(plain)),`Unchanged source missing instructions for topic ${id}`);assert.equal(plain.results[0].actual,expected);
    const v=await run(report+src);assert.ok(checks(inspect(v)),`Missing instructions for topic ${id}`);assert.equal(v.results[0].actual,expected+'\n'+packedPath);
    const e=await run(report+edit);assert.ok(checks(inspect(e)));assert.equal(e.results[0].actual,editedExpected+'\n'+packedPath);assert.notEqual(v.target.sha256,e.target.sha256);
    const f=await run(report+'#define FORCE_PORTABLE 1\n'+edit);assert.equal(checks(inspect(f)),false);assert.equal(f.results[0].actual,editedExpected+'\n'+scalarPath);
    const wrong=src.replace(wrongFrom,wrongTo);assert.notEqual(wrong,src);const w=await run(report+wrong);assert.equal(w.type,'error',`wrong intrinsic must fail independent oracle ${id}`);assert.equal(w.runtimeLoad,false);
    const disabled=src.replace('#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)','#if 0');assert.notEqual(disabled,src);const z=await run(report+disabled);assert.equal(checks(inspect(z)),false);assert.equal(z.results[0].actual,expected+'\n'+scalarPath);assert.notEqual(z.results[0].actual,expected+'\n'+packedPath);
-   console.log(`PASS topic ${id} exact lengths/outputs, original+edit+fallback, WABT ${instructions.join(', ')}, wrong-result and disabled-vector controls; modules ${v.target.sha256} ${e.target.sha256}`);
+   console.log(`PASS topic ${id} exact lengths/outputs, unchanged+reported original+edit+fallback, WABT ${instructions.join(', ')}, wrong-result and disabled-vector controls; modules ${v.target.sha256} ${e.target.sha256}`);
   }
   const maskSource=fs.readFileSync('native/examples/simd-dispatch-5.c','utf8');
   const allMask=await run(report+maskSource.replace('signed_limit = -1','signed_limit = INT32_MIN').replace('UINT32_C(2147483648)','UINT32_C(0)'));
