@@ -713,3 +713,11 @@ transfer status over responsive emulated viewports and both themes.
 | [43.1 A loopback listener and connected sockets](https://snowch.github.io/c-foundry/#/chapter/os-loopback/1) | Use the actual listener/client/accepted descriptor ownership table and observed assigned-port check; no generic external network topology, fixed port or assertion that writability proves connection success. |
 | [43.2 Framed bytes over loopback TCP](https://snowch.github.io/c-foundry/#/chapter/os-loopback/2) | Reuse the earlier frame contract and show distinct pending/published and two-direction EOF states; no assumption that TCP writes, reads or packets preserve application frames. |
 | [43.3 Incomplete EOF and bounded connection teardown](https://snowch.github.io/c-foundry/#/chapter/os-loopback/3) | Retain the actual prior complete payload, rejected pending frame and reverse reply, with the bounded outcome/cleanup table; no rollback or production service claim. |
+
+## Genuine Wasm SIMD128 execution follow-up (#151)
+
+| Lesson | Visual decision |
+| --- | --- |
+| [54.4 Wasm SIMD128: vector addition and safe tails](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/4) | Reuse the prior four-lane and tail concept model; the complete exact-sized editable array example, offset-load/store test, actual emitted module and path-count evidence teach the new mechanism. Do not present a diagram as an actual execution trace. |
+| [54.5 Wasm SIMD128: signed and unsigned comparison masks](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/5) | Reuse the existing mask-to-position model; the exact signed and unsigned hexadecimal outputs and actual instruction evidence distinguish the interpretation of the same bits. No duplicate animation or fixed physical ISA claim. |
+| [54.6 Wasm SIMD128: stable selection and widened reduction](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6) | Use the explicit actual selected IDs, independent prefix oracle, widened sum and compiler evidence; the prior selection/gather and reduction models remain prerequisites. Do not imply a physical SIMD throughput measurement or a second database implementation. |

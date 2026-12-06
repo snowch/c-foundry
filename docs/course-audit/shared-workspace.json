@@ -116,8 +116,8 @@
       "field": "#/workspace/p[3]@role",
       "kind": "label/attribute",
       "original": "status",
-      "replacement": "status",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -125,8 +125,8 @@
       "field": "#/workspace/p[3]/#text[0]",
       "kind": "interface",
       "original": "Opening saved files…",
-      "replacement": "Opening saved files…",
-      "disposition": "retain",
+      "replacement": "This command workspace uses the portable Clang 8.0.1 profile. Copying source from a Wasm SIMD128 lesson does not copy its compiler profile; run that lesson in its editor to use SIMD128.",
+      "disposition": "revise",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -134,8 +134,8 @@
       "field": "#/workspace/div[4]/section[0]@aria-label",
       "kind": "label/attribute",
       "original": "Command runner",
-      "replacement": "Command runner",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -143,8 +143,8 @@
       "field": "#/workspace/div[4]/section[0]/pre[0]@aria-label",
       "kind": "label/attribute",
       "original": "Command output",
-      "replacement": "Command output",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -152,8 +152,8 @@
       "field": "#/workspace/div[4]/section[0]/pre[0]/#text[0]",
       "kind": "interface",
       "original": "C Foundry · C17 / WebAssembly\nType help for commands.",
-      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -161,8 +161,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/label[0]@for",
       "kind": "label/attribute",
       "original": "ws-command",
-      "replacement": "ws-command",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -170,8 +170,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/label[0]/#text[0]",
       "kind": "interface",
       "original": "Command",
-      "replacement": "Command",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -179,8 +179,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/input[1]@aria-label",
       "kind": "label/attribute",
       "original": "Command",
-      "replacement": "Command",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -188,8 +188,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/input[1]@maxlength",
       "kind": "label/attribute",
       "original": "4096",
-      "replacement": "4096",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -197,8 +197,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/button[2]/#text[0]",
       "kind": "interface",
       "original": "Run",
-      "replacement": "Run",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -206,8 +206,8 @@
       "field": "#/workspace/div[4]/section[0]/form[1]/button[3]/#text[0]",
       "kind": "interface",
       "original": "Stop",
-      "replacement": "Stop",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -215,8 +215,8 @@
       "field": "#/workspace/div[4]/section[0]/p[2]@role",
       "kind": "label/attribute",
       "original": "status",
-      "replacement": "status",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -224,8 +224,8 @@
       "field": "#/workspace/div[4]/section[0]/p[2]/#text[0]",
       "kind": "interface",
       "original": "Ready.",
-      "replacement": "Ready.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -233,8 +233,8 @@
       "field": "#/workspace/div[4]/section[0]/button[3]/#text[0]",
       "kind": "interface",
       "original": "Leave TinyDB",
-      "replacement": "Leave TinyDB",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -242,8 +242,8 @@
       "field": "#/workspace/div[4]/section[0]/details[4]/summary[0]/#text[0]",
       "kind": "interface",
       "original": "Standard input for the next program",
-      "replacement": "Standard input for the next program",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -251,8 +251,8 @@
       "field": "#/workspace/div[4]/section[0]/details[4]/label[1]@for",
       "kind": "label/attribute",
       "original": "ws-stdin",
-      "replacement": "ws-stdin",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -260,8 +260,8 @@
       "field": "#/workspace/div[4]/section[0]/details[4]/label[1]/#text[0]",
       "kind": "interface",
       "original": "The next program receives this text before it runs. Use it for scanf, fgets, or a batch of database commands.",
-      "replacement": "The next C program receives this text as standard input. Use it for scanf or fgets. The interactive TinyDB prompt sends one statement at a time instead.",
-      "disposition": "revise",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -269,8 +269,8 @@
       "field": "#/workspace/div[4]/section[0]/details[4]/textarea[2]@maxlength",
       "kind": "label/attribute",
       "original": "65536",
-      "replacement": "65536",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -278,8 +278,8 @@
       "field": "#/workspace/div[4]/section[1]@aria-labelledby",
       "kind": "label/attribute",
       "original": "ws-files-title",
-      "replacement": "ws-files-title",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -287,8 +287,8 @@
       "field": "#/workspace/div[4]/section[1]/h2[0]/#text[0]",
       "kind": "interface",
       "original": "Files",
-      "replacement": "Files",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -296,8 +296,8 @@
       "field": "#/workspace/div[4]/section[1]/div[1]/button[0]/#text[0]",
       "kind": "interface",
       "original": "New file",
-      "replacement": "New file",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -305,8 +305,8 @@
       "field": "#/workspace/div[4]/section[1]/div[1]/button[1]/#text[0]",
       "kind": "interface",
       "original": "Import files",
-      "replacement": "Import files",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -314,8 +314,8 @@
       "field": "#/workspace/div[4]/section[1]/div[1]/button[3]/#text[0]",
       "kind": "interface",
       "original": "Add TinyDB source",
-      "replacement": "Add TinyDB source",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -323,8 +323,8 @@
       "field": "#/workspace/div[4]/section[1]/div[1]/button[4]/#text[0]",
       "kind": "interface",
       "original": "Reload saved files",
-      "replacement": "Reload saved files",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -332,8 +332,8 @@
       "field": "#/workspace/div[4]/section[1]/p[2]/#text[0]",
       "kind": "interface",
       "original": "No files yet.",
-      "replacement": "No files yet.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -341,8 +341,8 @@
       "field": "#/workspace/div[4]/section[1]/div[4]/textarea[1]@aria-label",
       "kind": "label/attribute",
       "original": "Workspace file contents",
-      "replacement": "Workspace file contents",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -350,8 +350,8 @@
       "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[0]/#text[0]",
       "kind": "interface",
       "original": "Save edits",
-      "replacement": "Save edits",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -359,8 +359,8 @@
       "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[1]/#text[0]",
       "kind": "interface",
       "original": "Download",
-      "replacement": "Download",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -368,8 +368,8 @@
       "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[2]/#text[0]",
       "kind": "interface",
       "original": "Delete",
-      "replacement": "Delete",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -377,8 +377,8 @@
       "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[3]/#text[0]",
       "kind": "interface",
       "original": "Close file",
-      "replacement": "Close file",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -386,8 +386,8 @@
       "field": "#/workspace/details[5]/summary[0]/#text[0]",
       "kind": "interface",
       "original": "How this workspace works",
-      "replacement": "How this workspace works",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -395,8 +395,8 @@
       "field": "#/workspace/details[5]/p[1]/#text[0]",
       "kind": "interface",
       "original": "To use the bundled database, enter",
-      "replacement": "To use the bundled database, enter",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -404,8 +404,8 @@
       "field": "#/workspace/details[5]/p[1]/code[1]/#text[0]",
       "kind": "interface",
       "original": "tinydb people.db",
-      "replacement": "tinydb people.db",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -413,8 +413,8 @@
       "field": "#/workspace/details[5]/p[1]/#text[2]",
       "kind": "interface",
       "original": "in Command and choose Run. The prompt supplies an example INSERT and SELECT.",
-      "replacement": "in Command and choose Run. The prompt supplies an example INSERT and SELECT.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -422,8 +422,8 @@
       "field": "#/workspace/details[5]/p[1]/strong[3]/#text[0]",
       "kind": "interface",
       "original": "Leave TinyDB",
-      "replacement": "Leave TinyDB",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -431,8 +431,8 @@
       "field": "#/workspace/details[5]/p[1]/#text[4]",
       "kind": "interface",
       "original": "returns to the C workspace commands.",
-      "replacement": "returns to the C workspace commands.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -440,8 +440,8 @@
       "field": "#/workspace/details[5]/p[2]/#text[0]",
       "kind": "interface",
       "original": "The compiler builds each C program into WebAssembly and runs it on your device. Files share one workspace with no subdirectory paths. It supports arguments, preloaded standard input, multiple C sources, and local headers. It does not provide a Unix shell, pipes, networking, or native Linux executables. Use Browser Linux for native tools and threads.",
-      "replacement": "The compiler builds each C program into WebAssembly and runs it on your device. Files share one workspace with no subdirectory paths. It supports arguments, preloaded standard input, multiple C sources, and local headers. It does not provide a Unix shell, pipes, networking, or native Linux executables. Use Browser Linux for native tools and threads.",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -449,8 +449,8 @@
       "field": "#/workspace/details[5]/p[3]/#text[0]",
       "kind": "interface",
       "original": "The TinyDB prompt runs the included C program for each statement against the same file. INSERT, SELECT, UPDATE, DELETE, and COUNT are supported for the people table; each successful mutation commits immediately. It is a teaching database with 128 rows, scans, and a bounded binary format. It has no transactions, indexes, concurrent writers, or crash-durability guarantee. Its source also runs as a stdin REPL in Browser Linux.",
-      "replacement": "The TinyDB prompt runs the included C program for each statement against the same file. INSERT, SELECT, UPDATE, DELETE, and COUNT are supported for the people table; each successful mutation updates the session file immediately; the storage message indicates browser persistence. It is a teaching database with 128 rows, scans, and a bounded binary format. It has no transactions, indexes, concurrent writers, or crash-durability guarantee. Its source also runs as a stdin REPL in Browser Linux.",
-      "disposition": "revise",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -458,8 +458,8 @@
       "field": "#/workspace/details[5]/p[4]/#text[0]",
       "kind": "interface",
       "original": "Files save in this browser using IndexedDB. Download important files; clearing site data removes them. Files are separate from lesson drafts and completion. Limits: 32 files, 2 MB per file, 8 MB total, 256 KB per C source, 100 KB output, and 5 seconds per run (up to 2 minutes to prepare the compiler). Stopping or trapping retains the files from before the command. A normal nonzero exit still saves file changes.",
-      "replacement": "Files save in this browser using IndexedDB when storage is available. Select a file and choose Save edits to save editor changes. Editing and file switching are disabled while a save finishes; Download remains available. Download exports the selected file, including current unsaved text edits if present; it does not save them to the workspace. Keep important downloads before clearing site data or reloading saved files. Workspace files are separate from lesson drafts and completion.",
-      "disposition": "revise",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
     },
     {
@@ -3119,7 +3119,358 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/workspace/details[5]/p[5]/#text[0]",
+      "field": "#/workspace/p[4]@role",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[4]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Opening saved files…",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]@aria-label",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "Command runner",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/pre[0]@aria-label",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "Command output",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/pre[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/label[0]@for",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "ws-command",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/label[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Command",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/input[1]@aria-label",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "Command",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/input[1]@maxlength",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "4096",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/button[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Run",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/form[1]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Stop",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/p[2]@role",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Ready.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Leave TinyDB",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/details[4]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Standard input for the next program",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/details[4]/label[1]@for",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "ws-stdin",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/details[4]/label[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "The next C program receives this text as standard input. Use it for scanf or fgets. The interactive TinyDB prompt sends one statement at a time instead.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[0]/details[4]/textarea[2]@maxlength",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "65536",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]@aria-labelledby",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "ws-files-title",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Files",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[1]/button[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "New file",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[1]/button[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Import files",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[1]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Add TinyDB source",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[1]/button[4]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Reload saved files",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "No files yet.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[4]/textarea[1]@aria-label",
+      "kind": "label/attribute",
+      "original": null,
+      "replacement": "Workspace file contents",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[4]/div[3]/button[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Save edits",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[4]/div[3]/button[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Download",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[4]/div[3]/button[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Delete",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[5]/section[1]/div[4]/div[3]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Close file",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "How this workspace works",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "To use the bundled database, enter",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[1]/code[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "tinydb people.db",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[1]/#text[2]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "in Command and choose Run. The prompt supplies an example INSERT and SELECT.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[1]/strong[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Leave TinyDB",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[1]/#text[4]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "returns to the C workspace commands.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "The compiler builds each C program into WebAssembly and runs it on your device. Files share one workspace with no subdirectory paths. It supports arguments, preloaded standard input, multiple C sources, and local headers. It does not provide a Unix shell, pipes, networking, or native Linux executables. Use Browser Linux for native tools and threads.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "The TinyDB prompt runs the included C program for each statement against the same file. INSERT, SELECT, UPDATE, DELETE, and COUNT are supported for the people table; each successful mutation updates the session file immediately; the storage message indicates browser persistence. It is a teaching database with 128 rows, scans, and a bounded binary format. It has no transactions, indexes, concurrent writers, or crash-durability guarantee. Its source also runs as a stdin REPL in Browser Linux.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[4]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Files save in this browser using IndexedDB when storage is available. Select a file and choose Save edits to save editor changes. Editing and file switching are disabled while a save finishes; Download remains available. Download exports the selected file, including current unsaved text edits if present; it does not save them to the workspace. Keep important downloads before clearing site data or reloading saved files. Workspace files are separate from lesson drafts and completion.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[6]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Limits: 32 flat files, 2 MiB per file, 8 MiB total, 256 KiB per C source. The command, standard input and output limits are 4,096, 65,536 and 100,000 text code units respectively (ASCII characters count one). A run has 5 seconds after it starts (up to 2 minutes for compiler preparation). Stopping, a runtime error or rejected file results retain the previous accepted files. A normal nonzero exit still accepts valid file changes; check the storage message to see whether they were saved in this browser.",

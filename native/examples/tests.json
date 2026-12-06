@@ -2177,6 +2177,27 @@
       "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
     }
   ],
+  "simd-dispatch-4": [
+    {
+      "name": "Wasm SIMD128: vector addition and safe tails",
+      "input": "",
+      "expected": "n=0:\nn=1: 1\nn=2: 1 0\nn=3: 1 0 10\nn=4: 1 0 10 8\nn=5: 1 0 10 8 6\nn=6: 1 0 10 8 6 16\nn=7: 1 0 10 8 6 16 0\nn=8: 1 0 10 8 6 16 0 5\nn=9: 1 0 10 8 6 16 0 5 9\noffset: 6 8 10 12"
+    }
+  ],
+  "simd-dispatch-5": [
+    {
+      "name": "Wasm SIMD128: signed and unsigned comparison masks",
+      "input": "",
+      "expected": "n=0 signed=0x000 unsigned=0x000\nn=1 signed=0x000 unsigned=0x001\nn=2 signed=0x002 unsigned=0x003\nn=3 signed=0x006 unsigned=0x003\nn=4 signed=0x00e unsigned=0x003\nn=5 signed=0x00e unsigned=0x013\nn=6 signed=0x02e unsigned=0x013\nn=7 signed=0x02e unsigned=0x053\nn=8 signed=0x0ae unsigned=0x053\nn=9 signed=0x1ae unsigned=0x153"
+    }
+  ],
+  "simd-dispatch-6": [
+    {
+      "name": "Wasm SIMD128: stable selection and widened reduction",
+      "input": "",
+      "expected": "n=0 ids: count=0 sum=0\nn=1 ids: 30 count=1 sum=2147483647\nn=2 ids: 30 10 count=2 sum=2147483646\nn=3 ids: 30 10 count=2 sum=2147483646\nn=4 ids: 30 10 20 count=3 sum=2147483646\nn=5 ids: 30 10 20 40 count=4 sum=4294967293\nn=6 ids: 30 10 20 40 count=4 sum=4294967293\nn=7 ids: 30 10 20 40 70 count=5 sum=4294967298\nn=8 ids: 30 10 20 40 70 80 count=6 sum=4294967297\nn=9 ids: 30 10 20 40 70 80 90 count=7 sum=4294967298"
+    }
+  ],
   "perf-method-1": [
     {
       "name": "Equivalent work before timing",

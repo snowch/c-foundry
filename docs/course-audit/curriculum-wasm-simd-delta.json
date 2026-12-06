@@ -1,0 +1,1497 @@
+{
+  "baseline": "88aa5dd9cb3f97acfaa0d156739effb4bffdbc3a",
+  "scope": "Author-reviewed #151 exact changed-field delta for editable Wasm SIMD128 profile and three dedicated topics; previous baseline text preserved, independent review pending.",
+  "items": [
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "intro",
+      "original": [
+        "Choose supported instructions without changing the selection contract."
+      ],
+      "replacement": [
+        "Choose supported instructions without changing the selection contract.",
+        "Then compile and execute the actual editable C arithmetic, comparisons and filtered reduction with Wasm SIMD128."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.3",
+      "original": [],
+      "replacement": [
+        "Run and inspect genuine Wasm SIMD128 arithmetic, signed/unsigned masks, safe tails and widened filtered reduction, with a separate scalar reference."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "original": [
+        "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
+        "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable.",
+        "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix.",
+        "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
+      ],
+      "replacement": [
+        "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
+        "This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 28 MB additional download on first use unless saved offline).",
+        "The other inline lessons and the command workspace retain their original portable compiler.",
+        "A browser engine must support the module feature before instantiation; the runner checks that separately and compiles your current C with the original portable profile if the engine lacks SIMD128.",
+        "The target label and module SHA-256 in Console identify the new compilation, not the branch actually entered.",
+        "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix.",
+        "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.profile",
+      "original": [],
+      "replacement": [
+        "wasm-simd128"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.walkthrough",
+      "original": [
+        "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction.",
+        "Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header.",
+        "REPORT_PATH reports target capability separately from actual packed-kernel entries.",
+        "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times.",
+        "An unsupported target reports zero packed entries for both.",
+        "Entry counts describe calls in this program, not measured instruction throughput."
+      ],
+      "replacement": [
+        "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction.",
+        "Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header.",
+        "For the inline experiment, insert #define REPORT_PATH 1 on the first line and run.",
+        "REPORT_PATH reports target capability separately from actual packed-kernel entries.",
+        "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times.",
+        "An unsupported target reports zero packed entries for both.",
+        "Add #define FORCE_PORTABLE 1 above the first line to force the scalar source branch; the positions must remain identical and both entry counts must become zero.",
+        "Entry counts describe calls in this program, not measured instruction throughput."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [],
+      "replacement": [
+        "Wasm SIMD128: vector addition and safe tails"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.0",
+      "original": [],
+      "replacement": [
+        "Wasm can add only positive values"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.1",
+      "original": [],
+      "replacement": [
+        "A full vector load could read past a short input"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "Every vector is necessarily 256 bits"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line14",
+      "original": [],
+      "replacement": [
+        "Unsigned sum modulo 2^32, with no signed overflow."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line39",
+      "original": [],
+      "replacement": [
+        "Three exact-size allocations; zero length makes no accesses."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.line59",
+      "original": [],
+      "replacement": [
+        "Four-byte-aligned data, deliberately not aligned to sixteen bytes."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line50",
+      "original": [],
+      "replacement": [
+        "n=%zu:"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line53",
+      "original": [],
+      "replacement": [
+        " %"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line67",
+      "original": [],
+      "replacement": [
+        "offset: %\" PRIu32 \" %\" PRIu32 \" %\" PRIu32 \" %\" PRIu32 \"\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.code.output.line71",
+      "original": [],
+      "replacement": [
+        "SIMD128 compiled=%d vector batches=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.expected",
+      "original": [],
+      "replacement": [
+        "n=0:\nn=1: 1\nn=2: 1 0\nn=3: 1 0 10\nn=4: 1 0 10 8\nn=5: 1 0 10 8 6\nn=6: 1 0 10 8 6 16\nn=7: 1 0 10 8 6 16 0\nn=8: 1 0 10 8 6 16 0 5\nn=9: 1 0 10 8 6 16 0 5 9\noffset: 6 8 10 12"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.explanation",
+      "original": [],
+      "replacement": [
+        "Before this lesson, try the portable batch and tail model.",
+        "Wasm SIMD128 has 128 bits per vector value: four 32-bit lanes, eight 16-bit lanes or sixteen 8-bit lanes, depending on the instruction.",
+        "In C, the Clang header wasm_simd128.h provides intrinsics (functions mapped by the compiler to particular operations).",
+        "The current edited code compiles locally to a Wasm module with -msimd128 -O0; the engine support check chooses the target, not the source result.",
+        "Unlike native SSE2/AVX or AArch64 NEON, Wasm is a virtual instruction set.",
+        "SVE and RISC-V RVV can use scalable vector lengths, so do not infer their lane count from this example.",
+        "The ordinary C fallback remains runnable when SIMD128 is unavailable.",
+        "The first run may fetch about 28 MB of additional compiler files; saving the offline course includes these files.",
+        "No server compiles your C."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.extension",
+      "original": [],
+      "replacement": [
+        "Try replacing the vector addition intrinsic with wasm_i32x4_sub.",
+        "On a supporting engine the reference comparison fails; recover the add.",
+        "Record the original module digest before editing, then compare with the digest for the changed C.",
+        "Download either exact successful module if you want to inspect it later.",
+        "A changed hash alone does not prove specialized instructions; the recorded WABT instruction evidence and the runtime path count are separate checks."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.intro",
+      "original": [],
+      "replacement": [
+        "Run genuine fixed-width Wasm SIMD: add four unsigned 32-bit values at a time, then finish any leftover elements."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.pitfall",
+      "original": [],
+      "replacement": [
+        "A Wasm vector integer add wraps modulo the lane width.",
+        "Ordinary C signed overflow remains undefined; do not replace the unsigned domain with signed arithmetic.",
+        "Unaligned does not mean out-of-bounds.",
+        "Do not use a 16-byte load for a three-element tail.",
+        "Browser timings include compiler and engine startup and are not physical CPU throughput."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the first, fourth and seventh results.",
+        "How many full vector groups fit across all lengths zero to nine, plus the offset test?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.profile",
+      "original": [],
+      "replacement": [
+        "wasm-simd128"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.question",
+      "original": [],
+      "replacement": [
+        "Why is there a separate scalar suffix after the full vector loop?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.tryit",
+      "original": [],
+      "replacement": [
+        "Run the starter.",
+        "Change the first 2 in b to 1 and predict the new n=9 line: 0 0 10 8 6 16 0 5 9.",
+        "Add #define REPORT_PATH 1 on the first line; on the SIMD128 profile expect vector batches=9, on the portable profile 0.",
+        "Add #define FORCE_PORTABLE 1 on a separate first line and verify the same edited values and zero vector batches.",
+        "Restore the starter when finished."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.walkthrough",
+      "original": [],
+      "replacement": [
+        "The scalar helper computes an unsigned 32-bit sum using a wider unsigned intermediate.",
+        "The vector kernel reads exactly four initialized elements from each input, adds corresponding lanes modulo 2^32, and stores all four results.",
+        "Only enter the loop while n−i is at least four; the remaining elements use scalar addition.",
+        "Each prefix has an exactly sized allocation including the zero case, which passes null pointers without dereferencing them.",
+        "The aligned arrays at the end have a one-element offset to demonstrate that vector load/store does not require 16-byte alignment, only valid bytes.",
+        "The original outputs include unsigned wrap at positions 0, 3 and 6."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.why",
+      "original": [],
+      "replacement": [
+        "Only the complete group has four valid elements; the scalar loop reads and writes the remaining elements individually."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Only the complete group has four valid elements; the scalar loop reads and writes the remaining elements individually."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Only the complete group has four valid elements; the scalar loop reads and writes the remaining elements individually."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "C reference: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "original": [],
+      "replacement": [
+        "Find inclusion, conditional compilation, and macro replacement rules."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "Course notes: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/course.js",
+      "field": "topics.5.title",
+      "original": [],
+      "replacement": [
+        "Wasm SIMD128: signed and unsigned comparison masks"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.0",
+      "original": [],
+      "replacement": [
+        "The first lane passed the chosen comparison"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.1",
+      "original": [],
+      "replacement": [
+        "The first lane has value 1"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.choices.2",
+      "original": [],
+      "replacement": [
+        "The vector contains at least one negative value"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line16",
+      "original": [],
+      "replacement": [
+        "The fixture has at most nine elements: its masks fit in unsigned."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.line51",
+      "original": [],
+      "replacement": [
+        "Independent scalar oracle, not a second call to compare()."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line59",
+      "original": [],
+      "replacement": [
+        "n=%zu signed=0x%03x unsigned=0x%03x\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.code.output.line63",
+      "original": [],
+      "replacement": [
+        "SIMD128 compiled=%d vector batches=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.expected",
+      "original": [],
+      "replacement": [
+        "n=0 signed=0x000 unsigned=0x000\nn=1 signed=0x000 unsigned=0x001\nn=2 signed=0x002 unsigned=0x003\nn=3 signed=0x006 unsigned=0x003\nn=4 signed=0x00e unsigned=0x003\nn=5 signed=0x00e unsigned=0x013\nn=6 signed=0x02e unsigned=0x013\nn=7 signed=0x02e unsigned=0x053\nn=8 signed=0x0ae unsigned=0x053\nn=9 signed=0x1ae unsigned=0x153"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.explanation",
+      "original": [],
+      "replacement": [
+        "This builds on the fixed four-lane Wasm arithmetic example and the mask model.",
+        "SIMD integer lanes are bit patterns; the comparison instruction determines signed or unsigned interpretation.",
+        "A signed comparison at threshold −1 accepts −1 and values above it.",
+        "Converting a negative signed 32-bit value to uint32_t gives its modulo-2^32 value, so the same 32-bit patterns can compare above 2147483648 in the unsigned domain.",
+        "The intrinsics wasm_i32x4_ge and wasm_u32x4_ge produce all-one or zero lanes, and wasm_i32x4_bitmask extracts one sign bit per lane.",
+        "That mask has four bits.",
+        "Bit 0 represents the first lane, bit 3 the fourth; shifting by i maps local lane bits to the original row positions."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.extension",
+      "original": [],
+      "replacement": [
+        "Change unsigned_limit from UINT32_C(2147483648) to UINT32_MAX.",
+        "Predict unsigned mask 0x102 for n=9, which selects exactly the two -1 patterns.",
+        "Run to test both comparisons."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.intro",
+      "original": [],
+      "replacement": [
+        "Interpret the same 32-bit patterns with signed and unsigned comparisons, and convert vector flags to an ordinary integer mask."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not interpret the mask as a new array of IDs.",
+        "It is a set of original positions.",
+        "Never shift by a count equal to or larger than the integer type width; the accumulated bitset works only under this small fixture bound.",
+        "Distinct signed and unsigned comparisons can produce different answers even for the same bits."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.prediction",
+      "original": [],
+      "replacement": [
+        "For n=4 predict both hexadecimal masks.",
+        "Which bit is set for INT32_MIN in the unsigned interpretation?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.profile",
+      "original": [],
+      "replacement": [
+        "wasm-simd128"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.question",
+      "original": [],
+      "replacement": [
+        "The lowest bit of a four-lane comparison mask means what?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.tryit",
+      "original": [],
+      "replacement": [
+        "Change signed_limit from -1 to 0; predict the n=9 signed mask 0x0ac while unsigned stays 0x153.",
+        "Run again.",
+        "Add #define REPORT_PATH 1 and verify vector batches=8 on the SIMD128 target, or 0 on a portable build.",
+        "Add #define FORCE_PORTABLE 1 to force the scalar path and compare the edited masks."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.walkthrough",
+      "original": [],
+      "replacement": [
+        "For n=4, the signed comparison accepts positions 1, 2 and 3 (0x00e).",
+        "The unsigned comparison accepts positions 0 and 1 (0x003).",
+        "Each full group shifts its local four-bit mask into the nine-position result; the scalar tail sets just the individual bits.",
+        "The independent oracle enumerates positions directly from the original values instead of calling the mask function again.",
+        "All lengths have exactly sized input, and the fixture has at most nine elements so shifts stay inside the unsigned type."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.why",
+      "original": [],
+      "replacement": [
+        "The bitmask instruction extracts position-specific truth bits from the all-one or zero comparison lanes."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The bitmask instruction extracts position-specific truth bits from the all-one or zero comparison lanes."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The bitmask instruction extracts position-specific truth bits from the all-one or zero comparison lanes."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "C reference: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "original": [],
+      "replacement": [
+        "Find inclusion, conditional compilation, and macro replacement rules."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "Course notes: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/course.js",
+      "field": "topics.6.title",
+      "original": [],
+      "replacement": [
+        "Wasm SIMD128: stable selection and widened reduction"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.choices.0",
+      "original": [],
+      "replacement": [
+        "To preserve the correct sum before a narrow sum can wrap"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.choices.1",
+      "original": [],
+      "replacement": [
+        "To increase the number of 32-bit positions to eight"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.choices.2",
+      "original": [],
+      "replacement": [
+        "To sort the IDs"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.line16",
+      "original": [],
+      "replacement": [
+        "At most nine input rows; a signed 64-bit sum cannot overflow."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.line29",
+      "original": [],
+      "replacement": [
+        "Clear rejected lanes, sign-extend before adding."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.line59",
+      "original": [],
+      "replacement": [
+        "Independent scalar reference checks count, original identity/order and sum."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.output.line72",
+      "original": [],
+      "replacement": [
+        "n=%zu ids:"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.output.line73",
+      "original": [],
+      "replacement": [
+        " %d"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.output.line74",
+      "original": [],
+      "replacement": [
+        " count=%zu sum=%\" PRId64 \"\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.code.output.line81",
+      "original": [],
+      "replacement": [
+        "SIMD128 compiled=%d vector batches=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.expected",
+      "original": [],
+      "replacement": [
+        "n=0 ids: count=0 sum=0\nn=1 ids: 30 count=1 sum=2147483647\nn=2 ids: 30 10 count=2 sum=2147483646\nn=3 ids: 30 10 count=2 sum=2147483646\nn=4 ids: 30 10 20 count=3 sum=2147483646\nn=5 ids: 30 10 20 40 count=4 sum=4294967293\nn=6 ids: 30 10 20 40 count=4 sum=4294967293\nn=7 ids: 30 10 20 40 70 count=5 sum=4294967298\nn=8 ids: 30 10 20 40 70 80 count=6 sum=4294967297\nn=9 ids: 30 10 20 40 70 80 90 count=7 sum=4294967298"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.explanation",
+      "original": [],
+      "replacement": [
+        "Continue from signed comparison masks, stable IDs and reduction and wider accumulators.",
+        "The example represents a bounded copied column, not a second database implementation.",
+        "The Advanced TinyDB query chapter subsequently builds on the learner-owned column snapshot.",
+        "For a four-element group, the comparison mask selects scores; walking the bits in ascending order appends the original positions.",
+        "A bitwise AND keeps passing score bits and turns rejected lanes into zero.",
+        "Before summing, sign-extend four 32-bit lanes into two pairs of signed 64-bit lanes, then add the pairs and extract the two partial sums.",
+        "Here at most nine signed 32-bit scores are included, so every intermediate and total fits int64_t.",
+        "A 32-bit lane sum could wrap and silently corrupt the result.",
+        "The tail checks remaining elements one by one."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.extension",
+      "original": [],
+      "replacement": [
+        "Transfer into the same learner-owned TinyDB column snapshot using the Advanced TinyDB query chapter after its prerequisites.",
+        "Keep row positions, count and checked aggregate as part of the contract.",
+        "Do not replace the existing learner project with this bounded fixture.",
+        "Compare a deliberately empty selection (limit INT32_MAX and all scores below it) and an all-selected case; check position order independently."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.intro",
+      "original": [],
+      "replacement": [
+        "Filter a copied score column using SIMD masks, keep the original row identity and sum selected values without 32-bit overflow."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.pitfall",
+      "original": [],
+      "replacement": [
+        "A partial group must not trigger a full load.",
+        "A 32-bit integer accumulator is insufficient for the bounded fixture, and an arbitrary large column would need an explicitly checked wider bound or overflow policy.",
+        "This is target-specific predicate-and-reduction practice, not evidence that a database query has already been vectorized.",
+        "Only the actual guarded Wasm branch executes those instructions."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.prediction",
+      "original": [],
+      "replacement": [
+        "Predict n=4 IDs and sum.",
+        "What happens to the total at n=5 when the second INT32_MAX is included?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.profile",
+      "original": [],
+      "replacement": [
+        "wasm-simd128"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.question",
+      "original": [],
+      "replacement": [
+        "Why widen each selected score before rather than after adding lanes?"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.tryit",
+      "original": [],
+      "replacement": [
+        "Change limit from -1 to 0.",
+        "Predict n=9: ids 30 20 40 70 90, count 5, sum 4294967300.",
+        "Run, then add #define REPORT_PATH 1 to see the path count (8 on a supported target, 0 on portable).",
+        "Add #define FORCE_PORTABLE 1 and verify the same IDs, count and sum.",
+        "A changed result or nonzero forced-path count is a failed check."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.walkthrough",
+      "original": [],
+      "replacement": [
+        "The first four scores are INT32_MAX, -1, INT32_MIN and 0.",
+        "At limit −1 positions 0, 1 and 3 pass, but position 2 does not.",
+        "Their sum is 2147483646.",
+        "The next group adds the second maximum score, 5 and −1, so the n=8 sum is beyond INT32_MAX.",
+        "The ID array is not ordered by value; output order follows original row position.",
+        "The scalar reference independently enumerates the selected positions and total and checks exact count, order, and sum before display.",
+        "The dynamic allocation has only n scores and n output positions.",
+        "The zero case allocates nothing."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.why",
+      "original": [],
+      "replacement": [
+        "Widening after a narrow overflow loses information; the widened partial sums and bounded final sum are representable."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Widening after a narrow overflow loses information; the widened partial sums and bounded final sum are representable."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Widening after a narrow overflow loses information; the widened partial sums and bounded final sum are representable."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "original": [],
+      "replacement": [
+        "C reference: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "C reference: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "original": [],
+      "replacement": [
+        "Check when exact-width types exist and which format macros match them."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "original": [],
+      "replacement": [
+        "Course notes: fixed-width integers"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "original": [],
+      "replacement": [
+        "Find inclusion, conditional compilation, and macro replacement rules."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "original": [],
+      "replacement": [
+        "Course notes: preprocessing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.0",
+      "original": [
+        "Scalar and selected path agree element by element."
+      ],
+      "replacement": [
+        "Scalar and selected path agree in every row position, count and exact widened sum."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.1",
+      "original": [
+        "Unsupported targets use the fallback, not an unsupported instruction."
+      ],
+      "replacement": [
+        "On the qualifying Wasm target the vector path runs for full groups; the portable outcome is explicitly distinguished."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.2",
+      "original": [
+        "No speed or hardware observation is inferred from a model or compile flag."
+      ],
+      "replacement": [
+        "No read or write crosses the exact-sized allocations.",
+        "No speed or hardware observation is inferred from a model, compiler flag or browser timing."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.example",
+      "original": [
+        "simd-dispatch-3"
+      ],
+      "replacement": [
+        "simd-dispatch-6"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.0",
+      "original": [
+        "Run the portable result in the browser."
+      ],
+      "replacement": [
+        "Run the guarded native-path examples and inspect the target/path distinction."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.1",
+      "original": [
+        "Build the native examples with the documented target guards and print the observed path."
+      ],
+      "replacement": [
+        "Use this same lesson editor, not the portable command workspace.",
+        "Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH.",
+        "Force the scalar source branch and check identical outputs.",
+        "Record the current module digest or download the compiled module before changing the draft."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.2",
+      "original": [
+        "Change limit to 81 and compare all prefix lengths."
+      ],
+      "replacement": [
+        "In the final example change limit to 0 and compare every prefix, then try an empty and all-selected column."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "PreviousOptional AVX2 runtime dispatch"
+      ],
+      "replacement": [
+        "PreviousWasm SIMD128: stable selection and widened reduction"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "original": [
+        "Optional AVX2 runtime dispatch"
+      ],
+      "replacement": [
+        "Wasm SIMD128: stable selection and widened reduction"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [
+        "Scalar and selected path agree element by element."
+      ],
+      "replacement": [
+        "Scalar and selected path agree in every row position, count and exact widened sum."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "original": [
+        "Unsupported targets use the fallback, not an unsupported instruction."
+      ],
+      "replacement": [
+        "On the qualifying Wasm target the vector path runs for full groups; the portable outcome is explicitly distinguished."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "original": [
+        "No speed or hardware observation is inferred from a model or compile flag."
+      ],
+      "replacement": [
+        "No read or write crosses the exact-sized allocations.",
+        "No speed or hardware observation is inferred from a model, compiler flag or browser timing."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.5",
+      "original": [
+        "Run the portable result in the browser."
+      ],
+      "replacement": [
+        "Run the guarded native-path examples and inspect the target/path distinction."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [
+        "Build the native examples with the documented target guards and print the observed path."
+      ],
+      "replacement": [
+        "Use this same lesson editor, not the portable command workspace.",
+        "Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH.",
+        "Force the scalar source branch and check identical outputs.",
+        "Record the current module digest or download the compiled module before changing the draft."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [
+        "Change limit to 81 and compare all prefix lengths."
+      ],
+      "replacement": [
+        "In the final example change limit to 0 and compare every prefix, then try an empty and all-selected column."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [
+        "Extend the example from Optional AVX2 runtime dispatch.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ],
+      "replacement": [
+        "Extend the example from Wasm SIMD128: stable selection and widened reduction.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    }
+  ]
+}
