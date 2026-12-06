@@ -1,0 +1,168 @@
+{
+  "base": "9d79350d54f8058c7c6f3753619d2b48037b6048",
+  "candidate": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "tree": "d92b552e7a34d1e367565dc46d3e019e835084b7",
+  "scope": "v3 readiness diagnostics only; no widened timing/retries or actual guest qualification",
+  "bundle": {
+    "path": "/workspace/scratch/sol226-160-v3-readiness-diagnostics.bundle",
+    "sha256": "82e316efb168864b9f58a2b9d2a83018e0abb17cf567cee5248e56ebc75cdd79",
+    "bytes": 46651
+  },
+  "sourceOnlyRelease": {
+    "id": "c9fb131d2c44f9f05725b238e4a4d50fca02be2af2b5b021769c5ec34ac68f44",
+    "receiptSha256": "46a2f72524b2bacce995ee63f191df34b952a1742ddefe38bec00f9786b54997",
+    "files": 251,
+    "bytes": 56527293,
+    "siteFingerprint": "9166c4bf9f6e1503a0983db1b25dfe8f11272c64184eec4a5f4c5cf1699f875e"
+  },
+  "files": [
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "old": {
+        "blob": "d707ae1da384503f26f27601531d190990ce75ba",
+        "bytes": 259128,
+        "sha256": "aca3323464fb1bafae1b464222f5d48834be693485b7bc59766bb4ed504c53a3"
+      },
+      "new": {
+        "blob": "8674010150632ac675e5097ca3293bf0c8595921",
+        "bytes": 259128,
+        "sha256": "8e147ad2eb4d0fe76b6a2984700b72fbd0307fb65163a73839ee222c07847610"
+      }
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "old": {
+        "blob": "d4dd98befa044ec5195bbba06aafbc05d719ecbb",
+        "bytes": 1855594,
+        "sha256": "9559d00441296fd2a329b3638a90e6121f389a0cdfa72967b8b2046eb52fe5e4"
+      },
+      "new": {
+        "blob": "aee756f648c76caa38229275f19bdb0cdcc26d81",
+        "bytes": 1855617,
+        "sha256": "e0f9df21cba4bc1a409f1bc847f292e824b0843a833f59feedd05763d3ef11a7"
+      }
+    },
+    {
+      "path": "dist/linux/native-exchange.mjs",
+      "old": {
+        "blob": "fee4075de448b53f1b03df7f50234e4b36ecdf3a",
+        "bytes": 4007,
+        "sha256": "edb509486be7b84e2c2f0acc0e721ae86ece0e17afdb390a5445333b52311631"
+      },
+      "new": {
+        "blob": "0f53e92d1228ab91e5a338aabf404d0139452ed9",
+        "bytes": 5585,
+        "sha256": "08e89a234d36d5b368bad8e639b7ea17f929672bc09a9ff58381f4d9728c9e45"
+      }
+    },
+    {
+      "path": "dist/linux/terminal.mjs",
+      "old": {
+        "blob": "e72f9f48bff462d2cdad226849412fba560e2c2d",
+        "bytes": 15160,
+        "sha256": "fe371d8b3175bde9672b71e46c7676dd5d83658aba47e9ef83ecedd095959cd5"
+      },
+      "new": {
+        "blob": "e67c52bb97ecbd1fb2cef8a78f8cf9defebc2be0",
+        "bytes": 15629,
+        "sha256": "90af5789ad3337c5c21bf5334d799cdf205adca23e2d9ff97b84483b8c841488"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-lesson-readiness-diagnostics.md",
+      "old": null,
+      "new": {
+        "blob": "06a15500df11b9356cfb2701f0522e7e452e4002",
+        "bytes": 3206,
+        "sha256": "0886d95019afee2546242ac5a5e9b1cd085196f630ac81945d2c8b4ee9740feb"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "eee71c4cba57aae768772b88c9203df63a39cff9",
+        "bytes": 3712064,
+        "sha256": "19ea43dd7a36a6daf38c24312958b697456ac07de89ee5fe4195d77f6e006629"
+      },
+      "new": {
+        "blob": "398f656e6ccd787dbac73e031453f7cb3e0b944e",
+        "bytes": 3726333,
+        "sha256": "c06cf74941509da7bf62af8f84f20d0595dca4a34a6f8860b04506fcf94b73f0"
+      }
+    },
+    {
+      "path": "tests/native-exchange.cjs",
+      "old": {
+        "blob": "d6f85944a314d346d4fc90f14d2339246d529e23",
+        "bytes": 3228,
+        "sha256": "a5d8f936c47d1cdc0a7c6a62f13fa8dcdaedd33f7b63fe65c4cf0b01825f3752"
+      },
+      "new": {
+        "blob": "6bee9a1657372eea1ff193890cb6193f9f1ecb01",
+        "bytes": 4506,
+        "sha256": "6457a4d9281c692ec38c260dd3b0af336bd175761255e70383208b348d460f4a"
+      }
+    },
+    {
+      "path": "tests/native-guest-diagnostics.cjs",
+      "old": null,
+      "new": {
+        "blob": "21a5751423ab0afc4ab4b19417b23d070fe2164f",
+        "bytes": 4791,
+        "sha256": "1f8f05f2dd91eedcc54da0deab097dd8a482bb5e91f06ecc064ab73c9103588e"
+      }
+    },
+    {
+      "path": "tests/native-lesson-guest.cjs",
+      "old": {
+        "blob": "d90e6bf8c153ff24e7708994b9fc94642688db8a",
+        "bytes": 6928,
+        "sha256": "b43bca3589d2e193b907e0ade1e63c6520add64520f8a27389d590f848b1b538"
+      },
+      "new": {
+        "blob": "24562a8c640f4e7afd5edaa7a4a414defd354c44",
+        "bytes": 7601,
+        "sha256": "7625ad3e4b52fa0f7c9a00fcf5e1ed082bd4215a00fc71f3821a7563a8fc9fec"
+      }
+    },
+    {
+      "path": "tests/native-rollout-guest.cjs",
+      "old": {
+        "blob": "cd7f6823ffc3767b43fbbf17c93388b0330e5f1f",
+        "bytes": 6303,
+        "sha256": "02883edf851edb87bd0a049f94d19517be2e46b407fc6817081c7cbe4ac84186"
+      },
+      "new": {
+        "blob": "791eb9ae7d2dae1137639d47edbbc88d04b5d734",
+        "bytes": 7029,
+        "sha256": "c2239120fb09db6e04050ed5c195765af01ba1b1988dad06ff74174b83128b54"
+      }
+    },
+    {
+      "path": "tools/local-linux/init",
+      "old": {
+        "blob": "2b95e11ee1673894d55884623d242cfd3a968640",
+        "bytes": 993,
+        "sha256": "bf910174b8018436ce3dabbbd37f6531907a71a4804f1b1380a911df31832e6f"
+      },
+      "new": {
+        "blob": "5ffafd608db2f1f0f2d46c2f263806099a75152e",
+        "bytes": 1141,
+        "sha256": "e6c5edfcff8c97ea7cf43c3d6f02b3db9039836d415e9f34912a717d4c8740f3"
+      }
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "old": {
+        "blob": "f3f467016241c152ca3aa19178238ea62a06942e",
+        "bytes": 10241,
+        "sha256": "e6452da3ece49added794ead10a2963cfcccedd56c614f9a966335d8cdb35db6"
+      },
+      "new": {
+        "blob": "c553d61a95d34385f651a4200916c1acbd3c686b",
+        "bytes": 10387,
+        "sha256": "0fd104370af2eac5f53e18860b54a410d34283c0d023e9573fb0a8d6e633d167"
+      }
+    }
+  ]
+}
