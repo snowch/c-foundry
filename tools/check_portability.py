@@ -301,3 +301,16 @@ if not msvc and sys.platform in ('linux','darwin'):
     print('PASS TinyDB actual same POSIX owner journal mode')
 else:
     print('POSIX journal owner unavailable on this target; portable journal contract tested')
+
+codec = compile_sources('tinydb-service-portable-codec',[tinydb/'.reference/service.c',tinydb/'service-tests.c'],includes=[tinydb])
+assert 'PASS TinyDB portable service frame' in run(codec)
+print('PASS TinyDB portable bounded wire codec')
+if not msvc and sys.platform in ('linux','darwin'):
+    service = compile_sources('tinydb-sixteen-module-service',versions_sources + [tinydb/'.reference/journal.c',tinydb/'.reference/coordinator.c',
+        tinydb/'service-test-adapter.c',tinydb/'service-tests.c'],includes=[tinydb/'.reference',tinydb],
+        defines=['DB_COORDINATOR_JOURNAL','DB_SERVICE_POSIX'],extra_flags=['-pthread'])
+    with tempfile.TemporaryDirectory(prefix='c foundry local service ') as work:
+        assert 'PASS TinyDB checkpoint 16' in run(service,cwd=work)
+    print('PASS TinyDB actual POSIX socketpair/IPv4 loopback service and journal restart')
+else:
+    print('POSIX local service unavailable on this target; portable bounded codec tested')
