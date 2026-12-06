@@ -1,0 +1,30 @@
+PASS actual host-native os-mapping/1 main.c starter/edited: bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1 => bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1
+PASS actual host-native os-mapping/2 main.c starter/edited: private=AXCD file=ABCD => private=AYCD file=ABCD
+PASS actual host-native threads/1 main.c starter/edited: job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
+joined=4 sum=20 => job=0 input=2 result=4
+job=1 input=3 result=6
+job=2 input=4 result=8
+job=3 input=5 result=10
+joined=4 sum=28
+PASS actual host-native threads/2 main.c starter/edited: input=21 result=42 => input=12 result=24
+PASS actual host-native threads/3 main.c starter/edited: separate=1 whole=2 expected=2 => separate=2 whole=4 expected=4
+PASS actual host-native coordination/1 main.c starter/edited: wait_entered=1 result=42 => wait_entered=1 result=24
+PASS actual header capacity 1, zero rejected at compile, wrong source file rejected
+PASS actual host-native coordination/2 queue.h starter/edited: ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1 => ids=1,2,3,4,5,6,7,8
+capacity=3 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
+PASS actual host-native coordination/3 main.c starter/edited: completed=2 => completed=3
+PASS eight actual native rollout pairs, header rebuild/negative controls and immutable originals
+PASS actual host output parsed by current lesson summary os-mapping/1
+PASS actual host output parsed by current lesson summary os-mapping/2
+PASS actual host output parsed by current lesson summary threads/1
+PASS actual host output parsed by current lesson summary threads/2
+PASS actual host output parsed by current lesson summary threads/3
+PASS actual host output parsed by current lesson summary coordination/1
+PASS actual host output parsed by current lesson summary coordination/2
+PASS actual host output parsed by current lesson summary coordination/3
