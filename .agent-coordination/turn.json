@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T17:09:02.000Z",
-  "expires_at": "2026-12-06T17:39:02.000Z",
+  "heartbeat_at": "2026-12-06T17:29:32.000Z",
+  "expires_at": "2026-12-06T17:59:32.000Z",
   "finished_at": null,
-  "outcome": "F4 production18 successes learner only active. F5 original Mac deterministic failure, all other peers pass, learner active; 15-path narrow correction independently scoped PASS. Actual dual guest shadow proof PASS; optional measured reuse trial reviewed, no required changes. Downstream write access external blocker, no denied retry.",
+  "outcome": "F4 main learner only active at ~111m, no failures. F5 original sole Mac compile failure and exchange skip, learner only active; exact scoped correction ready. Optional measured reuse trial running, downstream authorized write external blocker.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -345,7 +345,9 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7460350392",
     "https://github.com/snowch/c-foundry/actions/runs/47670154302",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7461143504",
-    "https://github.com/snowch/c-foundry/tree/2c90fed7e4beb023a93459814e6fb18b249b39f3/evidence/epoch-216-parallel/learner-shadow104"
+    "https://github.com/snowch/c-foundry/tree/2c90fed7e4beb023a93459814e6fb18b249b39f3/evidence/epoch-216-parallel/learner-shadow104",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7461361066",
+    "https://github.com/snowch/c-foundry/actions/runs/47677362464"
   ],
   "recovery_history": [
     {
@@ -385,5 +387,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T17:09:02.000Z"
+  "updated_at": "2026-12-06T17:29:32.000Z"
 }
