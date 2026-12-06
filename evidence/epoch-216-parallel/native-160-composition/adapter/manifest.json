@@ -1,0 +1,84 @@
+{
+  "scope": "pure adapter preparation; no primary runtime, guest, archive or UI acceptance",
+  "parent": "69a1e1b179f4063eceb7a8eb2ff483b45b928bcc",
+  "parentTree": "4d26b1a3b5e2a992af11d080a1f9ed63adf0812e",
+  "commit": "0a27a7b0f9d853dc193ecfe3cce13b1e47c08301",
+  "tree": "900e0d9fc36c8f705fe07c93179f2dc5c1268e7c",
+  "bundleRef": "refs/heads/prepared/ne3-ne7-central-adapter",
+  "verifiedSeparateBareImport": true,
+  "changes": [
+    {
+      "blob": "1e5d500d77a8bf8c7279ddc45db2a8f37cbf33d6",
+      "path": "dist/native-ne3-ne7-adapter.js",
+      "bytes": 20096,
+      "sha256": "f38abc126fd3e7ef53482cfe27f786417c754018914829e4878649d8a3cefefa"
+    },
+    {
+      "blob": "5c809447449bb954d47d95dca487d02307c2b566",
+      "path": "tests/native-ne3-ne7-adapter.cjs",
+      "bytes": 18219,
+      "sha256": "cdd926cfa757d193df699da6b064780a68ab3249dca63db4893060798dce981c"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/ne3-ne7-central-adapter.bundle",
+      "bytes": 12672,
+      "sha256": "13b0fe2b8a6b0f67e06c3197abc2c200880b56a7adaa881d08b1bba256638f20"
+    },
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/adapter-tests.log",
+      "bytes": 501,
+      "sha256": "d51e948708ed64e36bc4f4582844579aa29c8892154fb8a7baefaa596e835885"
+    },
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/bundle-verify.log",
+      "bytes": 420,
+      "sha256": "b5bd03c96baae793da7d0bad6c11de50b43bb91cb86fa0f9b6cc8b52f8669da3"
+    }
+  ],
+  "actualRetainedInputs": [
+    {
+      "path": "/dev/shm/ne3-ne7-exact-source-index.json",
+      "bytes": 1168866,
+      "sha256": "e1da75434dc72402549c82bc7d9ab719b6656be660182aeafc043c76f6a190c2"
+    },
+    {
+      "path": "/workspace/scratch/native-ne3/corrected-host-receipts.json.gz",
+      "bytes": 4768,
+      "sha256": "375a66a1463c53809c3078491efdb4f98ae72795c1d359e082cbd6ac7eb6933e"
+    },
+    {
+      "path": "/workspace/scratch/sol230-ne3-ne7-composed/ne4-exact-host-receipts.json.gz",
+      "bytes": 4186,
+      "sha256": "ab756afcac10a33ececd6342efb03f250e92a7ecf36373c424426e83cf42790d"
+    },
+    {
+      "path": "/workspace/scratch/native-ne5/corrected-host-receipts.json",
+      "bytes": 64501,
+      "sha256": "069f247d2c2ec115b321a023472d45be2154522424aef91d92a0d173560ed8c3"
+    },
+    {
+      "path": "/workspace/scratch/native-ne6-corrected-host-receipts.json",
+      "bytes": 141261,
+      "sha256": "bd4ffcbf5d4aa5c7e8212bacb86c2c23440631ce2b925c074a6667ef4b23aec8"
+    },
+    {
+      "path": "/workspace/scratch/sol229-160-ne7-correction-host-receipts.json",
+      "bytes": 119850,
+      "sha256": "14874de0d2e7873c5d28306f91c9096a1726a4139392619c47815e8df79b9e12"
+    }
+  ],
+  "observed": {
+    "routes": 43,
+    "anchors": 54,
+    "separateAnchors": 3,
+    "authenticHostRecords": 149,
+    "completeHostSummaries": 74,
+    "legacyIncompleteHostRaw": 69,
+    "genuineFailedHostRaw": 6,
+    "wrongValueSuccessfulHostObservations": 15,
+    "bothStageMalformedMissingTrueControls": 64,
+    "actualGuestSummaries": 0
+  }
+}

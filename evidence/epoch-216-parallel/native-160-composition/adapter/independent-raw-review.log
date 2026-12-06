@@ -1,0 +1,4 @@
+PASS independent actual routes/source paths/headers/reference/CP ownership, 54 anchors including 3 separate, NE3 absent path and duplicate/missing anchors refused
+PASS independent actual149 raw host records exact source bytes: pkg counts { '3': 33, '4': 36, '5': 20, '6': 30, '7': 30 } 74 complete,69 legacy raw,6 nonzero raw,15 wrong-value observations
+PASS independent 40 actual host both-stage exact false mutation refusals, raw streams retained, wrong selected source/hash/compiler/variant raw
+PASS deliberately invalid guest-shaped identity/plan/stale source/route/status controls only; no guest positive.

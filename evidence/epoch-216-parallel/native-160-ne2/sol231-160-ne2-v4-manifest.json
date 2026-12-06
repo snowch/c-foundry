@@ -1,0 +1,326 @@
+{
+  "base": "99ea2eb891809c7e511e9c585b11b703be09a5a2",
+  "candidate": "2c6402df2284e6f276c801b756883fc6dd94e819",
+  "tree": "11ded2643a0a28c751a9827f54fd5ff00d4bc099",
+  "scope": "NE2 nine native lessons v4 isolated local candidate; actual guest qualification HOLD; no merges/remote/release claim.",
+  "routes": [
+    "25.3 persistence/3",
+    "25.4 persistence/4",
+    "25.6 persistence/6",
+    "29.4 recovery/4",
+    "47.1 concurrent-storage/1",
+    "47.2 concurrent-storage/2",
+    "47.3 concurrent-storage/3",
+    "47.4 concurrent-storage/4",
+    "72.2 maintenance/2"
+  ],
+  "bundle": {
+    "path": "/workspace/scratch/sol231-160-ne2-v4.bundle",
+    "sha256": "26cb0224cfcd395c2d969d21f75b43d1a69ac685bcab8110b2f19709d71984b4",
+    "bytes": 82265
+  },
+  "sourceOnlyRelease": {
+    "id": "c7868b30e5daeff44a2186585ac43a2626bb9c4a3bf762b7bb921e073b77df10",
+    "date": "2026-12-06",
+    "receiptSha256": "deedb9b7d06c91c8c6456fac5e97aa081d7b6587bb645a3b257f6050349136e8",
+    "files": 251,
+    "bytes": 56560107,
+    "siteFingerprint": "b715fd5b62b1309ef81bc621c4c2e1b8f4aba08c318b236c327a3c3325dc3272"
+  },
+  "sharedRuntime": {
+    "rows": 4709,
+    "unchangedControlledFields": 2700,
+    "states": 188
+  },
+  "pausedWipSha256": "ece5ef043206adb26f1a10b7619e235274324f3468608395705c8f1ae68d2a5a",
+  "files": [
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "old": {
+        "blob": "70afea3ffa934897e789582bea9cddb414e8b8d4",
+        "bytes": 259128,
+        "sha256": "ba0d7c51b24e409babea4a5d65e7d462a307208bf74835047f05d811b67e8acb"
+      },
+      "new": {
+        "blob": "f4525923e7689367026cdcb1d447f9d256ea46b5",
+        "bytes": 259128,
+        "sha256": "7c05dce64f040fcd589132bc7e7196338af849d6de440f2c5d1d7f6bc120fec6"
+      }
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "old": {
+        "blob": "59b320e2724e0cbf604b17882c8106808e6d072a",
+        "bytes": 1857071,
+        "sha256": "a8ebc7ae6b41b153604bad639bab1160624e638f778843516d59b7c840d68949"
+      },
+      "new": {
+        "blob": "a18005c7ca2976324507644278a8c63cb578ef9f",
+        "bytes": 1859711,
+        "sha256": "8c52c94f9a07db89c33126777b2bdeed1ceac6dd78d95e471d23b03011132ce9"
+      }
+    },
+    {
+      "path": "dist/browser-linux.js",
+      "old": {
+        "blob": "7f773b1c9a8d5027bbf45b4a274f9ad488736ecf",
+        "bytes": 46003,
+        "sha256": "20725355daadea02c537e907086c9a4e8033e6dcfe8dd8b187ab65823c0ebfaa"
+      },
+      "new": {
+        "blob": "780b294d2e3aea13d342919317d7196ba6eeaee8",
+        "bytes": 60911,
+        "sha256": "829eb7ad7043ad317983aa7cd9c8f6ca9e7d5c6d619b335eaeb3827090730126"
+      }
+    },
+    {
+      "path": "dist/course-style.css",
+      "old": {
+        "blob": "14a76da7d7dd603ea35fb7d24a7c77c60990ed3a",
+        "bytes": 38584,
+        "sha256": "99539a8437b26b84b00529a0d57dfd476b6bd50d18e63a63f1dd17e98b01fc92"
+      },
+      "new": {
+        "blob": "08d77d1cab328ed87191db603473c8b6f3cbf77f",
+        "bytes": 39078,
+        "sha256": "329cf7dd8f374f4cefbe17b1fd96c6ea0a92f0721220caa8acec0a2565ed82ed"
+      }
+    },
+    {
+      "path": "dist/linux/native-exchange.mjs",
+      "old": {
+        "blob": "46c068efab99bac4dfb29042a878ea0d0ed9801c",
+        "bytes": 11301,
+        "sha256": "d062541049968327b1d1b97794738cac185f0f298422d186dd8f33e9584cbebf"
+      },
+      "new": {
+        "blob": "64757f0d3c9273b24213987f315e2c1e707fc89c",
+        "bytes": 11497,
+        "sha256": "11857b33a7743120d88a4be7ea4c19aa0b705774787244b6ccb0b3f676fc38cd"
+      }
+    },
+    {
+      "path": "dist/linux/terminal.mjs",
+      "old": {
+        "blob": "862904d637a605ab51b2670d72ea6f37869f9b56",
+        "bytes": 17125,
+        "sha256": "f57a6acea183b31f55521094cb34f69ec76b25644cf56e32516d115dd03f0b7e"
+      },
+      "new": {
+        "blob": "cad97f7ec7ba0be2465982e46e90bd0a287dfbed",
+        "bytes": 18687,
+        "sha256": "fc012380b60c997f4054ca2442294ec8f660e318a29216d0b624353b469d563f"
+      }
+    },
+    {
+      "path": "dist/readings.js",
+      "old": {
+        "blob": "bc08d651b3048d426e2941a2a20ba42dc8085f69",
+        "bytes": 40951,
+        "sha256": "0262a845d83f0695e8c88bc63587df501866b14e24c1392aa8a794b88da36a00"
+      },
+      "new": {
+        "blob": "964c41b2115b9f8c13188029b4a37ff7bfe48158",
+        "bytes": 45299,
+        "sha256": "7be32eb575dce5b8b4d019dd02a05d9fecc6716dc57c7c1eae57f410b0690803"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-lesson-ne2-v4.md",
+      "old": null,
+      "new": {
+        "blob": "033a11f45162e7d632adef5dd0aeabb64b5d11d7",
+        "bytes": 4993,
+        "sha256": "517b359b310f21450f5d0a4c017cf62d930e47c56d4686105bc41c1f45611bc3"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "5c62c8b527a263fc4b4a10d2084f3b7099edbe10",
+        "bytes": 3818482,
+        "sha256": "54f39696421e8eb394b7c01c7f6815143343ba227f67a0eb592a395d30f099e3"
+      },
+      "new": {
+        "blob": "a7cd2a239c74c1862d38156f17e420767a1d9deb",
+        "bytes": 3981329,
+        "sha256": "d110f892e621b0c979651a32d9208cdbb9c29f157ba3f5fdcd6d81beb207afef"
+      }
+    },
+    {
+      "path": "package.json",
+      "old": {
+        "blob": "1cf3ddbc9b8f7611723301acce9d51fd7644b38e",
+        "bytes": 6543,
+        "sha256": "980c5492aba662ce461de4ba1f5182ed9fa5a1cb1aafaa3adbd214cba3c59426"
+      },
+      "new": {
+        "blob": "2a60f8e53569809cb1f4b4892585913e93247dc4",
+        "bytes": 6791,
+        "sha256": "fb06a3c75bbf5d25a71ab8934330bc9bfbc4209de3dd048a00557c3ff41bee27"
+      }
+    },
+    {
+      "path": "tests/native-example-worker.py",
+      "old": {
+        "blob": "e6614a3b105cd2f27fc09c9f07210ba8625f8dbd",
+        "bytes": 10820,
+        "sha256": "10e6c684bb684c25a9be63e3ea61f9daa01e77d5e6558315fbed6dfd6be26460"
+      },
+      "new": {
+        "blob": "2a8246bbe07930c51e35cd0dd61d3e57a0bb9863",
+        "bytes": 10888,
+        "sha256": "d216a5dfe74dc458dac31b4fa2757bb8bb12ea3c27b01a400f61c57ac2672261"
+      }
+    },
+    {
+      "path": "tests/native-exchange.cjs",
+      "old": {
+        "blob": "1f6326dddd126cffb3067f38dafcac680a5774eb",
+        "bytes": 14986,
+        "sha256": "5e8cdd497505e1f80617af0dae9a1011717f9fd337d77dad07fe4decaf565630"
+      },
+      "new": {
+        "blob": "9b2c4a832bbe5e68487cbdbe57f860eb24176268",
+        "bytes": 15098,
+        "sha256": "1aeae4429240243525c0605b59ec68dd2726b83839995071c23cac69eafd1bc0"
+      }
+    },
+    {
+      "path": "tests/native-guest-diagnostics.cjs",
+      "old": {
+        "blob": "d248aa6ee706d0be2f95a864113925a1d53ea714",
+        "bytes": 5456,
+        "sha256": "c9fa36570ac85b7614fe3129af5a9980bdad2f3a737d4823c66ff157e31626a1"
+      },
+      "new": {
+        "blob": "4b889a4310c46913ec423e1ec0ded8433257d763",
+        "bytes": 5456,
+        "sha256": "c90cad02cc05cd9270bff7b4cc2de71cde52c4648f3aa1e0ce1f06f2e4a42c0a"
+      }
+    },
+    {
+      "path": "tests/native-ne2-browser.cjs",
+      "old": null,
+      "new": {
+        "blob": "3abf50293ea0415d299682df31266e14a89dafff",
+        "bytes": 4960,
+        "sha256": "451e6524a0fe3ca31b7273fbe3c3e0b3ae4c790787f614ea954edeee406361a2"
+      }
+    },
+    {
+      "path": "tests/native-ne2-cases.json",
+      "old": null,
+      "new": {
+        "blob": "b22e53fe0b34a493079b567a7c4cbe900a2dcb0d",
+        "bytes": 2467,
+        "sha256": "14547d7166e0fc576c8ba17025aa43e5217ef843e2e52e90f19738b28a92148d"
+      }
+    },
+    {
+      "path": "tests/native-ne2-guest.cjs",
+      "old": null,
+      "new": {
+        "blob": "3762993b207cfac4cd367c4669db441653d7729e",
+        "bytes": 9906,
+        "sha256": "bb73bbbefa7526a6bf69045f95ac75bbeb836c28a0ce6c98f60740cf5e281070"
+      }
+    },
+    {
+      "path": "tests/native-ne2-summary.cjs",
+      "old": null,
+      "new": {
+        "blob": "14f2c8a7fd896689d3d44d2269bebee6e47b2f1f",
+        "bytes": 1789,
+        "sha256": "51fea533d7bc822f601941a60df13e7d5c9eff25864fc14e3d40cba3f1f601e3"
+      }
+    },
+    {
+      "path": "tests/native-ne2-worker.py",
+      "old": null,
+      "new": {
+        "blob": "d0ad95f7a109c2e92cb9dd69f20de5a4ad97f2c3",
+        "bytes": 10442,
+        "sha256": "319aa72083b8c666c922adcadf1cfd8a262d0104e35a56922669aade85641c4b"
+      }
+    },
+    {
+      "path": "tests/native-rollout-browser.cjs",
+      "old": {
+        "blob": "1cab93fb180a6ee3e378323c7bfc884854093504",
+        "bytes": 6408,
+        "sha256": "9d225ebfd485e060b5ab49ba8b01ad4dd02d2f4ed0359eeb3e713f05aed5c8ae"
+      },
+      "new": {
+        "blob": "d68f78c9370519f51c81d50da735dbf6ae8936a7",
+        "bytes": 6462,
+        "sha256": "c5ffcce0b0a4f28691b715d3f3aa13c47fee507f275424dbc2ea7ba581651a41"
+      }
+    },
+    {
+      "path": "tests/native-rollout-summary.cjs",
+      "old": {
+        "blob": "0fb762d1373eebe132052caa3b601cbb946825dd",
+        "bytes": 2243,
+        "sha256": "c378fa7e24a945b9e14739aca241f92aca152e2ded1177d554be43ca400b6b40"
+      },
+      "new": {
+        "blob": "a879f4847eb1d5a366e5071319a44eb21b6e556b",
+        "bytes": 2380,
+        "sha256": "59950f664560faf7d5314c77bc1b5b6ecb903db6c9e86ba5cfab1876ffe5abfc"
+      }
+    },
+    {
+      "path": "tests/native-rollout-worker.py",
+      "old": {
+        "blob": "d2ca153f06d693bdd0f2c93bfb78281bda1f1c0a",
+        "bytes": 4156,
+        "sha256": "8fc0ac4db450054b119890f95d02cd46eac7f9a5ea6fc59ca19f781529a9f268"
+      },
+      "new": {
+        "blob": "b36f95f2a2ce46776e4159d3ab4cdac741aacdec",
+        "bytes": 4188,
+        "sha256": "a04da0cc8f00fd487d38d1d0918fa5d293689df5a5257eaf4a75725a989a23d7"
+      }
+    },
+    {
+      "path": "tools/local-linux/build.py",
+      "old": {
+        "blob": "4df2895e2982c58cefb995d40ada083699535541",
+        "bytes": 12678,
+        "sha256": "397c8cadd02876407eb33642461311f31d4d0c6122b51f13ee63b59f150e24c2"
+      },
+      "new": {
+        "blob": "2d0096005fcd10650db0e4b634ec901632efa8c8",
+        "bytes": 12780,
+        "sha256": "a70c72bf3d280cdb16d791744a7fa71df38ee81e4fff2bdf65be9dad21330cbc"
+      }
+    },
+    {
+      "path": "tools/local-linux/init",
+      "old": {
+        "blob": "5ffafd608db2f1f0f2d46c2f263806099a75152e",
+        "bytes": 1141,
+        "sha256": "e6c5edfcff8c97ea7cf43c3d6f02b3db9039836d415e9f34912a717d4c8740f3"
+      },
+      "new": {
+        "blob": "6171443ae2540c62d7d4ac7ce48dd63229032245",
+        "bytes": 1141,
+        "sha256": "386aa6775df39fbadd7f5fbaf838d655440bd24240bb620f1f8b7b5f634bb47d"
+      }
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "old": {
+        "blob": "31ebbed124b6415b399b340d2e5290c21c8bc325",
+        "bytes": 16095,
+        "sha256": "18bbe93307a5d3a79b8d032f7c8afdb9917a09cedac35e22bd300eb1ed0d8f56"
+      },
+      "new": {
+        "blob": "290fbeda968d3562f42d4183137c610c269081c1",
+        "bytes": 26003,
+        "sha256": "fd679bea11e4818d4db06c9f874dde8c13093f4d653c1ae2388b8e976070714b"
+      }
+    }
+  ]
+}

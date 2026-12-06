@@ -1,0 +1,53 @@
+PASS actual inline source/editor focus/width/draft/export/shared ownership files-bytes/1
+PASS actual inline source/editor focus/width/draft/export/shared ownership typed-transactions/2
+PASS actual inline source/editor focus/width/draft/export/shared ownership reliability/1
+PASS fresh saved offline source-only route and exact shared draft recovery (no guest launched)
+PASS actual source editor selection/width/traversal/export/shared ownership os-mapping/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership os-mapping/2 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/2 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/3 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/2 queue.h
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/3 main.c
+PASS all eight exact saved offline source drafts (header included); no guest launched
+PASS actual source-only NE2 persistence/3 edit selection/draft/download/no guest
+PASS actual source-only NE2 persistence/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 persistence/6 edit selection/draft/download/no guest
+PASS actual source-only NE2 recovery/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/1 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/2 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/3 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 maintenance/2 edit selection/draft/download/no guest
+PASS nine exact saved offline source drafts, both 47.2 paths, no guest execution
+PASS 320 light commands linux-setup 13.52:1, linux-command 13.52:1, linux-save 13.52:1, linux-restore 13.52:1
+PASS 390 light commands linux-setup 13.52:1, linux-command 13.52:1, linux-save 13.52:1, linux-restore 13.52:1
+PASS 952 light commands linux-setup 13.52:1, linux-command 13.52:1, linux-save 13.52:1, linux-restore 13.52:1
+PASS 1440 light commands linux-setup 13.52:1, linux-command 13.52:1, linux-save 13.52:1, linux-restore 13.52:1
+PASS 320 dark commands linux-setup 12.02:1, linux-command 12.02:1, linux-save 12.02:1, linux-restore 12.02:1
+PASS 390 dark commands linux-setup 12.02:1, linux-command 12.02:1, linux-save 12.02:1, linux-restore 12.02:1
+PASS 952 dark commands linux-setup 12.02:1, linux-command 12.02:1, linux-save 12.02:1, linux-restore 12.02:1
+PASS 1440 dark commands linux-setup 12.02:1, linux-command 12.02:1, linux-save 12.02:1, linux-restore 12.02:1
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/dev/shm/native-editor-ne2-v4/.build/site/linux/runtime/libv86.mjs'
+    at async open (node:internal/fs/promises:1345:25)
+    at async Object.readFile (node:internal/fs/promises:2003:14)
+    at async Route2._innerFulfill (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59380:26)
+    at async /workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59347:11
+    at async Route2._handleRoute (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59353:11)
+    at async Route2.fulfill (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59346:9)
+    at async Promise.all (index 1)
+    at async RouteHandler._handleInternal (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59784:27)
+    at async RouteHandler._handleImpl (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59753:18)
+    at async RouteHandler.handle (/workspace/scratch/reviewer-sol-ux-145/node_modules/playwright-core/lib/coreBundle.js:59747:16) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/dev/shm/native-editor-ne2-v4/.build/site/linux/runtime/libv86.mjs'
+}
+
+Node.js v24.22.3

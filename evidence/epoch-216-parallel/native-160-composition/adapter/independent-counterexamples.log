@@ -1,0 +1,15 @@
+ship-5 accepted record input: "unexpected changed manifest input"
+Actual receipt keys [
+  'id',
+  'variant',
+  'replay',
+  'sourceSha256',
+  'submittedSourceHashes',
+  'privateProjectSha256',
+  'build',
+  'run',
+  'status'
+] run count null run? true
+run 0 vs 99 summary summary Old generation: 0 · Old storage IDs: 30,10,50 · Fresh generation: 1 · Fresh storage IDs: 30,50,42 · Last score: 88
+wrong valid-shaped privateProjectSha256: summary Old generation: 0 · Old storage IDs: 30,10,50 · Fresh generation: 1 · Fresh storage IDs: 30,50,42 · Last score: 88
+contradictory route/case aliases: summary Old generation: 0 · Old storage IDs: 30,10,50 · Fresh generation: 1 · Fresh storage IDs: 30,50,42 · Last score: 88
