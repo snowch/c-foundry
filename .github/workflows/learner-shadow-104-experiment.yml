@@ -1,0 +1,125 @@
+name: '#104 actual learner shadow validation — NOT performance or release gate'
+on:
+  push:
+    branches: ['experiment/104-f4-learner-shadow-47647801496']
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  actual-guest:
+    name: actual learner validation (${{ matrix.lane }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [uncached, shadow]
+    steps:
+      - name: Exact prior tested F4 integration source (not experiment branch)
+        uses: actions/checkout@v4
+        with:
+          ref: eaf7b7f6a9e3d6c8a8a49fec5b541aabbb4af632
+          persist-credentials: false
+      - name: Read only isolated experiment harness
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .learner-experiment
+          persist-credentials: false
+      - name: Verify immutable historical artifact for expected source and role sanity only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/learner-104"
+          mkdir -p "$out"
+          repo='repos/snowch/c-foundry'
+          gh api "$repo/actions/runs/47647801496" > "$out/run.json"
+          gh api "$repo/actions/jobs/146076665460" > "$out/job.json"
+          gh api "$repo/actions/artifacts/15990734846" > "$out/artifact.json"
+          gh api "$repo/actions/artifacts/15990734846/zip" > "$out/original.zip"
+          python3 .learner-experiment/experiments/learner-shadow-104/prepare.py . "$out/original.zip" "$out" --metadata "$out"
+          test ! -e "$out/c-work.tar.gz"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Select exact locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore only immutable Linux inputs; never save caches from experiment
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact original tested site (same bytes for both lanes)
+        run: npm run build
+      - name: Fingerprint exact site
+        id: before
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Generate isolated validation-only helpers from unchanged baseline
+        run: |
+          python3 .learner-experiment/experiments/learner-shadow-104/build_helpers.py . "$RUNNER_TEMP/learner-104/helpers"
+          python3 .learner-experiment/experiments/learner-shadow-104/generate.py .
+          for script in tests/learner-104-*.cjs; do node --check "$script"; done
+      - name: Actual complete original learner and fresh offline restoration
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+        run: |
+          export LEARNER_104_HISTORICAL="$RUNNER_TEMP/learner-104/historical-profile.json"
+          export LEARNER_104_HELPERS="$RUNNER_TEMP/learner-104/helpers"
+          node tests/learner-104-run.cjs c tinydb-learner
+      - name: Verify identical tested site after contracts and no tracked change
+        env:
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          python3 .github/scripts/pages_ci.py verify-site
+          git diff --exit-code HEAD
+      - name: Verify actual current archive and complete original restoration evidence
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          python3 .learner-experiment/experiments/learner-shadow-104/analyze.py lane test-results "$RUNNER_TEMP/learner-104/exact-source.json" "$RUNNER_TEMP/learner-104/helpers"
+      - name: Save passed current actual proof only on success
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-pass-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/learner-104/passed.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save original full profiles and actual evidence (diagnostics not pass)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-evidence-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  validation-union:
+    if: ${{ always() }}
+    needs: [actual-guest]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require both complete actual lanes
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: test "$MATRIX_RESULT" = success
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: learner-104-pass-*-${{ github.run_attempt }}
+          path: "${{ runner.temp }}/learner-104-proof"
+      - name: Verify independent actual source/site/role equivalence and complete restored contracts
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: python3 experiments/learner-shadow-104/analyze.py union "$RUNNER_TEMP/learner-104-proof"

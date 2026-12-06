@@ -1,0 +1,17 @@
+{
+  "repository":"snowch/c-foundry",
+  "repository_id":1449892187,
+  "run":47647801496,
+  "attempt":1,
+  "job":146076665460,
+  "artifact":15990734846,
+  "artifact_name":"guest-checks-evidence",
+  "head":"8dbf26769fa5aa160c54040d9bf46d7852ba26ba",
+  "checkout":"eaf7b7f6a9e3d6c8a8a49fec5b541aabbb4af632",
+  "tree":"fc75d4d0e8b35d9819339dadef67ffdc4f518bc3",
+  "zip_bytes":2560965,
+  "zip_sha256":"7e821e87f3ff2ac690b1e768a7aecc89c41e17e7537cd024f177eb258d61bbd6",
+  "archive_bytes":2503426,
+  "archive_sha256":"314bbe9b61edb41dcf5bcb1167773d2c3ddae558b6fad28509bae257a6b2b1e4",
+  "canonical_source_files":1373
+}
