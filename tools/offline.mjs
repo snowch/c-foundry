@@ -36,12 +36,27 @@ const panel = `<dialog id="app-status-dialog" aria-labelledby="app-status-title"
 </dialog>`;
 export async function buildOffline(directory, identity = { commit: null, date: null }) {
   const files = (await filesUnder(directory)).filter(path => path !== 'sw.js' && path !== 'release.json' && !path.startsWith('releases/'));
+  // Bind the two source-download assets to the running document itself. Both
+  // receipts are derived from the very bytes that will enter release.files,
+  // not from the bundle manifest's claims. An older active service worker
+  // may still control a newly published page during a rolling update.
+  const bundlePaths = ['assets/c-foundry-browser.tar.gz', 'assets/c-foundry-browser-manifest.json'];
+  const bundleReceipts = files.includes(bundlePaths[0]) && files.includes(bundlePaths[1])
+    ? await Promise.all(bundlePaths.map(async path => {
+      const body = await readFile(`${directory}/${path}`);
+      return {path, body, bytes: body.length, sha256: hash(body)};
+    })) : null;
+  const bundleBodies = new Map(bundleReceipts?.map(({path, body}) => [path, body]));
   for (const path of files.filter(path => path.endsWith('.html') && path !== 'linux/index.html')) {
     const base = '../'.repeat(path.split('/').length - 1) || './';
     let html = (await readFile(`${directory}/${path}`, 'utf8'))
       .replace('<!-- app-status-control -->', markup)
       .replace('</body>', `${panel}</body>`)
       .replace('</head>', `<meta name="gpu-base" content="${base}"><meta name="gpu-release" content="__BUILD_ID__"><script type="module" src="${base}offline.mjs"></script></head>`);
+    if (path === 'index.html' && bundleReceipts) {
+      const [archive, manifest] = bundleReceipts;
+      html = html.replace('id="linux-bundle"', `id="linux-bundle" data-bundle-bytes="${archive.bytes}" data-bundle-sha256="${archive.sha256}" data-bundle-manifest-bytes="${manifest.bytes}" data-bundle-manifest-sha256="${manifest.sha256}"`);
+    }
     // Pin static asset links and executable assets even before a worker controls the page.
     // Course presentation must retain this prefix when it pins newly rendered links.
     html = html.replace(/((?:src|href)=")(?!(?:[a-z]+:|#|\/))([^"?#]+)([^"]*)"/g, (_,prefix,path,suffix) => `${prefix}./releases/__BUILD_ID__/${path.replace(/^\.\//,'')}${suffix}"`);
@@ -52,11 +67,11 @@ export async function buildOffline(directory, identity = { commit: null, date: n
   const ranges=(await readFile(new URL('../dist/media-range.mjs',import.meta.url),'utf8')).replace(/export /g,'');
   const workerSource = contract + '\n' + ranges + '\n' + worker;
   const fingerprint = createHash('sha256').update(workerSource);
-  for (const path of files) fingerprint.update(path).update('\0').update(await readFile(`${directory}/${path}`)).update('\0');
+  for (const path of files) fingerprint.update(path).update('\0').update(bundleBodies.get(path)??await readFile(`${directory}/${path}`)).update('\0');
   const id = fingerprint.digest('hex');
   const assets = [];
   for (const path of files) {
-    let body = await readFile(`${directory}/${path}`);
+    let body = bundleBodies.get(path)??await readFile(`${directory}/${path}`);
     if (path.endsWith('.html')) body = Buffer.from(body.toString().replaceAll('__BUILD_ID__', id));
     assets.push({ path, bytes: body.length, sha256: hash(body) });
     await writeFile(`${directory}/${path}`, body);

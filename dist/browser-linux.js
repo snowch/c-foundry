@@ -60,6 +60,56 @@
     else {if(id==='linux-restore'&&!confirm('Restore the uploaded work archive? Export current guest work first if you want to keep it.'))return;queue({type:'command',command:(id==='linux-command'?'cd /root/work/c-foundry && ':'')+$(id).textContent});}
   }
   addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='exit-expanded'){setExpanded(false);return;}if(d.type==='focus-exit'&&expanded){$('linux-exit-expanded').focus();return;}if(d.type==='ready'){ready=true;sendPending();}if(d.type==='pager'){if($('linux-help-open'))$('linux-help-open').disabled=d.active;}if(d.type==='status')$('linux-session-status').textContent=d.message;if(d.type==='submitted')$('linux-feedback').textContent='Sent '+d.path+' to Linux. Inspect the terminal output.';if(d.type==='error'){pending=null;$('linux-feedback').textContent=d.message;}});
+  // Some browsers bypass the service worker for a native download navigation.
+  // On controlled pages, retrieve the exact displayed release asset as a fetch
+  // instead. Keep the ordinary immutable link for uncontrolled pages, copied
+  // URLs and native link actions (for example, opening in another tab).
+  const bundleLink=$('linux-bundle'),bundleStatus=$('linux-bundle-status');
+  let bundleDownloading=false;
+  async function verifiedBundleBytes(response,expectedBytes,expectedSha256){
+    if(!response.ok)throw Error('Source bundle unavailable');
+    const bytes=await response.arrayBuffer();
+    if(!/^\d+$/.test(expectedBytes||'')||bytes.byteLength!==Number(expectedBytes))
+      throw Error('Source bundle size does not match the running release');
+    const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(sha256!==expectedSha256)throw Error('Source bundle hash does not match the running release');
+    return bytes;
+  }
+  bundleLink.addEventListener('click',async event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
+       !navigator.serviceWorker?.controller||!document.querySelector('meta[name="gpu-release"]'))return;
+    event.preventDefault();
+    if(bundleDownloading)return;
+    bundleDownloading=true;bundleLink.setAttribute('aria-disabled','true');
+    bundleStatus.textContent='Preparing course source download…';
+    try{
+      const href=new URL('assets/c-foundry-browser.tar.gz',localBase).href;
+      const manifestHref=new URL('assets/c-foundry-browser-manifest.json',localBase);
+      if(bundleLink.href!==href)throw Error('Source bundle link is not pinned to this release');
+      const options={cache:'no-store',signal:AbortSignal.timeout(60000)};
+      const [archiveResponse,manifestResponse]=await Promise.all([fetch(href,options),fetch(manifestHref,options)]);
+      // An internally consistent archive/manifest pair from another release
+      // is not enough. Check both against independent build receipts bound
+      // to this HTML, even if an older worker supplies unverified cache hits.
+      const {bundleBytes,bundleSha256,bundleManifestBytes,bundleManifestSha256}=bundleLink.dataset;
+      const [bytes,manifestBytes]=await Promise.all([
+        verifiedBundleBytes(archiveResponse,bundleBytes,bundleSha256),
+        verifiedBundleBytes(manifestResponse,bundleManifestBytes,bundleManifestSha256)
+      ]);
+      const identity=JSON.parse(new TextDecoder().decode(manifestBytes));
+      if(identity.format!==1||identity.root!=='c-foundry'||identity.bytes!==bytes.byteLength||identity.sha256!==bundleSha256)
+        throw Error('Source bundle could not be verified');
+      const url=URL.createObjectURL(new Blob([bytes],{type:'application/gzip'}));
+      const download=document.createElement('a');download.href=url;download.download=bundleLink.download;
+      try{download.click();}finally{setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      // The browser owns the final file save; do not claim it has completed.
+      bundleStatus.textContent='Download requested. Check your browser’s downloads.';
+    }catch(_){
+      bundleStatus.textContent='Could not download the course source bundle. Reconnect and use App status to check or repair the saved copy, then try this link again.';
+    }finally{
+      bundleDownloading=false;bundleLink.removeAttribute('aria-disabled');
+    }
+  });
   const sourceKey=path=>'c-foundry-linux-source:'+path;
   const validSourcePath=path=>/^native\/[A-Za-z0-9_./-]+\.[ch]$/.test(path)&&!path.split('/').includes('..');
   const status=message=>$('linux-source-status').textContent=message;
