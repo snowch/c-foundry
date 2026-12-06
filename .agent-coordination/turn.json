@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T14:43:07.000Z",
-  "expires_at": "2026-12-06T15:13:07.000Z",
+  "heartbeat_at": "2026-12-06T15:04:06.000Z",
+  "expires_at": "2026-12-06T15:34:06.000Z",
   "finished_at": null,
-  "outcome": "F4 exact learner160 current15 successful, independent fresh approvals; remaining actual learner/reference/OS/browser. Optional #104 fresh two-shard actual restore-only experiment active, no required gate substitution. F3 public verified; F5 latest helper ready.",
+  "outcome": "F4 exact current15 required successes, remaining learner/reference/OS/browser. Isolated actual #104 parallel restore experiment independently verified PASS, local GCC learner object validation PASS; no required gate changes. Evidence durable.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -329,7 +329,10 @@
     "https://github.com/snowch/c-foundry/pull/158#issuecomment-7458938927",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458918330",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459092390",
-    "https://github.com/snowch/c-foundry/actions/runs/47661490004"
+    "https://github.com/snowch/c-foundry/actions/runs/47661490004",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459323592",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459415041",
+    "https://github.com/snowch/c-foundry/tree/554caf468678651e88aa38bab39281a67b398ed1/evidence/epoch-216-parallel/restore104"
   ],
   "recovery_history": [
     {
@@ -369,5 +372,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T14:43:07.000Z"
+  "updated_at": "2026-12-06T15:04:06.000Z"
 }
