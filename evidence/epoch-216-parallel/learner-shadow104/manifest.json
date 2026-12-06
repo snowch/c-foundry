@@ -1,0 +1,75 @@
+{
+  "purpose": "Actual verified optional dual guest shadow-validation raw artifacts and proof, not required gate or performance result",
+  "artifacts": [
+    {
+      "name": "uncached-evidence.zip",
+      "size": 2603617,
+      "sha256": "51fb42021a17d6cf4ed4497228ecdfd255326f8ba86a77b75508321271bcc04d",
+      "parts": [
+        {
+          "name": "uncached-evidence.zip.part-001",
+          "offset": 0,
+          "size": 1572864,
+          "sha256": "1adea7dcefaa2af84aef3adceac852f5e0b3765051581b6138adb521a7a7ef66",
+          "git_blob": "53515b05580e7c5f82481a6d9a19f9e248caa132"
+        },
+        {
+          "name": "uncached-evidence.zip.part-002",
+          "offset": 1572864,
+          "size": 1030753,
+          "sha256": "1615d1803834b2b04e016609101b8cc1671b92c68d49465f6198169ea72906a4",
+          "git_blob": "bab6adf8a618fa2da451aba908223b67e783c247"
+        }
+      ]
+    },
+    {
+      "name": "shadow-evidence.zip",
+      "size": 2627367,
+      "sha256": "bb8f9ba2b5e15b9ba6455158d7c1374a1e09cc8d532d5ca1739d452bc3954414",
+      "parts": [
+        {
+          "name": "shadow-evidence.zip.part-001",
+          "offset": 0,
+          "size": 1572864,
+          "sha256": "d463ef8f3a12d1649dba43ebead86b939def6692bf342eee09d90079dad20fb7",
+          "git_blob": "c827da4681af8ef87c8a167c9b3a9d4c8a5adf1d"
+        },
+        {
+          "name": "shadow-evidence.zip.part-002",
+          "offset": 1572864,
+          "size": 1054503,
+          "sha256": "f966dec084e137a3dc7ac85fbc05898142a3a832df1b5e0035f1ba5e6c8dbc5b",
+          "git_blob": "e4f8e97e62d25ad332a16e95e9f239a3a8b2ac0e"
+        }
+      ]
+    },
+    {
+      "name": "uncached-proof.zip",
+      "size": 942,
+      "sha256": "d21bfb49962e276db6ce844decdbe2684896218fc80ca8a7a68bb5bc9fd0cbe2",
+      "parts": [
+        {
+          "name": "uncached-proof.zip.part-001",
+          "offset": 0,
+          "size": 942,
+          "sha256": "d21bfb49962e276db6ce844decdbe2684896218fc80ca8a7a68bb5bc9fd0cbe2",
+          "git_blob": "5cd924f22ed0e188526871ef3dfc838c9868e0b7"
+        }
+      ]
+    },
+    {
+      "name": "shadow-proof.zip",
+      "size": 973,
+      "sha256": "d2f95ce11510ae9c60874203b3bb3e1b231bb6169778242326b428ce5529634e",
+      "parts": [
+        {
+          "name": "shadow-proof.zip.part-001",
+          "offset": 0,
+          "size": 973,
+          "sha256": "d2f95ce11510ae9c60874203b3bb3e1b231bb6169778242326b428ce5529634e",
+          "git_blob": "0dd20b3e39f810f09f11119dba601713100fdb1a"
+        }
+      ]
+    }
+  ]
+}
