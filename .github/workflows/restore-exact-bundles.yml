@@ -1,0 +1,26 @@
+name: 'Epoch 216 exact provisional bundle restoration — creation only'
+on:
+  push:
+    branches: ['experiment/216-restore-exact-bundles']
+permissions:
+  # Ordinary repository-authorized Actions token. If this is denied, stop.
+  contents: write
+
+concurrency:
+  group: epoch216-restore-exact-bundles
+  cancel-in-progress: false
+
+jobs:
+  restore-provisional:
+    if: ${{ github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-restore-exact-bundles' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out isolated reviewed restoration workflow
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Verify exact ordered public evidence and create only the pinned absent provisional ref
+        run: python3 experiments/exact-bundle-restore/restore.py
