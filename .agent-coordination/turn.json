@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T12:50:03.000Z",
-  "expires_at": "2026-12-06T13:20:03.000Z",
+  "heartbeat_at": "2026-12-06T13:13:08.000Z",
+  "expires_at": "2026-12-06T13:43:08.000Z",
   "finished_at": null,
-  "outcome": "F3 production POSIX per-stage timeout, cumulative learner still active, targeted failed-only retry after terminal if no assertion. F4 #158 exact independent approved CI parallel; combined provisional #151–153 exact independently scoped PASS and durable backup, F5 helper prepared.",
+  "outcome": "F3 production attempt1 full learner13 restore pass, sole OS stage timeout; one targeted OS retry attempt2 active, retained18 successes. F4 #158 parallel 17 successful, reference/learner pending, predecessor publication hold. Combined downstream exact scoped pass/durable.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -318,7 +318,8 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7457367134",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7457446273",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7457541675",
-    "https://github.com/snowch/c-foundry/tree/5388bdc7d1c5d76fe4ceb1d033f78d51dd266002/evidence/epoch-216-parallel"
+    "https://github.com/snowch/c-foundry/tree/5388bdc7d1c5d76fe4ceb1d033f78d51dd266002/evidence/epoch-216-parallel",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7457891726"
   ],
   "recovery_history": [
     {
@@ -358,5 +359,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T12:50:03.000Z"
+  "updated_at": "2026-12-06T13:13:08.000Z"
 }
