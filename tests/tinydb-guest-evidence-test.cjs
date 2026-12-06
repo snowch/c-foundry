@@ -2,6 +2,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
 const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyCheckpoint16,verifyJournalOwner,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal','tinydb-service']);
+// Independent exact label list: no other historical watchdog may broaden.
+const extendedWaitLabels=new Set([
+ 'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang',
+ 'journal_owner_edited_clang','journal_owner_reference_clang',
+ 'checkpoint16_starter_clang','checkpoint16_edited_clang','checkpoint16_reference_clang'
+]);
+const expectedWait=(label,oldMs)=>extendedWaitLabels.has(label)?360000:oldMs;
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -158,9 +165,13 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    if(role!=='reference')wanted.push({phase:'edit-source',lines:[]},...['gcc','clang'].map(cc=>({phase:'edited',cc,lines})));
    let raw='',index=0,command;
    const fake={
-    async waitForFunction(fn,markers){
+    async waitForFunction(fn,markers,options){
      const want=wanted[index++];
      assert.ok(want,'Unexpected F3 command');
+     const number={'tinydb-transaction':12,'tinydb-coordinator':13,'tinydb-versions':14,'tinydb-journal':15,'tinydb-service':16}[project];
+     const label=want.phase==='edit-source'?'checkpoint'+number+'_edit_source':'checkpoint'+number+'_'+want.phase+'_'+want.cc;
+     assert.match(markers.begin,new RegExp('^__FOUNDRY_TINYDB_'+label+'_'));
+     assert.equal(options.timeout,expectedWait(label,want.phase==='edit-source'?30000:240000));
      if(want.phase==='edit-source'){
       const module=project.slice(7);
       assert.ok(command.includes('cp native/projects/tinydb/.reference/'+module+'.c native/projects/tinydb/'+module+'.c'));
@@ -175,7 +186,7 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    };
    await run(async cmd=>{command=cmd},fake,report,file,role);
    assert.equal(index,wanted.length);
-   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler,s.timeout]),wanted.map(w=>[w.phase,w.cc,w.phase==='edit-source'?30000:240000]));
+   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler,s.timeout]),wanted.map(w=>[w.phase,w.cc,expectedWait('checkpoint'+({'tinydb-transaction':12,'tinydb-coordinator':13,'tinydb-versions':14,'tinydb-journal':15,'tinydb-service':16}[project])+'_'+w.phase+'_'+w.cc,w.phase==='edit-source'?30000:240000)]));
   }
   const noDigest={
    async waitForFunction(fn,markers){
@@ -219,9 +230,12 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    }
    let command,raw='',index=0;
    const fake={
-    async waitForFunction(fn,markers){
+    async waitForFunction(fn,markers,options){
      const want=expected[index++];
      assert.ok(want);
+     const label='journal_owner_'+want.phase+'_'+want.cc;
+     assert.match(markers.begin,new RegExp('^__FOUNDRY_TINYDB_'+label+'_'));
+     assert.equal(options.timeout,expectedWait(label,240000));
      assert.match(command,new RegExp('make project PROJECT=tinydb-journal-owner '+(want.phase==='reference'?'REFERENCE=1 ':'')+'CC='+want.cc));
      if(want.phase==='edited')assert.doesNotMatch(command,/REFERENCE=1/);
      assert.doesNotMatch(command,/\bcp |verification edit|export_file/);
@@ -232,7 +246,7 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    };
    await verifyJournalOwner(async cmd=>{command=cmd},fake,report,path.join(tmp,role+'.json'),role);
    assert.equal(index,expected.length);
-   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler,s.timeout]),expected.map(w=>[w.phase,w.cc,240000]));
+   assert.deepEqual(report.stages.map(s=>[s.phase,s.compiler,s.timeout]),expected.map(w=>[w.phase,w.cc,expectedWait('journal_owner_'+w.phase+'_'+w.cc,240000)]));
   }
   console.log('PASS same-owner exact all/learner/reference extra caller ownership and original bounds');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
@@ -254,9 +268,10 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
   for(const [project] of [...restoredModules.slice(0,15),['tinydb-journal-owner'],...restoredModules.slice(15)])wanted.push({project,phase:'contract',lines:oracles[project]||[]});
   let command,raw='',index=0,opened=false;
   const fake={
-   async waitForFunction(fn,markers){
+   async waitForFunction(fn,markers,options){
     const want=wanted[index++];
     assert.ok(want);
+    assert.equal(options.timeout,want.phase==='edit'?30000:240000);
     if(want.phase==='edit'){
      assert.equal(opened,false);
      assert.ok(command.includes(want.digest));
@@ -309,8 +324,10 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   const serviceDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/service.c')).digest('hex');
   const commands=[];let raw='',index=0;
   const fake={
-   async waitForFunction(fn,markers){
-    const want=expected[index++];
+   async waitForFunction(fn,markers,options){
+    const ordinal=index,want=expected[index++];
+    const label=markers.begin.match(/^__FOUNDRY_TINYDB_(.+)_[a-f0-9]{32}:BEGIN$/)[1];
+    assert.equal(options.timeout,expectedWait(label,ordinal<4?180000:240000));
     const command=commands.at(-1);
     assert.ok(want,'Unexpected extra reference command');
     assert.match(command,new RegExp('make project PROJECT='+want.project+' REFERENCE=1 CC='+want.cc));
@@ -345,7 +362,17 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   const report=JSON.parse(await fs.readFile(file,'utf8'));
   assert.equal(commands.length,34);assert.equal(index,34);
   assert.deepEqual(report.stages.map(s=>[s.project,s.compiler,s.phase,s.exitCode]),expected.map(w=>[w.project,w.cc,'reference',0]));
-  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(30).fill(240000)],'Preserve each historical checkpoint reference wait cap');
+  const expectedLabels=[
+   ...earlyRefs.flatMap(([project])=>['gcc','clang'].map(cc=>'reference_'+project+'_'+cc)),
+   ...[7,8,9,10,11,12,13,14,15].flatMap(n=>['gcc','clang'].map(cc=>'checkpoint'+n+'_reference_'+cc)),
+   ...['gcc','clang'].map(cc=>'journal_owner_reference_'+cc),
+   ...['gcc','clang'].map(cc=>'checkpoint16_reference_'+cc)
+  ];
+  // Check all historical caps by explicit observed labels (checkpoint 7 uses
+  // the role-neutral label; no broadening from its combined legacy bound).
+  expectedLabels[12]='checkpoint7_gcc';expectedLabels[13]='checkpoint7_clang';
+  assert.deepEqual(report.stages.map(s=>s.label),expectedLabels);
+  assert.deepEqual(report.stages.map(s=>s.timeout),expectedLabels.map((label,i)=>expectedWait(label,i<4?180000:240000)),'Only exact high-risk reference labels gain a finite margin');
   for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyCheckpoint16]){
    await assert.rejects(checkpoint(async()=>{throw Error('must not send');},fake,{stages:[]},file,'typo'),/Unknown TinyDB role/);
   }
@@ -460,5 +487,44 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   assert.equal(artifact.lastCompleted,null);assert.equal(artifact.stages[0].exitCode,1);
   assert.equal(artifact.stages[0].transcriptTail,raw);assert.match(artifact.stages[0].failure,/did not pass/);
   console.log('PASS failed restored contract retains raw evidence and does not advance lastCompleted');
+ }finally{await fs.rm(tmp,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exitCode=1});
+
+
+// A widened wait is not a weaker completion test: reject missing/late frames,
+// wrong output and nonzero exit under both original and extended watchdogs.
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-bounded-frame-margin-'));
+ try{
+  for(const [label,fields,wantedMs] of [
+   ['checkpoint13_edited_clang',{project:'tinydb-coordinator',phase:'edited',compiler:'clang'},360000],
+   ['checkpoint13_edited_gcc',{project:'tinydb-coordinator',phase:'edited',compiler:'gcc'},240000],
+   ['checkpoint15_reference_clang',{project:'tinydb-journal',phase:'reference',compiler:'clang'},240000]
+  ])for(const variant of ['missing','nonzero','wrong-result','correct']){
+   const report={stages:[],lastCompleted:null},file=path.join(tmp,label+'-'+variant+'.json');
+   let sends=0,waits=0;
+   const fake={
+    async waitForFunction(fn,markers,options){
+     waits++;assert.equal(options.timeout,wantedMs);
+     if(variant==='missing')throw Error('finite frame timeout');
+     const line=variant==='wrong-result'?'WRONG':'EXPECTED';
+     const raw=[markers.begin,line,markers.end+(variant==='nonzero'?'1':'0'),''].join('\r\n');
+     return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+    },
+    async evaluate(){return 'current transcript';}
+   };
+   const actual=runTinydbStage(async()=>{sends++},fake,report,label,'true',240000,fields,file,lines=>assert.deepEqual(lines,['EXPECTED']));
+   if(variant==='correct'){await actual;assert.equal(report.lastCompleted.exitCode,0);}
+   else{await assert.rejects(actual);assert.equal(report.lastCompleted,null);}
+   assert.equal(sends,1);assert.equal(waits,1);
+   assert.equal(report.stages[0].timeout,wantedMs);
+   const persisted=JSON.parse(await fs.readFile(file,'utf8'));
+   assert.deepEqual(persisted,report);
+  }
+  for(const fields of [{project:'tinydb-coordinator',phase:'edited',compiler:'gcc'},{project:'tinydb-coordinator',phase:'reference',compiler:'clang'},{project:'tinydb-service',phase:'edited',compiler:'clang'}]){
+   await assert.rejects(runTinydbStage(async()=>{assert.fail('mismatched identity must not send')},{},{stages:[]},'checkpoint13_edited_clang','true',240000,fields,path.join(tmp,'bad.json')),/extended Clang frame identity/);
+  }
+  await assert.rejects(runTinydbStage(async()=>{assert.fail('mismatched old cap must not send')},{},{stages:[]},'checkpoint13_edited_clang','true',240001,{project:'tinydb-coordinator',phase:'edited',compiler:'clang'},path.join(tmp,'bad-cap.json')),/original bounded Clang frame timeout/);
+  console.log('PASS exact named frame margin preserves finite wait, no retries, strict source-role identity, exit, result and failure evidence');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
