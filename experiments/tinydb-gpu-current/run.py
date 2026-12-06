@@ -1,0 +1,901 @@
+#!/usr/bin/env python3
+"""Isolated exact-source current TinyDB GPGPU-Sim functional qualification.
+
+Only the explicitly guarded hosted experiment is allowed to build/run Docker.
+No target branch push, deployment, ordinary required CI, guest or hardware claim.
+"""
+import argparse
+import errno
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import platform
+import re
+import shlex
+import shutil
+import stat
+import subprocess
+import sys
+from contextlib import contextmanager
+
+REPO = "snowch/c-foundry"
+ORIGIN = "https://github.com/snowch/c-foundry.git"
+TRIGGER = "refs/heads/experiment/216-tinydb-gpu-current"
+BASE = "cda543055b36840c1630209bb026e9f912623132"
+BASE_TREE = "4f363c7f7638aa261f6a720cbe11b42e52d1a96e"
+TARGET = "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab"
+TARGET_TREE = "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957"
+EVIDENCE = {
+    "p2": {"sha": "6dc85b4b963e9919c1ca9c96af4f13b9e81fcf69", "tree": "8dd9669e788093dba798be8fd63d6041aa5f47ce"},
+    "downstream": {"sha": "4253727f9f132bbe1ac46c47032240b7ad334b97", "tree": "617b1ae0e20ea38d7e31608990525ef83d1659cc"},
+    "gpu": {"sha": "521cd070349d3ca65aa19798170e59404a248c9f", "tree": "5cac278f1de60f98abd8305645baf20d1aa670af"},
+}
+SOURCE_ONLY = {"commit": TARGET, "date": "2026-12-06",
+               "id": "926d772f3940421198970eff7bd83abaec172f7199feae2844e2b50bd4cc279b",
+               "files": 256, "bytes": 56667072,
+               "receipt_sha256": "ee504da1c3404cd53d29f2083c1b8d3a91a2e54810aabe6edf1f8fb54db9a057"}
+BASE_DIGEST = "sha256:1ae7da75d01d7b1317621c7a8f8b0f507a6e26182232f0ebfc38beb45ed3362d"
+SIM_REV = "c3eeb6d19016960ab66789efdd8a3200cc30222a"
+MAX_ARTIFACT = 128 * 1024**2
+MAX_FILE = 64 * 1024**2
+MAX_FILES = 800
+ARCHIVE = "optional-tinydb-gpu-source.tar.gz"
+MANIFEST = "optional-tinydb-gpu-source-manifest.json"
+HELPER = "optional-tinydb-gpu-unpack.py"
+CORE = "c-foundry-browser.tar.gz"
+LAUNCHER_PATHS = [
+    ".github/workflows/tinydb-gpu-current-simulator-experiment.yml",
+    "experiments/tinydb-gpu-current/README.md",
+    "experiments/tinydb-gpu-current/lock.json",
+    "experiments/tinydb-gpu-current/run.py",
+]
+
+
+def need(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def blob(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def safe_relative(name):
+    need(isinstance(name, str) and 0 < len(name) <= 400, "invalid relative path")
+    p = PurePosixPath(name)
+    need(not p.is_absolute() and p.as_posix() == name and
+         all(x not in (".", "..") and x and "\\" not in x and
+             not any(ord(c) < 32 or ord(c) == 127 for c in x) for x in p.parts), "unsafe relative path")
+    return p
+
+
+def git_env():
+    env = dict(os.environ)
+    # Do not inherit unrelated checkout config, alternate credentials, replacement
+    # objects, or a lazy fetch. The only hosted remote is the public pinned repo.
+    for key in list(env):
+        if key.startswith("GIT_"):
+            env.pop(key)
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_ASKPASS="/bin/false", SSH_ASKPASS="/bin/false",
+               GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null",
+               GIT_CONFIG_NOSYSTEM="1", GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
+    return env
+
+
+def git(repo, *args, data=None):
+    result = subprocess.run(["git", "-c", "credential.helper=", "-c", "http.extraHeader=",
+                             "-C", str(repo), *map(str, args)], input=data,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=git_env(), timeout=300)
+    need(result.returncode == 0, "Read-only/local Git " + str(args[0]) +
+         " failed; stop without alternate authentication: " + result.stderr.decode(errors="replace")[-500:])
+    return result.stdout
+
+
+def text(repo, *args):
+    return git(repo, *args).decode().strip()
+
+
+def identity(repo, detail):
+    commit = detail["sha"]
+    need(re.fullmatch(r"[0-9a-f]{40}", commit), "invalid pinned commit")
+    raw = git(repo, "cat-file", "commit", commit)
+    need(hashlib.sha1(b"commit " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == commit,
+         "commit object identity mismatch: " + commit)
+    need(text(repo, "rev-parse", commit + "^{tree}") == detail["tree"], "tree mismatch: " + commit)
+    if "parent" in detail:
+        parents = [line[7:].decode() for line in raw.split(b"\n\n", 1)[0].splitlines() if line.startswith(b"parent ")]
+        need(parents == [detail["parent"]], "sole parent mismatch: " + commit)
+
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as file:
+        json.dump(obj, file, indent=2)
+        file.write("\n")
+
+
+def validate_lock(lock):
+    need(lock["schema"] == 1 and lock["repository"] == REPO and lock["origin"] == ORIGIN
+         and lock["trigger_ref"] == TRIGGER and lock["launcher_paths"] == LAUNCHER_PATHS, "experiment scope mismatch")
+    need(lock["base"]["sha"] == BASE and lock["base"]["tree"] == BASE_TREE and lock["evidence"] == EVIDENCE,
+         "base/evidence pin mismatch")
+    need(lock["target"]["sha"] == TARGET and lock["target"]["tree"] == TARGET_TREE, "target pin mismatch")
+    need(lock["source_only"] == SOURCE_ONLY and lock["prepared"]["receipt_files"] == 154
+         and lock["prepared"]["receipt_sha256"] == "c16e521dee377f6ec2fcbbba08597f64f3179b9b0cb784e84a41089404ba2544",
+         "source/qualification receipt lock mismatch")
+    need(lock["simulator"]["base_digest"] == BASE_DIGEST and lock["simulator"]["revision"] == SIM_REV
+         and lock["simulator"]["cuda_release"] == "12.8.61" and lock["simulator"]["c_compiler_version"] == "13.3.0"
+         and len(lock["simulator"]["config_receipt"]) == 8 and lock["simulator"]["min_free_bytes"] == 30*1024**3,
+         "pinned simulator/environment scope mismatch")
+    need(len(lock["bundles"]) == 6 and len(lock["chain"]) == 24 and len(lock["manifests"]) == 7
+         and len(lock["critical_inputs"]) == 17 and sum(len(b["parts"]) for b in lock["bundles"]) == 35,
+         "missing or extra current bundle/chain/manifest/source")
+    need([b["evidence"] for b in lock["bundles"]] == ["p2","downstream","gpu","gpu","gpu","gpu"],
+         "wrong bundle evidence provenance")
+    need([m["evidence"] for m in lock["manifests"]] == ["p2","downstream","downstream","gpu","gpu","gpu","gpu"],
+         "wrong manifest evidence provenance")
+    previous = BASE
+    for row in lock["chain"]:
+        need(row["parent"] == previous, "ordered sole-parent chain mismatch")
+        previous = row["sha"]
+    need(previous == TARGET and lock["target"] == lock["chain"][-1], "target missing from chain")
+    previous = BASE
+    for bundle in lock["bundles"]:
+        need(bundle["prerequisite"] == previous and "/" not in bundle["name"], "bundle predecessor/name mismatch")
+        previous = bundle["head"]
+    need(previous == TARGET, "bundle sequence does not reach target")
+
+
+def fetch_exact(repo, commit):
+    need(re.fullmatch(r"[0-9a-f]{40}", commit), "invalid pinned public ref")
+    print("Read-only exact public fetch", commit, flush=True)
+    git(repo, "fetch", "--no-tags", "origin", commit)
+    need(text(repo, "rev-parse", "FETCH_HEAD") == commit, "fetch did not return exact pinned commit")
+
+
+def verify_blob(repo, commit, item):
+    path = str(safe_relative(item["path"]))
+    expected = item["blob"]
+    need(text(repo, "rev-parse", commit + ":" + path) == expected, "immutable path changed: " + path)
+    need(text(repo, "cat-file", "-t", expected) == "blob", "immutable path is not blob")
+    data = git(repo, "cat-file", "blob", expected)
+    verify_piece(data, item)
+    return data
+
+
+def verify_piece(data, item):
+    need(len(data) == item["size"] and sha(data) == item["sha256"] and blob(data) == item["blob"],
+         "locked piece/blob/hash size mismatch: " + item["path"])
+
+
+def reassemble(bundle, reader, destination):
+    size = 0
+    whole = hashlib.sha256()
+    with destination.open("xb") as file:
+        for item in bundle["parts"]:
+            need(item["offset"] == size and Path(item["path"]).name == item["name"], "piece order/name mismatch")
+            data = reader(item)
+            verify_piece(data, item)
+            file.write(data)
+            whole.update(data)
+            size += len(data)
+    need(size == bundle["size"] and whole.hexdigest() == bundle["sha256"], "whole bundle byte mismatch")
+
+
+def bundle_header(path, expected):
+    ancestors, refs = [], []
+    with path.open("rb") as file:
+        need(file.readline(512) == b"# v2 git bundle\n", "unexpected bundle format")
+        for _ in range(128):
+            line = file.readline(16384)
+            need(line and line.endswith(b"\n"), "incomplete bundle header")
+            if line == b"\n":
+                break
+            code, description = line.rstrip(b"\n").split(b" ",1)
+            if code.startswith(b"-"):
+                ancestors.append(code[1:].decode("ascii"))
+            else:
+                refs.append((code.decode("ascii"), description.decode("ascii")))
+        else:
+            raise RuntimeError("bundle header exceeded bound")
+    need(ancestors == [expected["prerequisite"]] and refs == [(expected["head"], expected["ref"])],
+         "bundle prerequisite/advertised head mismatch")
+
+
+def import_bundles(repo, lock, location, reader):
+    """Exact local bundle import only; reader supplies previously verified pieces."""
+    validate_lock(lock)
+    identity(repo, lock["base"])
+    # git bundle verify requires prerequisites connected to local history,
+    # not merely present as unattached objects. Only disposable local refs.
+    git(repo, "update-ref", "refs/qualification/base", BASE)
+    location.mkdir(exist_ok=False)
+    for index,b in enumerate(lock["bundles"]):
+        path = location / b["name"]
+        reassemble(b, lambda item: reader(b, item), path)
+        bundle_header(path, b)
+        git(repo, "bundle", "verify", path)
+        advertised = b["head"] + " " + b["ref"]
+        need(text(repo, "bundle", "list-heads", path) == advertised, "unexpected advertised bundle ref")
+        need(text(repo, "bundle", "unbundle", path) == advertised, "unexpected imported head")
+        for record in lock["chain"]:
+            if record["sha"] == b["head"]:
+                identity(repo, record)
+                break
+        git(repo,"update-ref",f"refs/qualification/stage-{index+1}",b["head"])
+    exact = text(repo, "rev-list", "--reverse", "--ancestry-path", BASE + ".." + TARGET).splitlines()
+    need(exact == [x["sha"] for x in lock["chain"]], "exact ordered current chain mismatch")
+    for row in lock["chain"]:
+        identity(repo, row)
+    identity(repo, lock["target"])
+    git(repo, "checkout", "--detach", TARGET)
+    need(text(repo, "rev-parse", "HEAD") == TARGET and text(repo, "rev-parse", "HEAD^{tree}") == TARGET_TREE,
+         "actual detached checkout identity mismatch")
+    need(not text(repo, "status", "--porcelain"), "actual detached current checkout dirty")
+    print("PASS 6 exact incremental bundles, 35 pieces, all 24 current successor commit/tree/parent objects", flush=True)
+
+
+def ls_tree(repo, commit):
+    result = {}
+    for item in git(repo, "ls-tree", "-r", "-z", commit).split(b"\0"):
+        if item:
+            meta, path = item.decode().split("\t",1)
+            result[path] = meta
+    return result
+
+
+def hosted_import(launcher, work, logs, lock):
+    need(os.environ.get("GITHUB_REPOSITORY") == REPO and os.environ.get("GITHUB_REF") == TRIGGER,
+         "not the isolated authorized branch")
+    need(text(launcher, "rev-parse", "HEAD") == os.environ.get("GITHUB_SHA"), "event checkout identity mismatch")
+    need(text(launcher, "remote", "get-url", "origin") in {ORIGIN, ORIGIN.removesuffix(".git")}, "unexpected launcher origin")
+    need(not text(launcher, "status", "--porcelain"), "launcher checkout not clean")
+    event = text(launcher, "rev-parse", "HEAD")
+    raw = git(launcher, "cat-file", "commit", event)
+    parents = [line[7:].decode() for line in raw.split(b"\n\n",1)[0].splitlines() if line.startswith(b"parent ")]
+    need(parents == [BASE], "launcher must be isolated single child of actual F5 main")
+    need(os.geteuid() != 0, "host qualification must run as ordinary non-root user")
+    repo = work / "import-repo"
+    repo.mkdir()
+    git(repo, "init")
+    git(repo, "remote", "add", "origin", ORIGIN)
+    fetch_exact(repo, BASE); identity(repo, lock["base"])
+    # Actual launcher adds exactly the four reviewed files; no unrelated source
+    # changes even on the temporary experiment branch.
+    a,b=ls_tree(repo,BASE),ls_tree(launcher,event)
+    need(not (set(a)-set(b)) and all(a[k]==b[k] for k in a) and
+         sorted(set(b)-set(a))==sorted(LAUNCHER_PATHS), "launcher branch has unexpected product/required paths")
+    for owner, expected in lock["evidence"].items():
+        fetch_exact(repo, expected["sha"])
+        identity(repo, expected)
+    for item in lock["manifests"]:
+        verify_blob(repo, lock["evidence"][item["evidence"]]["sha"], item)
+    import_bundles(repo, lock, work/"bundles",
+                   lambda bundle, item: verify_blob(repo,lock["evidence"][bundle["evidence"]]["sha"],item))
+    write_json(logs/"exact-import.json",{"launcher_commit":event,"launcher_tree":text(launcher,"rev-parse","HEAD^{tree}"),
+               "base":lock["base"],"evidence":lock["evidence"],"current":lock["target"],
+               "chain":lock["chain"],"bundles":[{"name":x["name"],"sha256":x["sha256"]} for x in lock["bundles"]]})
+    return repo
+
+
+def logged(logs, name, cmd, cwd, timeout=120):
+    """Bound host preparation log; never ask a later successful step to mask failure."""
+    print("+", *map(str,cmd), flush=True)
+    with (logs/(name+".log")).open("xb") as file:
+        result=subprocess.run(list(map(str,cmd)),cwd=cwd,stdout=file,stderr=subprocess.STDOUT,timeout=timeout,
+                              env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"})
+    need((logs/(name+".log")).stat().st_size<=MAX_FILE,"preparation log exceeds bound")
+    need(result.returncode==0,name+" failed; current simulator qualification is not accepted")
+
+
+def exact_source_only(repo,lock,site,logs):
+    javascript = """
+import {cp} from 'node:fs/promises';
+import {buildOffline} from './tools/offline.mjs';
+const [dest,commit,date]=process.argv.slice(1);
+await cp('dist',dest,{recursive:true});
+await buildOffline(dest,{commit,date});
+"""
+    logged(logs,"source-only-build",["node","--input-type=module","-e",javascript,site,TARGET,lock["source_only"]["date"]],repo)
+    raw=(site/"release.json").read_bytes()
+    release=json.loads(raw)
+    expected=lock["source_only"]
+    need(sha(raw)==expected["receipt_sha256"] and release["id"]==expected["id"]
+         and release["commit"]==TARGET and release["date"]==expected["date"]
+         and len(release["files"])==expected["files"] and release["bytes"]==expected["bytes"],
+         "exact reviewed current source-only release receipt mismatch")
+    seen=set();total=0
+    for f in release["files"]:
+        name=str(safe_relative(f["path"]))
+        need(name not in seen,"duplicate release asset")
+        seen.add(name);total+=f["bytes"]
+        for p in (site/name,site/"releases"/release["id"]/name):
+            need(p.is_file() and not p.is_symlink(),"missing exact root/immutable release asset")
+            data=p.read_bytes()
+            need(len(data)==f["bytes"] and sha(data)==f["sha256"],"release asset byte mismatch "+name)
+    need(total==expected["bytes"],"actual release bytes mismatch")
+    (logs/"source-only-release.json").write_bytes(raw)
+    print("PASS reviewed exact current source-only receipt and all root/immutable asset bytes, not a guest")
+    return site/"releases"/release["id"]/"assets"
+
+
+def tree_inventory(root, exclude_test_results=False):
+    """Fail-closed complete regular file SHA/mode inventory, no symlinks."""
+    files={};directories=set();count=0
+    def onerror(error):raise error
+    for folder,dirs,names in os.walk(root,topdown=True,onerror=onerror,followlinks=False):
+        for name in list(dirs):
+            p=Path(folder)/name;rel=p.relative_to(root).as_posix()
+            safe_relative(rel);need(stat.S_ISDIR(p.lstat().st_mode),"unexpected symlink/nonregular directory: "+rel)
+            if exclude_test_results and rel=="test-results":
+                dirs.remove(name)
+                continue
+            directories.add(rel)
+        for name in names:
+            p=Path(folder)/name;rel=p.relative_to(root).as_posix()
+            safe_relative(rel);st=p.lstat();need(stat.S_ISREG(st.st_mode),"nonregular source: "+rel)
+            need(st.st_size<=2*1024**2,"prepared source exceeds per-file bound")
+            data=p.read_bytes();need(len(data)==st.st_size,"prepared file read mismatch")
+            files[rel]={"bytes":len(data),"sha256":sha(data),"mode":stat.S_IMODE(st.st_mode)}
+            count+=len(data)
+            need(len(files)<=200 and count<=4*1024**2,"prepared source scope exceeded")
+    return {"files":files,"directories":sorted(directories)}
+
+
+def verify_prepared(prepared,lock):
+    raw=(prepared/"qualification-preparation.json").read_bytes()
+    need(sha(raw)==lock["prepared"]["receipt_sha256"],"exact qualification preparation receipt mismatch")
+    receipt=json.loads(raw)
+    expected={}
+    for field in receipt["files"]:
+        path=str(safe_relative(field["path"]))
+        need(path not in expected,"duplicate prepared receipt path")
+        expected[path]={k:field[k] for k in ("bytes","sha256","mode")}
+    need(len(expected)==154,"unexpected prepared source count")
+    expected["qualification-preparation.json"]={"bytes":len(raw),"sha256":sha(raw),"mode":0o644}
+    def parent_dirs(paths):
+        return sorted({x.as_posix() for p in paths for x in PurePosixPath(p).parents if x.parts})
+    actual=tree_inventory(prepared)
+    need(actual=={"files":expected,"directories":parent_dirs(expected)},"actual complete prepared inventory differs")
+    source_raw=(prepared/"source-provenance.json").read_bytes()
+    need(sha(source_raw)==receipt["source_provenance_sha256"],"source preparation provenance mismatch")
+    provenance=json.loads(source_raw)
+    need(len(provenance["historical_files"])==54 and len(provenance["required_cp16_inputs"])==50,
+         "historical/selected source scope mismatch")
+    for row in provenance["historical_files"]:
+        name=row["export_path"];data=(prepared/safe_relative(name)).read_bytes()
+        need(len(data)==row["bytes"] and sha(data)==row["sha256"] and blob(data)==row["git_blob"]
+             and stat.S_IMODE((prepared/name).stat().st_mode)==row["mode"],"exact historical source mismatch "+name)
+    project=prepared/"native/projects/tinydb"
+    for row in provenance["required_cp16_inputs"]:
+        name=row["path"];data=(project/safe_relative(name)).read_bytes()
+        need(len(data)==row["starter_bytes"] and sha(data)==row["starter_sha256"] and blob(data)==row["starter_git_blob"],
+             "exact canonical CP16 source mismatch "+name)
+    need(sha((prepared/"tools/gpu-sim/Dockerfile").read_bytes())==lock["simulator"]["dockerfile_sha256"],
+         "pinned simulator Dockerfile mismatch")
+    return actual
+
+
+def prepare_exact(repo,work,logs,lock,run_native=True):
+    need(text(repo,"rev-parse","HEAD")==TARGET and text(repo,"rev-parse","HEAD^{tree}")==TARGET_TREE
+         and not text(repo,"status","--porcelain"),"wrong/dirty actual target worktree")
+    for item in lock["critical_inputs"]:
+        expected=verify_blob(repo,TARGET,item)
+        need((repo/item["path"]).read_bytes()==expected,"actual checked-out locked input differs")
+    write_json(logs/"locked-inputs.json",lock["critical_inputs"])
+    logged(logs,"ordinary-source-archive-check",["python3","tools/build_browser_linux.py","--check"],repo)
+    logged(logs,"optional-source-export-check",["python3","optional/tinydb-gpu/build_export.py","--check"],repo)
+    if run_native:
+        logged(logs,"native-extracted-source-oracles",["python3","tests/optional-gpu-export.py"],repo,timeout=300)
+    assets=exact_source_only(repo,lock,work/"source-only-site",logs)
+    for name in (ARCHIVE,MANIFEST,HELPER,CORE):
+        need((assets/name).read_bytes()==(repo/"dist/assets"/name).read_bytes(),"actual release source asset differs from locked tree")
+    package=work/"optional-package"
+    logged(logs,"verify-unpack-export",["python3",assets/HELPER,assets/ARCHIVE,assets/MANIFEST,package],work)
+    prepared=work/"prepared-root"
+    logged(logs,"prepare-qualification",["python3",package/"prepare_qualification.py","--core-archive",assets/CORE,
+                                         "--destination",prepared],work)
+    inventory=verify_prepared(prepared,lock)
+    (logs/"qualification-preparation.json").write_bytes((prepared/"qualification-preparation.json").read_bytes())
+    write_json(logs/"prepared-before.json",inventory)
+    need(not text(repo,"status","--porcelain"),"source preparation modified actual target worktree")
+    # Prepared root is intentionally outside any enclosing Git checkout.
+    # Historical host provenance optionally probes Git HEAD; do not let that
+    # accidentally describe the launcher/import worktree.
+    probe=subprocess.run(["git","-C",str(prepared),"rev-parse","--is-inside-work-tree"],env=git_env(),
+                         stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    need(probe.returncode != 0,"prepared simulator root is inside an unrelated Git worktree")
+    print("PASS actual current export unpack and full prepared source root identity; no simulator yet",flush=True)
+    return prepared,inventory
+
+
+WORKLOADS = {
+    "filter": {"modules":"table column analytics gpu".split(),"module":"gpu","tests":"gpu-tests.c",
+               "kernel":"filter_batches","positive_launch":36,"negative_launch":2,
+               "macro":"DB_GPU_HAVE_CUDA",
+               "cpu_pass":"PASS TinyDB optional GPU milestone: CPU + explicit unavailable",
+               "cuda_pass":"PASS TinyDB optional GPU milestone: CPU + CUDA",
+               "starter_fail":r"^FAIL TinyDB optional GPU milestone:[0-9]+: compare\(&result.analytics, &want\)$",
+               "cuda_fail":r"^FAIL TinyDB optional GPU milestone:[0-9]+: compare\(&result.analytics, &want\)$",
+               "host_edit":("if (0) {","if (lo <= score && score <= hi) {"),
+               "cuda_edit":("if (false) {","if (!(score < lo || score > hi)) {"),
+               "cuda_bad":("if (!(score < lo || score > hi))","if (lo < score && score <= hi)")},
+    "group": {"modules":"table column analytics gpu-group".split(),"module":"gpu-group","tests":"gpu-group-tests.c",
+              "kernel":"group_batches","positive_launch":42,"negative_launch":3,
+              "macro":"DB_GPU_GROUP_HAVE_CUDA",
+              "cpu_pass":"PASS TinyDB grouped GPU: CPU + explicit unavailable",
+              "cuda_pass":"PASS TinyDB grouped GPU: CPU + CUDA",
+              "starter_fail":r"^GROUP FAIL:[0-9]+: got->count == want->count$",
+              "cuda_fail":r"^GROUP FAIL:[0-9]+: got->sum == want->sum && got->min == want->min && got->max == want->max$",
+              "host_edit":("return DB_GPU_GROUP_LOW;",
+                           "return score <= 49u ? DB_GPU_GROUP_LOW : (score <= 79u ? DB_GPU_GROUP_MIDDLE : DB_GPU_GROUP_HIGH);"),
+              "cuda_edit":("uint32_t key = 0u;","uint32_t key = score <= 49u ? 0u : (score <= 79u ? 1u : 2u);"),
+              "cuda_bad":("sum += score;","sum += (members && score == 79u) ? score - 1u : score;")},
+    "join": {"modules":"table column analytics query persistence pager index planner recovery app operators gpu-join".split(),
+             "module":"gpu-join","tests":"gpu-join-tests.c","kernel":"join_masks","positive_launch":8,"negative_launch":1,
+             "macro":"DB_GPU_HAVE_CUDA",
+             "cpu_pass":"PASS TinyDB GPU join exact pairs, independent oracle, real F2 oracle; dispatches=0",
+             "cuda_pass":"PASS TinyDB GPU join exact pairs, independent oracle, real F2 oracle; dispatches=8",
+             "starter_fail":r"^JOIN FAIL:[0-9]+: got->count == want->count && got->left_count == want->left_count && got->right_count == want->right_count$",
+             "cuda_fail":r"^JOIN FAIL:[0-9]+: got->count == want->count && got->left_count == want->left_count && got->right_count == want->right_count$",
+             "host_edit":("if (false) masks[i]","if (right->scores[j] == left->scores[i]) masks[i]"),
+             "cuda_edit":("if (false) mask","if (right[j] == left[i]) mask"),
+             "cuda_bad":("if (right[j] == left[i]) mask","if (right[j] == left[i] && right[j] != 0) mask")},
+}
+
+
+def edit_once(data,pair):
+    a,b=(x.encode("ascii") for x in pair)
+    need(data.count(a)==1,"pinned actual learner TODO/negative edit mismatch")
+    return data.replace(a,b)
+
+
+def expected_cases(prepared):
+    """Derive the complete expected **current** input receipts, not historic results."""
+    project=prepared/"native/projects/tinydb"
+    headers=sorted(p.name for p in project.iterdir() if p.suffix==".h" and p.is_file() and not p.is_symlink())
+    result={}
+    for kind,w in WORKLOADS.items():
+        mod=w["module"];cuda=mod+"-cuda.cu";host=mod+".c"
+        common={name:(project/name).read_bytes() for name in [w["tests"],*headers]}
+        reference={**common,**{".reference/"+m+".c":(project/".reference"/(m+".c")).read_bytes() for m in w["modules"]},
+                   ".reference/"+cuda:(project/".reference"/cuda).read_bytes()}
+        starter={**common,**{m+".c":(project/(m+".c") if m==mod else project/".reference"/(m+".c")).read_bytes()
+                              for m in w["modules"]},cuda:(project/cuda).read_bytes()}
+        edited={**starter,host:edit_once(starter[host],w["host_edit"]),cuda:edit_once(starter[cuda],w["cuda_edit"])}
+        wrong={**edited,cuda:edit_once(edited[cuda],w["cuda_bad"])}
+        prior="" if kind=="filter" else kind+"/"
+        for case,mode,data in [("reference","reference",reference),("starter","learner",starter),
+                               ("edited-positive","learner",edited),("edited-negative","learner",wrong)]:
+            result[prior+case]={"kind":kind,"case":case,"mode":mode,"files":data}
+        if kind=="filter":
+            result["phase0-regression"]={"kind":kind,"case":"reference","mode":"reference","files":reference}
+    need(len(result)==13,"current gate case inventory mismatch")
+    return result
+
+
+def receipt_text(files):
+    return "".join(sha(data)+"  "+name+"\n" for name,data in files.items())
+
+
+def expected_digests(cases):
+    return {name:{"mode":case["mode"],"kind":case["kind"],"case":case["case"],
+                  "inputs":[{"path":p,"sha256":sha(data),"bytes":len(data)} for p,data in case["files"].items()]}
+            for name,case in cases.items()}
+
+
+def read_text(path):
+    need(path.is_file() and not path.is_symlink() and path.stat().st_size<=MAX_FILE,
+         "missing/oversized named current evidence: "+str(path))
+    return path.read_text(encoding="utf-8",errors="strict")
+
+
+def commands(log):
+    return [shlex.split(line[2:]) for line in log.splitlines() if line.startswith("+ ")]
+
+
+def verify_compile(case, cpu, cuda=None):
+    w=WORKLOADS[case["kind"]]
+    prefix=".reference/" if case["mode"]=="reference" else ""
+    expected=["/tinydb/"+prefix+m+".c" for m in w["modules"]]+["/tinydb/"+w["tests"]]
+    cpu_commands=commands(cpu)
+    compile=[c for c in cpu_commands if "cc" in c]
+    need(len(compile)==1 and "-std=c17" in compile[0] and "-DDB_COLUMN_FORCE_PORTABLE" in compile[0]
+         and [x for x in compile[0] if x.startswith("/tinydb/") and x.endswith(".c")]==expected,
+         "actual CPU compiler source/mode/contract mismatch")
+    need(any("./gpu-tests" in c and "--expect-unavailable" in c for c in cpu_commands),
+         "actual CPU independent caller command missing")
+    if cuda is not None:
+        cc=[c for c in commands(cuda) if "cc" in c]
+        need(len(cc)==len(expected),"actual CUDA host C compilation count mismatch")
+        for cmd,path in zip(cc,expected):
+            need("-std=c17" in cmd and "-D"+w["macro"] in cmd and "-DDB_COLUMN_FORCE_PORTABLE" in cmd
+                 and "-c" in cmd and cmd[cmd.index("-c")+1]==path,"actual selected CUDA host C input mismatch")
+        nvcc=[c for c in commands(cuda) if "nvcc" in c]
+        cuda_path="/tinydb/"+prefix+w["module"]+"-cuda.cu"
+        need(len(nvcc)==1 and "-std=c++17" in nvcc[0] and "--cudart" in nvcc[0] and "shared" in nvcc[0]
+             and "arch=compute_70,code=compute_70" in nvcc[0] and cuda_path in nvcc[0],
+             "actual pinned CUDA PTX compile/source/mode mismatch")
+
+
+def launch_counts(log,kernel,expected):
+    lines=log.splitlines()
+    launches=[line for line in lines if line.startswith("GPGPU-Sim PTX: cudaLaunch")]
+    executions=[line for line in lines if line.startswith("GPGPU-Sim: Performing Functional Simulation, executing kernel ")]
+    completions=[line for line in lines if re.fullmatch(r"GPGPU-Sim: Done functional simulation \([0-9]+ instructions simulated\)[.]",line)]
+    need(len(launches)==len(executions)==len(completions)==expected,
+         f"actual functional launch/execution/completion count mismatch ({kernel})")
+    need(all(re.fullmatch(r"GPGPU-Sim PTX: cudaLaunch for 0x[^ ]+ \(mode=functional simulation\) on stream [0-9]+",line)
+             for line in launches),"nonfunctional/performance launch")
+    need(all(re.fullmatch(r"GPGPU-Sim: Performing Functional Simulation, executing kernel [A-Za-z0-9_]*"+
+                          re.escape(kernel)+r"[A-Za-z0-9_]*[.]{3}",line) for line in executions),
+         "actual wrong/unexpected named kernel")
+    return {"functional_launches":len(launches),"named_executions":len(executions),"completions":len(completions)}
+
+
+def verify_case(path,case,lock,prepared,image):
+    w=WORKLOADS[case["kind"]]
+    expected=receipt_text(case["files"])
+    need(read_text(path/"source-before.sha256")==read_text(path/"source.sha256")==expected,
+         "actual host/container compiler inputs differ from expected current bytes: "+str(path))
+    need(read_text(path/"source-after.txt")=="".join(name+": OK\n" for name in case["files"]),
+         "actual complete post-run source input attestation mismatch")
+    need(read_text(path/"source-attestation.txt")=="PASS: captured inputs match container inputs and post-run bytes\n",
+         "missing exact source-attestation success")
+    provenance=read_text(path/"provenance.txt")
+    mode_line="source mode: "+case["mode"]
+    if case["kind"]!="filter":mode_line="workload: "+case["kind"]+"; "+mode_line
+    need(mode_line in provenance.splitlines()
+         and "requested simulator mode: PTX functional (not physical performance)" in provenance.splitlines()
+         and "architecture: x86_64" in provenance.splitlines()
+         and "simulator revision: "+SIM_REV in provenance.splitlines()
+         and re.search(r"^Cuda compilation tools, release 12[.]8, V12[.]8[.]61$",provenance,re.M)
+         and re.search(r"^cc .* 13[.]3[.]0$",provenance,re.M),"actual compiler/simulator/platform provenance mismatch")
+    hp=read_text(path/"host-provenance.txt")
+    need("local image id from build receipt: "+image in hp.splitlines()
+         and "platform: linux/amd64 base="+BASE_DIGEST+" sim="+SIM_REV in hp.splitlines(),
+         "actual current immutable image receipt mismatch")
+    # Root is deliberately outside Git. Hosted current validation may not
+    # silently attribute this prepared source to an enclosing stale checkout.
+    need(not re.search(r"^[0-9a-f]{40}$",hp,re.M),"unexpected enclosing Git checkout provenance")
+    names={"in-container.sh":"in-container.sh","check-launch.sh":"check-launch.sh"}
+    if case["kind"]!="filter":
+        names.update({"in-container.sh":"part12-in-container.sh","part12-case.sh":"part12-case.sh",
+                      "part12-launch.sh":"part12-launch.sh"})
+    for label,source in names.items():
+        expected_hash=sha((prepared/"tools/gpu-sim"/source).read_bytes())
+        need(expected_hash+"  "+label in hp.splitlines(),"actual runtime script identity mismatch")
+    read_text(path/"setup.log")
+    read_text(path/"container.log")
+    cpu=read_text(path/"cpu.log")
+    if case["case"]=="starter":
+        verify_compile(case,cpu)
+        need(re.search(w["starter_fail"],cpu,re.M) and w["cpu_pass"] not in cpu.splitlines(),
+             "starter did not independently reach intended CPU semantic failure")
+        need(not (path/"simulator.log").exists() and not (path/"cuda-build.log").exists(),
+             "starter improperly reached CUDA")
+        return {"mode":case["mode"],"cpu_semantic_starter_rejected":True,"gpu_launches":0,
+                "source_receipt_sha256":sha(expected.encode())}
+    need(w["cpu_pass"] in cpu.splitlines(),"actual independent CPU explicit-unavailable pass missing")
+    cuda=read_text(path/"cuda-build.log")
+    verify_compile(case,cpu,cuda)
+    ldd=read_text(path/"ldd.txt")
+    need(re.search(r"^\s*libcudart[.]so[.]12 => /opt/gpgpu-sim/lib/\S+/libcudart[.]so[.]12 \(",ldd,re.M)
+         is not None,"actual linked simulator CUDA runtime mismatch")
+    need(read_text(path/"config.sha256").splitlines()==lock["simulator"]["config_receipt"],
+         "actual pinned simulator configuration receipt differs")
+    sim=read_text(path/"simulator.log")
+    need(any("PTX_SIM_MODE_FUNC=1" in cmd and "--require-cuda" in cmd and "./gpu-tests" in cmd
+             for cmd in commands(sim)),"actual strict external functional command missing")
+    if case["case"]=="edited-negative":
+        counts=launch_counts(sim,w["kernel"],w["negative_launch"])
+        need(re.search(w["cuda_fail"],sim,re.M) is not None and w["cuda_pass"] not in sim.splitlines(),
+             "wrong CUDA-only variant did not reach exact independent semantic rejection")
+        disposition="actual_cuda_only_semantic_rejected"
+    else:
+        counts=launch_counts(sim,w["kernel"],w["positive_launch"])
+        need(w["cuda_pass"] in sim.splitlines(),"actual independent strict CUDA result PASS missing")
+        disposition="actual_cpu_and_cuda_result_pass"
+    return {"mode":case["mode"],"disposition":disposition,**counts,
+            "source_receipt_sha256":sha(expected.encode())}
+
+
+def verify_build_and_cases(raw,expected,prepared,lock):
+    build=raw/"build"
+    image=read_text(build/"image.id").strip()
+    need(re.fullmatch(r"sha256:[0-9a-f]{64}",image) and read_text(build/"build-intermediate.id").strip()==image,
+         "actual current image build identity mismatch")
+    need(read_text(build/"image.txt").strip()==image+" linux/amd64 base="+BASE_DIGEST+" sim="+SIM_REV,
+         "actual pinned current image label receipt mismatch")
+    need(any(line.startswith(lock["simulator"]["dockerfile_sha256"]+"  ") for line in
+             read_text(build/"build-inputs.txt").splitlines()),"actual pinned Dockerfile hash missing from build")
+    need(len(read_text(build/"build.log"))>0,"missing actual Docker build log")
+    expected_dirs={"build","starter","reference","edited-positive","edited-negative","phase0-regression","group","join"}
+    need({p.name for p in raw.iterdir() if p.is_dir()}==expected_dirs,"unexpected/missing current case directories")
+    for kind in ("group","join"):
+        need({p.name for p in (raw/kind).iterdir() if p.is_dir()}==
+             {"starter","reference","edited-positive","edited-negative"},"missing/extra current per-kind cases")
+    reports={}
+    for name,case in expected.items():
+        reports[name]=verify_case(raw/name,case,lock,prepared,image)
+    for kind,w in WORKLOADS.items():
+        prefix=raw if kind=="filter" else raw/kind
+        case_prefix="" if kind=="filter" else kind+"/"
+        positive=expected[case_prefix+"edited-positive"]["files"]
+        negative=expected[case_prefix+"edited-negative"]["files"]
+        host=w["module"]+".c";cuda=w["module"]+"-cuda.cu"
+        need((prefix/"edited-host.txt").read_bytes()==positive[host] and
+             (prefix/"edited-positive.cu").read_bytes()==positive[cuda] and
+             (prefix/"edited-negative.cu").read_bytes()==negative[cuda],
+             "actual edited learner C/CUDA receipt byte mismatch")
+        need([p for p in positive if positive[p]!=negative[p]]==[cuda],"negative changes more than CUDA source")
+    return {"image_id":image,"cases":reports,"scope":"current external CPU-hosted CUDA functional simulation only"}
+
+
+def inspect_mount(path,expected_readonly):
+    raw=subprocess.check_output(["findmnt","--json","--output","TARGET,OPTIONS","--target",str(path)],text=True,timeout=30)
+    entries=json.loads(raw)["filesystems"]
+    need(len(entries)==1 and Path(entries[0]["target"])==path,"not an exact mountpoint: "+str(path))
+    options=set(entries[0]["options"].split(","))
+    need(("ro" if expected_readonly else "rw") in options and
+         ("rw" if expected_readonly else "ro") not in options,"wrong actual mount permission: "+str(path))
+    need(bool(os.statvfs(path).f_flag & os.ST_RDONLY)==expected_readonly,"effective statvfs read-only mismatch")
+    return entries[0]
+
+
+def host_preflight(work,lock,logs,env):
+    need(platform.system()=="Linux" and platform.machine()=="x86_64" and os.geteuid()!=0,
+         "requires dedicated x86-64 Linux non-root host")
+    need(os.environ.get("DOCKER_HOST","") in ("","unix:///var/run/docker.sock"),"remote Docker daemon not permitted")
+    need(subprocess.check_output(["docker","context","show"],env=env,text=True,timeout=30).strip()=="default",
+         "requires local default Docker context")
+    info=subprocess.check_output(["docker","info","--format","{{.OSType}}/{{.Architecture}} {{.DockerRootDir}}"],
+                                 env=env,text=True,timeout=30).strip()
+    arch,docker_root=info.split(" ",1)
+    need(arch in ("linux/x86_64","linux/amd64") and docker_root.startswith("/"),"actual Docker platform mismatch")
+    # Read-only capacity probe for the actual daemon filesystem; no pruning,
+    # cleanup of unrelated images, or alternate escalation on refusal.
+    df=subprocess.check_output(["sudo","-n","df","-PB1",docker_root],text=True,timeout=30).splitlines()
+    need(len(df)>=2,"Docker capacity probe missing")
+    docker_free=int(df[-1].split()[3]);temp_free=shutil.disk_usage(work).free
+    need(min(docker_free,temp_free)>=lock["simulator"]["min_free_bytes"],
+         "insufficient current host/Docker capacity for pinned >7.84 GB compressed base; do not build")
+    write_json(logs/"host-preflight.json",{"uid":os.geteuid(),"platform":platform.platform(),"docker_platform":arch,
+               "docker_root":docker_root,"docker_free":docker_free,"work_free":temp_free,
+               "minimum_free":lock["simulator"]["min_free_bytes"]})
+
+
+@contextmanager
+def readonly_view(prepared,locked,evidence,inventory,logs):
+    """Actual separate RO source mounts, separate fresh RW evidence mount.
+
+    Provisioned host sudo mount capability is required; no alternative
+    bypass or chmod of exact source. Run simulator gates as ordinary user.
+    """
+    locked.mkdir()
+    evidence.mkdir()
+    (prepared/"test-results").mkdir()
+    mounts=[]
+    original_error=None
+    try:
+        # Lock both the backing source path and the path actually used by
+        # historical runners, preserving the exact original source file modes.
+        subprocess.run(["sudo","-n","mount","--bind",str(prepared),str(prepared)],check=True,timeout=30)
+        mounts.append(prepared)
+        subprocess.run(["sudo","-n","mount","-o","remount,bind,ro",str(prepared)],check=True,timeout=30)
+        backing=inspect_mount(prepared,True)
+        subprocess.run(["sudo","-n","mount","--bind",str(prepared),str(locked)],check=True,timeout=30)
+        mounts.append(locked)
+        subprocess.run(["sudo","-n","mount","-o","remount,bind,ro",str(locked)],check=True,timeout=30)
+        first=inspect_mount(locked,True)
+        output=locked/"test-results"
+        subprocess.run(["sudo","-n","mount","--bind",str(evidence),str(output)],check=True,timeout=30)
+        mounts.append(output)
+        second=inspect_mount(output,False)
+        need(not list((prepared/"test-results").iterdir()),"original source evidence placeholder not empty")
+        need(not list(evidence.iterdir()),"qualification evidence destination not new")
+        need(tree_inventory(locked,exclude_test_results=True)==inventory,"locked source inventory changed")
+        write_json(logs/"readonly-mount-before.json",{"backing":backing,"source":first,"evidence":second})
+        # Prove the writable mounted path maps the isolated evidence dir only.
+        # No source-write probe; effective readonly is checked by findmnt/statvfs.
+        sentinel=output/"mount-proof.txt"
+        with sentinel.open("x") as file:file.write("writable evidence mount only\n")
+        need((evidence/"mount-proof.txt").read_bytes()==sentinel.read_bytes()
+             and not list((prepared/"test-results").iterdir()),"evidence mapping mismatch")
+        yield locked
+    except BaseException as error:
+        original_error=error
+        raise
+    finally:
+        failures=[]
+        if len(mounts)==3:
+            try:
+                current={"backing":inspect_mount(prepared,True),"source":inspect_mount(locked,True),
+                         "evidence":inspect_mount(locked/"test-results",False)}
+                need(tree_inventory(locked,exclude_test_results=True)==inventory,
+                     "locked source bytes/modes changed during gate")
+                write_json(logs/"readonly-mount-after.json",{**current,"source_inventory_equal":True})
+            except Exception as error:failures.append(str(error))
+        for path in reversed(mounts):
+            try:
+                # Unmount only the mountpoints created by this invocation.
+                subprocess.run(["sudo","-n","umount",str(path)],check=True,timeout=30)
+            except Exception as error:failures.append("owned mount cleanup failure: "+str(error))
+        try:
+            need(tree_inventory(prepared,exclude_test_results=True)==inventory and
+                 not list((prepared/"test-results").iterdir()),"prepared source changed after gate")
+        except Exception as error:failures.append(str(error))
+        if failures:
+            write_json(logs/"readonly-cleanup-failures.json",failures)
+            if original_error is not None:
+                original_error.add_note("Separate source/mount postcondition failure(s): "+"; ".join(failures))
+            else:
+                raise RuntimeError("; ".join(failures))
+
+
+def simulator_environment(work):
+    """No hidden registry credentials or inherited image/receipt override."""
+    tmp=work/"runtime-tmp";tmp.mkdir()
+    docker_config=work/"docker-config";docker_config.mkdir()
+    return {k:os.environ[k] for k in ("PATH","HOME","USER","LOGNAME") if k in os.environ} | {
+        "LC_ALL":"C","LANG":"C","TMPDIR":str(tmp),"DOCKER_CONFIG":str(docker_config),
+        "GIT_TERMINAL_PROMPT":"0","GIT_ASKPASS":"/bin/false","PYTHONDONTWRITEBYTECODE":"1",
+    }
+
+
+def gate_command(logs,name,cmd,cwd,env,timeout):
+    """Actual gate subprocess. Raw case stdout is already preserved by locked runners."""
+    from datetime import datetime, timezone
+    started=datetime.now(timezone.utc).isoformat()
+    print("+ actual current",name,*cmd,flush=True)
+    status=None
+    try:
+        result=subprocess.run(cmd,cwd=cwd,env=env,timeout=timeout)
+        status=result.returncode
+        need(status==0,"actual current "+name+" failed; not qualified")
+    finally:
+        write_json(logs/(name+"-command.json"),{"name":name,"argv":cmd,"started_utc":started,
+                   "finished_utc":datetime.now(timezone.utc).isoformat(),"exit_code":status})
+
+
+def execute_current(work,logs,raw_evidence,prepared,inventory,lock):
+    env=simulator_environment(work)
+    host_preflight(work,lock,logs,env)
+    expected=expected_cases(prepared)
+    write_json(logs/"expected-case-digests.json",expected_digests(expected))
+    with readonly_view(prepared,work/"locked-root",raw_evidence,inventory,logs) as locked:
+        gate_command(logs,"build-pinned-image",["bash","tools/run_tinydb_gpu_sim.sh","build"],locked,env,1860)
+        raw=raw_evidence/"tinydb-gpu-sim"
+        image=read_text(raw/"build/image.id").strip()
+        need(re.fullmatch(r"sha256:[0-9a-f]{64}",image),"invalid actual current image id")
+        description=subprocess.check_output(["docker","image","inspect","--format",
+            '{{.Id}} {{.Os}}/{{.Architecture}} base={{index .Config.Labels "org.c-foundry.gpu.base"}} sim={{index .Config.Labels "org.c-foundry.gpu.sim-revision"}}',
+            image],env=env,text=True,timeout=30).strip()
+        need(description==image+" linux/amd64 base="+BASE_DIGEST+" sim="+SIM_REV,
+             "actual current inspected immutable image labels mismatch")
+        (logs/"actual-current-image.txt").write_text(description+"\n")
+        gate_command(logs,"phase0-current",["bash","tools/gpu-sim/phase0.sh"],locked,env,3600)
+        gate_command(logs,"part12-current",["bash","tools/gpu-sim/part12.sh"],locked,env,3600)
+        gate_command(logs,"original-artifact-budget",["python3","tools/gpu-sim/artifact-budget.py"],locked,env,60)
+        report=verify_build_and_cases(raw,expected,locked,lock)
+        need(report["image_id"]==image,"actual case image differs from inspected image")
+        write_json(logs/"actual-current-cases.json",report)
+        print("PASS all 13 actual current source-attested native/functional cases, named kernel counts and independent semantic negatives",flush=True)
+    return report
+
+
+def evidence_selection(logs,raw_evidence):
+    """Bound selected logs/receipts only; never upload compiled objects or Docker image."""
+    selected=[]
+    for root,prefix,allowed in [
+        (logs,"launcher",{".json",".txt",".log",".sha256"}),
+        (raw_evidence,"simulator",{".txt",".log",".sha256",".cu",".id"}),
+    ]:
+        if not root.exists():continue
+        def onerror(error):raise error
+        for folder,dirs,files in os.walk(root,topdown=True,onerror=onerror,followlinks=False):
+            for name in dirs:
+                need(stat.S_ISDIR((Path(folder)/name).lstat().st_mode),"nonregular evidence directory")
+            for name in files:
+                p=Path(folder)/name
+                # Reject symlink/special entries even when not uploaded.
+                info=p.lstat()
+                need(stat.S_ISREG(info.st_mode),"nonregular evidence file")
+                if p.suffix not in allowed:continue
+                rel=p.relative_to(root).as_posix()
+                safe_relative(rel)
+                need(info.st_size<=MAX_FILE,"current evidence file exceeds bound")
+                selected.append((p,prefix+"/"+rel,info.st_size))
+                need(len(selected)<=MAX_FILES and sum(x[2] for x in selected)<=MAX_ARTIFACT,
+                     "current evidence selection exceeds count/aggregate bound")
+    return sorted(selected,key=lambda x:x[1])
+
+
+def stage_upload(logs,raw_evidence,upload,summary):
+    """Fresh bounded upload directory, summary-only on any evidence budget failure."""
+    upload.mkdir(exist_ok=False)
+    try:
+        selected=evidence_selection(logs,raw_evidence)
+        items=[]
+        for path,name,size in selected:
+            data=path.read_bytes()
+            need(len(data)==size,"selected evidence changed during capture")
+            target=upload/name;target.parent.mkdir(parents=True,exist_ok=True)
+            with target.open("xb") as file:file.write(data)
+            items.append({"path":name,"bytes":len(data),"sha256":sha(data)})
+        manifest={"schema":1,"scope":"bounded current raw logs/receipts only","files":items,
+                  "bytes":sum(x["bytes"] for x in items)}
+        rendered=(json.dumps(manifest,indent=2)+"\n").encode()
+        summary["raw_evidence_files"]=len(items);summary["raw_evidence_bytes"]=manifest["bytes"]
+        summary_bytes=(json.dumps(summary,indent=2)+"\n").encode()
+        need(manifest["bytes"]+len(rendered)+len(summary_bytes)<=MAX_ARTIFACT,"aggregate including manifests exceeded")
+        (upload/"artifact-manifest.json").write_bytes(rendered)
+        (upload/"qualification-summary.json").write_bytes(summary_bytes)
+        return True
+    except Exception as error:
+        # Only this invocation's newly created upload staging is discarded;
+        # original raw local evidence remains in the work directory.
+        shutil.rmtree(upload)
+        upload.mkdir()
+        summary["status"]="FAIL_NOT_QUALIFIED"
+        summary["artifact_budget_or_capture_failure"]=str(error)
+        write_json(upload/"qualification-summary.json",summary)
+        return False
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lock",required=True,type=Path)
+    parser.add_argument("--lock-sha256",required=True)
+    parser.add_argument("--launcher-checkout",required=True,type=Path)
+    parser.add_argument("--work",required=True,type=Path)
+    parser.add_argument("--upload",required=True,type=Path)
+    parser.add_argument("--execute-hosted",action="store_true")
+    args=parser.parse_args()
+    # There is intentionally no CLI option to submit prior/fabricated evidence
+    # or force a local Docker run. Local tests invoke preparation and validation
+    # functions directly; the executable hosted path requires the real event.
+    need(args.execute_hosted and os.environ.get("GITHUB_ACTIONS")=="true" and
+         os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REF")==TRIGGER,
+         "not the actual isolated hosted optional simulator experiment")
+    raw=args.lock.read_bytes()
+    need(re.fullmatch(r"[0-9a-f]{64}",args.lock_sha256) and sha(raw)==args.lock_sha256,"exact launcher lock SHA mismatch")
+    lock=json.loads(raw);validate_lock(lock)
+    runner_temp=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    work=args.work.absolute();upload=args.upload.absolute()
+    need(work.parent.resolve(strict=True)==runner_temp and upload.parent.resolve(strict=True)==runner_temp
+         and work!=upload and not work.exists() and not work.is_symlink() and
+         not upload.exists() and not upload.is_symlink(),"requires new separate runner-temp work/evidence staging")
+    work.mkdir(mode=0o700);logs=work/"launcher-evidence";logs.mkdir()
+    raw_evidence=work/"external-simulator-evidence"
+    summary={"schema":1,"status":"FAIL_NOT_QUALIFIED","target":lock["target"],"source_only":lock["source_only"],
+             "lock_sha256":args.lock_sha256,"workflow_run":os.environ.get("GITHUB_RUN_ID"),
+             "workflow_job":os.environ.get("GITHUB_JOB"),"launcher_sha":os.environ.get("GITHUB_SHA"),
+             "scope":"current external CPU-hosted GPGPU-Sim functional evidence only; no physical GPU, guest, WebGPU, required CI or deploy"}
+    failure=None
+    try:
+        (logs/"lock.json").write_bytes(raw)
+        repo=hosted_import(args.launcher_checkout.resolve(strict=True),work,logs,lock)
+        prepared,inventory=prepare_exact(repo,work,logs,lock)
+        report=execute_current(work,logs,raw_evidence,prepared,inventory,lock)
+        summary["status"]="PASS_CURRENT_FUNCTIONAL_SIMULATOR"
+        summary["image_id"]=report["image_id"]
+        summary["cases"]=report["cases"]
+    except Exception as error:
+        failure=error
+        summary["qualification_failure"]=str(error)
+        if getattr(error,"__notes__",None):summary["postcondition_notes"]=error.__notes__
+    staged=stage_upload(logs,raw_evidence,upload,summary)
+    if failure is not None:
+        raise RuntimeError("actual qualification failed; retained bounded available evidence: "+str(failure)) from failure
+    need(staged,"actual qualification evidence packaging failed")
+    print("PASS current external functional simulator qualification; no physical GPU/WebGPU/guest/release acceptance",flush=True)
+
+
+if __name__=="__main__":
+    main()
