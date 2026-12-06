@@ -1,0 +1,54 @@
+name: Optional TinyDB GPU simulator phase 0
+
+# This experiment is isolated from ordinary PRs, main, and Pages deployment.
+on:
+  push:
+    branches: ['prepared/epoch-215/gpu-tinydb-phase0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tinydb-gpu-sim-phase0
+  cancel-in-progress: false
+
+jobs:
+  functional-simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact prototype
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build the pinned external CUDA simulator (no GPU)
+        run: |
+          bash tools/run_tinydb_gpu_sim.sh build
+      - name: Check reference and edited learner source
+        run: |
+          bash tools/gpu-sim/phase0.sh
+      - name: Bound total uploaded evidence
+        if: always()
+        id: evidence-budget
+        run: python3 tools/gpu-sim/artifact-budget.py >> "$GITHUB_OUTPUT"
+      - name: Preserve command, runtime, input, and configuration evidence
+        if: always() && steps.evidence-budget.outputs.ok == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tinydb-functional-gpu-sim
+          path: |
+            test-results/tinydb-gpu-sim/**/*.txt
+            test-results/tinydb-gpu-sim/**/*.log
+            test-results/tinydb-gpu-sim/**/*.sha256
+            test-results/tinydb-gpu-sim/**/*.cu
+            test-results/tinydb-gpu-sim/**/*.id
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve budget failure summary only
+        if: always() && steps.evidence-budget.outputs.ok != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tinydb-functional-gpu-sim-budget-failure
+          path: test-results/tinydb-gpu-sim/artifact-budget.txt
+          if-no-files-found: warn
+          retention-days: 14
