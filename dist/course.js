@@ -2212,6 +2212,21 @@ window.COURSE = {
           "id": "3",
           "title": "Optional AVX2 runtime dispatch",
           "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "Wasm SIMD128: vector addition and safe tails",
+          "status": "ready"
+        },
+        {
+          "id": "5",
+          "title": "Wasm SIMD128: signed and unsigned comparison masks",
+          "status": "ready"
+        },
+        {
+          "id": "6",
+          "title": "Wasm SIMD128: stable selection and widened reduction",
+          "status": "ready"
         }
       ],
       "project": "Compare scalar and supported target paths with a complete output oracle.",
