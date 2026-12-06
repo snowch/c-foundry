@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T19:55:28.000Z",
-  "expires_at": "2026-12-06T20:25:28.000Z",
+  "heartbeat_at": "2026-12-06T20:13:13.000Z",
+  "expires_at": "2026-12-06T20:43:13.000Z",
   "finished_at": null,
-  "outcome": "F5 latest learner sole active ~114m,18 successes. GPU group/join actual verified. #160 corrected pilot independently scoped PASS and actual read-only guest qualification active; separate host GDB protocol scoped PASS, guest remains unqualified. Normal downstream write unresolved.",
+  "outcome": "F5 #159 independently merged exact72d990e2→actual cda54305, production47695056053 underway. P2AB reanchored and evidence-backed, normal Git write still externally blocked. #160 three pilot guest PASS; eight-route corrected rollout independent review pending; GDB guest actual first-open failure diagnosed, corrective work. #154 GPU simulator group/join qualified, optional lesson integration underway. #104 adoption held for actual P2.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -368,7 +368,14 @@
     "https://github.com/snowch/c-foundry/tree/025e09dc5b26816b8453117254e8626524a69a81/evidence/epoch-216-parallel/gpu-reuse-160",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7463671430",
     "https://github.com/snowch/c-foundry/actions/runs/47693308245",
-    "https://github.com/snowch/c-foundry/blob/13cb4469e865ca0f714b6d384d491c00589e4560/evidence/epoch-216-parallel/gpu-reuse-160/160-pilot-correction.bundle"
+    "https://github.com/snowch/c-foundry/blob/13cb4469e865ca0f714b6d384d491c00589e4560/evidence/epoch-216-parallel/gpu-reuse-160/160-pilot-correction.bundle",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7463940976",
+    "https://github.com/snowch/c-foundry/actions/runs/47695056053",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7464071339",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7463988452",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7464020247",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7464077126",
+    "https://github.com/snowch/c-foundry/tree/ef02d05cda6ab5089470bbd4141d74fd47993167/evidence/epoch-216-parallel"
   ],
   "recovery_history": [
     {
@@ -408,5 +415,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T19:55:28.000Z"
+  "updated_at": "2026-12-06T20:13:13.000Z"
 }
