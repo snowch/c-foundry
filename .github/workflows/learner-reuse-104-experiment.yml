@@ -1,0 +1,142 @@
+name: '#104 actual private learner reuse trial — optional equivalence/measurement only'
+on:
+  push:
+    branches: ['experiment/104-f4-learner-reuse-47666365212']
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  actual-guest:
+    name: actual learner reuse trial (${{ matrix.lane }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [uncached, reuse]
+    steps:
+      - name: Exact prior tested F4 integration source (not experiment branch)
+        uses: actions/checkout@v4
+        with:
+          ref: eaf7b7f6a9e3d6c8a8a49fec5b541aabbb4af632
+          persist-credentials: false
+      - name: Read isolated trial harness and unchanged validated prior harness
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .learner-reuse-experiment
+          persist-credentials: false
+      - name: Verify original historical source/role sanity and exact actual shadow validation provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/learner-reuse-104"
+          mkdir -p "$out"
+          repo='repos/snowch/c-foundry'
+          old=.learner-reuse-experiment/experiments/learner-shadow-104
+          trial=.learner-reuse-experiment/experiments/learner-reuse-104
+          gh api "$repo/actions/runs/47647801496" > "$out/run.json"
+          gh api "$repo/actions/jobs/146076665460" > "$out/job.json"
+          gh api "$repo/actions/artifacts/15990734846" > "$out/artifact.json"
+          gh api "$repo/actions/artifacts/15990734846/zip" > "$out/original.zip"
+          gh api "$repo/actions/runs/47666365212" > "$out/validation-run.json"
+          gh api "$repo/actions/runs/47666365212/jobs?per_page=100" > "$out/validation-jobs.json"
+          for pair in shadow-pass:15998787054 uncached-pass:15998392474 shadow-evidence:15998772212 uncached-evidence:15998676784; do
+            name="${pair%:*}"; id="${pair#*:}"
+            gh api "$repo/actions/artifacts/$id" > "$out/$name.json"
+            gh api "$repo/actions/artifacts/$id/zip" > "$out/$name.zip"
+          done
+          python3 "$trial/verify_validation.py" "$out" "$old"
+          python3 "$old/prepare.py" . "$out/original.zip" "$out" --metadata "$out"
+          test ! -e "$out/c-work.tar.gz"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Select exact locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore only immutable Linux inputs; never save experiment objects
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact original tested site (same bytes for both lanes)
+        run: npm run build
+      - name: Fingerprint exact site and require prior validated guest image
+        id: before
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/pages_ci.py fingerprint | grep -Fx 'site=97f7bdf712df9b4e3e6f76bfa1011eca9feca110eb745575fd38ce1f707e3efe'
+      - name: Generate narrow reuse trial from unchanged validated shadow harness
+        run: |
+          out="$RUNNER_TEMP/learner-reuse-104"
+          python3 .learner-reuse-experiment/experiments/learner-reuse-104/derive.py .learner-reuse-experiment/experiments/learner-shadow-104 "$out/derived" . "$out/approved-identities.json"
+          for script in tests/learner-104-*.cjs; do node --check "$script"; done
+      - name: Actual full learner and fresh offline restoration; every project links and executes
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+        run: |
+          export LEARNER_104_HISTORICAL="$RUNNER_TEMP/learner-reuse-104/historical-profile.json"
+          export LEARNER_104_HELPERS="$RUNNER_TEMP/learner-reuse-104/derived/helpers"
+          python3 .learner-reuse-experiment/experiments/learner-reuse-104/measure.py
+      - name: Verify identical tested site after contracts and no tracked change
+        env:
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          python3 .github/scripts/pages_ci.py verify-site
+          git diff --exit-code HEAD
+      - name: Verify actual current source/receipt and full restoration, record measured stage and compiler counts
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          out="$RUNNER_TEMP/learner-reuse-104"
+          python3 "$out/derived/analyze.py" lane test-results "$out/exact-source.json" "$out/derived/helpers"
+      - name: Save passed current actual proof only on success
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-reuse-pass-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/learner-104/passed.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save actual profiles and evidence (diagnostics not pass)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-reuse-evidence-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  trial-union:
+    if: ${{ always() }}
+    needs: [actual-guest]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require both complete actual lanes
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: test "$MATRIX_RESULT" = success
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: learner-104-reuse-pass-*-${{ github.run_attempt }}
+          path: "${{ runner.temp }}/learner-reuse-104-proof"
+      - name: Compare exact actual source/role/restore proof and descriptive real measurements
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: |
+          out="$RUNNER_TEMP/learner-reuse-104-union"
+          python3 experiments/learner-reuse-104/derive.py experiments/learner-shadow-104 "$out"
+          python3 "$out/analyze.py" union "$RUNNER_TEMP/learner-reuse-104-proof"
