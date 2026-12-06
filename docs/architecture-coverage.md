@@ -6,7 +6,7 @@ historical original/replacement fields; the [width change ledger](course-audit/a
 extends that exact machine path with one bounded new slice. The current
 snapshot separately reconciles actual rendered states. Architecture is not
 complete.
-C Foundry teaches the local mechanisms; companion courses are optional.
+C Foundry teaches the local mechanisms; companion courses are optional. See #152 RISC-V alignment below.
 
 | C prerequisite / stable anchor | Machine concept | Evidence and learner exercise | Database application | Status |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ program instructions, physical memory or performance.
 Verified optional destination: [Systems From Scratch — Reading a Listing](https://snowch.github.io/computer-systems/reading-a-listing/)
 (HTTP 200, specific lesson; its Chapter 02 follows Chapter 00 setup and
 compares C compiler listings on RISC-V and AArch64). No companion is required.
-No standalone assembly or non-C course dependency.
+No standalone assembly or non-C course dependency. The targeted RISC-V Assembly Lab lessons below are optional explorations, not mandatory prerequisites.
 
 Pilot #50 passed exact-head independent review and hosted CI and is merged. Stride #61 also merged after independent approval and hosted CI. Width #62 also merged after actual host/guest verification and exact hosted CI. Separate compilation #65 merged after exact hosted CI; call #66 and loop #68 also merged after independent review and exact CI; layout #69 also merged after independent review and exact CI; locality #72 passed independent review and exact CI and merged. The bounded dependency/latency slice #81 merged after independent review and all required CI. The virtual translation slice #90 merged after independent review and exact CI. The bounded SIMD filter slice #95 merged after independent approval and all required exact-head CI. Browser
 Linux is emulated, and the web runner targets Wasm. Native machine performance
@@ -52,3 +52,72 @@ deeper coherence protocols, NUMA, deeper SIMD and measured native performance li
 TinyDB lessons. Do not count this pilot as completion of those topics.
 
 Chapter contents links identify each related C reading before opening a separate architecture exploration. Standalone models name that related reading and offer a stable return to its chapter contents; the machine path menu is expandable. The multicore collection stays available at `#/architecture/multicore`; its individual contexts, placement and buffers routes use the same existing model, evidence and saved transfer check.
+
+## #152: RISC-V alignment and edited-source evidence
+
+RISC-V Assembly Lab is the common teaching vocabulary for foundational
+instruction-level concepts. All earlier independent transfer checks continue
+to follow their real recorded listings. They remain offline C Foundry
+explorations; replacing their x86-64 register/PC/flag/stack state with
+plausible-looking RISC-V mnemonics would make the existing evidence and checks
+false. The RISC-V connections therefore explicitly teach analogous ISA/ABI
+operations first, then link the particular companion lesson in a new tab.
+No assembly-course completion is required. Use the original C Foundry tab
+to return to the lesson and its saved work. The new
+`#/architecture/riscv-listings` route is reachable from Contents and the
+machine introduction and gives an actual current-source handoff; it is not an
+extra numbered C lesson or a machine-transfer completion mark.
+
+Every evidence family in `dist/*-evidence.js` below records GCC 14.2.0,
+target `x86_64-linux-gnu`, System V AMD64 (all prior artifacts retained).
+No architecture-neutral trace is converted to a purported instruction listing.
+
+| Existing route / evidence family | Disposition and target-semantic review |
+|---|---|
+| build / build-evidence | Preserve actual separate Linux ELF stages, symbol and relocation evidence. Link C/assembly interoperability; xv6 has a different loader/runtime contract. |
+| pointer / machine-evidence | RISC-V address in a0; lw sign-extends 32 bits, addiw sign-extends a word result, sw stores low 32 bits. Preserve actual RDI/EAX movl model and driver. Link load/store (eight-byte lesson, distinguish word width). |
+| branch / machine-evidence | RISC-V beq/bne compares two registers; no x86 zero-flag register. Preserve actual cmpl/je and ZF. Link branch/next PC. |
+| stride / machine-evidence | On RV64 a 4-byte element stride can use slli by 2, add, lw. Preserve actual combined AMD64 scaled load, derive effective address without inventing registers. Link array indexing. |
+| width / machine-evidence | RV64 lb/lbu sign/zero extend bytes in memory; narrow integer arguments are widened under the psABI. Preserve DIL to EAX movsbl/movzbl and C17 range/byte oracles. Link load/store. |
+| call / call-evidence | RV64 integer a0–a7, a0/a1 returns, jal/jalr/ra and 16-byte-aligned sp; a non-leaf function preserves ra when needed. Preserve actual AMD64 call/ret pushed return slot, stack alignment, direct linked call and compiler-dependent frame. Link argument convention and mixed C/assembly. |
+| loop / loop-evidence | RV64 index/accumulator registers, arithmetic and branch comparing registers; preserve actual x86 EAX/EDX and conditional ZF, loop guard and complete input oracles. Link loop sum (its C equivalent counts 1 through N, not our 0 through count−1). |
+| layout / layout-evidence | RV64 address + stride + field displacement and explicit load; layout must be checked on every ABI. Preserve recorded AMD64 sizeof/alignment/offsets, leaq, movl and movzbl. Link aggregate layout and ABI. |
+| locality / locality-evidence | Architecture-neutral source visit trace, synthetic cache, separately recorded AMD64 optimized/nonoptimized access listings. Link cache mapping/LRU; not a trace of physical misses. |
+| cache-geometry / cache-geometry-evidence | Architecture-neutral set/way and shadow LRU; preserve actual source scans and AMD64 listings at both levels, model not a particular target cache. Link cache mapping/LRU. |
+| predictor / predictor-evidence | Source outcomes and hypothetical one-/two-bit state are architecture-neutral; preserve AMD64 jl vs setge example, which illustrates optimizer branch removal, not actual prediction. Link branch prediction. |
+| pipeline / pipeline-evidence and scheduler-evidence | Architecture-neutral ready/issue/retirement models, not mapped to machine opcodes or physical timing. Retain actual AMD64 -O0/-O2 unsigned arithmetic and scheduling listings. Link five-stage pipeline; the companion is a different idealized model. |
+| virtual / virtual source and checker | Architecture-neutral virtual page/frame/protection model; keep actual C17 automatic/allocation copy and outputs. No inference about physical addresses. No required companion link. |
+| tlb / tlb-evidence | Keep synthetic two-level translation and LRU, actual Linux/macOS mapping API, AMD64 listings. Page sizes and table geometries are target/OS-specific. No required companion link. |
+| simd / simd-evidence | Preserve actual SSE2 target-specific compare, movemask/ordered index and bounded scalar fallback; no claim that same instructions run in Wasm or RISC-V. Link RVV masks/strip-mining as conceptual only: RVV is not RV64GC. Part 9's SSE2, NEON, AVX2, Wasm SIMD and scalar examples remain guarded target-specific; #151 owns actual edited Wasm SIMD. |
+| coherence / coherence-evidence | Preserve x86 lock xaddl and ordinary movl release/acquire choices using target ordering guarantees; C memory order is portable, instruction choice is not. Synthetic cache ownership is independent, no real sharing/timing claim. |
+| multicore / multicore-evidence | Preserve deterministic SMT/context, NUMA and pending-store models and all POSIX source/output oracles; x86 xchgl SC store and movl load are specific compiler evidence, not a generic RISC-V ordering recipe. |
+
+Additional C examples in Part 7 teach observable behavior under optimization
+with actual native C compiler instructions as separate evidence. Part 9
+compiler-vectorization lesson compares native target diagnostics/listing and
+bounded results; no claim of an RVV execution path. Native Browser Linux is
+an emulated 32-bit x86 Linux system, the inline C runner emits WebAssembly,
+and the RISC-V Assembly Lab emulates RV64GC / LP64D xv6; none measures native
+physical RISC-V hardware timing. A direct probe of bundled browser Clang
+8.0.1 with `-cc1 -triple riscv64-unknown-elf -S -O2 -std=c17 -ffreestanding`
+rejected that target ("No available targets are compatible with triple").
+Its x86_64-unknown-linux-gnu listing succeeded. No generic compiler runtime
+change is needed; actual RISC-V work uses the companion and optional local
+qualified cross compiler.
+
+Published links verified directly on 2026-12-05, all HTTP 200 with matching
+lesson titles: 2.9 branch-next-pc, 2.11 loop-sum, 4.2 load-store-eight-bytes,
+4.5 array-indexing, 5.2 argument-return-convention, 5.6
+c-assembly-interoperability, 5.7 aggregate-layout-abi, 7.2
+five-stage-pipeline, 7.5 branch-prediction-model, 7.7 cache-mapping-lru, and
+9.5 vector-mask-strip-mining (model only). The Playground and workbench
+instructions were also inspected. The companion release observed:
+`f652ac03da0e921b6ba191b0160aac54568b954efc7adc2a5dbee2ab810c7442`.
+Its [toolchain notice](https://snowch.github.io/riscv-assembly-lab/releases/f652ac03da0e921b6ba191b0160aac54568b954efc7adc2a5dbee2ab810c7442/NOTICE.md)
+identifies TinyCC from commit
+`8cffa69ed303d80206b7cb6e6e3737506243777c`, flags
+`-c -nostdinc -fno-common`, and GNU binutils 2.46.0.20260210
+(`riscv64-linux-gnu`, RV64GC/LP64D) linking xv6 programs and disassembling
+the actual executable. TinyCC does not expose an optimization selector or
+C-source line mappings. The C Foundry route never claims to generate a live
+listing itself or to run edited source in the recorded x86 models.

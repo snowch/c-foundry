@@ -22,6 +22,7 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
  const holder=d.createElement('div');d.body.append(holder);
  const intro=()=>machine.render();
  holder.innerHTML=intro();walk('/architecture','dist/architecture.js',holder);
+ holder.innerHTML=machine.render('riscv-listings');walk('/architecture/riscv-listings','dist/architecture.js',holder);
  const routes=[];
  for(const id of Object.keys(machine.slices)){
   const s=machine.slices[id],[chapter,topic]=s.anchor.split('/');
@@ -39,6 +40,7 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
    extension.remove(); // the existing pipeline inventory remains independently scoped
   }
   walk(spec.route,spec.source,spec.embedded?model:holder);
+  if(spec.embedded){const companion=model.parentElement.querySelectorAll('.machine-riscv-context');for(const aside of companion){const previous=aside.previousElementSibling;if(previous===model||spec.id==='pipeline'&&previous?.matches('[data-scheduler-model]'))walk(spec.route,spec.source+' (RISC-V connection)',aside);}}
  }
  for(const spec of routes){
   const {id,route,source}=spec,s=machine.slices[id];

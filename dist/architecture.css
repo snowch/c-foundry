@@ -125,3 +125,11 @@
 .machine-path-index summary{min-height:44px;padding:10px 12px;align-content:center;cursor:pointer;font-weight:600}
 .machine-path-index .machine-route-nav{padding:0 12px 12px;margin:0}
 .machine-course-context{overflow-wrap:anywhere}
+
+/* Companion reading and source handoff do not replace the recorded models. */
+.machine-riscv-context{border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;min-width:0;overflow-wrap:anywhere}
+.machine-riscv-context h2{margin-top:0}
+.machine-riscv-context li{margin-block:8px}
+.machine-riscv-context a,.machine-riscv-link{display:inline-block;max-width:100%;min-height:44px;align-content:center}
+#rv-listing-source{display:block;width:100%;min-width:0;box-sizing:border-box;min-height:9rem;resize:vertical;font-family:var(--mono);padding:10px;margin-block:8px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:6px}
+.machine-riscv-context [data-rv-download]{min-height:44px}

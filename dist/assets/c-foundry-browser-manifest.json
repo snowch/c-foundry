@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1573983,
-  "sha256": "9edc6547e5208e9dc6a88266ac1fa0544c09821d0f227cbd6c5c7dd6423a770f",
+  "bytes": 1579561,
+  "sha256": "3e14934c74076895ec43522b3809adecf2edea22eb56fee0916b41ddd23afa00",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,13 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 12552,
-      "sha256": "fd1d2f80599e4c4a56f950dc8e0a96f09c53967543381d32f2537d6f03b5e3c0"
+      "bytes": 20011,
+      "sha256": "1f298ad6964540c835c077a459fb12a9ae6af4ef7a30611fac020551b170797e"
+    },
+    {
+      "path": "docs/architecture-riscv-validation.md",
+      "bytes": 7741,
+      "sha256": "c8996cf091fe5c385aab2e49aed40ae077182cfdfa3696034c400fadcb8b3751"
     },
     {
       "path": "docs/browser-examples.md",
