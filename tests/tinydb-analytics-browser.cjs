@@ -75,6 +75,11 @@ const answers={'columnar-pipeline/1':1,'columnar-pipeline/2':2,'columnar-pipelin
    console.log('PASS original, edited, prediction, question, retained draft and checkpoint link '+route);
   }
   const checkpoint=page.locator('[aria-labelledby=tinydb-checkpoint-ten]');
+  await expect(checkpoint).toContainText('masked horizontal SUM of complete four-lane batches, with scalar tails');
+  await expect(checkpoint).toContainText('Optional native packed SUM experiment:');
+  await expect(checkpoint).toContainText('export your verified current work archive');
+  await expect(checkpoint).toContainText('downloading the original course source bundle does not carry your learner edits');
+  await expect(checkpoint.locator('a[href="#/chapter/simd-reductions/1"]')).toHaveText('horizontal SIMD reduction');
   const first=checkpoint.getByText('Compare the composed prediction',{exact:true}),second=checkpoint.getByText('Compare old and fresh analytics',{exact:true});
   const answer=checkpoint.getByText('Lower masks 5, 11, 1',{exact:false}),transfer=checkpoint.getByText('The old snapshot still returns count 5',{exact:false});
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
