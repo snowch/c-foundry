@@ -96,6 +96,8 @@ async function inventory(old=false,mutation=null){
     ['retained-versions','make project PROJECT=tinydb-versions','native/projects/tinydb/versions.c'],
     ['verified-checkpoint','make project PROJECT=tinydb-journal','native/projects/tinydb/journal.c'],
     ['verified-checkpoint','make project PROJECT=tinydb-journal-owner','native/projects/tinydb/coordinator.c'],
+    ['service-frames','make project PROJECT=tinydb-service','native/projects/tinydb/service.c'],
+    ['local-db-service','make project PROJECT=tinydb-service','native/projects/tinydb/service.c'],
     ['ship','make debug-lab LAB=tinydb','native/debugging/tinydb/main.c'],
     ['os-loopback','make example EXAMPLE=os-loopback-2 RUN_ONLY=1','native/examples/os-loopback-2/main.c'],
     ['threads','make example EXAMPLE=threads-1',first]]){
@@ -134,6 +136,7 @@ async function run(){
   ['operators project missing its source',code=>code.replace("'tinydb-operators':'native/projects/tinydb/operators.c'","'tinydb-operators':''"),'make project PROJECT=tinydb-operators must select its own source'],
   ['versions project missing its source',code=>code.replace("'tinydb-versions':'native/projects/tinydb/versions.c'","'tinydb-versions':''"),'make project PROJECT=tinydb-versions must select its own source'],
   ['journal project missing its source',code=>code.replace("'tinydb-journal':'native/projects/tinydb/journal.c'","'tinydb-journal':''"),'make project PROJECT=tinydb-journal must select its own source'],
+  ['service project missing its source',code=>code.replace("'tinydb-service':'native/projects/tinydb/service.c'","'tinydb-service':''"),'make project PROJECT=tinydb-service must select its own source'],
   ['analytics project missing its source',code=>code.replace("'tinydb-analytics':'native/projects/tinydb/analytics.c'","'tinydb-analytics':''"),'make project PROJECT=tinydb-analytics must select its own source']
  ]){
   await assert.rejects(()=>inventory(false,mutate),e=>e.message.includes(expected),label);

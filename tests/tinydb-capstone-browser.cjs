@@ -7,7 +7,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/chapter/tables/1');
   const draft='// separate reading draft\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
   await page.goto(url+'#/part/5');const entry=page.locator('#foundry-lab-page a[href="#/capstone"]');
-  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–15');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–16');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),heading=cap.locator('h1'),answer=cap.getByText('Compare your prediction',{exact:true});
   await expect(heading).toBeFocused();await expect(heading).toHaveText('Build your TinyDB project');
   await expect(page.locator('#course-breadcrumbs [aria-current]')).toHaveText('Build your TinyDB project');

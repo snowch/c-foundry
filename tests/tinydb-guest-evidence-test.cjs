@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
-const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
-assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal']);
+const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertEarlyReference,verifyTinydbReferences,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyCheckpoint16,verifyJournalOwner,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal','tinydb-service']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -13,7 +13,7 @@ assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
 assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
 assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
 assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
-console.log('PASS checkpoint-7 and all fifteen restore stage frame/contract controls');
+console.log('PASS checkpoint-7 and all sixteen restore stage frame/contract controls');
 const appLines=[
  'selected 10/Lin/80; missing SELECT preserved the row',
  'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
@@ -124,6 +124,19 @@ assertVersionsStarter(['FAIL line 32: db_versions_init(&initial,UINTMAX_MAX,&s).
 assertJournalStarter(['FAIL line 33: db_journal_init(&initial,"base.tdb",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK']);
 console.log('PASS exact retained versions, journal replay and same-owner evidence frame controls');
 
+const {assertServiceJourney,assertServiceStarter}=require('./tinydb-guest-evidence.cjs');
+const serviceLines=[
+ 'service codec: all 1..128 lengths and every split, coalesced frames, exact SELECT bytes, status and rejection preservation',
+ 'service streams: local socketpair + IPv4 loopback, 1-byte I/O/EINTR/EAGAIN, two clients, literal replies, journal replay and verified restart generation=1',
+ 'service capacity: reserved queue pressure and journal full => BUSY; actual table full => DB_FULL; no mutation on rejection',
+ 'service failures: zero/partial response EPIPE leaves generation=2 and no complete acknowledgements; invalid length, clean EOF and bounded timeout dispatch nothing',
+ 'PASS TinyDB checkpoint 16: bounded local stream service, actual journal owner and verified restart'];
+assertServiceJourney(serviceLines);assertServiceStarter(['FAIL line 28: used==cut']);
+assert.throws(()=>assertServiceStarter(['compiler error']));
+for(const line of serviceLines)assert.throws(()=>assertServiceJourney(serviceLines.filter(x=>x!==line)));
+assert.throws(()=>assertServiceJourney(serviceLines.map(s=>s.replace('generation=2','generation=0'))));
+console.log('PASS exact local service frames, capacity, acknowledgement and journal restart controls');
+
 // F3 owns exact disjoint variants; same learner guest retains the earlier
 // edits, rather than populating reference files or using a prior result.
 (async()=>{
@@ -133,13 +146,14 @@ console.log('PASS exact retained versions, journal replay and same-owner evidenc
    ['tinydb-transaction',verifyCheckpoint12,'FAIL line 32: db_versioned_init(&initial,&state)==DB_OK',transactionLines],
    ['tinydb-coordinator',verifyCheckpoint13,'FAIL line 64: db_coordinator_create(&app,UINTMAX_MAX,&service).code==COORD_OK',ownerLines],
    ['tinydb-versions',verifyCheckpoint14,'FAIL line 32: db_versions_init(&initial,UINTMAX_MAX,&s).code==VERSION_OK',versionsLines],
-   ['tinydb-journal',verifyCheckpoint15,'FAIL line 33: db_journal_init(&initial,"base.tdb",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK',journalLines]
+   ['tinydb-journal',verifyCheckpoint15,'FAIL line 33: db_journal_init(&initial,"base.tdb",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK',journalLines],
+   ['tinydb-service',verifyCheckpoint16,'FAIL line 28: used==cut',serviceLines]
   ])for(const role of ['all','learner','reference']){
    const file=path.join(tmp,project+'-'+role+'.json'),report={stages:[],lastCompleted:null};
    const wanted=[];
    for(const cc of ['gcc','clang']){
     if(role!=='reference')wanted.push({phase:'starter',cc,lines:[starter]});
-    if(role!=='learner')wanted.push({phase:'reference',cc,lines:[...(project==='tinydb-coordinator'?['native/projects/tinydb/.reference/coordinator.c: OK']:project==='tinydb-journal'?['native/projects/tinydb/.reference/persistence.c: OK']:[]),...lines]});
+    if(role!=='learner')wanted.push({phase:'reference',cc,lines:[...(project==='tinydb-coordinator'?['native/projects/tinydb/.reference/coordinator.c: OK']:project==='tinydb-journal'?['native/projects/tinydb/.reference/persistence.c: OK']:project==='tinydb-service'?['native/projects/tinydb/.reference/service.c: OK']:[]),...lines]});
    }
    if(role!=='reference')wanted.push({phase:'edit-source',lines:[]},...['gcc','clang'].map(cc=>({phase:'edited',cc,lines})));
    let raw='',index=0,command;
@@ -179,11 +193,19 @@ console.log('PASS exact retained versions, journal replay and same-owner evidenc
    async evaluate(){return '';}
   };
   await assert.rejects(verifyCheckpoint15(async()=>{},noJournalDigest,{stages:[]},path.join(tmp,'missing-journal-digest.json'),'reference'),/Exact indirect journal reference digest required/);
-  console.log('PASS checkpoints 12–15 exact all/learner/reference order, historic waits and missing adapter source digest rejection');
+  const noServiceDigest={
+   async waitForFunction(fn,markers){
+    const raw=[markers.begin,...serviceLines,markers.end+'0',''].join('\r\n');
+    return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
+   },
+   async evaluate(){return '';}
+  };
+  await assert.rejects(verifyCheckpoint16(async()=>{},noServiceDigest,{stages:[]},path.join(tmp,'missing-service-digest.json'),'reference'),/Exact indirect service reference digest required/);
+  console.log('PASS checkpoints 12–16 exact all/learner/reference order, historic waits and missing adapter source digest rejection');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
-// Same-owner is an extra actual caller, not a sixteenth editable module.
+// Same-owner is an extra actual caller, not an additional editable module.
 // Keep precisely two reference and two learner variants in their respective
 // roles, and the original interleaved order in the default local journey.
 (async()=>{
@@ -228,8 +250,8 @@ console.log('PASS exact retained versions, journal replay and same-owner evidenc
    const digest=require('node:crypto').createHash('sha256').update(text+'\n/* '+edit+' */\n').digest('hex');
    wanted.push({project,phase:'edit',source,digest,lines:[]});
   }
-  const oracles={'tinydb-app':appLines,'tinydb-column':columnLines,'tinydb-analytics':analyticsLines,'tinydb-operators':operatorLines,'tinydb-transaction':transactionLines,'tinydb-coordinator':ownerLines,'tinydb-versions':versionsLines,'tinydb-journal':journalLines,'tinydb-journal-owner':journalOwnerLines};
-  for(const [project] of [...restoredModules,['tinydb-journal-owner']])wanted.push({project,phase:'contract',lines:oracles[project]||[]});
+  const oracles={'tinydb-app':appLines,'tinydb-column':columnLines,'tinydb-analytics':analyticsLines,'tinydb-operators':operatorLines,'tinydb-transaction':transactionLines,'tinydb-coordinator':ownerLines,'tinydb-versions':versionsLines,'tinydb-journal':journalLines,'tinydb-journal-owner':journalOwnerLines,'tinydb-service':serviceLines};
+  for(const [project] of [...restoredModules.slice(0,15),['tinydb-journal-owner'],...restoredModules.slice(15)])wanted.push({project,phase:'contract',lines:oracles[project]||[]});
   let command,raw='',index=0,opened=false;
   const fake={
    async waitForFunction(fn,markers){
@@ -251,10 +273,10 @@ console.log('PASS exact retained versions, journal replay and same-owner evidenc
    async evaluate(){return raw;}
   };
   const report={stages:[],lastCompleted:null};
-  await verifyRestoredTinydb(async cmd=>{command=cmd},fake,report,path.join(tmp,'restored.json'),async()=>{assert.equal(index,15);opened=true;});
-  assert.equal(index,31);
+  await verifyRestoredTinydb(async cmd=>{command=cmd},fake,report,path.join(tmp,'restored.json'),async()=>{assert.equal(index,16);opened=true;});
+  assert.equal(index,33);
   assert.deepEqual(report.stages.map(s=>[s.project,s.phase]),wanted.map(w=>[w.project,w.phase]));
-  console.log('PASS exact restored 15 source digest stages then 16 genuine contract command stages, same-owner and private scope ordering');
+  console.log('PASS exact restored 16 source digest stages then 17 genuine contract command stages, same-owner and private scope ordering');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
@@ -278,12 +300,13 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
 (async()=>{
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-role-'));
  try{
-  const expected=[...earlyRefs,['tinydb-recovery',[pass]],['tinydb-app',appLines],['tinydb-column',i586],['tinydb-analytics',['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]],['tinydb-operators',['native/projects/tinydb/.reference/app.c: OK','native/projects/tinydb/.reference/analytics.c: OK',...operatorLines]],['tinydb-transaction',transactionLines],['tinydb-coordinator',['native/projects/tinydb/.reference/coordinator.c: OK',...ownerLines]],['tinydb-versions',versionsLines],['tinydb-journal',['native/projects/tinydb/.reference/persistence.c: OK',...journalLines]],['tinydb-journal-owner',journalOwnerLines]]
+  const expected=[...earlyRefs,['tinydb-recovery',[pass]],['tinydb-app',appLines],['tinydb-column',i586],['tinydb-analytics',['native/projects/tinydb/.reference/column.c: OK',...analyticsLines]],['tinydb-operators',['native/projects/tinydb/.reference/app.c: OK','native/projects/tinydb/.reference/analytics.c: OK',...operatorLines]],['tinydb-transaction',transactionLines],['tinydb-coordinator',['native/projects/tinydb/.reference/coordinator.c: OK',...ownerLines]],['tinydb-versions',versionsLines],['tinydb-journal',['native/projects/tinydb/.reference/persistence.c: OK',...journalLines]],['tinydb-journal-owner',journalOwnerLines],['tinydb-service',['native/projects/tinydb/.reference/service.c: OK',...serviceLines]]]
    .flatMap(([project,lines])=>['gcc','clang'].map(cc=>({project,cc,lines})));
   const analyticsColumnDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/column.c')).digest('hex');
   const operatorDigests=await Promise.all(['app','analytics'].map(async name=>require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/'+name+'.c')).digest('hex')));
   const coordinatorDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/coordinator.c')).digest('hex');
   const journalDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/persistence.c')).digest('hex');
+  const serviceDigest=require('node:crypto').createHash('sha256').update(await fs.readFile('native/projects/tinydb/.reference/service.c')).digest('hex');
   const commands=[];let raw='',index=0;
   const fake={
    async waitForFunction(fn,markers){
@@ -308,6 +331,10 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
      assert.ok(command.includes(journalDigest));
      assert.match(command,/native\/projects\/tinydb\/\.reference\/persistence\.c.*sha256sum -c - && make project/);
     }
+    if(want.project==='tinydb-service'){
+     assert.ok(command.includes(serviceDigest));
+     assert.match(command,/native\/projects\/tinydb\/\.reference\/service\.c.*sha256sum -c - && make project/);
+    }
     raw=[markers.begin,...want.lines,markers.end+'0',''].join('\r\n');
     return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};
    },
@@ -316,13 +343,13 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   const file=path.join(tmp,'references.json');
   await verifyTinydbReferences(async(command)=>commands.push(command),fake,file);
   const report=JSON.parse(await fs.readFile(file,'utf8'));
-  assert.equal(commands.length,32);assert.equal(index,32);
+  assert.equal(commands.length,34);assert.equal(index,34);
   assert.deepEqual(report.stages.map(s=>[s.project,s.compiler,s.phase,s.exitCode]),expected.map(w=>[w.project,w.cc,'reference',0]));
-  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(28).fill(240000)],'Preserve each historical checkpoint reference wait cap');
-  for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner]){
+  assert.deepEqual(report.stages.map(s=>s.timeout),[180000,180000,180000,180000,...Array(30).fill(240000)],'Preserve each historical checkpoint reference wait cap');
+  for(const checkpoint of [verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyCheckpoint16]){
    await assert.rejects(checkpoint(async()=>{throw Error('must not send');},fake,{stages:[]},file,'typo'),/Unknown TinyDB role/);
   }
-  console.log('PASS exact independent 32 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection');
+  console.log('PASS exact independent 34 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 
