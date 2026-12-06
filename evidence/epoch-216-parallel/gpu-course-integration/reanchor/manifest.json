@@ -1,0 +1,158 @@
+{
+  "base": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+  "base_tree": "1ae75b6e76995dc77673e2b10eeea4d61de0f392",
+  "head": "87c000386fcef6cd2ab00e3c81fdb7b86623e2b3",
+  "head_tree": "317c102a03a7726f4f85b734405431ad34f05d48",
+  "branch": "prepared/epoch216/optional-part12-course-on-actual159",
+  "scope": "Exact 12 path blob overlay on actual-F5-based downstream local 97e52d92; all touched predecessor guard identities equal provisional 6f74af35; no #160 or GPU branch source merge; no publication",
+  "entries": [
+    {
+      "status": "M",
+      "path": "README.md",
+      "old": {
+        "blob": "d02b24444f8092cd8c1e3b57af8abcfb6bdd0405",
+        "bytes": 16605,
+        "sha256": "ae9452f9f505522ba47396c3563c119bcc2361947b6d3a6da4bc945e381bc648"
+      },
+      "new": {
+        "blob": "e5581483354ccdb09d6fcd888dbaff5a36b8d3f0",
+        "bytes": 17109,
+        "sha256": "c80ef1ea818043231f261eeaccaadcc7d3f2f5c90c39946526329d52a1036039"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/course-presentation.js",
+      "old": {
+        "blob": "3a1263d704ded4503ec83464f05e431dd4668417",
+        "bytes": 60647,
+        "sha256": "1576d6ffbcf699bbe9477e75468829a3d6fdbaed2e8293af5787118463a336e8"
+      },
+      "new": {
+        "blob": "1bf6822a0a2c73b16a6c5ac606a8452ca2a73306",
+        "bytes": 62119,
+        "sha256": "b7e77af2ae62bc87e0c734101ed72c2b6ddb21f393feb34a8b9a6420a293f0c3"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/part12.css",
+      "old": null,
+      "new": {
+        "blob": "98899fa96b20a07c6aea33812287f719f4510ed6",
+        "bytes": 2119,
+        "sha256": "e114f14f5d300b0abc1e74dfca2ae1495b60991f65f81fd79366c7fd4fe9978b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/part12.html",
+      "old": null,
+      "new": {
+        "blob": "411a508a7634a87cc3ab337df31ddec0dfdf9b9d",
+        "bytes": 41040,
+        "sha256": "ad87dbe4d2713759fbe5a0ad76f3fbc3604c820c996c39c03cf47c6b9589d76f"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/part12.js",
+      "old": null,
+      "new": {
+        "blob": "7ed763d9dc3932feecbb40cc9fedc20ecdad52e2",
+        "bytes": 2770,
+        "sha256": "260a9236750c96438ec9104e10f8674b976833f4ab8aa811ae1b7f71d70c7a4c"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/shared-course-hubs.json",
+      "old": {
+        "blob": "02181fad515504d59cedb3deaf72c1fd69329056",
+        "bytes": 1471082,
+        "sha256": "5148e175a40450ebf8046a96c9ba3f66c11cf8eed761c55739e79ffba4305295"
+      },
+      "new": {
+        "blob": "030f188e6fb7348212be1d0ecfddd704dc28b4a2",
+        "bytes": 1474322,
+        "sha256": "bfa52a75cbee593df48766e78d571f9a54569bf3128efd341a07b2a6023041ff"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/shared-navigation.json",
+      "old": {
+        "blob": "0cf68c9c4e693b3de663b209734f776229545fa5",
+        "bytes": 12460794,
+        "sha256": "6784e86482cef8e4c40b1e8f7b1e24f3bfb1223911af735c15d53e2bb939e22c"
+      },
+      "new": {
+        "blob": "74a5e836e654811f1971c3649d8eeaac7dc1e900",
+        "bytes": 12471712,
+        "sha256": "24317d462d1dd7725f381958b3f791b20ef2e31a5bf4816dc42740fc5289f940"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/part12-course-integration.md",
+      "old": null,
+      "new": {
+        "blob": "f7be2e8ea52008f6a8c73f7b7ca044088744a713",
+        "bytes": 7788,
+        "sha256": "b4b878b7b574b9e15461209e34bee1eed8f8d15918bb14ffbb3ec24c0a787eb2"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/course-hubs-audit.cjs",
+      "old": {
+        "blob": "b3f4190fa2b79aae3636032bf608d8434fdf0269",
+        "bytes": 14084,
+        "sha256": "adc9c64ba3d20fc4f6287fc4cc9a652c584a2f82748f8860496aa28c103c60c8"
+      },
+      "new": {
+        "blob": "34071aa37c30751f5c1e245661e959c46fe46a17",
+        "bytes": 14524,
+        "sha256": "35097f001421e87493eb05acdbba81485415648f70f4a33ab6228d514414b282"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/optional-part12-browser.cjs",
+      "old": null,
+      "new": {
+        "blob": "9e1f66f18e1f16d00098c9634259cd1ba1a4a3c9",
+        "bytes": 8294,
+        "sha256": "ba4f4dbd6520d84efddc9e91cfc622e4a0cf32adffd2f3417faae5dbfca1b0a4"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/optional-part12.cjs",
+      "old": null,
+      "new": {
+        "blob": "ab83ee54f7e1c478c46f813360e2785934b84750",
+        "bytes": 4775,
+        "sha256": "7794ba785f7a4e07db499123be084e9071f2b7e28b21fea18760bb5db1e99efd"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/shared-navigation-audit.cjs",
+      "old": {
+        "blob": "f2d93ebbda26c76a60d8808c9d886f1f06f3bb17",
+        "bytes": 20764,
+        "sha256": "af1b61fbaecba23178187f09a8c8eb7ef41290fad4cd370ab664b0ceac02ece1"
+      },
+      "new": {
+        "blob": "c3d911bd3f968c1f3fc7686a4dd9532d6e784b2f",
+        "bytes": 21295,
+        "sha256": "44a58f42a721705d2d6f37688033a194c1c30ef94d9eefbfb04659226c98ad9c"
+      }
+    }
+  ],
+  "artifact_sha256": {
+    "optional-part12-on-actual159.bundle": "a82f292cd37d8acc04d4b358eb79099f27cdc320ba8d881080e18a4f2dba55b2",
+    "optional-part12-on-actual159.patch": "fa8bc38913d60e95cfdab8b5a350dc416f83e8f800fc5ede264c03ddd1e6e951"
+  }
+}
