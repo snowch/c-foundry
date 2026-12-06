@@ -1,0 +1,7 @@
+PASS browser Linux bundle: 1516 files, 1860129 bytes, reproducible and source-only
+Traceback (most recent call last):
+  File "/dev/shm/sol232-ne-prep-archive-eie4r6px/c-foundry/tools/build_browser_linux.py", line 43, in <module>
+    assert archive_path.read_bytes()==data,'Rebuild the browser Linux bundle: python3 tools/build_browser_linux.py'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rebuild the browser Linux bundle: python3 tools/build_browser_linux.py
+PASS browser Linux bundle: 1520 files, 1875257 bytes, reproducible and source-only

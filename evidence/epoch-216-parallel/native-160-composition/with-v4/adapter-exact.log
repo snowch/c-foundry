@@ -1,0 +1,4 @@
+PASS fixed 43 routes, 54 manual anchors (3 separate), actual exact source/manifest/header/reference/CP provenance and wrong-target controls
+PASS 149 authentic retained host records: 74 actual stdout summaries; 69 legacy incomplete captures raw; 6 genuine failed captures raw; 15 successful wrong-value outputs remain observations, not passes
+PASS independent asynchronous input/record snapshot, exact run index/shape, contradictory aliases and pinned full 98-file map; 56 complete CP host observations downgraded raw without map; guest CP provenance HOLD always raw
+PASS 64 independent both-stage missing/malformed/true flags and fields; guest identity/stale/unknown/invalid controls only. NO actual guest/UI result claimed.

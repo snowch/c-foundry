@@ -1,0 +1,10 @@
+PASS actual source-only NE2 persistence/3 edit selection/draft/download/no guest
+PASS actual source-only NE2 persistence/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 persistence/6 edit selection/draft/download/no guest
+PASS actual source-only NE2 recovery/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/1 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/2 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/3 edit selection/draft/download/no guest
+PASS actual source-only NE2 concurrent-storage/4 edit selection/draft/download/no guest
+PASS actual source-only NE2 maintenance/2 edit selection/draft/download/no guest
+PASS nine exact saved offline source drafts, both 47.2 paths, no guest execution

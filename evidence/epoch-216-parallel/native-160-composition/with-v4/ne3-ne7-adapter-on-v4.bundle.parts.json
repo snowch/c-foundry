@@ -1,0 +1,20 @@
+{
+  "scope": "Exact evidence-only unaltered bytes, not actual branch publication",
+  "file": "ne3-ne7-adapter-on-v4.bundle",
+  "bytes": 1984502,
+  "sha256": "e247d73b2998a6dc41381a36292432cf8201eb13cc218c14c215fc2778657566",
+  "parts": [
+    {
+      "name": "ne3-ne7-adapter-on-v4.bundle.part-001",
+      "bytes": 1572864,
+      "sha256": "8662384d88a1304722033383a82bb3d4620ac8e63b8f4113b6daefe8f56191b8",
+      "gitBlob": "fde6e5d64de18e5b5ebe1693ff81265bfd017c4d"
+    },
+    {
+      "name": "ne3-ne7-adapter-on-v4.bundle.part-002",
+      "bytes": 411638,
+      "sha256": "7acd01987c5a5cf3e4f6cec6eba03ecff6f237d1e41ec85d792ed17d93dd0872",
+      "gitBlob": "1ad31a1c547a0ab9e79f1832b43996ecba0d9bab"
+    }
+  ]
+}

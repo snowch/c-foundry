@@ -1,0 +1,20 @@
+{
+  "scope": "Exact evidence-only unaltered bytes, not actual branch publication",
+  "file": "github-actions-artifact-16013368533.zip",
+  "bytes": 2755412,
+  "sha256": "4506a3590b8c1c109156e0772fa2d3f62747b7ef392d39df571591bed2a7561b",
+  "parts": [
+    {
+      "name": "github-actions-artifact-16013368533.zip.part-001",
+      "bytes": 1572864,
+      "sha256": "22d24ba82ee3acd33c4508557d576df3f3c0d4480eaded6a96ad8a5aa0e04342",
+      "gitBlob": "bdb3401daa8661ea53a7cc6218a3e2b7c72d5df2"
+    },
+    {
+      "name": "github-actions-artifact-16013368533.zip.part-002",
+      "bytes": 1182548,
+      "sha256": "2ff149377b159a5ddf594b3b9fc5380d5167e07f76eb96bfdc077fc4a28f4449",
+      "gitBlob": "26898d6d415cefb065e11a2e9e091a21d3b2a944"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "scope": "source-composition-only; no registry/runtime/guest integration",
+  "modules": {
+    "3": [
+      "ship/5",
+      "ship/6",
+      "ship/7",
+      "c-guarantees/8",
+      "c-guarantees/9",
+      "c-guarantees/10",
+      "portable-c/1",
+      "portable-c/4",
+      "portable-c/9",
+      "hardening-tinydb/2"
+    ],
+    "4": [
+      "os-processes/1",
+      "os-processes/2",
+      "os-fd-io/1",
+      "os-fd-io/2",
+      "os-readiness/1",
+      "os-readiness/2",
+      "os-readiness/3",
+      "os-ipc/2",
+      "os-ipc/3",
+      "os-loopback/1",
+      "os-loopback/2",
+      "os-loopback/3"
+    ],
+    "5": [
+      "atomics/1",
+      "atomics/2",
+      "atomics/3",
+      "atomics/4",
+      "multi-client/1",
+      "multi-client/3",
+      "isolation/1"
+    ],
+    "6": [
+      "typed-transactions/1",
+      "typed-transactions/3",
+      "bounded-coordinator/1",
+      "bounded-coordinator/2",
+      "bounded-coordinator/3",
+      "snapshot-workers/1",
+      "snapshot-workers/2"
+    ],
+    "7": [
+      "service-frames/1",
+      "service-frames/2",
+      "service-frames/3",
+      "local-db-service/1",
+      "local-db-service/2",
+      "local-db-service/3",
+      "local-db-service/4"
+    ]
+  },
+  "prepCount": 43,
+  "prior": [
+    "files-bytes/1",
+    "typed-transactions/2",
+    "reliability/1",
+    "os-mapping/1",
+    "os-mapping/2",
+    "threads/1",
+    "threads/2",
+    "threads/3",
+    "coordination/1",
+    "coordination/2",
+    "coordination/3"
+  ],
+  "paused": [
+    "persistence/3",
+    "persistence/4",
+    "persistence/6",
+    "recovery/4",
+    "concurrent-storage/1",
+    "concurrent-storage/2",
+    "concurrent-storage/3",
+    "concurrent-storage/4",
+    "maintenance/2"
+  ],
+  "inline": [
+    "multi-client/2",
+    "isolation/2",
+    "isolation/3"
+  ],
+  "gdb": [
+    "files-bytes/7",
+    "ship/8"
+  ],
+  "workedCount": 63,
+  "actualNativeOnlyCount": 65,
+  "allDisjoint": true,
+  "allWorkedHaveSingleAcceptedManifestCase": true,
+  "currentTerminalMapExact20": true,
+  "NE3NE7NotInPrimaryMap": true
+}
