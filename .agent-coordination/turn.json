@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T14:20:46.000Z",
-  "expires_at": "2026-12-06T14:50:46.000Z",
+  "heartbeat_at": "2026-12-06T14:43:07.000Z",
+  "expires_at": "2026-12-06T15:13:07.000Z",
   "finished_at": null,
-  "outcome": "F4 initial learner120 cap canceled after all56 invocations and15 digests/8 of16 restores; independent measured learner160-only correction current fcfe59b1, fresh exact run active. F3 public verified. Independent restore-sharding local feasibility completed; no mandatory gate changes.",
+  "outcome": "F4 exact learner160 current15 successful, independent fresh approvals; remaining actual learner/reference/OS/browser. Optional #104 fresh two-shard actual restore-only experiment active, no required gate substitution. F3 public verified; F5 latest helper ready.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -324,7 +324,12 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7458394526",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458371324",
     "https://github.com/snowch/c-foundry/pull/158#issuecomment-7458902930",
-    "https://github.com/snowch/c-foundry/actions/runs/47660197941"
+    "https://github.com/snowch/c-foundry/actions/runs/47660197941",
+    "https://github.com/snowch/c-foundry/pull/158#issuecomment-7458929045",
+    "https://github.com/snowch/c-foundry/pull/158#issuecomment-7458938927",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458918330",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459092390",
+    "https://github.com/snowch/c-foundry/actions/runs/47661490004"
   ],
   "recovery_history": [
     {
@@ -364,5 +369,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T14:20:46.000Z"
+  "updated_at": "2026-12-06T14:43:07.000Z"
 }
