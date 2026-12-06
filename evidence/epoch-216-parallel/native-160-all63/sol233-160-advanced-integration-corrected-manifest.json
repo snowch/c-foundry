@@ -1,0 +1,104 @@
+{
+  "base": "a258017947277742184e4dd10ae959ab61c8bb15",
+  "candidate": "e985eba6ab589ba0bbcc2562defc4d2ca7235c6b",
+  "tree": "1dba557fa1d6f58cac1b383ff2244c4e6f84ec8a",
+  "scope": "Narrow independent all63 receipt association correction and isolated manifest fault harness; actual guest HOLD, no remote or release claim.",
+  "bundle": {
+    "path": "/workspace/scratch/sol233-160-advanced-integration-corrected.bundle",
+    "sha256": "43d2b9b8cb7fcfb458c9c0ab783a8173662e5653506f773c3e49df193f352b87",
+    "bytes": 8347
+  },
+  "sourceOnlyRelease": {
+    "id": "027a99b32febe9e0268b9b33b8f66d12e57df5ba8adde9ba3ea60b05ffd644e8",
+    "date": "2026-12-06",
+    "receiptSha256": "5e5a5159be562039008048255e4b8b0a25e45dfffdfde56795568d3bac010b72",
+    "files": 258,
+    "bytes": 56765449,
+    "siteFingerprint": "181a3802dbd87846701f4b3683e1986a04ce1d2bad1dece990ec88fab30b657f"
+  },
+  "sharedRuntime": {
+    "rows": 4910,
+    "unchangedControlledFields": 2700,
+    "states": 188
+  },
+  "files": [
+    {
+      "path": "dist/browser-linux.js",
+      "old": {
+        "blob": "6950fc001824b88d855a5fd8a08ae17efc573d46",
+        "bytes": 76826,
+        "sha256": "6f01eed461bb46a46cb2344e4d630ff0f440d2dcea9cf24255d9b8f90ebd553f"
+      },
+      "new": {
+        "blob": "f936004864f862b9862d36e166c1b5c8f0791cf8",
+        "bytes": 79417,
+        "sha256": "007da9570c0c2024e584bcc8fae9b5f16fc0b05051f989c98daebd64c83ab28f"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-advanced-integration.md",
+      "old": {
+        "blob": "17d3685d01bb29e147adac07492ee255e5083175",
+        "bytes": 5157,
+        "sha256": "9a3433a35a65d2939e60f0433de768860899008ec0e989b9f610e4ce2d2e6daf"
+      },
+      "new": {
+        "blob": "8b2b5bcb663e6451cc0a10585dcf6ecab6938c1f",
+        "bytes": 6759,
+        "sha256": "7f734528f2cda3a2eea466af8a5a5fc4978ed3e102f7cf58bf0d8515f2cf9283"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "a4c9f0eabbfd31bf669be379d8d5ab27713b64a0",
+        "bytes": 4156177,
+        "sha256": "0870104e7b829dd9e4e26aad96960ae4b3e58f70d0fb00ed4a2866ccbdceffcd"
+      },
+      "new": {
+        "blob": "593123102048d5c3e042c44dd22917a3d70f24f0",
+        "bytes": 4165074,
+        "sha256": "93128b1c977f6d599bdae4fa3926c89df94a080c186e27f6d002e57b541759ed"
+      }
+    },
+    {
+      "path": "tests/native-advanced-adapter-worker.cjs",
+      "old": {
+        "blob": "873d8d3e3edac0be93a897c1ba1b571e5b08eea5",
+        "bytes": 3914,
+        "sha256": "3a40fd97fdd7b2e571ccff1a2dcbe7795bed8e8d637021a905af04ddaf9545ce"
+      },
+      "new": {
+        "blob": "a1af55454bc90eafb184eec61c8bc021fbb25e1c",
+        "bytes": 6093,
+        "sha256": "26858301e67e4a280ee305f7ba65fa06c84f033b786b2a6a44e310da369701a7"
+      }
+    },
+    {
+      "path": "tests/native-advanced-browser.cjs",
+      "old": {
+        "blob": "bd1d451133a15c700a593eb8b7d3f4008a20c1cd",
+        "bytes": 6582,
+        "sha256": "93714460b44e390ee615de497b0170f09c8e392007c87ee29a559396c61b1314"
+      },
+      "new": {
+        "blob": "9153d6d6b852303c82e681ba7b4367b2279a332d",
+        "bytes": 7518,
+        "sha256": "89ad9e8a7cafe7f375069407667f6bef7f3852c4e26cff2d9aea971df8bfe256"
+      }
+    },
+    {
+      "path": "tests/native-advanced-presentation-browser.cjs",
+      "old": {
+        "blob": "c93feb94a87aa8839e525b98786eac232b5666ed",
+        "bytes": 5371,
+        "sha256": "768d053bcda207af40a4681cd11860ef3ab3b87ad688e9e8ac1c457495e1b294"
+      },
+      "new": {
+        "blob": "599b72c215dfc3f3a063a71167454a58d95eba0b",
+        "bytes": 7043,
+        "sha256": "58838f75171defdbff3a867baecfcd1c63fefd406d86763ac755d81e448fd6ef"
+      }
+    }
+  ]
+}
