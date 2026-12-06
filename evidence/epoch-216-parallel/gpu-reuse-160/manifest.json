@@ -1,0 +1,133 @@
+{
+  "purpose": "Evidence-only actual optional GPU and reuse trial, provisional #160 exact bundle; no accepted-main/required gate or publication claim",
+  "160_prerequisite": "6f74af359e747880456e8e24aad6b166d435b505",
+  "160_head": "063c64effd3f716521fd98365e7513075ed464dd",
+  "artifacts": [
+    {
+      "name": "gpu-part12-artifact.zip",
+      "size": 246161,
+      "sha256": "8aa69389a6fd05bcc172fe1d9dfb649e657eccf9e7684943698e9ee68ea07a09",
+      "parts": [
+        {
+          "name": "gpu-part12-artifact.zip.part-001",
+          "offset": 0,
+          "size": 246161,
+          "sha256": "8aa69389a6fd05bcc172fe1d9dfb649e657eccf9e7684943698e9ee68ea07a09",
+          "git_blob": "4ea1ab3d4b03c0e88bc9290ee1d3845ae6d9789f"
+        }
+      ]
+    },
+    {
+      "name": "gpu-part12-review.md",
+      "size": 8576,
+      "sha256": "eb297bb47f9504d434b39ad8cb6b2a2bd58358a0556b03de618eac160fc8dea9",
+      "parts": [
+        {
+          "name": "gpu-part12-review.md.part-001",
+          "offset": 0,
+          "size": 8576,
+          "sha256": "eb297bb47f9504d434b39ad8cb6b2a2bd58358a0556b03de618eac160fc8dea9",
+          "git_blob": "2d07e0aba0a74aa57d4621e03b3e8d98c6889f9a"
+        }
+      ]
+    },
+    {
+      "name": "reuse-proof.zip",
+      "size": 1189,
+      "sha256": "a16bd12f76b0c84f39111d2ac3936634c0cef8742ce68098234f84055d4ea12d",
+      "parts": [
+        {
+          "name": "reuse-proof.zip.part-001",
+          "offset": 0,
+          "size": 1189,
+          "sha256": "a16bd12f76b0c84f39111d2ac3936634c0cef8742ce68098234f84055d4ea12d",
+          "git_blob": "372b5d415c054db92491a5fc520f77c51017d056"
+        }
+      ]
+    },
+    {
+      "name": "reuse-evidence.zip",
+      "size": 2642166,
+      "sha256": "c2321b52ba38b652a5955bb5734e5c92fc0bc50acace3b7b8419abfe3a667490",
+      "parts": [
+        {
+          "name": "reuse-evidence.zip.part-001",
+          "offset": 0,
+          "size": 1572864,
+          "sha256": "69406e53bf01210a81bdc6078584995444ff538bb94aa31b5deb7e02a4d40155",
+          "git_blob": "603e7bd0060b60f8d2a0b8bb9c8befbe1b672513"
+        },
+        {
+          "name": "reuse-evidence.zip.part-002",
+          "offset": 1572864,
+          "size": 1069302,
+          "sha256": "2a868b3033652286475d3953a64288256278f0f9cd44a8a99e2e61fe2f6ea658",
+          "git_blob": "dc668ee25973aa6dd8522e3f1cd8313094f982a3"
+        }
+      ]
+    },
+    {
+      "name": "uncached-proof.zip",
+      "size": 1148,
+      "sha256": "827407734e9c830f714cb5245e62a2143aed17278399c75c4b0a629370ca9201",
+      "parts": [
+        {
+          "name": "uncached-proof.zip.part-001",
+          "offset": 0,
+          "size": 1148,
+          "sha256": "827407734e9c830f714cb5245e62a2143aed17278399c75c4b0a629370ca9201",
+          "git_blob": "9590f8610ad94ef1279490f7bce3b5eaa8dc5bdc"
+        }
+      ]
+    },
+    {
+      "name": "uncached-evidence.zip",
+      "size": 2604391,
+      "sha256": "b1d200ec6f26c4a23907baee45e570abc98c3d7bb7405fecd4fbf1136ea59abb",
+      "parts": [
+        {
+          "name": "uncached-evidence.zip.part-001",
+          "offset": 0,
+          "size": 1572864,
+          "sha256": "edd4931d401347e2b424b7c14497e3ac67470c0f55f9ebb9dcb073cf0155d3d5",
+          "git_blob": "76e743fc48d2d1e8cdfe73690d5c527365f03537"
+        },
+        {
+          "name": "uncached-evidence.zip.part-002",
+          "offset": 1572864,
+          "size": 1031527,
+          "sha256": "0ea52f1cca1506d5023862436d526135b81b8496ff3003cb05fc6198576ac19e",
+          "git_blob": "661f10648c26bd461b23b94a35604466d47410b0"
+        }
+      ]
+    },
+    {
+      "name": "reuse-review.md",
+      "size": 8202,
+      "sha256": "da09ab72f9154de9ad1266126d1f03f98ffb9e66896f92df9f5aaf744999942d",
+      "parts": [
+        {
+          "name": "reuse-review.md.part-001",
+          "offset": 0,
+          "size": 8202,
+          "sha256": "da09ab72f9154de9ad1266126d1f03f98ffb9e66896f92df9f5aaf744999942d",
+          "git_blob": "5fb1fb4d9e1abb31cb1d97cd61e09f7855af15c4"
+        }
+      ]
+    },
+    {
+      "name": "160-pilot.bundle",
+      "size": 87763,
+      "sha256": "d5797063b320b28d94769b9fb4464547aaa9c89ee5ca2f7b81b2640fa209a7a8",
+      "parts": [
+        {
+          "name": "160-pilot.bundle.part-001",
+          "offset": 0,
+          "size": 87763,
+          "sha256": "d5797063b320b28d94769b9fb4464547aaa9c89ee5ca2f7b81b2640fa209a7a8",
+          "git_blob": "6564f79d842a5578c0deeecda4183338ad147aa5"
+        }
+      ]
+    }
+  ]
+}
