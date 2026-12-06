@@ -2,7 +2,7 @@
   "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 54,
   "part": 9,
-  "reviewedItems": 188,
+  "reviewedItems": 195,
   "routes": {
     "#/chapter/simd-dispatch": {
       "prerequisites": [
@@ -26,7 +26,7 @@
         "#/chapter/simd-compiler",
         "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 46
+      "reviewedItems": 53
     },
     "#/chapter/simd-dispatch/3": {
       "prerequisites": [
@@ -105,7 +105,7 @@
     {"route": "#/chapter/simd-dispatch/1", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "interaction", "evidence": "browser", "items": [["a1", "add", null, "Check your understanding"]]},
     {"route": "#/chapter/simd-dispatch/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "none", "rationale": "navigation", "evidence": "route", "items": [["a1", "add", null, "NEON, Wasm SIMD and scalable vectors"]]},
     {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.intro", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "The same predicate can use different instruction families, but only when the compilation and execution environment support them."]]},
-    {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.explanation", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module."], ["a2", "add", null, "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable."], ["a3", "add", null, "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix."], ["a4", "add", null, "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."]]},
+    {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.explanation", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module."], ["a2", "add", null, "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable."], ["a3", "add", null, "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix."], ["a4", "add", null, "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."], ["a5", "add", null, "Optional qualified AArch64 experiment on external Linux: choose Read the standalone guide (no guest; readable after saving the offline course)."], ["a6", "add", null, "While online, open Browser Linux only to choose Download course source bundle (optional); do not start the guest."], ["a7", "add", null, "On the external computer, extract with tar -xzf c-foundry-browser.tar.gz and read c-foundry/docs/qualified-execution.md."], ["a8", "add", null, "To edit here first, use Edit a course file in this browser and Download edited file, not Run edited source in Linux; browser Back returns to this lesson."], ["a9", "add", null, "The guide uses actual separately built NEON/SVE kernels in external QEMU, not the i586 guest; predict six selections at limit zero, then edit the first score from -7 to 0 and check seven."], ["a10", "add", null, "SVE runs with 4, 8, 12, 16, 32 and 64 int32 lanes and a live-tail predicate."], ["a11", "add", null, "No physical performance inference."]]},
     {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.code.output.line92", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "n=%zu:"]]},
     {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.code.output.line93", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, " %zu"]]},
     {"route": "#/chapter/simd-dispatch/2", "source": "dist/part10.js", "field": "topics.2.code.output.line97", "severity": "none", "rationale": "chapter", "evidence": "review", "items": [["a1", "add", null, "capability=%s packed-auto=%zu packed-forced=%zu\\n"]]},

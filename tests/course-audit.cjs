@@ -821,6 +821,12 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
   const f1=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-column-analytics-delta.json','utf8'));
   const f1Rows=new Map(f1.items.map(r=>[keyOf(r),r]));
   assert.equal(f1Rows.size,f1.items.length);
+  // #153 follows accepted F1; keep F1's historical delta intact, then replay
+  // only the reviewed guide pointers and scoped exporter change to current.
+  const qualified=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-qualified-execution-delta.json','utf8'));
+  const qualifiedItems=[...qualified.items,...qualified.exporterItems];
+  assert.equal(new Map(qualifiedItems.map(r=>[keyOf(r),r])).size,qualifiedItems.length);
+  assert.deepEqual(qualifiedItems.map(r=>r.chapter).sort(),['files-bytes','maintenance','simd-dispatch']);
 
 
   function verifyDelta(original,current,changed,chapterId){
@@ -884,7 +890,13 @@ if (mode === '--e24-inventory' || mode === '--e3-inventory' || mode === '--f1-in
     if(mode==='--os-loopback-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,e3.baseline),collect(chapterId,f1.baseline),loopback,chapterId);
     const analytics=f1.items.filter(r=>r.chapter===chapterId);
     for(const r of analytics){assert.notDeepEqual(r.original,r.replacement);assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);}
-    if(mode==='--column-analytics-baseline'||mode==='--baseline')verifyDelta(collect(chapterId,f1.baseline),chapter,analytics,chapterId);
+    const qualification=qualifiedItems.filter(r=>r.chapter===chapterId);
+    for(const r of qualification){assert.notDeepEqual(r.original,r.replacement);assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);}
+    if(mode==='--column-analytics-baseline'||mode==='--baseline'||mode==='--qualified-execution-baseline'){
+      const acceptedF1=collect(chapterId,qualified.acceptedPredecessor);
+      if(mode!=='--qualified-execution-baseline')verifyDelta(collect(chapterId,f1.baseline),acceptedF1,analytics,chapterId);
+      verifyDelta(acceptedF1,chapter,qualification,chapterId);
+    }
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
