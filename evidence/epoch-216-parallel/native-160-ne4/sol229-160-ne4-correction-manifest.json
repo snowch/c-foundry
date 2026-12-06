@@ -1,0 +1,15 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "parent": "0b4a5001f2fed5b2769b0b53fd63a02f96e7edac",
+  "commit": "13f284a31684ea6f0a21e975a2a4696dc02b0df7",
+  "tree": "37616b32faf3be5f5adef08ea6ec280070b19424",
+  "scope": "NE4 pre-UI corrections; actual host GCC only; Clang unavailable; guest/browser/live worker cap/offline/deployment pending",
+  "hostRecords": 47,
+  "files": {
+    "sol229-160-ne4-correction.bundle": "cc54d80ff6801b216609e23e2aee74203f04816fa5416f5d11ecfbf2c52249a8",
+    "sol229-160-ne4-correction-host-receipts.json": "aa94374005e846c84319e624fc262d22533efa091c5a1b86d81b9244ba2f1cc4",
+    "sol229-160-ne4-correction-host.log": "c5eabc2a108fa4546653c75509a5c48c711f0a7368e13774d95e7602d590c91e",
+    "sol229-160-ne4-correction-original-checks.log": "554aa1c622c89fe0f18391b156aa95ee14705ccfbcab032290a78a8ab4952bdd",
+    "sol229-160-ne4-correction-handoff.md": "9c74ab277d9e24f5484df5fd4fc1433054ad2f7dbb4a841a8da8735396394976"
+  }
+}

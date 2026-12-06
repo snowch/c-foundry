@@ -1,0 +1,1827 @@
+{
+  "scope": "actual-host-only",
+  "records": [
+    {
+      "route": "os-processes/1",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-1/main.c"
+      ],
+      "sourceSha256": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a",
+      "shippedSha256": {
+        "README.md": "bc4cb53951e16204def837d60aeba4572c3c2c66d7a4a8f68fb8fb3cfb9a806e",
+        "main.c": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "parent=3 bytes=4 message=C17! child_status=7\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/1",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-1/main.c"
+      ],
+      "sourceSha256": "923feb3295babb192cb3ff414d3121f216e79be1736ffe918504952f373c225c",
+      "shippedSha256": {
+        "README.md": "bc4cb53951e16204def837d60aeba4572c3c2c66d7a4a8f68fb8fb3cfb9a806e",
+        "main.c": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "parent=3 bytes=4 message=C23? child_status=9\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/1",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-1/main.c"
+      ],
+      "sourceSha256": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a",
+      "shippedSha256": {
+        "README.md": "bc4cb53951e16204def837d60aeba4572c3c2c66d7a4a8f68fb8fb3cfb9a806e",
+        "main.c": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "parent=3 bytes=4 message=C17! child_status=7\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/2",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-2/main.c"
+      ],
+      "sourceSha256": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1",
+      "shippedSha256": {
+        "README.md": "d4e33af18f67af77f7849abd1379504de9e077d3d37ad68156faa5bd25cc4b9a",
+        "main.c": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "child_status=9 exec_demo_ok=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/2",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-2/main.c"
+      ],
+      "sourceSha256": "60c79f3dd98375f7076a75737649af715dd8d96ff5bf099895996320559c0a39",
+      "shippedSha256": {
+        "README.md": "d4e33af18f67af77f7849abd1379504de9e077d3d37ad68156faa5bd25cc4b9a",
+        "main.c": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "child_status=6 exec_demo_ok=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/2",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-2/main.c"
+      ],
+      "sourceSha256": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1",
+      "shippedSha256": {
+        "README.md": "d4e33af18f67af77f7849abd1379504de9e077d3d37ad68156faa5bd25cc4b9a",
+        "main.c": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "child_status=9 exec_demo_ok=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/1",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-1/main.c"
+      ],
+      "sourceSha256": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053",
+      "shippedSha256": {
+        "README.md": "5ff27c6983555328333c9fc1b56894fbc62b18e3433182eff6014d7bd479a1f0",
+        "main.c": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "bytes=4 message=C17! at_least_two_reads=1 eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/1",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-1/main.c"
+      ],
+      "sourceSha256": "fb18da321264b1eef41e7daeda083c051b425bab19952ff97c72f8ab37380700",
+      "shippedSha256": {
+        "README.md": "5ff27c6983555328333c9fc1b56894fbc62b18e3433182eff6014d7bd479a1f0",
+        "main.c": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "bytes=4 message=C23? at_least_two_reads=1 eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/1",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-1/main.c"
+      ],
+      "sourceSha256": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053",
+      "shippedSha256": {
+        "README.md": "5ff27c6983555328333c9fc1b56894fbc62b18e3433182eff6014d7bd479a1f0",
+        "main.c": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "bytes=4 message=C17! at_least_two_reads=1 eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/2",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-2/main.c"
+      ],
+      "sourceSha256": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a",
+      "shippedSha256": {
+        "README.md": "43c49e4a19a9997179298d0f26ac5ecc614a5d92a32bfea15e8d722ddb42988b",
+        "main.c": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/2",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-2/main.c"
+      ],
+      "sourceSha256": "3c4f805c25b0f24ff49bbb62bc9f2c62e0c6d5847870d27456e3191ab8ffbb73",
+      "shippedSha256": {
+        "README.md": "43c49e4a19a9997179298d0f26ac5ecc614a5d92a32bfea15e8d722ddb42988b",
+        "main.c": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "interrupted done=4 bytes=C23? failed=0 calls=4\npartial done=2 bytes=C2 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/2",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-2/main.c"
+      ],
+      "sourceSha256": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a",
+      "shippedSha256": {
+        "README.md": "43c49e4a19a9997179298d0f26ac5ecc614a5d92a32bfea15e8d722ddb42988b",
+        "main.c": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "bab4e9fbc9f7bfc33ee7bec63a08ce4ce6f5d52eccb0565f0b46066a83b2e38e",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "empty_timeout=1 ready=1 drained=C23? eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/2",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-2/main.c"
+      ],
+      "sourceSha256": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab",
+      "shippedSha256": {
+        "README.md": "58a2318b104e18a513a1417f2f44d99178abdabf1160246b10085d8e658353d0",
+        "main.c": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/2",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-2/main.c"
+      ],
+      "sourceSha256": "c99871a5ee20d6e1741ec8d03173132ee8980a4c14f692986628c2b60779ba82",
+      "shippedSha256": {
+        "README.md": "58a2318b104e18a513a1417f2f44d99178abdabf1160246b10085d8e658353d0",
+        "main.c": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "would_block=1 bytes=NO eof=1 scripted=OK timeout_error_budget=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/2",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-2/main.c"
+      ],
+      "sourceSha256": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab",
+      "shippedSha256": {
+        "README.md": "58a2318b104e18a513a1417f2f44d99178abdabf1160246b10085d8e658353d0",
+        "main.c": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/3",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-3/main.c"
+      ],
+      "sourceSha256": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19",
+      "shippedSha256": {
+        "README.md": "e48db1d65f09930da31e19581a3ede8c9063329fcad1e436dc8c7940de16a08e",
+        "main.c": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "before=1 flag_set=1 restart_requested=0\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/3",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-3/main.c"
+      ],
+      "sourceSha256": "c6ced8066f4738b17957d0fff0bc7560b22cb5e53faed1671f6cd9096d773c73",
+      "shippedSha256": {
+        "README.md": "e48db1d65f09930da31e19581a3ede8c9063329fcad1e436dc8c7940de16a08e",
+        "main.c": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "before=1 flag_set=1 restart_requested=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/3",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-3/main.c"
+      ],
+      "sourceSha256": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19",
+      "shippedSha256": {
+        "README.md": "e48db1d65f09930da31e19581a3ede8c9063329fcad1e436dc8c7940de16a08e",
+        "main.c": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "before=1 flag_set=1 restart_requested=0\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/2",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-2/main.c"
+      ],
+      "sourceSha256": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1",
+      "shippedSha256": {
+        "README.md": "149a38bae89a9ad6d8c92200ef32520bcd7939c7e5360a2b508ee992d3b57b57",
+        "main.c": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/2",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-2/main.c"
+      ],
+      "sourceSha256": "1522ae8df7ab2dedc9d2a38265e49d8c51ea1355370044f0178aa540e037b67b",
+      "shippedSha256": {
+        "README.md": "149a38bae89a9ad6d8c92200ef32520bcd7939c7e5360a2b508ee992d3b57b57",
+        "main.c": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C23?,NO request_eof=1 reply=Y reply_eof=1 epipe=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/2",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-2/main.c"
+      ],
+      "sourceSha256": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1",
+      "shippedSha256": {
+        "README.md": "149a38bae89a9ad6d8c92200ef32520bcd7939c7e5360a2b508ee992d3b57b57",
+        "main.c": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/3",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-3/main.c"
+      ],
+      "sourceSha256": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332",
+      "shippedSha256": {
+        "README.md": "e13faf2b4fbb330bd85c51ea24c782b2d40567983ae02045e871ff37c772da1d",
+        "main.c": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/3",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-3/main.c"
+      ],
+      "sourceSha256": "4ac27e3d8e31a0c19942748ca1927757b10b6476b834d8194265c6cb26def312",
+      "shippedSha256": {
+        "README.md": "e13faf2b4fbb330bd85c51ea24c782b2d40567983ae02045e871ff37c772da1d",
+        "main.c": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "actual=NO timeout=1 error=1 short_eof=1 budget=1 closed=10\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/3",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-3/main.c"
+      ],
+      "sourceSha256": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332",
+      "shippedSha256": {
+        "README.md": "e13faf2b4fbb330bd85c51ea24c782b2d40567983ae02045e871ff37c772da1d",
+        "main.c": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/1",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-1/main.c",
+        "native/examples/os-loopback-1/local.c"
+      ],
+      "sourceSha256": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9",
+      "shippedSha256": {
+        "README.md": "2f05b4f6b5c98af8ea32c13ad7a4b98dbb1f60c57318e93a54da19f8ac349f5f",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/1",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-1/main.c",
+        "native/examples/os-loopback-1/local.c"
+      ],
+      "sourceSha256": "4404dfd53a44b428db551f8c93b0a7b00aa6fdc18b96abcf9b1b2b9e32c9ed73",
+      "shippedSha256": {
+        "README.md": "2f05b4f6b5c98af8ea32c13ad7a4b98dbb1f60c57318e93a54da19f8ac349f5f",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "loopback=1 assigned_port=1 accepted=1 byte=Z closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/1",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-1/main.c",
+        "native/examples/os-loopback-1/local.c"
+      ],
+      "sourceSha256": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9",
+      "shippedSha256": {
+        "README.md": "2f05b4f6b5c98af8ea32c13ad7a4b98dbb1f60c57318e93a54da19f8ac349f5f",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/2",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-2/main.c",
+        "native/examples/os-loopback-2/local.c"
+      ],
+      "sourceSha256": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d",
+      "shippedSha256": {
+        "README.md": "0cfd9cbbddc77faa18336813c4bd2741be4d764d73a67750910c3ca7e1160b61",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/2",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-2/main.c",
+        "native/examples/os-loopback-2/local.c"
+      ],
+      "sourceSha256": "b297510bb92ddab7e0a9cc3c09d8a9a3a01f95fa73a9818daee7fbf4312025cd",
+      "shippedSha256": {
+        "README.md": "0cfd9cbbddc77faa18336813c4bd2741be4d764d73a67750910c3ca7e1160b61",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C23?,NO request_eof=1 reply=Y reply_eof=1 closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/2",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-2/main.c",
+        "native/examples/os-loopback-2/local.c"
+      ],
+      "sourceSha256": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d",
+      "shippedSha256": {
+        "README.md": "0cfd9cbbddc77faa18336813c4bd2741be4d764d73a67750910c3ca7e1160b61",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/3",
+      "case": "starter",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-3/main.c",
+        "native/examples/os-loopback-3/local.c"
+      ],
+      "sourceSha256": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a",
+      "shippedSha256": {
+        "README.md": "8e7e801fb82230bc0eab93406d81f42fa7d80b876959d318e63d6c1d20c18458",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "complete=C17! frames=1 incomplete=1 reply=N closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/3",
+      "case": "edited",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-3/main.c",
+        "native/examples/os-loopback-3/local.c"
+      ],
+      "sourceSha256": "55c77787b29bbd189872ad4e095e4d6458e88955d0213e06894a141313cdef15",
+      "shippedSha256": {
+        "README.md": "8e7e801fb82230bc0eab93406d81f42fa7d80b876959d318e63d6c1d20c18458",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "complete=C23? frames=1 incomplete=1 reply=N closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/3",
+      "case": "starter-after-edit",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-3/main.c",
+        "native/examples/os-loopback-3/local.c"
+      ],
+      "sourceSha256": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a",
+      "shippedSha256": {
+        "README.md": "8e7e801fb82230bc0eab93406d81f42fa7d80b876959d318e63d6c1d20c18458",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "complete=C17! frames=1 incomplete=1 reply=N closed=3\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/2",
+      "case": "child-only-status-change",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-2/main.c"
+      ],
+      "sourceSha256": "298e8d89b7e04d6245604724756393ef25ffc7b78c62d7dedf3ecedb79cfc8d5",
+      "shippedSha256": {
+        "README.md": "d4e33af18f67af77f7849abd1379504de9e077d3d37ad68156faa5bd25cc4b9a",
+        "main.c": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 5,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "child_status=6 exec_demo_ok=0\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-processes/1",
+      "case": "truncated-pipe",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-processes-1/main.c"
+      ],
+      "sourceSha256": "cd2441c22c6e6bed684bb20fafa91642b93a36f7bdfe91bdd8a2076481f9e96d",
+      "shippedSha256": {
+        "README.md": "bc4cb53951e16204def837d60aeba4572c3c2c66d7a4a8f68fb8fb3cfb9a806e",
+        "main.c": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 4,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-fd-io/2",
+      "case": "scripted-second-write-error",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-fd-io-2/main.c"
+      ],
+      "sourceSha256": "48c08de6caeca00b6a76a7c3642fa0eed1ca1439423ee45ca205e7a72958f182",
+      "shippedSha256": {
+        "README.md": "43c49e4a19a9997179298d0f26ac5ecc614a5d92a32bfea15e8d722ddb42988b",
+        "main.c": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "interrupted done=1 bytes=C failed=1 calls=2\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/2",
+      "case": "changed-script-does-not-meet-contract",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-2/main.c"
+      ],
+      "sourceSha256": "8aeb29401b703bb11bc533a3f731eaf9b6662254c2aec7d71783b8ade7c02f95",
+      "shippedSha256": {
+        "README.md": "58a2318b104e18a513a1417f2f44d99178abdabf1160246b10085d8e658353d0",
+        "main.c": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 2,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-ipc/2",
+      "case": "incomplete-local-pair-frame",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-ipc-2/main.c"
+      ],
+      "sourceSha256": "e3136fb2937d9f282e023814e3a69b39dfec94b62f16297f1de9f00b202934a2",
+      "shippedSha256": {
+        "README.md": "149a38bae89a9ad6d8c92200ef32520bcd7939c7e5360a2b508ee992d3b57b57",
+        "main.c": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 2,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-loopback/3",
+      "case": "complete-local-loopback-frame-in-incomplete-lesson",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-loopback-3/main.c",
+        "native/examples/os-loopback-3/local.c"
+      ],
+      "sourceSha256": "cb697cacf1197ad8d4a6a1a5999d866fbcc0c82c7551cf511081d5a5e1fc8ffa",
+      "shippedSha256": {
+        "README.md": "8e7e801fb82230bc0eab93406d81f42fa7d80b876959d318e63d6c1d20c18458",
+        "frame.h": "830c396553e7146678cacde1340eeef065fb57dc8f85a3a1d2ad84304385cdb9",
+        "framed.h": "9c35d06c424d14a9e60987e4b3eac0cd542796ac3ebc5c3d5f3d4de90554848b",
+        "local.c": "b69d0b9bf0633d49ef52a3f1b6c3434a17e9cd1116a1baff4fca2153b1e9e729",
+        "local.h": "80388a3f5ebea5b5593f2f8f71c061285f23dfc3d06a95467006cef8310b2229",
+        "main.c": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 1,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "host-stdout-truncated",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "5352d42ce830932fb3776435d85b31a16a2bb81d851af70504a693ef895b7386",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": true,
+        "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "host-stderr-truncated",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "d810645527474eeef79f7347895942a48a1d4b59672499b6d3db130bfae80eab",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+        "stderrTruncated": true,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "compile-error",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "95e27b58337a5bc24a6c9d0d61b47cdf4628a56d66f256d605b4686a62bd19de",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 1,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": "native/examples/os-readiness-1/main.c:1:2: error: #error NE4 controlled compiler failure\n    1 | #error NE4 controlled compiler failure\n      |  ^~~~~\n"
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "host-timeout",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "8d50652a6816fb041efac7ae22df3fd446be601dd000cdb513f11b08d20652d9",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": -9,
+        "timedOut": true,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    },
+    {
+      "route": "os-readiness/1",
+      "case": "recovered-current",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g"
+      ],
+      "sources": [
+        "native/examples/os-readiness-1/main.c"
+      ],
+      "sourceSha256": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9",
+      "shippedSha256": {
+        "README.md": "3885fcc95f314ccaa01b4fc84e650a11daa38b3a3b50cf60c58bd96f1dd66200",
+        "main.c": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9"
+      },
+      "build": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "",
+        "stderrTruncated": false,
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timedOut": false,
+        "stdoutTruncated": false,
+        "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+        "stderrTruncated": false,
+        "stderr": ""
+      }
+    }
+  ]
+}
