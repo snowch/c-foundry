@@ -26,6 +26,7 @@ class PagesCI(unittest.TestCase):
             "guest-upload-checks": [["node", "tests/linux-upload-guest.cjs"]],
             "guest-simd-checks": [["node", "tests/self-hosted-linux.cjs", "c", "simd"]],
             "guest-performance-checks": [["node", "tests/self-hosted-linux.cjs", "c", "performance"]],
+            "guest-os-checks": [["node", "tests/self-hosted-linux.cjs", "c", "os"]],
             "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "machine"]],
             "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-learner"]],
             "guest-reference-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-reference"]],
@@ -74,7 +75,7 @@ class PagesCI(unittest.TestCase):
         subprocess.run(["node", "--check", "tests/self-hosted-linux.cjs"], check=True)
         runner = Path("tests/self-hosted-linux.cjs").read_text()
         self.assertEqual(re.findall(r"journey\.run\('([^']+)'", runner),
-                         ["simd-foundations", "performance", "architecture", "tinydb", "tinydb-reference", "manual", "archive"])
+                         ["simd-foundations", "performance", "os", "architecture", "tinydb", "tinydb-reference", "manual", "archive"])
         self.assertEqual(runner.count("journey.begin('bootstrap')"), 1)
         self.assertEqual(runner.count("journey.complete()"), 1)
         self.assertEqual(runner.count("journey.verify()"), 1)
@@ -82,7 +83,50 @@ class PagesCI(unittest.TestCase):
         # substantive coverage and repeated bootstrap.
         hosted_modes = [command[-1] for command in GUEST_SHARDS.values()
                         if command[:3] == GUEST_LOCAL[1]]
-        self.assertCountEqual(hosted_modes, ["simd", "performance", "machine", "tinydb-learner", "tinydb-reference"])
+        self.assertCountEqual(hosted_modes, ["simd", "performance", "os", "machine", "tinydb-learner", "tinydb-reference"])
+
+    def assert_independent_performance_os_mapping(self, runner):
+        # Validate the actual runner callbacks, not only the abstract plan:
+        # both compiler loops stay intact, and the restored-object control
+        # runs once, outside the performance compiler loop.
+        perf, remainder = runner.split("await journey.run('performance',async()=>{", 1)[1].split(
+            "await journey.run('os',async()=>{", 1)
+        os = remainder.split("await journey.run('architecture',async()=>{", 1)[0]
+        compiler_loop = "for(const cc of ['gcc','clang']){"
+        self.assertEqual(perf.count(compiler_loop), 1)
+        self.assertEqual(os.count(compiler_loop), 1)
+        self.assertEqual(re.findall(
+            r"runTinydbStage\(send,frame,perfReport,'([^']+)'(\+cc)?,'([^']+)'(\+cc)?,(\d+),([^\n]+)",
+            perf), [
+            ("performance_", "+cc", "python3 -u tools/check_performance.py --guest --compiler ", "+cc", "420000",
+             "{compiler:cc},'test-results/performance-guest.json',lines=>{"),
+            ("performance_d2_", "+cc", "python3 -u tools/check_performance_d2.py --guest --compiler ", "+cc", "420000",
+             "{compiler:cc},'test-results/performance-guest.json',lines=>{"),
+            ("advanced_c_", "+cc", "python3 -u tools/check_advanced_c.py --guest --compiler ", "+cc", "420000",
+             "{compiler:cc},'test-results/performance-guest.json',lines=>{"),
+            ("restored_object_pilot_controls", "", "python3 -u tools/check_project_object_reuse.py", "", "420000",
+             "{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{"),
+        ])
+        self.assertIn("\n   }\n   await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls'", perf)
+        self.assertNotIn("tools/check_os_", runner)  # all delegated to one checked helper
+        self.assertNotIn("verifyGuestOsChecks(", perf)
+        self.assertIn(compiler_loop + "\n    await verifyGuestOsChecks(send,frame,osReport,cc);\n   }", os)
+        self.assertEqual(runner.count("verifyGuestOsChecks("), 1)
+        self.assertNotIn("runTinydbStage(", os)
+
+    def test_independent_performance_os_mapping(self):
+        runner = Path("tests/self-hosted-linux.cjs").read_text()
+        self.assert_independent_performance_os_mapping(runner)
+        for changed in (
+            runner.replace("await verifyGuestOsChecks(send,frame,osReport,cc);", ""),
+            runner.replace("await verifyGuestOsChecks(send,frame,osReport,cc);",
+                           "await verifyGuestOsChecks(send,frame,osReport,'gcc');"),
+            runner.replace("await verifyGuestOsChecks(send,frame,osReport,cc);",
+                           "await verifyGuestOsChecks(send,frame,osReport,cc);\n    await verifyGuestOsChecks(send,frame,osReport,cc);"),
+            runner.replace("tools/check_performance_d2.py", "tools/check_os_fd_io.py"),
+        ):
+            with self.assertRaises(AssertionError):
+                self.assert_independent_performance_os_mapping(changed)
 
     def test_same_ref_pr_only_cancellation(self):
         workflow = Path(".github/workflows/pages.yml").read_text()
@@ -101,12 +145,14 @@ class PagesCI(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("  deploy:\n    if: github.ref == 'refs/heads/main'", workflow)
 
-    def test_actual_workflow_shards_and_gate(self):
-        workflow = Path(".github/workflows/pages.yml").read_text()
+    def assert_workflow_shards_and_gate(self, workflow):
         sections = dict(re.findall(r"^  ([a-z0-9-]+):\n(.*?)(?=^  [a-z0-9-]+:\n|\Z)", workflow, re.M | re.S))
         for name in JOB_NAMES:
             self.assertIn(name, sections)
-            self.assertEqual(sections[name].count("pages_ci.py run " + name), 1)
+            self.assertEqual(re.findall(r"^        run: python3 \.github/scripts/pages_ci\.py run (.+)$",
+                                        sections[name], re.M), [name])
+            self.assertNotIn("continue-on-error:", sections[name])
+            self.assertNotRegex(sections[name], r"(?m)^    if:")
         for name in SITE_JOBS:
             section = sections[name]
             self.assertEqual(section.count("run: npm run build"), 1)
@@ -115,6 +161,15 @@ class PagesCI(unittest.TestCase):
             self.assertIn("site: ${{ steps.verified-site.outputs.site }}", section)
             self.assertIn("EXPECTED_SITE: ${{ steps.original-site.outputs.site }}", section)
             self.assertIn("name: " + name + "-evidence", section)
+        for name in ("guest-performance-checks", "guest-os-checks"):
+            section = sections[name]
+            self.assertIn("timeout-minutes: 90", section)
+            # OS and performance are peers, not sequential needs or an
+            # optional/matrix-filtered job. Their test step itself is mandatory.
+            self.assertNotRegex(section, r"(?m)^    (needs|strategy):")
+            self.assertRegex(section, r"(?m)^      - name: Verify real [^\n]+\n        run: python3 \.github/scripts/pages_ci\.py run " + name + "$")
+        self.assertEqual(len(JOB_NAMES), 10)
+        self.assertEqual(len(SITE_JOBS), 9)
         gate = sections["test-and-package"]
         needs = re.search(r"^    needs: \[([^]]+)\]", gate, re.M)
         self.assertIsNotNone(needs)
@@ -124,6 +179,26 @@ class PagesCI(unittest.TestCase):
         self.assertIn("if: ${{ always() }}", gate)
         self.assertIn("pages_ci.py gate", gate)
         self.assertIn("needs: [test-and-package, native, portable-exchange]", sections["deploy"])
+
+    def test_actual_workflow_shards_and_gate(self):
+        workflow = Path(".github/workflows/pages.yml").read_text()
+        self.assert_workflow_shards_and_gate(workflow)
+        # A successful command on the wrong shard or two performance jobs
+        # is not complete coverage, even if site fingerprints are identical.
+        swapped = workflow.replace("pages_ci.py run guest-os-checks", "pages_ci.py run SWAPPED_OS")
+        swapped = swapped.replace("pages_ci.py run guest-performance-checks", "pages_ci.py run guest-os-checks")
+        swapped = swapped.replace("pages_ci.py run SWAPPED_OS", "pages_ci.py run guest-performance-checks")
+        for changed in (
+            swapped,
+            workflow.replace("pages_ci.py run guest-os-checks", "pages_ci.py run guest-performance-checks"),
+            workflow.replace("guest-performance-checks, guest-os-checks,", "guest-performance-checks,"),
+            workflow.replace("  guest-os-checks:\n", "  guest-os-checks:\n    if: false\n"),
+            workflow.replace("        run: python3 .github/scripts/pages_ci.py run guest-os-checks",
+                             "        if: false\n        run: python3 .github/scripts/pages_ci.py run guest-os-checks"),
+            workflow.replace("name: guest-os-checks-evidence", "name: guest-performance-checks-evidence"),
+        ):
+            with self.assertRaises(AssertionError):
+                self.assert_workflow_shards_and_gate(changed)
 
     def test_stops_on_failure(self):
         calls = []

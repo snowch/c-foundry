@@ -147,3 +147,10 @@ minutes in these two samples, so this may only remove the architecture
 critical path rather than achieve the 25–45-minute aim. Measure actual
 queue/runtime, independent setup and raw job-minutes versus equivalent
 work, not theoretical savings or billing. No protection/gate relaxation.
+
+## Subsequent staged POSIX partition
+
+See [independent POSIX guest capacity](os-guest-shard.md) for the complete
+new OS/performance command mapping and actual 5–6 December prior timing
+evidence on unchanged coverage. It builds on the separate TinyDB reference
+capacity candidate, not on the historical job counts above.

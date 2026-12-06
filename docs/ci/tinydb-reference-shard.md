@@ -72,3 +72,8 @@ new restored POSIX fallback. No arbitrary timeout increase, assumed
 parallel hosted capacity, or gate relaxation. Do not hold curriculum
 indefinitely for speculative optimization. Never treat this staging checkpoint
 as merge approval or publication.
+
+The later optional [independent POSIX guest partition](os-guest-shard.md)
+adds a peer job without changing the reference or learner roles. On that
+combined preview the aggregate expects ten dependency successes, nine
+identical fingerprints and twenty successful PR contexts.
