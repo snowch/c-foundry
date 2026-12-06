@@ -105,7 +105,7 @@ class PagesCI(unittest.TestCase):
         self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", browser), ["60"])
         for job in GUEST_SHARDS:
             self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", sections[job]),
-                             ["120"] if job == "guest-checks" else ["90"])
+                             ["160"] if job == "guest-checks" else ["90"])
         self.assertNotRegex(native, r"(?m)^ +if:")
         self.assertNotRegex(native, r"(?m)^    (needs|strategy):")
         self.assertNotIn("continue-on-error:", native)
@@ -136,7 +136,7 @@ class PagesCI(unittest.TestCase):
         self.assert_bounded_capacity_preserves_required_gate(reordered)
         native_cap = "  native:\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n"
         browser_cap = "  browser-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n"
-        learner_cap = "  guest-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 120\n"
+        learner_cap = "  guest-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 160\n"
 
         def change_learner(old, new):
             # Modify only the required learner job, not peer fingerprints.
@@ -171,10 +171,11 @@ class PagesCI(unittest.TestCase):
             workflow.replace("id: original-site\n        run: python3 .github/scripts/pages_ci.py fingerprint", "id: original-site\n        run: python3 .github/scripts/pages_ci.py verify-site"),
             workflow.replace("run: python3 .github/scripts/pages_ci.py verify-site", "run: true"),
             workflow.replace("          path: .build/site\n", "          path: dist\n"),
-            workflow.replace(learner_cap, learner_cap.replace("120", "90")),
-            workflow.replace(learner_cap, learner_cap.replace("120", "180")),
-            workflow.replace(learner_cap, learner_cap.replace("    timeout-minutes: 120\n", "")),
-            workflow.replace("  guest-reference-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90", "  guest-reference-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 120"),
+            workflow.replace(learner_cap, learner_cap.replace("160", "90")),
+            workflow.replace(learner_cap, learner_cap.replace("160", "120")),
+            workflow.replace(learner_cap, learner_cap.replace("160", "240")),
+            workflow.replace(learner_cap, learner_cap.replace("    timeout-minutes: 160\n", "")),
+            workflow.replace("  guest-reference-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90", "  guest-reference-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 160"),
             workflow.replace("  guest-checks:\n", "  guest-checks:\n    if: false\n"),
             workflow.replace("  guest-checks:\n", "  guest-checks:\n    continue-on-error: true\n"),
             change_learner("      - name: Verify all cumulative learner TinyDB checkpoints and real fresh offline work recovery\n", "      - name: Verify all cumulative learner TinyDB checkpoints and real fresh offline work recovery\n        if: false\n"),

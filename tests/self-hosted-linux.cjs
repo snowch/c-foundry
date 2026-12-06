@@ -8,7 +8,7 @@ const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const {verifyGuestOsChecks}=require('./guest-os-phases.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyTinydbReferences,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -380,7 +380,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    assert.equal(await fs.readFile(await operatorsFile.path(),'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/operators.c','utf8'))+'\n/* operators verification edit */\n');
    console.log('PASS guest checkpoint 11 actual typed selection and three joins, independent oracle, and exact module download');
-   for(const [module,verify] of [['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13]]){
+   for(const [module,verify] of [['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13],['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]]){
     await verify(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
     const download=page.waitForEvent('download',{timeout:90000});
     await send('export_file ~/work/c-foundry/native/projects/tinydb/'+module+'.c');
@@ -390,6 +390,8 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
       (await fs.readFile('native/projects/tinydb/.reference/'+module+'.c','utf8'))+'\n/* '+module+' verification edit */\n');
    }
    console.log('PASS guest transaction and POSIX owner '+(learnerOnly?'learner':'reference/learner')+' journeys and byte-exact source downloads');
+   await verifyJournalOwner(send,frame,{stages:[],lastCompleted:null},undefined,learnerOnly?'learner':'all');
+   console.log('PASS guest retained versions, journal and same POSIX owner '+(learnerOnly?'learner':'reference/learner')+' journeys and exact source downloads');
 
 
 
@@ -527,7 +529,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored',undefined,{expectedScope:restoredCache});
    await sendRestored('unset FOUNDRY_RESTORED_OBJECT_DIR');
    assertOffline(await probeConnectivity(fresh, 'After restored contracts'));
-   console.log(`PASS fresh offline guest restored the exported archive and passed all ${restoredModules.length} edited TinyDB contracts with no origin responses`);
+   console.log(`PASS fresh offline guest restored the exported archive and passed all ${restoredModules.length} edited TinyDB module contracts and same-owner extension with no origin responses`);
   } else {
    console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work');
   }

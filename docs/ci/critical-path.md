@@ -330,3 +330,61 @@ actual full learner archive restoration, all required contexts, the
 fail-closed aggregate, exact-head gates and main-only deployment. Do not
 widen the existing restored-phase object reuse, share learner state
 between jobs, substitute reference objects, or cache any test outcome.
+
+
+## Measured F4 cumulative learner capacity (6 December 2026)
+
+The accepted F3 main [run 47643539030, learner
+146063115117](https://github.com/snowch/c-foundry/actions/runs/47643539030/job/146063115117)
+actually completed the thirteen-module learner and fresh offline restore
+in 5970 seconds (99m30s) within the 120-minute cap. It carried all 46
+learner invocations/389 logical translation units and 13 restored
+contracts/104 logical TUs. Actual cumulative compiler/link time was
+4465.396 seconds and actual test execution 4.885 seconds. The independent
+POSIX shard required a same-head selective retry before the final
+main publication passed; that retry did not change or repeat this
+successful cumulative guest.
+
+F4 increases the required cumulative learner workload to 56 invocations
+and 537 logical TUs, independent reference to 32/298 and restored to
+16/149 (fifteen edited modules plus the same-owner caller). On the initial
+exact F4 PR #158 [run 47647801496, learner
+146076665460](https://github.com/snowch/c-foundry/actions/runs/47647801496/job/146076665460),
+the job was cancelled at 7217 seconds (120m17s), at its 120-minute cap.
+The actual cumulative stage completed at 14:01:30 UTC in 6506.323
+seconds: all 56 invocations and 56 links, 537 logical TUs, compiler/link
+6059.796 seconds and test execution 4.994 seconds. Both GCC and Clang
+CP14/15 intended starter and edited checks completed, along with the
+same-owner journal checks. The actual fresh offline guest passed the
+upload limit and renamed-archive negative controls, all fifteen restored
+source digests and the first eight restored contracts, through the app
+at 14:10:28 UTC. GitHub reported `The operation was canceled.` at
+14:11:11.089 UTC during the next contract. There was no reported unexpected
+compiler or assertion failure in that captured prefix. The actual
+partial evidence artifact contains all fifteen exact edited archive
+sources and 23 successful restored frames (15 digests plus 8 contracts);
+the remaining eight contracts, final restored profile, and final offline
+evidence are incomplete. The aggregate failed and PR deployment skipped.
+
+These measured outcomes establish that the increased actual learner
+workload can exceed the former 120-minute cap even when all completed
+checks succeed. The required cumulative learner job therefore changes
+its bounded cap from **120 to 160 minutes**. This grants forty more
+minutes to the same actual workload; it does not guarantee the remaining
+contracts finish in any particular time, assume a successful restore,
+or establish acceleration. All commands, original/edited compiler
+assertions, exact source validation, same-owner checks, private restored
+scope, fresh linking and all sixteen actual restored contracts stay
+mandatory. Maintain all independent peer caps, native25, browser60,
+static15, exact fingerprints and aggregate/deploy dependencies.
+
+Compiler/link time dominates the actual cumulative stage (over 93% in
+this F4 sample). The existing profile records 357 repeated raw-input
+candidates, not verified reusable objects. This supports evaluating a
+separate carefully bounded and independently validated capacity experiment,
+not enabling another cache or splitting learner recovery without proof.
+Preserve the existing restored-only object-reuse boundary, strict POSIX
+fallback, fresh links and actual test execution. No reference substitution,
+shared learner state across roles, or cached test result is introduced.
+Measure the full exact hosted gate and main publication again; the
+25–45-minute acceleration goal remains unproved.

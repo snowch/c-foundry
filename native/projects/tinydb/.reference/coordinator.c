@@ -1,6 +1,10 @@
 #include "coordinator.h"
 #include <pthread.h>
 #include <stdlib.h>
+#ifdef DB_COORDINATOR_JOURNAL
+#include "journal-coordinator.h"
+#include <string.h>
+#endif
 
 typedef enum { SLOT_FREE, SLOT_PENDING, SLOT_DONE } SlotState;
 typedef struct {
@@ -8,13 +12,21 @@ typedef struct {
     uintmax_t ticket;
     DbTransaction request;
     DbCoordReply reply;
+#ifdef DB_COORDINATOR_JOURNAL
+    DbJournalReply journal_reply;
+#endif
 } Slot;
 struct DbCoordinator {
     pthread_mutex_t lock;
     pthread_cond_t changed;
     pthread_t worker;
     bool started, closed, joined;
+#ifdef DB_COORDINATOR_JOURNAL
+    bool journaled;
+    union { DbVersionedApp state; DbJournal journal; };
+#else
     DbVersionedApp state;
+#endif
     uintmax_t last_ticket, ticket_limit;
     size_t head, queued, reserved;
     size_t fifo[DB_COORD_CAPACITY];
@@ -54,9 +66,18 @@ static void *writer(void *arg) {
         --c->queued;
         Slot *slot = &c->slots[index];
         if (slot->state != SLOT_PENDING) abort();
-        uintmax_t generation = c->state.generation;
-        DbStatus status = db_txn_apply(&c->state,&slot->request,&generation);
-        slot->reply = (DbCoordReply){slot->ticket,generation,status};
+#ifdef DB_COORDINATOR_JOURNAL
+        if(c->journaled) {
+            uintmax_t generation=c->journal.versions.current.generation;
+            DbJournalStatus status=db_journal_apply(&c->journal,&slot->request,&generation);
+            slot->journal_reply=(DbJournalReply){slot->ticket,generation,status};
+        } else
+#endif
+        {
+            uintmax_t generation = c->state.generation;
+            DbStatus status = db_txn_apply(&c->state,&slot->request,&generation);
+            slot->reply = (DbCoordReply){slot->ticket,generation,status};
+        }
         slot->state = SLOT_DONE;
         wake(c);
     }
@@ -120,6 +141,9 @@ DbCoordStatus db_coordinator_collect(DbCoordinator *c, uintmax_t ticket, bool wa
     if (!c || !ticket || !out) return cs(COORD_ARGUMENT);
     int error = pthread_mutex_lock(&c->lock);
     if (error) return syserr(error);
+#ifdef DB_COORDINATOR_JOURNAL
+    if(c->journaled)return unlock(c,cs(COORD_STATE));
+#endif
     for (;;) {
         Slot *slot=NULL;
         for (size_t i=0;i<DB_COORD_CAPACITY;++i)
@@ -140,6 +164,12 @@ DbCoordStatus db_coordinator_snapshot(DbCoordinator *c, DbOwnedSnapshot *out) {
     if (!c || !out) return cs(COORD_ARGUMENT);
     int error = pthread_mutex_lock(&c->lock);
     if (error) return syserr(error);
+#ifdef DB_COORDINATOR_JOURNAL
+    if(c->journaled) {
+        DbVersionStatus status=db_journal_current(&c->journal,out);
+        return unlock(c,status.code==VERSION_OK?cs(COORD_OK):dberr(status.db_status));
+    }
+#endif
     DbStatus status = db_txn_snapshot(&c->state,out);
     return unlock(c,status==DB_OK?cs(COORD_OK):dberr(status));
 }
@@ -259,3 +289,76 @@ DbCoordStatus db_parallel_analytics(const DbOwnedSnapshot *snapshot,int lo,int h
     *out=result;
     return cs(COORD_OK);
 }
+
+#ifdef DB_COORDINATOR_JOURNAL
+static DbJournalOwnerStatus owner_status(DbCoordStatus coord) {
+    return (DbJournalOwnerStatus){.coordination=coord};
+}
+static DbJournalOwnerStatus owner_unlock(DbCoordinator *c,DbJournalOwnerStatus status) {
+    sync_or_abort(pthread_mutex_unlock(&c->lock));return status;
+}
+DbJournalOwnerStatus db_coordinator_create_journal(const DbOwnedSnapshot *initial,const char *base,size_t log_limit,uintmax_t token_limit,uintmax_t ticket_limit,DbCoordinator **out) {
+    if(!initial||!out||!ticket_limit)return owner_status(cs(COORD_ARGUMENT));
+    DbJournal candidate={0};
+    DbJournalOwnerStatus status={0};
+    status.journal=db_journal_init(initial,base,log_limit,token_limit,&candidate);
+    if(status.journal.code!=JOURNAL_OK)return status;
+    DbCoordinator *c=NULL;
+    status.coordination=db_coordinator_create(&initial->app,ticket_limit,&c);
+    if(status.coordination.code!=COORD_OK)return status;
+    /* Private service not yet exposed: switch the one live union member. */
+    c->journal=candidate;c->journaled=true;*out=c;return status;
+}
+DbCoordStatus db_coordinator_collect_journal(DbCoordinator *c,uintmax_t ticket,bool wait,DbJournalReply *out) {
+    if(!c||!ticket||!out)return cs(COORD_ARGUMENT);
+    int error=pthread_mutex_lock(&c->lock);if(error)return syserr(error);
+    if(!c->journaled)return unlock(c,cs(COORD_STATE));
+    for(;;){
+        Slot *slot=NULL;
+        for(size_t i=0;i<DB_COORD_CAPACITY;++i)
+            if(c->slots[i].state!=SLOT_FREE&&c->slots[i].ticket==ticket)slot=&c->slots[i];
+        if(!slot)return unlock(c,cs(COORD_NOT_FOUND));
+        if(slot->state==SLOT_DONE){
+            *out=slot->journal_reply;
+            slot->state = SLOT_FREE;--c->reserved;return unlock(c,cs(COORD_OK));
+        }
+        if(!wait)return unlock(c,cs(COORD_PENDING));
+        if(!c->started)return unlock(c,cs(COORD_STATE));
+        sync_or_abort(pthread_cond_wait(&c->changed,&c->lock));
+    }
+}
+/* These entry points all acquire the original F3 mutex, the same lock used by
+ * the worker's complete journaled transaction publication. */
+#define J_OWNER_BEGIN(c) \
+    if(!(c))return owner_status(cs(COORD_ARGUMENT)); \
+    int error=pthread_mutex_lock(&(c)->lock);if(error)return owner_status(syserr(error)); \
+    if(!(c)->journaled)return owner_unlock(c,owner_status(cs(COORD_STATE))); \
+    DbJournalOwnerStatus result={0}
+DbJournalOwnerStatus db_coordinator_journal_pin(DbCoordinator *c,DbPinHandle *out){
+    J_OWNER_BEGIN(c);result.version=db_journal_pin(&c->journal,out);return owner_unlock(c,result);
+}
+DbJournalOwnerStatus db_coordinator_journal_read(DbCoordinator *c,DbPinHandle pin,DbOwnedSnapshot *out){
+    J_OWNER_BEGIN(c);result.version=db_journal_read(&c->journal,pin,out);return owner_unlock(c,result);
+}
+DbJournalOwnerStatus db_coordinator_journal_release(DbCoordinator *c,DbPinHandle pin){
+    J_OWNER_BEGIN(c);result.version=db_journal_release(&c->journal,pin);return owner_unlock(c,result);
+}
+DbJournalOwnerStatus db_coordinator_journal_reclaim(DbCoordinator *c,size_t *removed){
+    J_OWNER_BEGIN(c);result.version=db_journal_reclaim(&c->journal,removed);return owner_unlock(c,result);
+}
+DbJournalOwnerStatus db_coordinator_journal_log_copy(DbCoordinator *c,DbRetiredJournal *out){
+    if(!out)return owner_status(cs(COORD_ARGUMENT));
+    J_OWNER_BEGIN(c);
+    DbRetiredJournal copy={0};strcpy(copy.base_path,c->journal.base_path);
+    copy.base_generation=c->journal.base_generation;copy.length=c->journal.length;
+    memcpy(copy.log,c->journal.log,copy.length);*out=copy;
+    return owner_unlock(c,result);
+}
+DbJournalOwnerStatus db_coordinator_journal_checkpoint(DbCoordinator *c,const char *candidate,DbRetiredJournal *retired){
+    J_OWNER_BEGIN(c);
+    if(!c->closed||(c->started&&!c->joined)||c->reserved)
+        return owner_unlock(c,owner_status(cs(COORD_STATE)));
+    result.journal=db_journal_checkpoint(&c->journal,candidate,retired);return owner_unlock(c,result);
+}
+#undef J_OWNER_BEGIN
+#endif

@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 33,
   "part": 7,
-  "reviewedItems": 886,
+  "reviewedItems": 907,
   "routes": {
     "#/chapter/portable-c": {
       "prerequisites": [],
@@ -66,7 +66,7 @@
       "prerequisites": [
         "Run cross-host fixture and capability checks"
       ],
-      "reviewedItems": 357
+      "reviewedItems": 378
     }
   },
   "rationales": {
@@ -89,7 +89,8 @@
     "column-portability": "Verify the actual nine-module selected source and strict reference path in both automatic and forced-portable variants without reducing existing portability requirements.",
     "f1": "Retain the existing portable contract and explicitly include the shared tenth-module actual caller.",
     "f2": "Extend independent portability target to typed operators with both automatic and forced-portable column collaborators; preserve prior gates.",
-    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim."
+    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim.",
+    "f4": "Preserve prior portable checks and add actual retained versions/journal on C17; supported POSIX same-owner target only."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -104,7 +105,8 @@
     "column-portability": "tools/check_portability.py compiles and executes the same independent literal column caller on actual supported compiler targets.",
     "f1": "tools/check_portability.py checks actual reference auto and forced-portable builds.",
     "f2": "Current actual check_portability.py and independent eleven-module contract; accepted-base and hosted verification remain mandatory.",
-    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
+    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates.",
+    "f4": "Actual check_portability.py and native strict C contracts on exact F3 merge #157; F4 hosted and guest gates still required."
   },
   "fields": [
     {"route": "#/chapter/portable-c", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "manual-literacy", "evidence": "manual-literacy", "items": [["s1", "rewrite", "Write portable file handling, text processing, and parsing code, and put operating-system services behind explicit interfaces.", "Write a portable C17 data core and explicit host adapters."], ["s2", "rewrite", "State which targets, encodings, and filesystem behaviors the project supports.", "State byte width, encoding, line framing, numeric bounds, file modes and supported guarantees before using operating-system services."], ["a3", "add", null, "Compare the same independently specified fixture across toolchains; portability is a tested contract, not a claim about every C host."], ["a4", "add", null, "Read manual contracts before choosing an API, and separate locale-dependent display from a portable stored representation."]]},
@@ -762,6 +764,27 @@
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line279", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["a1", "add", null, "    print('PASS TinyDB thirteen-module POSIX coordinator and joined analytics')"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line280", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["a1", "add", null, "else:"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line281", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["a1", "add", null, "    print('POSIX coordinator unavailable on this portability target; portable transaction/analytics tested')"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line283", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "# Portable retained history and actual journal/recovery on every existing C17 target."]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line284", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "versions_sources = transaction_sources + [tinydb / '.reference' / 'versions.c']"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line285", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "versions = compile_sources('tinydb-retained-versions', versions_sources + ["]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line286", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    tinydb / 'versions-tests.c'], includes=[tinydb])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line287", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "with tempfile.TemporaryDirectory(prefix='c foundry versions ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line288", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    assert 'PASS TinyDB checkpoint 14' in run(versions, cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line289", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "journal_sources = [tinydb / 'journal-persistence-observer.c' if path.name == 'persistence.c' else path"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line290", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "                   for path in versions_sources] + [tinydb / '.reference' / 'journal.c', tinydb / 'journal-tests.c']"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line291", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "journal = compile_sources('tinydb-verified-journal',journal_sources,includes=[tinydb / '.reference',tinydb])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line292", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "with tempfile.TemporaryDirectory(prefix='c foundry journal ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line293", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    assert 'PASS TinyDB checkpoint 15' in run(journal,cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line294", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "print('PASS TinyDB portable retained history and verified journal')"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line295", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "if not msvc and sys.platform in ('linux','darwin'):"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line296", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    journal_owner = compile_sources('tinydb-same-journal-owner',versions_sources + ["]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line297", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "        tinydb / '.reference' / 'coordinator.c',tinydb / '.reference' / 'journal.c',tinydb / 'journal-owner-tests.c'],"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line298", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "        includes=[tinydb],defines=['DB_COORDINATOR_JOURNAL'],extra_flags=['-pthread'])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line299", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry owner ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line300", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "        assert 'PASS same F3 worker/lock journal mode' in run(journal_owner,cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line301", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    print('PASS TinyDB actual same POSIX owner journal mode')"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line302", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "else:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line303", "severity": "moderate", "rationale": "f4", "evidence": "f4", "items": [["a1", "add", null, "    print('POSIX journal owner unavailable on this target; portable journal contract tested')"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line51", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["s1", "remove", "    result = subprocess.run([str(binary), *map(str, arguments)], cwd=cwd, capture_output=True, text=True, timeout=20, check=False)", null]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line56", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["s1", "remove", "for number in range(1, 10):", null]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line64", "severity": "moderate", "rationale": "f3", "evidence": "f3", "items": [["s1", "remove", "probe.write_text('#define _POSIX_C_SOURCE 200809L\\n#include <time.h>\\nint main(void){struct timespec now;return clock_gettime(CLOCK_MONOTONIC,&now);}\\n')", null]]},
