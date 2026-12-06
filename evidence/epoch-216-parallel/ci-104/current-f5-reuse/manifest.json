@@ -1,0 +1,121 @@
+{
+  "scope": "LOCAL ONLY optional current F5 actual learner reuse qualification; no normal required workflow/source mutation or adoption",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "commit": "86156b0d5c9219aa18ed38f66c9b99029bff8cab",
+  "tree": "6c4b8e7eeb4204e77b3949b8053063c17905cfb7",
+  "ref": "refs/heads/local/current-f5-learner-reuse-qualification",
+  "intendedBranch": "experiment/104-f5-current-learner-reuse",
+  "files": [
+    {
+      "path": ".github/workflows/learner-reuse-f5-qualification.yml",
+      "bytes": 6860,
+      "sha256": "67219bfd810d9293fb8e608b6afb95e97516303746d3fcd4238d20e003b657ff",
+      "gitBlob": "f3915052be7756fdb01dab197ab8a939fc0459c7"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/README.md",
+      "bytes": 7030,
+      "sha256": "73ce1e4d1b423d78f72cdecbe9e69a20146fff2a0e4a0cb236174ef8a65c7f76",
+      "gitBlob": "a26d0618f26e93cfba15c649f28e43d81e135911"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/analyze.py",
+      "bytes": 17435,
+      "sha256": "b5cd492f6164f9de3bbb84fd4165ca7a673bb49ab1df424246a701acbd0c10af",
+      "gitBlob": "7fc924626da217b99679a3e965c5bff181def66f"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/approved-identities.json",
+      "bytes": 2883,
+      "sha256": "82ae2c61b7f2d7e212f612f57226cda78aad8f81131dffc06599d95db0a1be7c",
+      "gitBlob": "bfd072fe6c87202a7ba39c840803f46e0a1168c9"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/check_raw.cjs",
+      "bytes": 1702,
+      "sha256": "16a093d9ac5b877df7358eb9fb993198c78ccc4b66ab9f10dec11bcc497d2d81",
+      "gitBlob": "bcb59202f49647c2ca918a7c28772d11673d6b4a"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/generate.py",
+      "bytes": 8716,
+      "sha256": "702fd11cf3d9b28119d196104b3c6f3c4de956ecd3597048de5df55c36f22b67",
+      "gitBlob": "d08cb089d2da7c70a8f796ca9fa471bd076ca1f0"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/helpers/learner_object_trial.py",
+      "bytes": 24359,
+      "sha256": "cca7d915b524700961fd5959b59564849be79d16d96a5f1ee50248266459fdd1",
+      "gitBlob": "b602781add2cde49dbbbaf10378f7f3ccc154518"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/helpers/scratch_project_profile.py",
+      "bytes": 4271,
+      "sha256": "efa20693425b91c9239c23b0efc0fa32a15ecf07daea51302a0fb4416ce0702d",
+      "gitBlob": "0808057ed80a637eaf7de72353e067646d7f2419"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/learner-104-transport.cjs",
+      "bytes": 8982,
+      "sha256": "1eb04ffc4753cbf936e2ac0a33aac17a5890fefa0378974eabaa024812431e81",
+      "gitBlob": "fe573a4f4e17b653ee28570d2e51a6eaa3ad6829"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/learner-104-verify-profile.cjs",
+      "bytes": 10770,
+      "sha256": "730fe0d078dfa67994429445da45f7e358e14ba061a6c5162fb3b64bf44f2a30",
+      "gitBlob": "0eecab6aa48d385fffe2d5abf11ac1121f7e8456"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/lock.json",
+      "bytes": 590,
+      "sha256": "2191b5a8f6f9dc0e55288a0bbfe6147e4dae0268aa1776a20a27ec438f8aa6fe",
+      "gitBlob": "2db4f5cef6d63aaa6f822c3ab0de3103c3675a7f"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/measure.py",
+      "bytes": 524,
+      "sha256": "c04b03855617fd5bbf04dbe069b0bc088423f7bff289d195a0ab09c9ac6c263d",
+      "gitBlob": "3af0259c0f976657e92e6b021ff39f6e208ab844"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/prepare.py",
+      "bytes": 6805,
+      "sha256": "005e802050aeb0d76ac4bb011a68225b78536b439fe154aba0efc900f068e9a2",
+      "gitBlob": "f6cea803ecb83b58e7722a69d360525ac3d1465d"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/test_current_profile.cjs",
+      "bytes": 4700,
+      "sha256": "06fb16578d520131642fd63973d70574c88ded05c55c896f8f08c5be6cf10c66",
+      "gitBlob": "ac97663e6c4bbf23dce534e89cbda96c6565ee8b"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/test_receipts.py",
+      "bytes": 10389,
+      "sha256": "bb2250aa09e24654ed229622b07b0b92079c835383aabf74095e13606ad3e402",
+      "gitBlob": "c1fc85c89becea6cbc12513b0e273c1fd4c0bb68"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/test_union.py",
+      "bytes": 2832,
+      "sha256": "33febc1619192c46f9e56ff9bc7a2b2ab16301332e1f10039b5b755cc10b3c90",
+      "gitBlob": "a8e5aee304dc9d2214be7bc589fce77d96c626e6"
+    },
+    {
+      "path": "experiments/learner-reuse-f5/validation-lock.json",
+      "bytes": 393,
+      "sha256": "b04aac71d3ddf60005ecb21f1a47c0c66cd57f78c88be851bd3adafdce43186b",
+      "gitBlob": "f638a0ae83f923aab6c1e0edaff34b0f6a2b98de"
+    }
+  ],
+  "ci-f5-reuse-qualification.bundle": {
+    "bytes": 43881,
+    "sha256": "49297f8fb015baa1cf4a54be4a3b9e0d803d922e87badf9733e81c1047b0b58a"
+  },
+  "ci-f5-reuse-qualification.patch": {
+    "bytes": 124996,
+    "sha256": "5409da890938f017d9c35fb66e1334870cedd70b07d1337c2a9bda077f0da0fa"
+  }
+}

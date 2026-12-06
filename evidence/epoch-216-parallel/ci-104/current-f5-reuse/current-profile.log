@@ -1,0 +1,16 @@
+PASS SYNTHETIC current F5 60/605 profile, current shadow-before-hit/guest/runtime/source/role/missing/exit controls. Counts are fixture only: {
+  links: 60,
+  logical: 605,
+  misses: 104,
+  hits: 91,
+  shadows: 43,
+  fallback: 367,
+  starterHits: 41,
+  editedHits: 50,
+  strictClang: 289,
+  strictPthread: 78,
+  physicalCompilations: 514,
+  preprocessAttempts: 238,
+  profileCompileLinkMs: 5443267.520002999,
+  profileTestRunMs: 5974.800005
+}
