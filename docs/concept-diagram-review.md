@@ -724,3 +724,11 @@ transfer status over responsive emulated viewports and both themes.
 | [62.1 Reduce selected scores](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/1) | Retain the exact count/sum/min/max/presence output and separate empty versus selected-zero transfer. A bar chart would hide the empty distinction because both can have zero numeric fields. |
 | [62.2 Retain a snapshot, refresh an app action](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/2) | Keep the before/after copied value output and literal full-project old/fresh result. This bounded example copies values, not a concurrently shared row pointer; no fabricated concurrency timeline. |
 | [62.3 Count work without claiming hardware speed](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/3) | Show the exact logical calls, comparisons, mask intersections, lane checks, reductions and payload elements. No throughput plot for a sixteen-row bound or inference about physical cache or instruction behavior. |
+
+## Genuine Wasm SIMD128 execution follow-up (#151)
+
+| Lesson | Visual decision |
+| --- | --- |
+| [54.4 Wasm SIMD128: vector addition and safe tails](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/4) | Reuse the prior four-lane and tail concept model; the complete exact-sized editable array example, offset-load/store test, actual emitted module and path-count evidence teach the new mechanism. Do not present a diagram as an actual execution trace. |
+| [54.5 Wasm SIMD128: signed and unsigned comparison masks](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/5) | Reuse the existing mask-to-position model; the exact signed and unsigned hexadecimal outputs and actual instruction evidence distinguish the interpretation of the same bits. No duplicate animation or fixed physical ISA claim. |
+| [54.6 Wasm SIMD128: stable selection and widened reduction](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6) | Use the explicit actual selected IDs, independent prefix oracle, widened sum and compiler evidence; the prior selection/gather and reduction models remain prerequisites. Do not imply a physical SIMD throughput measurement or a second database implementation. |

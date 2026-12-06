@@ -47,7 +47,7 @@ const { chromium, expect } = require("playwright/test"),
     const advanced=['columnar-pipeline','columnar-aggregates','richer-queries','multi-client','isolation','snapshots','maintenance','reliability'];
     assert.deepEqual(parts.slice(8),['SIMD programming in C','Performance engineering','Advanced TinyDB']);
     assert.deepEqual(chapters.slice(47).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,48+i,i<7?8:i<13?9:10]));
-    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,282);
+    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,285);
     assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,77);
     await go('#/part/11');
     const checkpoint=page.locator('#foundry-lab-page .foundry-lab-intro .lab-primary');
@@ -174,7 +174,7 @@ const { chromium, expect } = require("playwright/test"),
         visited++;
       }
     }
-    assert.equal(visited, 282);
+    assert.equal(visited, 285);
     // A learner-created second for loop must not change which loop the quiz asks about.
     await go('#/chapter/control-flow/3');
     const loopStarter=await page.locator('#editor').inputValue();
@@ -331,7 +331,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(workers, 0, "Navigation must not start the code runner");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS all 11 part overviews and legacy URLs, 68 chapters/282 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
+      "PASS all 11 part overviews and legacy URLs, 68 chapters/285 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
     );
   } finally {
     await context.close();

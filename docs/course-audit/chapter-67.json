@@ -43,6 +43,7 @@
     "chapter4": "Run exact native and inline edits, independent checker and explicit protocol constraints.",
     "e24": "Current E2.4 ordinal and next/prior route integration; preserve existing chapter content and historical original sentences.",
     "e3": "Current E3 ordinal and next/prior route integration plus scoped generated source mirrors; preserve existing chapter content and historical original sentences.",
+    "wasm-simd-count": "Synchronize the shared program-check help count with all 285 authored examples after the three new SIMD readings, without changing the F1 checkpoint or this chapter’s lesson content.",
     "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity."
   },
   "evidence": {
@@ -53,6 +54,7 @@
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
     "e24": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_e24.py, actual six-route browser regression in tests/os-e24-browser.cjs, guest gates and independent approval tracked separately.",
     "e3": "Exact authored source and native mirrors; strict compiler/literal checks in tools/check_os_loopback.py, focused browser regression in tests/os-loopback-browser.cjs, guest gates and independent approval tracked separately.",
+    "wasm-simd-count": "tests/content-complete.cjs and tests/course.cjs verify the exact authored reading and native example inventory; tools/lab.py shows the same count.",
     "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately."
   },
   "fields": [
@@ -529,7 +531,7 @@
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line96", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make example EXAMPLE=values-1  Compare the example with its original output')"]]},
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line97", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make example EXAMPLE=values-1 RUN_ONLY=1  Print the result of the current source')"]]},
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line98", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make project PROJECT=record-store  Run your Part 2 project checks')"]]},
-    {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line99", "severity": "moderate", "rationale": "f1", "evidence": "f1", "items": [["a1", "add", null, "    print('make check-examples        Compile and run all 282 authored programs')"]]},
+    {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line99", "severity": "moderate", "rationale": "wasm-simd-count", "evidence": "wasm-simd-count", "items": [["a1", "add", null, "    print('make check-examples        Compile and run all 285 authored programs')"]]},
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line100", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make debug-lab LAB=basics   Optional GDB investigation; use LAB=tinydb for repair')"]]},
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line101", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make debug-gdb LAB=basics   Launch the guided GDB session')"]]},
     {"route": "#/chapter/maintenance/practice", "source": "tools/lab.py", "field": "line102", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "    print('make debug-check LAB=basics  Run student regression checks (initially fail)')"]]},

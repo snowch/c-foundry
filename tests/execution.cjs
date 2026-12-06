@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),{spawnSy
 (async()=>{
 const s={};s.window=s;vm.createContext(s);vm.runInContext(fs.readFileSync('dist/course.js','utf8'),s);
 const course=JSON.parse(JSON.stringify(s.COURSE));assert.deepEqual(course,JSON.parse(fs.readFileSync('native/course.json','utf8')));
-assert.equal(course.chapters.length,68);assert.equal(course.parts.length,11);assert.equal(course.chapters.reduce((n,c)=>n+c.topics.length,0),282);
+assert.equal(course.chapters.length,68);assert.equal(course.parts.length,11);assert.equal(course.chapters.reduce((n,c)=>n+c.topics.length,0),285);
 for(const [i,c] of course.chapters.entries()){
  assert.equal(c.number,i+1);assert.ok(['browser','both','linux'].includes(c.execution.mode));assert.equal(c.command,'make chapter CHAPTER='+c.id);
  const result=spawnSync('python3',['tools/lab.py','--chapter',c.id],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.ok(result.stdout.includes(c.title));
