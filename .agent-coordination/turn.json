@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T22:29:39.000Z",
-  "expires_at": "2026-12-06T22:59:39.000Z",
+  "heartbeat_at": "2026-12-06T22:47:50.000Z",
+  "expires_at": "2026-12-06T23:17:50.000Z",
   "finished_at": null,
-  "outcome": "F5 production attempt2 sole learner active, #161 exact both approvals/full browser pass, reference one frame timeout/no assertion and learner active; wait terminal. Local bounded-margin contingency independently scoped PASS, not changed required. #160 event final99ea actual all11 online22 runs PASS, fresh offline startup pre-main no marker by30s; exact separate one-time startup lifecycle c10b independent source scoped PASS, actual launcher preparation. NE2 v4 9 routes locally implemented correction22f9 review pending; 43 prep composed69a1+adapter corrected99c18 independently scoped PASS. #154 current exact functional external simulator PASS, broader device/guest/canonical HOLD. Normal large Git transport blocked.",
+  "outcome": "F5 actual cda543 production attempt2 learner active,18 retained; #161 exact learner actual60/605+17 restored/16 digests passed, all18 peers retained and independently authorized one reference-only timeout rerun attempt2 active; HOLD F5 publication/current gates. #160 eleven online actual PASS, separate offline startup c10b actual run47711111528 active; corrected v4 reanchor a7f3 independently scoped PASS, all43 prep/adapter composed abfc exact archive1520, shared registry wiring all43 now underway local. #154 current functional GPGPU-Sim actual independently PASS, WebGPU/device/real guest/canonical HOLD. Large normal Git transport blocked.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -416,7 +416,11 @@
     "https://github.com/snowch/c-foundry/tree/81019a0ef86b6ec3c63eda63591f28048872f9c1/evidence/epoch-216-parallel",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7466067769",
     "https://github.com/snowch/c-foundry/tree/3ef774766013b7defb7e410a650560ad53333809/evidence/epoch-216-parallel",
-    "https://github.com/snowch/c-foundry/tree/4335d338e6644a359a2f177574329014425106df/evidence/epoch-216-parallel/ci-104/frame-margin-fallback"
+    "https://github.com/snowch/c-foundry/tree/4335d338e6644a359a2f177574329014425106df/evidence/epoch-216-parallel/ci-104/frame-margin-fallback",
+    "https://github.com/snowch/c-foundry/pull/161#issuecomment-7466405203",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7466291122",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7466287041",
+    "https://github.com/snowch/c-foundry/tree/bb98c67369e1fbc2461a2cbc8660ac56e63ef923/evidence/epoch-216-parallel"
   ],
   "recovery_history": [
     {
@@ -456,5 +460,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T22:29:39.000Z"
+  "updated_at": "2026-12-06T22:47:50.000Z"
 }
