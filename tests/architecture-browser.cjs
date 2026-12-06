@@ -90,4 +90,4 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   await prior.close();console.log('PASS prior three machine flags preserved and fourth transfer persists');
 
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
-})().then(()=>require('./architecture-predictor-browser.cjs')()).then(()=>require('./architecture-cache-geometry-browser.cjs')()).then(()=>require('./architecture-tlb-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1;});
+})().then(()=>require('./architecture-predictor-browser.cjs')()).then(()=>require('./architecture-cache-geometry-browser.cjs')()).then(()=>require('./architecture-tlb-browser.cjs')()).then(()=>require('./architecture-riscv-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1;});

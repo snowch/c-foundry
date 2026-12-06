@@ -161789,226 +161789,19 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/summary[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C source, data and instructions",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[0]/a[0]@href",
+      "field": "drawer paths/details[1]/p[3]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/build",
+      "replacement": "#/architecture/riscv-listings",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[0]/a[0]/#text[0]",
+      "field": "drawer paths/details[1]/p[3]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Separate compilation: from C files to a running program",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[0]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/larger-programs/1",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[0]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Header files and separate compilation",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[1]/a[0]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/architecture/width",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[1]/a[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "Integer width: the same byte, signed or unsigned",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[1]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/values/5",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[1]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Integer ranges, signed overflow, and unsigned arithmetic",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[2]/a[0]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/architecture/pointer",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[2]/a[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "Pointer: address, load, add, store",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[2]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/pointers/1",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[2]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Addresses, dereferencing, and null pointers",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[3]/a[0]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/architecture/stride",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[3]/a[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "Array: element index, byte stride, load",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[3]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/pointers/3",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[3]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Arrays, pointers, and pointer arithmetic",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[4]/a[0]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/architecture/layout",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[4]/a[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "Struct layout: member offsets, alignment and record stride",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[4]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/structured-data/3",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[4]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Padding, alignment, and sizeof",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[5]/a[0]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/architecture/call",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[5]/a[0]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "Function calls: argument, return address and result",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[5]/a[1]@href",
-      "kind": "attribute",
-      "original": null,
-      "replacement": "#/chapter/functions/2",
-      "disposition": "add",
-      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
-    },
-    {
-      "route": "learning paths",
-      "field": "drawer paths/details[1]/details[3]/ul[1]/li[5]/a[1]/#text[0]",
-      "kind": "text",
-      "original": null,
-      "replacement": "C lesson: Passing arguments by value",
+      "replacement": "Current C to real RISC-V listings",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162017,7 +161810,7 @@
       "field": "drawer paths/details[1]/details[4]/summary[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "CPU execution and scheduling",
+      "replacement": "C source, data and instructions",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162026,7 +161819,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[0]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/branch",
+      "replacement": "#/architecture/build",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162035,7 +161828,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[0]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Branch: compare, next instruction, return",
+      "replacement": "Separate compilation: from C files to a running program",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162044,7 +161837,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/control-flow/1",
+      "replacement": "#/chapter/larger-programs/1",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162053,7 +161846,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: if, else, and switch",
+      "replacement": "C lesson: Header files and separate compilation",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162062,7 +161855,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[1]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/loop",
+      "replacement": "#/architecture/width",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162071,7 +161864,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[1]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Loop control: comparison, backedge and accumulated result",
+      "replacement": "Integer width: the same byte, signed or unsigned",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162080,7 +161873,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[1]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/control-flow/3",
+      "replacement": "#/chapter/values/5",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162089,7 +161882,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[1]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: for and while loops",
+      "replacement": "C lesson: Integer ranges, signed overflow, and unsigned arithmetic",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162098,7 +161891,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[2]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/predictor",
+      "replacement": "#/architecture/pointer",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162107,7 +161900,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[2]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Branch prediction: one-bit and two-bit state",
+      "replacement": "Pointer: address, load, add, store",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162116,7 +161909,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[2]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/control-flow/4",
+      "replacement": "#/chapter/pointers/1",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162125,7 +161918,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[2]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: break and continue",
+      "replacement": "C lesson: Addresses, dereferencing, and null pointers",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162134,7 +161927,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[3]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/pipeline",
+      "replacement": "#/architecture/stride",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162143,7 +161936,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[3]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
+      "replacement": "Array: element index, byte stride, load",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162152,7 +161945,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[3]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/execution/5",
+      "replacement": "#/chapter/pointers/3",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162161,7 +161954,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[3]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Simple aggregation",
+      "replacement": "C lesson: Arrays, pointers, and pointer arithmetic",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162170,7 +161963,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[4]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/simd",
+      "replacement": "#/architecture/layout",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162179,7 +161972,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[4]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "SIMD: compare four scores and select rows",
+      "replacement": "Struct layout: member offsets, alignment and record stride",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162188,7 +161981,7 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[4]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/execution/2",
+      "replacement": "#/chapter/structured-data/3",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162197,7 +161990,43 @@
       "field": "drawer paths/details[1]/details[4]/ul[1]/li[4]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Filtering with WHERE",
+      "replacement": "C lesson: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[4]/ul[1]/li[5]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/call",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[4]/ul[1]/li[5]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Function calls: argument, return address and result",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[4]/ul[1]/li[5]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/functions/2",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[4]/ul[1]/li[5]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Passing arguments by value",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162206,7 +162035,7 @@
       "field": "drawer paths/details[1]/details[5]/summary[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Memory hierarchy and virtual addresses",
+      "replacement": "CPU execution and scheduling",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162215,7 +162044,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[0]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/locality",
+      "replacement": "#/architecture/branch",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162224,7 +162053,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[0]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Cache lines: traversal order and spatial locality",
+      "replacement": "Branch: compare, next instruction, return",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162233,7 +162062,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/execution/1",
+      "replacement": "#/chapter/control-flow/1",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162242,7 +162071,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Table scans",
+      "replacement": "C lesson: if, else, and switch",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162251,7 +162080,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[1]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/cache-geometry",
+      "replacement": "#/architecture/loop",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162260,7 +162089,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[1]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Cache geometry: sets, ways and miss types",
+      "replacement": "Loop control: comparison, backedge and accumulated result",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162269,7 +162098,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[1]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/structured-data/3",
+      "replacement": "#/chapter/control-flow/3",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162278,7 +162107,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[1]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Padding, alignment, and sizeof",
+      "replacement": "C lesson: for and while loops",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162287,7 +162116,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[2]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/virtual",
+      "replacement": "#/architecture/predictor",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162296,7 +162125,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[2]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "replacement": "Branch prediction: one-bit and two-bit state",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162305,7 +162134,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[2]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/allocation/1",
+      "replacement": "#/chapter/control-flow/4",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162314,7 +162143,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[2]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Stack storage and heap allocation",
+      "replacement": "C lesson: break and continue",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162323,7 +162152,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[3]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/tlb",
+      "replacement": "#/architecture/pipeline",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162332,7 +162161,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[3]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Two-level translation and a teaching TLB",
+      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162341,7 +162170,7 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[3]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/allocation/1",
+      "replacement": "#/chapter/execution/5",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162350,7 +162179,43 @@
       "field": "drawer paths/details[1]/details[5]/ul[1]/li[3]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Stack storage and heap allocation",
+      "replacement": "C lesson: Simple aggregation",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[5]/ul[1]/li[4]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/simd",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[5]/ul[1]/li[4]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "SIMD: compare four scores and select rows",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[5]/ul[1]/li[4]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution/2",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[5]/ul[1]/li[4]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Filtering with WHERE",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162359,7 +162224,7 @@
       "field": "drawer paths/details[1]/details[6]/summary[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Multicore, coherence and ordering",
+      "replacement": "Memory hierarchy and virtual addresses",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162368,7 +162233,7 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[0]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/coherence",
+      "replacement": "#/architecture/locality",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162377,7 +162242,7 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[0]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "Atomics: cache-line ownership and false sharing",
+      "replacement": "Cache lines: traversal order and spatial locality",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162386,7 +162251,7 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/chapter/atomics/1",
+      "replacement": "#/chapter/execution/1",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162395,7 +162260,7 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "C lesson: Atomic operations and happens-before relationships",
+      "replacement": "C lesson: Table scans",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162404,7 +162269,7 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/a[0]@href",
       "kind": "attribute",
       "original": null,
-      "replacement": "#/architecture/multicore",
+      "replacement": "#/architecture/cache-geometry",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
@@ -162413,13 +162278,166 @@
       "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
+      "replacement": "Cache geometry: sets, ways and miss types",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/structured-data/3",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[2]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/virtual",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[2]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[2]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/allocation/1",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[2]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[3]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/tlb",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[3]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Two-level translation and a teaching TLB",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[3]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/allocation/1",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[6]/ul[1]/li[3]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Multicore, coherence and ordering",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/coherence",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Atomics: cache-line ownership and false sharing",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[0]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/atomics/1",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "C lesson: Atomic operations and happens-before relationships",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/multicore",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "learning paths",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
       "replacement": "Multicore: execution, memory placement and ordering",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[0]/a[0]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/architecture/multicore/contexts",
@@ -162428,7 +162446,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[0]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "SMT: Hardware contexts and shared execution",
@@ -162437,7 +162455,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[1]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[0]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/chapter/threads/1",
@@ -162446,7 +162464,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[1]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[0]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "C lesson: Concurrency versus parallelism",
@@ -162455,7 +162473,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[1]/a[0]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/architecture/multicore/placement",
@@ -162464,7 +162482,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[1]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "NUMA and first-touch placement",
@@ -162473,7 +162491,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[1]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[1]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/chapter/coordination/2",
@@ -162482,7 +162500,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[1]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[1]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "C lesson: Producer–consumer queues",
@@ -162491,7 +162509,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[2]/a[0]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/architecture/multicore/buffers",
@@ -162500,7 +162518,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[2]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Store buffers, ordering and barriers",
@@ -162509,7 +162527,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[1]@href",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[2]/a[1]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/chapter/atomics/2",
@@ -162518,7 +162536,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[1]/#text[0]",
+      "field": "drawer paths/details[1]/details[7]/ul[1]/li[1]/ul[1]/li[2]/a[1]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "C lesson: Sequential consistency first",
@@ -162527,7 +162545,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/p[7]/a[0]@href",
+      "field": "drawer paths/details[1]/p[8]/a[0]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/part/9",
@@ -162536,7 +162554,7 @@
     },
     {
       "route": "learning paths",
-      "field": "drawer paths/details[1]/p[7]/a[0]/#text[0]",
+      "field": "drawer paths/details[1]/p[8]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "SIMD in C: foundations and applications (Part 9)",
@@ -239229,6 +239247,150 @@
       "kind": "text",
       "original": null,
       "replacement": "Two-level translation and a teaching TLB",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Course location",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[1]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[1]/span[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings generic route",
+      "field": "breadcrumbs/span[1]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Current C to real RISC-V listings",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "path architecture open",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "path tinydb open",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "group fundamentals open",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "group execution open",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "group memory open",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "group multicore open",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "current named destination@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "current named destination@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/riscv-listings",
+      "disposition": "add",
+      "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
+    },
+    {
+      "route": "#/architecture/riscv-listings learning path",
+      "field": "current named destination/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Current C to real RISC-V listings",
       "disposition": "add",
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },

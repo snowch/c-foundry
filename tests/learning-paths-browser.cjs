@@ -25,10 +25,10 @@ const checkpoints=[
   await go('#/course');
   const map=page.locator('.course-outline .learning-paths');await expect(map).toBeVisible();
   const mapArch=map.locator('[data-learning-path="architecture"]'),mapDb=map.locator('[data-learning-path="tinydb"]');await expect(mapArch.locator('summary').first()).toContainText('Computer architecture');
-  assert.deepEqual(await mapArch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore',...multicore.map(([, ,id])=>'#/architecture/multicore/'+id)]);
+  assert.deepEqual(await mapArch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture','#/architecture/riscv-listings',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore',...multicore.map(([, ,id])=>'#/architecture/multicore/'+id)]);
   assert.equal(await map.locator('[data-learning-path="tinydb"] [data-path-destination]').count(),11);
   await open();
-  assert.deepEqual(await arch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore',...multicore.map(([, ,id])=>'#/architecture/multicore/'+id)]);
+  assert.deepEqual(await arch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture','#/architecture/riscv-listings',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore',...multicore.map(([, ,id])=>'#/architecture/multicore/'+id)]);
   assert.deepEqual(await db.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/capstone',...checkpoints.map(([id])=>'#/capstone/tinydb-checkpoint-'+id)]);
   assert.deepEqual(await drawer.locator('[data-outline-part="9"] [data-outline-chapter]').evaluateAll(a=>a.map(x=>x.dataset.outlineChapter)),['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch']);
   assert.deepEqual(await page.evaluate(()=>Object.keys(cMachine.slices).sort()),machine.map(([id])=>id).sort());
@@ -81,6 +81,7 @@ const checkpoints=[
    assert.ok((await link.textContent()).startsWith(await page.locator('#preview-content h1').textContent()),id+' title drift');
    assert.equal(await drawer.locator('a[aria-current="page"]').count(),1);await page.keyboard.press('Escape');
   }
+  await go('#/architecture/riscv-listings');await open();await expect(arch.locator('[data-path-destination][href="#/architecture/riscv-listings"]')).toHaveAttribute('aria-current','page');await page.keyboard.press('Escape');
   await go('#/architecture');await open();const intro=arch.locator('[data-path-destination][href="#/architecture"]');await expect(intro).toHaveText(await page.locator('#preview-content h1').textContent());await expect(intro).toHaveAttribute('aria-current','page');await page.keyboard.press('Escape');
   await go('#/architecture/multicore');await expect(page.locator('#preview-content [data-multicore]')).toHaveCount(3);
   await open();await expect(arch.locator('[data-path-destination][href="#/architecture/multicore"]')).toHaveText(await page.locator('#preview-content h1').textContent());await page.keyboard.press('Escape');
@@ -175,6 +176,6 @@ const checkpoints=[
   await journey(models.find(e=>e.id==='placement'),'tap');
   await go('#/capstone/tinydb-checkpoint-nine');await expect(page.locator('#tinydb-checkpoint-nine')).toBeFocused();
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS named learning paths: 21 standalone architecture routes, 19 embedded model links, 10 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
+  console.log('PASS named learning paths: 22 standalone architecture routes, 19 embedded model links, 10 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

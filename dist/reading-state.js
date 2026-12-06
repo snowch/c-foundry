@@ -4,7 +4,7 @@
  function save(){
   if(composing||document.readyState!=='complete'||window.cFoundryRunner?.busy)throw Error('Finish typing and wait for the current run to finish.');
   if(document.querySelector('#linux-terminal iframe'))throw Error('Export your Browser Linux work, then choose Stop Linux before reloading. Its guest files cannot be saved by the course.');
-  window.cFoundryApp?.saveForRestart();window.commandWorkspace?.saveForRestart();window.browserLinux?.saveForRestart?.();
+  window.cFoundryApp?.saveForRestart();window.commandWorkspace?.saveForRestart();window.browserLinux?.saveForRestart?.();window.cMachine?.saveForRestart?.();
   const value={checks:[...document.querySelectorAll('main input[type=radio]:checked')].map(el=>[el.name,el.value]),feedback:['topic-feedback','prediction-feedback'].map(id=>[id,document.getElementById(id)?.textContent||'']),hash:location.hash,scroll:[scrollX,scrollY],app:window.cFoundryApp?.snapshot(),workspace:window.commandWorkspace?.snapshot(),details:[...document.querySelectorAll('main details')].map((el,i)=>[i,el.open]),controls:[...document.querySelectorAll('main input:not([type=file]):not([type=checkbox]),main select,main textarea')].filter(el=>el.id).map(el=>[el.id,el.value,el.checked])};
   const encoded=JSON.stringify(value);sessionStorage.setItem(key,encoded);if(sessionStorage.getItem(key)!==encoded)throw Error('This window could not save its place. Allow browser storage or export your work first.');
  }
