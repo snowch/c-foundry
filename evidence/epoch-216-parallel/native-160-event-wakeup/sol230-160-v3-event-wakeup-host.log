@@ -1,0 +1,1615 @@
+PASS browser Linux bundle: 1516 files, 1857071 bytes, reproducible and source-only
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "141683672380874", "wallNs": "1796593707709853972"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "141683733390862", "wallNs": "1796593707770863980"}
+Native worked-example probe acknowledged 00000000000000000000000000000003 {"monotonicNs": "141683796423053", "wallNs": "1796593707833896111"}
+files-bytes-1 starter Ada  exit 0
+files-bytes-1 edited  fseek: Invalid argument exit 1
+files-bytes-1 compiler error kept separate
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "141683831134169", "wallNs": "1796593707868607228"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "141684276822364", "wallNs": "1796593708314295463"}
+Native worked-example probe acknowledged 0000000000000000000000000000000d {"monotonicNs": "141684754275043", "wallNs": "1796593708791748131"}
+typed-transactions-2 starter duplicate=1 success=0 generation=0 score30=90 count=3 output=77  exit 0
+typed-transactions-2 edited duplicate=0 success=1 generation=1 score30=91 count=4 output=1  exit 0
+typed-transactions-2 compiler error kept separate
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "141685181835083", "wallNs": "1796593709219308141"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "141685251791095", "wallNs": "1796593709289264193"}
+Native worked-example probe acknowledged 00000000000000000000000000000017 {"monotonicNs": "141685318234866", "wallNs": "1796593709355707934"}
+reliability-1 starter controlled_requests=1 controlled_busy=1
+requests=4000 busy_bounded=1 observed_busy_attempts=0 exit 0
+reliability-1 edited controlled_requests=1 controlled_busy=1
+requests=2000 busy_bounded=1 observed_busy_attempts=0 exit 0
+reliability-1 compiler error kept separate
+PASS bounded continuous stdout/stderr drain and actual process-group timeout/cancel/exit cleanup
+PASS real host-native pilot compiler/output/exit and request isolation
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "141689750131706", "wallNs": "1796593713787605084"}
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "141689751054578", "wallNs": "1796593713788527646"}
+PASS actual same-inode guest probe writeback, exact timestamp/nonce/version/route, malformed/wrong marker/ownership rejection and cleanup
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "141689826508073", "wallNs": "1796593713863981132"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "141689954011583", "wallNs": "1796593713991484712"}
+PASS actual host-native os-mapping/1 main.c starter/edited: bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1 => bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "141690044374698", "wallNs": "1796593714081847776"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "141690115228835", "wallNs": "1796593714152701934"}
+PASS actual host-native os-mapping/2 main.c starter/edited: private=AXCD file=ABCD => private=AYCD file=ABCD
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "141690194792052", "wallNs": "1796593714232265140"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "141690288278274", "wallNs": "1796593714325751363"}
+PASS actual host-native threads/1 main.c starter/edited: job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
+joined=4 sum=20 => job=0 input=2 result=4
+job=1 input=3 result=6
+job=2 input=4 result=8
+job=3 input=5 result=10
+joined=4 sum=28
+Native worked-example probe acknowledged 0000000000000000000000000000001f {"monotonicNs": "141690363117280", "wallNs": "1796593714400590408"}
+Native worked-example probe acknowledged 00000000000000000000000000000020 {"monotonicNs": "141690448333787", "wallNs": "1796593714485806875"}
+PASS actual host-native threads/2 main.c starter/edited: input=21 result=42 => input=12 result=24
+Native worked-example probe acknowledged 00000000000000000000000000000029 {"monotonicNs": "141690512212322", "wallNs": "1796593714549685410"}
+Native worked-example probe acknowledged 0000000000000000000000000000002a {"monotonicNs": "141690587028843", "wallNs": "1796593714624501941"}
+PASS actual host-native threads/3 main.c starter/edited: separate=1 whole=2 expected=2 => separate=2 whole=4 expected=4
+Native worked-example probe acknowledged 00000000000000000000000000000033 {"monotonicNs": "141690658222599", "wallNs": "1796593714695695677"}
+Native worked-example probe acknowledged 00000000000000000000000000000034 {"monotonicNs": "141690762989847", "wallNs": "1796593714800462935"}
+PASS actual host-native coordination/1 main.c starter/edited: wait_entered=1 result=42 => wait_entered=1 result=24
+Native worked-example probe acknowledged 0000000000000000000000000000003d {"monotonicNs": "141690856057308", "wallNs": "1796593714893530396"}
+Native worked-example probe acknowledged 0000000000000000000000000000003e {"monotonicNs": "141690974192096", "wallNs": "1796593715011665205"}
+Native worked-example probe acknowledged 0000000000000000000000000000003f {"monotonicNs": "141691072822444", "wallNs": "1796593715110295512"}
+Native worked-example probe acknowledged 00000000000000000000000000000040 {"monotonicNs": "141691189624647", "wallNs": "1796593715227097735"}
+PASS actual header capacity 1, zero rejected at compile, wrong source file rejected
+PASS actual host-native coordination/2 queue.h starter/edited: ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1 => ids=1,2,3,4,5,6,7,8
+capacity=3 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
+Native worked-example probe acknowledged 00000000000000000000000000000047 {"monotonicNs": "141691244546633", "wallNs": "1796593715282019701"}
+Native worked-example probe acknowledged 00000000000000000000000000000048 {"monotonicNs": "141691319233961", "wallNs": "1796593715356707049"}
+PASS actual host-native coordination/3 main.c starter/edited: completed=2 => completed=3
+PASS eight actual native rollout pairs, header rebuild/negative controls and immutable originals
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "141691473039834", "wallNs": "1796593715510512982"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "141691585835601", "wallNs": "1796593715623308689"}
+PASS actual host-native os-mapping/1 main.c starter/edited: bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1 => bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "141691687332501", "wallNs": "1796593715724805579"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "141691776895804", "wallNs": "1796593715814368882"}
+PASS actual host-native os-mapping/2 main.c starter/edited: private=AXCD file=ABCD => private=AYCD file=ABCD
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "141691900839988", "wallNs": "1796593715938313096"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "141691983862260", "wallNs": "1796593716021335388"}
+PASS actual host-native threads/1 main.c starter/edited: job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
+joined=4 sum=20 => job=0 input=2 result=4
+job=1 input=3 result=6
+job=2 input=4 result=8
+job=3 input=5 result=10
+joined=4 sum=28
+Native worked-example probe acknowledged 0000000000000000000000000000001f {"monotonicNs": "141692067137830", "wallNs": "1796593716104610928"}
+Native worked-example probe acknowledged 00000000000000000000000000000020 {"monotonicNs": "141692162617784", "wallNs": "1796593716200090873"}
+PASS actual host-native threads/2 main.c starter/edited: input=21 result=42 => input=12 result=24
+Native worked-example probe acknowledged 00000000000000000000000000000029 {"monotonicNs": "141692223523092", "wallNs": "1796593716260996160"}
+Native worked-example probe acknowledged 0000000000000000000000000000002a {"monotonicNs": "141692306474877", "wallNs": "1796593716343947995"}
+PASS actual host-native threads/3 main.c starter/edited: separate=1 whole=2 expected=2 => separate=2 whole=4 expected=4
+Native worked-example probe acknowledged 00000000000000000000000000000033 {"monotonicNs": "141692376325061", "wallNs": "1796593716413798179"}
+Native worked-example probe acknowledged 00000000000000000000000000000034 {"monotonicNs": "141692442247371", "wallNs": "1796593716479720469"}
+PASS actual host-native coordination/1 main.c starter/edited: wait_entered=1 result=42 => wait_entered=1 result=24
+Native worked-example probe acknowledged 0000000000000000000000000000003d {"monotonicNs": "141692510066638", "wallNs": "1796593716547539746"}
+Native worked-example probe acknowledged 0000000000000000000000000000003e {"monotonicNs": "141692607830447", "wallNs": "1796593716645303526"}
+Native worked-example probe acknowledged 0000000000000000000000000000003f {"monotonicNs": "141692711157709", "wallNs": "1796593716748630787"}
+Native worked-example probe acknowledged 00000000000000000000000000000040 {"monotonicNs": "141692835941406", "wallNs": "1796593716873414474"}
+PASS actual header capacity 1, zero rejected at compile, wrong source file rejected
+PASS actual host-native coordination/2 queue.h starter/edited: ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1 => ids=1,2,3,4,5,6,7,8
+capacity=3 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
+Native worked-example probe acknowledged 00000000000000000000000000000047 {"monotonicNs": "141692898709243", "wallNs": "1796593716936182301"}
+Native worked-example probe acknowledged 00000000000000000000000000000048 {"monotonicNs": "141692961405211", "wallNs": "1796593716998878279"}
+PASS actual host-native coordination/3 main.c starter/edited: completed=2 => completed=3
+PASS eight actual native rollout pairs, header rebuild/negative controls and immutable originals
+PASS actual host output parsed by current lesson summary os-mapping/1
+PASS actual host output parsed by current lesson summary os-mapping/2
+PASS actual host output parsed by current lesson summary threads/1
+PASS actual host output parsed by current lesson summary threads/2
+PASS actual host output parsed by current lesson summary threads/3
+PASS actual host output parsed by current lesson summary coordination/1
+PASS actual host output parsed by current lesson summary coordination/2
+PASS actual host output parsed by current lesson summary coordination/3
+PASS controlled v3 exact ownership handshake, stale/wrong route/version, malformed/late/missing/hung/cleanup and existing transport cancellation; no successful execution simulated
+PASS controlled event readiness: last-window (no program success simulated)
+PASS controlled event readiness: during-create (no program success simulated)
+PASS controlled event readiness: during-read (no program success simulated)
+PASS controlled event readiness: no-event-fallback (no program success simulated)
+PASS controlled event readiness: no-event-final-poll (no program success simulated)
+PASS controlled event readiness: stale-event (no program success simulated)
+PASS controlled event readiness: wrong-name (no program success simulated)
+PASS controlled event readiness: marker-event (no program success simulated)
+PASS controlled event readiness: malformed (no program success simulated)
+PASS controlled event readiness: wrong-version (no program success simulated)
+PASS controlled event readiness: wrong-route (no program success simulated)
+PASS controlled event readiness: wrong-file (no program success simulated)
+PASS controlled event readiness: deadline (no program success simulated)
+PASS controlled event readiness: late (no program success simulated)
+PASS controlled event readiness: late-read (no program success simulated)
+PASS controlled event readiness: no-event (no program success simulated)
+PASS controlled event readiness: flood (no program success simulated)
+PASS controlled event readiness: probe-write-failure (no program success simulated)
+PASS controlled event readiness: abandon (no program success simulated)
+PASS controlled default timer interrupted by exact write event (no program success simulated)
+AssertionError [ERR_ASSERTION]: Runtime inventory changed; independently review actual fields/state/source boundaries before updating
++ actual - expected
+... Skipped lines
+
+  {
+    issue: 13,
+    items: [
+      {
+        disposition: 'retain',
+...
+        ],
+-       field: 'line 7',
+-       kind: 'source expression',
+-       rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+-       route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+-       scope: 'native-pilot',
+-       source: 'dist/linux/native-exchange.mjs',
+-       state: 'authored source',
+-       value: "const done=()=>{clearTimeout(timer);signal?.removeEventListener('abort',done);resolve();};"
+-     },
+-     {
+-       disposition: 'retain',
+-       evidence: [
+-         'tests/native-pilot-runtime-fixtures.cjs',
+-         'tests/native-exchange.cjs',
+-         'tests/native-lesson-browser.cjs',
+-         'tests/native-example-worker.py',
+-         'tests/native-lesson-guest.cjs'
+-       ],
+        field: 'line 9',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+        state: 'authored source',
+-       value: "if(signal?.aborted)done();else signal?.addEventListener('abort',done,{once:true});"
+-     },
+-     {
+-       disposition: 'retain',
+-       evidence: [
+-         'tests/native-pilot-runtime-fixtures.cjs',
+-         'tests/native-exchange.cjs',
+-         'tests/native-lesson-browser.cjs',
+-         'tests/native-example-worker.py',
+-         'tests/native-lesson-guest.cjs'
+-       ],
+-       field: 'line 15',
+-       kind: 'source expression',
+-       rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+-       route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+-       scope: 'native-pilot',
+-       source: 'dist/linux/native-exchange.mjs',
+-       state: 'authored source',
+        value: "new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Linux file exchange did not respond.')),delay);})"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+...
+        ],
++       field: 'line 13',
+-       field: 'line 19',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 16',
+-       field: 'line 22',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 22',
+-       field: 'line 28',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 24',
+-       field: 'line 30',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 25',
+-       field: 'line 31',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 31',
+-       field: 'line 37',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 36',
+-       field: 'line 42',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 37',
+-       field: 'line 43',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 39',
+-       field: 'line 45',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 40',
+-       field: 'line 46',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 46',
+-       field: 'line 57',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+        state: 'authored source',
+-       value: "if(!observing||name!==prefix+'.probe'||remaining()<=0||!active()||aborted()||readiness.probeWriteHints>=8)return;"
+-     },
+-     {
+-       disposition: 'retain',
+-       evidence: [
+-         'tests/native-pilot-runtime-fixtures.cjs',
+-         'tests/native-exchange.cjs',
+-         'tests/native-lesson-browser.cjs',
+-         'tests/native-example-worker.py',
+-         'tests/native-lesson-guest.cjs'
+-       ],
+-       field: 'line 64',
+-       kind: 'source expression',
+-       rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+-       route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+-       scope: 'native-pilot',
+-       source: 'dist/linux/native-exchange.mjs',
+-       state: 'authored source',
+        value: "await bounded(()=>vm.create_file(prefix+'.probe',encoder.encode(JSON.stringify(probeRequest))),Math.min(cap.operation,remaining()));"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+...
+        ],
++       field: 'line 54',
+-       field: 'line 72',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 57',
+-       field: 'line 75',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 60',
+-       field: 'line 78',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 61',
+-       field: 'line 79',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 65',
+-       field: 'line 83',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 66',
+-       field: 'line 84',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 67',
+-       field: 'line 85',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 72',
+-       field: 'line 92',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 73',
+-       field: 'line 93',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 78',
+-       field: 'line 98',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 79',
+-       field: 'line 99',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 80',
+-       field: 'line 100',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 82',
+-       field: 'line 102',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 89',
+-       field: 'line 127',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+        state: 'authored source',
+-       value: "if(final?.probe==='matching-receipt')final.probe='invalid-receipt';"
+-     },
+-     {
+-       disposition: 'retain',
+-       evidence: [
+-         'tests/native-pilot-runtime-fixtures.cjs',
+-         'tests/native-exchange.cjs',
+-         'tests/native-lesson-browser.cjs',
+-         'tests/native-example-worker.py',
+-         'tests/native-lesson-guest.cjs'
+-       ],
+-       field: 'line 129',
+-       kind: 'source expression',
+-       rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+-       route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+-       scope: 'native-pilot',
+-       source: 'dist/linux/native-exchange.mjs',
+-       state: 'authored source',
+        value: "const reason=available?'matching-worker-receipt-observed':"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+...
+        ],
++       field: 'line 90',
+-       field: 'line 130',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 91',
+-       field: 'line 131',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 92',
+-       field: 'line 132',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 93',
+-       field: 'line 133',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 94',
+-       field: 'line 134',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 95',
+-       field: 'line 135',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 96',
+-       field: 'line 136',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+        state: 'authored source',
++       value: "diagnostic({kind:'native-readiness',id:request.id,expectedVersion:'3',available,reason,hostStartedAt:readinessStarted,hostFinishedAt:now(),elapsedMs:now()-readinessStarted,...readiness});"
+-       value: "diagnostic({kind:'native-readiness',id:request.id,expectedVersion:'3',available,reason,hostStartedAt:readinessStarted,hostFinishedAt:readinessFinished,elapsedMs:readinessFinished-readinessStarted,...readiness});"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+          'tests/native-pilot-runtime-fixtures.cjs',
+...
+        ],
++       field: 'line 99',
+-       field: 'line 139',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 100',
+-       field: 'line 140',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 101',
+-       field: 'line 141',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 102',
+-       field: 'line 142',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 103',
+-       field: 'line 143',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 104',
+-       field: 'line 144',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 106',
+-       field: 'line 146',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 108',
+-       field: 'line 149',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 112',
+-       field: 'line 153',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 113',
+-       field: 'line 154',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 116',
+-       field: 'line 157',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 117',
+-       field: 'line 158',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 118',
+-       field: 'line 159',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 124',
+-       field: 'line 165',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 125',
+-       field: 'line 166',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 129',
+-       field: 'line 170',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 130',
+-       field: 'line 171',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 133',
+-       field: 'line 174',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 138',
+-       field: 'line 180',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 140',
+-       field: 'line 182',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 141',
+-       field: 'line 183',
+        kind: 'source expression',
+        rationale: 'Exact source-selection, shared path draft ownership, separate guest starter/current run ownership, bounded request identity, real separate compiler/program streams and nonzero exit; controlled handler failures are not guest results.',
+        route: '#/chapter/files-bytes/1, #/chapter/typed-transactions/2, #/chapter/reliability/1',
+        scope: 'native-pilot',
+        source: 'dist/linux/native-exchange.mjs',
+...
+        ],
++       field: 'line 11',
+-       field: 'line 12',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 12',
+-       field: 'line 13',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 13',
+-       field: 'line 14',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 14',
+-       field: 'line 15',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 15',
+-       field: 'line 16',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 16',
+-       field: 'line 17',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 17',
+-       field: 'line 18',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 18',
+-       field: 'line 19',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 19',
+-       field: 'line 20',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 21',
+-       field: 'line 22',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 22',
+-       field: 'line 23',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 25',
+-       field: 'line 26',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 30',
+-       field: 'line 31',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 36',
+-       field: 'line 37',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 37',
+-       field: 'line 38',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 40',
+-       field: 'line 41',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 41',
+-       field: 'line 42',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 42',
+-       field: 'line 43',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 45',
+-       field: 'line 46',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 46',
+-       field: 'line 47',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 47',
+-       field: 'line 48',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 48',
+-       field: 'line 49',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 50',
+-       field: 'line 51',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 53',
+-       field: 'line 54',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 61',
+-       field: 'line 62',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 66',
+-       field: 'line 67',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 67',
+-       field: 'line 68',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 68',
+-       field: 'line 69',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 72',
+-       field: 'line 73',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 79',
+-       field: 'line 80',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 80',
+-       field: 'line 81',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 82',
+-       field: 'line 83',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 83',
+-       field: 'line 84',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 86',
+-       field: 'line 87',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 87',
+-       field: 'line 88',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 88',
+-       field: 'line 89',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 89',
+-       field: 'line 90',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 90',
+-       field: 'line 91',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 94',
+-       field: 'line 95',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 95',
+-       field: 'line 96',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 96',
+-       field: 'line 97',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 97',
+-       field: 'line 98',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 99',
+-       field: 'line 100',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 100',
+-       field: 'line 101',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 101',
+-       field: 'line 102',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 102',
+-       field: 'line 103',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 103',
+-       field: 'line 104',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 104',
+-       field: 'line 105',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 107',
+-       field: 'line 108',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 109',
+-       field: 'line 110',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 110',
+-       field: 'line 111',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 111',
+-       field: 'line 112',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 113',
+-       field: 'line 114',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 114',
+-       field: 'line 115',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 115',
+-       field: 'line 116',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 116',
+-       field: 'line 117',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 119',
+-       field: 'line 120',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 120',
+-       field: 'line 121',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 121',
+-       field: 'line 122',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 122',
+-       field: 'line 123',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 125',
+-       field: 'line 126',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 126',
+-       field: 'line 127',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 127',
+-       field: 'line 128',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        state: 'authored source',
++       value: "let recent='';vm.add_listener('serial0-output-byte',byte=>{"
+-       value: "if(kind==='9p-write-end'&&typeof detail[1]==='number'&&detail[1]>0)nativeProbeWriteObserver?.(detail[0]);"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+          'tests/linux-archive-controls-browser.cjs',
+...
+        state: 'authored source',
+-       value: "let recent='';vm.add_listener('serial0-output-byte',byte=>{"
+-     },
+-     {
+-       disposition: 'retain',
+-       evidence: [
+-         'tests/linux-archive-controls-browser.cjs',
+-         'tests/linux-upload-guest.cjs',
+-         'tests/linux-archive-download.cjs',
+-         'tests/self-hosted-linux.cjs'
+-       ],
+-       field: 'line 134',
+-       kind: 'source expression',
+-       rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+-       route: 'linux/index.html (actual iframe)',
+-       scope: 'terminal',
+-       source: 'dist/linux/terminal.mjs',
+-       state: 'authored source',
+        value: "if(!ready&&recent.includes('LAB_READY')&&recent.includes('foundry:~# ')){ready=true;bootDiagnostics.shellReadyAt=Date.now();status('Linux is ready.');notify('ready');pagerState(false);resize();if(!lessonBoot)term.focus()}"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+...
+        ],
++       field: 'line 133',
+-       field: 'line 135',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 134',
+-       field: 'line 136',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 137',
+-       field: 'line 139',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 139',
+-       field: 'line 141',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 140',
+-       field: 'line 142',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 143',
+-       field: 'line 145',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 145',
+-       field: 'line 147',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 146',
+-       field: 'line 148',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 148',
+-       field: 'line 150',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 152',
+-       field: 'line 154',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 153',
+-       field: 'line 155',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 154',
+-       field: 'line 156',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 158',
+-       field: 'line 160',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 160',
+-       field: 'line 162',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 163',
+-       field: 'line 165',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 165',
+-       field: 'line 167',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 167',
+-       field: 'line 169',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 173',
+-       field: 'line 175',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 174',
+-       field: 'line 176',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 175',
+-       field: 'line 177',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 176',
+-       field: 'line 178',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 179',
+-       field: 'line 187',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 180',
+-       field: 'line 188',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 181',
+-       field: 'line 189',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 182',
+-       field: 'line 190',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 186',
+-       field: 'line 194',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+        state: 'authored source',
++       value: "result=await runNativeExchange({vm,request:{id:d.id,example:d.example,file:d.file,mode:d.mode,source:d.source},active:()=>activeSession,aborted:()=>nativeAbandoned,progress:stage=>notify('native-progress',{id:d.id,stage}),diagnostic:record=>{confirmed=record.available;nativeDiagnostics.push({example:d.example,mode:d.mode,...record});if(nativeDiagnostics.length>32)nativeDiagnostics.shift();}});"
+-       value: "result=await runNativeExchange({vm,request:{id:d.id,example:d.example,file:d.file,mode:d.mode,source:d.source},active:()=>activeSession,aborted:()=>nativeAbandoned,observeProbeWrites:observeNativeProbeWrites,progress:stage=>notify('native-progress',{id:d.id,stage}),diagnostic:record=>{confirmed=record.available;nativeDiagnostics.push({example:d.example,mode:d.mode,...record});if(nativeDiagnostics.length>32)nativeDiagnostics.shift();}});"
+      },
+      {
+        disposition: 'retain',
+        evidence: [
+          'tests/linux-archive-controls-browser.cjs',
+...
+        ],
++       field: 'line 188',
+-       field: 'line 196',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        ],
++       field: 'line 190',
+-       field: 'line 198',
+        kind: 'source expression',
+        rationale: 'Retain actual boot/load failure/retry, pager, command, upload/read/partial/failed/success, archive restore gating and download-request messages; file bytes and previous guest state require independent validation.',
+        route: 'linux/index.html (actual iframe)',
+        scope: 'terminal',
+        source: 'dist/linux/terminal.mjs',
+...
+        scope: 'native-pilot',
++       sha256: '905fe7bb9cfd943f17a263855fa53704786a3662fd73fb72367fd769d31c5bc7',
+-       sha256: 'd062541049968327b1d1b97794738cac185f0f298422d186dd8f33e9584cbebf',
+        source: 'dist/linux/native-exchange.mjs',
+        start: null
+      },
+      {
+        end: '  // Pilot lesson results remain',
+...
+        scope: 'terminal',
++       sha256: '076503eedbd74701c065a16ee95ad1d76f5691f99d21ff1edea1d61e93f6043d',
+-       sha256: 'f57a6acea183b31f55521094cb34f69ec76b25644cf56e32516d115dd03f0b7e',
+        source: 'dist/linux/terminal.mjs',
+        start: null
+      },
+      {
+        end: null,
+
+    at verify (/dev/shm/native-editor-v3-event-wakeup/tests/shared-runtime-audit.cjs:144:9)
+    at /dev/shm/native-editor-v3-event-wakeup/tests/shared-runtime-audit.cjs:150:40 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

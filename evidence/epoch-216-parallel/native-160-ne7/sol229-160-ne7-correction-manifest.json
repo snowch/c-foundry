@@ -1,0 +1,26 @@
+{
+  "base": "31bf969b5ac62a824f865e44e986004508aed1e5",
+  "baseTree": "c1f45bb1aa34978a3c825f6635530be9ac89ddc7",
+  "originalBase": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "commit": "a0a7a09a632ec7255f360c42e2d02b8f58b23aca",
+  "tree": "16464171c551f509dfd9e7faa70f0d8454da7551",
+  "scope": "NE7 curriculum explanation-only correction, separate verified successor. True GCC (Debian 14.2.0-19) 14.2.0, Clang unavailable. Native actual host fixture only. No guest/browser/remote.",
+  "hostBuildRecords": 30,
+  "hostProgramRecords": 29,
+  "archiveRestoredOrdinaryProjectChecks": 17,
+  "independentGate": "exact successor pending",
+  "files": {
+    "sol229-160-ne7-correction.bundle": "0b4267f00c02a63ac2ca7d2f22242184f8ef4e09a24e3fb0a75be028676d0080",
+    "sol229-160-ne7-correction-handoff.md": "d51dcf878ecc7ce5a61f18f25702fb3c0c20f0f16ef8af65d4fdcbd6a0e824e2",
+    "sol229-160-ne7-correction-host-receipts.json": "14874de0d2e7873c5d28306f91c9096a1726a4139392619c47815e8df79b9e12",
+    "sol229-160-ne7-correction-host.log": "bb6f35172cd630165dadd614f0365e3b35f6a06dd4182446a3b4ce767d9ea66c",
+    "sol229-160-ne7-correction-route-data.log": "758ae466d9ff343a0fd51d2ec0324a4f0d26dc53ef0f7f7a3d6f4a1f37acf1f7",
+    "sol229-160-ne7-correction-original-examples.log": "555f7341463a5711b13dc8b58ee463edaa908bc5678c98b091e5920365217860",
+    "sol229-160-ne7-correction-original-f5.log": "be81f660d5be22d639fc424d1585a0871d4a1baf916c0132a9787c3832820447",
+    "sol229-160-ne7-correction-original-archive.log": "b157c3ece19577fbdc4a59aefc9fc3343140d0375ee4afae6bba63ad07231790",
+    "sol229-160-ne7-correction-host-archive-receipts.json": "501c19bb624e78dede1f32d29fc1d792fb26237da8c974e5494c236102efcec3",
+    "sol229-160-ne7-correction-host-archive.log": "a4f1fc30fc79a3d78ac70a9a9f2a32ba984ca334ed3f2d9a8abf14c1c95beb7e",
+    "sol229-160-ne7-correction-bundleverify.log": "ab367d0c369cf566f46a9f8401255b8ff6e7b4893f1438450512de2625a03648",
+    "sol229-160-ne7-correction-unchanged.log": "56a332a59a8af354c95906613d8b4ef8c1f54626bed2c7f26c66dac2113df3bc"
+  }
+}

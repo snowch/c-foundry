@@ -1,0 +1,73 @@
+{
+  "base": "9c4c71e088ec52d3818d917e52f6c03b44e16a04",
+  "candidate": "4d21249adde872d5f15fb09981748da4c71aa280",
+  "tree": "6ddc0b56ef2c694374cfbb97ab5885bf7a8182e1",
+  "scope": "Measured last-window v3 readiness event wake correction; same original 30s, actual guest qualification pending; no broader cause claim.",
+  "bundle": {
+    "path": "/workspace/scratch/sol230-160-v3-event-wakeup.bundle",
+    "sha256": "9caa639a028d602f419608bb9103b67c6576ad4b3b3ad4b48809675f2fb662c9",
+    "bytes": 8496
+  },
+  "sourceOnlyRelease": {
+    "id": "6aee096d9014ba95841f0b20bd356a83ee4a4d45d234c3f3d9fc45d7c395f43a",
+    "date": "2026-12-06",
+    "receiptSha256": "04d0f95110fc63149d14d3b9969d8a8c62349f04b9d0ed1936b2e1de5cbd3837",
+    "files": 251,
+    "bytes": 56535959,
+    "siteFingerprint": "0a5908f172ea900754f0d78510ff52da75e9a997c3bbfe8ef83bef0f8f9504c8"
+  },
+  "files": [
+    {
+      "path": "dist/linux/native-exchange.mjs",
+      "old": {
+        "blob": "cc471553f9dba5455efd80febddd49af60e72c24",
+        "bytes": 8752,
+        "sha256": "905fe7bb9cfd943f17a263855fa53704786a3662fd73fb72367fd769d31c5bc7"
+      },
+      "new": {
+        "blob": "46c068efab99bac4dfb29042a878ea0d0ed9801c",
+        "bytes": 11301,
+        "sha256": "d062541049968327b1d1b97794738cac185f0f298422d186dd8f33e9584cbebf"
+      }
+    },
+    {
+      "path": "dist/linux/terminal.mjs",
+      "old": {
+        "blob": "074e826d397d74b4963a00d459a7ad98048f5a8d",
+        "bytes": 16618,
+        "sha256": "076503eedbd74701c065a16ee95ad1d76f5691f99d21ff1edea1d61e93f6043d"
+      },
+      "new": {
+        "blob": "862904d637a605ab51b2670d72ea6f37869f9b56",
+        "bytes": 17125,
+        "sha256": "f57a6acea183b31f55521094cb34f69ec76b25644cf56e32516d115dd03f0b7e"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-lesson-readiness-handshake.md",
+      "old": {
+        "blob": "9d89df5da3d72b67e79cc7614dd31c6a6453d9cb",
+        "bytes": 5189,
+        "sha256": "d588e52eeaedcb6a9ac6e62bc25fa80f686c6149535bbdd9aa13e0d11f476080"
+      },
+      "new": {
+        "blob": "10be2c213630caa878cc1f39691f56d74d7ec1ca",
+        "bytes": 8046,
+        "sha256": "c3080fbae2097757bdbf3428c84b1e1e9d67d3e6dd90e3e0248eac0c646ab9e7"
+      }
+    },
+    {
+      "path": "tests/native-exchange.cjs",
+      "old": {
+        "blob": "baeacb22f12eac4445b01c92d38c7fd4a422e149",
+        "bytes": 6417,
+        "sha256": "edfd6a78f17a0f4c9f2b3e8a33f6c88665a6a0f5eb3e481faa142256ec026d41"
+      },
+      "new": {
+        "blob": "1f6326dddd126cffb3067f38dafcac680a5774eb",
+        "bytes": 14986,
+        "sha256": "5e8cdd497505e1f80617af0dae9a1011717f9fd337d77dad07fe4decaf565630"
+      }
+    }
+  ]
+}
