@@ -1,0 +1,17 @@
+# Read-only exact current native readiness diagnostic experiment
+
+Confined to `refs/heads/experiment/216-native-current-diagnostics` in the course repository, created from actual current main with only these four launcher files. This is not a required release gate, PR, or substitute for a denied ordinary target branch push. No repository write, imported ref push, Pages upload/deploy, write token, or alternate authentication. The checkout does not persist credentials; exact public original Git object fetches only.
+
+Unlike the earlier failed provisional rollout experiment, this launcher imports the **latest exact reanchored chain** from actual F5 base `cda543055b36840c1630209bb026e9f912623132` / tree `4f363c7f7638aa261f6a720cbe11b42e52d1a96e`:
+- Corrected P2, evidence `6dc85b4b963e9919c1ca9c96af4f13b9e81fcf69` / tree `8dd9669e788093dba798be8fd63d6041aa5f47ce`.
+- Actual-current downstream G → prefetch → P0 → #151–153, evidence `4253727f9f132bbe1ac46c47032240b7ad334b97` / tree `617b1ae0e20ea38d7e31608990525ef83d1659cc`.
+- Four-stage native reanchor to 9d79350d, evidence `ae31cfde90182fcdc67580ba861acb4a5b578df7` / tree `aefbd2c64767adfdbf786aae6bb20f7bcb460cb3`.
+- Diagnostic-only successor, evidence `a49161d7a55771e3c9fe27cbc29dc32a25c3c4af` / tree `29635ffc9a40884e6f9962ddf8f147c7a177e396`.
+
+The lock verifies 4 complete bundles, 33 exact pieces / 47,482,379 bytes against immutable evidence paths, Git blobs, sizes, exact offsets and SHA-256, bundle header/ref/prerequisite and all 25 original ordered commit/tree/sole-parent/object hashes. Target `b699ed46978451e6c87c44fb29e50ea258e7a06d` / tree `d92b552e7a34d1e367565dc46d3e019e835084b7`. Checked out only in the disposable runner; any missing byte or identity stops. Nine immutable source/build input receipts and exact source-only release/site fingerprint must reproduce. Source-only evidence is not a guest result.
+
+The earlier v3 actual six online pilot pairs passed, but the second fresh guest failed before the first new mapping starter compile because worker-ready preflight did not confirm a responding runner (47697303935). Its precise cause remains unconfirmed; this successor **does not widen deadlines or retry**. It logs actual guest startup time, launch marker, request-specific readiness observations and, on real assertion failure, bounded same-frame actual transcript, process/marker bytes/version, worker startup/log/exit state, browser/network errors. The diagnostic follows failure and never retries or starts a replacement guest or changes learner files.
+
+The full exact v3 guest/site build, actual prior and new host/native summaries and failure controls, both source-editor browser suites, actual old-three and new-eight online 390/768 and fresh offline 390 guest flows execute in the same sequential order as the prior experiment, if successful. After any ordinary test failure, the launcher preserves the first error and raw log, independently verifies site bytes against the before fingerprint, and records any separate verification failure without masking the original assertion. Evidence-only logs and receipts uploaded; no publication.
+
+A successful run would only establish these eleven measured real guest routes, not the remaining 48 worked lessons, later compiler/retained-file or GDB work, physical IME/AT, mutable edited archive recovery, canonical acceptance, production activation or issue closure.

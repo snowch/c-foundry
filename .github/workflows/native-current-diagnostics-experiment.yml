@@ -1,0 +1,70 @@
+name: Read-only current native guest diagnostics evidence
+
+on:
+  push:
+    branches: [experiment/216-native-current-diagnostics]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-current-diagnostics-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-current-diagnostics:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-current-diagnostics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOCK_SHA256: 3cf54c28d8c5c2c457f3acf1efbe027e7c47a36c8fc5887fbdbd6e7c054932d4
+    steps:
+      - name: Check out branch-only experiment launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import exact current public evidence locally (no remote writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-current-launcher"
+          cp experiments/native-current-diagnostics/run.py experiments/native-current-diagnostics/lock.json "$RUNNER_TEMP/native-current-launcher/"
+          python3 "$RUNNER_TEMP/native-current-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-current-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-current-bundles" --evidence-dir "$RUNNER_TEMP/native-current-evidence"
+      - name: Set up Node for exact imported candidate
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install exact candidate dependencies
+        run: npm ci
+      - name: Determine pinned Linux input paths
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Reproduce exact source-only receipt, build full guest, collect current readiness and measured outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-current-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-current-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-current-bundles" --evidence-dir "$RUNNER_TEMP/native-current-evidence"
+      - name: Upload raw diagnostic/test/site receipts even on failure (not a site or deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-current-diagnostics-experiment-evidence
+          path: ${{ runner.temp }}/native-current-evidence/
+          if-no-files-found: ignore
