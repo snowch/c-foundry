@@ -1,0 +1,112 @@
+name: Read-only exact all63 native v4 guest evidence
+
+on:
+  push:
+    branches: [experiment/216-native-all63]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-all63-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-all63'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [prior20, ne3, ne4, ne5, ne6, ne7]
+    env:
+      LOCK_SHA256: 2fe219092320a0e5b9690a9065e1f1c986706c3eeca5f59bc8652c6e695cc96f
+      NATIVE_GROUP: ${{ matrix.group }}
+    steps:
+      - name: Check out branch-only read-only launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import exact public evidence locally, never push imported refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-all63-launcher"
+          cp experiments/native-all63/run.py experiments/native-all63/lock.json "$RUNNER_TEMP/native-all63-launcher/"
+          python3 "$RUNNER_TEMP/native-all63-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-all63-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-all63-bundles" --evidence-dir "$RUNNER_TEMP/native-all63-evidence"
+      - name: Set up Node for exact imported candidate
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact candidate dependencies
+        run: npm ci
+      - name: Determine pinned Linux input paths
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Qualify exact lane, actual fresh online and saved offline guests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-all63-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-all63-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-all63-bundles" --evidence-dir "$RUNNER_TEMP/native-all63-evidence" \
+            --group "$NATIVE_GROUP"
+      - name: Upload raw lane logs and receipts even on failure, not full site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-all63-evidence-${{ matrix.group }}
+          path: ${{ runner.temp }}/native-all63-evidence/
+          if-no-files-found: ignore
+
+  union:
+    needs: qualify
+    if: ${{ always() && github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-all63' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOCK_SHA256: 2fe219092320a0e5b9690a9065e1f1c986706c3eeca5f59bc8652c6e695cc96f
+      MATRIX_RESULT: ${{ needs.qualify.result }}
+    steps:
+      - name: Check out original launcher for independent union validation
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Download only lane evidence, no source or full site
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: native-all63-evidence-*
+          path: ${{ runner.temp }}/native-all63-lane-artifacts/
+          merge-multiple: false
+      - name: Verify all six lane receipts, full-site equality and unique actual coverage
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/native-all63/run.py aggregate \
+            --lock experiments/native-all63/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-all63-lane-artifacts" --evidence-dir "$RUNNER_TEMP/native-all63-union"
+      - name: Upload independent union verdict even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-all63-union-verdict
+          path: ${{ runner.temp }}/native-all63-union/
+          if-no-files-found: ignore
