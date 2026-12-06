@@ -1,0 +1,78 @@
+{
+  "scope": "corrected pure adapter preparation; no primary runtime, guest, archive or UI acceptance",
+  "parent": "0a27a7b0f9d853dc193ecfe3cce13b1e47c08301",
+  "parentTree": "900e0d9fc36c8f705fe07c93179f2dc5c1268e7c",
+  "commit": "99c18a1117634561552ec65f86819b51465d0b71",
+  "tree": "1e9d324ff702e9c2e55b529f4293502eb3040949",
+  "bundleRef": "refs/heads/prepared/ne3-ne7-central-adapter-corrected",
+  "verifiedSeparateBareImport": true,
+  "changes": [
+    {
+      "blob": "5e6726b9b24add51e32faa4d91cf329aefb18148",
+      "path": "dist/native-ne3-ne7-adapter.js",
+      "bytes": 25789,
+      "sha256": "2928736cb26dc257946f659d625cd9f478ed478052491768fcab6273b714f672"
+    },
+    {
+      "blob": "0cf7b8ee7c5fae38c80a736696666933767bdb1f",
+      "path": "tests/native-ne3-ne7-adapter.cjs",
+      "bytes": 27138,
+      "sha256": "ae89a1813a52572e8de2c0b99ecb8d88ecdb131ec883217ad7ecdbb10a71f2a6"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/adapter-correction.bundle",
+      "bytes": 6662,
+      "sha256": "cef95586c439c6dc5eb1a49928b3967a4f3ca78cc25bbf9d29f340ffd4021679"
+    },
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/correction-tests.log",
+      "bytes": 725,
+      "sha256": "cabd97a5b462f4db31d9b780e3726927eed710a5a13e6383ea0380138055778b"
+    },
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/correction-bundle-verify.log",
+      "bytes": 430,
+      "sha256": "c418bb152a260771a69b2eb7fb68b7531e71c9270b00e9e615ced03ccd589dc9"
+    },
+    {
+      "path": "/workspace/scratch/sol231-ne3-ne7-adapter/full-project-map-verification.log",
+      "bytes": 250,
+      "sha256": "919eed667485cb50fcdb078b78ed55336f9599bf29a26edc75ade648c8545877"
+    }
+  ],
+  "priorManifest": {
+    "path": "/workspace/scratch/sol231-ne3-ne7-adapter/manifest.json",
+    "bytes": 3052,
+    "sha256": "37e138ed668df7cbb27c03fc2b4445b811ad566fb862610f8ce1ae4c11c72b0e"
+  },
+  "projectFilesFixtureInputs": [
+    {
+      "blob": "9fc80dc0f64187f5689e4cd7a618e2cfe6793f43",
+      "path": "tests/native-ne6-cases.json",
+      "bytes": 39554,
+      "sha256": "30a35b53abf0688423238da859d3b62f73fd4e68cd4aad23f9950886963bb253"
+    },
+    {
+      "blob": "e6b41c7c4ecac762b8e35bcb6da35a5aed44eda2",
+      "path": "tests/native-ne7-cases.json",
+      "bytes": 34885,
+      "sha256": "d213bb6eeef612122f8dbd50cf6aaa9d8258c953d41434eb5c29f68c9c768fe2"
+    }
+  ],
+  "pinnedFullPrivateProjectMapSha256": "badc0c4a4e4cf00070eb257dfe6f788263e604e9308fb1155c28811934b18c33",
+  "observed": {
+    "routes": 43,
+    "anchors": 54,
+    "separateAnchors": 3,
+    "authenticHostRecords": 149,
+    "completeHostSummariesWithVerifiedMap": 74,
+    "legacyIncompleteHostRaw": 69,
+    "genuineFailedHostRaw": 6,
+    "wrongValueSuccessfulHostObservations": 15,
+    "completeCPHostDowngradedWithoutMap": 56,
+    "bothStageMalformedMissingTrueControls": 64,
+    "actualGuestSummaries": 0
+  }
+}
