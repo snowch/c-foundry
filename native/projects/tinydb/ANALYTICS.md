@@ -2,8 +2,8 @@
 
 Complete checkpoints 1–9 in your own tree first. Read
 [column.h](column.h) and [COLUMN.md](COLUMN.md), then the two Part 11
-columnar chapters, especially [horizontal reductions](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1). This typed action uses the same DbApp.table; SQL remains
-INSERT and SELECT by ID. There is no new table or storage backend.
+columnar chapters, especially [horizontal reductions](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1).
+This typed action uses the same DbApp.table; SQL remains INSERT and SELECT by ID. There is no new table or storage backend.
 
 ## Predict before editing
 
@@ -91,6 +91,57 @@ The total is 180 + 165 + 80 = 425. The count, ordered IDs, min, max and
 has_rows must not change. Setting a rejected score to zero for SUM does
 not make it a selected row or a zero minimum.
 
+### Move your actual current learner tree to an external native host
+
+This optional experiment needs an external x86-64 Linux host with GCC,
+Make and Python 3. The Browser Linux guest is i586: its portable contract
+is valid, but the guarded native SUM branch is not compiled there. Do not
+download the original course source bundle for this step; that contains
+the unedited starters, not your work.
+
+1. In your live Browser Linux guest, finish the portable learner checkpoint
+   and run the student command (no REFERENCE=1). Record the file identities
+   of all ten edited modules before exporting:
+
+   ```sh
+   cd ~/work/c-foundry
+   make project PROJECT=tinydb-analytics
+   p=native/projects/tinydb
+   sha256sum "$p/table.c" "$p/query.c" "$p/persistence.c" "$p/pager.c" \
+     "$p/index.c" "$p/planner.c" "$p/recovery.c" "$p/app.c" \
+     "$p/column.c" "$p/analytics.c" > tinydb-learner-before.sha256
+   ```
+
+   After the successful learner run, choose **Export work archive** on
+   Browser Linux. Keep the downloaded `c-foundry-work.tar.gz` as your
+   backup (it now includes the ten edited modules and the checksum list).
+   If your original guest stays open, leave its work unchanged. Do not
+   overwrite the backup.
+
+2. On the external x86-64 Linux host, point at that exact downloaded
+   work archive (adjust the path for your download location and name).
+   Inspect it and extract into a fresh temporary directory:
+
+   ```sh
+   archive="$HOME/Downloads/c-foundry-work.tar.gz"
+   tar -tzf "$archive" | head
+   host_copy=$(mktemp -d)
+   tar -xzf "$archive" -C "$host_copy"
+   cd "$host_copy/c-foundry"
+   sha256sum -c tinydb-learner-before.sha256
+   gcc -dumpmachine
+   gcc -dM -E -x c /dev/null | grep -E '^#define (__x86_64__|__SSE2__) '
+   make project PROJECT=tinydb-analytics
+   ```
+
+   All ten checksum checks and the learner contract should pass before
+   editing. Continue with the optional native experiment only if both
+   compiler macros appear. A reference run does not establish that your
+   transferred learner tree is complete. Retain the same nine prior
+   modules and edit only `native/projects/tinydb/analytics.c`.
+
+### Implement the optional packed SUM in your native learner copy
+
 1. In analytics.c guard the optional intrinsics with
    `defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)`.
    Only in AUTO and for four live lanes, copy exactly four validated
@@ -110,7 +161,9 @@ not make it a selected row or a zero minimum.
    independent acceptance caller, then edit your own learner source and
    compare AUTO and forced-portable output. Do not edit checkpoint 9.
 
-On a native x86-64 SSE2 host (not the i586 browser Linux guest):
+### Compare your actual native and portable results
+
+On the verified external x86-64 SSE2 learner copy:
 
 ```sh
 make project PROJECT=tinydb-analytics REFERENCE=1
@@ -132,6 +185,47 @@ that wrongly includes score 100 in the second batch. Restore the composed
 mask. On other targets, including the guest, implement and test the
 portable source, and reason through the same packed lane model rather
 than claiming SSE2 executed.
+
+### Bring only your verified edited analytics.c back
+
+After restoring the correct composed mask and scalar tail, both the
+ordinary and forced-portable learner commands must pass on the host.
+Check that all nine earlier modules are unchanged, and record the new
+analytics source digest:
+
+```sh
+grep -v '/analytics[.]c$' tinydb-learner-before.sha256 | sha256sum -c -
+sha256sum native/projects/tinydb/analytics.c
+```
+
+Keep the verified original archive. If necessary, restore it in a fresh
+Browser Linux guest following **Restore a downloaded work backup**.
+Open the checkpoint 10 Browser Linux command. Under **Edit a course file
+in this browser**, select `native/projects/tinydb/analytics.c`, choose
+**Import source file**, and select that same edited file from the native
+host copy (transfer just that file to your browser device first if the
+host is remote). The import changes the editor draft only; choose **Run edited
+source in Linux** to transfer this single module and run the actual
+guest learner contract. Do not replace the nine prior modules, and do
+not import the host's generated binaries.
+
+In the guest terminal compare the analytics digest to the new host digest
+and verify the unchanged nine source digests before running the student
+command again:
+
+```sh
+cd ~/work/c-foundry
+grep -v '/analytics[.]c$' tinydb-learner-before.sha256 | sha256sum -c -
+sha256sum native/projects/tinydb/analytics.c
+make project PROJECT=tinydb-analytics
+```
+
+The guest should pass its portable contract, not report native SSE2
+execution. Repeat the original all-ten checksum command, redirecting to
+`tinydb-learner-after.sha256` instead of the before list. Export the
+revised analytics.c and a new full work archive with the ten learner
+modules. Keep the previous archive until you've restored the new one,
+checked the new ten-file manifest, and rerun all ten learner contracts.
 
 ## Explain work without a hardware claim
 

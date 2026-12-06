@@ -6767,7 +6767,7 @@
       "field": "#/capstone/section[27]/p[21]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "The independent caller walks the actual table rows, tests every valid range in both modes, and observes actual collaborator calls and injected failures. The reference requires guarded compiled x86-64 SSE2 when supported; ordinary learner code may use portable C. A successful run prints “PASS TinyDB checkpoint 10”. There are at most sixteen rows; source-level work counts do not establish hardware cache or bandwidth speedup.",
+      "replacement": "The independent caller walks the actual table rows, tests every valid range in both modes, and observes actual collaborator calls and injected failures. The guarded native x86-64 SSE2 reference checks both packed predicates and masked horizontal SUM of complete four-lane batches, with scalar tails. Ordinary learner code may use portable C. A successful run prints “PASS TinyDB checkpoint 10”. There are at most sixteen rows; source-level work counts do not establish hardware cache or bandwidth speedup.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -6800,7 +6800,88 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/section[27]/h3[25]/#text[0]",
+      "field": "#/capstone/section[27]/p[25]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional native packed SUM experiment:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/#text[1]",
+      "kind": "text",
+      "original": null,
+      "replacement": "After the portable learner contract passes, follow",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/code[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "ANALYTICS.md",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/#text[3]",
+      "kind": "text",
+      "original": null,
+      "replacement": "to export your verified current work archive, apply",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/a[4]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/1",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/a[4]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "horizontal SIMD reduction",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/#text[5]",
+      "kind": "text",
+      "original": null,
+      "replacement": "in your own",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/code[6]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "analytics.c",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/p[25]/#text[7]",
+      "kind": "text",
+      "original": null,
+      "replacement": "on an external x86-64 SSE2 host, and import only that edited module back. The i586 Browser Linux guest runs the portable source; downloading the original course source bundle does not carry your learner edits.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[27]/h3[27]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "3. Export and restore your work",
@@ -6809,7 +6890,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/section[27]/p[27]/#text[0]",
+      "field": "#/capstone/section[27]/p[29]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Export the tenth edited module and the full ten-module archive. Restore into a fresh separate guest and rerun all ten learner contracts before deleting backups.",
@@ -6818,7 +6899,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/section[27]/pre[29]/command/0",
+      "field": "#/capstone/section[27]/pre[31]/command/0",
       "kind": "command",
       "original": null,
       "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/analytics.c",
@@ -40949,7 +41030,7 @@
       "field": "line 5",
       "kind": "guide",
       "original": null,
-      "replacement": "columnar chapters, especially [horizontal reductions](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1). This typed action uses the same DbApp.table; SQL remains",
+      "replacement": "columnar chapters, especially [horizontal reductions](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1).",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -40958,7 +41039,7 @@
       "field": "line 6",
       "kind": "guide",
       "original": null,
-      "replacement": "INSERT and SELECT by ID. There is no new table or storage backend.",
+      "replacement": "This typed action uses the same DbApp.table; SQL remains INSERT and SELECT by ID. There is no new table or storage backend.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41615,16 +41696,7 @@
       "field": "line 94",
       "kind": "guide",
       "original": null,
-      "replacement": "1. In analytics.c guard the optional intrinsics with",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 95",
-      "kind": "guide",
-      "original": null,
-      "replacement": "`defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)`.",
+      "replacement": "### Move your actual current learner tree to an external native host",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41633,7 +41705,7 @@
       "field": "line 96",
       "kind": "guide",
       "original": null,
-      "replacement": "Only in AUTO and for four live lanes, copy exactly four validated",
+      "replacement": "This optional experiment needs an external x86-64 Linux host with GCC,",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41642,7 +41714,7 @@
       "field": "line 97",
       "kind": "guide",
       "original": null,
-      "replacement": "int32_t scores into an __m128i local using memcpy (do not assume vector",
+      "replacement": "Make and Python 3. The Browser Linux guest is i586: its portable contract",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41651,7 +41723,7 @@
       "field": "line 98",
       "kind": "guide",
       "original": null,
-      "replacement": "alignment). Expand each composed mask bit into a 32-bit all-ones or",
+      "replacement": "is valid, but the guarded native SUM branch is not compiled there. Do not",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41660,7 +41732,7 @@
       "field": "line 99",
       "kind": "guide",
       "original": null,
-      "replacement": "zero lane, and AND that vector with the scores.",
+      "replacement": "download the original course source bundle for this step; that contains",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41669,16 +41741,7 @@
       "field": "line 100",
       "kind": "guide",
       "original": null,
-      "replacement": "2. Horizontally sum (a,b,c,d) by adding the vector to itself shifted",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 101",
-      "kind": "guide",
-      "original": null,
-      "replacement": "right eight bytes, then adding that result to itself shifted right",
+      "replacement": "the unedited starters, not your work.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41687,7 +41750,7 @@
       "field": "line 102",
       "kind": "guide",
       "original": null,
-      "replacement": "four bytes. In the low 32-bit lane you now have a+b+c+d (at most 400).",
+      "replacement": "1. In your live Browser Linux guest, finish the portable learner checkpoint",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41696,7 +41759,7 @@
       "field": "line 103",
       "kind": "guide",
       "original": null,
-      "replacement": "For SSE2 use _mm_add_epi32, _mm_srli_si128, and extract the low lane.",
+      "replacement": "and run the student command (no REFERENCE=1). Record the file identities",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41705,16 +41768,7 @@
       "field": "line 104",
       "kind": "guide",
       "original": null,
-      "replacement": "Add the subtotal once to result.sum. Never load beyond a full batch.",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 105",
-      "kind": "guide",
-      "original": null,
-      "replacement": "3. Reuse the stable gather and scalar min/max/presence loop in both",
+      "replacement": "of all ten edited modules before exporting:",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41723,7 +41777,7 @@
       "field": "line 106",
       "kind": "guide",
       "original": null,
-      "replacement": "modes. Skip the scalar SUM contribution only when that entire batch",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41732,7 +41786,7 @@
       "field": "line 107",
       "kind": "guide",
       "original": null,
-      "replacement": "already contributed a packed subtotal. A tail of 1–3 rows and every",
+      "replacement": "cd ~/work/c-foundry",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41741,7 +41795,7 @@
       "field": "line 108",
       "kind": "guide",
       "original": null,
-      "replacement": "batch in PORTABLE still use the scalar SUM.",
+      "replacement": "make project PROJECT=tinydb-analytics",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41750,7 +41804,7 @@
       "field": "line 109",
       "kind": "guide",
       "original": null,
-      "replacement": "4. Compare your predictions with the actual reference run and the",
+      "replacement": "p=native/projects/tinydb",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41759,7 +41813,7 @@
       "field": "line 110",
       "kind": "guide",
       "original": null,
-      "replacement": "independent acceptance caller, then edit your own learner source and",
+      "replacement": "sha256sum \"$p/table.c\" \"$p/query.c\" \"$p/persistence.c\" \"$p/pager.c\" \\",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41768,7 +41822,16 @@
       "field": "line 111",
       "kind": "guide",
       "original": null,
-      "replacement": "compare AUTO and forced-portable output. Do not edit checkpoint 9.",
+      "replacement": "\"$p/index.c\" \"$p/planner.c\" \"$p/recovery.c\" \"$p/app.c\" \\",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 112",
+      "kind": "guide",
+      "original": null,
+      "replacement": "\"$p/column.c\" \"$p/analytics.c\" > tinydb-learner-before.sha256",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41777,7 +41840,7 @@
       "field": "line 113",
       "kind": "guide",
       "original": null,
-      "replacement": "On a native x86-64 SSE2 host (not the i586 browser Linux guest):",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41786,7 +41849,7 @@
       "field": "line 115",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "After the successful learner run, choose **Export work archive** on",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41795,7 +41858,7 @@
       "field": "line 116",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-analytics REFERENCE=1",
+      "replacement": "Browser Linux. Keep the downloaded `c-foundry-work.tar.gz` as your",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41804,7 +41867,7 @@
       "field": "line 117",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-analytics",
+      "replacement": "backup (it now includes the ten edited modules and the checksum list).",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41813,7 +41876,7 @@
       "field": "line 118",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-analytics CC='gcc -DDB_COLUMN_FORCE_PORTABLE'",
+      "replacement": "If your original guest stays open, leave its work unchanged. Do not",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41822,16 +41885,7 @@
       "field": "line 119",
       "kind": "guide",
       "original": null,
-      "replacement": "gcc -std=c17 -O1 -I native/projects/tinydb -S native/projects/tinydb/analytics.c -o /tmp/tinydb-analytics.s",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 120",
-      "kind": "guide",
-      "original": null,
-      "replacement": "python3 tools/check_tinydb_analytics.py --compiler gcc",
+      "replacement": "overwrite the backup.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41840,7 +41894,16 @@
       "field": "line 121",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "2. On the external x86-64 Linux host, point at that exact downloaded",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 122",
+      "kind": "guide",
+      "original": null,
+      "replacement": "work archive (adjust the path for your download location and name).",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41849,16 +41912,7 @@
       "field": "line 123",
       "kind": "guide",
       "original": null,
-      "replacement": "Inspect your own assembly for packed mask AND, packed 32-bit additions",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 124",
-      "kind": "guide",
-      "original": null,
-      "replacement": "(e.g. paddd) and byte shifts or equivalent shuffles. The strict reference",
+      "replacement": "Inspect it and extract into a fresh temporary directory:",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41867,7 +41921,7 @@
       "field": "line 125",
       "kind": "guide",
       "original": null,
-      "replacement": "prints its observed fixture subtotals, but your ordinary learner command",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41876,7 +41930,7 @@
       "field": "line 126",
       "kind": "guide",
       "original": null,
-      "replacement": "does not require this instrumentation. The checker examines the reference",
+      "replacement": "archive=\"$HOME/Downloads/c-foundry-work.tar.gz\"",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41885,7 +41939,7 @@
       "field": "line 127",
       "kind": "guide",
       "original": null,
-      "replacement": "analytics translation unit; compare its independent wrong-result controls",
+      "replacement": "tar -tzf \"$archive\" | head",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41894,7 +41948,7 @@
       "field": "line 128",
       "kind": "guide",
       "original": null,
-      "replacement": "to your source. As a deliberate local experiment, omit the scalar tail",
+      "replacement": "host_copy=$(mktemp -d)",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41903,7 +41957,7 @@
       "field": "line 129",
       "kind": "guide",
       "original": null,
-      "replacement": "from your own code and rerun; the row oracle rejects that result (345, not",
+      "replacement": "tar -xzf \"$archive\" -C \"$host_copy\"",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41912,7 +41966,7 @@
       "field": "line 130",
       "kind": "guide",
       "original": null,
-      "replacement": "425). Restore the tail and rerun. Try using the lower-only mask for SUM;",
+      "replacement": "cd \"$host_copy/c-foundry\"",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41921,7 +41975,7 @@
       "field": "line 131",
       "kind": "guide",
       "original": null,
-      "replacement": "that wrongly includes score 100 in the second batch. Restore the composed",
+      "replacement": "sha256sum -c tinydb-learner-before.sha256",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41930,7 +41984,7 @@
       "field": "line 132",
       "kind": "guide",
       "original": null,
-      "replacement": "mask. On other targets, including the guest, implement and test the",
+      "replacement": "gcc -dumpmachine",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41939,7 +41993,7 @@
       "field": "line 133",
       "kind": "guide",
       "original": null,
-      "replacement": "portable source, and reason through the same packed lane model rather",
+      "replacement": "gcc -dM -E -x c /dev/null | grep -E '^#define (__x86_64__|__SSE2__) '",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41948,16 +42002,25 @@
       "field": "line 134",
       "kind": "guide",
       "original": null,
-      "replacement": "than claiming SSE2 executed.",
+      "replacement": "make project PROJECT=tinydb-analytics",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
     {
       "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 136",
+      "field": "line 135",
       "kind": "guide",
       "original": null,
-      "replacement": "## Explain work without a hardware claim",
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 137",
+      "kind": "guide",
+      "original": null,
+      "replacement": "All ten checksum checks and the learner contract should pass before",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41966,7 +42029,7 @@
       "field": "line 138",
       "kind": "guide",
       "original": null,
-      "replacement": "For N=9 and five selected rows, the composition makes two threshold calls",
+      "replacement": "editing. Continue with the optional native experiment only if both",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41975,7 +42038,7 @@
       "field": "line 139",
       "kind": "guide",
       "original": null,
-      "replacement": "(18 logical score comparisons), followed by one mask intersection per",
+      "replacement": "compiler macros appear. A reference run does not establish that your",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41984,7 +42047,7 @@
       "field": "line 140",
       "kind": "guide",
       "original": null,
-      "replacement": "batch (3), nine live-lane checks and five selected-row reductions. Each",
+      "replacement": "transferred learner tree is complete. Retain the same nine prior",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -41993,16 +42056,7 @@
       "field": "line 141",
       "kind": "guide",
       "original": null,
-      "replacement": "filter also validates the snapshot and gathers its own output, so those",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 142",
-      "kind": "guide",
-      "original": null,
-      "replacement": "counts do not include all work. A row oracle examines nine rows; because",
+      "replacement": "modules and edit only `native/projects/tinydb/analytics.c`.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42011,16 +42065,7 @@
       "field": "line 143",
       "kind": "guide",
       "original": null,
-      "replacement": "the predicates may short-circuit, count comparisons separately from row",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 144",
-      "kind": "guide",
-      "original": null,
-      "replacement": "visits. Snapshot copies N IDs and N scores; on a compiler with 4-byte int",
+      "replacement": "### Implement the optional packed SUM in your native learner copy",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42029,7 +42074,7 @@
       "field": "line 145",
       "kind": "guide",
       "original": null,
-      "replacement": "this is 72 logical payload bytes, not a count of bus transactions. It does",
+      "replacement": "1. In analytics.c guard the optional intrinsics with",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42038,7 +42083,16 @@
       "field": "line 146",
       "kind": "guide",
       "original": null,
-      "replacement": "not include names, validation, padding or copies of intermediate results.",
+      "replacement": "`defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)`.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 147",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Only in AUTO and for four live lanes, copy exactly four validated",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42047,7 +42101,7 @@
       "field": "line 148",
       "kind": "guide",
       "original": null,
-      "replacement": "The guarded filter may use packed compares for complete groups. Separately,",
+      "replacement": "int32_t scores into an __m128i local using memcpy (do not assume vector",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42056,7 +42110,7 @@
       "field": "line 149",
       "kind": "guide",
       "original": null,
-      "replacement": "the native reference analytics SUM uses packed additions on complete",
+      "replacement": "alignment). Expand each composed mask bit into a 32-bit all-ones or",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42065,7 +42119,7 @@
       "field": "line 150",
       "kind": "guide",
       "original": null,
-      "replacement": "groups, and scalar tail contributions. Stable gather and extrema remain",
+      "replacement": "zero lane, and AND that vector with the scores.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42074,7 +42128,7 @@
       "field": "line 151",
       "kind": "guide",
       "original": null,
-      "replacement": "scalar. The five reductions above count logically selected values, not",
+      "replacement": "2. Horizontally sum (a,b,c,d) by adding the vector to itself shifted",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42083,7 +42137,7 @@
       "field": "line 152",
       "kind": "guide",
       "original": null,
-      "replacement": "individual SIMD instructions; the two packed subtotals plus one scalar",
+      "replacement": "right eight bytes, then adding that result to itself shifted right",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42092,7 +42146,7 @@
       "field": "line 153",
       "kind": "guide",
       "original": null,
-      "replacement": "tail are a different implementation of the same SUM. No merged analytics",
+      "replacement": "four bytes. In the low 32-bit lane you now have a+b+c+d (at most 400).",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42101,7 +42155,7 @@
       "field": "line 154",
       "kind": "guide",
       "original": null,
-      "replacement": "ISA label is exposed. The bound of 16 rows is far too small for a cache or bandwidth",
+      "replacement": "For SSE2 use _mm_add_epi32, _mm_srli_si128, and extract the low lane.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42110,7 +42164,7 @@
       "field": "line 155",
       "kind": "guide",
       "original": null,
-      "replacement": "speedup conclusion; no timing is claimed for emulator or native output.",
+      "replacement": "Add the subtotal once to result.sum. Never load beyond a full batch.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42119,7 +42173,7 @@
       "field": "line 156",
       "kind": "guide",
       "original": null,
-      "replacement": "For later real measurement, separate setup and lookup, verify equal",
+      "replacement": "3. Reuse the stable gather and scalar min/max/presence loop in both",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42128,7 +42182,7 @@
       "field": "line 157",
       "kind": "guide",
       "original": null,
-      "replacement": "outputs, record compiler/target/flags and workload, repeat trials and",
+      "replacement": "modes. Skip the scalar SUM contribution only when that entire batch",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42137,7 +42191,16 @@
       "field": "line 158",
       "kind": "guide",
       "original": null,
-      "replacement": "report intervals/variation and limitations.",
+      "replacement": "already contributed a packed subtotal. A tail of 1–3 rows and every",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 159",
+      "kind": "guide",
+      "original": null,
+      "replacement": "batch in PORTABLE still use the scalar SUM.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42146,7 +42209,16 @@
       "field": "line 160",
       "kind": "guide",
       "original": null,
-      "replacement": "## Export your work",
+      "replacement": "4. Compare your predictions with the actual reference run and the",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 161",
+      "kind": "guide",
+      "original": null,
+      "replacement": "independent acceptance caller, then edit your own learner source and",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42155,16 +42227,7 @@
       "field": "line 162",
       "kind": "guide",
       "original": null,
-      "replacement": "Export analytics.c and the current full archive containing all ten edited",
-      "disposition": "add",
-      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
-    },
-    {
-      "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 163",
-      "kind": "guide",
-      "original": null,
-      "replacement": "modules. Restore in a separate fresh guest. Rerun all ten project contracts",
+      "replacement": "compare AUTO and forced-portable output. Do not edit checkpoint 9.",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
@@ -42173,13 +42236,724 @@
       "field": "line 164",
       "kind": "guide",
       "original": null,
+      "replacement": "### Compare your actual native and portable results",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 166",
+      "kind": "guide",
+      "original": null,
+      "replacement": "On the verified external x86-64 SSE2 learner copy:",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 168",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 169",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 170",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 171",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics CC='gcc -DDB_COLUMN_FORCE_PORTABLE'",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 172",
+      "kind": "guide",
+      "original": null,
+      "replacement": "gcc -std=c17 -O1 -I native/projects/tinydb -S native/projects/tinydb/analytics.c -o /tmp/tinydb-analytics.s",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 173",
+      "kind": "guide",
+      "original": null,
+      "replacement": "python3 tools/check_tinydb_analytics.py --compiler gcc",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 174",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 176",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Inspect your own assembly for packed mask AND, packed 32-bit additions",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 177",
+      "kind": "guide",
+      "original": null,
+      "replacement": "(e.g. paddd) and byte shifts or equivalent shuffles. The strict reference",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 178",
+      "kind": "guide",
+      "original": null,
+      "replacement": "prints its observed fixture subtotals, but your ordinary learner command",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 179",
+      "kind": "guide",
+      "original": null,
+      "replacement": "does not require this instrumentation. The checker examines the reference",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 180",
+      "kind": "guide",
+      "original": null,
+      "replacement": "analytics translation unit; compare its independent wrong-result controls",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 181",
+      "kind": "guide",
+      "original": null,
+      "replacement": "to your source. As a deliberate local experiment, omit the scalar tail",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 182",
+      "kind": "guide",
+      "original": null,
+      "replacement": "from your own code and rerun; the row oracle rejects that result (345, not",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 183",
+      "kind": "guide",
+      "original": null,
+      "replacement": "425). Restore the tail and rerun. Try using the lower-only mask for SUM;",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 184",
+      "kind": "guide",
+      "original": null,
+      "replacement": "that wrongly includes score 100 in the second batch. Restore the composed",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 185",
+      "kind": "guide",
+      "original": null,
+      "replacement": "mask. On other targets, including the guest, implement and test the",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 186",
+      "kind": "guide",
+      "original": null,
+      "replacement": "portable source, and reason through the same packed lane model rather",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 187",
+      "kind": "guide",
+      "original": null,
+      "replacement": "than claiming SSE2 executed.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 189",
+      "kind": "guide",
+      "original": null,
+      "replacement": "### Bring only your verified edited analytics.c back",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 191",
+      "kind": "guide",
+      "original": null,
+      "replacement": "After restoring the correct composed mask and scalar tail, both the",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 192",
+      "kind": "guide",
+      "original": null,
+      "replacement": "ordinary and forced-portable learner commands must pass on the host.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 193",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Check that all nine earlier modules are unchanged, and record the new",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 194",
+      "kind": "guide",
+      "original": null,
+      "replacement": "analytics source digest:",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 196",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 197",
+      "kind": "guide",
+      "original": null,
+      "replacement": "grep -v '/analytics[.]c$' tinydb-learner-before.sha256 | sha256sum -c -",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 198",
+      "kind": "guide",
+      "original": null,
+      "replacement": "sha256sum native/projects/tinydb/analytics.c",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 199",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 201",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Keep the verified original archive. If necessary, restore it in a fresh",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 202",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Browser Linux guest following **Restore a downloaded work backup**.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 203",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Open the checkpoint 10 Browser Linux command. Under **Edit a course file",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 204",
+      "kind": "guide",
+      "original": null,
+      "replacement": "in this browser**, select `native/projects/tinydb/analytics.c`, choose",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 205",
+      "kind": "guide",
+      "original": null,
+      "replacement": "**Import source file**, and select that same edited file from the native",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 206",
+      "kind": "guide",
+      "original": null,
+      "replacement": "host copy (transfer just that file to your browser device first if the",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 207",
+      "kind": "guide",
+      "original": null,
+      "replacement": "host is remote). The import changes the editor draft only; choose **Run edited",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 208",
+      "kind": "guide",
+      "original": null,
+      "replacement": "source in Linux** to transfer this single module and run the actual",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 209",
+      "kind": "guide",
+      "original": null,
+      "replacement": "guest learner contract. Do not replace the nine prior modules, and do",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 210",
+      "kind": "guide",
+      "original": null,
+      "replacement": "not import the host's generated binaries.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 212",
+      "kind": "guide",
+      "original": null,
+      "replacement": "In the guest terminal compare the analytics digest to the new host digest",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 213",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and verify the unchanged nine source digests before running the student",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 214",
+      "kind": "guide",
+      "original": null,
+      "replacement": "command again:",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 216",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 217",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cd ~/work/c-foundry",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 218",
+      "kind": "guide",
+      "original": null,
+      "replacement": "grep -v '/analytics[.]c$' tinydb-learner-before.sha256 | sha256sum -c -",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 219",
+      "kind": "guide",
+      "original": null,
+      "replacement": "sha256sum native/projects/tinydb/analytics.c",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 220",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-analytics",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 221",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 223",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The guest should pass its portable contract, not report native SSE2",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 224",
+      "kind": "guide",
+      "original": null,
+      "replacement": "execution. Repeat the original all-ten checksum command, redirecting to",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 225",
+      "kind": "guide",
+      "original": null,
+      "replacement": "`tinydb-learner-after.sha256` instead of the before list. Export the",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 226",
+      "kind": "guide",
+      "original": null,
+      "replacement": "revised analytics.c and a new full work archive with the ten learner",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 227",
+      "kind": "guide",
+      "original": null,
+      "replacement": "modules. Keep the previous archive until you've restored the new one,",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 228",
+      "kind": "guide",
+      "original": null,
+      "replacement": "checked the new ten-file manifest, and rerun all ten learner contracts.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 230",
+      "kind": "guide",
+      "original": null,
+      "replacement": "## Explain work without a hardware claim",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 232",
+      "kind": "guide",
+      "original": null,
+      "replacement": "For N=9 and five selected rows, the composition makes two threshold calls",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 233",
+      "kind": "guide",
+      "original": null,
+      "replacement": "(18 logical score comparisons), followed by one mask intersection per",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 234",
+      "kind": "guide",
+      "original": null,
+      "replacement": "batch (3), nine live-lane checks and five selected-row reductions. Each",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 235",
+      "kind": "guide",
+      "original": null,
+      "replacement": "filter also validates the snapshot and gathers its own output, so those",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 236",
+      "kind": "guide",
+      "original": null,
+      "replacement": "counts do not include all work. A row oracle examines nine rows; because",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 237",
+      "kind": "guide",
+      "original": null,
+      "replacement": "the predicates may short-circuit, count comparisons separately from row",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 238",
+      "kind": "guide",
+      "original": null,
+      "replacement": "visits. Snapshot copies N IDs and N scores; on a compiler with 4-byte int",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 239",
+      "kind": "guide",
+      "original": null,
+      "replacement": "this is 72 logical payload bytes, not a count of bus transactions. It does",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 240",
+      "kind": "guide",
+      "original": null,
+      "replacement": "not include names, validation, padding or copies of intermediate results.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 242",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The guarded filter may use packed compares for complete groups. Separately,",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 243",
+      "kind": "guide",
+      "original": null,
+      "replacement": "the native reference analytics SUM uses packed additions on complete",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 244",
+      "kind": "guide",
+      "original": null,
+      "replacement": "groups, and scalar tail contributions. Stable gather and extrema remain",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 245",
+      "kind": "guide",
+      "original": null,
+      "replacement": "scalar. The five reductions above count logically selected values, not",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 246",
+      "kind": "guide",
+      "original": null,
+      "replacement": "individual SIMD instructions; the two packed subtotals plus one scalar",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 247",
+      "kind": "guide",
+      "original": null,
+      "replacement": "tail are a different implementation of the same SUM. No merged analytics",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 248",
+      "kind": "guide",
+      "original": null,
+      "replacement": "ISA label is exposed. The bound of 16 rows is far too small for a cache or bandwidth",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 249",
+      "kind": "guide",
+      "original": null,
+      "replacement": "speedup conclusion; no timing is claimed for emulator or native output.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 250",
+      "kind": "guide",
+      "original": null,
+      "replacement": "For later real measurement, separate setup and lookup, verify equal",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 251",
+      "kind": "guide",
+      "original": null,
+      "replacement": "outputs, record compiler/target/flags and workload, repeat trials and",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 252",
+      "kind": "guide",
+      "original": null,
+      "replacement": "report intervals/variation and limitations.",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 254",
+      "kind": "guide",
+      "original": null,
+      "replacement": "## Export your work",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 256",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Export analytics.c and the current full archive containing all ten edited",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 257",
+      "kind": "guide",
+      "original": null,
+      "replacement": "modules. Restore in a separate fresh guest. Rerun all ten project contracts",
+      "disposition": "add",
+      "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
+    },
+    {
+      "source": "native/projects/tinydb/ANALYTICS.md",
+      "field": "line 258",
+      "kind": "guide",
+      "original": null,
       "replacement": "without selecting references, verifying your actual edits first. Keep the",
       "disposition": "add",
       "rationale": "Verify predictions, real cumulative learner command, optional native SUM experiment and separate portable/instruction evidence, independent transfer and exact current-version archive recovery; no physical claims."
     },
     {
       "source": "native/projects/tinydb/ANALYTICS.md",
-      "field": "line 165",
+      "field": "line 259",
       "kind": "guide",
       "original": null,
       "replacement": "backup until you've confirmed recovery.",
