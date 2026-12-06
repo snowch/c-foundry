@@ -1,0 +1,140 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "candidate": "10956f563d59efbb860492f40d273eb77f53a97b",
+  "tree": "001526176d83366da5ec8f639389dd0758ff9ce7",
+  "scope": "NE5 isolated host source/oracle and route-data preparation only; seven routes; no shared runtime, worker, registry or accepted examples/tests touched; not publication/approval",
+  "bundle": {
+    "path": "/workspace/scratch/native-ne5/ne5.bundle",
+    "bytes": 17324,
+    "sha256": "d8c701bb093468ca290b4c2d3fde9108ea4492b6238619c5d7c8996c0d06285f"
+  },
+  "bundleRef": "refs/heads/prep/native-ne5",
+  "bundleRestoreVerified": true,
+  "sourceFixture": "/dev/shm/native-ne5-verify",
+  "files": [
+    {
+      "path": "dist/native-ne5-routes.js",
+      "old": null,
+      "new": {
+        "blob": "4f482bca93b9939fb18211b65a6942e2690f2462",
+        "bytes": 9505,
+        "sha256": "ef4a3e9b747897772d79e54eb289af4c2495d47990d9bad8e15e7ed43690b4b9"
+      }
+    },
+    {
+      "path": "docs/course-audit/native-ne5-preparation.md",
+      "old": null,
+      "new": {
+        "blob": "51a31ad176a7d612572a04967c0f7d6d8192e623",
+        "bytes": 8960,
+        "sha256": "90e692fa200cfba9bfbf6c672edc37502afe5e7d1a63bf43c9f226ad3b0c3de3"
+      }
+    },
+    {
+      "path": "tests/native-ne5-cases.json",
+      "old": null,
+      "new": {
+        "blob": "8c48fe83f2449daae3bb1ff3b020f8011f26b239",
+        "bytes": 9129,
+        "sha256": "479932950bef519facc5e6c2cbf88eba65bfc8ea484a4ab53c930ac069795d0a"
+      }
+    },
+    {
+      "path": "tests/native-ne5-host.py",
+      "old": null,
+      "new": {
+        "blob": "06947642b15d1c0b7c1e95c7aa11002b50d4de9f",
+        "bytes": 14079,
+        "sha256": "2658b68063545ac557655447f98090c0c101d8ebc8e351bfdecf194668dafdbe"
+      }
+    },
+    {
+      "path": "tests/native-ne5-route-data.cjs",
+      "old": null,
+      "new": {
+        "blob": "a77a732e836b34d45a93c01c11a68ce9b6c4f035",
+        "bytes": 6128,
+        "sha256": "b784eda973e935f11a5890a433579d8e32675ccdd36723abe8e986fa058cc8ff"
+      }
+    }
+  ],
+  "hostEvidence": {
+    "kind": "host-native-only",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compilerVersion": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "compilerTarget": "x86_64-linux-gnu\n",
+    "strictFlags": [
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-O1",
+      "-g",
+      "-pthread"
+    ],
+    "clangAvailable": false,
+    "pairs": 7,
+    "positiveRunsPerPairSource": 3,
+    "variantCount": 20,
+    "actualVariantRuns": 47,
+    "wrongHeaderTargetControl": true,
+    "unchangedInlineNativeCounterparts": [
+      "multi-client-2",
+      "isolation-2",
+      "isolation-3"
+    ],
+    "existingHostChecksUnmodified": [
+      "check_coordination.py",
+      "check_admission.py"
+    ],
+    "restoredEvidence": [
+      {
+        "path": "/workspace/scratch/native-ne5/bundle-verify.log",
+        "bytes": 445,
+        "sha256": "a61542f35fb26976c5dc5d0b5bc238f0bbf3cc869e9ec810fc1cd9e624cf6011"
+      },
+      {
+        "path": "/workspace/scratch/native-ne5/restored-host.log",
+        "bytes": 1877,
+        "sha256": "88e6d87ad64eb15f5a4c476363a1f228ec2a45661244e9a6a175f56fec798666"
+      },
+      {
+        "path": "/workspace/scratch/native-ne5/restored-host-receipts.json",
+        "bytes": 54905,
+        "sha256": "248ce31920031ccbd832696a2eeea05d74ba1b8cdc5ec5255a368639a0998c84"
+      },
+      {
+        "path": "/workspace/scratch/native-ne5/restored-route-data.log",
+        "bytes": 230,
+        "sha256": "a6972fa6804c09e8e87520bd450f5046c8a5951ba8421c6a3aad0e724def1c12"
+      }
+    ],
+    "initialEvidence": [
+      {
+        "path": "/workspace/scratch/native-ne5/host.log",
+        "bytes": 1877,
+        "sha256": "88e6d87ad64eb15f5a4c476363a1f228ec2a45661244e9a6a175f56fec798666"
+      },
+      {
+        "path": "/workspace/scratch/native-ne5/host-receipts.json",
+        "bytes": 54901,
+        "sha256": "cf2640cd2946e0c144002a30c14bd25194ab4e0e90e0f0759362d8b2d791d451"
+      },
+      {
+        "path": "/workspace/scratch/native-ne5/route-data.log",
+        "bytes": 230,
+        "sha256": "a6972fa6804c09e8e87520bd450f5046c8a5951ba8421c6a3aad0e724def1c12"
+      }
+    ]
+  },
+  "gates": {
+    "host": "PASS GCC, no evidence for unavailable Clang",
+    "data": "PASS Node; actual receipt input",
+    "guest": "NOT RUN",
+    "primaryEditor": "NOT INTEGRATED",
+    "registry": "NOT CHANGED",
+    "independentReview": "PENDING",
+    "remote": "NONE"
+  }
+}

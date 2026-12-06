@@ -1,0 +1,28 @@
+PASS gcc atomics/1 starter: ran, source d22080e58a78
+PASS gcc atomics/1 edited: ran, source 5b49a8204108
+PASS gcc atomics/2 starter: ran, source 83c0a2922095
+PASS gcc atomics/2 edited: ran, source 247015d200d1
+PASS gcc atomics/2 ten-trials-separate: ran, source ee23a6513854
+PASS gcc atomics/3 starter: ran, source e71140d2a1a2
+PASS gcc atomics/3 edited: ran, source 08cb6f455a8a
+PASS gcc atomics/3 join-before-read-separate: ran, source e9144413afe8
+PASS gcc atomics/3 wrong-arithmetic-control: ran, source 2cd9dfc103bd
+PASS gcc atomics/4 starter: ran, source f9aaaadada96
+PASS gcc atomics/4 edited: ran, source 090945a1a4b9
+PASS gcc atomics/4 nonzero-exit-control: nonzero-exit, source 2b0172962f6d
+PASS gcc multi-client/1 starter: ran, source 98b1bac3d90d
+PASS gcc multi-client/1 edited: ran, source c4a51b9c5380
+PASS gcc multi-client/3 starter: ran, source 7bd3ae4044f1
+PASS gcc multi-client/3 edited: ran, source 3223e0976148
+PASS gcc multi-client/3 one-slot-separate: ran, source 86f18336d861
+PASS gcc multi-client/3 zero-capacity-build-control: build-failed, source bda41ee825e8
+PASS gcc isolation/1 starter: ran, source ef013600bcf8
+PASS gcc isolation/1 edited: ran, source e484f8b784e5
+PASS gcc wrong-target private header: target remains four slots
+PASS gcc inline regression counterpart only multi-client-2
+PASS gcc inline regression counterpart only isolation-2
+PASS gcc inline regression counterpart only isolation-3
+PASS gcc existing host-only check_coordination.py default checks
+PASS gcc existing host-only check_admission.py default checks
+UNAVAILABLE clang: no compiler substituted, no evidence claimed
+PASS 7 real starter/edited pairs (three runs per source), auxiliary and negative controls, three unchanged native regression counterparts, host-only optional checks; 1 compiler(s), accepted originals unchanged. No Browser Linux or primary-editor evidence.
