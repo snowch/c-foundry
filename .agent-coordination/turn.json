@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T13:13:08.000Z",
-  "expires_at": "2026-12-06T13:43:08.000Z",
+  "heartbeat_at": "2026-12-06T13:34:35.000Z",
+  "expires_at": "2026-12-06T14:04:35.000Z",
   "finished_at": null,
-  "outcome": "F3 production attempt1 full learner13 restore pass, sole OS stage timeout; one targeted OS retry attempt2 active, retained18 successes. F4 #158 parallel 17 successful, reference/learner pending, predecessor publication hold. Combined downstream exact scoped pass/durable.",
+  "outcome": "Parallel F3 attempt2 exact OS active, retained18 successful proof; F4 exact18 successful, learner sole active. No new failures; dependent publication/merge held. Combined downstream exact backup/reviews and F5 helper ready.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -359,5 +359,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T13:13:08.000Z"
+  "updated_at": "2026-12-06T13:34:35.000Z"
 }
