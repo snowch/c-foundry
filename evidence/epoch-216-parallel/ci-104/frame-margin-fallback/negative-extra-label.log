@@ -1,0 +1,228 @@
+PASS checkpoint-7 and all sixteen restore stage frame/contract controls
+PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line
+PASS column caller frame rejects missing or wrong named outputs and starter failure
+PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence
+PASS exact composed analytics frame and intentional-starter controls
+PASS exact operators frame and intentional-starter controls
+PASS exact transaction and coordinator frame controls, not completion labels alone
+PASS exact retained versions, journal replay and same-owner evidence frame controls
+PASS exact local service frames, capacity, acknowledgement and journal restart controls
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=1 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=missing elapsed=1 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=1 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=1 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB guest tail: "__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_0777226c66e4de0220835e326a3b1e94:BEGIN\r\n__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_0777226c66e4de0220835e326a3b1e94:EXIT:1\r\n"
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint13_edited_clang: exit=1 elapsed=0 ms
+PASS failed restored contract retains raw evidence and does not advance lastCompleted
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-query_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=1 ms
+TinyDB reference_tinydb-query_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=missing elapsed=0 ms
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+PASS same-owner exact all/learner/reference extra caller ownership and original bounds
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=1 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB reference_tinydb-pager_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-pager_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=missing elapsed=0 ms
+TinyDB reference_tinydb-planner_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: "current transcript"
+TinyDB reference_tinydb-planner_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-query: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint7_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+360000 !== 240000
+
+    at /dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence-test.cjs:520:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 360000,
+  expected: 240000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB checkpoint7_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint8_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-pager: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoint 10 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB guest tail: ""
+TinyDB checkpoint8_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-index: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoint 11 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-app: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-operators: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-service: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=missing elapsed=0 ms
+TinyDB restored_contract_tinydb-query: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_checkpoint15_reference_gcc_16f25240d1bb9cb5778ff5b8032f7181:BEGIN\r\nnative/projects/tinydb/.reference/persistence.c: OK\r\njournal bytes: literal 47 TDL1 bytes; replay complete/short/open offsets 4,19,34,44,44,47\r\ncheckpoint: actual verified 24-byte candidate; old 47-byte log retained, in-memory reset 4; suffix22 generation3\r\nPASS TinyDB checkpoint 15: actual TDL1 encoding, independent recovery, failed checkpoint preservation and verified base selection\r\n__FOUNDRY_TINYDB_checkpoint15_reference_gcc_16f25240d1bb9cb5778ff5b8032f7181:EXIT:0\r\n"
+TinyDB restored_contract_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-pager: exit=0 elapsed=0 ms
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+360000 !== 240000
+
+    at Object.waitForFunction (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence-test.cjs:330:12)
+    at runTinydbStage (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence.cjs:59:28)
+    at async verifyF3Checkpoint (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence.cjs:356:23)
+    at async verifyTinydbReferences (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence.cjs:410:2)
+    at async /dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence-test.cjs:361:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 360000,
+  expected: 240000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-index: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-app: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=missing elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_checkpoint15_starter_clang_ebbf9b2ab7d0b0ad3942f00777b02c59:BEGIN\r\nFAIL line 33: db_journal_init(&initial,\"base.tdb\",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK\r\n__FOUNDRY_TINYDB_checkpoint15_starter_clang_ebbf9b2ab7d0b0ad3942f00777b02c59:EXIT:0\r\n"
+TinyDB restored_contract_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-operators: exit=0 elapsed=0 ms
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+360000 !== 240000
+
+    at Object.waitForFunction (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence-test.cjs:174:13)
+    at runTinydbStage (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence.cjs:59:28)
+    at async verifyF3Checkpoint (/dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence.cjs:356:23)
+    at async /dev/shm/ci-frame-margin.lbN7XC/source/tests/tinydb-guest-evidence-test.cjs:187:4 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 360000,
+  expected: 240000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+TinyDB restored_contract_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal-owner: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-service: exit=0 elapsed=0 ms
+PASS exact restored 16 source digest stages then 17 genuine contract command stages, same-owner and private scope ordering
