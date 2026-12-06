@@ -1,0 +1,708 @@
+{
+  "status": "Independent scoped NE3\u2013NE7 host/source preparation only; no shared registry/runtime/UI or guest claim; actual worker/guest gate HOLD",
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "base_tree": "d92b552e7a34d1e367565dc46d3e019e835084b7",
+  "final_commit": "69a1e1b179f4063eceb7a8eb2ff483b45b928bcc",
+  "final_tree": "4d26b1a3b5e2a992af11d080a1f9ed63adf0812e",
+  "ref": "refs/heads/prepared/epoch-230/ne3-ne7-composed",
+  "repo": "/dev/shm/sol230-ne3-ne7-composition.git",
+  "restore_repo": "/dev/shm/sol230-ne3-ne7-restore.git",
+  "bundle": {
+    "path": "/workspace/scratch/sol230-ne3-ne7-composed/ne3-ne7-composed.bundle",
+    "bytes": 98449,
+    "sha256": "163b0cbe0e6d79b9cff5078977ef6039d3bf1966c74167394a42bd21a19c85a3"
+  },
+  "stages": [
+    {
+      "ne": 3,
+      "stage": "initial",
+      "commit": "25efae476693625092d96cb37cee78ab4e0e28f1",
+      "parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "tree": "e6b5f890398ee7f5239f77812953b4d29a747789",
+      "bundle": "/workspace/scratch/native-ne3/ne3.bundle",
+      "bundle_bytes": 18372,
+      "bundle_sha256": "696be8c29b768d21fe7206e1495237b5c63706c702783098dab3841cd01d8b44",
+      "manifest": "/workspace/scratch/native-ne3/CORRECTION-MANIFEST.json",
+      "manifest_sha256": "62db1234ad3d10940d0ded7ffe47b2e4b09363e85b4b2e1a25518422052ba469",
+      "evidence_files_verified": 6,
+      "new_commit": "25efae476693625092d96cb37cee78ab4e0e28f1",
+      "new_parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "new_tree": "e6b5f890398ee7f5239f77812953b4d29a747789",
+      "changes": [
+        {
+          "path": "dist/native-ne3-routes.js",
+          "mode": "100644",
+          "blob": "18351081c9273ad7236a3e4963e260260319e5e6",
+          "bytes": 9850,
+          "sha256": "936a79f97e6d3be18cd7a34a130da56a11d23fbb9b71dd747a6b56b962cce29d",
+          "old_blob": null
+        },
+        {
+          "path": "docs/native-ne3-preparation.md",
+          "mode": "100644",
+          "blob": "e95a45f401c22af3a39880f6c16c8b1dc0a15a3b",
+          "bytes": 12226,
+          "sha256": "a3e25d085a60e0f4470c0ac457a53ce2f486de20bdba6c6dd99fbedaf6b7d3ce",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne3-cases.json",
+          "mode": "100644",
+          "blob": "6817f4f49c20fcc20e1753ce4be5f11e67ff9851",
+          "bytes": 19439,
+          "sha256": "af3a6f19016c8e7b9363160ab56a804ca3ea27a2ea8dadb7314fae6e64b8237a",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne3-host.py",
+          "mode": "100644",
+          "blob": "51d75a60e18912a3bf5f692ca443ff17b5c0c448",
+          "bytes": 10570,
+          "sha256": "a6388396195e51cc0d7df4ccb85eb8427b0bf0a4ae567d94b589c34b01f2edf4",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne3-route-data.cjs",
+          "mode": "100644",
+          "blob": "abdb246ba85e97d7b76f8dba2e1fffe722ca9a1e",
+          "bytes": 3692,
+          "sha256": "491b15fe6b049838539d18675fa8b6899862e614055a2b9261f72b28624bcb5b",
+          "old_blob": null
+        }
+      ]
+    },
+    {
+      "ne": 3,
+      "stage": "correction",
+      "commit": "da5fa3c3e00d991e2c36d45d4d6ac20da4256036",
+      "parent": "25efae476693625092d96cb37cee78ab4e0e28f1",
+      "tree": "ac68391ff838308b661d2ddc128d06db7fef43ca",
+      "bundle": "/workspace/scratch/native-ne3/ne3-correction.bundle",
+      "bundle_bytes": 1304,
+      "bundle_sha256": "2d2c526e4489c0c4f839c53684d4e47c6355678c55c1f3ebf5acf8b62d0b941a",
+      "manifest": "/workspace/scratch/native-ne3/CORRECTION-MANIFEST.json",
+      "manifest_sha256": "62db1234ad3d10940d0ded7ffe47b2e4b09363e85b4b2e1a25518422052ba469",
+      "evidence_files_verified": 0,
+      "new_commit": "da5fa3c3e00d991e2c36d45d4d6ac20da4256036",
+      "new_parent": "25efae476693625092d96cb37cee78ab4e0e28f1",
+      "new_tree": "ac68391ff838308b661d2ddc128d06db7fef43ca",
+      "changes": [
+        {
+          "path": "dist/native-ne3-routes.js",
+          "mode": "100644",
+          "blob": "a84b83079493fab6b492d07de2a40b717bb4cd66",
+          "bytes": 9900,
+          "sha256": "6e947f73a09d0341c42d819597cb398681db482ad984c69a6132d9d6cedfa06d",
+          "old_blob": "18351081c9273ad7236a3e4963e260260319e5e6"
+        },
+        {
+          "path": "docs/native-ne3-preparation.md",
+          "mode": "100644",
+          "blob": "5f28c069ea1b6bd5b5915e273978655b91d4d976",
+          "bytes": 12246,
+          "sha256": "8bb4df0a98b98af3d4f068397bf03690f14a7ad707d9c2ee0bf921de849ac303",
+          "old_blob": "e95a45f401c22af3a39880f6c16c8b1dc0a15a3b"
+        },
+        {
+          "path": "tests/native-ne3-route-data.cjs",
+          "mode": "100644",
+          "blob": "aa190828d70a8ac9605598bbfca025aa40ecd2af",
+          "bytes": 4115,
+          "sha256": "8bd58424c0b5665f08ed67d949a6988c41ea330f055d006472d3e6548656293f",
+          "old_blob": "abdb246ba85e97d7b76f8dba2e1fffe722ca9a1e"
+        }
+      ]
+    },
+    {
+      "ne": 4,
+      "stage": "initial",
+      "commit": "0b4a5001f2fed5b2769b0b53fd63a02f96e7edac",
+      "parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "tree": "028b5434a49e6df3d4e40db142140e4ed85b3e96",
+      "bundle": "/workspace/scratch/sol229-160-ne4.bundle",
+      "bundle_bytes": 13771,
+      "bundle_sha256": "4015c327cb7776a2bf0c435c31c93fbd0b686d7e4a606a0a0e8ae0c54620fdae",
+      "manifest": "/workspace/scratch/sol229-160-ne4-manifest.json",
+      "manifest_sha256": "599b8aaf1d4e2a6cde08e98623b6541cc4df1774eea810a11fb5f12f1605a0d8",
+      "evidence_files_verified": 4,
+      "new_commit": "aaef933dfc984e7625a9edb0d9d80921fcb921a2",
+      "new_parent": "da5fa3c3e00d991e2c36d45d4d6ac20da4256036",
+      "new_tree": "5e84c05fe2d04b6220002aa9ef058ca1b4f33da4",
+      "changes": [
+        {
+          "path": "dist/native-editor-ne4.js",
+          "mode": "100644",
+          "blob": "95badf1670761e474ea466691f3c59b47cd10c4a",
+          "bytes": 11499,
+          "sha256": "dc32ccd3cfedfda436e4f085b67409a98ffd5f9b0c7c0dffaa4fb3ada19518dd",
+          "old_blob": null
+        },
+        {
+          "path": "docs/native-editor-ne4.md",
+          "mode": "100644",
+          "blob": "a2de89fe4303fe9232047a0373d83221c1393631",
+          "bytes": 10328,
+          "sha256": "c8f03d0bd281e6390ff2ab3ffb78b53d8c11900597f31a29dd94279e11bdc2ae",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne4-cases.json",
+          "mode": "100644",
+          "blob": "8fad6ee506c5f03c2f4be067534443711e60f734",
+          "bytes": 3196,
+          "sha256": "79aa28fa42f6d9ae60969225569288262ea0c787f8ae263c91cb17033389f8f0",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne4-fixtures.py",
+          "mode": "100644",
+          "blob": "8e4904826dbfe6abf9dcab81a06a0ecb65fa6629",
+          "bytes": 11078,
+          "sha256": "20b0ad41a553730fbe4d9178a4fde0703db63066ae41ee071c29e74c6565e93e",
+          "old_blob": null
+        }
+      ]
+    },
+    {
+      "ne": 4,
+      "stage": "correction",
+      "commit": "13f284a31684ea6f0a21e975a2a4696dc02b0df7",
+      "parent": "0b4a5001f2fed5b2769b0b53fd63a02f96e7edac",
+      "tree": "37616b32faf3be5f5adef08ea6ec280070b19424",
+      "bundle": "/workspace/scratch/sol229-160-ne4-correction.bundle",
+      "bundle_bytes": 3451,
+      "bundle_sha256": "cc54d80ff6801b216609e23e2aee74203f04816fa5416f5d11ecfbf2c52249a8",
+      "manifest": "/workspace/scratch/sol229-160-ne4-correction-manifest.json",
+      "manifest_sha256": "b5a9559725d36002534dfb443a71f879adb754cc27ed159a93e6e1a5565390c4",
+      "evidence_files_verified": 5,
+      "new_commit": "11658929cfc5f7e5c17de750f62630b09dec675a",
+      "new_parent": "aaef933dfc984e7625a9edb0d9d80921fcb921a2",
+      "new_tree": "17074b02dd5157955caa75ee212a4b82bc50d9b1",
+      "changes": [
+        {
+          "path": "dist/native-editor-ne4.js",
+          "mode": "100644",
+          "blob": "bf82a8bf1669222432ba08e3c1fa3fd6dc8f213a",
+          "bytes": 11697,
+          "sha256": "f176bef9b130cf84e0e43f2c73736a3f643ea0eb0664e63921b646d3b18f73a0",
+          "old_blob": "95badf1670761e474ea466691f3c59b47cd10c4a"
+        },
+        {
+          "path": "docs/native-editor-ne4.md",
+          "mode": "100644",
+          "blob": "8c8e0253e852a2192590d7c57cd36577d009735f",
+          "bytes": 11960,
+          "sha256": "f044c8380cd6d504bb8b8b18397ee762d5f3295a527f7570a6f63a7339d41613",
+          "old_blob": "a2de89fe4303fe9232047a0373d83221c1393631"
+        },
+        {
+          "path": "tests/native-ne4-fixtures.py",
+          "mode": "100644",
+          "blob": "3e36605f8e8b27a8475531bdb538c94068099e85",
+          "bytes": 14211,
+          "sha256": "909996fd4789ff121e7388a09bc1af3c54868c214dbff87b197627dcf1b68f21",
+          "old_blob": "8e4904826dbfe6abf9dcab81a06a0ecb65fa6629"
+        }
+      ]
+    },
+    {
+      "ne": 5,
+      "stage": "initial",
+      "commit": "10956f563d59efbb860492f40d273eb77f53a97b",
+      "parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "tree": "001526176d83366da5ec8f639389dd0758ff9ce7",
+      "bundle": "/workspace/scratch/native-ne5/ne5.bundle",
+      "bundle_bytes": 17324,
+      "bundle_sha256": "d8c701bb093468ca290b4c2d3fde9108ea4492b6238619c5d7c8996c0d06285f",
+      "manifest": "/workspace/scratch/native-ne5/MANIFEST.json",
+      "manifest_sha256": "32eac389c10fc749816a154b865420b81cb242dc79f6408e931ed63f37b5e2b4",
+      "evidence_files_verified": 0,
+      "new_commit": "efdb04fa3c439d477c89109ef7efd42c1a87d1eb",
+      "new_parent": "11658929cfc5f7e5c17de750f62630b09dec675a",
+      "new_tree": "d391f3911072dd072dc6505269cf80b90e0565bd",
+      "changes": [
+        {
+          "path": "dist/native-ne5-routes.js",
+          "mode": "100644",
+          "blob": "4f482bca93b9939fb18211b65a6942e2690f2462",
+          "bytes": 9505,
+          "sha256": "ef4a3e9b747897772d79e54eb289af4c2495d47990d9bad8e15e7ed43690b4b9",
+          "old_blob": null
+        },
+        {
+          "path": "docs/course-audit/native-ne5-preparation.md",
+          "mode": "100644",
+          "blob": "51a31ad176a7d612572a04967c0f7d6d8192e623",
+          "bytes": 8960,
+          "sha256": "90e692fa200cfba9bfbf6c672edc37502afe5e7d1a63bf43c9f226ad3b0c3de3",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne5-cases.json",
+          "mode": "100644",
+          "blob": "8c48fe83f2449daae3bb1ff3b020f8011f26b239",
+          "bytes": 9129,
+          "sha256": "479932950bef519facc5e6c2cbf88eba65bfc8ea484a4ab53c930ac069795d0a",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne5-host.py",
+          "mode": "100644",
+          "blob": "06947642b15d1c0b7c1e95c7aa11002b50d4de9f",
+          "bytes": 14079,
+          "sha256": "2658b68063545ac557655447f98090c0c101d8ebc8e351bfdecf194668dafdbe",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne5-route-data.cjs",
+          "mode": "100644",
+          "blob": "a77a732e836b34d45a93c01c11a68ce9b6c4f035",
+          "bytes": 6128,
+          "sha256": "b784eda973e935f11a5890a433579d8e32675ccdd36723abe8e986fa058cc8ff",
+          "old_blob": null
+        }
+      ]
+    },
+    {
+      "ne": 5,
+      "stage": "correction",
+      "commit": "e232c8311fd0b5ba201529dfdb89d7b1fcce79ed",
+      "parent": "10956f563d59efbb860492f40d273eb77f53a97b",
+      "tree": "bf9b3017be645b56a835f7f30103aa8368af3674",
+      "bundle": "/workspace/scratch/native-ne5/ne5-correction.bundle",
+      "bundle_bytes": 2508,
+      "bundle_sha256": "73e946f1d082f6afaf83f64cdd2da56cf0b4f6a6d575800e5552c092a3a068af",
+      "manifest": "/workspace/scratch/native-ne5/CORRECTION-MANIFEST.json",
+      "manifest_sha256": "175967e43dfe8659bbb2a506668f358015330b2e4a58f3807ab23607e1eb003f",
+      "evidence_files_verified": 0,
+      "new_commit": "6c79e03235ce6e09eaa6042bae4ef0df786b1307",
+      "new_parent": "efdb04fa3c439d477c89109ef7efd42c1a87d1eb",
+      "new_tree": "2d71ea3dbc136f384f03f4891214883b6061710c",
+      "changes": [
+        {
+          "path": "dist/native-ne5-routes.js",
+          "mode": "100644",
+          "blob": "da7a47a338bb0cb198bc8415fd0803e0fcdbc0e1",
+          "bytes": 9830,
+          "sha256": "3afd9b580661c46ee00e550f4aaec066f2222a816b67f984ac1946c2f3754e45",
+          "old_blob": "4f482bca93b9939fb18211b65a6942e2690f2462"
+        },
+        {
+          "path": "docs/course-audit/native-ne5-preparation.md",
+          "mode": "100644",
+          "blob": "515a02dfd30e15c4200bb5cb67f311ce943e8319",
+          "bytes": 9499,
+          "sha256": "6631727d31c05f4e23c472ecc178d4f2eb0313650f0f28ab7f846c820374573e",
+          "old_blob": "51a31ad176a7d612572a04967c0f7d6d8192e623"
+        },
+        {
+          "path": "tests/native-ne5-host.py",
+          "mode": "100644",
+          "blob": "6800a3bfc5e31ef26c00b542213db8289c1c73fc",
+          "bytes": 14403,
+          "sha256": "f93ba4b5f7f4b87d2ace22932da21aa25e283cfa386e0d73f67cc4611c6f07bc",
+          "old_blob": "06947642b15d1c0b7c1e95c7aa11002b50d4de9f"
+        },
+        {
+          "path": "tests/native-ne5-route-data.cjs",
+          "mode": "100644",
+          "blob": "27522604bde040a3d679625d98a443ba5d4ba2f4",
+          "bytes": 7154,
+          "sha256": "4d1bd402dc81d22e1a8cdfa5209e4beaccffc35663100adb13e619afce5d742c",
+          "old_blob": "a77a732e836b34d45a93c01c11a68ce9b6c4f035"
+        }
+      ]
+    },
+    {
+      "ne": 6,
+      "stage": "initial",
+      "commit": "48c05bf9824ea2c00699ac48715f5dd8292cf98b",
+      "parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "tree": "63cacb52832c0433b130cac2abb7989702560bfe",
+      "bundle": "/workspace/scratch/sol229-160-ne6.bundle",
+      "bundle_bytes": 21294,
+      "bundle_sha256": "ceafd6eba2264d06318f349deb167b725d59fa42b754e271f3879ad2bfc71ca0",
+      "manifest": "/workspace/scratch/sol229-160-ne6-manifest.json",
+      "manifest_sha256": "ea26c7c2ca91ba0f022deee9ee219b35b2b18aa9a76fc08259bbf04fdf01ee1e",
+      "evidence_files_verified": 7,
+      "new_commit": "c583a8febc6ca773136b72cf0d18d87de524b2a8",
+      "new_parent": "6c79e03235ce6e09eaa6042bae4ef0df786b1307",
+      "new_tree": "5080cd559b63fda483f1070b567080dc2a80bda4",
+      "changes": [
+        {
+          "path": "dist/native-ne6-routes.js",
+          "mode": "100644",
+          "blob": "9d9a1eb8343226d8fbe9d4b7722ef62904ad23ad",
+          "bytes": 9274,
+          "sha256": "926d265901db41d8ae1e986dafd2188356ef5f8258c56cdc87b5e67aeb63d544",
+          "old_blob": null
+        },
+        {
+          "path": "docs/native-editor-ne6.md",
+          "mode": "100644",
+          "blob": "ba741a342219efef0c69f6c49a7d02b6892196ff",
+          "bytes": 8910,
+          "sha256": "281f7e01786648ae9812fdbffa1ed77ec7fd4074026a1c9ff14b4ce358ef7734",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne6-cases.json",
+          "mode": "100644",
+          "blob": "9fc80dc0f64187f5689e4cd7a618e2cfe6793f43",
+          "bytes": 39554,
+          "sha256": "30a35b53abf0688423238da859d3b62f73fd4e68cd4aad23f9950886963bb253",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne6-host.py",
+          "mode": "100644",
+          "blob": "07056cf3a0649be567414b2071800fa0d71fd0a6",
+          "bytes": 8293,
+          "sha256": "e55b48fd6d13bc389ffe0b277722081c53fac4220467235d9331088fb4a1c050",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne6-route-data.cjs",
+          "mode": "100644",
+          "blob": "74af7b99c00719e21e54353cef2995706447676c",
+          "bytes": 7725,
+          "sha256": "58e12ddf63d15bfdd7bff9945703085f3e6def61b100e8de779f15d7791f0813",
+          "old_blob": null
+        }
+      ]
+    },
+    {
+      "ne": 6,
+      "stage": "correction",
+      "commit": "b710087687843ad9ade9418ba3964b968bf73e51",
+      "parent": "48c05bf9824ea2c00699ac48715f5dd8292cf98b",
+      "tree": "851014325809fd28ef9d929f090101da824f3b6b",
+      "bundle": "/workspace/scratch/sol229-160-ne6-correction.bundle",
+      "bundle_bytes": 2323,
+      "bundle_sha256": "c6eedd9d1f26ee93410841660cf0d7ce751ecaf0f74e1cac521fb6d047cea161",
+      "manifest": "/workspace/scratch/sol229-160-ne6-correction-manifest.json",
+      "manifest_sha256": "83de01e6ade2d799e5c01a6254ef3b12b287024eed2a955b123b74dc1649500f",
+      "evidence_files_verified": 7,
+      "new_commit": "bdcb396ec8c8c2a219adb1e817280b986211f747",
+      "new_parent": "c583a8febc6ca773136b72cf0d18d87de524b2a8",
+      "new_tree": "9c6ce4897a94513911e81c2ccf7230cd29b1e23f",
+      "changes": [
+        {
+          "path": "dist/native-ne6-routes.js",
+          "mode": "100644",
+          "blob": "2c0f2a53a56d66003e2ebd0e80c98f991da0707f",
+          "bytes": 9729,
+          "sha256": "fac034127baf52db9ea568bc5389dbe6fe1bf980430a9b96cc46c25ef3a8a3a9",
+          "old_blob": "9d9a1eb8343226d8fbe9d4b7722ef62904ad23ad"
+        },
+        {
+          "path": "docs/native-editor-ne6.md",
+          "mode": "100644",
+          "blob": "0138e61bc3810fb1444df4739b187744859b596a",
+          "bytes": 9583,
+          "sha256": "1a10f987c4d7b8ca85d6656ab128e67d073345f77e4a4aaaa8551cf25fcd72f0",
+          "old_blob": "ba741a342219efef0c69f6c49a7d02b6892196ff"
+        },
+        {
+          "path": "tests/native-ne6-route-data.cjs",
+          "mode": "100644",
+          "blob": "8d4ea61ea6dc8aefb9e8c93b2bfb5e2436289775",
+          "bytes": 8566,
+          "sha256": "e036a295c66a74fe43674cf94f08e0daea5fb12c31d806d9426e7200dfea83d4",
+          "old_blob": "74af7b99c00719e21e54353cef2995706447676c"
+        }
+      ]
+    },
+    {
+      "ne": 7,
+      "stage": "initial",
+      "commit": "31bf969b5ac62a824f865e44e986004508aed1e5",
+      "parent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+      "tree": "c1f45bb1aa34978a3c825f6635530be9ac89ddc7",
+      "bundle": "/workspace/scratch/sol229-160-ne7.bundle",
+      "bundle_bytes": 23448,
+      "bundle_sha256": "00f2433e99b861f8fb791d21d85ebba534ec1be6fd21f613b411dff67b952801",
+      "manifest": "/workspace/scratch/sol229-160-ne7-manifest.json",
+      "manifest_sha256": "091b99b84c74cc3049a427c4861e7b5bf933d0e63f0329e315175f85310777ba",
+      "evidence_files_verified": 11,
+      "new_commit": "47787c79572ca755d75f9221191413bf0856ea60",
+      "new_parent": "bdcb396ec8c8c2a219adb1e817280b986211f747",
+      "new_tree": "85ba88f0ff9f4617ed0156be5c01144421ca718a",
+      "changes": [
+        {
+          "path": "dist/native-ne7-routes.js",
+          "mode": "100644",
+          "blob": "722ee04a193d6f81d5898e009dd0b1c050a9a2c6",
+          "bytes": 8863,
+          "sha256": "b2a15b8356824641fedf3c2830d3266734e451546dc1dbc0d7d6af474bdc1505",
+          "old_blob": null
+        },
+        {
+          "path": "docs/native-editor-ne7.md",
+          "mode": "100644",
+          "blob": "2fb52ac0e11c15c6fba9ded6281bef81cabfc65d",
+          "bytes": 7360,
+          "sha256": "e78ec263207702acc8b813f255905abc9a7a875f0b40b259fa769e545f7e7880",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne7-archive.py",
+          "mode": "100644",
+          "blob": "47552ea5860ff402dd0b603fb206c1a0a2100776",
+          "bytes": 5889,
+          "sha256": "11a9c623d22b34915efb2fe3e35ba7c338e10f4364011d96561270f31610596f",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne7-cases.json",
+          "mode": "100644",
+          "blob": "e6b41c7c4ecac762b8e35bcb6da35a5aed44eda2",
+          "bytes": 34885,
+          "sha256": "d213bb6eeef612122f8dbd50cf6aaa9d8258c953d41434eb5c29f68c9c768fe2",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne7-host.py",
+          "mode": "100644",
+          "blob": "c13acfe6bb726273d05ef70cb961cc110d010a06",
+          "bytes": 8657,
+          "sha256": "4c9ea5dea99123ac1772388c602bab716fdbcbf3735aeb80338365c7917841aa",
+          "old_blob": null
+        },
+        {
+          "path": "tests/native-ne7-route-data.cjs",
+          "mode": "100644",
+          "blob": "9ff5d86d5f4bf41442f52d9d1d4c0eb046e065e4",
+          "bytes": 9444,
+          "sha256": "bec4567078ce90e3c39d194759d9d232fa31bf6d7eb5449f56aac664cad716b3",
+          "old_blob": null
+        }
+      ]
+    },
+    {
+      "ne": 7,
+      "stage": "correction",
+      "commit": "a0a7a09a632ec7255f360c42e2d02b8f58b23aca",
+      "parent": "31bf969b5ac62a824f865e44e986004508aed1e5",
+      "tree": "16464171c551f509dfd9e7faa70f0d8454da7551",
+      "bundle": "/workspace/scratch/sol229-160-ne7-correction.bundle",
+      "bundle_bytes": 2098,
+      "bundle_sha256": "0b4267f00c02a63ac2ca7d2f22242184f8ef4e09a24e3fb0a75be028676d0080",
+      "manifest": "/workspace/scratch/sol229-160-ne7-correction-manifest.json",
+      "manifest_sha256": "600cb67a3a9d916bb514b64b3c4d71c3426c18432086aba6fc431f65ef5b21a2",
+      "evidence_files_verified": 12,
+      "new_commit": "69a1e1b179f4063eceb7a8eb2ff483b45b928bcc",
+      "new_parent": "47787c79572ca755d75f9221191413bf0856ea60",
+      "new_tree": "4d26b1a3b5e2a992af11d080a1f9ed63adf0812e",
+      "changes": [
+        {
+          "path": "dist/native-ne7-routes.js",
+          "mode": "100644",
+          "blob": "3e44dbdcb048e8d66a2646ee0c744ec8740d1e2b",
+          "bytes": 9686,
+          "sha256": "9103909202600a88ceaf376746622c5cfb991b8f2cf88a16567af88d768e97dd",
+          "old_blob": "722ee04a193d6f81d5898e009dd0b1c050a9a2c6"
+        },
+        {
+          "path": "docs/native-editor-ne7.md",
+          "mode": "100644",
+          "blob": "eb37071ed8a612b620bc2c9ea5a6ce8dccadcf7f",
+          "bytes": 8315,
+          "sha256": "eca35e3badc3b1b052fb6518d9e58cf3fb29fc4dee7d0649557711699c0db84a",
+          "old_blob": "2fb52ac0e11c15c6fba9ded6281bef81cabfc65d"
+        }
+      ]
+    }
+  ],
+  "final_added_paths": [
+    "dist/native-editor-ne4.js",
+    "dist/native-ne3-routes.js",
+    "dist/native-ne5-routes.js",
+    "dist/native-ne6-routes.js",
+    "dist/native-ne7-routes.js",
+    "docs/course-audit/native-ne5-preparation.md",
+    "docs/native-editor-ne4.md",
+    "docs/native-editor-ne6.md",
+    "docs/native-editor-ne7.md",
+    "docs/native-ne3-preparation.md",
+    "tests/native-ne3-cases.json",
+    "tests/native-ne3-host.py",
+    "tests/native-ne3-route-data.cjs",
+    "tests/native-ne4-cases.json",
+    "tests/native-ne4-fixtures.py",
+    "tests/native-ne5-cases.json",
+    "tests/native-ne5-host.py",
+    "tests/native-ne5-route-data.cjs",
+    "tests/native-ne6-cases.json",
+    "tests/native-ne6-host.py",
+    "tests/native-ne6-route-data.cjs",
+    "tests/native-ne7-archive.py",
+    "tests/native-ne7-cases.json",
+    "tests/native-ne7-host.py",
+    "tests/native-ne7-route-data.cjs"
+  ],
+  "all_preexisting_paths_byte_mode_unchanged": true,
+  "canonical_archive_unchanged_preparation_only": true,
+  "top_level_docs_requiring_canonical_archive_regeneration_before_actual_integration": [
+    "docs/native-editor-ne4.md",
+    "docs/native-editor-ne6.md",
+    "docs/native-editor-ne7.md",
+    "docs/native-ne3-preparation.md"
+  ],
+  "bundle_restore_exact": true,
+  "route_inventory": {
+    "scope": "source-composition-only; no registry/runtime/guest integration",
+    "modules": {
+      "3": [
+        "ship/5",
+        "ship/6",
+        "ship/7",
+        "c-guarantees/8",
+        "c-guarantees/9",
+        "c-guarantees/10",
+        "portable-c/1",
+        "portable-c/4",
+        "portable-c/9",
+        "hardening-tinydb/2"
+      ],
+      "4": [
+        "os-processes/1",
+        "os-processes/2",
+        "os-fd-io/1",
+        "os-fd-io/2",
+        "os-readiness/1",
+        "os-readiness/2",
+        "os-readiness/3",
+        "os-ipc/2",
+        "os-ipc/3",
+        "os-loopback/1",
+        "os-loopback/2",
+        "os-loopback/3"
+      ],
+      "5": [
+        "atomics/1",
+        "atomics/2",
+        "atomics/3",
+        "atomics/4",
+        "multi-client/1",
+        "multi-client/3",
+        "isolation/1"
+      ],
+      "6": [
+        "typed-transactions/1",
+        "typed-transactions/3",
+        "bounded-coordinator/1",
+        "bounded-coordinator/2",
+        "bounded-coordinator/3",
+        "snapshot-workers/1",
+        "snapshot-workers/2"
+      ],
+      "7": [
+        "service-frames/1",
+        "service-frames/2",
+        "service-frames/3",
+        "local-db-service/1",
+        "local-db-service/2",
+        "local-db-service/3",
+        "local-db-service/4"
+      ]
+    },
+    "prepCount": 43,
+    "prior": [
+      "files-bytes/1",
+      "typed-transactions/2",
+      "reliability/1",
+      "os-mapping/1",
+      "os-mapping/2",
+      "threads/1",
+      "threads/2",
+      "threads/3",
+      "coordination/1",
+      "coordination/2",
+      "coordination/3"
+    ],
+    "paused": [
+      "persistence/3",
+      "persistence/4",
+      "persistence/6",
+      "recovery/4",
+      "concurrent-storage/1",
+      "concurrent-storage/2",
+      "concurrent-storage/3",
+      "concurrent-storage/4",
+      "maintenance/2"
+    ],
+    "inline": [
+      "multi-client/2",
+      "isolation/2",
+      "isolation/3"
+    ],
+    "gdb": [
+      "files-bytes/7",
+      "ship/8"
+    ],
+    "workedCount": 63,
+    "actualNativeOnlyCount": 65,
+    "allDisjoint": true,
+    "allWorkedHaveSingleAcceptedManifestCase": true,
+    "priorTerminalMapExact": true
+  },
+  "verification": {
+    "all_five_exact_module_source_fixtures_pass": true,
+    "ne3_ne5_ne6_ne7_actual_corrected_preexisting_receipts_checked_on_restored_exact_composition": true,
+    "ne4_fresh_actual_host_gcc_only_47_records": true,
+    "archive_prior_canonical_check_pass": "1516 files, 1855617 bytes reproducible source-only",
+    "composed_archive_check": "EXPECTED FAIL: four additional top-level docs; before actual integration regenerate and pass --check. Not waived.",
+    "NE3_central_receipt_contract": "future central build and run completeness gate requires exact false booleans stdoutTruncated, stderrTruncated, timedOut and cancelled; NE3 helper does not enforce all absent flags, preserved exact prep; no standalone runtime acceptance."
+  },
+  "evidence_files": {
+    "archive-prep-expected-rebuild.log": {
+      "bytes": 389,
+      "sha256": "2f9ebb24c93a1ddeb4f1f86768a243874e4467bbe644a3e9cb22b03f42a22273"
+    },
+    "archive-prior-exact-check.log": {
+      "bytes": 83,
+      "sha256": "a24b009e7d717a1a5d1ac6c6d49bb2aecbe1c49270afee3fa3ee514b0b960d2b"
+    },
+    "compose.py": {
+      "bytes": 10934,
+      "sha256": "6ae04e7d68a2cfddc8b5a9afbd71270f802082f8bfe764c3e4875f354dcc2a20"
+    },
+    "composition-inventory.cjs": {
+      "bytes": 5127,
+      "sha256": "ba75a39dfb4741a3ae887409f9f55aae41f2428ba30c77ae96da29620d5ef441"
+    },
+    "composition.log": {
+      "bytes": 2610,
+      "sha256": "c22463577c1bda49a0bfebdc9adde299af306679cf13736fe637718ddaad74b0"
+    },
+    "ne3-exact-route-data.log": {
+      "bytes": 176,
+      "sha256": "78a4bc68531e1d038e7fd0a3d264036d3cc82218a1250219b4794f0ff11cd954"
+    },
+    "ne4-exact-host-fixtures.log": {
+      "bytes": 1605,
+      "sha256": "c5eabc2a108fa4546653c75509a5c48c711f0a7368e13774d95e7602d590c91e"
+    },
+    "ne4-exact-host-receipts.json.gz": {
+      "bytes": 4186,
+      "sha256": "ab756afcac10a33ececd6342efb03f250e92a7ecf36373c424426e83cf42790d"
+    },
+    "ne5-exact-route-data.log": {
+      "bytes": 331,
+      "sha256": "2fd6a7a32cc01c1e9659a2beeb2483128acbea80444f5b760307866763159bd5"
+    },
+    "ne6-exact-route-data.log": {
+      "bytes": 263,
+      "sha256": "feee72d21df34b328a05fc5d51f12d8c7cd13969b0215142e5e4c988a113791e"
+    },
+    "ne7-exact-route-data.log": {
+      "bytes": 283,
+      "sha256": "758ae466d9ff343a0fd51d2ec0324a4f0d26dc53ef0f7f7a3d6f4a1f37acf1f7"
+    },
+    "route-inventory.json": {
+      "bytes": 1990,
+      "sha256": "6b8e04d370d72c05c19675922b43c7a067189e57a86834a1b7c85c9740d85da7"
+    }
+  }
+}

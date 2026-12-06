@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "scope": "isolated local correction successor; no actual privileged mount, Docker, remote mutation, current simulator or acceptance",
+  "candidate": {
+    "sha": "3e63b71798cf5e1eb051dc1f5051bb5d283ef95d",
+    "tree": "d0a05c4c730911087df044437d20110420615f85",
+    "sole_parent": "953b790ff9763f13280231165cb685df69a8c232",
+    "parent_tree": "15cb83b0e1adff4fde659a7874de40f0b95e7bb5",
+    "actual_f5_ancestor": "cda543055b36840c1630209bb026e9f912623132",
+    "ref": "refs/heads/experiment/216-tinydb-gpu-current"
+  },
+  "failed_run": {
+    "run": 47705366793,
+    "job": 146258577082,
+    "artifact": 16011510008,
+    "artifact_sha256": "58fdf16fa5680eacba6bc217342e046d90e1b3f8f69017643b0b7d46efd75a5b",
+    "status": "FAIL_NOT_QUALIFIED",
+    "current_docker_build_or_cuda_launch": false
+  },
+  "current_target": {
+    "sha": "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab",
+    "tree": "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957",
+    "lock_sha256": "f27699126f627423b896eff276fc2accd52d1c91e48a39cb6224712bef1931c9"
+  },
+  "bundle": {
+    "path": "mount-propagation-correction.bundle",
+    "bytes": 8472,
+    "sha256": "d008d004b343d05114365813799220329018a9b5282bae70611cb9391c6deef9"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/tinydb-gpu-current-simulator-experiment.yml",
+      "mode": "100644",
+      "git_blob": "e0547a2a3b0b9fd0edf2f03422c648160cbe46f1",
+      "prior_git_blob": "dad2a046803b037f2520013b42ebe03418f07e9d",
+      "change": "modified",
+      "bytes": 2122,
+      "sha256": "34bd876d593d5d36a595d5fda6e6c13082e89fc04ee666b047bf596bc875d538"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/README.md",
+      "mode": "100644",
+      "git_blob": "995617cb2704c2c4ba629226da67a2ddc4c84f56",
+      "prior_git_blob": "9806791b696002a824c0e05be5efde97bc8f48b1",
+      "change": "modified",
+      "bytes": 7920,
+      "sha256": "1f3a705c5d8df62d31d056e587d1173b702b0f1c6116da15c1bd9f82924cdc06"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/lock.json",
+      "mode": "100644",
+      "git_blob": "855dd4ee981ce62a1b9ea8418dc6896b465393b9",
+      "prior_git_blob": "855dd4ee981ce62a1b9ea8418dc6896b465393b9",
+      "change": "unchanged",
+      "bytes": 29895,
+      "sha256": "f27699126f627423b896eff276fc2accd52d1c91e48a39cb6224712bef1931c9"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/run.py",
+      "mode": "100644",
+      "git_blob": "e5b235a7d9995c5cbdd9206ecd8eb9b6e2466877",
+      "prior_git_blob": "bdf051ca0e3ee656ee39e7bd4b7acc8f40327267",
+      "change": "modified",
+      "bytes": 67307,
+      "sha256": "fa9162eb2ec30d979e701f00836cddc5f49d07f8ea478d3f3bc3cf390096de9c"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "local-check/actual-failed-commit-api.json",
+      "bytes": 1311,
+      "sha256": "e1be384fc20715e922508c6aa8fe47bfb3ac48c306dfd2d0b9de82462942dd24"
+    },
+    {
+      "path": "local-check/actual-failed-commit.raw",
+      "bytes": 285,
+      "sha256": "37353031435cda4e3c928e98cba721ff583292d7961cd26b4bb14868107f41a7"
+    },
+    {
+      "path": "local-check/bind-logs/control-bind-after-bind.json",
+      "bytes": 609,
+      "sha256": "bbdc6837358db0d6e46f13029d6d2591e44a74f8b220474b7cbb1bd450c4d888"
+    },
+    {
+      "path": "local-check/bind-logs/control-bind-before-bind.json",
+      "bytes": 181,
+      "sha256": "7d9021cdc8d16b51cf3dd743d27f35947da36324630685c418300b70c9064f69"
+    },
+    {
+      "path": "local-check/bind-logs/control-bind-private.json",
+      "bytes": 581,
+      "sha256": "369749d48d009b45313515ddd890df5a8f4061071ac93258d39664dc4897f841"
+    },
+    {
+      "path": "local-check/bind-logs/control-existing-before-bind.json",
+      "bytes": 581,
+      "sha256": "7e23173a1083c3783561f0794210f674ce4ead7d30f774eb477a7f881df11c52"
+    },
+    {
+      "path": "local-check/bind-logs/control-propagation-still-shared-after-bind.json",
+      "bytes": 609,
+      "sha256": "1a81605e857075330c4ca7fed928da799719e5af4eecc0038441ddced2fdb0c1"
+    },
+    {
+      "path": "local-check/bind-logs/control-propagation-still-shared-before-bind.json",
+      "bytes": 181,
+      "sha256": "7d9021cdc8d16b51cf3dd743d27f35947da36324630685c418300b70c9064f69"
+    },
+    {
+      "path": "local-check/bind-logs/control-propagation-still-shared-private.json",
+      "bytes": 609,
+      "sha256": "1a81605e857075330c4ca7fed928da799719e5af4eecc0038441ddced2fdb0c1"
+    },
+    {
+      "path": "local-check/cleanup-logs/readonly-cleanup-failures.json",
+      "bytes": 451,
+      "sha256": "28794a229b5f85abe5d66860aba87cdb559a6c5aed66de12e3675dd675e6b839"
+    },
+    {
+      "path": "local-check/cleanup-logs/readonly-cleanup.json",
+      "bytes": 5299,
+      "sha256": "3a6bda20b1f388ee9e2604d0ff51040d3a0658a80321f3f29e7b7a5abaa38b17"
+    },
+    {
+      "path": "local-check/cleanup-logs/readonly-initial-mountinfo.json",
+      "bytes": 181,
+      "sha256": "7d9021cdc8d16b51cf3dd743d27f35947da36324630685c418300b70c9064f69"
+    },
+    {
+      "path": "local-check/cleanup-logs/readonly-source-after.json",
+      "bytes": 70,
+      "sha256": "5c35cb68e9da9012e5a6be1426f665c4c73797c8fc7185235b02864a7f16f674"
+    },
+    {
+      "path": "local-check/controlled-v2.log",
+      "bytes": 2276,
+      "sha256": "6c80a9d145c19f26e85dba0c8b7cad0d76d0af7b6196e7da7a41345b5fa78ba0"
+    },
+    {
+      "path": "local-check/layout-logs/hidden-view-nested-mount-mountinfo.json",
+      "bytes": 2206,
+      "sha256": "fa4a69daf055dcc2a9ece9907922217a84bc802a7a30637b06b7f95aaf178e92"
+    },
+    {
+      "path": "local-check/layout-logs/hidden-view-nested-mount.json",
+      "bytes": 1870,
+      "sha256": "e900e02124c8bdf1dbb8ab94e8982d56961ad25e877af54ab577218fda7fb135"
+    },
+    {
+      "path": "local-check/layout-logs/propagated-submount-mountinfo.json",
+      "bytes": 2631,
+      "sha256": "8f2f57a65e7af0fc35322cdbd2f2cd141285a5d36a0621c2edc822a8b2f3eaf3"
+    },
+    {
+      "path": "local-check/layout-logs/propagated-submount.json",
+      "bytes": 1871,
+      "sha256": "361fcf26efecaef0b151f7942e20fb7a4a2abefdfaadb4e6ac6a8fbb58ac9d60"
+    },
+    {
+      "path": "local-check/layout-logs/valid-mountinfo.json",
+      "bytes": 1803,
+      "sha256": "6e5cfc556e6b82034f7565b6590188f546db0c196257d8f8beb6e31119276f86"
+    },
+    {
+      "path": "local-check/layout-logs/valid.json",
+      "bytes": 1869,
+      "sha256": "565e215310f4019c1615b34ab4ee881a0f56e387ec11f8beacd3d215d375f657"
+    },
+    {
+      "path": "local-check/layout-logs/wrong-child-parent-mountinfo.json",
+      "bytes": 1803,
+      "sha256": "237046578debe391a2fb1562f880e01cb8c273fd48884d84d34d45de732ee233"
+    },
+    {
+      "path": "local-check/layout-logs/wrong-child-parent.json",
+      "bytes": 1870,
+      "sha256": "4d198c47f50f490c163d3a5fa53a1297b5514c48350d683ec87b812b36be983d"
+    },
+    {
+      "path": "local-check/mapping-logs/case-0.json",
+      "bytes": 2056,
+      "sha256": "ceaf248dc030b7386c0172a3a783d9fb898788be41cea78796a8ff93da5bf6eb"
+    },
+    {
+      "path": "local-check/mapping-logs/case-1.json",
+      "bytes": 1864,
+      "sha256": "6377436cb8da62eec692a63065f388ad9c87f4795433ac5fc60391a88d1c05ea"
+    },
+    {
+      "path": "local-check/mapping-logs/case-2.json",
+      "bytes": 1831,
+      "sha256": "cfe5b475a73193238c02d7a69fafdfc32017436a1fd39cbf167162bf5e180da0"
+    },
+    {
+      "path": "local-check/mapping-logs/case-3.json",
+      "bytes": 1830,
+      "sha256": "32e4171920efde5c00261d1e9fb2d3559afecd23cc91567cb5ee3ce3803a0720"
+    },
+    {
+      "path": "local-check/mapping-logs/case-4.json",
+      "bytes": 1830,
+      "sha256": "f04ca3b6b14bfe614b44eed004dd706ce0a81e04b0ac3c61980625447dd9f525"
+    },
+    {
+      "path": "local-check/mapping-logs/case-5.json",
+      "bytes": 1831,
+      "sha256": "d39ceddec455ba72d8679b79796417c324681e675afc82b3044d4fe8f60fa447"
+    },
+    {
+      "path": "local-check/mapping-logs/case-6.json",
+      "bytes": 1848,
+      "sha256": "e50d813d1a238141d9505b9c52e29c2944ea2b3752d72335f9853586a9257015"
+    },
+    {
+      "path": "local-check/mapping-logs/case-7.json",
+      "bytes": 1830,
+      "sha256": "d63f0fcdadffa306deb5a7120ca0366c7351e8225eddc4a7f171eee7566038ba"
+    },
+    {
+      "path": "local-check/mapping-logs/case-8.json",
+      "bytes": 1810,
+      "sha256": "6187fe23d5e3dfc692f6743c07e933682c180386bdd36c17571a93255345653c"
+    },
+    {
+      "path": "local-check/mapping-logs/case-9.json",
+      "bytes": 1853,
+      "sha256": "c44619a06451119f033c8dae17764439dcdfc27df1e437947ff4397eaa7a3680"
+    },
+    {
+      "path": "local-check/probe-logs/actual-writable.json",
+      "bytes": 243,
+      "sha256": "0fac37e2a73c82485a52e8830ef63c8e6fa3c0ef5bcb750d871099b7d121f6fb"
+    },
+    {
+      "path": "local-check/probe-logs/control-1.json",
+      "bytes": 338,
+      "sha256": "8c3b4d6940e858254559fb4544931e2744f77bc43646f9feac8fdecfdc1fd445"
+    },
+    {
+      "path": "local-check/probe-logs/control-13.json",
+      "bytes": 334,
+      "sha256": "693b5b266a607a24b287b05ce33df5be1130d660872386b48b5661d3ef0cb559"
+    },
+    {
+      "path": "local-check/probe-logs/control-ero.json",
+      "bytes": 337,
+      "sha256": "6b64897927bd5e2505369ecc18f7bedaa26ebdd99f79084886518b77b60a8f44"
+    },
+    {
+      "path": "local-check/probe-logs/control-unexpected-create.json",
+      "bytes": 291,
+      "sha256": "b3e227851eefba905aa28623cd7b2c53269037624dda079c098a81ec2b846f35"
+    },
+    {
+      "path": "local-check/test-controlled.py",
+      "bytes": 13644,
+      "sha256": "922b598ec57be73fa2364e7c8ca62f954339d9031802077e1d20f9259fe97abf"
+    }
+  ]
+}
