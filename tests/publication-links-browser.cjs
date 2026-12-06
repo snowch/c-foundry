@@ -125,7 +125,9 @@ async function main() {
       assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'), release.id);
       const download = page.locator('#linux-bundle');
       assert.equal(await download.getAttribute('download'), 'c-foundry-browser.tar.gz');
-      assert.equal(await download.getAttribute('aria-describedby'), 'linux-bundle-status');
+      assert.equal(await download.getAttribute('aria-describedby'), 'linux-bundle-note linux-bundle-status');
+      assert.match(await page.locator('#linux-bundle-note').textContent(),
+        /Original course files only, not your drafts or Linux work backup\. No guest startup needed\. Save this version offline in App status/);
       assert.equal(await page.locator('#linux-bundle-status').getAttribute('role'), 'status');
       // Build-authored receipts must agree with the actual release manifest,
       // not solely with a source manifest served by the same cache.

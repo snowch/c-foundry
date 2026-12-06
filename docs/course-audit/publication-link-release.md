@@ -65,6 +65,9 @@ retrieval does not steal focus and leaves the link retryable with an accessible 
 suggesting reconnection and App status repair. Uncontrolled online pages
 retain the native anchor, and the immutable href is never replaced by a Blob
 URL or an unversioned alias. Modified/native link actions are unchanged.
+The adjacent note distinguishes the original course files from learner drafts
+and Linux work backups, and tells learners no guest startup is needed and
+that saving this version in App status enables offline downloads.
 
 The existing wired `tests/publication-links-browser.cjs` now also checks:
 
