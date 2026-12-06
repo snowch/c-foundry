@@ -1,0 +1,2 @@
+PASS seven NE5 route entries, unique and separate anchors, wrong file/route guards, literal summaries, explicit complete boolean metadata and incomplete/failure controls (data only)
+PASS independent summary expectations on 47 actual host runs and explicit complete metadata for 20 actual builds and all runs (not browser evidence)

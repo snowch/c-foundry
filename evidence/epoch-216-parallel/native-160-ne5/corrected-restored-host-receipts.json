@@ -1,0 +1,1784 @@
+{
+  "kind": "host-native-only",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "strictFlags": [
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-O1",
+    "-g"
+  ],
+  "compilers": {
+    "gcc": {
+      "available": true,
+      "version": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "target": "x86_64-linux-gnu\n",
+      "variants": [
+        {
+          "route": "atomics/1",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b",
+          "shippedSourceHashes": {
+            "main.c": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b"
+          },
+          "submittedSourceHashes": {
+            "main.c": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-1/main.c",
+              "-o",
+              "/tmp/ne5-0zo4d4q3/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-0zo4d4q3/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-0zo4d4q3/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-0zo4d4q3/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/1",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "5b49a820410852d9c0212ff5081085e2ad31257ba41118fdc4e4c549172f1635",
+          "shippedSourceHashes": {
+            "main.c": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b"
+          },
+          "submittedSourceHashes": {
+            "main.c": "5b49a820410852d9c0212ff5081085e2ad31257ba41118fdc4e4c549172f1635"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-1/main.c",
+              "-o",
+              "/tmp/ne5-r_jjoqsg/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-r_jjoqsg/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=1000 seq_cst_total=1000 expected=1000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-r_jjoqsg/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=1000 seq_cst_total=1000 expected=1000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-r_jjoqsg/example"
+              ],
+              "exit": 0,
+              "stdout": "relaxed_total=1000 seq_cst_total=1000 expected=1000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/2",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3",
+          "shippedSourceHashes": {
+            "main.c": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
+          },
+          "submittedSourceHashes": {
+            "main.c": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-2/main.c",
+              "-o",
+              "/tmp/ne5-zfpbb8j6/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-zfpbb8j6/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=0 current=7\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-zfpbb8j6/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=0 current=7\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-zfpbb8j6/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=0 current=7\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/2",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "247015d200d1df281f7596750d8606f6f8a9e2411ecfcd242bfa5c98ae8f5222",
+          "shippedSourceHashes": {
+            "main.c": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
+          },
+          "submittedSourceHashes": {
+            "main.c": "247015d200d1df281f7596750d8606f6f8a9e2411ecfcd242bfa5c98ae8f5222"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-2/main.c",
+              "-o",
+              "/tmp/ne5-6trn_b8k/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-6trn_b8k/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=2 current=9\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-6trn_b8k/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=2 current=9\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-6trn_b8k/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=2 current=9\nsc_trials=40 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/2",
+          "variant": "ten-trials-separate",
+          "file": "main.c",
+          "sourceSha256": "ee23a651385451caaee4a667f6040c70691f3d8830edfff366881c6648140dd9",
+          "shippedSourceHashes": {
+            "main.c": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
+          },
+          "submittedSourceHashes": {
+            "main.c": "ee23a651385451caaee4a667f6040c70691f3d8830edfff366881c6648140dd9"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-2/main.c",
+              "-o",
+              "/tmp/ne5-7p_ria3s/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-7p_ria3s/example"
+              ],
+              "exit": 0,
+              "stdout": "previous=0 current=7\nsc_trials=10 both_zero=0\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/3",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23",
+          "shippedSourceHashes": {
+            "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+          },
+          "submittedSourceHashes": {
+            "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-3/main.c",
+              "-o",
+              "/tmp/ne5-6v9wwa3o/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-6v9wwa3o/example"
+              ],
+              "exit": 0,
+              "stdout": "published=42 twice=84\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-6v9wwa3o/example"
+              ],
+              "exit": 0,
+              "stdout": "published=42 twice=84\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-6v9wwa3o/example"
+              ],
+              "exit": 0,
+              "stdout": "published=42 twice=84\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/3",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "08cb6f455a8ad5baa661225904d7b0c4d4014c3bfceb93196eb37078217ad5b9",
+          "shippedSourceHashes": {
+            "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+          },
+          "submittedSourceHashes": {
+            "main.c": "08cb6f455a8ad5baa661225904d7b0c4d4014c3bfceb93196eb37078217ad5b9"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-3/main.c",
+              "-o",
+              "/tmp/ne5-axl6_jaq/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-axl6_jaq/example"
+              ],
+              "exit": 0,
+              "stdout": "published=17 twice=34\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-axl6_jaq/example"
+              ],
+              "exit": 0,
+              "stdout": "published=17 twice=34\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-axl6_jaq/example"
+              ],
+              "exit": 0,
+              "stdout": "published=17 twice=34\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/3",
+          "variant": "join-before-read-separate",
+          "file": "main.c",
+          "sourceSha256": "e9144413afe8fd1c18c07f27aa6ffd481ba991d29f1f3c8077bef08e24e3ad13",
+          "shippedSourceHashes": {
+            "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+          },
+          "submittedSourceHashes": {
+            "main.c": "e9144413afe8fd1c18c07f27aa6ffd481ba991d29f1f3c8077bef08e24e3ad13"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-3/main.c",
+              "-o",
+              "/tmp/ne5-tcjz_wx4/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-tcjz_wx4/example"
+              ],
+              "exit": 0,
+              "stdout": "published=42 twice=84\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/3",
+          "variant": "wrong-arithmetic-control",
+          "file": "main.c",
+          "sourceSha256": "2cd9dfc103bdcdb1746c1bb4d6a9db1c04222514bb0a98b1209add4ac56a2cc9",
+          "shippedSourceHashes": {
+            "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+          },
+          "submittedSourceHashes": {
+            "main.c": "2cd9dfc103bdcdb1746c1bb4d6a9db1c04222514bb0a98b1209add4ac56a2cc9"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-3/main.c",
+              "-o",
+              "/tmp/ne5-23_thr9f/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-23_thr9f/example"
+              ],
+              "exit": 0,
+              "stdout": "published=17 twice=51\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/4",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0",
+          "shippedSourceHashes": {
+            "main.c": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
+          },
+          "submittedSourceHashes": {
+            "main.c": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-4/main.c",
+              "-o",
+              "/tmp/ne5-ip4ihx8h/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-ip4ihx8h/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=3 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-ip4ihx8h/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=3 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-ip4ihx8h/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=3 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/4",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "090945a1a4b97acdb8625414ce60bc507c633d7934ef9001c6b432bae5180ace",
+          "shippedSourceHashes": {
+            "main.c": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
+          },
+          "submittedSourceHashes": {
+            "main.c": "090945a1a4b97acdb8625414ce60bc507c633d7934ef9001c6b432bae5180ace"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-4/main.c",
+              "-o",
+              "/tmp/ne5-1n13qg1z/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-1n13qg1z/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=5 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-1n13qg1z/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=5 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-1n13qg1z/example"
+              ],
+              "exit": 0,
+              "stdout": "local_volatile=5 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "atomics/4",
+          "variant": "nonzero-exit-control",
+          "file": "main.c",
+          "sourceSha256": "2b0172962f6d4cbaa4a4b95f4119c530eea99bf493ec46e8d44fb7321887c447",
+          "shippedSourceHashes": {
+            "main.c": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
+          },
+          "submittedSourceHashes": {
+            "main.c": "2b0172962f6d4cbaa4a4b95f4119c530eea99bf493ec46e8d44fb7321887c447"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/atomics-4/main.c",
+              "-o",
+              "/tmp/ne5-keeekwis/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-keeekwis/example"
+              ],
+              "exit": 1,
+              "stdout": "local_volatile=3 atomic_total=4000\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "nonzero-exit"
+        },
+        {
+          "route": "multi-client/1",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+          "shippedSourceHashes": {
+            "main.c": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "main.c": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-1/main.c",
+              "native/examples/multi-client-1/queue.c",
+              "-o",
+              "/tmp/ne5-coun7a45/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-coun7a45/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-coun7a45/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-coun7a45/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "multi-client/1",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "c4a51b9c53801ff0d099699a49dadd692888c71658a3c3c5d8e58d055d71b85b",
+          "shippedSourceHashes": {
+            "main.c": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "main.c": "c4a51b9c53801ff0d099699a49dadd692888c71658a3c3c5d8e58d055d71b85b",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-1/main.c",
+              "native/examples/multi-client-1/queue.c",
+              "-o",
+              "/tmp/ne5-006m6b7i/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-006m6b7i/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6\nclients=2 scheduled=6 unique=1 session_order=1 replies_match=1 owner_total=21\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-006m6b7i/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6\nclients=2 scheduled=6 unique=1 session_order=1 replies_match=1 owner_total=21\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-006m6b7i/example"
+              ],
+              "exit": 0,
+              "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6\nclients=2 scheduled=6 unique=1 session_order=1 replies_match=1 owner_total=21\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "multi-client/3",
+          "variant": "starter",
+          "file": "queue.h",
+          "sourceSha256": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7",
+          "shippedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-3/main.c",
+              "native/examples/multi-client-3/queue.c",
+              "native/examples/multi-client-3/admission.c",
+              "-o",
+              "/tmp/ne5-9ltu3rpt/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "headerDependencies": [
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/main.c"
+              ],
+              "exit": 0,
+              "stdout": "main.o: native/examples/multi-client-3/main.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/queue.c"
+              ],
+              "exit": 0,
+              "stdout": "queue.o: native/examples/multi-client-3/queue.c \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/admission.c"
+              ],
+              "exit": 0,
+              "stdout": "admission.o: native/examples/multi-client-3/admission.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-9ltu3rpt/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-9ltu3rpt/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-9ltu3rpt/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "multi-client/3",
+          "variant": "edited",
+          "file": "queue.h",
+          "sourceSha256": "3223e0976148d9ac8bd122e70f09ea861ddae9e329818d23100ec1ec2275f9f7",
+          "shippedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "3223e0976148d9ac8bd122e70f09ea861ddae9e329818d23100ec1ec2275f9f7"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-3/main.c",
+              "native/examples/multi-client-3/queue.c",
+              "native/examples/multi-client-3/admission.c",
+              "-o",
+              "/tmp/ne5-nrk_ed1c/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "headerDependencies": [
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/main.c"
+              ],
+              "exit": 0,
+              "stdout": "main.o: native/examples/multi-client-3/main.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/queue.c"
+              ],
+              "exit": 0,
+              "stdout": "queue.o: native/examples/multi-client-3/queue.c \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/admission.c"
+              ],
+              "exit": 0,
+              "stdout": "admission.o: native/examples/multi-client-3/admission.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-nrk_ed1c/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=2 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-nrk_ed1c/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=2 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-nrk_ed1c/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=2 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "multi-client/3",
+          "variant": "one-slot-separate",
+          "file": "queue.h",
+          "sourceSha256": "86f18336d8618c2242b55256ea3d82f85540f4b7e38da1f5cdfbf4e7b918586d",
+          "shippedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "86f18336d8618c2242b55256ea3d82f85540f4b7e38da1f5cdfbf4e7b918586d"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-3/main.c",
+              "native/examples/multi-client-3/queue.c",
+              "native/examples/multi-client-3/admission.c",
+              "-o",
+              "/tmp/ne5-38481ccw/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "headerDependencies": [
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/main.c"
+              ],
+              "exit": 0,
+              "stdout": "main.o: native/examples/multi-client-3/main.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/queue.c"
+              ],
+              "exit": 0,
+              "stdout": "queue.o: native/examples/multi-client-3/queue.c \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/usr/bin/gcc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-O1",
+                "-g",
+                "-pthread",
+                "-MM",
+                "native/examples/multi-client-3/admission.c"
+              ],
+              "exit": 0,
+              "stdout": "admission.o: native/examples/multi-client-3/admission.c \\\n native/examples/multi-client-3/admission.h \\\n native/examples/multi-client-3/queue.h\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-38481ccw/example"
+              ],
+              "exit": 0,
+              "stdout": "queue_bound=1 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "multi-client/3",
+          "variant": "zero-capacity-build-control",
+          "file": "queue.h",
+          "sourceSha256": "bda41ee825e8c88dedc1977420766161a09d09021f4214cd3b64a7b88186cb4c",
+          "shippedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+          },
+          "submittedSourceHashes": {
+            "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+            "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+            "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+            "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+            "queue.h": "bda41ee825e8c88dedc1977420766161a09d09021f4214cd3b64a7b88186cb4c"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/multi-client-3/main.c",
+              "native/examples/multi-client-3/queue.c",
+              "native/examples/multi-client-3/admission.c",
+              "-o",
+              "/tmp/ne5-lr0mzrc_/example"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "In file included from native/examples/multi-client-3/admission.h:3,\n                 from native/examples/multi-client-3/main.c:2:\nnative/examples/multi-client-3/queue.h:8:1: error: static assertion failed: \"queue capacity must be positive\"\n    8 | _Static_assert(WORK_CAP > 0, \"queue capacity must be positive\");\n      | ^~~~~~~~~~~~~~\nnative/examples/multi-client-3/queue.h:10:9: error: ISO C forbids zero-size array 'data' [-Werror=pedantic]\n   10 |     int data[WORK_CAP];\n      |         ^~~~\ncc1: all warnings being treated as errors\nIn file included from native/examples/multi-client-3/queue.c:1:\nnative/examples/multi-client-3/queue.h:8:1: error: static assertion failed: \"queue capacity must be positive\"\n    8 | _Static_assert(WORK_CAP > 0, \"queue capacity must be positive\");\n      | ^~~~~~~~~~~~~~\nnative/examples/multi-client-3/queue.h:10:9: error: ISO C forbids zero-size array 'data' [-Werror=pedantic]\n   10 |     int data[WORK_CAP];\n      |         ^~~~\nnative/examples/multi-client-3/queue.c: In function 'offer_work':\nnative/examples/multi-client-3/queue.c:23:34: error: division by zero [-Werror=div-by-zero]\n   23 |     q->data[(q->head + q->count) % WORK_CAP] = value;\n      |                                  ^\nnative/examples/multi-client-3/queue.c: In function 'take_work':\nnative/examples/multi-client-3/queue.c:38:29: error: division by zero [-Werror=div-by-zero]\n   38 |     q->head = (q->head + 1) % WORK_CAP;\n      |                             ^\ncc1: all warnings being treated as errors\nIn file included from native/examples/multi-client-3/admission.h:3,\n                 from native/examples/multi-client-3/admission.c:1:\nnative/examples/multi-client-3/queue.h:8:1: error: static assertion failed: \"queue capacity must be positive\"\n    8 | _Static_assert(WORK_CAP > 0, \"queue capacity must be positive\");\n      | ^~~~~~~~~~~~~~\nnative/examples/multi-client-3/queue.h:10:9: error: ISO C forbids zero-size array 'data' [-Werror=pedantic]\n   10 |     int data[WORK_CAP];\n      |         ^~~~\nnative/examples/multi-client-3/admission.c: In function 'admit_locked':\nnative/examples/multi-client-3/admission.c:14:34: error: division by zero [-Werror=div-by-zero]\n   14 |     q->data[(q->head + q->count) % WORK_CAP] = value;\n      |                                  ^\ncc1: all warnings being treated as errors\n",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "status": "build-failed"
+        },
+        {
+          "route": "isolation/1",
+          "variant": "starter",
+          "file": "main.c",
+          "sourceSha256": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be",
+          "shippedSourceHashes": {
+            "main.c": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be"
+          },
+          "submittedSourceHashes": {
+            "main.c": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/isolation-1/main.c",
+              "-o",
+              "/tmp/ne5-asbyoamf/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-asbyoamf/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-asbyoamf/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-asbyoamf/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        },
+        {
+          "route": "isolation/1",
+          "variant": "edited",
+          "file": "main.c",
+          "sourceSha256": "e484f8b784e5364d2620706659f6b5593548ba3c2fbf44a0433a3bcf81107013",
+          "shippedSourceHashes": {
+            "main.c": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be"
+          },
+          "submittedSourceHashes": {
+            "main.c": "e484f8b784e5364d2620706659f6b5593548ba3c2fbf44a0433a3bcf81107013"
+          },
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "-pthread",
+              "native/examples/isolation-1/main.c",
+              "-o",
+              "/tmp/ne5-j8bn80vw/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "runs": [
+            {
+              "argv": [
+                "/tmp/ne5-j8bn80vw/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=90 final_b=10 final_total=100\nseparate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-j8bn80vw/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=90 final_b=10 final_total=100\nseparate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            },
+            {
+              "argv": [
+                "/tmp/ne5-j8bn80vw/example"
+              ],
+              "exit": 0,
+              "stdout": "observations=2000 consistent=1 final_a=90 final_b=10 final_total=100\nseparate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100\n",
+              "stderr": "",
+              "timedOut": false,
+              "cancelled": false,
+              "stdoutTruncated": false,
+              "stderrTruncated": false
+            }
+          ],
+          "status": "ran"
+        }
+      ],
+      "wrongTarget": {
+        "siblingSourceSha256": "3223e0976148d9ac8bd122e70f09ea861ddae9e329818d23100ec1ec2275f9f7",
+        "targetSourceSha256": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7",
+        "build": {
+          "argv": [
+            "/usr/bin/gcc",
+            "-std=c17",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-Werror",
+            "-O1",
+            "-g",
+            "-pthread",
+            "native/examples/multi-client-3/main.c",
+            "native/examples/multi-client-3/queue.c",
+            "native/examples/multi-client-3/admission.c",
+            "-o",
+            "/tmp/ne5-target-ljz1f2my/example"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "timedOut": false,
+          "cancelled": false,
+          "stdoutTruncated": false,
+          "stderrTruncated": false
+        },
+        "run": {
+          "argv": [
+            "/tmp/ne5-target-ljz1f2my/example"
+          ],
+          "exit": 0,
+          "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+          "stderr": "",
+          "timedOut": false,
+          "cancelled": false,
+          "stdoutTruncated": false,
+          "stderrTruncated": false
+        }
+      },
+      "inlineRegressionNativeCounterparts": {
+        "multi-client-2": {
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/multi-client-2/main.c",
+              "-o",
+              "/tmp/ne5-regression-joc3fr16/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "run": {
+            "argv": [
+              "/tmp/ne5-regression-joc3fr16/example"
+            ],
+            "exit": 0,
+            "stdout": "zero_rejected=1 other_begin=1 other_set=1 other_commit=1 other_rollback=1\nowner_committed=1 value=42 active=0 owner=0\nnext_rollback=1 committed=42 working=42 active=0 owner=0\n",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          }
+        },
+        "isolation-2": {
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/isolation-2/main.c",
+              "-o",
+              "/tmp/ne5-regression-8h6ztrog/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "run": {
+            "argv": [
+              "/tmp/ne5-regression-8h6ztrog/example"
+            ],
+            "exit": 0,
+            "stdout": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1\n",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          }
+        },
+        "isolation-3": {
+          "build": {
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c17",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-O1",
+              "-g",
+              "native/examples/isolation-3/main.c",
+              "-o",
+              "/tmp/ne5-regression-eevyia37/example"
+            ],
+            "exit": 0,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          },
+          "run": {
+            "argv": [
+              "/tmp/ne5-regression-eevyia37/example"
+            ],
+            "exit": 0,
+            "stdout": "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1\n",
+            "stderr": "",
+            "timedOut": false,
+            "cancelled": false,
+            "stdoutTruncated": false,
+            "stderrTruncated": false
+          }
+        }
+      },
+      "optionalHostWorkspaceChecks": {
+        "check_coordination.py": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "/dev/shm/native-ne5-verify/tools/check_coordination.py",
+            "--compiler",
+            "/usr/bin/gcc"
+          ],
+          "exit": 0,
+          "stdout": "Capacity 4:\nPASS empty consumer wait: close\nPASS empty consumer wait: predicate satisfied\nPASS full producer wait: close\nPASS full producer wait: predicate satisfied\nCapacity 3:\nPASS empty consumer wait: close\nPASS empty consumer wait: predicate satisfied\nPASS full producer wait: close\nPASS full producer wait: predicate satisfied\nCapacity 1:\nPASS empty consumer wait: close\nPASS empty consumer wait: predicate satisfied\nPASS full producer wait: close\nPASS full producer wait: predicate satisfied\n",
+          "stderr": "",
+          "timedOut": false,
+          "cancelled": false,
+          "stdoutTruncated": false,
+          "stderrTruncated": false
+        },
+        "check_admission.py": {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "/dev/shm/native-ne5-verify/tools/check_admission.py",
+            "--compiler",
+            "/usr/bin/gcc"
+          ],
+          "exit": 0,
+          "stdout": "PASS capacity 4: 50 close and 50 available-space timed waits\nPASS injected non-timeout error: capacity 4\nPASS capacity 2: 50 close and 50 available-space timed waits\nPASS injected non-timeout error: capacity 2\nPASS capacity 1: 50 close and 50 available-space timed waits\nPASS injected non-timeout error: capacity 1\n",
+          "stderr": "",
+          "timedOut": false,
+          "cancelled": false,
+          "stdoutTruncated": false,
+          "stderrTruncated": false
+        }
+      }
+    },
+    "clang": {
+      "available": false
+    }
+  }
+}

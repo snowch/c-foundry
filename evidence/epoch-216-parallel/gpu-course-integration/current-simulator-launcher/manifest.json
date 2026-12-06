@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "inactive local launcher candidate; no remote branch, Docker, mount, current simulator run or acceptance",
+  "candidate": {
+    "sha": "d34e5df21f56155868be76bda94d026734fb1d53",
+    "tree": "15cb83b0e1adff4fde659a7874de40f0b95e7bb5",
+    "sole_parent": "cda543055b36840c1630209bb026e9f912623132",
+    "parent_tree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+    "ref": "refs/heads/experiment/216-tinydb-gpu-current"
+  },
+  "current_target": {
+    "sha": "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab",
+    "tree": "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957"
+  },
+  "bundle": {
+    "path": "current-tinydb-simulator-launcher.bundle",
+    "bytes": 29341,
+    "sha256": "67e087554c2b9b066b7144236ac0c64053d92e3ee7a94b8ee0b8f04f7a95ee4d"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/tinydb-gpu-current-simulator-experiment.yml",
+      "mode": "100644",
+      "git_blob": "dad2a046803b037f2520013b42ebe03418f07e9d",
+      "bytes": 2095,
+      "sha256": "6f3121aa159c2e040c59880f1ebf96c61185563dfff2d7b6b59d981d19ea6653"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/README.md",
+      "mode": "100644",
+      "git_blob": "9806791b696002a824c0e05be5efde97bc8f48b1",
+      "bytes": 5825,
+      "sha256": "3828cea78497dd5178b16c3ea659433d327253cf8a189b2a15fe152b3eeb086c"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/lock.json",
+      "mode": "100644",
+      "git_blob": "855dd4ee981ce62a1b9ea8418dc6896b465393b9",
+      "bytes": 29895,
+      "sha256": "f27699126f627423b896eff276fc2accd52d1c91e48a39cb6224712bef1931c9"
+    },
+    {
+      "path": "experiments/tinydb-gpu-current/run.py",
+      "mode": "100644",
+      "git_blob": "bdf051ca0e3ee656ee39e7bd4b7acc8f40327267",
+      "bytes": 51959,
+      "sha256": "7eceebeeab853570b59b328afc538b5989d0582bdaefa3b776f64da0b0fe51c0"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "local-check/check.log",
+      "bytes": 1219,
+      "sha256": "4e24c249716dcf4979352c4fcb155e04a49c52c13a8ff15a2da1f4cb7fb92cac"
+    },
+    {
+      "path": "local-check/expected-case-digests.json",
+      "bytes": 80698,
+      "sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27"
+    },
+    {
+      "path": "local-check/local-validate.py",
+      "bytes": 10409,
+      "sha256": "4d4f1bdd7073897319620630a0231d617393d3d26b78f7301816dd4290beefed"
+    },
+    {
+      "path": "local-check/locked-inputs.json",
+      "bytes": 3677,
+      "sha256": "3181d81dbef755e9cdb07ef9d8a0cb86381de64e28e99cf02242764973e2cf00"
+    },
+    {
+      "path": "local-check/native-extracted-source-oracles.log",
+      "bytes": 5962,
+      "sha256": "13b32ab3fb4e2f35c3b4ab17f1709bbf0481da153f1da9d2a5911d8d3147551d"
+    },
+    {
+      "path": "local-check/optional-source-export-check.log",
+      "bytes": 165,
+      "sha256": "c21f50ebf803d5213c9ede016edaf713b8be7157bb96c70c10e967a8f9a940c2"
+    },
+    {
+      "path": "local-check/ordinary-source-archive-check.log",
+      "bytes": 83,
+      "sha256": "9c75bde502afbdecf2c3bc899de14846813aa01d8ce7bfcdca513477519932e8"
+    },
+    {
+      "path": "local-check/qualification-preparation.json",
+      "bytes": 29928,
+      "sha256": "c16e521dee377f6ec2fcbbba08597f64f3179b9b0cb784e84a41089404ba2544"
+    },
+    {
+      "path": "local-check/resume-validation.py",
+      "bytes": 9186,
+      "sha256": "288953b68624095c125af56f4943ab4ba412c3a6ac2463c9fe88c26e3ecad7bd"
+    },
+    {
+      "path": "local-check/resume.log",
+      "bytes": 5428,
+      "sha256": "328c42b39ccae558587557550090aaa61a4f4fcfbee8c3c4d55924b265450df1"
+    },
+    {
+      "path": "local-check/source-only-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local-check/source-only-release.json",
+      "bytes": 32215,
+      "sha256": "ee504da1c3404cd53d29f2083c1b8d3a91a2e54810aabe6edf1f8fb54db9a057"
+    }
+  ]
+}

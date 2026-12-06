@@ -1,0 +1,18 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "baseTree": "d92b552e7a34d1e367565dc46d3e019e835084b7",
+  "commit": "48c05bf9824ea2c00699ac48715f5dd8292cf98b",
+  "tree": "63cacb52832c0433b130cac2abb7989702560bfe",
+  "scope": "NE6 preparation only; native host GCC only; actual guest/browser/offline/archive restore/deployment pending; Clang unavailable",
+  "hostBuildRecords": 30,
+  "hostProgramRecords": 29,
+  "files": {
+    "sol229-160-ne6.bundle": "ceafd6eba2264d06318f349deb167b725d59fa42b754e271f3879ad2bfc71ca0",
+    "native-ne6-host-receipts.json": "ee3dc2e9e2856d659be82c457baf7434984e476471453932fcdc694e6c975aea",
+    "native-ne6-host.log": "dfdf5d638c4355b460fb5204461826ef92cf1e3584f5f4df247fc9f32679ffbe",
+    "native-ne6-route-data.log": "feee72d21df34b328a05fc5d51f12d8c7cd13969b0215142e5e4c988a113791e",
+    "native-ne6-original-examples.log": "1d792d3e02fcd748e3a557d71b21113fa295d1b29d88c523efc981b4b04265e2",
+    "native-ne6-original-f3.log": "40e17d76e8ac02c8067c751976fa517766a0111baf231d6712245909932e134c",
+    "sol229-160-ne6-handoff.md": "60b62cbcf19ae9a16b8bfb806e8f322ceee9b1449c9a04ecb50e51f2759308c7"
+  }
+}
