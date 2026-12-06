@@ -1,0 +1,70 @@
+name: Read-only current native measured probe event-wake evidence
+
+on:
+  push:
+    branches: [experiment/216-native-event-wakeup]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-event-wakeup-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-event-wakeup:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-event-wakeup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOCK_SHA256: dc31fd062661ba3ae3257f484fc43ddbc953650a1a92738a6ea0a0fa890c361f
+    steps:
+      - name: Check out branch-only experiment launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import exact current public evidence locally (no remote writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-event-wake-launcher"
+          cp experiments/native-event-wakeup/run.py experiments/native-event-wakeup/lock.json "$RUNNER_TEMP/native-event-wake-launcher/"
+          python3 "$RUNNER_TEMP/native-event-wake-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-event-wake-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-event-wake-bundles" --evidence-dir "$RUNNER_TEMP/native-event-wake-evidence"
+      - name: Set up Node for exact imported candidate
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install exact candidate dependencies
+        run: npm ci
+      - name: Determine pinned Linux input paths
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Reproduce exact source-only receipt, build full guest, collect event-wake ownership and measured outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-event-wake-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-event-wake-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-event-wake-bundles" --evidence-dir "$RUNNER_TEMP/native-event-wake-evidence"
+      - name: Upload raw diagnostic/test/site receipts even on failure (not a site or deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-event-wakeup-experiment-evidence
+          path: ${{ runner.temp }}/native-event-wake-evidence/
+          if-no-files-found: ignore
