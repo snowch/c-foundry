@@ -1866,7 +1866,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.22",
+      "field": "project.a.24",
       "original": [],
       "replacement": [
         "Open Browser Linux"
@@ -1876,7 +1876,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.24",
+      "field": "project.a.26",
       "original": [],
       "replacement": [
         "View source and instructions"
@@ -1886,7 +1886,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.27",
+      "field": "project.a.29",
       "original": [],
       "replacement": [
         "Browser environments and saving work →"
@@ -1896,7 +1896,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.button.23",
+      "field": "project.button.25",
       "original": [],
       "replacement": [
         "Copy command"
@@ -1906,7 +1906,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.h2.18",
+      "field": "project.h2.20",
       "original": [],
       "replacement": [
         "Run in Browser Linux"
@@ -1916,7 +1916,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.19",
+      "field": "project.p.21",
       "original": [],
       "replacement": [
         "Choose Open Browser Linux, then Run lab in Linux on that page.",
@@ -1929,17 +1929,19 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.20",
+      "field": "project.p.22",
       "original": [],
       "replacement": [
-        "Run the portable audit and inspect its independent fixtures in Browser Linux."
+        "In your learner tree in Browser Linux, retain your ten prior edited modules (restore your work archive first if starting a fresh guest).",
+        "In Edit a course file in this browser, select native/projects/tinydb/operators.c and choose Run edited source in Linux to apply your draft and check the actual checkpoint 11 contract.",
+        "This command checks both selection orders and all three actual joins against independent fixtures, not the inline model."
       ]
     },
     {
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.26",
+      "field": "project.p.28",
       "original": [],
       "replacement": [
         "The Linux system loads when you start it.",
@@ -1951,7 +1953,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.pre.21",
+      "field": "project.pre.23",
       "original": [],
       "replacement": [
         "make project PROJECT=tinydb-operators"
@@ -1961,7 +1963,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.section.17.aria-label",
+      "field": "project.section.19.aria-label",
       "original": [],
       "replacement": [
         "Execution environment"
@@ -2084,7 +2086,17 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.a.31",
+      "field": "project.a.13",
+      "original": [],
+      "replacement": [
+        "lesson 4"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
       "original": [],
       "replacement": [
         "PreviousCompare controlled bounded operator work"
@@ -2094,7 +2106,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.a.32",
+      "field": "project.a.34",
       "original": [],
       "replacement": [
         "Next lesson · Chapter 66Request scheduling"
@@ -2107,7 +2119,17 @@
       "field": "project.a.4",
       "original": [],
       "replacement": [
-        "Compare controlled bounded operator work"
+        "checkpoint 11"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.5",
+      "original": [],
+      "replacement": [
+        "the preceding practice"
       ]
     },
     {
@@ -2124,17 +2146,17 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.10",
+      "field": "project.h2.11",
       "original": [],
       "replacement": [
-        "Implement your changes"
+        "Inline warm-up (not the checkpoint)"
       ]
     },
     {
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.12",
+      "field": "project.h2.14",
       "original": [],
       "replacement": [
         "Check your work"
@@ -2144,7 +2166,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.5",
+      "field": "project.h2.6",
       "original": [],
       "replacement": [
         "Your task"
@@ -2154,7 +2176,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.label.28",
+      "field": "project.label.30",
       "original": [],
       "replacement": [
         "Mark practice complete"
@@ -2164,20 +2186,11 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.13",
+      "field": "project.li.10",
       "original": [],
       "replacement": [
-        "Both actual access orders, named estimates/candidates and exact all row fields agree with the independent oracle."
-      ]
-    },
-    {
-      "chapter": "typed-joins",
-      "route": "#/chapter/typed-joins/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.14",
-      "original": [],
-      "replacement": [
-        "All three joins preserve exact ordered pairs, reject hash collision-only nonmatches, cover empty/full 256 pairs and preserve previous output on failed selection."
+        "After success, optionally run python3 tools/bench_tinydb_operators.py --compiler gcc on a native host.",
+        "Export operators.c and the full eleven-module archive; restore a separate fresh matching guest."
       ]
     },
     {
@@ -2187,17 +2200,27 @@
       "field": "project.li.15",
       "original": [],
       "replacement": [
-        "Rerun all eleven learner project commands after restoring verified work; timing is supplementary and proves no hardware speedup."
+        "Both actual access orders, named estimates/candidates and exact all row fields agree with the independent oracle."
       ]
     },
     {
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.6",
+      "field": "project.li.16",
       "original": [],
       "replacement": [
-        "Predict and run the nested, sorted-run and collision hash excerpts; apply each transfer and compare every pair identity."
+        "All three joins preserve exact ordered pairs, reject hash collision-only nonmatches, cover empty/full 256 pairs and preserve previous output on failed selection."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.17",
+      "original": [],
+      "replacement": [
+        "Rerun all eleven learner project commands after restoring verified work; timing is supplementary and proves no hardware speedup."
       ]
     },
     {
@@ -2207,7 +2230,7 @@
       "field": "project.li.7",
       "original": [],
       "replacement": [
-        "Read operators.h and OPERATORS.md; implement all three joins using typed selection of each actual app, repeated runs, collision equality and canonical pairs."
+        "Predict and run the nested, sorted-run and collision hash excerpts; apply each transfer and compare every pair identity."
       ]
     },
     {
@@ -2215,6 +2238,16 @@
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
       "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Read operators.h and OPERATORS.md; implement all three joins using typed selection of each actual app, repeated runs, collision equality and canonical pairs."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
       "original": [],
       "replacement": [
         "In Browser Linux run make project PROJECT=tinydb-operators in the same ten-module learner tree.",
@@ -2226,18 +2259,7 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.9",
-      "original": [],
-      "replacement": [
-        "After success, optionally run python3 tools/bench_tinydb_operators.py --compiler gcc on a native host.",
-        "Export operators.c and the full eleven-module archive; restore a separate fresh matching guest."
-      ]
-    },
-    {
-      "chapter": "typed-joins",
-      "route": "#/chapter/typed-joins/practice",
-      "source": "dist/readings.js",
-      "field": "project.nav.30.aria-label",
+      "field": "project.nav.32.aria-label",
       "original": [],
       "replacement": [
         "Lesson sequence"
@@ -2257,20 +2279,21 @@
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.p.11",
+      "field": "project.p.12",
       "original": [],
       "replacement": [
-        "The editor continues your saved draft of the chapter example.",
-        "Changes here also appear when you return to that lesson.",
-        "Edit the source, choose Run code, and inspect Console.",
-        "Use Input for any test input your program reads."
+        "This inline editor continues your saved constant-display model from lesson 4.",
+        "Changing constants does not run or measure the actual joins; the join excerpts in lessons 1–3 compare pair identities.",
+        "Edit it, choose Run code, and inspect Console.",
+        "This is not your TinyDB project and the inline output is not a checkpoint check.",
+        "Use Browser Linux below to edit native/projects/tinydb/operators.c in your cumulative learner project."
       ]
     },
     {
       "chapter": "typed-joins",
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.p.16",
+      "field": "project.p.18",
       "original": [],
       "replacement": [
         "The audit command checks the documented portable target and fixtures.",
@@ -2294,8 +2317,9 @@
       "field": "project.p.3",
       "original": [],
       "replacement": [
-        "Extend the example from Compare controlled bounded operator work.",
-        "The tasks below are changes for you to make; the page does not implement them automatically."
+        "Implement these tasks in your actual learner project at checkpoint 11.",
+        "Continue the typed selection from the preceding practice and complete the joins in the same file.",
+        "The page does not implement them automatically."
       ]
     },
     {
@@ -3468,6 +3492,113 @@
     {
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.25",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.27",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.30",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.26",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.21",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.22",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.23",
+      "original": [],
+      "replacement": [
+        "In your learner tree in Browser Linux, retain your ten prior edited modules (restore your work archive first if starting a fresh guest).",
+        "In Edit a course file in this browser, select native/projects/tinydb/operators.c and choose Run edited source in Linux to apply your draft and check the actual checkpoint 11 contract.",
+        "This command checks the whole contract, including joins; expect failures until the next practice is implemented."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.29",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.24",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-operators"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.20.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
       "source": "dist/part9.js",
       "field": "project.checks.0",
       "original": [],
@@ -3499,6 +3630,16 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-operators"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
       "field": "project.example",
       "original": [],
       "replacement": [
@@ -3522,7 +3663,7 @@
       "field": "project.tasks.0",
       "original": [],
       "replacement": [
-        "Predict the literal four full rows and run the row oracle.",
+        "Predict the literal four full rows and run the row oracle in lesson 1.",
         "Edit the upper score bound to 100 and explain the new row."
       ]
     },
@@ -3554,14 +3695,44 @@
       "field": "project.tasks.3",
       "original": [],
       "replacement": [
-        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+        "Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.workspace",
+      "original": [],
+      "replacement": [
+        "native/projects/tinydb"
       ]
     },
     {
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.a.20",
+      "field": "project.a.13",
+      "original": [],
+      "replacement": [
+        "lesson 3"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.14",
+      "original": [],
+      "replacement": [
+        "row oracle in lesson 1"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.34",
       "original": [],
       "replacement": [
         "PreviousEstimate and choose the first predicate"
@@ -3571,7 +3742,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.a.21",
+      "field": "project.a.35",
       "original": [],
       "replacement": [
         "Next lesson · Chapter 65Enumerate repeated-score pairs"
@@ -3584,7 +3755,17 @@
       "field": "project.a.4",
       "original": [],
       "replacement": [
-        "Estimate and choose the first predicate"
+        "checkpoint 11"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.5",
+      "original": [],
+      "replacement": [
+        "the next practice"
       ]
     },
     {
@@ -3601,17 +3782,17 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.10",
+      "field": "project.h2.11",
       "original": [],
       "replacement": [
-        "Implement your changes"
+        "Inline warm-up (not the checkpoint)"
       ]
     },
     {
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.12",
+      "field": "project.h2.15",
       "original": [],
       "replacement": [
         "Check your work"
@@ -3621,7 +3802,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.5",
+      "field": "project.h2.6",
       "original": [],
       "replacement": [
         "Your task"
@@ -3631,7 +3812,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.label.17",
+      "field": "project.label.31",
       "original": [],
       "replacement": [
         "Mark practice complete"
@@ -3641,7 +3822,17 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.13",
+      "field": "project.li.10",
+      "original": [],
+      "replacement": [
+        "Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.16",
       "original": [],
       "replacement": [
         "Equal full row identities and fields in ascending ID order for both access orders."
@@ -3651,7 +3842,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.14",
+      "field": "project.li.17",
       "original": [],
       "replacement": [
         "Distinguish estimates 9 and 1 from actual candidate counts 7 and 5."
@@ -3661,7 +3852,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.15",
+      "field": "project.li.18",
       "original": [],
       "replacement": [
         "Reject invalid/failed inputs without changing the prior result or app."
@@ -3671,10 +3862,10 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.6",
+      "field": "project.li.7",
       "original": [],
       "replacement": [
-        "Predict the literal four full rows and run the row oracle.",
+        "Predict the literal four full rows and run the row oracle in lesson 1.",
         "Edit the upper score bound to 100 and explain the new row."
       ]
     },
@@ -3682,7 +3873,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.7",
+      "field": "project.li.8",
       "original": [],
       "replacement": [
         "Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes."
@@ -3692,7 +3883,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.8",
+      "field": "project.li.9",
       "original": [],
       "replacement": [
         "Implement AUTO with widened ID bounds and deterministic tie rule.",
@@ -3703,17 +3894,7 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.9",
-      "original": [],
-      "replacement": [
-        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
-      ]
-    },
-    {
-      "chapter": "typed-selection",
-      "route": "#/chapter/typed-selection/practice",
-      "source": "dist/readings.js",
-      "field": "project.nav.19.aria-label",
+      "field": "project.nav.33.aria-label",
       "original": [],
       "replacement": [
         "Lesson sequence"
@@ -3733,24 +3914,25 @@
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.p.11",
+      "field": "project.p.12",
       "original": [],
       "replacement": [
-        "The editor continues your saved draft of the chapter example.",
-        "Changes here also appear when you return to that lesson.",
-        "Edit the source, choose Run code, and inspect Console.",
-        "Use Input for any test input your program reads."
+        "This inline editor continues your saved estimator draft from lesson 3.",
+        "It estimates candidates; to predict and compare the exact full rows, run the separate row oracle in lesson 1.",
+        "Edit it, choose Run code, and inspect Console.",
+        "This is not your TinyDB project and the inline output is not a checkpoint check.",
+        "Use Browser Linux below to edit native/projects/tinydb/operators.c in your cumulative learner project."
       ]
     },
     {
       "chapter": "typed-selection",
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.p.16",
+      "field": "project.p.19",
       "original": [],
       "replacement": [
-        "The original example’s output is a baseline, not a test of your extension.",
-        "Run the cases above and compare their results with your expectations."
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
       ]
     },
     {
@@ -3770,8 +3952,9 @@
       "field": "project.p.3",
       "original": [],
       "replacement": [
-        "Extend the example from Estimate and choose the first predicate.",
-        "The tasks below are changes for you to make; the page does not implement them automatically."
+        "Implement these tasks in your actual learner project at checkpoint 11.",
+        "Begin the cumulative checkpoint with typed selection here; complete the joins in the next practice before expecting the whole contract to pass.",
+        "The page does not implement them automatically."
       ]
     }
   ]

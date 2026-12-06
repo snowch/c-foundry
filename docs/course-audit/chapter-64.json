@@ -2,7 +2,7 @@
   "baseline": "d4d456569a974258a69b7fd2e70bbc5995643afe",
   "chapter": 64,
   "part": 11,
-  "reviewedItems": 198,
+  "reviewedItems": 222,
   "routes": {
     "#/chapter/typed-selection": {
       "prerequisites": [
@@ -32,14 +32,16 @@
       "prerequisites": [
         "Complete typed bounds, existing planner and composed analytics before extending the app."
       ],
-      "reviewedItems": 39
+      "reviewedItems": 63
     }
   },
   "rationales": {
-    "f2": "Typed selection preserves all row fields, bounded estimates and copied collaborator outputs; nested, merge and hash joins preserve all pair identities, repeated scores and collision equality. Vary concrete transfer questions and persist independent evidence without marking completion."
+    "f2": "Typed selection preserves all row fields, bounded estimates and copied collaborator outputs; nested, merge and hash joins preserve all pair identities, repeated scores and collision equality. Vary concrete transfer questions and persist independent evidence without marking completion.",
+    "f2-practice": "Separate bounded inline warm-ups from actual cumulative operator implementation; expose checkpoint 11, full learner source and command, preserve ten prior edited modules and require both selection and joins."
   },
   "evidence": {
-    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Provisional F1 dependency; independent accepted-base review and hosted gates mandatory."
+    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Provisional F1 dependency; independent accepted-base review and hosted gates mandatory.",
+    "f2-practice": "Current rendered practice routes and focused browser coverage distinguish estimator/row oracle/model from actual learner file; keyboard, responsive, offline source chooser and launch/return tests. No emulated guest run claimed."
   },
   "fields": [
     {
@@ -2137,14 +2139,14 @@
       "source": "dist/part9.js",
       "field": "project.tasks.0",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Predict the literal four full rows and run the row oracle."
+          "Predict the literal four full rows and run the row oracle in lesson 1."
         ],
         [
           "a2",
@@ -2197,14 +2199,14 @@
       "source": "dist/part9.js",
       "field": "project.tasks.3",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+          "Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass."
         ]
       ]
     },
@@ -2274,6 +2276,38 @@
     },
     {
       "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "make project PROJECT=tinydb-operators"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/part9.js",
+      "field": "project.workspace",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "native/projects/tinydb"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
       "severity": "moderate",
@@ -2325,20 +2359,26 @@
       "source": "dist/readings.js",
       "field": "project.p.3",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Extend the example from Estimate and choose the first predicate."
+          "Implement these tasks in your actual learner project at checkpoint 11."
         ],
         [
           "a2",
           "add",
           null,
-          "The tasks below are changes for you to make; the page does not implement them automatically."
+          "Begin the cumulative checkpoint with typed selection here; complete the joins in the next practice before expecting the whole contract to pass."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The page does not implement them automatically."
         ]
       ]
     },
@@ -2347,24 +2387,40 @@
       "source": "dist/readings.js",
       "field": "project.a.4",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Estimate and choose the first predicate"
+          "checkpoint 11"
         ]
       ]
     },
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.5",
+      "field": "project.a.5",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "the next practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.6",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2377,16 +2433,16 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.6",
+      "field": "project.li.7",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Predict the literal four full rows and run the row oracle."
+          "Predict the literal four full rows and run the row oracle in lesson 1."
         ],
         [
           "a2",
@@ -2399,10 +2455,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.7",
+      "field": "project.li.8",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2415,10 +2471,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.8",
+      "field": "project.li.9",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2437,76 +2493,114 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.9",
+      "field": "project.li.10",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+          "Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass."
         ]
       ]
     },
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.10",
+      "field": "project.h2.11",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Implement your changes"
+          "Inline warm-up (not the checkpoint)"
         ]
       ]
     },
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.p.11",
+      "field": "project.p.12",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The editor continues your saved draft of the chapter example."
+          "This inline editor continues your saved estimator draft from lesson 3."
         ],
         [
           "a2",
           "add",
           null,
-          "Changes here also appear when you return to that lesson."
+          "It estimates candidates; to predict and compare the exact full rows, run the separate row oracle in lesson 1."
         ],
         [
           "a3",
           "add",
           null,
-          "Edit the source, choose Run code, and inspect Console."
+          "Edit it, choose Run code, and inspect Console."
         ],
         [
           "a4",
           "add",
           null,
-          "Use Input for any test input your program reads."
+          "This is not your TinyDB project and the inline output is not a checkpoint check."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Use Browser Linux below to edit native/projects/tinydb/operators.c in your cumulative learner project."
         ]
       ]
     },
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.12",
+      "field": "project.a.13",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "lesson 3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.14",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "row oracle in lesson 1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.15",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2519,10 +2613,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.13",
+      "field": "project.li.16",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2535,10 +2629,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.14",
+      "field": "project.li.17",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2551,10 +2645,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.li.15",
+      "field": "project.li.18",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2567,32 +2661,234 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.p.16",
+      "field": "project.p.19",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The original example’s output is a baseline, not a test of your extension."
+          "The audit command checks the documented portable target and fixtures."
         ],
         [
           "a2",
           "add",
           null,
-          "Run the cases above and compare their results with your expectations."
+          "Test any additional services and guarantees you add."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.20.aria-label",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Execution environment"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.21",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run in Browser Linux"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.22",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose Open Browser Linux, then Run lab in Linux on that page."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The course prepares the tools and files automatically and sends the selected command to the terminal."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Wait for Linux is ready, then inspect the terminal output."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "No account or local installation is required."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.23",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In your learner tree in Browser Linux, retain your ten prior edited modules (restore your work archive first if starting a fresh guest)."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "In Edit a course file in this browser, select native/projects/tinydb/operators.c and choose Run edited source in Linux to apply your draft and check the actual checkpoint 11 contract."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "This command checks the whole contract, including joins; expect failures until the next practice is implemented."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.24",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "make project PROJECT=tinydb-operators"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.25",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Open Browser Linux"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.26",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Copy command"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.27",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "View source and instructions"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.29",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The Linux system loads when you start it."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Its files are temporary; export a work archive before closing or reloading the terminal."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Browser environments and saving work →"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-selection/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.30",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Browser environments and saving work →"
         ]
       ]
     },
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.label.17",
+      "field": "project.label.31",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2605,10 +2901,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.nav.19.aria-label",
+      "field": "project.nav.33.aria-label",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2621,10 +2917,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.a.20",
+      "field": "project.a.34",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -2637,10 +2933,10 @@
     {
       "route": "#/chapter/typed-selection/practice",
       "source": "dist/readings.js",
-      "field": "project.a.21",
+      "field": "project.a.35",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",

@@ -93,17 +93,19 @@ window.PART_NINE = {
     "practicePlan": {
       "goal": "Build a real conjunction action over the actual assembled app and prior analytics.",
       "tasks": [
-        "Predict the literal four full rows and run the row oracle. Edit the upper score bound to 100 and explain the new row.",
+        "Predict the literal four full rows and run the row oracle in lesson 1. Edit the upper score bound to 100 and explain the new row.",
         "Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes.",
         "Implement AUTO with widened ID bounds and deterministic tie rule. Record actual candidate counts and copy full owned rows.",
-        "Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass."
+        "Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass."
       ],
       "checks": [
         "Equal full row identities and fields in ascending ID order for both access orders.",
         "Distinguish estimates 9 and 1 from actual candidate counts 7 and 5.",
         "Reject invalid/failed inputs without changing the prior result or app."
       ],
-      "example": "typed-selection-3"
+      "example": "typed-selection-3",
+      "command": "make project PROJECT=tinydb-operators",
+      "workspace": "native/projects/tinydb"
     }
   },
   "typed-joins": {
