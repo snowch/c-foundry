@@ -1,0 +1,2 @@
+PASS compiled old fixed-three-mask mutation rejected by the independent 13-row result oracle
+PASS optional Part 12 exact editable C17 bytes: 23 original, changed, empty/no-match, boundary, malformed-input and wrong-result cases (gcc); no GPU execution

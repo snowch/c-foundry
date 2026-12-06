@@ -1,0 +1,903 @@
+{
+  "old_provisional_f5": "4af7a6e0a6328408c1a9769479de5af68cc09005",
+  "actual_downstream_parent": "d71ac4afb6814555dbcfdcbd464d254865e5b728",
+  "scope": "Assessment only on exact corrected candidate d71ac4; no staged merge or commit, no archive or workflow modifications. Source bytes verified independently from original phase0 and part12 manifests.",
+  "old_common_paths": 98,
+  "new_common_paths": 98,
+  "selected_common_inputs": [
+    {
+      "path": "native/projects/tinydb/.reference/analytics.c",
+      "tree_entry": "100644 blob 07c11d873493493d8f3a142d4e15afc359b95f23"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/app.c",
+      "tree_entry": "100644 blob 843b743b3f35c28388b4a6232841d3e9f9546ef4"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/column.c",
+      "tree_entry": "100644 blob b08f580cb88e1fab6a2a86e46823208477dab452"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/coordinator.c",
+      "tree_entry": "100644 blob 4dddc2bebde3297101a1ee5c1da6f865a004f61d"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/index.c",
+      "tree_entry": "100644 blob 7fa388db54209c0954b1da94fed62200cfc05917"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/operators.c",
+      "tree_entry": "100644 blob 085662ab13848a435bf5791adff3a6b52fc8f19b"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/pager.c",
+      "tree_entry": "100644 blob cef1cbeccdb879b776b24f7d98dbbe4f1067f61e"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/persistence.c",
+      "tree_entry": "100644 blob 7307304f557a085e6b2e8b65d2855bf7b9c943a8"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/planner.c",
+      "tree_entry": "100644 blob db9c8c5212f96b3ef3e78d81d4d52705616a75c9"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/query.c",
+      "tree_entry": "100644 blob c4a46bd2fb6f2615e8c7d0c83d46a652ba44d029"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/recovery.c",
+      "tree_entry": "100644 blob 138479116300dd0d6d745261ef6221d7dc507b8a"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/table.c",
+      "tree_entry": "100644 blob d19ea2b8c302e78a2fe4d41caf7fd9c27e422a56"
+    },
+    {
+      "path": "native/projects/tinydb/.reference/transaction.c",
+      "tree_entry": "100644 blob 2f50815a8a2e529bcb8e55e6bbd0a9c2580fc550"
+    },
+    {
+      "path": "native/projects/tinydb/analytics-column-observer.h",
+      "tree_entry": "100644 blob c6365201c9012ff3f4e159827b0f9b981bf8f4f5"
+    },
+    {
+      "path": "native/projects/tinydb/analytics-packed-observer.h",
+      "tree_entry": "100644 blob 7df8f409d1cc240fe47797124d9e8dc285ab3533"
+    },
+    {
+      "path": "native/projects/tinydb/analytics.c",
+      "tree_entry": "100644 blob aeb33be7b45216809623e8105a867aacefab910a"
+    },
+    {
+      "path": "native/projects/tinydb/analytics.h",
+      "tree_entry": "100644 blob 4be9d5023b17bfb32dc6088b2576e8a869d74c18"
+    },
+    {
+      "path": "native/projects/tinydb/app.c",
+      "tree_entry": "100644 blob dc8307e2129ab00c20c237848f158d15624bfd67"
+    },
+    {
+      "path": "native/projects/tinydb/app.h",
+      "tree_entry": "100644 blob 7b91ee4508bb4e7e0a6ea01d067bee603a306a16"
+    },
+    {
+      "path": "native/projects/tinydb/column.c",
+      "tree_entry": "100644 blob 9048c93097fbf214232f3a816832dfab991a76fc"
+    },
+    {
+      "path": "native/projects/tinydb/column.h",
+      "tree_entry": "100644 blob 7825ee0011f8903d23e360c29e6ba52286bff336"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-test-hooks.h",
+      "tree_entry": "100644 blob df07cd22b4e579d2c4592c5d00946f3155226506"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.c",
+      "tree_entry": "100644 blob 272b3cc3b72c11d00bb33697c9a82cec3dc0f5e4"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.h",
+      "tree_entry": "100644 blob de400c2836cdbff2f64339f3015ebb5ff3dab748"
+    },
+    {
+      "path": "native/projects/tinydb/index.c",
+      "tree_entry": "100644 blob 0081f8b8e0f3f9c504e353448ef14cecf0a35711"
+    },
+    {
+      "path": "native/projects/tinydb/index.h",
+      "tree_entry": "100644 blob c9bf55fb6fe42343ee23e5603dc29acba30331bd"
+    },
+    {
+      "path": "native/projects/tinydb/journal-coordinator.h",
+      "tree_entry": "100644 blob ce58b3970a56584678100d552184092f45a7f560"
+    },
+    {
+      "path": "native/projects/tinydb/journal-test-hooks.h",
+      "tree_entry": "100644 blob 2a821c62fee5f3e33dc855a09fc46a32179375d2"
+    },
+    {
+      "path": "native/projects/tinydb/journal.h",
+      "tree_entry": "100644 blob 866c49de94186eb091ac97aed80a18b06bf7ab40"
+    },
+    {
+      "path": "native/projects/tinydb/operators-app-observer.h",
+      "tree_entry": "100644 blob 38d8c8b76e2bb5d29c957135a08fe32c80cd473d"
+    },
+    {
+      "path": "native/projects/tinydb/operators.c",
+      "tree_entry": "100644 blob 7b2b730acfb237252a4109b2b506e2652c3847dd"
+    },
+    {
+      "path": "native/projects/tinydb/operators.h",
+      "tree_entry": "100644 blob 1759d40449abdbebf08c3097b95e780811ec84a8"
+    },
+    {
+      "path": "native/projects/tinydb/pager.c",
+      "tree_entry": "100644 blob 5ead82655193ceae3df57cffca6a75aa81b3bdaa"
+    },
+    {
+      "path": "native/projects/tinydb/pager.h",
+      "tree_entry": "100644 blob c98733bc76189419129ab6a6882d83a70d33e1ab"
+    },
+    {
+      "path": "native/projects/tinydb/persistence.c",
+      "tree_entry": "100644 blob ec08bf6269d9f5384717a5d1d2e4eae238046f7f"
+    },
+    {
+      "path": "native/projects/tinydb/persistence.h",
+      "tree_entry": "100644 blob 68e2a13abe4ebbe8ef27a0d48eee47a87427046e"
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.h",
+      "tree_entry": "100644 blob 79d05261d200ca9f654310222edb47349c6d8d6b"
+    },
+    {
+      "path": "native/projects/tinydb/planner.c",
+      "tree_entry": "100644 blob dd94e142f7a54ae0d24d9222b5d29d3bbc5260c5"
+    },
+    {
+      "path": "native/projects/tinydb/planner.h",
+      "tree_entry": "100644 blob b3eb39c13bb19213a0f096331ac5a4c2dc2e7b7e"
+    },
+    {
+      "path": "native/projects/tinydb/query.c",
+      "tree_entry": "100644 blob 4387e6d244a1388a7d967649ae0d050eabba803e"
+    },
+    {
+      "path": "native/projects/tinydb/query.h",
+      "tree_entry": "100644 blob b7f9052d9564203c0be5bba67369464e9438fcff"
+    },
+    {
+      "path": "native/projects/tinydb/recovery.c",
+      "tree_entry": "100644 blob d11efa3cbfbce6eca28234f79a6e6bddd6c74ccd"
+    },
+    {
+      "path": "native/projects/tinydb/recovery.h",
+      "tree_entry": "100644 blob 9a0057d1ac3f19028dee7595ddc5ed3975efd4f5"
+    },
+    {
+      "path": "native/projects/tinydb/service-test-hooks.h",
+      "tree_entry": "100644 blob dfa1e3354c67692d38ffaccd8270b7bd6bebb189"
+    },
+    {
+      "path": "native/projects/tinydb/service.h",
+      "tree_entry": "100644 blob 1b970af3739c1a33e2a32c22bca2a991002457ae"
+    },
+    {
+      "path": "native/projects/tinydb/table.c",
+      "tree_entry": "100644 blob 257e94e5f917fff9d3cb8da773903f386e70e88e"
+    },
+    {
+      "path": "native/projects/tinydb/table.h",
+      "tree_entry": "100644 blob 1b346248ea2fe9d130d6143e4776158e9eeac8e3"
+    },
+    {
+      "path": "native/projects/tinydb/transaction.c",
+      "tree_entry": "100644 blob bc4d4381ee1c768483f6861771944f2aa4dcf430"
+    },
+    {
+      "path": "native/projects/tinydb/transaction.h",
+      "tree_entry": "100644 blob 90c0fbe8f60df78f4a01bc35853daec5c35d3aca"
+    },
+    {
+      "path": "native/projects/tinydb/versions.h",
+      "tree_entry": "100644 blob d6423323c0ea634fecc6e32d845853c0800debd9"
+    }
+  ],
+  "other_changed_predecessor_paths": [
+    {
+      "path": "native/projects/tinydb/.reference/service.c",
+      "old": "100644 blob 432dcdd468fe3410d4bd6ab31ac664a4b320f766",
+      "current": "100644 blob 55f6c85386c850bc066d955764389bd03c179562"
+    },
+    {
+      "path": "native/projects/tinydb/ANALYTICS.md",
+      "old": "100644 blob 65eb973aa1e04f993ee7e73314d397d5ff3f023c",
+      "current": "100644 blob d7cecbfb74021502427608576883bd988e667253"
+    },
+    {
+      "path": "native/projects/tinydb/COLUMN.md",
+      "old": "100644 blob bb879db765a124e23247629d031737c677f9107a",
+      "current": "100644 blob f6ea08e9ce107d5c6bd4b10b8be644ab805551e8"
+    },
+    {
+      "path": "native/projects/tinydb/COORDINATOR.md",
+      "old": "100644 blob 45e2504c467941cda0697f1651c9294801da6450",
+      "current": "100644 blob a86d30f2e3ac207a92330daea12d1d9f621911e4"
+    },
+    {
+      "path": "native/projects/tinydb/OPERATORS.md",
+      "old": "100644 blob 02aca5a962dbc26d04533e6d53e9b06df881523d",
+      "current": "100644 blob 4ddcd6fbda350fac5848446e5311f5d00c1c644a"
+    },
+    {
+      "path": "native/projects/tinydb/SERVICE.md",
+      "old": "100644 blob 0719db159e7690be5782e723a4f12f3717d2548b",
+      "current": "100644 blob 83d17e3c86ebdc953d3b7549884840220d5374f3"
+    },
+    {
+      "path": "native/projects/tinydb/operators-bench.c",
+      "old": "100644 blob 5cb89436a1ca634faac3cac9ab42673c421b5952",
+      "current": "100644 blob b11785cd1b69ffb1fcb9d0c66ece834f0aac4a38"
+    },
+    {
+      "path": "native/projects/tinydb/service-tests.c",
+      "old": "100644 blob cc51211c2aee41d0ff0a33fd9f08f2680dab5e5a",
+      "current": "100644 blob 85f30e391af3bf54284049ed0ff342bbab1e6504"
+    }
+  ],
+  "additive_entries": [
+    {
+      "path": "native/projects/tinydb/gpu.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d2a2db06b852bb293e28991a8a7ccb7af7b8b19",
+      "sha256": "368acc77b28c25f50e2cddb3f951f6d4c911609ee43a62efb17f17ff98e7ba99",
+      "size": 2025,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu.h",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-device.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "233c4df951829f0280a22bbe73bf1cfe66d8c279",
+      "sha256": "0beef88b9ecee86733d6d3c2247fa121b6dc99a3723a0c9828a39bea5637bc68",
+      "size": 1132,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-device.h",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-device.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a505f8743ad53321968b57ee13325fff13e4107",
+      "sha256": "0f90241461dfa8fb4453fe7548af4c18fb820768d84d816c6b8de13fc7054de7",
+      "size": 4987,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu.c",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0f1cf307e267011bd3a8df8bb6cfebedd813a5a",
+      "sha256": "a499947cd8ebeae1bba74e190047943ddb5d22e271196416b15a7ab80a46ab34",
+      "size": 3793,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-cuda.cu",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "714abecc2639dd34b8fb833fa26a4f2daf8d8cbe",
+      "sha256": "12aea0eae67417d614f61194c08d0cf4f1eb07737cd8fa44ff00761559500ae8",
+      "size": 4901,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/.reference/gpu.c",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/.reference/gpu.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5e38e066b96f53d8fb1aec5a3196a449a0d1e3f",
+      "sha256": "24f941d9fafb4fc7a03d5fda96061a358dc98e7d8afe8ec675f5e700f7f98e29",
+      "size": 3714,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/.reference/gpu-cuda.cu",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/.reference/gpu-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/gpu-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68e34af2d2889a1008e97351c344cf36e11c0af4",
+      "sha256": "6105b1d2e5eff0b0244e01aac5f64c433a79c712214fbe9ed04f06eb122cb9a7",
+      "size": 13625,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-tests.c",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-device-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27a95ad28479efcca92e8eaf80d71c7ac1a4dee4",
+      "sha256": "00b055e2017769d95f3d405a49609a5145cf7c6254405755a6171e3dae8c18f8",
+      "size": 2045,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-device-tests.c",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-device-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-owner-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "655d228885f16bdf83c72cda568b4bbb0edde135",
+      "sha256": "cd24da93e105e5341ba4f9217842a179e37cefcdfa39c84e4894fe96d6a29d2f",
+      "size": 3411,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-owner-tests.c",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/gpu-owner-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/run-gpu-cpu.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "976c87e3508b2608ee96fe7b65422d541714ac82",
+      "sha256": "7fdd70c4c4c1f6280d8df329939bf070b332104e12e04fecd59fd9064b8ec6a2",
+      "size": 1639,
+      "file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/run-gpu-cpu.sh",
+      "verified_file": "/workspace/scratch/tinydb-gpu-f5/native/projects/tinydb/run-gpu-cpu.sh",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": ".github/workflows/tinydb-gpu-sim-phase0.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4b9f40c07788b82866f5578ee9e9dc1317bb394",
+      "sha256": "a383e183b08e571663f1c3a3616e53a41a40b889815a1c1c48bba5edd256c222",
+      "size": 1968,
+      "file": "/workspace/scratch/gpu-sim-infra/package/.github/workflows/tinydb-gpu-sim-phase0.yml",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/.github/workflows/tinydb-gpu-sim-phase0.yml",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d0d963be80b749503cd248a96956fd436ef39c5",
+      "sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+      "size": 1151,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/Dockerfile",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/Dockerfile",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b94593906f461b2a27172ecfc89be783d2e2644b",
+      "sha256": "a25349ffdd1bc693caf220e4da70b157fa0f2acd0c566ae244e790cc9741dc56",
+      "size": 6776,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/README.md",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/README.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/artifact-budget.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ff5565088b4e94693f1a3689ef3ad7c79bd015f",
+      "sha256": "b458ff3caea37f462e08b34cfbfed9bb767276ad7f03a16d9c885759a3bcf35b",
+      "size": 710,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/artifact-budget.py",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/artifact-budget.py",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/check-launch.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8f7717b2f9c1fecc2ca92e986715c452ef6fb767",
+      "sha256": "fc6879b09ca3647686dfba46408b112dce3ffcb43eb75b1787f96ebe765ca2af",
+      "size": 476,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/check-launch.sh",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/check-launch.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/in-container.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fe7dbda9ae0f532e3551cbc8cdb5b28eb541fc73",
+      "sha256": "18f323a435581186f14875eb959305a2aa60f319a4686566c36e27311c146ab5",
+      "size": 3983,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/in-container.sh",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/in-container.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/phase0.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f449a1ac86c0eb61f90d37826fc425f1c41fc841",
+      "sha256": "d459114e9461496d777d6930addbaebf4b6e74a0a46c1fb6bc937e5619c06bb1",
+      "size": 3592,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/phase0.sh",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/phase0.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/snapshot.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24b7439608c91c0f8e6266568f55584c605206ff",
+      "sha256": "ef4cbcabf98290d6e58118040d577c10127e21f2c8f3fb6a276bb4586540245e",
+      "size": 1897,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/snapshot.py",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/gpu-sim/snapshot.py",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/run_tinydb_gpu_sim.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5f9452c1e562ba8aa662aac3c6f638e01aad1a07",
+      "sha256": "72fd79f6a37a13a2cf7b48c68211cfe146c4edc1edea0e7d90580f0b21e9fb17",
+      "size": 5203,
+      "file": "/workspace/scratch/gpu-sim-infra/package/tools/run_tinydb_gpu_sim.sh",
+      "verified_file": "/workspace/scratch/gpu-sim-infra/package/tools/run_tinydb_gpu_sim.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "docs/gpu/GPU.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3736d3dec19e7c419bcec03df25a8599a30b4c32",
+      "sha256": "573f438da798430bae629ca8e283d89cab8bf418ebaea66a9ed789af806a4ae7",
+      "size": 28401,
+      "file": "/workspace/scratch/gpu-curriculum/GPU.md",
+      "verified_file": "/workspace/scratch/gpu-curriculum/GPU.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "docs/gpu/ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f0ff5f5074b8923bab5b2f2b3c53282405f553b",
+      "sha256": "8b3efbba23216c1d825a7acb0b2e65741d5d6f3bfcfcd4c779499aa5c5f7ac1e",
+      "size": 19141,
+      "file": "/workspace/scratch/gpu-curriculum/ACCEPTANCE.md",
+      "verified_file": "/workspace/scratch/gpu-curriculum/ACCEPTANCE.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-group-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b15b848d3c31ff5261089b2cfa0cfecad41e55e",
+      "sha256": "76307f0f158197ec371c41d911ad26bc0e63a16224614a3160630a6f110966ab",
+      "size": 3700,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/.reference/gpu-group-cuda.cu",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/.reference/gpu-group-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-group.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "437679e6099405c24c6d39764247ef77e6c41fe5",
+      "sha256": "da5c8d901b80b42a643b2883d5fdb3cc8d068aaceb7e1423b846ce50a5af11b0",
+      "size": 5367,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/.reference/gpu-group.c",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/.reference/gpu-group.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "541649d0211cfa214ef1ae3e012bb11a30ae4987",
+      "sha256": "7852d536dbbcc6a5f73810368032f0d415d3512a53edfec819f2d515c65d4cdb",
+      "size": 3729,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-cuda.cu",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-device-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af6dfe016efe6c13ac91f290d636f9de310e0566",
+      "sha256": "2c63c13ee8b41b5fa91f325112f65c78e1f70047a56e507846573060cfe9b549",
+      "size": 3183,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-device-tests.c",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-device-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-device.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfc103bfc1a47d7bd32b1584c076a9add6be9b02",
+      "sha256": "a2918217edb5334403bb39a51e8e4b4e5f2cb4e01fc71d84d1a7398c8d236f9e",
+      "size": 1267,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-device.h",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-device.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-owner-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "171e0f72b71d7442e0f6a4efc038f9b8deaa67ed",
+      "sha256": "5c00365dfc058a3e8b935e19803fbdd7a733b7d9ead55bb67f31924ba97c8ece",
+      "size": 3423,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-owner-tests.c",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-owner-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b31b53c87a6150c18d37e55b07e171c1d7b58db2",
+      "sha256": "38b11221a1f3486940f16d917f8325bc803c55b7d615878804eb86d4dd4662a7",
+      "size": 1605,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-run.sh",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-run.sh",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fa477c352bf628111a48b1990d5d80fd9ef00bc",
+      "sha256": "048f1c6ec7ead7d3abc4cad15289c63486023e55dc3728eb5bfbd985ec9b4a74",
+      "size": 11167,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-tests.c",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "caa14dbda41576bb1b64151a37d4c2d2dc16a90d",
+      "sha256": "d684b5a51fd0c9218d04b198c356240bdb647edf37f964c5ac542355319e58d8",
+      "size": 5358,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.c",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e17169f4adedb588baff4357519dc05c8cc2d3d",
+      "sha256": "118dcd36e6bfd1a0ca5ae47b4de825880b6a7d97411a0ab07b7753059bb74d8b",
+      "size": 1907,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.h",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff383832b4da8e770a09529bf585ea373c73f150",
+      "sha256": "0ba898b029879ea4bf89dd32b0a5372938afcd857bb028ace72fec55c2f1d361",
+      "size": 5430,
+      "file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.md",
+      "verified_file": "/dev/shm/gpu-group-epoch216/native/projects/tinydb/gpu-group.md",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-join-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "603083b69a3df4fd15b36ce6c0d23857db049df4",
+      "sha256": "3dadc2ac3fd4dce84c722a4f4b1673bda4a6c6ae5cf74d461e805a22ee567fc7",
+      "size": 3544,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/.reference/gpu-join-cuda.cu",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/.reference/gpu-join-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-join.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcef472e12ee993d90d1189b9987af9dbc5ab68e",
+      "sha256": "764662a76078d89796cfac3c52de6495934474f1b2886bb15e004c1a75501d40",
+      "size": 6194,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/.reference/gpu-join.c",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/.reference/gpu-join.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-cuda.cu",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4afd4a74379a5d40253744e76195e398cde35827",
+      "sha256": "6b6a241ba356b5e199ccebd07a19b36e27ac01b31d53acb3e4cd498052b73b50",
+      "size": 3643,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-cuda.cu",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-cuda.cu",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-device-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "535405789f72ec56a7404bbda7af95cf280f787e",
+      "sha256": "0d5f647326b517625df2447cc0e7f4fc47b709c1fd4efa4a3d3a790362f68c18",
+      "size": 2277,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-device-tests.c",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-device-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-device.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e0c15324da5647c8c96777bed18790a3ba2bb7a",
+      "sha256": "b0961fab12f06c64b0e6132e7dc81ba23c81c77bf2a9f048a960f8b45159bf2b",
+      "size": 744,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-device.h",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-device.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-owner-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2e23a663ec4c4cdf3363887d0a76ff9f3356f55",
+      "sha256": "22b354f37c17adff92c8d702ae57057777294c3c7fcd3ad475df54fdff9cc4e4",
+      "size": 2955,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-owner-tests.c",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-owner-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-run-cpu.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0c7eab74981fc83d655138026f99ab0931f910ac",
+      "sha256": "be5bba90b9cc8d45826cf6446f23f07944701597399a61ecc0592583cf207f5e",
+      "size": 1551,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-run-cpu.sh",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-run-cpu.sh",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-tests.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae11d6d71b0fa6016eef98e24539bddc80718d53",
+      "sha256": "11a5e780d4d33808e6e2e1ef6922406e0c42494cc8b67cf85e3cfcac31e85311",
+      "size": 10018,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-tests.c",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join-tests.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3ceec000c02946d66aab8ac60b1a452935f7aec",
+      "sha256": "2b95ca89d29901ce0edffa17213edc4dcb2856c157d86bf5050afd08f56ab7b2",
+      "size": 6280,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.c",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.c",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.h",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5b1b3bdcbd727b5927240ed215856dec0125aae",
+      "sha256": "3d614f5d7359b83264abf9618bfc19f25f6ed79c098b579b8863413b6b4330f1",
+      "size": 2286,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.h",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.h",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": true
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79050cf0367cebd7d3966a32d34cd571196dd596",
+      "sha256": "6cffa2be4b8fe7e5ebc3e552d71818ceb717713c4aa9d2c9ce50097c63102c42",
+      "size": 5596,
+      "file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.md",
+      "verified_file": "/dev/shm/tinydb-gpu-join/source/native/projects/tinydb/gpu-join.md",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": ".github/workflows/tinydb-gpu-sim-part12.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "029a1fe027dfd07d3ac08f5ee3dbdc0e7d25b88d",
+      "sha256": "9c3e87f4001b9cdb61507e8cff4bf13eb49ba30a4aa2e2c56c6b0ae465d92593",
+      "size": 1992,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/.github/workflows/tinydb-gpu-sim-part12.yml",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/.github/workflows/tinydb-gpu-sim-part12.yml",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/PART12.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "598e8ae2c12a54f723da67f435db65ed4b5afd37",
+      "sha256": "97597a6caeb68ba804c45117a7d78b36243276ab83228c532e1cac2924674727",
+      "size": 3663,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/PART12.md",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/PART12.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/part12-case.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2495327d54a2d582bea695925e8fb00a06d51078",
+      "sha256": "57cf547817c232c36a7bbe30e805fe91e7eddf5f0c95bf38a636f56c44fd6d97",
+      "size": 1541,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-case.sh",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-case.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/part12-in-container.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a3dfeefe2d49787dd7814fd0cfd24b19cd9a5cea",
+      "sha256": "75c0ab7fbafd89ac11bfa5ad47254dff139351976f5387132b7047b6990f2a62",
+      "size": 4060,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-in-container.sh",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-in-container.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/part12-launch.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "1ce8b2981d05838af8e1409a0125529b04fc93ce",
+      "sha256": "ebdb99869b5c9b50cf7c309ed6dc861a73af49790420b9114911c7b58060d876",
+      "size": 1269,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-launch.sh",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-launch.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/part12-snapshot.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b707f07ad2dfe35ecaf25e4a28062178b3f5fe5",
+      "sha256": "cc36cdfb468e83e7df0aaef125e0078cf7f509f8cdc6e9e4661c2b9bddc7a39c",
+      "size": 2233,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-snapshot.py",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12-snapshot.py",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/gpu-sim/part12.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "24a4a727d2cf41eeb39804e59bc51e3318e0e12c",
+      "sha256": "1d0d604d664e8a8d48114b91ef40f9049a4c6be6568b944a4b330d7d8d3880f5",
+      "size": 5799,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12.sh",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/gpu-sim/part12.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "tools/run_tinydb_gpu_part12_sim.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ccb8683864c37023ad39080f0c29e298e0bf4f06",
+      "sha256": "b89b8685655265300aac42a9ca3fbc277bd67e9200b20a5a82198c58654c98e6",
+      "size": 4677,
+      "file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/run_tinydb_gpu_part12_sim.sh",
+      "verified_file": "/workspace/scratch/gpu-part12-sim-infra/package/tools/run_tinydb_gpu_part12_sim.sh",
+      "would_enter_existing_core_guest_archive": true,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "docs/gpu/GROUP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61f7c7b6fae6c100f193fb2c4f8d3c21e55df394",
+      "sha256": "58b3a51d2086b623aa256e9e779ff0eaa6c3d1849436d14a060a0e105d3ec26f",
+      "size": 15079,
+      "file": "/workspace/scratch/gpu-curriculum-next/GROUP.md",
+      "verified_file": "/workspace/scratch/gpu-curriculum-next/GROUP.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "docs/gpu/JOIN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de29aa3ed58db0548419a33e20f6c41f7ec989df",
+      "sha256": "043d620afd66e1a0b4561766fe93bf7b6e26bb5d83f11897ed7935c4b181c679",
+      "size": 14520,
+      "file": "/workspace/scratch/gpu-curriculum-next/JOIN.md",
+      "verified_file": "/workspace/scratch/gpu-curriculum-next/JOIN.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    },
+    {
+      "path": "docs/gpu/NEXT-ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4a017df89dbf16e7a7ab31e05c867e985a2125a",
+      "sha256": "867a4eabdcebddb579cdbfc1b1a77014a5f2367558fdba070938b6c8403c779f",
+      "size": 14994,
+      "file": "/workspace/scratch/gpu-curriculum-next/NEXT-ACCEPTANCE.md",
+      "verified_file": "/workspace/scratch/gpu-curriculum-next/NEXT-ACCEPTANCE.md",
+      "would_enter_existing_core_guest_archive": false,
+      "would_enter_existing_core_guest_source_editor": false
+    }
+  ],
+  "core_guest_archive_members_that_would_be_added": 35,
+  "core_guest_editor_sources_that_would_be_added": 21
+}

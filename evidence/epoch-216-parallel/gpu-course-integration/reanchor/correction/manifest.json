@@ -1,0 +1,126 @@
+{
+  "base": "87c000386fcef6cd2ab00e3c81fdb7b86623e2b3",
+  "base_tree": "317c102a03a7726f4f85b734405431ad34f05d48",
+  "head": "d71ac4afb6814555dbcfdcbd464d254865e5b728",
+  "head_tree": "617b561d44b1b3696deb6e4bbcda79a7408584b9",
+  "branch": "prepared/epoch216/optional-part12-course-review-correction",
+  "scope": "Consolidated local successor to exact87c, fix all live batch mask output and subject-level optional chapter anchor discovery; restore canonical README to preserve unchanged archive; no GPU source/CI/core learner changes",
+  "entries": [
+    {
+      "status": "M",
+      "path": "README.md",
+      "old": {
+        "blob": "e5581483354ccdb09d6fcd888dbaff5a36b8d3f0",
+        "bytes": 17109,
+        "sha256": "c80ef1ea818043231f261eeaccaadcc7d3f2f5c90c39946526329d52a1036039"
+      },
+      "new": {
+        "blob": "d02b24444f8092cd8c1e3b57af8abcfb6bdd0405",
+        "bytes": 16605,
+        "sha256": "ae9452f9f505522ba47396c3563c119bcc2361947b6d3a6da4bc945e381bc648"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/course-presentation.js",
+      "old": {
+        "blob": "1bf6822a0a2c73b16a6c5ac606a8452ca2a73306",
+        "bytes": 62119,
+        "sha256": "b7e77af2ae62bc87e0c734101ed72c2b6ddb21f393feb34a8b9a6420a293f0c3"
+      },
+      "new": {
+        "blob": "daf363658e976005e14ef6e0236da5fd86b9956d",
+        "bytes": 63698,
+        "sha256": "1b8697ba5bb52d5d07112623b99230543955edfd06f043fff7e8114a481b2835"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/part12.html",
+      "old": {
+        "blob": "411a508a7634a87cc3ab337df31ddec0dfdf9b9d",
+        "bytes": 41040,
+        "sha256": "ad87dbe4d2713759fbe5a0ad76f3fbc3604c820c996c39c03cf47c6b9589d76f"
+      },
+      "new": {
+        "blob": "3faf9c565878d46cbb3f02ba6aeb90123a389573",
+        "bytes": 42023,
+        "sha256": "49014fdd4f0d6e8f8730288dd7542e127778b41d8780f83d26b65271e6ca4056"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/shared-navigation.json",
+      "old": {
+        "blob": "74a5e836e654811f1971c3649d8eeaac7dc1e900",
+        "bytes": 12471712,
+        "sha256": "24317d462d1dd7725f381958b3f791b20ef2e31a5bf4816dc42740fc5289f940"
+      },
+      "new": {
+        "blob": "b78a3eb6bc0f74d07e2ae4c44ff8cfa074d508b7",
+        "bytes": 12531982,
+        "sha256": "621ca028aaecbf874976506c0219677cdb2a3699aa9d48f9980719b6a2983163"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/gpu/part12-course-integration.md",
+      "old": {
+        "blob": "f7be2e8ea52008f6a8c73f7b7ca044088744a713",
+        "bytes": 7788,
+        "sha256": "b4b878b7b574b9e15461209e34bee1eed8f8d15918bb14ffbb3ec24c0a787eb2"
+      },
+      "new": {
+        "blob": "b8cef7bbfb4f4a7021b5276eaf7b01dca9e54214",
+        "bytes": 8338,
+        "sha256": "0aac7713c6663f2b0270bb7e0da00f62c384ce47dc35389076e3b4cf3f521dc9"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/optional-part12-browser.cjs",
+      "old": {
+        "blob": "9e1f66f18e1f16d00098c9634259cd1ba1a4a3c9",
+        "bytes": 8294,
+        "sha256": "ba4f4dbd6520d84efddc9e91cfc622e4a0cf32adffd2f3417faae5dbfca1b0a4"
+      },
+      "new": {
+        "blob": "9a764fdcd87036a91339531d5732917e92cd87e8",
+        "bytes": 11253,
+        "sha256": "1e0a6d8e392aa3c8f2588928e31d36d1069e934dba4f7cf5f65b81272d266889"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/optional-part12.cjs",
+      "old": {
+        "blob": "ab83ee54f7e1c478c46f813360e2785934b84750",
+        "bytes": 4775,
+        "sha256": "7794ba785f7a4e07db499123be084e9071f2b7e28b21fea18760bb5db1e99efd"
+      },
+      "new": {
+        "blob": "7c9f51a15d9af92d8df4fe7ee3c57cc67d0809dc",
+        "bytes": 6296,
+        "sha256": "bbffe0d983e7eae6ab7602ea6639406553ff7f275eab456b2675e47ef0612f4e"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/shared-navigation-audit.cjs",
+      "old": {
+        "blob": "c3d911bd3f968c1f3fc7686a4dd9532d6e784b2f",
+        "bytes": 21295,
+        "sha256": "44a58f42a721705d2d6f37688033a194c1c30ef94d9eefbfb04659226c98ad9c"
+      },
+      "new": {
+        "blob": "41864f798b0b88dd53f523bba5ed8b9a2e3fc808",
+        "bytes": 21700,
+        "sha256": "71e63031fda79720de480835028d28a79acf90b8bde9bc954a375dd63a399e72"
+      }
+    }
+  ],
+  "artifact_sha256": {
+    "optional-part12-review-correction.bundle": "6358827944fbbfd375a8891afb2bd9e5d531b683abf3e267a51926bdf49bdd14",
+    "optional-part12-review-correction.patch": "ae9abf91d16044fb3069763d6a25720c70d9909ec66b69d7b92d865fb49fcf78"
+  }
+}

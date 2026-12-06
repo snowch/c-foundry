@@ -1,0 +1,9 @@
+PASS actual root document navigate, light/dark 320/390/820/1440
+PASS current exact UTF-8 download and tab reload draft
+PASS actual exported edited vector compiled and executed in real C/Wasm workspace
+PASS all four actual downloaded edited C workbooks imported, locally compiled and independently checked
+PASS actual seven optional subject queries, exact release-pinned chapter anchors, keyboard/touch new tabs and unsupported WebGPU/WGSL label
+PASS concept search and unchanged 11 core parts/320 readings
+PASS verified saved course fixture: fresh offline subject searches, exact chapter anchor links and edited 13-row source export
+PASS fresh offline workspace actual edited 13-row C filter build/run including fourth live batch after verified course save
+PASS no page script errors
