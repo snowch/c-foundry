@@ -29,6 +29,26 @@
       "chapter": "simd-dispatch",
       "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
+      "field": "topics.2.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
       "field": "topics.2.explanation",
       "original": [
         "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
@@ -38,12 +58,28 @@
       ],
       "replacement": [
         "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module.",
-        "This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 29 MB additional download on first use unless saved offline).",
+        "This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 28 MB additional download on first use unless saved offline).",
         "The other inline lessons and the command workspace retain their original portable compiler.",
         "A browser engine must support the module feature before instantiation; the runner checks that separately and compiles your current C with the original portable profile if the engine lacks SIMD128.",
         "The target label and module SHA-256 in Console identify the new compilation, not the branch actually entered.",
         "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix.",
         "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
       ]
     },
     {
@@ -88,6 +124,26 @@
       "original": [],
       "replacement": [
         "Wasm SIMD128: vector addition and safe tails"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
       ]
     },
     {
@@ -214,7 +270,7 @@
         "Unlike native SSE2/AVX or AArch64 NEON, Wasm is a virtual instruction set.",
         "SVE and RISC-V RVV can use scalable vector lengths, so do not infer their lane count from this example.",
         "The ordinary C fallback remains runnable when SIMD128 is unavailable.",
-        "The first run may fetch about 29 MB of additional compiler files; saving the offline course includes these files.",
+        "The first run may fetch about 28 MB of additional compiler files; saving the offline course includes these files.",
         "No server compiles your C."
       ]
     },
@@ -227,8 +283,9 @@
       "replacement": [
         "Try replacing the vector addition intrinsic with wasm_i32x4_sub.",
         "On a supporting engine the reference comparison fails; recover the add.",
-        "Compare the compiled module hash in Console for the edited and original source.",
-        "A changed hash alone does not prove a specialized instruction; the reference and recorded instruction check provide separate evidence."
+        "Record the original module digest before editing, then compare with the digest for the changed C.",
+        "Download either exact successful module if you want to inspect it later.",
+        "A changed hash alone does not prove specialized instructions; the recorded WABT instruction evidence and the runtime path count are separate checks."
       ]
     },
     {
@@ -239,6 +296,22 @@
       "original": [],
       "replacement": [
         "Run genuine fixed-width Wasm SIMD: add four unsigned 32-bit values at a time, then finish any leftover elements."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/4",
+      "source": "dist/part10.js",
+      "field": "topics.4.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
       ]
     },
     {
@@ -461,6 +534,26 @@
       "chapter": "simd-dispatch",
       "route": "#/chapter/simd-dispatch/5",
       "source": "dist/part10.js",
+      "field": "topics.5.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
       "field": "topics.5.choices.0",
       "original": [],
       "replacement": [
@@ -573,6 +666,22 @@
       "original": [],
       "replacement": [
         "Interpret the same 32-bit patterns with signed and unsigned comparisons, and convert vector flags to an ordinary integer mask."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/5",
+      "source": "dist/part10.js",
+      "field": "topics.5.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
       ]
     },
     {
@@ -792,6 +901,26 @@
       "chapter": "simd-dispatch",
       "route": "#/chapter/simd-dispatch/6",
       "source": "dist/part10.js",
+      "field": "topics.6.artifact.href",
+      "original": [],
+      "replacement": [
+        "compiler/simd/QUALIFIED-INSTRUCTIONS.md"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.artifact.label",
+      "original": [],
+      "replacement": [
+        "Recorded compiler instruction evidence"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
       "field": "topics.6.choices.0",
       "original": [],
       "replacement": [
@@ -937,6 +1066,22 @@
       "original": [],
       "replacement": [
         "Filter a copied score column using SIMD masks, keep the original row identity and sum selected values without 32-bit overflow."
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/6",
+      "source": "dist/part10.js",
+      "field": "topics.6.orientation",
+      "original": [],
+      "replacement": [
+        "Use this lesson editor for the Wasm SIMD128 profile.",
+        "Copy to portable command workspace in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile.",
+        "Source export remains ordinary editable C.",
+        "Console shows the engine decision, target and current module digest after a successful run.",
+        "Before editing again, record the digest or choose Download compiled Wasm to save the exact module.",
+        "This button is only available for the current successful SIMD128-target run.",
+        "Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch."
       ]
     },
     {
@@ -1216,8 +1361,10 @@
         "Build the native examples with the documented target guards and print the observed path."
       ],
       "replacement": [
+        "Use this same lesson editor, not the portable command workspace.",
         "Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH.",
-        "Force the scalar source branch and check identical outputs."
+        "Force the scalar source branch and check identical outputs.",
+        "Record the current module digest or download the compiled module before changing the draft."
       ]
     },
     {
@@ -1314,8 +1461,10 @@
         "Build the native examples with the documented target guards and print the observed path."
       ],
       "replacement": [
+        "Use this same lesson editor, not the portable command workspace.",
         "Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH.",
-        "Force the scalar source branch and check identical outputs."
+        "Force the scalar source branch and check identical outputs.",
+        "Record the current module digest or download the compiled module before changing the draft."
       ]
     },
     {

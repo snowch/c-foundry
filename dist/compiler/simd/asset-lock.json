@@ -5,8 +5,8 @@
   "llvmRevision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
   "files": {
     "C-FOUNDRY-PROVENANCE.md": {
-      "bytes": 3661,
-      "sha256": "41af91b8974aa8689d854c4486d289c7bd7a30475b9cb409abd57f02b8b5b1ed"
+      "bytes": 3862,
+      "sha256": "24f1a5537fe6c8d675c0ebf6fea8d07cbd013ea6ab98e82471b98bdddad17fcd"
     },
     "LICENSE": {
       "bytes": 1505,
@@ -23,6 +23,10 @@
     "LICENSE.fflate": {
       "bytes": 1069,
       "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    "LICENSE.fflate-0.8.3": {
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
     },
     "LICENSE.llvm": {
       "bytes": 15141,
@@ -59,6 +63,10 @@
     "LICENSE.wasi-libc.LICENSE-MIT": {
       "bytes": 1023,
       "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "QUALIFIED-INSTRUCTIONS.md": {
+      "bytes": 3097,
+      "sha256": "fd3e481c138f0f332fc8cc4f8f22d4f2b2d099922d610db9207ae0ee74b4ce3e"
     },
     "THIRD-PARTY-NOTICES.md": {
       "bytes": 6443,

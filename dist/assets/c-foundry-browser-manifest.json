@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1590461,
-  "sha256": "a6d8b6c83b3721e05947cdcfacc303b17e0656804854bdda423f6a29439c9bdf",
+  "bytes": 1591565,
+  "sha256": "b7bdc0589876c348ee73352a809f41e9b064672719defb662ce7fc807b9827f6",
   "files": [
     {
       "path": "LICENSE",
@@ -731,8 +731,8 @@
     },
     {
       "path": "docs/wasm-simd128-profile.md",
-      "bytes": 17607,
-      "sha256": "38045659fcc5c87469c491c0e5c4a2d301954040bdd6d7a3ad242f615ec80c90"
+      "bytes": 19577,
+      "sha256": "1c373e4763216f3444f3b26cc47d47e6e4c10abef70f776ef1381a4e75bb400f"
     },
     {
       "path": "native/admission-checks/README.md",
@@ -1296,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 44918,
-      "sha256": "ff0733f9ea0cea3fa60052a35f025f39c582146e92402d068507448af825f2f1"
+      "bytes": 48100,
+      "sha256": "e6d88130b44c6102467bcb03528344a78d884dd28fc3ad2ee5ca911a82409e05"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",

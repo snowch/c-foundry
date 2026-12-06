@@ -137,11 +137,26 @@
     control.setSelectionRange(Math.min(selectionStart,value.length),Math.min(selectionEnd,value.length),selectionDirection);
     control.scrollTop=scrollTop;control.scrollLeft=scrollLeft;
   }
+  // Evidence belongs to the current successful compile only. Do not retain an
+  // artifact for another draft or pretend a prior result is fresh after reload.
+  let currentWasmEvidence=null;
+  const wasmDownload=document.createElement('button');
+  wasmDownload.id='simd-artifact-download';wasmDownload.type='button';wasmDownload.hidden=true;
+  wasmDownload.textContent='Download compiled Wasm';
+  wasmDownload.title='Export the exact linked module for this successful run';
+  $('output-context').after(wasmDownload);
+  function clearWasmEvidence(){currentWasmEvidence=null;wasmDownload.hidden=true;}
+  wasmDownload.onclick=()=>{
+    if(!currentWasmEvidence)return;
+    const url=URL.createObjectURL(new Blob([currentWasmEvidence.bytes],{type:'application/wasm'}));
+    const a=document.createElement('a');a.href=url;a.download='main-'+currentWasmEvidence.sha256.slice(0,12)+'.wasm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   function outputContext(message=''){
     $('output-context').hidden=!message;
     $('output-context').textContent=message;
   }
   function draftChanged(){
+    clearWasmEvidence();
     if(hasOutput)outputContext('This result used earlier code or input. Choose Run code to run your current draft.');
   }
   function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
@@ -240,9 +255,13 @@
     $('source-files').hidden=names.length===1;
     $('source-files').innerHTML=names.map(name=>`<button data-source-file="${escape(name)}" aria-pressed="false">${escape(name)}</button>`).join('');
     $('workspace-button').hidden=names.length>1;
+    const simd=l.profile==='wasm-simd128';
+    $('workspace-button').textContent=simd?'Copy to portable command workspace':'Open in command workspace';
+    $('workspace-button').title=simd?'Copy C source only; the command workspace runs the portable profile, not SIMD128':'Copy this source to the command workspace';
     showFile('main.c');
   }
   function select(index){
+    clearWasmEvidence();
     selected=index;const l=LESSONS[index];state.selected=l.id;
     const chapter=COURSE.chapters.find(c=>c.id===l.chapterId||c.labs.includes(l.id));
     $('practice-reading-context').hidden=!!l.isExample;$('practice-completion').hidden=!!l.isExample;
@@ -363,6 +382,7 @@
         $('output').textContent=(data.diagnostics?'Compiler diagnostics:\n'+data.diagnostics+'\n\n':'')+(results[0].actual||'(no output)');
         $('engine-status').textContent=mode==='check'?'Practice checks finished':'Run finished';
         hasOutput=true;outputContext(data.target?(data.target.engine?`Engine supports standard SIMD128 · ${data.target.compiler} · ${data.target.triple} · SIMD128 target (-msimd128, -O0). Module SHA-256: ${data.target.sha256}. A target alone does not prove the vector branch ran.`:data.target.reason):'');state.results[runLesson.id]={output:$('output').textContent};save();
+        if(data.target?.profile==='wasm-simd128'&&data.artifactBytes){currentWasmEvidence={bytes:data.artifactBytes,sha256:data.target.sha256};wasmDownload.hidden=false;}
         if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:{...runSnapshot,output:results[0].actual}}));
         if(mode==='check') {
           const passed=results.filter(r=>r.pass).length;
@@ -389,7 +409,7 @@
   function run(check=false) {
     if(busy || (view !== 'lab'&&!inlineActive))return;
     if(inlineActive)check=false;
-    mode=check?'check':'run';runLesson=LESSONS[selected];setBusy(true);
+    clearWasmEvidence();mode=check?'check':'run';runLesson=LESSONS[selected];setBusy(true);
     if(hasOutput)outputContext('Output from the previous run. The new run is in progress.');
     $('run-warning').hidden=true;$('run-diagnostics').hidden=true;$('runtime-reload').hidden=true;
     $('engine-status').textContent='Preparing compiler…';$('output').className='';
@@ -458,7 +478,7 @@
     toast('Previous draft restored.');
   };
   $('solution-button').onclick=()=>{if(confirm('Load the reference solution? Undo replacement in Editor tools recovers your draft.')){rememberDraft(LESSONS[selected].id);$('editor').value=LESSONS[selected].solution;$('editor').dispatchEvent(new Event('input'));toast('Reference loaded. Compare it with your own approach.');}};
-  $('workspace-button').onclick=async()=>{try{if(busy){toast('Stop the program first.');return;}await window.commandWorkspace.acceptSource($('editor').value,$('stdin').value);go('/workspace');}catch(error){toast(error.message);}};
+  $('workspace-button').onclick=async()=>{try{if(busy){toast('Stop the program first.');return;}const simd=LESSONS[selected].profile==='wasm-simd128';await window.commandWorkspace.acceptSource($('editor').value,$('stdin').value);go('/workspace');if(simd)toast('Copied C source. The command workspace uses the portable profile; run SIMD128 in the lesson editor.');}catch(error){toast(error.message);}};
   $('download-button').onclick=()=>{const url=URL.createObjectURL(new Blob([$('editor').value],{type:'text/x-c'}));const a=document.createElement('a');a.href=url;a.download=activeFile;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   $('start-db').onclick=()=>go('/chapter/database-foundations');
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();go(a.getAttribute('href').slice(1));}});

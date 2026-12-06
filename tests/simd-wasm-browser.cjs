@@ -105,6 +105,14 @@ const portable='capability=portable scalar packed-auto=0 packed-forced=0';
   await editor.fill(report+edit);await page.locator('#run-button').click();await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
   assert.equal((await page.locator('#output').textContent()).trim(),changed+'\n'+packed);
   await expect(page.locator('#output-context')).toContainText('Clang/LLD 22.1.8');await expect(page.locator('#output-context')).toContainText('Module SHA-256: '+b.target.sha256);
+  // Export exact newly linked module, not a pre-recorded/reference artifact.
+  const [compiledDownload]=await Promise.all([page.waitForEvent('download'),page.locator('#simd-artifact-download').click()]);
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(await compiledDownload.path())).digest('hex'),b.target.sha256);
+  const recorded=page.getByRole('link',{name:'Recorded compiler instruction evidence'});await expect(recorded).toBeVisible();
+  const [recordedDownload]=await Promise.all([page.waitForEvent('download'),recorded.click()]);assert.match(fs.readFileSync(await recordedDownload.path(),'utf8'),/i32x4\.ge_s/);
+  await editor.fill(report+source);await expect(page.locator('#simd-artifact-download')).toBeHidden();await expect(page.locator('#output-context')).toContainText('earlier code');
+  await editor.fill(report+edit);
+
   for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${theme} overflow ${width}`);}
   await page.setViewportSize({width:390,height:900});const tools=page.locator('#editor-tools');if(!await tools.evaluate(e=>e.open))await tools.locator('summary').tap();
   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download-button').click()]);assert.equal(fs.readFileSync(await download.path(),'utf8'),report+edit);
@@ -121,6 +129,17 @@ const portable='capability=portable scalar packed-auto=0 packed-forced=0';
   await page.goto(url+'#/chapter/simd-dispatch/6');await editor.waitFor();const finalSource=fs.readFileSync('native/examples/simd-dispatch-6.c','utf8');assert.equal(await editor.inputValue(),finalSource);
   await editor.fill(report+finalSource.replace('limit = -1','limit = 0'));await page.locator('#run-button').tap();await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});assert.equal((await page.locator('#output').textContent()).trim(),selectionExpected(true)+'\nSIMD128 compiled=1 vector batches=8');
   await page.locator('[data-lesson-complete]').check();await page.reload();await expect(page.locator('[data-lesson-complete]')).toBeChecked();assert.match(await editor.inputValue(),/limit = 0/);
+  await expect(page.locator('#simd-artifact-download')).toBeHidden();
+  const editorTools=page.locator('#editor-tools');if(!await editorTools.evaluate(e=>e.open))await editorTools.locator('summary').tap();
+  await expect(page.locator('#workspace-button')).toHaveText('Copy to portable command workspace');
+  await page.locator('#workspace-button').tap();await expect(page.getByRole('heading',{name:'Command workspace'})).toBeVisible();
+  await expect(page.locator('#ws-target-profile')).toContainText('does not copy its compiler profile');
+  await expect(page.locator('#ws-command')).toHaveValue('cc main.c -o program');
+  await page.locator('#ws-run').click();await expect(page.locator('#ws-status')).toContainText('Built program',{timeout:120000});
+  await page.locator('#ws-command').fill('./program');await page.locator('#ws-run').click();await expect(page.locator('#ws-status')).toContainText('Exited with status 0',{timeout:120000});
+  await expect(page.locator('#ws-output')).toContainText('SIMD128 compiled=0 vector batches=0');
+  console.log('PASS exact module export/current-draft invalidation and explicitly labelled real portable workspace transfer');
+
   assert.deepEqual(errors,[]);
   await context.close();console.log('PASS current-version editor/export, theme/width, fresh offline actual SIMD compile and execution');
   // Simulate only the unsupported-engine decision. This is not a claim to have
