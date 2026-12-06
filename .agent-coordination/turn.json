@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T15:26:02.000Z",
-  "expires_at": "2026-12-06T15:56:02.000Z",
+  "heartbeat_at": "2026-12-06T15:44:53.000Z",
+  "expires_at": "2026-12-06T16:14:53.000Z",
   "finished_at": null,
-  "outcome": "F4 exact current18 success, cumulative learner only active. Optional dual actual guest learner shadow validation running independently; no required gate substitution. Actual restore sharding feasibility and local shadow proof verified.",
+  "outcome": "F4 #158 independently merged actual bc5474b1 all20 current gates incl16 restore, production active. F5 #159 exact actual-base ef0ba40a scoped pass, parallel CI queued, merge HOLD F4 publication. Optional shadow validation active.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -334,7 +334,13 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459415041",
     "https://github.com/snowch/c-foundry/tree/554caf468678651e88aa38bab39281a67b398ed1/evidence/epoch-216-parallel/restore104",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7459780321",
-    "https://github.com/snowch/c-foundry/actions/runs/47666365212"
+    "https://github.com/snowch/c-foundry/actions/runs/47666365212",
+    "https://github.com/snowch/c-foundry/pull/158#issuecomment-7460036651",
+    "https://github.com/snowch/c-foundry/actions/runs/47668127006",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7460059404",
+    "https://github.com/snowch/c-foundry/pull/159",
+    "https://github.com/snowch/c-foundry/actions/runs/47668687073",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7460050832"
   ],
   "recovery_history": [
     {
@@ -374,5 +380,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T15:26:02.000Z"
+  "updated_at": "2026-12-06T15:44:53.000Z"
 }
