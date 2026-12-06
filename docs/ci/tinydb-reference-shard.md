@@ -49,7 +49,7 @@ directory in the reference guest; exact app.c and analytics.c checkout
 digests are verified before each compiler invocation. The independent
 typed selection, nested/merge/hash join, bounded collision and all-pairs
 oracles run in each required role. No new cross-role state or result reuse.
-The exact provisional F1 PR #155 base also includes the independent POSIX
+The exact merged F1 PR #155 base also includes the independent POSIX
 partition below; F2 preserves its ten dependencies, nine site fingerprints
 and twenty successful PR contexts without changing the workflow.
 

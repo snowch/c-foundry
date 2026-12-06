@@ -725,7 +725,7 @@ transfer status over responsive emulated viewports and both themes.
 | [62.2 Retain a snapshot, refresh an app action](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/2) | Keep the before/after copied value output and literal full-project old/fresh result. This bounded example copies values, not a concurrently shared row pointer; no fabricated concurrency timeline. |
 | [62.3 Count work without claiming hardware speed](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/3) | Show the exact logical calls, comparisons, mask intersections, lane checks, reductions and payload elements. No throughput plot for a sixteen-row bound or inference about physical cache or instruction behavior. |
 
-## F2 typed operators (provisional F1-dependent chapter pair)
+## F2 typed operators (on exact F1 merge #155)
 
 - [typed-selection/1](https://snowch.github.io/c-foundry/#/chapter/typed-selection/1): explicit full-row listing is the identity/field oracle; extra artwork would obscure canonical ID order.
 - [typed-selection/2](https://snowch.github.io/c-foundry/#/chapter/typed-selection/2): actual candidate-set table shows intersecting predicates and distinguishes first candidates from final rows.

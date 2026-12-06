@@ -1,6 +1,6 @@
 // Exact predecessor and reverse reconstruction for the eleventh learner module.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-const base='d4d456569a974258a69b7fd2e70bbc5995643afe',inventory='docs/course-audit/tinydb-capstone.json',file='docs/course-audit/tinydb-operators-delta.json';
+const base='51a20d2a5e93568b67afb6371b952e1160b09f47',inventory='docs/course-audit/tinydb-capstone.json',file='docs/course-audit/tinydb-operators-delta.json';
 const key=r=>JSON.stringify([r.source,r.field]);
 const map=rows=>new Map(rows.filter(r=>r.replacement!==null).map(r=>[key(r),r.replacement]));
 function verify({write=false,baseline=false}={}){
@@ -35,11 +35,11 @@ function verify({write=false,baseline=false}={}){
    rationale:'Reconcile exact eleventh module, real typed app composition, bounded joins and independent row/pair oracle, export and controlled native work.'});
  }
  items.sort((a,b)=>key(a).localeCompare(key(b)));
- const expected={issue:13,baseline:base,scope:'Provisional eleventh learner-owned TinyDB checkpoint after local F1; reconcile final accepted base before publication.',removedPriorPositions,items};
+ const expected={issue:13,baseline:base,scope:'Eleventh learner-owned TinyDB checkpoint on exact F1 merge #155; F2 hosted checks and separate publication verification remain mandatory.',removedPriorPositions,items};
  if(write)fs.writeFileSync(file,JSON.stringify(expected,null,2)+'\n');
  assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),expected);
  const copy=structuredClone(expected);copy.items.pop();assert.throws(()=>assert.deepEqual(copy,expected));
- console.log('PASS exact TinyDB operators delta: '+items.length+' fields; provisional ten-module inventory reconstructed');
+ console.log('PASS exact TinyDB operators delta: '+items.length+' fields; merged ten-module inventory reconstructed');
  return [...prior].map(([k,replacement])=>{const [source,field]=JSON.parse(k);return {source,field,replacement}});
 }
 module.exports={verify};if(require.main===module)verify({write:process.argv.includes('--write'),baseline:process.argv.includes('--baseline')});

@@ -1,7 +1,7 @@
 {
   "issue": 13,
-  "baseline": "d4d456569a974258a69b7fd2e70bbc5995643afe",
-  "scope": "Provisional eleventh learner-owned TinyDB checkpoint after local F1; reconcile final accepted base before publication.",
+  "baseline": "51a20d2a5e93568b67afb6371b952e1160b09f47",
+  "scope": "Eleventh learner-owned TinyDB checkpoint on exact F1 merge #155; F2 hosted checks and separate publication verification remain mandatory.",
   "removedPriorPositions": [
     [
       "[\"dist/index.html\",\"#/capstone/h2[29]/#text[0]\"]",

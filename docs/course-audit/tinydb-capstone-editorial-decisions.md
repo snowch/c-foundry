@@ -241,7 +241,7 @@ ten-checkpoint guest journey verifies restored source digests and actual
 independent contracts, not a hidden reference. Exact predecessor inventory:
 [checkpoint-10 delta](tinydb-analytics-delta.json).
 
-## Checkpoint 11 — typed operators (provisional F1 dependency)
+## Checkpoint 11 — typed operators (exact merged F1 dependency)
 
 The learner keeps all ten completed modules and edits only operators.c for
 this checkpoint. The typed selection invokes actual db_app_range or
@@ -258,5 +258,5 @@ and transfer edits, checkpoint disclosure on phone/tablet CSS viewports,
 actual operators.c source loading and download, and the saved-offline
 practice draft. The full current-version offline guest restore is wired to
 all eleven module identities and contracts; actual emulated execution
-remains mandatory after final accepted-base integration. No physical
+remains mandatory on this exact merged base. No physical
 hardware or epic-completion claim.

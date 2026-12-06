@@ -1,5 +1,5 @@
 {
-  "baseline": "d4d456569a974258a69b7fd2e70bbc5995643afe",
+  "baseline": "51a20d2a5e93568b67afb6371b952e1160b09f47",
   "chapter": 65,
   "part": 11,
   "reviewedItems": 283,
@@ -46,7 +46,7 @@
     "f2-practice": "Separate bounded inline warm-ups from actual cumulative operator implementation; expose checkpoint 11, full learner source and command, preserve ten prior edited modules and require both selection and joins."
   },
   "evidence": {
-    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Provisional F1 dependency; independent accepted-base review and hosted gates mandatory.",
+    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Actual F1 merge #155 dependency; independent F2 integrated review and hosted gates mandatory.",
     "f2-practice": "Current rendered practice routes and focused browser coverage distinguish estimator/row oracle/model from actual learner file; keyboard, responsive, offline source chooser and launch/return tests. No emulated guest run claimed."
   },
   "fields": [

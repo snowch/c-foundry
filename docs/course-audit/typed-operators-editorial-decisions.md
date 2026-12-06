@@ -1,9 +1,10 @@
-# F2 typed operators — provisional F1-dependent evidence
+# F2 typed operators — exact merged F1-dependent evidence
 
-Refs #13, F2 prepared specification. F1 predecessor is the local
-`d9d2387480b821e21f373d15c96b4a389336a9cd` candidate, not accepted main.
-Reconcile against its eventual accepted contract and current navigation,
-source/export inventories and full gates before publication.
+Refs #13, F2 prepared specification. Exact F1 predecessor is actual main
+`51a20d2a5e93568b67afb6371b952e1160b09f47` (merged #155), tree-identical
+to the reviewed F1 head d4d4565. Current navigation and source/export
+inventories are reanchored. F2 independent review, full hosted gates and
+separate publication verification remain mandatory.
 
 Seven readings progress from typed ID/score conjunction, actual first
 predicate composition and bounded estimates to nested, sorted-run merge and
@@ -59,7 +60,7 @@ gate. Setup sometimes measured zero ticks; 16 fixed rows are too small to
 support physical claims. Repetition uses same bounded inputs, not a large
 working set. Raw actual output retained in local handoff evidence; a new
 accepted-base independent review and comprehensive native/guest/offline gates
-are mandatory. No actual emulated guest launched in this provisional turn.
+are mandatory. No actual emulated F2 guest launched during local preparation.
 
 ## Transfer and prerequisite correction
 
