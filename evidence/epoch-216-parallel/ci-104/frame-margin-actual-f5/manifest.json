@@ -1,0 +1,36 @@
+{
+  "scope": "Conditional F5 current main exact bounded wait correction, no publish/approval",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "commit": "f46bae468708952a295089bb65af21b158104cc4",
+  "tree": "70533ef898afa364cfe8c3aad11498ba114d6d50",
+  "ref": "refs/heads/local/ci-bounded-frame-margin-actual-f5",
+  "files": [
+    {
+      "path": "tests/tinydb-guest-evidence.cjs",
+      "bytes": 34774,
+      "sha256": "0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e",
+      "gitBlob": "5213de5d4cf3ba533d8d48873624889fdd03c874"
+    },
+    {
+      "path": "tests/tinydb-guest-evidence-test.cjs",
+      "bytes": 39862,
+      "sha256": "68de57e0b5c860b523d6569c056e8baf3a112100f9b9dead59c55b7916def429",
+      "gitBlob": "23c1ebe9560084133e0ea8bb682cd712383a3e75"
+    },
+    {
+      "path": "docs/ci/tinydb-frame-margin.md",
+      "bytes": 3480,
+      "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5",
+      "gitBlob": "d793001851cf1e8dcc0604ecc844c409ad27fe26"
+    }
+  ],
+  "ci-bounded-frame-margin-main.bundle": {
+    "bytes": 4868,
+    "sha256": "1fc3bdcbb601a3827efa934cf74265ff542eb2888b09bbbc9de483966e2c1c02"
+  },
+  "ci-bounded-frame-margin-main.patch": {
+    "bytes": 17933,
+    "sha256": "ec2389358e0d66a8f25fa74641adcb41e88320f55ac4ef30851614d73c6e0aa1"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Corrected four-file branch-only read-only all63 v4 actual qualification launcher; exact ordered raw card union, no source/remote/deployment/required gate mutation. Independent launcher re-review required.",
+  "branch": "experiment/216-native-all63",
+  "base": "actual current main (publisher verify exact latest SHA and exactly four new paths)",
+  "originalBase": "cda543055b36840c1630209bb026e9f912623132",
+  "target": "fcf6bc3c6e6b2b522639fe79f6043afabc798715",
+  "targetTree": "9a8f4756280b4322395e056bfb046c7840dca9bf",
+  "previousProposalSha256": "56ce2a5fae55d934c6bc151a4b4d1228823142926cf06e52df4f142425ecf594",
+  "files": [
+    {
+      "path": ".github/workflows/native-all63-experiment.yml",
+      "bytes": 4692,
+      "sha256": "8cd2addea0d788daae32e52a2584f29731af256298d3b0c559ae759aadf6af70",
+      "gitBlob": "3da7150480ce89c371b39b1be6e2aad6ea9af272"
+    },
+    {
+      "path": "experiments/native-all63/README.md",
+      "bytes": 7727,
+      "sha256": "1e7a6ef0ae74196af373ad35bfa71f4dafdebee6d8a43510c14ca451b862c370",
+      "gitBlob": "a6a17725df39f7f25fdadd53bf6f548c4c2efdf9"
+    },
+    {
+      "path": "experiments/native-all63/lock.json",
+      "bytes": 130049,
+      "sha256": "2fe219092320a0e5b9690a9065e1f1c986706c3eeca5f59bc8652c6e695cc96f",
+      "gitBlob": "ed29de56ec2e83c2145b28834bc4798b72afb75f"
+    },
+    {
+      "path": "experiments/native-all63/run.py",
+      "bytes": 59567,
+      "sha256": "3f686ea2df3efb4de389a3289304c8bfefda0cf0de92a6b2537c5b560767a8ad",
+      "gitBlob": "1c5a4747c0673ec673d9af76de0625af5b963d45"
+    }
+  ]
+}
