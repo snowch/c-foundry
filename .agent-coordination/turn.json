@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T04:26:44.124Z",
   "role": "implementation",
   "started_at": "2026-12-06T04:26:44.124Z",
-  "heartbeat_at": "2026-12-06T10:01:25.000Z",
-  "expires_at": "2026-12-06T10:31:25.000Z",
+  "heartbeat_at": "2026-12-06T10:23:59.000Z",
+  "expires_at": "2026-12-06T10:53:59.000Z",
   "finished_at": null,
-  "outcome": "F3 correction native/browser success, slower single cumulative learner 90m cap cancelled after all46 student invocations and 13 digests/5 restore contracts; bounded120m correction preparing, no merge. Optional GPU exact actual hosted functional simulator independently verified, durable artifacts.",
+  "outcome": "F3 learner120 exact successor72e71105, fresh independent technical/learner approvals, new exact hosted gate active. F4 guarded helper current. GPU actual simulator phase0 independently verified and durable artifact preserved; no course integration claim.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -298,7 +298,12 @@
     "https://github.com/snowch/c-foundry/tree/prepared/epoch-215/gpu-tinydb-phase0",
     "https://github.com/snowch/c-foundry/actions/runs/47633951696",
     "https://github.com/snowch/c-foundry/issues/154#issuecomment-7455313093",
-    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7455331223"
+    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7455331223",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7455618066",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7455628539",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7455642158",
+    "https://github.com/snowch/c-foundry/actions/runs/47636701923",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7455646607"
   ],
   "recovery_history": [
     {
@@ -329,5 +334,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-06T10:01:25.000Z"
+  "updated_at": "2026-12-06T10:23:59.000Z"
 }
