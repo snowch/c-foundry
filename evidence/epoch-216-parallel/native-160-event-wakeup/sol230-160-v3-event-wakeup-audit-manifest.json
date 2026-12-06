@@ -1,0 +1,34 @@
+{
+  "base": "4d21249adde872d5f15fb09981748da4c71aa280",
+  "candidate": "99ea2eb891809c7e511e9c585b11b703be09a5a2",
+  "tree": "8221b24c0115b2423ed8d33489d5ac67079c0624",
+  "scope": "Generated shared-runtime exact ledger only; same measured event-wake code, all 2700 controlled fields/188 states unchanged; actual guest pending.",
+  "bundle": {
+    "path": "/workspace/scratch/sol230-160-v3-event-wakeup-audit.bundle",
+    "sha256": "58960df909f64aff1cc3d77d3cc906d8c1449f7e7791ffcd24808f85fef3c364",
+    "bytes": 3012
+  },
+  "sourceOnlyRelease": {
+    "id": "6aee096d9014ba95841f0b20bd356a83ee4a4d45d234c3f3d9fc45d7c395f43a",
+    "date": "2026-12-06",
+    "receiptSha256": "1b39463578024536dad57b2f14ee3bde064e9fca0a59bd72b136a9f4d8790f73",
+    "files": 251,
+    "bytes": 56535959,
+    "siteFingerprint": "b0c5117c8445fea0fe36b97f097659a7979917768bf5bd0412de38bf88fb79b4"
+  },
+  "files": [
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "fdb09fe89484d5840dbb8b86710a66fdfe5125a8",
+        "bytes": 3813892,
+        "sha256": "2eaff2fa0c4365078f009717637babd1fde0e52fa36a2434287b7c92f8a19d22"
+      },
+      "new": {
+        "blob": "5c62c8b527a263fc4b4a10d2084f3b7099edbe10",
+        "bytes": 3818482,
+        "sha256": "54f39696421e8eb394b7c01c7f6815143343ba227f67a0eb592a395d30f099e3"
+      }
+    }
+  ]
+}
