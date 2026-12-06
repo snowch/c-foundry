@@ -1,0 +1,286 @@
+{
+  "base": "1ac2ce74605510abb4608a243e4ecdb130b881db",
+  "issue151Local": "255637a5073d75e86d12b704fa73ad8605aa0dbf",
+  "p2aLocal": "6772776ca313a4a180ce2891218b31054d6af4e3",
+  "routeMap": {
+    "4": "6",
+    "5": "7",
+    "6": "8"
+  },
+  "unchangedP2ARoutes": [
+    "4",
+    "5"
+  ],
+  "profileRoutes": [
+    "2",
+    "6",
+    "7",
+    "8"
+  ],
+  "nativeGeneration": "Exported 320 complete examples and 78 chapter readings.",
+  "lessonParity": "PASS 8 derived LESSONS route IDs, exact profile and native/current-C parity",
+  "overlay": {
+    "dist/course.js": {
+      "bytes": 88250,
+      "sha256": "c71ac13455c82990159459a585595a0207d2e4e52457585bdbd5d9a664096baa"
+    },
+    "dist/part10.js": {
+      "bytes": 118404,
+      "sha256": "d120514b4178a739212246c199c746fa820b10b49ca0266a53ec225f4ec9d4de"
+    },
+    "dist/readings.js": {
+      "bytes": 35499,
+      "sha256": "807ac8744055265da560bd9985409aa68fe87847c6e0498a8e33ec8008b56cec"
+    },
+    "dist/course-presentation.js": {
+      "bytes": 59796,
+      "sha256": "5da6d0daa78a5d6e27a3965ac004e543549d7d71390408ea2c0ce44682f5e7f1"
+    },
+    "tests/simd-wasm-browser.cjs": {
+      "bytes": 22046,
+      "sha256": "a2c023d2c8d937dc747fbae4492c0b3e495e7de14b8dc2fcf09fa05dd2e272f3"
+    },
+    "docs/wasm-simd128-profile.md": {
+      "bytes": 20103,
+      "sha256": "665b6ac7975c33ffd9ff3325da906ed5d7ee8c25c6a20da86cd028c03aca8e94"
+    },
+    "docs/simd-applications-coverage.md": {
+      "bytes": 8825,
+      "sha256": "06ff804e81ae4453d4bf7f43735765b86a9b71175e55f87b8e8db1337f9b6d27"
+    },
+    "docs/compiler-simd-depth.md": {
+      "bytes": 7220,
+      "sha256": "1a9d846ff9ac7e3389903a2f0ee68f39edc68f4c306f22d3b104bdf326eb49fa"
+    },
+    "docs/concept-diagram-review.md": {
+      "bytes": 111389,
+      "sha256": "85762ecc2a6c19c7f0d37a0334ec8a5f73c558e5f6eb6cb9b504975954cedc71"
+    },
+    "native/course.json": {
+      "bytes": 88233,
+      "sha256": "519b349ba930182ec72233301bf49bd11c7495af4c6135b2f1ee679e40d3e80d"
+    },
+    "native/examples/simd-dispatch-6.c": {
+      "bytes": 2477,
+      "sha256": "097f857f2a6a23a3cd6b6cb7e5a2aab2b35a6b8677641948f2e2eeb934d10534"
+    },
+    "native/examples/simd-dispatch-7.c": {
+      "bytes": 2242,
+      "sha256": "76e20d9f44b84ba622d84d7fb8316eda5f2192843984a8e37fb209961ad2a90e"
+    },
+    "native/examples/simd-dispatch-8.c": {
+      "bytes": 2951,
+      "sha256": "c774ce5c7a5c7b338313da7205a34bd5b3eab7664b25b092d7e148940e80de8a"
+    },
+    "native/examples/tests.json": {
+      "bytes": 83453,
+      "sha256": "8fa11d5e00b07f0e34c631274f5f2b79e015712570cd3b395c843c1726d2948b"
+    },
+    "native/chapters/simd-dispatch/README.md": {
+      "bytes": 66005,
+      "sha256": "ded914156b478b4f30a2e566c2287be16b7cacb5810e348e74ba27b8583c3da3"
+    }
+  },
+  "pinnedAssetsNotCopied": {
+    "dist/compiler/simd/C-FOUNDRY-PROVENANCE.md": {
+      "bytes": 3862,
+      "sha256": "24f1a5537fe6c8d675c0ebf6fea8d07cbd013ea6ab98e82471b98bdddad17fcd",
+      "gitBlob": "73fd10413abe100b30463bb47cdc2c138766feb8"
+    },
+    "dist/compiler/simd/LICENSE": {
+      "bytes": 1505,
+      "sha256": "cccf6b6fdb3dc9d59be406ad89f05b44aa54a233f75ebc302aee6f6563f2f617",
+      "gitBlob": "b3a3ddbc75a91eb29e930d734409881c656e5479"
+    },
+    "dist/compiler/simd/LICENSE.browser-wasi-shim": {
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "gitBlob": "31aa79387f27e730e33d871925e152e35e428031"
+    },
+    "dist/compiler/simd/LICENSE.cloudlibc": {
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0",
+      "gitBlob": "dd33b05122987dfa57c8170e5e2d9459420eef9e"
+    },
+    "dist/compiler/simd/LICENSE.fflate": {
+      "bytes": 1069,
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+      "gitBlob": "e84f0d6caca033c62946025c0237a499459af698"
+    },
+    "dist/compiler/simd/LICENSE.fflate-0.8.3": {
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+      "gitBlob": "bd36874f34b9ae537f2bbc383fdf6e320dfafe98"
+    },
+    "dist/compiler/simd/LICENSE.llvm": {
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "gitBlob": "fa6ac540007032cbd0ec772a1c72e6cb5527a4fe"
+    },
+    "dist/compiler/simd/LICENSE.musl": {
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "gitBlob": "c1628e9ac84f927fe791124ec172fb61c760bb9b"
+    },
+    "dist/compiler/simd/LICENSE.musl-fts": {
+      "bytes": 1514,
+      "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046",
+      "gitBlob": "f06eb044ea895d23f0c02b9f0b2dc271c2ee34c1"
+    },
+    "dist/compiler/simd/LICENSE.original-memfs": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    "dist/compiler/simd/LICENSE.stb-sprintf": {
+      "bytes": 2895,
+      "sha256": "329346e90f95e00e2c48e851412995a4f01c826290c07e70a8343017c0109f4d",
+      "gitBlob": "8b3709c3a28300a3c9a8fd65b520fb2ec562f1d7"
+    },
+    "dist/compiler/simd/LICENSE.wasi-libc": {
+      "bytes": 910,
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a",
+      "gitBlob": "d3e737899d93ea0794d8dd67eac9f6020bb105bf"
+    },
+    "dist/compiler/simd/LICENSE.wasi-libc.LICENSE-APACHE": {
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "gitBlob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    "dist/compiler/simd/LICENSE.wasi-libc.LICENSE-APACHE-LLVM": {
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "gitBlob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465"
+    },
+    "dist/compiler/simd/LICENSE.wasi-libc.LICENSE-MIT": {
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "gitBlob": "31aa79387f27e730e33d871925e152e35e428031"
+    },
+    "dist/compiler/simd/QUALIFIED-INSTRUCTIONS.md": {
+      "bytes": 3097,
+      "sha256": "fd3e481c138f0f332fc8cc4f8f22d4f2b2d099922d610db9207ae0ee74b4ce3e",
+      "gitBlob": "3de4e7d2b4a67a8ec489e04c58e0ea26ba6aec9e"
+    },
+    "dist/compiler/simd/THIRD-PARTY-NOTICES.md": {
+      "bytes": 6443,
+      "sha256": "3fcb0bb5521ed2a4e769794a2c27413b62f3f7a2decb11e395a7e484eadb6ae2",
+      "gitBlob": "fb69f803fd73cf7ff64afc36375c0b7de0ef768d"
+    },
+    "dist/compiler/simd/asset-lock.json": {
+      "bytes": 4209,
+      "sha256": "8c34231971129d6caf8e55e5848ca5920ab5cf61f0697c27a9f838023b8dd3ca",
+      "gitBlob": "29111d6dadd3922addb7e7559033ae6448883c96"
+    },
+    "dist/compiler/simd/bin/clang.wasm.gz": {
+      "bytes": 15721977,
+      "sha256": "b1174438d9a67b7ff11e623541b9a0572c024a9e798084b9b021dd9da2da0874",
+      "gitBlob": "57ce1df5b2321f0ad24a37e38a77e3ebeaf542b2"
+    },
+    "dist/compiler/simd/bin/lld.wasm.gz": {
+      "bytes": 7837837,
+      "sha256": "f842a9b5df3c6d326f0260bfd313c11c2e22bc8b8ae0387deede9a4af55779cd",
+      "gitBlob": "a094945848908c50f14d42b78497cf5530456c56"
+    },
+    "dist/compiler/simd/bin/memfs.wasm.gz": {
+      "bytes": 18842,
+      "sha256": "229ed79352e3261731d2a588cb88c678b2ff8cc7c9cb5fd9126123b3e410658f",
+      "gitBlob": "3b5c9f9351100e25f342749d01f702784b116f50"
+    },
+    "dist/compiler/simd/bin/sysroot.tar.gz": {
+      "bytes": 4233032,
+      "sha256": "8571eebea9f32ca78e50bd397711fb844587096155a9537e07b4dbd1bd9f163e",
+      "gitBlob": "530c93256ada3c25f610930a66ff07e043397cf8"
+    },
+    "dist/compiler/simd/clang-wasm-toolchain.global.js": {
+      "bytes": 297894,
+      "sha256": "dfc2459e4e99d2b3e57485c68a129b4ebb1e7e24c0f8d15a070e114a029831f5",
+      "gitBlob": "5d68a28e86917214f73ee86644d10e2a10d948b6"
+    },
+    "dist/compiler/simd/runtime-manifest.v1.json": {
+      "bytes": 876,
+      "sha256": "1420808d0391ff2d8a2fdf2a9f6bbce8f728e06b1ed1651029ed80b226101444",
+      "gitBlob": "b96c3781cb85338b5499077e2d45df026814cc1c"
+    },
+    "dist/compiler/simd/wasm_simd128.h": {
+      "bytes": 83675,
+      "sha256": "93a4905ac462809f5a5d970286e0ef7cca11b27726c2e8461304e7bc701f9db7",
+      "gitBlob": "08e39bf1a79b4ffe01fcfc3c2ac29048ee961975"
+    }
+  },
+  "remainingIssue151ChangedPathsNotIntegrated": [
+    "README.md",
+    "dist/app.js",
+    "dist/assets/browser-linux-sources.json",
+    "dist/assets/c-foundry-browser-manifest.json",
+    "dist/assets/c-foundry-browser.tar.gz",
+    "dist/compiler/simd-profile.js",
+    "dist/compiler/worker.js",
+    "dist/index.html",
+    "dist/style.css",
+    "docs/course-audit/chapter-54.json",
+    "docs/course-audit/chapter-67.json",
+    "docs/course-audit/coverage.md",
+    "docs/course-audit/curriculum-wasm-simd-delta.json",
+    "docs/course-audit/shared-course-hubs.json",
+    "docs/course-audit/shared-linux-source.json",
+    "docs/course-audit/shared-manual-navigation.json",
+    "docs/course-audit/shared-navigation.json",
+    "docs/course-audit/shared-workspace.json",
+    "package-lock.json",
+    "package.json",
+    "tests/browser-linux.cjs",
+    "tests/content-complete.cjs",
+    "tests/course-audit.cjs",
+    "tests/course.cjs",
+    "tests/debugging.cjs",
+    "tests/execution.cjs",
+    "tests/interface.cjs",
+    "tests/learning-paths-browser.cjs",
+    "tests/navigation.cjs",
+    "tests/part1.cjs",
+    "tests/portability.cjs",
+    "tests/practice-flow.cjs",
+    "tests/references.cjs",
+    "tests/shared-browser.cjs",
+    "tools/check_simd_assets.cjs",
+    "tools/clip_wasm_simd_sysroot.py",
+    "tools/lab.py"
+  ],
+  "sourceReceipts": {
+    "1": {
+      "mappedFrom": "1",
+      "sha256": "1469a398cc536f16b24f9ae0b268cdf0432cf7d5e326e1c60bf63b7e50f5388c"
+    },
+    "2": {
+      "mappedFrom": "2",
+      "sha256": "fc54feb50e1e34e2ba7814839a6b67febafa14a3b691411fa6845e49ee5586a4"
+    },
+    "3": {
+      "mappedFrom": "3",
+      "sha256": "18343ac0f5966e466545a2b5d7088a51bcd0d075ad59d7e6426a04e0061b6e4d"
+    },
+    "4": {
+      "mappedFrom": "4",
+      "sha256": "afea7fd7bdf3c86158a8f87555b28e1368ca099ec17c292d096044f35e226a7b"
+    },
+    "5": {
+      "mappedFrom": "5",
+      "sha256": "d989e43b80310ed589c1004d4617e99ee405a5cea9c6284328fbb739ba47357f"
+    },
+    "6": {
+      "mappedFrom": "4",
+      "sha256": "097f857f2a6a23a3cd6b6cb7e5a2aab2b35a6b8677641948f2e2eeb934d10534"
+    },
+    "7": {
+      "mappedFrom": "5",
+      "sha256": "76e20d9f44b84ba622d84d7fb8316eda5f2192843984a8e37fb209961ad2a90e"
+    },
+    "8": {
+      "mappedFrom": "6",
+      "sha256": "c774ce5c7a5c7b338313da7205a34bd5b3eab7664b25b092d7e148940e80de8a"
+    }
+  },
+  "warning": "Partial route overlay only; shared runtime files, current count/README, ledgers, manifests, complete build and all required tests remain. Not publication or acceptance.",
+  "patchSha256": "776ccfc10b16c5305821c814cf959824bebbe6a4f0d25e69ba49df4865f06be3"
+}

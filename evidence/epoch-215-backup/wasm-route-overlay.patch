@@ -1,0 +1,1350 @@
+diff --git a/dist/course-presentation.js b/dist/course-presentation.js
+--- a/dist/course-presentation.js
++++ b/dist/course-presentation.js
+@@ -367,6 +367,9 @@
+     "#/chapter/simd-selection/4":"shuffle scatter collision policy",
+     "#/chapter/simd-dispatch/4":"AVX512F masked tail runtime dispatch",
+     "#/chapter/simd-dispatch/5":"scalable vector length SVE Wasm evidence",
++    "#/chapter/simd-dispatch/6":"Wasm SIMD128 arithmetic vector addition exact sized tail",
++    "#/chapter/simd-dispatch/7":"Wasm SIMD128 signed unsigned mask lane bits",
++    "#/chapter/simd-dispatch/8":"Wasm SIMD128 stable selected IDs widened 64 bit reduction aggregation",
+     "#/chapter/perf-compiler/2":"LTO link time optimization observable work",
+     "#/chapter/perf-locality/2":"working set prefetch model rotating sweep",
+     "#/chapter/perf-counters/2":"flame graph sampled call stack width",
+@@ -406,6 +409,9 @@
+     "#/chapter/simd-selection/4":["#/chapter/simd-selection/2"],
+     "#/chapter/simd-dispatch/4":["#/chapter/simd-memory/2"],
+     "#/chapter/simd-dispatch/5":["#/chapter/simd-dispatch/2"],
++    "#/chapter/simd-dispatch/6":["#/chapter/simd-lanes/1","#/chapter/simd-dispatch/2"],
++    "#/chapter/simd-dispatch/7":["#/chapter/simd-dispatch/6","#/chapter/simd-memory/2"],
++    "#/chapter/simd-dispatch/8":["#/chapter/simd-dispatch/7","#/chapter/simd-selection/2","#/chapter/simd-reductions/1"],
+     "#/chapter/perf-compiler/2":["#/chapter/perf-compiler/1"],
+     "#/chapter/perf-locality/2":["#/chapter/perf-locality/1"],
+     "#/chapter/perf-counters/2":["#/chapter/perf-counters/1"],
+diff --git a/dist/course.js b/dist/course.js
+--- a/dist/course.js
++++ b/dist/course.js
+@@ -2247,6 +2247,21 @@
+           "id": "5",
+           "title": "Scalable SVE and Wasm compiler evidence",
+           "status": "ready"
++        },
++        {
++          "id": "6",
++          "title": "Wasm SIMD128: vector addition and safe tails",
++          "status": "ready"
++        },
++        {
++          "id": "7",
++          "title": "Wasm SIMD128: signed and unsigned comparison masks",
++          "status": "ready"
++        },
++        {
++          "id": "8",
++          "title": "Wasm SIMD128: stable selection and widened reduction",
++          "status": "ready"
+         }
+       ],
+       "project": "Compare scalar and supported target paths with a complete output oracle.",
+diff --git a/dist/part10.js b/dist/part10.js
+--- a/dist/part10.js
++++ b/dist/part10.js
+@@ -816,29 +816,36 @@
+     }
+   },
+   "simd-dispatch": {
+-    "intro": "Choose supported instructions without changing the selection contract.",
++    "intro": "Choose supported instructions without changing the selection contract. Then compile and execute the actual editable C arithmetic, comparisons and filtered reduction with Wasm SIMD128.",
+     "outcomes": [
+       "Distinguish compile-time target support and runtime feature checks.",
+       "Compare an actual packed predicate and forced scalar route.",
+       "Explain fixed versus scalable vector widths.",
+       "Distinguish AVX512F masks and separate AVX-512 subsets.",
+-      "Compare actual SVE and Wasm compilation with native capability and the scalar result."
++      "Compare actual SVE and Wasm compilation with native capability and the scalar result.",
++      "Run and inspect genuine Wasm SIMD128 arithmetic, signed/unsigned masks, safe tails and widened filtered reduction, with a separate scalar reference."
+     ],
+     "practicePlan": {
+       "goal": "Compare scalar and supported target paths with a complete output oracle.",
+       "tasks": [
+-        "Run the portable result in the browser.",
++        "Run the portable result in the browser in the SSE2, AVX2, AVX512F or compiler-evidence lesson (not the separate Wasm SIMD128 profile).",
+         "Build the native examples with the documented target guards and print the observed path.",
+         "Change limit to 81 and compare all prefix lengths.",
+         "Compare AVX512F automatic and forced portable paths at every prefix 0 through 17.",
+-        "Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip."
++        "Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip.",
++        "Run the guarded native-path examples and inspect the target/path distinction.",
++        "Use this same lesson editor, not the portable command workspace. Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH. Force the scalar source branch and check identical outputs. Record the current module digest or download the compiled module before changing the draft.",
++        "In the final example change limit to 0 and compare every prefix, then try an empty and all-selected column."
+       ],
+       "checks": [
+         "Scalar and selected path agree element by element.",
+         "Unsupported targets use the fallback, not an unsupported instruction.",
+-        "No speed or hardware observation is inferred from a model or compile flag."
+-      ],
+-      "example": "simd-dispatch-3"
++        "No speed or hardware observation is inferred from a model or compile flag.",
++        "Scalar and selected path agree in every row position, count and exact widened sum.",
++        "On the qualifying Wasm target the vector path runs for full groups; the portable outcome is explicitly distinguished.",
++        "No read or write crosses the exact-sized allocations. No speed or hardware observation is inferred from a model, compiler flag or browser timing."
++      ],
++      "example": "simd-dispatch-8"
+     },
+     "topics": {
+       "1": {
+@@ -868,11 +875,12 @@
+         ]
+       },
+       "2": {
++        "profile": "wasm-simd128",
+         "intro": "The same predicate can use different instruction families, but only when the compilation and execution environment support them.",
+-        "explanation": "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.",
++        "explanation": "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 28 MB additional download on first use unless saved offline). The other inline lessons and the command workspace retain their original portable compiler. A browser engine must support the module feature before instantiation; the runner checks that separately and compiles your current C with the original portable profile if the engine lacks SIMD128. The target label and module SHA-256 in Console identify the new compilation, not the branch actually entered. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.",
+         "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdbool.h>\n#include <string.h>\n\n#ifdef REPORT_PATH\nstatic size_t packed_entries;\n#endif\n\n#if defined(__aarch64__) && defined(__ARM_NEON) && !defined(FORCE_PORTABLE)\n#include <arm_neon.h>\n#define HAVE_NEON 1\n#elif defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)\n#include <wasm_simd128.h>\n#define HAVE_WASM_SIMD 1\n#endif\n\nstatic unsigned scalar_mask(const int32_t *p, int32_t limit) {\n    unsigned bits = 0;\n    for (size_t k = 0; k < 4; ++k)\n        if (p[k] >= limit) bits |= 1u << k;\n    return bits;\n}\n\nstatic unsigned target_mask(const int32_t *p, int32_t limit) {\n#ifdef HAVE_NEON\n#ifdef REPORT_PATH\n    ++packed_entries;\n#endif\n    uint32x4_t selected = vcgeq_s32(vld1q_s32(p),vdupq_n_s32(limit));\n    uint32_t lanes[4];\n    vst1q_u32(lanes,selected);\n    unsigned mask = 0;\n    for (size_t k = 0; k < 4; ++k) if (lanes[k]) mask |= 1u << k;\n    return mask;\n#elif defined(HAVE_WASM_SIMD)\n#ifdef REPORT_PATH\n    ++packed_entries;\n#endif\n    v128_t selected = wasm_i32x4_ge(wasm_v128_load(p),wasm_i32x4_splat(limit));\n    return (unsigned)wasm_i32x4_bitmask(selected);\n#else\n    return scalar_mask(p,limit);\n#endif\n}\n#ifdef REPORT_PATH\nstatic const char *capability_name(void) {\n#ifdef HAVE_NEON\n    return \"NEON target\";\n#elif defined(HAVE_WASM_SIMD)\n    return \"Wasm SIMD target\";\n#else\n    return \"portable scalar\";\n#endif\n}\n#endif\n\nstatic size_t select_rows(const int32_t *p, size_t n, int32_t limit,\n                          size_t *out, bool force_scalar) {\n    size_t count = 0, i = 0;\n    for (; n-i >= 4; i += 4) {\n        unsigned mask = force_scalar ? scalar_mask(p+i,limit) : target_mask(p+i,limit);\n        for (size_t k = 0; k < 4; ++k)\n            if (mask & (1u << k)) out[count++] = i+k;\n    }\n    for (; i < n; ++i) if (p[i] >= limit) out[count++] = i;\n    return count;\n}\nint main(void) {\n    const int32_t scores[] = {90,20,90,0,100,80,79,85,80};\n    const int32_t limit = 80;\n    size_t a[9], b[9];\n#ifdef REPORT_PATH\n    size_t packed_auto = 0, packed_forced = 0;\n#endif\n    for (size_t n = 0; n <= 9; ++n) {\n#ifdef REPORT_PATH\n        size_t before = packed_entries;\n#endif\n        size_t na = select_rows(scores,n,limit,a,true);\n#ifdef REPORT_PATH\n        packed_forced += packed_entries - before;\n        before = packed_entries;\n#endif\n        size_t nb = select_rows(scores,n,limit,b,false);\n#ifdef REPORT_PATH\n        packed_auto += packed_entries - before;\n#endif\n        if (na != nb) return 1;\n        for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;\n        printf(\"n=%zu:\",n);\n        for (size_t k = 0; k < nb; ++k) printf(\" %zu\",b[k]);\n        puts(\"\");\n    }\n#ifdef REPORT_PATH\n    printf(\"capability=%s packed-auto=%zu packed-forced=%zu\\n\",\n           capability_name(), packed_auto, packed_forced);\n#endif\n    return 0;\n}\n",
+         "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8",
+-        "walkthrough": "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.",
++        "walkthrough": "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. For the inline experiment, insert <code>#define REPORT_PATH 1</code> on the first line and run. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Add <code>#define FORCE_PORTABLE 1</code> above the first line to force the scalar source branch; the positions must remain identical and both entry counts must become zero. Entry counts describe calls in this program, not measured instruction throughput.",
+         "pitfall": "A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe. Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator.",
+         "prediction": "Predict whether the equality at index 8 changes when switching instruction families.",
+         "question": "What is different about SVE?",
+@@ -891,7 +899,12 @@
+             "body": "These commands run the actual guest compiler target. A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment. Compare capability with packed-auto and packed-forced counts. A supported capability alone does not prove the packed function was entered.",
+             "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-2.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-2.c -o \"$d/scalar\"\n\"$d/scalar\""
+           }
+-        ]
++        ],
++        "orientation": "Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.",
++        "artifact": {
++          "href": "compiler/simd/QUALIFIED-INSTRUCTIONS.md",
++          "label": "Recorded compiler instruction evidence"
++        }
+       },
+       "3": {
+         "intro": "An optional x86 feature must be detected before entering its specialized function.",
+@@ -966,7 +979,7 @@
+         "guide": [
+           {
+             "title": "Read compiled target instructions, not just feature names",
+-            "body": "The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask. These are extracts from the actual complete listings. The Wasm compiler implements signed >= 0 as signed > -1. Neither listing was linked or executed for this record. The actual browser inline compiler may still produce a scalar module even if the engine supports SIMD.",
++            "body": "The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask. These are extracts from the actual complete listings. The Wasm compiler implements signed >= 0 as signed > -1. Neither listing was linked or executed for this record. This lesson uses the ordinary portable inline compiler, which produces a scalar module even if the engine supports SIMD. The separate Wasm SIMD128 profile in lesson 54.6 actually compiles, links and executes edited arithmetic; that does not turn these recorded cross listings into execution evidence.",
+             "command": "SVE (AArch64)\ncntw x10\nwhilelo p0.s, x9, x1\nld1w { z0.s }, p0/z, [x0, x9, lsl #2]\ncmpge p1.s, p0/z, z0.s, #0\ncntp x11, p0, p1.s\n\nWasm SIMD\nv128.load 0:p2align=0\nv128.const -1, -1, -1, -1\ni32x4.gt_s\ni32x4.bitmask"
+           },
+           {
+@@ -978,6 +991,84 @@
+         "artifact": {
+           "href": "assets/compiler-depth-listings.txt",
+           "label": "Download complete actual Clang x86-64, AArch64, SVE and Wasm listings"
++        }
++      },
++      "6": {
++        "intro": "Run genuine fixed-width Wasm SIMD: add four unsigned 32-bit values at a time, then finish any leftover elements.",
++        "explanation": "Before this lesson, try <a href=\"#/chapter/simd-lanes/2\">the portable batch and tail model</a>. Wasm SIMD128 has 128 bits per vector value: four 32-bit lanes, eight 16-bit lanes or sixteen 8-bit lanes, depending on the instruction. In C, the Clang header <code>wasm_simd128.h</code> provides intrinsics (functions mapped by the compiler to particular operations). The current edited code compiles locally to a Wasm module with <code>-msimd128 -O0</code>; the engine support check chooses the target, not the source result. Unlike native SSE2/AVX or AArch64 NEON, Wasm is a virtual instruction set. SVE and RISC-V RVV can use scalable vector lengths, so do not infer their lane count from this example. The ordinary C fallback remains runnable when SIMD128 is unavailable. The first run may fetch about 28 MB of additional compiler files; saving the offline course includes these files. No server compiles your C.",
++        "walkthrough": "The scalar helper computes an unsigned 32-bit sum using a wider unsigned intermediate. The vector kernel reads exactly four initialized elements from each input, adds corresponding lanes modulo 2^32, and stores all four results. Only enter the loop while n−i is at least four; the remaining elements use scalar addition. Each prefix has an exactly sized allocation including the zero case, which passes null pointers without dereferencing them. The aligned arrays at the end have a one-element offset to demonstrate that vector load/store does not require 16-byte alignment, only valid bytes. The original outputs include unsigned wrap at positions 0, 3 and 6.",
++        "pitfall": "A Wasm vector integer add wraps modulo the lane width. Ordinary C signed overflow remains undefined; do not replace the unsigned domain with signed arithmetic. Unaligned does not mean out-of-bounds. Do not use a 16-byte load for a three-element tail. Browser timings include compiler and engine startup and are not physical CPU throughput.",
++        "prediction": "Predict the first, fourth and seventh results. How many full vector groups fit across all lengths zero to nine, plus the offset test?",
++        "question": "Why is there a separate scalar suffix after the full vector loop?",
++        "choices": [
++          "Wasm can add only positive values",
++          "A full vector load could read past a short input",
++          "Every vector is necessarily 256 bits"
++        ],
++        "answer": 1,
++        "why": "Only the complete group has four valid elements; the scalar loop reads and writes the remaining elements individually.",
++        "tryit": "Run the starter. Change the first 2 in b to 1 and predict the new n=9 line: 0 0 10 8 6 16 0 5 9. Add #define REPORT_PATH 1 on the first line; on the SIMD128 profile expect vector batches=9, on the portable profile 0. Add #define FORCE_PORTABLE 1 on a separate first line and verify the same edited values and zero vector batches. Restore the starter when finished.",
++        "extension": "Try replacing the vector addition intrinsic with wasm_i32x4_sub. On a supporting engine the reference comparison fails; recover the add. Record the original module digest before editing, then compare with the digest for the changed C. Download either exact successful module if you want to inspect it later. A changed hash alone does not prove specialized instructions; the recorded WABT instruction evidence and the runtime path count are separate checks.",
++        "expected": "n=0:\nn=1: 1\nn=2: 1 0\nn=3: 1 0 10\nn=4: 1 0 10 8\nn=5: 1 0 10 8 6\nn=6: 1 0 10 8 6 16\nn=7: 1 0 10 8 6 16 0\nn=8: 1 0 10 8 6 16 0 5\nn=9: 1 0 10 8 6 16 0 5 9\noffset: 6 8 10 12",
++        "profile": "wasm-simd128",
++        "code": "#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\n\n#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)\n#include <wasm_simd128.h>\n#define PACKED 1\n#else\n#define PACKED 0\n#endif\n\n/* Unsigned sum modulo 2^32, with no signed overflow. */\nstatic uint32_t scalar_add(uint32_t a, uint32_t b) {\n    return (uint32_t)((uint64_t)a + b);\n}\n\nstatic size_t add(const uint32_t *a, const uint32_t *b,\n                  uint32_t *out, size_t n) {\n    size_t i = 0, packed = 0;\n#if PACKED\n    for (; n-i >= 4; i += 4) {\n        v128_t x = wasm_v128_load(a+i);\n        v128_t y = wasm_v128_load(b+i);\n        wasm_v128_store(out+i, wasm_i32x4_add(x,y));\n        ++packed;\n    }\n#endif\n    for (; i < n; ++i) out[i] = scalar_add(a[i],b[i]);\n    return packed;\n}\n\nint main(void) {\n    const uint32_t a[] = {UINT32_MAX,0,7,9,1,8,UINT32_MAX,5,6};\n    const uint32_t b[] = {2,0,3,UINT32_MAX,5,8,1,0,3};\n    size_t batches = 0;\n    for (size_t n = 0; n <= sizeof a/sizeof a[0]; ++n) {\n        /* Three exact-size allocations; zero length makes no accesses. */\n        uint32_t *x = n ? malloc(n*sizeof *x) : NULL;\n        uint32_t *y = n ? malloc(n*sizeof *y) : NULL;\n        uint32_t *out = n ? malloc(n*sizeof *out) : NULL;\n        if (n && (!x || !y || !out)) {\n            free(x); free(y); free(out); return 1;\n        }\n        for (size_t i = 0; i < n; ++i) { x[i]=a[i]; y[i]=b[i]; }\n        size_t packed = add(x,y,out,n);\n        int ok = packed == (PACKED ? n/4 : 0);\n        batches += packed;\n        printf(\"n=%zu:\",n);\n        for (size_t i = 0; i < n; ++i) {\n            if (out[i] != scalar_add(a[i],b[i])) ok = 0;\n            printf(\" %\" PRIu32,out[i]);\n        }\n        puts(\"\");\n        free(x); free(y); free(out);\n        if (!ok) return 1;\n    }\n    /* Four-byte-aligned data, deliberately not aligned to sixteen bytes. */\n    _Alignas(16) uint32_t x[5] = {99,1,2,3,4};\n    _Alignas(16) uint32_t y[5] = {99,5,6,7,8};\n    _Alignas(16) uint32_t z[5] = {99,0,0,0,0};\n    size_t packed = add(x+1,y+1,z+1,4);\n    if (packed != (PACKED ? 1u : 0u) || z[0] != 99) return 1;\n    for (size_t i = 1; i <= 4; ++i)\n        if (z[i] != scalar_add(x[i],y[i])) return 1;\n    printf(\"offset: %\" PRIu32 \" %\" PRIu32 \" %\" PRIu32 \" %\" PRIu32 \"\\n\",\n           z[1],z[2],z[3],z[4]);\n    batches += packed;\n#ifdef REPORT_PATH\n    printf(\"SIMD128 compiled=%d vector batches=%zu\\n\",PACKED,batches);\n#else\n    (void)batches;\n#endif\n    return 0;\n}\n",
++        "input": "",
++        "orientation": "Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.",
++        "artifact": {
++          "href": "compiler/simd/QUALIFIED-INSTRUCTIONS.md",
++          "label": "Recorded compiler instruction evidence"
++        }
++      },
++      "7": {
++        "intro": "Interpret the same 32-bit patterns with signed and unsigned comparisons, and convert vector flags to an ordinary integer mask.",
++        "explanation": "This builds on <a href=\"#/chapter/simd-dispatch/6\">the fixed four-lane Wasm arithmetic example</a> and <a href=\"#/chapter/simd-memory/2\">the mask model</a>. SIMD integer lanes are bit patterns; the comparison instruction determines signed or unsigned interpretation. A signed comparison at threshold −1 accepts −1 and values above it. Converting a negative signed 32-bit value to uint32_t gives its modulo-2^32 value, so the same 32-bit patterns can compare above 2147483648 in the unsigned domain. The intrinsics <code>wasm_i32x4_ge</code> and <code>wasm_u32x4_ge</code> produce all-one or zero lanes, and <code>wasm_i32x4_bitmask</code> extracts one sign bit per lane. That mask has four bits. Bit 0 represents the first lane, bit 3 the fourth; shifting by i maps local lane bits to the original row positions.",
++        "walkthrough": "For n=4, the signed comparison accepts positions 1, 2 and 3 (0x00e). The unsigned comparison accepts positions 0 and 1 (0x003). Each full group shifts its local four-bit mask into the nine-position result; the scalar tail sets just the individual bits. The independent oracle enumerates positions directly from the original values instead of calling the mask function again. All lengths have exactly sized input, and the fixture has at most nine elements so shifts stay inside the unsigned type.",
++        "pitfall": "Do not interpret the mask as a new array of IDs. It is a set of original positions. Never shift by a count equal to or larger than the integer type width; the accumulated bitset works only under this small fixture bound. Distinct signed and unsigned comparisons can produce different answers even for the same bits.",
++        "prediction": "For n=4 predict both hexadecimal masks. Which bit is set for INT32_MIN in the unsigned interpretation?",
++        "question": "The lowest bit of a four-lane comparison mask means what?",
++        "choices": [
++          "The first lane passed the chosen comparison",
++          "The first lane has value 1",
++          "The vector contains at least one negative value"
++        ],
++        "answer": 0,
++        "why": "The bitmask instruction extracts position-specific truth bits from the all-one or zero comparison lanes.",
++        "tryit": "Change signed_limit from -1 to 0; predict the n=9 signed mask 0x0ac while unsigned stays 0x153. Run again. Add #define REPORT_PATH 1 and verify vector batches=8 on the SIMD128 target, or 0 on a portable build. Add #define FORCE_PORTABLE 1 to force the scalar path and compare the edited masks.",
++        "extension": "Change unsigned_limit from UINT32_C(2147483648) to UINT32_MAX. Predict unsigned mask 0x102 for n=9, which selects exactly the two -1 patterns. Run to test both comparisons.",
++        "expected": "n=0 signed=0x000 unsigned=0x000\nn=1 signed=0x000 unsigned=0x001\nn=2 signed=0x002 unsigned=0x003\nn=3 signed=0x006 unsigned=0x003\nn=4 signed=0x00e unsigned=0x003\nn=5 signed=0x00e unsigned=0x013\nn=6 signed=0x02e unsigned=0x013\nn=7 signed=0x02e unsigned=0x053\nn=8 signed=0x0ae unsigned=0x053\nn=9 signed=0x1ae unsigned=0x153",
++        "profile": "wasm-simd128",
++        "code": "#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\n\n#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)\n#include <wasm_simd128.h>\n#define PACKED 1\n#else\n#define PACKED 0\n#endif\n\nstruct masks { unsigned signed_bits, unsigned_bits; size_t packed; };\n\n/* The fixture has at most nine elements: its masks fit in unsigned. */\nstatic struct masks compare(const int32_t *p, size_t n,\n                            int32_t s, uint32_t u) {\n    struct masks m = {0,0,0};\n    size_t i = 0;\n#if PACKED\n    for (; n-i >= 4; i += 4) {\n        v128_t x = wasm_v128_load(p+i);\n        unsigned sm = (unsigned)wasm_i32x4_bitmask(\n            wasm_i32x4_ge(x,wasm_i32x4_splat(s)));\n        unsigned um = (unsigned)wasm_i32x4_bitmask(\n            wasm_u32x4_ge(x,wasm_u32x4_splat(u)));\n        m.signed_bits |= sm << i;\n        m.unsigned_bits |= um << i;\n        ++m.packed;\n    }\n#endif\n    for (; i < n; ++i) {\n        if (p[i] >= s) m.signed_bits |= 1u << i;\n        if ((uint32_t)p[i] >= u) m.unsigned_bits |= 1u << i;\n    }\n    return m;\n}\n\nint main(void) {\n    const int32_t values[] = {INT32_MIN,-1,0,INT32_MAX,-2,1,-3,7,-1};\n    const int32_t signed_limit = -1;\n    const uint32_t unsigned_limit = UINT32_C(2147483648);\n    size_t batches = 0;\n    for (size_t n = 0; n <= sizeof values/sizeof values[0]; ++n) {\n        int32_t *p = n ? malloc(n*sizeof *p) : NULL;\n        if (n && !p) return 1;\n        for (size_t i = 0; i < n; ++i) p[i] = values[i];\n        const struct masks m = compare(p,n,signed_limit,unsigned_limit);\n        unsigned a = 0, b = 0;\n        /* Independent scalar oracle, not a second call to compare(). */\n        for (size_t i = 0; i < n; ++i) {\n            if (values[i] >= signed_limit) a |= 1u << i;\n            if ((uint32_t)values[i] >= unsigned_limit) b |= 1u << i;\n        }\n        free(p);\n        if (m.signed_bits != a || m.unsigned_bits != b ||\n            m.packed != (PACKED ? n/4 : 0)) return 1;\n        printf(\"n=%zu signed=0x%03x unsigned=0x%03x\\n\",n,m.signed_bits,m.unsigned_bits);\n        batches += m.packed;\n    }\n#ifdef REPORT_PATH\n    printf(\"SIMD128 compiled=%d vector batches=%zu\\n\",PACKED,batches);\n#else\n    (void)batches;\n#endif\n    return 0;\n}\n",
++        "input": "",
++        "orientation": "Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.",
++        "artifact": {
++          "href": "compiler/simd/QUALIFIED-INSTRUCTIONS.md",
++          "label": "Recorded compiler instruction evidence"
++        }
++      },
++      "8": {
++        "intro": "Filter a copied score column using SIMD masks, keep the original row identity and sum selected values without 32-bit overflow.",
++        "explanation": "Continue from <a href=\"#/chapter/simd-dispatch/7\">signed comparison masks</a>, <a href=\"#/chapter/simd-selection/2\">stable IDs and reduction</a> and <a href=\"#/chapter/simd-reductions/1\">wider accumulators</a>. The example represents a bounded copied column, not a second database implementation. The <a href=\"#/chapter/richer-queries\">Advanced TinyDB query chapter</a> subsequently builds on the learner-owned column snapshot. For a four-element group, the comparison mask selects scores; walking the bits in ascending order appends the original positions. A bitwise AND keeps passing score bits and turns rejected lanes into zero. Before summing, sign-extend four 32-bit lanes into two pairs of signed 64-bit lanes, then add the pairs and extract the two partial sums. Here at most nine signed 32-bit scores are included, so every intermediate and total fits int64_t. A 32-bit lane sum could wrap and silently corrupt the result. The tail checks remaining elements one by one.",
++        "walkthrough": "The first four scores are INT32_MAX, -1, INT32_MIN and 0. At limit −1 positions 0, 1 and 3 pass, but position 2 does not. Their sum is 2147483646. The next group adds the second maximum score, 5 and −1, so the n=8 sum is beyond INT32_MAX. The ID array is not ordered by value; output order follows original row position. The scalar reference independently enumerates the selected positions and total and checks exact count, order, and sum before display. The dynamic allocation has only n scores and n output positions. The zero case allocates nothing.",
++        "pitfall": "A partial group must not trigger a full load. A 32-bit integer accumulator is insufficient for the bounded fixture, and an arbitrary large column would need an explicitly checked wider bound or overflow policy. This is target-specific predicate-and-reduction practice, not evidence that a database query has already been vectorized. Only the actual guarded Wasm branch executes those instructions.",
++        "prediction": "Predict n=4 IDs and sum. What happens to the total at n=5 when the second INT32_MAX is included?",
++        "question": "Why widen each selected score before rather than after adding lanes?",
++        "choices": [
++          "To preserve the correct sum before a narrow sum can wrap",
++          "To increase the number of 32-bit positions to eight",
++          "To sort the IDs"
++        ],
++        "answer": 0,
++        "why": "Widening after a narrow overflow loses information; the widened partial sums and bounded final sum are representable.",
++        "tryit": "Change limit from -1 to 0. Predict n=9: ids 30 20 40 70 90, count 5, sum 4294967300. Run, then add #define REPORT_PATH 1 to see the path count (8 on a supported target, 0 on portable). Add #define FORCE_PORTABLE 1 and verify the same IDs, count and sum. A changed result or nonzero forced-path count is a failed check.",
++        "extension": "Transfer into the same learner-owned TinyDB column snapshot using the Advanced TinyDB query chapter after its prerequisites. Keep row positions, count and checked aggregate as part of the contract. Do not replace the existing learner project with this bounded fixture. Compare a deliberately empty selection (limit INT32_MAX and all scores below it) and an all-selected case; check position order independently.",
++        "expected": "n=0 ids: count=0 sum=0\nn=1 ids: 30 count=1 sum=2147483647\nn=2 ids: 30 10 count=2 sum=2147483646\nn=3 ids: 30 10 count=2 sum=2147483646\nn=4 ids: 30 10 20 count=3 sum=2147483646\nn=5 ids: 30 10 20 40 count=4 sum=4294967293\nn=6 ids: 30 10 20 40 count=4 sum=4294967293\nn=7 ids: 30 10 20 40 70 count=5 sum=4294967298\nn=8 ids: 30 10 20 40 70 80 count=6 sum=4294967297\nn=9 ids: 30 10 20 40 70 80 90 count=7 sum=4294967298",
++        "profile": "wasm-simd128",
++        "code": "#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\n\n#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)\n#include <wasm_simd128.h>\n#define PACKED 1\n#else\n#define PACKED 0\n#endif\n\nstruct selection { size_t count, packed; int64_t sum; };\n\n/* At most nine input rows; a signed 64-bit sum cannot overflow. */\nstatic struct selection select_rows(const int32_t *scores, size_t n,\n                                    int32_t limit, size_t *positions) {\n    struct selection r = {0,0,0};\n    size_t i = 0;\n#if PACKED\n    for (; n-i >= 4; i += 4) {\n        v128_t x = wasm_v128_load(scores+i);\n        v128_t selected = wasm_i32x4_ge(x,wasm_i32x4_splat(limit));\n        unsigned bits = (unsigned)wasm_i32x4_bitmask(selected);\n        for (size_t k = 0; k < 4; ++k)\n            if (bits & (1u<<k)) positions[r.count++] = i+k;\n\n        /* Clear rejected lanes, sign-extend before adding. */\n        v128_t kept = wasm_v128_and(x,selected);\n        v128_t lo = wasm_i64x2_extend_low_i32x4(kept);\n        v128_t hi = wasm_i64x2_extend_high_i32x4(kept);\n        v128_t sums = wasm_i64x2_add(lo,hi);\n        r.sum += wasm_i64x2_extract_lane(sums,0)\n               + wasm_i64x2_extract_lane(sums,1);\n        ++r.packed;\n    }\n#endif\n    for (; i < n; ++i) {\n        if (scores[i] >= limit) {\n            positions[r.count++] = i;\n            r.sum += scores[i];\n        }\n    }\n    return r;\n}\n\nint main(void) {\n    const int32_t scores[] = {INT32_MAX,-1,INT32_MIN,0,INT32_MAX,-2,5,-1,1};\n    const int ids[] = {30,10,50,20,40,60,70,80,90};\n    const int32_t limit = -1;\n    size_t batches = 0;\n    for (size_t n = 0; n <= sizeof scores/sizeof scores[0]; ++n) {\n        int32_t *column = n ? malloc(n*sizeof *column) : NULL;\n        size_t *pos = n ? malloc(n*sizeof *pos) : NULL;\n        if (n && (!column || !pos)) { free(column); free(pos); return 1; }\n        for (size_t i = 0; i < n; ++i) column[i] = scores[i];\n        const struct selection r = select_rows(column,n,limit,pos);\n        /* Independent scalar reference checks count, original identity/order and sum. */\n        size_t count = 0;\n        int64_t sum = 0;\n        int ok = r.count <= n && r.packed == (PACKED ? n/4 : 0);\n        for (size_t i = 0; i < n; ++i) {\n            if (scores[i] >= limit) {\n                if (count >= r.count || pos[count] != i) ok = 0;\n                ++count;\n                sum += scores[i];\n            }\n        }\n        if (count != r.count || sum != r.sum) ok = 0;\n        if (ok) {\n            printf(\"n=%zu ids:\",n);\n            for (size_t j = 0; j < r.count; ++j) printf(\" %d\",ids[pos[j]]);\n            printf(\" count=%zu sum=%\" PRId64 \"\\n\",r.count,r.sum);\n        }\n        free(column); free(pos);\n        if (!ok) return 1;\n        batches += r.packed;\n    }\n#ifdef REPORT_PATH\n    printf(\"SIMD128 compiled=%d vector batches=%zu\\n\",PACKED,batches);\n#else\n    (void)batches;\n#endif\n    return 0;\n}\n",
++        "input": "",
++        "orientation": "Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.",
++        "artifact": {
++          "href": "compiler/simd/QUALIFIED-INSTRUCTIONS.md",
++          "label": "Recorded compiler instruction evidence"
+         }
+       }
+     }
+diff --git a/dist/readings.js b/dist/readings.js
+--- a/dist/readings.js
++++ b/dist/readings.js
+@@ -10,7 +10,7 @@
+         title:topic.title,time:'Worked example',tag:`Part ${chapter.part+1}`,concept:'Read, run, and change a complete program.',body:t.intro,
+         detail:`This is an ungraded worked example. <a href="#/chapter/${chapter.id}/${topic.id}">Return to its explanation and question</a>.`,
+         task:t.tryit,hint:'Run the unchanged example first. Change one thing at a time, predict the result, then run again.',
+-        code:t.code,files:t.files,legacySingleFile:t.legacySingleFile,solution:t.code,input:t.input,tests:[{name:'Original example output',input:t.input,expected:t.expected}],
++        code:t.code,files:t.files,profile:t.profile,legacySingleFile:t.legacySingleFile,solution:t.code,input:t.input,tests:[{name:'Original example output',input:t.input,expected:t.expected}],
+         assessment:'Checking an example compares it with the original output; it does not add to practice progress.',
+         example:{code:t.code,html:'<pre>'+escape(t.expected)+'</pre>',question:t.question,choices:t.choices,answer:t.answer,why:t.why}});
+     }
+diff --git a/docs/compiler-simd-depth.md b/docs/compiler-simd-depth.md
+--- a/docs/compiler-simd-depth.md
++++ b/docs/compiler-simd-depth.md
+@@ -35,3 +35,7 @@
+ The cross tool probes each target/feature separately before the actual source. Unsupported probes skip; actual source compile failure after a successful capability probe fails the checker. `--record PATH` requires every expected target listing and refuses a partial record; update the browser mirror from that exact file. Default native check independently verifies all recorded source hashes and available browser mirror parity. Negative controls use only defined C behavior: omitted live-bit check, wrong source lane, wrong scatter order, accepted duplicate with initialized private slots, omitted masked comparison and disabled packed route (the last two only if supported). The browser test checks literal originals and edits, keyboard/touch model steps, both themes at 320/390/820/1440 widths, prediction and independent transfer vs completion, cross-tab wrong-answer retention, file exports, and current-version offline draft recovery. Actual hosted CI, full guest course walkthrough, independent final review, and predecessor acceptance/re-anchor remain required.
+ 
+ [Exact provisional curriculum delta](course-audit/curriculum-compiler-simd-depth-delta.json) · [Architecture cross-link delta](course-audit/architecture-compiler-depth-delta.json) · [Existing foundation/applications evidence](simd-applications-coverage.md).
++
++## Prepared later #151 profile (separate evidence)
++
++The foregoing listings and inline scalar observations record P2A's actual experiments, not the later #151 execution profile. Lesson 54.5 remains an ordinary portable inline example with compiler-only cross listings. [Lesson 54.6](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6), [54.7](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/7) and [54.8](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/8) instead select the separate local Clang/LLD 22.1.8 profile, with actual edited C compilation, linking, Wasm SIMD128 execution and independently inspected module instructions. See [#151 qualification and provenance](wasm-simd128-profile.md). Neither experiment implies physical SIMD performance or cross-listing execution. Integration is prepared, not accepted.
+diff --git a/docs/concept-diagram-review.md b/docs/concept-diagram-review.md
+--- a/docs/concept-diagram-review.md
++++ b/docs/concept-diagram-review.md
+@@ -772,3 +772,11 @@
+ - [local-db-service/2](https://snowch.github.io/c-foundry/#/chapter/local-db-service/2): exact local byte response and split counts; avoid implying packet boundaries.
+ - [local-db-service/3](https://snowch.github.io/c-foundry/#/chapter/local-db-service/3): actual two connected local clients and same copied row; no remote topology.
+ - [local-db-service/4](https://snowch.github.io/c-foundry/#/chapter/local-db-service/4): show actual generation versus zero complete replies; no rollback or exactly-once claim.
++
++## Genuine Wasm SIMD128 execution follow-up (#151)
++
++| Lesson | Visual decision |
++| --- | --- |
++| [54.6 Wasm SIMD128: vector addition and safe tails](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6) | Reuse the prior four-lane and tail concept model; the complete exact-sized editable array example, offset-load/store test, actual emitted module and path-count evidence teach the new mechanism. Do not present a diagram as an actual execution trace. |
++| [54.7 Wasm SIMD128: signed and unsigned comparison masks](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/7) | Reuse the existing mask-to-position model; the exact signed and unsigned hexadecimal outputs and actual instruction evidence distinguish the interpretation of the same bits. No duplicate animation or fixed physical ISA claim. |
++| [54.8 Wasm SIMD128: stable selection and widened reduction](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/8) | Use the explicit actual selected IDs, independent prefix oracle, widened sum and compiler evidence; the prior selection/gather and reduction models remain prerequisites. Do not imply a physical SIMD throughput measurement or a second database implementation. |
+diff --git a/docs/simd-applications-coverage.md b/docs/simd-applications-coverage.md
+--- a/docs/simd-applications-coverage.md
++++ b/docs/simd-applications-coverage.md
+@@ -36,3 +36,7 @@
+ ## Provisional residual depth (P2A)
+ 
+ The adjacent actual compiler/ISA, live mask, staged shuffle/scatter, AVX512F and scalable SVE/Wasm lessons are documented separately in [compiler and SIMD evidence depth](compiler-simd-depth.md). Earlier validated foundations remain unchanged; no independent final acceptance, guest result or physical performance is implied.
++
++## #151 editable Wasm SIMD128 follow-up (prepared, not accepted)
++
++The inline `simd-dispatch/2` route and new topics `/6`, `/7`, `/8` deliberately select a pinned modern SIMD128 compiler profile. The older portable compiler remains the default for other inline examples and the command workspace. The actual C now compiles to, links and executes standard Wasm SIMD instructions on the tested browser. The separate engine probe is not the evidence: `tests/simd-wasm-browser.cjs` checks WABT disassembly of exact emitted module bytes plus independently specified current-source results, vector entries, forced scalar and negative controls, including exact-sized arrays and widened stable filtered reduction. See [compiler profile provenance, actual evidence and publication limits](wasm-simd128-profile.md). The original native/guest path checks above remain required.
+diff --git a/docs/wasm-simd128-profile.md b/docs/wasm-simd128-profile.md
+new file mode 100644
+--- /dev/null
++++ b/docs/wasm-simd128-profile.md
+@@ -0,0 +1,67 @@
++# Editable C → Wasm SIMD128 (issue #151): compiler profile evidence
++
++**Current prepared profile:** uses unchanged already-accepted binji Apache-2.0 memfs bytes with a deterministic C-only subset archive. Earlier tests of the upstream package’s rebuilt memfs remain below as historical investigation; that rebuilt memfs is **not** in the current prepared tree. See the final qualification at the end and [actual-component provenance](../dist/compiler/simd/C-FOUNDRY-PROVENANCE.md).
++
++The existing Clang 8.0.1 inline toolchain is retained for ordinary lessons and the command workspace. An actual test passing `-target-feature +simd128` to its `clang -cc1` can compile and link a C vector-add function, but the resulting module is not valid standard SIMD128 in the current Wasm engine (`invalid alignment; expected maximum alignment is 3, actual alignment is 4` in the function `add`). This is not a qualified compiler profile. The old sysroot is also missing `wasm_simd128.h`.
++
++The new profile is selected explicitly by authored runnable lessons (`profile: "wasm-simd128"`), not by sniffing source text. A standard minimal Wasm SIMD module validates in the engine before the profile loads. If validation fails, the very same current edited C is compiled with the original portable compiler; it must guard optional intrinsics by `__wasm_simd128__`. A real compile/link/program failure on a supporting engine is **not** silently retried as portable. The compiler loads lazily in the existing local worker, so ordinary inline lessons and the command workspace do not fetch the new compiler. Both profiles are covered by the release's normal verified offline manifest. All current C bytes pass through the modern compiler frontend, object generation, linker and browser Wasm engine. No reference program is substituted.
++
++## Identity and provenance
++
++- Compiler and linker: LLVM/Clang/LLD 22.1.8, `ca7933e47d3a3451d81e72ac174dcb5aa28b59d1`, WASI preview 1 `wasm32-wasi`; pinned artifact package `@live-codes/clang-wasm@0.3.0` ([registry tarball](https://registry.npmjs.org/@live-codes/clang-wasm/-/clang-wasm-0.3.0.tgz)); npm SHA-512 and per-file length/SHA-256 in `dist/compiler/simd/asset-lock.json`. The package ships upstream LLVM binaries and an adapted memfs; its original `THIRD-PARTY-NOTICES.md`, package MIT license, LLVM and wasi-libc licensing documents are included. The original package includes Objective-C assets, which the course does not import or redistribute. The low-level IIFE was kept byte-for-byte as packaged. The upstream package identifies its JavaScript dependencies and their licensing; any additional attribution/source-availability question must be resolved before publication, not silently inferred.
++- The upstream package's pruned sysroot also lacks `wasm_simd128.h`. The course mounts the **unmodified** [LLVM header from the exact compiler revision](https://github.com/llvm/llvm-project/blob/ca7933e47d3a3451d81e72ac174dcb5aa28b59d1/clang/lib/Headers/wasm_simd128.h) in the compiler resource path; SHA-256 `93a4905ac462809f5a5d970286e0ef7cca11b27726c2e8461304e7bc701f9db7`. No simulated intrinsic implementation.
++- Driver-equivalent flags are C17, `-msimd128 -O0 -Wall -Wextra -fno-common`; actual cc1 spelling is `-target-feature +simd128` with `-std=c17`. The low optimization level keeps the explicit intrinsic experiment inspectable; this is **not** benchmarking. The specialized artifact is compiled anew even when the source is unchanged. The normal runner's existing five-second execution and two-minute preparation limits apply.
++- `node tools/check_simd_assets.cjs` verifies each pinned local asset before publication. The normal offline build fingerprints every file, then the service worker verifies downloaded bytes against the release manifest. No new build-time or runtime CDN fetch is required. Summed vendored files (excluding the small lock document itself) in the initial profile: **29,441,555 bytes**; this includes license documents and IIFE. The ordinary compiler is not replaced. Actual timings include HTTP transfer, decompression, compiler/linker module compilation, C compilation, linking and execution; they are not physical SIMD speedups.
++
++## Verified first slice
++
++Actual Chromium 156.0.8078.79 browser executable (`/usr/bin/chromium`, see focused test command) ran `simd-dispatch/2`, including the original current C with `REPORT_PATH` enabled, and the edited threshold 81, in a worker. WABT 1.0.39 (independent dev-only disassembler, package-lock pinned Apache-2.0) decoded the resulting module bytes, finding actual `v128.load`, `i32x4.ge_s`, `i32x4.bitmask`. For lengths 0..9 the program reports 8 packed-kernel entries in the automatic path and 0 for the forced scalar path. Forced `FORCE_PORTABLE` source produced the same independently specified changed prefix positions and zero vector entries, with those intended instructions absent. Changing `ge` to `gt` fails the independent scalar check; disabling the vector branch preserves values but fails the required specialized-path/instruction oracle. Compiler error is local and subsequent valid edit runs. The edited module digest differs from the original.
++
++- Original reported module: 108,225 bytes, SHA-256 `c4e43fe923ced2a7fd4a325ed267a77df6782e3a3291d6d956d37a34a46c13fe`; observed cold elapsed 2744.6ms.
++- Edited threshold module: SHA-256 `2b0b437c13c54606029016fe139eaa8b3054844e76cec8314544e4c2cb0dd62b`; observed warm elapsed 300.5ms.
++- Normal learner UI also ran current edited C, displayed compiler/profile/digest separately from the C's own path count, retained the current draft/prediction, exported the edited C, fit 320/390/820/1440 widths in both themes, accepted the existing lesson's transfer check separately from completing the lesson, saved an offline copy, reloaded offline into a **fresh worker** and compiled/ran the same edit with the same module digest. This focused run used the exact `dist` site copied into a fixture processed by `tools/offline.mjs` (release `8b1db75bbcc15a30cd40a10c415063e6d9347fb32dd1e57a4893530b45ce1e8f`, 56,542,355 bytes, 242 files), without rebuilding the full guest runtime. It is not comprehensive exact-head CI/deployment evidence. Re-run with `npm run build && node tests/simd-wasm-browser.cjs` against the actual complete site.
++- Hardware and ISA distinction: Wasm SIMD128 is a fixed 128-bit virtual instruction set, not evidence of physical SSE/AVX or NEON instructions. It is separate from scalable SVE and RISC-V RVV. Browser Linux's emulated i586 target has no packed path in this course; do not use its timing as evidence of physical SIMD throughput or cache behavior. Native architecture paths remain under their original guards.
++
++The first capability slice establishes actual modern browser execution of the existing edited signed comparison/selection example. Expanding the dedicated sequence to arithmetic, exact-size safety, stable ID/aggregation, unsupported-profile controls and full independent acceptance remains follow-up until those focused gates run.
++
++## Dedicated sequence and hardened runtime (second slice)
++
++**Route integration note (prepared):** P2A retains 54.4 (AVX512F) and 54.5 (scalable SVE/Wasm compiler-only evidence). The three #151 sources previously labeled 54.4, 54.5 and 54.6 now occupy 54.6, 54.7 and 54.8 respectively, with identical C bytes. Historical experiment tables and the pinned QUALIFIED-INSTRUCTIONS.md retain the original labels; compare by named source/experiment, not old route number. Earlier signed selection remains 54.2. This relocation does not re-qualify a new integrated release.
++
++Chapter 54 retains all accepted routes and adds three discoverable topics: [Wasm SIMD128 vector addition and safe tails](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6), [signed and unsigned comparison masks](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/7), and [stable selection and widened reduction](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/8). The last uses the existing column/selection teaching contract as a bounded exercise before the learner-owned Advanced TinyDB copied-column checkpoint, not a second database. The external RISC-V Assembly Lab link should be reconciled with #152's actual published route; no dead link is introduced on this base. The exact authored text delta is `docs/course-audit/curriculum-wasm-simd-delta.json`; independent review remains separate.
++
++Every modern lesson accepts exactly one current `main.c`; extra source/header files are explicitly rejected before compiler initialization or mounting. This is a bounded profile, not a replacement for the multi-file scalar workspace. A warm/fresh negative test confirms a previous rejected header does not leak into a later build. `clang -cc1` compiles each request anew; direct LLD links with `--max-memory=134217728 -z stack-size=1048576`. WABT checked the actual module declares maximum 2048 Wasm pages (128 MiB). This caps the linked learner module's linear memory, not the separate compiler, browser or total device memory. Flushed output before a program trap is kept in error diagnostics. Compiler and execution failures are local and recovery recompiles the current contents.
++
++The pinned online runtime now checks **length and SHA-256** for the IIFE, runtime manifest, header, and all four binary assets before use, even before the release service worker controls the page. The IIFE imports its verified bytes from a local blob URL. The wrapper scopes the fetch interception to the SIMD compiler's own release directory and does not rewrite ordinary scalar/workspace requests. The seven runtime receipts match the full vendored file lock; `node tools/check_simd_assets.cjs` enforces that parity. The online corruption test modifies a header response before SW control: a digest mismatch gives a runtime-load error, the same worker recovers on retry with actual pinned bytes, and the scalar path makes no modern asset fetch. The offline manifest still covers the whole release. Unsupported engine decisions use the original compiler and current C; a controlled simulated unsupported decision verified that behavior. This is not an actual old-engine/device test.
++
++The final bounded-profile test inspected the exact emitted bytes for these operations (actual compiler lowering, not an invented listing):
++
++| Original evidence topic / edit | WABT evidence | Original / edited module SHA-256 (REPORT_PATH build) |
++|---|---|---|
++| 2 / threshold 81 | `v128.load`, `i32x4.ge_s`, `i32x4.bitmask` | `4710f57ee54283bac655f3b63738bf854dd0c5dc9f8c87fb323e27826734e3ff` / `ef0b6b1b2ad577bb61b0626675c5e920d1685976c305e67e3a0b00e8a135985f` |
++| 4 / first addend 1 | `v128.load`, `v128.store`, `i32x4.add` | `602c0e6d2f8bdd1d4ea23c1fae1d937a70643f34cfc57dadeb64f57673395b66` / `42a13080e3f455682ef0e6e16544973bb7870c92ceae26ae8606d9d702045d65` |
++| 5 / signed limit 0 | `v128.load`, `i32x4.ge_s`, `i32x4.ge_u`, `i32x4.bitmask` | `acd5e841b6dd3d1fd3033bd33ccf26356f63b6211e61b1876f75304eca8fd7e5` / `e6c05209d1e586ba1122ca43317b5a0db69da04d2aff0074d4108760095f8b29` |
++| 6 / limit 0 | `v128.load`, `i32x4.ge_s`, `i32x4.bitmask`, `v128.and`, `v128.load32x2_s`, `i64x2.add` | `c6b7d7bc2c7f64dec4887a5e91791fc62236f7b60e33d1e3213b3c9700a8aee3` / `66c1691bf9c6efda9b54020292f8db3c38d8cfb93573d4f69020ddb172224ada` |
++
++LLVM emitted signed widening loads (`v128.load32x2_s`) and memory-based extraction for the explicit lane-extension/extract intrinsics at this optimization level; the actual listing is reported rather than asserting a particular source intrinsic spelling appears as its namesake instruction. Each topic independently checked every prefix length from 0 to 9 with exact-size allocated input/output, defined modulo arithmetic or comparison interpretation, offset non-16-byte alignment on the addition exercise, exact stable row identity/order and widened sum on the reduction exercise, plus correct changed-input results and forced scalar output. Original and edited reports show 9 actual vector batches for topic 4 (including offset group), 8 for topics 5–6, zero in forced portable source. Wrong-result and disabled-vector negative controls fail the appropriate independent checks. Native GCC 14.2.0 strict Part 9 baseline (18 examples), the existing guarded native SIMD application oracle and GCC ASan/UBSan on new portable exact-size sources passed locally. The browser test does not imply a native sanitizer verified the Wasm vector branch.
++
++Observed Chromium 156.0.8078.79 cold elapsed 2959.6ms, warm changed threshold 275.4ms (108,227-byte original linked module). Verified through the actual learner UI and fresh offline worker on a **focused dist-only release** `ca9942c69cf579f805cc15542604f342e302d85c958550b5f2ba313a1750443c` (56,584,719 bytes, 242 files) using the normal service-worker/offline manifest generator; full Linux runtime reconstruction was not included. The final required CI browser test must run against a complete `npm run build` site. Current worktree lacks a local native Clang executable; full cross-platform native/guest and exact-head CI/deployment are outstanding. Physical-device throughput/cache/ISA instruction mapping remains unverified.
++
++**Historical publication blocker with the upstream rebuilt binary:** exact npm tarball/LLVM bytes, artifact receipts and upstream licensing documents are pinned, including the producer's prominent modified-memfs notice, but that notice explicitly asks downstream redistributors to confirm the memfs terms with the author. The original package does not provide the full modified source and exact patch/build revision in the distributed tarball; confirm provenance, source/notice obligations and license completeness with upstream before publishing, or replace with an independently licensed and reproducibly sourced toolchain. Do not infer legal clearance from registry availability. The prepared implementation/tests are valid execution evidence, not a publication approval.
++
++Final focused rerun after explicit engine/target label and additional all-lane/all-selected/no-selected edits succeeded on dist-only release `1a2b6b541b68a0f8ea2f9c8be4a8e638e93191f2fcea1eee997107ca6fae6edc` (56,587,571 bytes, 242 files); cold 3596.7ms, warm 519.8ms, same module digests in the table. The warm/fresh omitted-header, partial-output trap and pre-service-worker online receipt recovery controls passed in this run. The chapter audit (66 chapters; 279 readings; 421 chapter routes; 26,682 current items), shared hub and navigation inventories, count/reading/reference/completion/draft checks and source-only browser Linux archive are reconciled for this prepared branch. Shared files must be regenerated against the actual integration head after other issue packages land.
++
++Alternative investigation: replacing the rebuilt memfs binary with the unchanged already-accepted binji `memfs.gz` (compressed SHA-256 `229ed79352e3261731d2a588cb88c678b2ff8cc7c9cb5fd9126123b3e410658f`, raw SHA-256 `2c72ee42bd9430029dda8c6bafc9f37143f6fe88d5f1ea950a70259ab748bcfe`, upstream `648c4a89997a351eef75cdaec3ef5b89d4937dec`, original Apache-2.0 source) was tested with a deterministically pruned C-only sysroot in an isolated scratch probe. Original archive contains 1418 entries; removing only `include/c++/` descendants leaves 248 entries and a 4,232,966-byte gzip archive. Despite fitting the old 1024-node table, the current upstream host's initialization trapped in `AddDirectoryNode` during compatibility-header installation. This alternate configuration did **not** compile C and is not selected or represented as qualified. An independently qualified replacement would need to handle modern WASI preview1 ABI and initialization semantics, not just node count.
++
++
++## Final qualification using unchanged accepted memfs (third slice)
++
++The initialization trap described immediately above was caused by pruning directory parents required by the unmodified host's compatibility-header setup, not by incompatibility of the old accepted binary with the bounded C programs. Keeping `include/c++/v1` and `include/c++/v1/ext` (directories only) while pruning other C++ headers qualified the exact original binji memfs with the current Clang/LLD 22.1.8 program. The producer-hosted modern memfs also passed an isolated Node probe with those parents, but its license was not independently established; it is **not** selected. The current prepared tree uses no modified or uncertain memfs asset. `tools/clip_wasm_simd_sysroot.py` independently reproduced the current 251-entry archive byte-for-byte from the pinned package's 5,401,380-byte source gzip, with SHA `8571eebea9f32ca78e50bd397711fb844587096155a9537e07b4dbd1bd9f163e` and 4,233,032 bytes. The unchanged original memfs gzip is byte-identical to the existing `dist/compiler/memfs.gz` and decompresses to the exact upstream published binary. The distribution includes the actual-component provenance notice, original package notices and original binji and stb_sprintf license texts. The C-only profile does not provide full C++ headers or promise general system API compatibility. This removes the specific modified-memfs redistribution concern in the current tree; independent final provenance/review and exact-head hosted CI/deployment remain required. Integration should use the final tree/diff, not publish the earlier temporary rebuilt-memfs milestone history.
++
++**Actual qualification:** full focused Chromium test passed with unchanged accepted memfs, all original and edited module SHA-256 digests exactly identical to the table above; cold 3531.9ms, warm 243.2ms. Release `bf689f0deb9a36e7b916bafffcadbad1b447b5628ad79d90bd22be0d5bd8199b`, 55,400,168 bytes / 242 files (dist-only fixture before the additional licence/provenance document files). It passed all original/edited/forced/malformed/disabled/all-none controls, actual WABT memory maximum, warm/fresh header isolation, flushed trap output, normal editor, responsive, saved offline fresh execution, simulated unsupported-engine fallback and pre-service-worker asset corruption/recovery. No full guest build or publication claimed.
++
++## Learner evidence and profile-transfer correction
++
++Independent learner review reproduced a genuine boundary: copying a SIMD lesson's unchanged report-enabled C into the existing command workspace then compiling/running it gives zero SIMD batches, because the workspace retains Clang 8.0.1. The lesson now names the action **Copy to portable command workspace**, explicitly explains the target change in all four SIMD-profile topics and practice, and the command workspace states its actual portable target. No rewrite or hidden toolchain switch occurs. The current successful SIMD compile exposes **Download compiled Wasm** for the exact linked bytes; the button clears on edit, rerun, route change or reload. The source download remains unchanged. The pinned local `compiler/simd/QUALIFIED-INSTRUCTIONS.md` download records the actual independently disassembled instructions, inputs/edits, module digests and limits, and explains how to inspect a current exported module with an optional native WABT tool. It is not a substitute for a learner's current module.
++
++Focused Chromium rerun (dist-only release `0c87a87d7685ed06e7f499cdceb830d2c870ac9b6aa934f4ff9da18b55af4fbb`, 55,432,361 bytes, 247 files) passed the exact linked-module download SHA check, recorded instruction evidence download, stale edit/reload invalidation, source export, real offline transfer to the explicitly labelled command workspace and actual zero-batch portable recompilation/run. All previous required SIMD original/edited/forced and negative controls still passed (same module digests, cold 2389.3ms, warm 201.0ms). The specific original/edited outputs and independent evidence remain unchanged. The final asset lock includes the upstream fflate 0.8.3 MIT text in addition to the preserved 0.8.2 text; 24 locked files total, 28,275,628 bytes. Additional static provenance/evidence files are part of the offline release. Independent exact final review and comprehensive CI remain separate.
+diff --git a/native/chapters/simd-dispatch/README.md b/native/chapters/simd-dispatch/README.md
+--- a/native/chapters/simd-dispatch/README.md
++++ b/native/chapters/simd-dispatch/README.md
+@@ -2,7 +2,7 @@
+ 
+ Part 9: SIMD programming in C. Teaching baseline: C17.
+ 
+-Choose supported instructions without changing the selection contract.
++Choose supported instructions without changing the selection contract. Then compile and execute the actual editable C arithmetic, comparisons and filtered reduction with Wasm SIMD128.
+ 
+ ## Outcomes
+ 
+@@ -11,6 +11,7 @@
+ - Explain fixed versus scalable vector widths.
+ - Distinguish AVX512F masks and separate AVX-512 subsets.
+ - Compare actual SVE and Wasm compilation with native capability and the scalar result.
++- Run and inspect genuine Wasm SIMD128 arithmetic, signed/unsigned masks, safe tails and widened filtered reduction, with a separate scalar reference.
+ 
+ ## 54.1 A guarded x86-64 SSE2 predicate
+ 
+@@ -186,7 +187,9 @@
+ 
+ The same predicate can use different instruction families, but only when the compilation and execution environment support them.
+ 
+-The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.
++Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.
++
++The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. This lesson selects the local Clang/LLD 22.1.8 WebAssembly compiler profile (wasm32-wasi, -msimd128, -O0; about 28 MB additional download on first use unless saved offline). The other inline lessons and the command workspace retain their original portable compiler. A browser engine must support the module feature before instantiation; the runner checks that separately and compiles your current C with the original portable profile if the engine lacks SIMD128. The target label and module SHA-256 in Console identify the new compilation, not the branch actually entered. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.
+ 
+ ### Observe the compiled target and portable path
+ 
+@@ -324,7 +327,7 @@
+ n=9: 0 2 4 5 7 8
+ ```
+ 
+-NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.
++NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. For the inline experiment, insert `#define REPORT_PATH 1` on the first line and run. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Add `#define FORCE_PORTABLE 1` above the first line to force the scalar source branch; the positions must remain identical and both entry counts must become zero. Entry counts describe calls in this program, not measured instruction throughput.
+ 
+ **Watch for:** A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe. Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator.
+ 
+@@ -746,7 +749,7 @@
+ 
+ ### Read compiled target instructions, not just feature names
+ 
+-The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask. These are extracts from the actual complete listings. The Wasm compiler implements signed >= 0 as signed > -1. Neither listing was linked or executed for this record. The actual browser inline compiler may still produce a scalar module even if the engine supports SIMD.
++The Clang 19.1.7 cross invocation for AArch64 produces cntw, whilelo, ld1w, cmpge and cntp; the separate wasm32 invocation produces v128.load, i32x4.gt_s and i32x4.bitmask. These are extracts from the actual complete listings. The Wasm compiler implements signed >= 0 as signed > -1. Neither listing was linked or executed for this record. This lesson uses the ordinary portable inline compiler, which produces a scalar module even if the engine supports SIMD. The separate Wasm SIMD128 profile in lesson 54.6 actually compiles, links and executes edited arithmetic; that does not turn these recorded cross listings into execution evidence.
+ 
+ ```text
+ SVE (AArch64)
+@@ -931,26 +934,473 @@
+ 
+ Remove RUN_ONLY=1 to compare the starter with its original output.
+ 
++## 54.6 Wasm SIMD128: vector addition and safe tails
++
++Run genuine fixed-width Wasm SIMD: add four unsigned 32-bit values at a time, then finish any leftover elements.
++
++Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.
++
++Before this lesson, try [the portable batch and tail model](https://snowch.github.io/c-foundry/#/chapter/simd-lanes/2). Wasm SIMD128 has 128 bits per vector value: four 32-bit lanes, eight 16-bit lanes or sixteen 8-bit lanes, depending on the instruction. In C, the Clang header `wasm_simd128.h` provides intrinsics (functions mapped by the compiler to particular operations). The current edited code compiles locally to a Wasm module with `-msimd128 -O0`; the engine support check chooses the target, not the source result. Unlike native SSE2/AVX or AArch64 NEON, Wasm is a virtual instruction set. SVE and RISC-V RVV can use scalable vector lengths, so do not infer their lane count from this example. The ordinary C fallback remains runnable when SIMD128 is unavailable. The first run may fetch about 28 MB of additional compiler files; saving the offline course includes these files. No server compiles your C.
++
++### main.c
++
++```c
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++/* Unsigned sum modulo 2^32, with no signed overflow. */
++static uint32_t scalar_add(uint32_t a, uint32_t b) {
++    return (uint32_t)((uint64_t)a + b);
++}
++
++static size_t add(const uint32_t *a, const uint32_t *b,
++                  uint32_t *out, size_t n) {
++    size_t i = 0, packed = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(a+i);
++        v128_t y = wasm_v128_load(b+i);
++        wasm_v128_store(out+i, wasm_i32x4_add(x,y));
++        ++packed;
++    }
++#endif
++    for (; i < n; ++i) out[i] = scalar_add(a[i],b[i]);
++    return packed;
++}
++
++int main(void) {
++    const uint32_t a[] = {UINT32_MAX,0,7,9,1,8,UINT32_MAX,5,6};
++    const uint32_t b[] = {2,0,3,UINT32_MAX,5,8,1,0,3};
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof a/sizeof a[0]; ++n) {
++        /* Three exact-size allocations; zero length makes no accesses. */
++        uint32_t *x = n ? malloc(n*sizeof *x) : NULL;
++        uint32_t *y = n ? malloc(n*sizeof *y) : NULL;
++        uint32_t *out = n ? malloc(n*sizeof *out) : NULL;
++        if (n && (!x || !y || !out)) {
++            free(x); free(y); free(out); return 1;
++        }
++        for (size_t i = 0; i < n; ++i) { x[i]=a[i]; y[i]=b[i]; }
++        size_t packed = add(x,y,out,n);
++        int ok = packed == (PACKED ? n/4 : 0);
++        batches += packed;
++        printf("n=%zu:",n);
++        for (size_t i = 0; i < n; ++i) {
++            if (out[i] != scalar_add(a[i],b[i])) ok = 0;
++            printf(" %" PRIu32,out[i]);
++        }
++        puts("");
++        free(x); free(y); free(out);
++        if (!ok) return 1;
++    }
++    /* Four-byte-aligned data, deliberately not aligned to sixteen bytes. */
++    _Alignas(16) uint32_t x[5] = {99,1,2,3,4};
++    _Alignas(16) uint32_t y[5] = {99,5,6,7,8};
++    _Alignas(16) uint32_t z[5] = {99,0,0,0,0};
++    size_t packed = add(x+1,y+1,z+1,4);
++    if (packed != (PACKED ? 1u : 0u) || z[0] != 99) return 1;
++    for (size_t i = 1; i <= 4; ++i)
++        if (z[i] != scalar_add(x[i],y[i])) return 1;
++    printf("offset: %" PRIu32 " %" PRIu32 " %" PRIu32 " %" PRIu32 "\n",
++           z[1],z[2],z[3],z[4]);
++    batches += packed;
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
++```
++
++**Predict before running:** Predict the first, fourth and seventh results. How many full vector groups fit across all lengths zero to nine, plus the offset test?
++
++Output:
++
++```text
++n=0:
++n=1: 1
++n=2: 1 0
++n=3: 1 0 10
++n=4: 1 0 10 8
++n=5: 1 0 10 8 6
++n=6: 1 0 10 8 6 16
++n=7: 1 0 10 8 6 16 0
++n=8: 1 0 10 8 6 16 0 5
++n=9: 1 0 10 8 6 16 0 5 9
++offset: 6 8 10 12
++```
++
++The scalar helper computes an unsigned 32-bit sum using a wider unsigned intermediate. The vector kernel reads exactly four initialized elements from each input, adds corresponding lanes modulo 2^32, and stores all four results. Only enter the loop while n−i is at least four; the remaining elements use scalar addition. Each prefix has an exactly sized allocation including the zero case, which passes null pointers without dereferencing them. The aligned arrays at the end have a one-element offset to demonstrate that vector load/store does not require 16-byte alignment, only valid bytes. The original outputs include unsigned wrap at positions 0, 3 and 6.
++
++**Watch for:** A Wasm vector integer add wraps modulo the lane width. Ordinary C signed overflow remains undefined; do not replace the unsigned domain with signed arithmetic. Unaligned does not mean out-of-bounds. Do not use a 16-byte load for a three-element tail. Browser timings include compiler and engine startup and are not physical CPU throughput.
++
++**Check:** Why is there a separate scalar suffix after the full vector loop?
++
++1. Wasm can add only positive values
++2. A full vector load could read past a short input
++3. Every vector is necessarily 256 bits
++
++<details><summary>Answer</summary>
++
++A full vector load could read past a short input. Only the complete group has four valid elements; the scalar loop reads and writes the remaining elements individually.
++
++</details>
++
++**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6). Run the starter. Change the first 2 in b to 1 and predict the new n=9 line: 0 0 10 8 6 16 0 5 9. Add #define REPORT_PATH 1 on the first line; on the SIMD128 profile expect vector batches=9, on the portable profile 0. Add #define FORCE_PORTABLE 1 on a separate first line and verify the same edited values and zero vector batches. Restore the starter when finished.
++
++**Extend the example:** Try replacing the vector addition intrinsic with wasm_i32x4_sub. On a supporting engine the reference comparison fails; recover the add. Record the original module digest before editing, then compare with the digest for the changed C. Download either exact successful module if you want to inspect it later. A changed hash alone does not prove specialized instructions; the recorded WABT instruction evidence and the runtime path count are separate checks.
++
++### References and help
++
++Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
++
++- Course notes: preprocessing (included in the explanation above) — Find inclusion, conditional compilation, and macro replacement rules.
++- Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
++
++**Optional further reading (internet required):**
++
++- [C reference: preprocessing](https://en.cppreference.com/w/c/preprocessor.html)
++- [C reference: fixed-width integers](https://en.cppreference.com/w/c/types/integer.html)
++
++Native source: `native/examples/simd-dispatch-6.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
++
++```sh
++make example EXAMPLE=simd-dispatch-6 RUN_ONLY=1
++```
++
++Remove RUN_ONLY=1 to compare the starter with its original output.
++
++## 54.7 Wasm SIMD128: signed and unsigned comparison masks
++
++Interpret the same 32-bit patterns with signed and unsigned comparisons, and convert vector flags to an ordinary integer mask.
++
++Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.
++
++This builds on [the fixed four-lane Wasm arithmetic example](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/6) and [the mask model](https://snowch.github.io/c-foundry/#/chapter/simd-memory/2). SIMD integer lanes are bit patterns; the comparison instruction determines signed or unsigned interpretation. A signed comparison at threshold −1 accepts −1 and values above it. Converting a negative signed 32-bit value to uint32_t gives its modulo-2^32 value, so the same 32-bit patterns can compare above 2147483648 in the unsigned domain. The intrinsics `wasm_i32x4_ge` and `wasm_u32x4_ge` produce all-one or zero lanes, and `wasm_i32x4_bitmask` extracts one sign bit per lane. That mask has four bits. Bit 0 represents the first lane, bit 3 the fourth; shifting by i maps local lane bits to the original row positions.
++
++### main.c
++
++```c
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++struct masks { unsigned signed_bits, unsigned_bits; size_t packed; };
++
++/* The fixture has at most nine elements: its masks fit in unsigned. */
++static struct masks compare(const int32_t *p, size_t n,
++                            int32_t s, uint32_t u) {
++    struct masks m = {0,0,0};
++    size_t i = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(p+i);
++        unsigned sm = (unsigned)wasm_i32x4_bitmask(
++            wasm_i32x4_ge(x,wasm_i32x4_splat(s)));
++        unsigned um = (unsigned)wasm_i32x4_bitmask(
++            wasm_u32x4_ge(x,wasm_u32x4_splat(u)));
++        m.signed_bits |= sm << i;
++        m.unsigned_bits |= um << i;
++        ++m.packed;
++    }
++#endif
++    for (; i < n; ++i) {
++        if (p[i] >= s) m.signed_bits |= 1u << i;
++        if ((uint32_t)p[i] >= u) m.unsigned_bits |= 1u << i;
++    }
++    return m;
++}
++
++int main(void) {
++    const int32_t values[] = {INT32_MIN,-1,0,INT32_MAX,-2,1,-3,7,-1};
++    const int32_t signed_limit = -1;
++    const uint32_t unsigned_limit = UINT32_C(2147483648);
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof values/sizeof values[0]; ++n) {
++        int32_t *p = n ? malloc(n*sizeof *p) : NULL;
++        if (n && !p) return 1;
++        for (size_t i = 0; i < n; ++i) p[i] = values[i];
++        const struct masks m = compare(p,n,signed_limit,unsigned_limit);
++        unsigned a = 0, b = 0;
++        /* Independent scalar oracle, not a second call to compare(). */
++        for (size_t i = 0; i < n; ++i) {
++            if (values[i] >= signed_limit) a |= 1u << i;
++            if ((uint32_t)values[i] >= unsigned_limit) b |= 1u << i;
++        }
++        free(p);
++        if (m.signed_bits != a || m.unsigned_bits != b ||
++            m.packed != (PACKED ? n/4 : 0)) return 1;
++        printf("n=%zu signed=0x%03x unsigned=0x%03x\n",n,m.signed_bits,m.unsigned_bits);
++        batches += m.packed;
++    }
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
++```
++
++**Predict before running:** For n=4 predict both hexadecimal masks. Which bit is set for INT32_MIN in the unsigned interpretation?
++
++Output:
++
++```text
++n=0 signed=0x000 unsigned=0x000
++n=1 signed=0x000 unsigned=0x001
++n=2 signed=0x002 unsigned=0x003
++n=3 signed=0x006 unsigned=0x003
++n=4 signed=0x00e unsigned=0x003
++n=5 signed=0x00e unsigned=0x013
++n=6 signed=0x02e unsigned=0x013
++n=7 signed=0x02e unsigned=0x053
++n=8 signed=0x0ae unsigned=0x053
++n=9 signed=0x1ae unsigned=0x153
++```
++
++For n=4, the signed comparison accepts positions 1, 2 and 3 (0x00e). The unsigned comparison accepts positions 0 and 1 (0x003). Each full group shifts its local four-bit mask into the nine-position result; the scalar tail sets just the individual bits. The independent oracle enumerates positions directly from the original values instead of calling the mask function again. All lengths have exactly sized input, and the fixture has at most nine elements so shifts stay inside the unsigned type.
++
++**Watch for:** Do not interpret the mask as a new array of IDs. It is a set of original positions. Never shift by a count equal to or larger than the integer type width; the accumulated bitset works only under this small fixture bound. Distinct signed and unsigned comparisons can produce different answers even for the same bits.
++
++**Check:** The lowest bit of a four-lane comparison mask means what?
++
++1. The first lane passed the chosen comparison
++2. The first lane has value 1
++3. The vector contains at least one negative value
++
++<details><summary>Answer</summary>
++
++The first lane passed the chosen comparison. The bitmask instruction extracts position-specific truth bits from the all-one or zero comparison lanes.
++
++</details>
++
++**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/7). Change signed_limit from -1 to 0; predict the n=9 signed mask 0x0ac while unsigned stays 0x153. Run again. Add #define REPORT_PATH 1 and verify vector batches=8 on the SIMD128 target, or 0 on a portable build. Add #define FORCE_PORTABLE 1 to force the scalar path and compare the edited masks.
++
++**Extend the example:** Change unsigned_limit from UINT32_C(2147483648) to UINT32_MAX. Predict unsigned mask 0x102 for n=9, which selects exactly the two -1 patterns. Run to test both comparisons.
++
++### References and help
++
++Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
++
++- Course notes: preprocessing (included in the explanation above) — Find inclusion, conditional compilation, and macro replacement rules.
++- Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
++
++**Optional further reading (internet required):**
++
++- [C reference: preprocessing](https://en.cppreference.com/w/c/preprocessor.html)
++- [C reference: fixed-width integers](https://en.cppreference.com/w/c/types/integer.html)
++
++Native source: `native/examples/simd-dispatch-7.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
++
++```sh
++make example EXAMPLE=simd-dispatch-7 RUN_ONLY=1
++```
++
++Remove RUN_ONLY=1 to compare the starter with its original output.
++
++## 54.8 Wasm SIMD128: stable selection and widened reduction
++
++Filter a copied score column using SIMD masks, keep the original row identity and sum selected values without 32-bit overflow.
++
++Use this lesson editor for the Wasm SIMD128 profile. <strong>Copy to portable command workspace</strong> in Editor tools copies only your C source; that workspace uses Clang 8.0.1 and runs the scalar fallback, not this SIMD128 profile. Source export remains ordinary editable C. Console shows the engine decision, target and current module digest after a successful run. Before editing again, record the digest or choose <strong>Download compiled Wasm</strong> to save the exact module. This button is only available for the current successful SIMD128-target run. Use Recorded compiler instruction evidence below this editor for the REPORT_PATH builds; a digest identifies bytes, not a particular instruction or executed branch. The pinned evidence file records this sequence’s original lesson numbers: signed selection 54.2 is unchanged; arithmetic 54.4 is now 54.6, masks 54.5 is now 54.7, and widened stable selection 54.6 is now 54.8. Match evidence by source/experiment, not old lesson number.
++
++Continue from [signed comparison masks](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/7), [stable IDs and reduction](https://snowch.github.io/c-foundry/#/chapter/simd-selection/2) and [wider accumulators](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1). The example represents a bounded copied column, not a second database implementation. The [Advanced TinyDB query chapter](https://snowch.github.io/c-foundry/#/chapter/richer-queries) subsequently builds on the learner-owned column snapshot. For a four-element group, the comparison mask selects scores; walking the bits in ascending order appends the original positions. A bitwise AND keeps passing score bits and turns rejected lanes into zero. Before summing, sign-extend four 32-bit lanes into two pairs of signed 64-bit lanes, then add the pairs and extract the two partial sums. Here at most nine signed 32-bit scores are included, so every intermediate and total fits int64_t. A 32-bit lane sum could wrap and silently corrupt the result. The tail checks remaining elements one by one.
++
++### main.c
++
++```c
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++struct selection { size_t count, packed; int64_t sum; };
++
++/* At most nine input rows; a signed 64-bit sum cannot overflow. */
++static struct selection select_rows(const int32_t *scores, size_t n,
++                                    int32_t limit, size_t *positions) {
++    struct selection r = {0,0,0};
++    size_t i = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(scores+i);
++        v128_t selected = wasm_i32x4_ge(x,wasm_i32x4_splat(limit));
++        unsigned bits = (unsigned)wasm_i32x4_bitmask(selected);
++        for (size_t k = 0; k < 4; ++k)
++            if (bits & (1u<<k)) positions[r.count++] = i+k;
++
++        /* Clear rejected lanes, sign-extend before adding. */
++        v128_t kept = wasm_v128_and(x,selected);
++        v128_t lo = wasm_i64x2_extend_low_i32x4(kept);
++        v128_t hi = wasm_i64x2_extend_high_i32x4(kept);
++        v128_t sums = wasm_i64x2_add(lo,hi);
++        r.sum += wasm_i64x2_extract_lane(sums,0)
++               + wasm_i64x2_extract_lane(sums,1);
++        ++r.packed;
++    }
++#endif
++    for (; i < n; ++i) {
++        if (scores[i] >= limit) {
++            positions[r.count++] = i;
++            r.sum += scores[i];
++        }
++    }
++    return r;
++}
++
++int main(void) {
++    const int32_t scores[] = {INT32_MAX,-1,INT32_MIN,0,INT32_MAX,-2,5,-1,1};
++    const int ids[] = {30,10,50,20,40,60,70,80,90};
++    const int32_t limit = -1;
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof scores/sizeof scores[0]; ++n) {
++        int32_t *column = n ? malloc(n*sizeof *column) : NULL;
++        size_t *pos = n ? malloc(n*sizeof *pos) : NULL;
++        if (n && (!column || !pos)) { free(column); free(pos); return 1; }
++        for (size_t i = 0; i < n; ++i) column[i] = scores[i];
++        const struct selection r = select_rows(column,n,limit,pos);
++        /* Independent scalar reference checks count, original identity/order and sum. */
++        size_t count = 0;
++        int64_t sum = 0;
++        int ok = r.count <= n && r.packed == (PACKED ? n/4 : 0);
++        for (size_t i = 0; i < n; ++i) {
++            if (scores[i] >= limit) {
++                if (count >= r.count || pos[count] != i) ok = 0;
++                ++count;
++                sum += scores[i];
++            }
++        }
++        if (count != r.count || sum != r.sum) ok = 0;
++        if (ok) {
++            printf("n=%zu ids:",n);
++            for (size_t j = 0; j < r.count; ++j) printf(" %d",ids[pos[j]]);
++            printf(" count=%zu sum=%" PRId64 "\n",r.count,r.sum);
++        }
++        free(column); free(pos);
++        if (!ok) return 1;
++        batches += r.packed;
++    }
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
++```
++
++**Predict before running:** Predict n=4 IDs and sum. What happens to the total at n=5 when the second INT32_MAX is included?
++
++Output:
++
++```text
++n=0 ids: count=0 sum=0
++n=1 ids: 30 count=1 sum=2147483647
++n=2 ids: 30 10 count=2 sum=2147483646
++n=3 ids: 30 10 count=2 sum=2147483646
++n=4 ids: 30 10 20 count=3 sum=2147483646
++n=5 ids: 30 10 20 40 count=4 sum=4294967293
++n=6 ids: 30 10 20 40 count=4 sum=4294967293
++n=7 ids: 30 10 20 40 70 count=5 sum=4294967298
++n=8 ids: 30 10 20 40 70 80 count=6 sum=4294967297
++n=9 ids: 30 10 20 40 70 80 90 count=7 sum=4294967298
++```
++
++The first four scores are INT32_MAX, -1, INT32_MIN and 0. At limit −1 positions 0, 1 and 3 pass, but position 2 does not. Their sum is 2147483646. The next group adds the second maximum score, 5 and −1, so the n=8 sum is beyond INT32_MAX. The ID array is not ordered by value; output order follows original row position. The scalar reference independently enumerates the selected positions and total and checks exact count, order, and sum before display. The dynamic allocation has only n scores and n output positions. The zero case allocates nothing.
++
++**Watch for:** A partial group must not trigger a full load. A 32-bit integer accumulator is insufficient for the bounded fixture, and an arbitrary large column would need an explicitly checked wider bound or overflow policy. This is target-specific predicate-and-reduction practice, not evidence that a database query has already been vectorized. Only the actual guarded Wasm branch executes those instructions.
++
++**Check:** Why widen each selected score before rather than after adding lanes?
++
++1. To preserve the correct sum before a narrow sum can wrap
++2. To increase the number of 32-bit positions to eight
++3. To sort the IDs
++
++<details><summary>Answer</summary>
++
++To preserve the correct sum before a narrow sum can wrap. Widening after a narrow overflow loses information; the widened partial sums and bounded final sum are representable.
++
++</details>
++
++**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/8). Change limit from -1 to 0. Predict n=9: ids 30 20 40 70 90, count 5, sum 4294967300. Run, then add #define REPORT_PATH 1 to see the path count (8 on a supported target, 0 on portable). Add #define FORCE_PORTABLE 1 and verify the same IDs, count and sum. A changed result or nonzero forced-path count is a failed check.
++
++**Extend the example:** Transfer into the same learner-owned TinyDB column snapshot using the Advanced TinyDB query chapter after its prerequisites. Keep row positions, count and checked aggregate as part of the contract. Do not replace the existing learner project with this bounded fixture. Compare a deliberately empty selection (limit INT32_MAX and all scores below it) and an all-selected case; check position order independently.
++
++### References and help
++
++Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
++
++- Course notes: preprocessing (included in the explanation above) — Find inclusion, conditional compilation, and macro replacement rules.
++- Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
++
++**Optional further reading (internet required):**
++
++- [C reference: preprocessing](https://en.cppreference.com/w/c/preprocessor.html)
++- [C reference: fixed-width integers](https://en.cppreference.com/w/c/types/integer.html)
++
++Native source: `native/examples/simd-dispatch-8.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
++
++```sh
++make example EXAMPLE=simd-dispatch-8 RUN_ONLY=1
++```
++
++Remove RUN_ONLY=1 to compare the starter with its original output.
++
+ ## Build it yourself
+ 
+ Compare scalar and supported target paths with a complete output oracle.
+ 
+-1. Run the portable result in the browser.
++1. Run the portable result in the browser in the SSE2, AVX2, AVX512F or compiler-evidence lesson (not the separate Wasm SIMD128 profile).
+ 2. Build the native examples with the documented target guards and print the observed path.
+ 3. Change limit to 81 and compare all prefix lengths.
+ 4. Compare AVX512F automatic and forced portable paths at every prefix 0 through 17.
+ 5. Reproduce the recorded SVE and Wasm compile-only listings if supported; explicitly label any native execution and skip.
++6. Run the guarded native-path examples and inspect the target/path distinction.
++7. Use this same lesson editor, not the portable command workspace. Run the Wasm SIMD128 arithmetic, signed/unsigned mask and selection/reduction examples with REPORT_PATH. Force the scalar source branch and check identical outputs. Record the current module digest or download the compiled module before changing the draft.
++8. In the final example change limit to 0 and compare every prefix, then try an empty and all-selected column.
+ 
+ ### Check your work
+ 
+ - Scalar and selected path agree element by element.
+ - Unsupported targets use the fallback, not an unsupported instruction.
+ - No speed or hardware observation is inferred from a model or compile flag.
++- Scalar and selected path agree in every row position, count and exact widened sum.
++- On the qualifying Wasm target the vector path runs for full groups; the portable outcome is explicitly distinguished.
++- No read or write crosses the exact-sized allocations. No speed or hardware observation is inferred from a model, compiler flag or browser timing.
+ 
+ Baseline command (checks original output, not every extension):
+ 
+ ```sh
+-make example EXAMPLE=simd-dispatch-3
++make example EXAMPLE=simd-dispatch-8
+ ```
+ 
+ Chapter workspace command: `make chapter CHAPTER=simd-dispatch`.
+diff --git a/native/course.json b/native/course.json
+--- a/native/course.json
++++ b/native/course.json
+@@ -2247,6 +2247,21 @@
+           "id": "5",
+           "title": "Scalable SVE and Wasm compiler evidence",
+           "status": "ready"
++        },
++        {
++          "id": "6",
++          "title": "Wasm SIMD128: vector addition and safe tails",
++          "status": "ready"
++        },
++        {
++          "id": "7",
++          "title": "Wasm SIMD128: signed and unsigned comparison masks",
++          "status": "ready"
++        },
++        {
++          "id": "8",
++          "title": "Wasm SIMD128: stable selection and widened reduction",
++          "status": "ready"
+         }
+       ],
+       "project": "Compare scalar and supported target paths with a complete output oracle.",
+diff --git a/native/examples/simd-dispatch-6.c b/native/examples/simd-dispatch-6.c
+new file mode 100644
+--- /dev/null
++++ b/native/examples/simd-dispatch-6.c
+@@ -0,0 +1,76 @@
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++/* Unsigned sum modulo 2^32, with no signed overflow. */
++static uint32_t scalar_add(uint32_t a, uint32_t b) {
++    return (uint32_t)((uint64_t)a + b);
++}
++
++static size_t add(const uint32_t *a, const uint32_t *b,
++                  uint32_t *out, size_t n) {
++    size_t i = 0, packed = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(a+i);
++        v128_t y = wasm_v128_load(b+i);
++        wasm_v128_store(out+i, wasm_i32x4_add(x,y));
++        ++packed;
++    }
++#endif
++    for (; i < n; ++i) out[i] = scalar_add(a[i],b[i]);
++    return packed;
++}
++
++int main(void) {
++    const uint32_t a[] = {UINT32_MAX,0,7,9,1,8,UINT32_MAX,5,6};
++    const uint32_t b[] = {2,0,3,UINT32_MAX,5,8,1,0,3};
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof a/sizeof a[0]; ++n) {
++        /* Three exact-size allocations; zero length makes no accesses. */
++        uint32_t *x = n ? malloc(n*sizeof *x) : NULL;
++        uint32_t *y = n ? malloc(n*sizeof *y) : NULL;
++        uint32_t *out = n ? malloc(n*sizeof *out) : NULL;
++        if (n && (!x || !y || !out)) {
++            free(x); free(y); free(out); return 1;
++        }
++        for (size_t i = 0; i < n; ++i) { x[i]=a[i]; y[i]=b[i]; }
++        size_t packed = add(x,y,out,n);
++        int ok = packed == (PACKED ? n/4 : 0);
++        batches += packed;
++        printf("n=%zu:",n);
++        for (size_t i = 0; i < n; ++i) {
++            if (out[i] != scalar_add(a[i],b[i])) ok = 0;
++            printf(" %" PRIu32,out[i]);
++        }
++        puts("");
++        free(x); free(y); free(out);
++        if (!ok) return 1;
++    }
++    /* Four-byte-aligned data, deliberately not aligned to sixteen bytes. */
++    _Alignas(16) uint32_t x[5] = {99,1,2,3,4};
++    _Alignas(16) uint32_t y[5] = {99,5,6,7,8};
++    _Alignas(16) uint32_t z[5] = {99,0,0,0,0};
++    size_t packed = add(x+1,y+1,z+1,4);
++    if (packed != (PACKED ? 1u : 0u) || z[0] != 99) return 1;
++    for (size_t i = 1; i <= 4; ++i)
++        if (z[i] != scalar_add(x[i],y[i])) return 1;
++    printf("offset: %" PRIu32 " %" PRIu32 " %" PRIu32 " %" PRIu32 "\n",
++           z[1],z[2],z[3],z[4]);
++    batches += packed;
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
+diff --git a/native/examples/simd-dispatch-7.c b/native/examples/simd-dispatch-7.c
+new file mode 100644
+--- /dev/null
++++ b/native/examples/simd-dispatch-7.c
+@@ -0,0 +1,68 @@
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++struct masks { unsigned signed_bits, unsigned_bits; size_t packed; };
++
++/* The fixture has at most nine elements: its masks fit in unsigned. */
++static struct masks compare(const int32_t *p, size_t n,
++                            int32_t s, uint32_t u) {
++    struct masks m = {0,0,0};
++    size_t i = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(p+i);
++        unsigned sm = (unsigned)wasm_i32x4_bitmask(
++            wasm_i32x4_ge(x,wasm_i32x4_splat(s)));
++        unsigned um = (unsigned)wasm_i32x4_bitmask(
++            wasm_u32x4_ge(x,wasm_u32x4_splat(u)));
++        m.signed_bits |= sm << i;
++        m.unsigned_bits |= um << i;
++        ++m.packed;
++    }
++#endif
++    for (; i < n; ++i) {
++        if (p[i] >= s) m.signed_bits |= 1u << i;
++        if ((uint32_t)p[i] >= u) m.unsigned_bits |= 1u << i;
++    }
++    return m;
++}
++
++int main(void) {
++    const int32_t values[] = {INT32_MIN,-1,0,INT32_MAX,-2,1,-3,7,-1};
++    const int32_t signed_limit = -1;
++    const uint32_t unsigned_limit = UINT32_C(2147483648);
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof values/sizeof values[0]; ++n) {
++        int32_t *p = n ? malloc(n*sizeof *p) : NULL;
++        if (n && !p) return 1;
++        for (size_t i = 0; i < n; ++i) p[i] = values[i];
++        const struct masks m = compare(p,n,signed_limit,unsigned_limit);
++        unsigned a = 0, b = 0;
++        /* Independent scalar oracle, not a second call to compare(). */
++        for (size_t i = 0; i < n; ++i) {
++            if (values[i] >= signed_limit) a |= 1u << i;
++            if ((uint32_t)values[i] >= unsigned_limit) b |= 1u << i;
++        }
++        free(p);
++        if (m.signed_bits != a || m.unsigned_bits != b ||
++            m.packed != (PACKED ? n/4 : 0)) return 1;
++        printf("n=%zu signed=0x%03x unsigned=0x%03x\n",n,m.signed_bits,m.unsigned_bits);
++        batches += m.packed;
++    }
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
+diff --git a/native/examples/simd-dispatch-8.c b/native/examples/simd-dispatch-8.c
+new file mode 100644
+--- /dev/null
++++ b/native/examples/simd-dispatch-8.c
+@@ -0,0 +1,86 @@
++#include <stdint.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stddef.h>
++
++#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)
++#include <wasm_simd128.h>
++#define PACKED 1
++#else
++#define PACKED 0
++#endif
++
++struct selection { size_t count, packed; int64_t sum; };
++
++/* At most nine input rows; a signed 64-bit sum cannot overflow. */
++static struct selection select_rows(const int32_t *scores, size_t n,
++                                    int32_t limit, size_t *positions) {
++    struct selection r = {0,0,0};
++    size_t i = 0;
++#if PACKED
++    for (; n-i >= 4; i += 4) {
++        v128_t x = wasm_v128_load(scores+i);
++        v128_t selected = wasm_i32x4_ge(x,wasm_i32x4_splat(limit));
++        unsigned bits = (unsigned)wasm_i32x4_bitmask(selected);
++        for (size_t k = 0; k < 4; ++k)
++            if (bits & (1u<<k)) positions[r.count++] = i+k;
++
++        /* Clear rejected lanes, sign-extend before adding. */
++        v128_t kept = wasm_v128_and(x,selected);
++        v128_t lo = wasm_i64x2_extend_low_i32x4(kept);
++        v128_t hi = wasm_i64x2_extend_high_i32x4(kept);
++        v128_t sums = wasm_i64x2_add(lo,hi);
++        r.sum += wasm_i64x2_extract_lane(sums,0)
++               + wasm_i64x2_extract_lane(sums,1);
++        ++r.packed;
++    }
++#endif
++    for (; i < n; ++i) {
++        if (scores[i] >= limit) {
++            positions[r.count++] = i;
++            r.sum += scores[i];
++        }
++    }
++    return r;
++}
++
++int main(void) {
++    const int32_t scores[] = {INT32_MAX,-1,INT32_MIN,0,INT32_MAX,-2,5,-1,1};
++    const int ids[] = {30,10,50,20,40,60,70,80,90};
++    const int32_t limit = -1;
++    size_t batches = 0;
++    for (size_t n = 0; n <= sizeof scores/sizeof scores[0]; ++n) {
++        int32_t *column = n ? malloc(n*sizeof *column) : NULL;
++        size_t *pos = n ? malloc(n*sizeof *pos) : NULL;
++        if (n && (!column || !pos)) { free(column); free(pos); return 1; }
++        for (size_t i = 0; i < n; ++i) column[i] = scores[i];
++        const struct selection r = select_rows(column,n,limit,pos);
++        /* Independent scalar reference checks count, original identity/order and sum. */
++        size_t count = 0;
++        int64_t sum = 0;
++        int ok = r.count <= n && r.packed == (PACKED ? n/4 : 0);
++        for (size_t i = 0; i < n; ++i) {
++            if (scores[i] >= limit) {
++                if (count >= r.count || pos[count] != i) ok = 0;
++                ++count;
++                sum += scores[i];
++            }
++        }
++        if (count != r.count || sum != r.sum) ok = 0;
++        if (ok) {
++            printf("n=%zu ids:",n);
++            for (size_t j = 0; j < r.count; ++j) printf(" %d",ids[pos[j]]);
++            printf(" count=%zu sum=%" PRId64 "\n",r.count,r.sum);
++        }
++        free(column); free(pos);
++        if (!ok) return 1;
++        batches += r.packed;
++    }
++#ifdef REPORT_PATH
++    printf("SIMD128 compiled=%d vector batches=%zu\n",PACKED,batches);
++#else
++    (void)batches;
++#endif
++    return 0;
++}
+diff --git a/native/examples/tests.json b/native/examples/tests.json
+--- a/native/examples/tests.json
++++ b/native/examples/tests.json
+@@ -2210,6 +2210,27 @@
+       "name": "Scalable SVE and Wasm compiler evidence",
+       "input": "",
+       "expected": "n=0 count=0\nn=1 count=0\nn=2 count=1\nn=3 count=2\nn=4 count=2\nn=5 count=2\nn=6 count=3\nn=7 count=4\nn=8 count=4\nn=9 count=5"
++    }
++  ],
++  "simd-dispatch-6": [
++    {
++      "name": "Wasm SIMD128: vector addition and safe tails",
++      "input": "",
++      "expected": "n=0:\nn=1: 1\nn=2: 1 0\nn=3: 1 0 10\nn=4: 1 0 10 8\nn=5: 1 0 10 8 6\nn=6: 1 0 10 8 6 16\nn=7: 1 0 10 8 6 16 0\nn=8: 1 0 10 8 6 16 0 5\nn=9: 1 0 10 8 6 16 0 5 9\noffset: 6 8 10 12"
++    }
++  ],
++  "simd-dispatch-7": [
++    {
++      "name": "Wasm SIMD128: signed and unsigned comparison masks",
++      "input": "",
++      "expected": "n=0 signed=0x000 unsigned=0x000\nn=1 signed=0x000 unsigned=0x001\nn=2 signed=0x002 unsigned=0x003\nn=3 signed=0x006 unsigned=0x003\nn=4 signed=0x00e unsigned=0x003\nn=5 signed=0x00e unsigned=0x013\nn=6 signed=0x02e unsigned=0x013\nn=7 signed=0x02e unsigned=0x053\nn=8 signed=0x0ae unsigned=0x053\nn=9 signed=0x1ae unsigned=0x153"
++    }
++  ],
++  "simd-dispatch-8": [
++    {
++      "name": "Wasm SIMD128: stable selection and widened reduction",
++      "input": "",
++      "expected": "n=0 ids: count=0 sum=0\nn=1 ids: 30 count=1 sum=2147483647\nn=2 ids: 30 10 count=2 sum=2147483646\nn=3 ids: 30 10 count=2 sum=2147483646\nn=4 ids: 30 10 20 count=3 sum=2147483646\nn=5 ids: 30 10 20 40 count=4 sum=4294967293\nn=6 ids: 30 10 20 40 count=4 sum=4294967293\nn=7 ids: 30 10 20 40 70 count=5 sum=4294967298\nn=8 ids: 30 10 20 40 70 80 count=6 sum=4294967297\nn=9 ids: 30 10 20 40 70 80 90 count=7 sum=4294967298"
+     }
+   ],
+   "perf-method-1": [
+diff --git a/tests/simd-wasm-browser.cjs b/tests/simd-wasm-browser.cjs
+new file mode 100644
+--- /dev/null
++++ b/tests/simd-wasm-browser.cjs
+@@ -0,0 +1,180 @@
++// Actual edited C -> wasm32-wasi SIMD128 in Chromium. WABT independently
++// disassembles the exact bytes passed to WebAssembly by the learner worker.
++const {chromium,expect}=require('playwright/test');
++const {start}=require('./server.cjs');
++const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
++const root=process.env.SIMD_SITE_ROOT||'.build/site';
++const source=fs.readFileSync('native/examples/simd-dispatch-2.c','utf8');
++const original='n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8';
++const changed='n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4\nn=7: 0 2 4\nn=8: 0 2 4 7\nn=9: 0 2 4 7';
++const packed='capability=Wasm SIMD target packed-auto=8 packed-forced=0';
++const portable='capability=portable scalar packed-auto=0 packed-forced=0';
++(async()=>{
++ const wabt=await require('wabt')();
++ const {server,url}=await start({root});
++ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
++ try{
++  const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});
++  await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
++  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
++  await page.goto(url+'#/chapter/simd-dispatch/2');
++  // The direct worker uses the same current-release URL as the normal app runner.
++  await page.evaluate(()=>{const base=new URL('.',document.querySelector('script[src$="course-controls.js"]').src);window.simdTestWorker=new Worker(new URL('compiler/worker.js',base));});
++  const run=async (code,files)=>page.evaluate(({code,files})=>new Promise((resolve,reject)=>{
++   const worker=window.simdTestWorker,t=performance.now(),stages=[];
++   worker.onmessage=({data})=>{
++    if(data.type==='stage'){stages.push(data.stage);return;}
++    if(data.type==='done'||data.type==='error')resolve({...data,elapsedMs:performance.now()-t,stages,artifactBytes:data.artifactBytes?Array.from(data.artifactBytes):null});
++   };worker.onerror=reject;worker.postMessage({profile:'wasm-simd128',code,files});
++  }),{code,files});
++  const inspect=result=>{
++   assert.equal(result.type,'done',JSON.stringify(result));assert.equal(result.diagnostics,'');
++   assert.equal(result.target.engine,true,'A supporting Chromium must use the actual SIMD compiler, not silently fallback');
++   assert.equal(result.target.profile,'wasm-simd128');assert.equal(result.target.compiler,'Clang/LLD 22.1.8');assert.equal(result.target.triple,'wasm32-wasi');
++   assert.deepEqual(result.target.flags,['-target-feature','+simd128','-std=c17','-O0','-Wall','-Wextra','-fno-common']);
++   const bytes=Buffer.from(result.artifactBytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),result.target.sha256);
++   const module=wabt.readWasm(bytes,{readDebugNames:true,simd:true});
++   try{module.generateNames();module.applyNames();const wat=module.toText({foldExprs:false,inlineExport:false});assert.match(wat,/\(memory \$memory \d+ 2048\)/,'Actual linked guest memory maximum, in Wasm pages');return wat;}finally{module.destroy();}
++  };
++  const isPacked=wat=>/\bi32x4\.ge_s\b/.test(wat)&&/\bi32x4\.bitmask\b/.test(wat)&&/\bv128\.load\b/.test(wat);
++  const report='#define REPORT_PATH 1\n';
++  const a=await run(report+source);assert.ok(isPacked(inspect(a)));assert.equal(a.results[0].actual,original+'\n'+packed);
++  console.log(`PASS Chromium current-source SIMD compare/mask/tails, cold ${a.elapsedMs.toFixed(1)}ms, ${a.artifactBytes.length} B module ${a.target.sha256}`);
++  // Independently verify the actual frontend's predefined macros, not the
++  // wrapper's target label alone, and run the wholly unchanged source too.
++  const compilerIdentity=await run('#include <stdio.h>\nint main(void){printf("clang=%d.%d.%d target-wasm32=%d target-simd128=%d pointer-bytes=%zu C-version=%ld\\n",__clang_major__,__clang_minor__,__clang_patchlevel__,__wasm32__,__wasm_simd128__,sizeof(void *),(long)__STDC_VERSION__);return 0;}');
++  inspect(compilerIdentity);assert.equal(compilerIdentity.results[0].actual,'clang=22.1.8 target-wasm32=1 target-simd128=1 pointer-bytes=4 C-version=201710');
++  const unchanged=await run(source);assert.ok(isPacked(inspect(unchanged)));assert.equal(unchanged.results[0].actual,original);
++  console.log('PASS actual compiler macros and unchanged original source');
++
++  const edit=source.replace('limit = 80','limit = 81');assert.notEqual(edit,source);
++  const b=await run(report+edit);assert.ok(isPacked(inspect(b)));assert.equal(b.results[0].actual,changed+'\n'+packed);assert.notEqual(a.target.sha256,b.target.sha256);
++  const c=await run(report+'#define FORCE_PORTABLE 1\n'+edit);assert.equal(isPacked(inspect(c)),false);assert.equal(c.results[0].actual,changed+'\n'+portable);
++  const wrong=source.replace('wasm_i32x4_ge(', 'wasm_i32x4_gt(');assert.notEqual(wrong,source);
++  const bad=await run(report+wrong);assert.equal(bad.type,'error','Boundary equality regression must fail scalar oracle');assert.equal(bad.runtimeLoad,false);
++  const disabled=source.replace('#elif defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)','#elif 0');assert.notEqual(disabled,source);
++  const d=await run(report+disabled);assert.equal(isPacked(inspect(d)),false);assert.equal(d.results[0].actual,original+'\n'+portable);assert.notEqual(d.results[0].actual,original+'\n'+packed,'Disabled vector fails required path evidence despite right values');
++  const broken=await run('#error deliberate_compiler_failure\n'+source);assert.equal(broken.type,'error');assert.equal(broken.runtimeLoad,false);assert.match(broken.diagnostics,/deliberate_compiler_failure/);
++  // Modern profile accepts exactly one source. Supplying a header must be
++  // rejected before mounting anything; a later warm missing-header compile
++  // must fail exactly as a fresh worker's compile does.
++  const requiresHeader='#include "review_config.h"\n#include <stdio.h>\nint main(void){printf("%d\\n",REVIEW_NUMBER);return 0;}';
++  const rejected=await run(requiresHeader,{'main.c':requiresHeader,'review_config.h':'#define REVIEW_NUMBER 17\n'});
++  assert.equal(rejected.type,'error');assert.equal(rejected.runtimeLoad,false);assert.match(rejected.message,/one C source file/);
++  const missingWarm=await run(requiresHeader);assert.equal(missingWarm.type,'error');assert.match(missingWarm.diagnostics,/review_config\.h.*not found/);
++  await page.evaluate(()=>{window.simdTestWorker.terminate();const base=new URL('.',document.querySelector('script[src$="course-controls.js"]').src);window.simdTestWorker=new Worker(new URL('compiler/worker.js',base));});
++  const missingFresh=await run(requiresHeader);assert.equal(missingFresh.type,'error');assert.match(missingFresh.diagnostics,/review_config\.h.*not found/);
++  const trapped=await run('#include <stdio.h>\n#include <stdlib.h>\nint main(void){puts("before abort");fflush(stdout);abort();}');
++  assert.equal(trapped.type,'error');assert.equal(trapped.runtimeLoad,false);assert.match(trapped.output,/before abort/);
++  const recovered=await run(report+edit);assert.ok(isPacked(inspect(recovered)));assert.equal(recovered.results[0].actual,changed+'\n'+packed);
++  // Dedicated actual SIMD sequence. The test's literal inputs/results are independent
++  // of the learner implementation and do not reuse its scalar helper.
++  const lines=(n,body)=>Array.from({length:10},(_,i)=>body(i)).join('\n');
++  const addExpected=first=>lines(10,n=>`n=${n}:`+(n?' '+[first,0,10,8,6,16,0,5,9].slice(0,n).join(' '):''))+'\noffset: 6 8 10 12';
++  const maskExpected=edit=>lines(10,n=>`n=${n} signed=0x${(edit?[0,0,0,4,12,12,44,44,172,172]:[0,0,2,6,14,14,46,46,174,430])[n].toString(16).padStart(3,'0')} unsigned=0x${[0,1,3,3,3,19,19,83,83,339][n].toString(16).padStart(3,'0')}`);
++  const selectionExpected=edit=>{
++   const ids=edit?[[],[30],[30],[30],[30,20],[30,20,40],[30,20,40],[30,20,40,70],[30,20,40,70],[30,20,40,70,90]]:[[],[30],[30,10],[30,10],[30,10,20],[30,10,20,40],[30,10,20,40],[30,10,20,40,70],[30,10,20,40,70,80],[30,10,20,40,70,80,90]];
++   const sums=edit?[0,2147483647,2147483647,2147483647,2147483647,4294967294,4294967294,4294967299,4294967299,4294967300]:[0,2147483647,2147483646,2147483646,2147483646,4294967293,4294967293,4294967298,4294967297,4294967298];
++   return lines(10,n=>`n=${n} ids:`+(n&&ids[n].length?' '+ids[n].join(' '):'')+` count=${ids[n].length} sum=${sums[n]}`);
++  };
++  const sequence=[
++   [6, '2,0,3,UINT32_MAX','1,0,3,UINT32_MAX', addExpected(1),addExpected(0),9,['v128.load','v128.store','i32x4.add'],'wasm_i32x4_add(','wasm_i32x4_sub('],
++   [7, 'signed_limit = -1','signed_limit = 0', maskExpected(false),maskExpected(true),8,['v128.load','i32x4.ge_s','i32x4.ge_u','i32x4.bitmask'],'wasm_i32x4_ge(','wasm_i32x4_gt('],
++   [8, 'limit = -1','limit = 0', selectionExpected(false),selectionExpected(true),8,['v128.load','i32x4.ge_s','i32x4.bitmask','v128.and','v128.load32x2_s','i64x2.add'],'wasm_v128_and(','wasm_v128_or(']
++  ];
++  for(const [id,from,to,expected,editedExpected,batches,instructions,wrongFrom,wrongTo] of sequence){
++   const src=fs.readFileSync(`native/examples/simd-dispatch-${id}.c`,'utf8'),edit=src.replace(from,to);assert.notEqual(edit,src);
++   const packedPath=`SIMD128 compiled=1 vector batches=${batches}`,scalarPath='SIMD128 compiled=0 vector batches=0';
++   const checks=wat=>instructions.every(op=>wat.includes(op));
++   const plain=await run(src);assert.ok(checks(inspect(plain)),`Unchanged source missing instructions for topic ${id}`);assert.equal(plain.results[0].actual,expected);
++   const v=await run(report+src);assert.ok(checks(inspect(v)),`Missing instructions for topic ${id}`);assert.equal(v.results[0].actual,expected+'\n'+packedPath);
++   const e=await run(report+edit);assert.ok(checks(inspect(e)));assert.equal(e.results[0].actual,editedExpected+'\n'+packedPath);assert.notEqual(v.target.sha256,e.target.sha256);
++   const f=await run(report+'#define FORCE_PORTABLE 1\n'+edit);assert.equal(checks(inspect(f)),false);assert.equal(f.results[0].actual,editedExpected+'\n'+scalarPath);
++   const wrong=src.replace(wrongFrom,wrongTo);assert.notEqual(wrong,src);const w=await run(report+wrong);assert.equal(w.type,'error',`wrong intrinsic must fail independent oracle ${id}`);assert.equal(w.runtimeLoad,false);
++   const disabled=src.replace('#if defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)','#if 0');assert.notEqual(disabled,src);const z=await run(report+disabled);assert.equal(checks(inspect(z)),false);assert.equal(z.results[0].actual,expected+'\n'+scalarPath);assert.notEqual(z.results[0].actual,expected+'\n'+packedPath);
++   console.log(`PASS topic ${id} exact lengths/outputs, unchanged+reported original+edit+fallback, WABT ${instructions.join(', ')}, wrong-result and disabled-vector controls; modules ${v.target.sha256} ${e.target.sha256}`);
++  }
++  const maskSource=fs.readFileSync('native/examples/simd-dispatch-7.c','utf8');
++  const allMask=await run(report+maskSource.replace('signed_limit = -1','signed_limit = INT32_MIN').replace('UINT32_C(2147483648)','UINT32_C(0)'));
++  inspect(allMask);assert.equal(allMask.results[0].actual,lines(10,n=>{const bits=((1<<n)-1).toString(16).padStart(3,'0');return `n=${n} signed=0x${bits} unsigned=0x${bits}`;})+'\nSIMD128 compiled=1 vector batches=8');
++  const filterSource=fs.readFileSync('native/examples/simd-dispatch-8.c','utf8');
++  const allFilter=await run(report+filterSource.replace('limit = -1','limit = INT32_MIN'));inspect(allFilter);
++  const allIds=[30,10,50,20,40,60,70,80,90],allScores=[2147483647,-1,-2147483648,0,2147483647,-2,5,-1,1];
++  const allOutput=lines(10,n=>`n=${n} ids:`+(n?' '+allIds.slice(0,n).join(' '):'')+` count=${n} sum=${allScores.slice(0,n).reduce((a,b)=>a+b,0)}`);
++  assert.equal(allFilter.results[0].actual,allOutput+'\nSIMD128 compiled=1 vector batches=8');
++  const noneFilter=await run(report+filterSource.replaceAll('INT32_MAX','8').replace('limit = -1','limit = 9'));inspect(noneFilter);
++  assert.equal(noneFilter.results[0].actual,lines(10,n=>`n=${n} ids: count=0 sum=0`)+'\nSIMD128 compiled=1 vector batches=8');
++  console.log('PASS all-lane masks, all-selected and no-selected exact row/aggregation controls');
++  await page.evaluate(()=>window.simdTestWorker.terminate());
++  console.log(`PASS edit, independent WABT instruction evidence, forced fallback, wrong-result/path negatives, compiler failure recovery; warm ${b.elapsedMs.toFixed(1)}ms, edited ${b.target.sha256}`);
++  // Actual normal learner UI: editor source, independent literal output, label,
++  // draft recovery/export, keyboard/touch and both themes.
++  const editor=page.locator('#editor');assert.equal(await editor.inputValue(),source);
++  await editor.fill(report+edit);await page.locator('#run-button').click();await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
++  assert.equal((await page.locator('#output').textContent()).trim(),changed+'\n'+packed);
++  await expect(page.locator('#output-context')).toContainText('Clang/LLD 22.1.8');await expect(page.locator('#output-context')).toContainText('Module SHA-256: '+b.target.sha256);
++  // Export exact newly linked module, not a pre-recorded/reference artifact.
++  const [compiledDownload]=await Promise.all([page.waitForEvent('download'),page.locator('#simd-artifact-download').click()]);
++  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(await compiledDownload.path())).digest('hex'),b.target.sha256);
++  const recorded=page.getByRole('link',{name:'Recorded compiler instruction evidence'});await expect(recorded).toBeVisible();
++  const [recordedDownload]=await Promise.all([page.waitForEvent('download'),recorded.click()]);assert.match(fs.readFileSync(await recordedDownload.path(),'utf8'),/i32x4\.ge_s/);
++  await editor.fill(report+source);await expect(page.locator('#simd-artifact-download')).toBeHidden();await expect(page.locator('#output-context')).toContainText('earlier code');
++  await editor.fill(report+edit);
++
++  for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${theme} overflow ${width}`);}
++  await page.setViewportSize({width:390,height:900});const tools=page.locator('#editor-tools');if(!await tools.evaluate(e=>e.open))await tools.locator('summary').tap();
++  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download-button').click()]);assert.equal(fs.readFileSync(await download.path(),'utf8'),report+edit);
++  await page.locator('#course-prediction').fill('n=9 selects positions 0, 2, 4, 7.');
++  await page.locator('input[name="topic-check"][value="1"]').check();await page.locator('[data-topic-check]').click();await expect(page.locator('#topic-feedback')).toContainText('Correct.');
++  assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
++  // The full site's manifest verifies every asset. Offline test must be a fresh
++  // worker after reload, not a module retained in the original worker.
++  await page.locator('#app-status-open').click();await page.locator('#download-update').click();await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});await page.locator('#app-status-close').click();
++  await context.setOffline(true);await page.reload();await editor.waitFor();assert.equal(await editor.inputValue(),report+edit);assert.equal(await page.locator('#course-prediction').inputValue(),'n=9 selects positions 0, 2, 4, 7.');
++  await page.locator('#run-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});assert.equal((await page.locator('#output').textContent()).trim(),changed+'\n'+packed);
++  await expect(page.locator('#output-context')).toContainText(b.target.sha256);
++  // Navigate from the registered chapter to a new actual SIMD topic offline.
++  await page.goto(url+'#/chapter/simd-dispatch/8');await editor.waitFor();const finalSource=fs.readFileSync('native/examples/simd-dispatch-8.c','utf8');assert.equal(await editor.inputValue(),finalSource);
++  await editor.fill(report+finalSource.replace('limit = -1','limit = 0'));await page.locator('#run-button').tap();await expect(page.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});assert.equal((await page.locator('#output').textContent()).trim(),selectionExpected(true)+'\nSIMD128 compiled=1 vector batches=8');
++  await page.locator('[data-lesson-complete]').check();await page.reload();await expect(page.locator('[data-lesson-complete]')).toBeChecked();assert.match(await editor.inputValue(),/limit = 0/);
++  await expect(page.locator('#simd-artifact-download')).toBeHidden();
++  const editorTools=page.locator('#editor-tools');if(!await editorTools.evaluate(e=>e.open))await editorTools.locator('summary').tap();
++  await expect(page.locator('#workspace-button')).toHaveText('Copy to portable command workspace');
++  await page.locator('#workspace-button').tap();await expect(page.getByRole('heading',{name:'Command workspace'})).toBeVisible();
++  await expect(page.locator('#ws-target-profile')).toContainText('does not copy its compiler profile');
++  await expect(page.locator('#ws-command')).toHaveValue('cc main.c -o program');
++  await page.locator('#ws-run').click();await expect(page.locator('#ws-status')).toContainText('Built program',{timeout:120000});
++  await page.locator('#ws-command').fill('./program');await page.locator('#ws-run').click();await expect(page.locator('#ws-status')).toContainText('Exited with status 0',{timeout:120000});
++  await expect(page.locator('#ws-output')).toContainText('SIMD128 compiled=0 vector batches=0');
++  console.log('PASS exact module export/current-draft invalidation and explicitly labelled real portable workspace transfer');
++
++  assert.deepEqual(errors,[]);
++  await context.close();console.log('PASS current-version editor/export, theme/width, fresh offline actual SIMD compile and execution');
++  // Simulate only the unsupported-engine decision. This is not a claim to have
++  // run on an actual old browser. The real Chromium runs above cannot fall back.
++  const unsupported=await browser.newContext({serviceWorkers:'block'}),old=await unsupported.newPage();
++  await old.route('**/compiler/simd-profile.js',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text())+'\nsupportsWasmSimd128=()=>false;\n'});});
++  // Worker importScripts is fetched by Chromium; if request routing does not
++  // intercept it on a specific browser, inject the simulation at worker entry.
++  await old.route('**/compiler/worker.js',async route=>{const response=await route.fetch();const body=(await response.text()).replace("'simd-profile.js');","'simd-profile.js');\nsupportsWasmSimd128=()=>false;\n");await route.fulfill({response,body});});
++  await old.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));await old.goto(url+'#/chapter/simd-dispatch/6');
++  const oldEditor=old.locator('#editor'),oldSource=fs.readFileSync('native/examples/simd-dispatch-6.c','utf8');assert.equal(await oldEditor.inputValue(),oldSource);
++  await oldEditor.fill(report+oldSource.replace('2,0,3,UINT32_MAX','1,0,3,UINT32_MAX'));await old.locator('#run-button').click();await expect(old.locator('#engine-status')).toHaveText('Run finished',{timeout:120000});
++  assert.equal((await old.locator('#output').textContent()).trim(),addExpected(0)+'\nSIMD128 compiled=0 vector batches=0');await expect(old.locator('#output-context')).toContainText('cannot validate standard SIMD128');
++  await unsupported.close();console.log('PASS explicitly simulated unsupported-engine decision compiles the actual edited C with the portable legacy compiler');
++  // Before a release SW controls the page, a corrupt online response must be
++  // diagnosed as a runtime load error, and retry must use real pinned bytes.
++  const integrity=await browser.newContext({serviceWorkers:'block'}),ip=await integrity.newPage();let corrupt=true,tampered=0;
++  await integrity.route('**/compiler/simd/wasm_simd128.h',async route=>{
++   if(!corrupt){await route.continue();return;}
++   const response=await route.fetch(),body=Buffer.from(await response.body());body[body.length-1]^=1;corrupt=false;tampered++;
++   await route.fulfill({response,body});
++  });
++  await ip.goto(url+'#/chapter/simd-dispatch/6');await ip.evaluate(()=>{const base=new URL('.',document.querySelector('script[src$="course-controls.js"]').src);window.integrityWorker=new Worker(new URL('compiler/worker.js',base));});
++  const probe=profile=>ip.evaluate(({profile,source})=>new Promise(resolve=>{window.integrityWorker.onmessage=({data})=>{if(data.type==='done'||data.type==='error')resolve(data);};window.integrityWorker.postMessage({profile,code:source});}),{profile,source:report+fs.readFileSync('native/examples/simd-dispatch-6.c','utf8')});
++  const ordinary=await probe(undefined);assert.equal(ordinary.type,'done');assert.equal(tampered,0,'ordinary scalar path never fetches modern profile assets');
++  const damaged=await probe('wasm-simd128');assert.equal(tampered,1);assert.equal(damaged.type,'error');assert.equal(damaged.runtimeLoad,true);assert.match(damaged.message,/did not match its pinned bytes/);
++  const repaired=await probe('wasm-simd128');assert.equal(repaired.type,'done');assert.equal(repaired.results[0].actual,addExpected(1)+'\nSIMD128 compiled=1 vector batches=9');
++  await integrity.close();console.log('PASS pre-service-worker online asset SHA-256 rejection and same-worker recovery; scalar does not fetch modern profile');
++ }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
++})().catch(error=>{console.error(error);process.exitCode=1;});

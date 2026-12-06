@@ -1,0 +1,115 @@
+{
+  "purpose": "Evidence-only exact Git bundle backup. Not an implementation branch, PR, approval, deployment, or publishable course. Reassemble each bundle by concatenating ordered pieces and check SHA256 and size; git bundle verify in repo with listed prerequisite before fetching or restoring. Preserve original history; no product files changed.",
+  "bundles": [
+    {
+      "name": "p2-g-prefetch.bundle",
+      "prerequisite": "4af7a6e0a6328408c1a9769479de5af68cc09005",
+      "head": "1ac2ce74605510abb4608a243e4ecdb130b881db",
+      "size": 11484200,
+      "sha256": "bae616d31c8e346dc0e244a0b2d3d1e9f93d0afdfc9f394accb4f20b27730ba4",
+      "parts": [
+        {
+          "name": "p2-g-prefetch.bundle.part-001",
+          "size": 1572864,
+          "sha256": "8800baea3336aeca77fad28ecac4a5716bb309762324cd08d7d42565014defe2",
+          "git_blob": "6ddf104f3d2e74337a630e8800e19390ad046936"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-002",
+          "size": 1572864,
+          "sha256": "e465f645a13d49db5940ddbfa8a913f237c6e37516ec87493183841829d2c730",
+          "git_blob": "93ff4062c5c2bd1ba0a76dee60555dcd741e2b4f"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-003",
+          "size": 1572864,
+          "sha256": "c5758ea4df6680d16c88a3f0ff705dd8da7938e95f42ef9008e9a565cf23f11d",
+          "git_blob": "b1a076527ba0580f9d93c292461922fddbf00072"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-004",
+          "size": 1572864,
+          "sha256": "6a4963e677fb63a73797570fa97db0fe59273a5b413087676d5462ff506099fc",
+          "git_blob": "55e4b2ebfc1c114618a9d50eddf89684ea76b5a8"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-005",
+          "size": 1572864,
+          "sha256": "5f58607a0f6b0095ca4061da96f0f563ef47578506b82de36e6130f04dff4b27",
+          "git_blob": "9da0105fd41301e8ef06adffeddec6d929848b5e"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-006",
+          "size": 1572864,
+          "sha256": "b595fadc00b6b5f250b09382c897b30bad2a293fad37d9fb066fde960e079609",
+          "git_blob": "11b965f232a7208d725ba910953d9c85be5585de"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-007",
+          "size": 1572864,
+          "sha256": "eedcf763329edea9fee8d804b7036c9afcdf9c25d32140858b939e4081694630",
+          "git_blob": "be1de0e0da71a87eeaa820f73d2a5856360188da"
+        },
+        {
+          "name": "p2-g-prefetch.bundle.part-008",
+          "size": 474152,
+          "sha256": "f351d088c79baf26e01ec5f808594f7c2c4b38eb8447de7ab8217b4dadb07327",
+          "git_blob": "be9e9f9cc14a8b92e7e4efd437442b49600ab865"
+        }
+      ]
+    },
+    {
+      "name": "p0-runtime-audit.bundle",
+      "prerequisite": "1ac2ce74605510abb4608a243e4ecdb130b881db",
+      "head": "23078203245f49fe8ac414e1afb64d2bf6675e38",
+      "size": 3742683,
+      "sha256": "a89c7af822f2012f2edba68983bcaffdf9aacbf3bfbf9c880c27fcb60dc000a7",
+      "parts": [
+        {
+          "name": "p0-runtime-audit.bundle.part-001",
+          "size": 1572864,
+          "sha256": "c9fcf42648a6e1ea14701a3a96c726196606d74de8725baac4d606204974a5b2",
+          "git_blob": "2ae5fc0340b818437ac9f3358d76df92513970b9"
+        },
+        {
+          "name": "p0-runtime-audit.bundle.part-002",
+          "size": 1572864,
+          "sha256": "9f371b20f47433834c7c5a9f404ff7425146542e281a5b8564c5f533eea8b970",
+          "git_blob": "7ef02bbad9a7eaf682be2397767097d2f7981c28"
+        },
+        {
+          "name": "p0-runtime-audit.bundle.part-003",
+          "size": 596955,
+          "sha256": "4e59c9f4cee166fc33efd2c674297a21656ae88becef4fa1ec02d37bd4bdf021",
+          "git_blob": "6469531d88fb17e3e002db80b966294ce23192d9"
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "wasm-route-overlay.patch",
+      "size": 133734,
+      "sha256": "776ccfc10b16c5305821c814cf959824bebbe6a4f0d25e69ba49df4865f06be3",
+      "git_blob": "9108779273868c1e7d6999df7edc4cf32fee38cb"
+    },
+    {
+      "name": "wasm-route-overlay-manifest.json",
+      "size": 10968,
+      "sha256": "71adc6b3fb4eb83db4b1e26bb47db4980d573f00606c45073e22de0ab5701cd3",
+      "git_blob": "2c76a8c34d39fa6037c31146fb26d409cd1e37a4"
+    },
+    {
+      "name": "remaining-scope.md",
+      "size": 16612,
+      "sha256": "9927dd3a28897689ea050d825b381bc312e9fee921fed753e165f44e334a73eb",
+      "git_blob": "effb3049b18bddca1954e46805fcbfe81ef73245"
+    },
+    {
+      "name": "p0-audit-review.md",
+      "size": 5313,
+      "sha256": "43a20858ab68916220aa3d6cebc199eda54b220467c1f08c6ecf5dd08aa3b5dc",
+      "git_blob": "05977915599ead2e6122588e7b9818aa96891e70"
+    }
+  ]
+}
