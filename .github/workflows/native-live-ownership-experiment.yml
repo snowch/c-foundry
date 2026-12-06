@@ -1,0 +1,70 @@
+name: Read-only current native live-worker ownership evidence
+
+on:
+  push:
+    branches: [experiment/216-native-live-ownership]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-live-ownership-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-live-ownership:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-live-ownership'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOCK_SHA256: b6859317d83395baa39ebc13cf34d7d0c644558ae5a1beb7d00b7aae81db803c
+    steps:
+      - name: Check out branch-only experiment launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import exact current public evidence locally (no remote writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-ownership-launcher"
+          cp experiments/native-live-ownership/run.py experiments/native-live-ownership/lock.json "$RUNNER_TEMP/native-ownership-launcher/"
+          python3 "$RUNNER_TEMP/native-ownership-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-ownership-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-ownership-bundles" --evidence-dir "$RUNNER_TEMP/native-ownership-evidence"
+      - name: Set up Node for exact imported candidate
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install exact candidate dependencies
+        run: npm ci
+      - name: Determine pinned Linux input paths
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Reproduce exact source-only receipt, build full guest, collect live ownership and measured outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-ownership-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-ownership-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-ownership-bundles" --evidence-dir "$RUNNER_TEMP/native-ownership-evidence"
+      - name: Upload raw diagnostic/test/site receipts even on failure (not a site or deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-live-ownership-experiment-evidence
+          path: ${{ runner.temp }}/native-ownership-evidence/
+          if-no-files-found: ignore
