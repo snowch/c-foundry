@@ -1,0 +1,281 @@
+PASS browser Linux bundle: 1516 files, 1859695 bytes, reproducible and source-only
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "144013837271358", "wallNs": "1796596037874744436"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "144013918138695", "wallNs": "1796596037955611783"}
+Native worked-example probe acknowledged 00000000000000000000000000000003 {"monotonicNs": "144013973377338", "wallNs": "1796596038010850396"}
+files-bytes-1 starter Ada  exit 0
+files-bytes-1 edited  fseek: Invalid argument exit 1
+files-bytes-1 compiler error kept separate
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "144014009090137", "wallNs": "1796596038046563225"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "144014451074938", "wallNs": "1796596038488548036"}
+Native worked-example probe acknowledged 0000000000000000000000000000000d {"monotonicNs": "144014891368191", "wallNs": "1796596038928841309"}
+typed-transactions-2 starter duplicate=1 success=0 generation=0 score30=90 count=3 output=77  exit 0
+typed-transactions-2 edited duplicate=0 success=1 generation=1 score30=91 count=4 output=1  exit 0
+typed-transactions-2 compiler error kept separate
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "144015389388067", "wallNs": "1796596039426861155"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "144015474016137", "wallNs": "1796596039511489206"}
+Native worked-example probe acknowledged 00000000000000000000000000000017 {"monotonicNs": "144015542199538", "wallNs": "1796596039579672616"}
+reliability-1 starter controlled_requests=1 controlled_busy=1
+requests=4000 busy_bounded=1 observed_busy_attempts=0 exit 0
+reliability-1 edited controlled_requests=1 controlled_busy=1
+requests=2000 busy_bounded=1 observed_busy_attempts=7 exit 0
+reliability-1 compiler error kept separate
+PASS bounded continuous stdout/stderr drain and actual process-group timeout/cancel/exit cleanup
+PASS real host-native pilot compiler/output/exit and request isolation
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "144019965416107", "wallNs": "1796596044002889156"}
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "144019966738148", "wallNs": "1796596044004211236"}
+PASS actual same-inode guest probe writeback, exact timestamp/nonce/version/route, malformed/wrong marker/ownership rejection and cleanup
+PASS controlled v4 exact ownership handshake, stale/wrong route/version, malformed/late/missing/hung/cleanup and existing transport cancellation; no successful execution simulated
+PASS controlled event readiness: last-window (no program success simulated)
+PASS controlled event readiness: during-create (no program success simulated)
+PASS controlled event readiness: during-read (no program success simulated)
+PASS controlled event readiness: no-event-fallback (no program success simulated)
+PASS controlled event readiness: no-event-final-poll (no program success simulated)
+PASS controlled event readiness: stale-event (no program success simulated)
+PASS controlled event readiness: wrong-name (no program success simulated)
+PASS controlled event readiness: marker-event (no program success simulated)
+PASS controlled event readiness: malformed (no program success simulated)
+PASS controlled event readiness: wrong-version (no program success simulated)
+PASS controlled event readiness: wrong-route (no program success simulated)
+PASS controlled event readiness: wrong-file (no program success simulated)
+PASS controlled event readiness: deadline (no program success simulated)
+PASS controlled event readiness: late (no program success simulated)
+PASS controlled event readiness: late-read (no program success simulated)
+PASS controlled event readiness: no-event (no program success simulated)
+PASS controlled event readiness: flood (no program success simulated)
+PASS controlled event readiness: probe-write-failure (no program success simulated)
+PASS controlled event readiness: abandon (no program success simulated)
+PASS controlled default timer interrupted by exact write event (no program success simulated)
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "144020242455473", "wallNs": "1796596044279928592"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "144020332040668", "wallNs": "1796596044369513987"}
+PASS actual host-native os-mapping/1 main.c starter/edited: bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1 => bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "144020431507243", "wallNs": "1796596044468980321"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "144020536341917", "wallNs": "1796596044573815086"}
+PASS actual host-native os-mapping/2 main.c starter/edited: private=AXCD file=ABCD => private=AYCD file=ABCD
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "144020604688432", "wallNs": "1796596044642161510"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "144020677676649", "wallNs": "1796596044715149737"}
+PASS actual host-native threads/1 main.c starter/edited: job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
+joined=4 sum=20 => job=0 input=2 result=4
+job=1 input=3 result=6
+job=2 input=4 result=8
+job=3 input=5 result=10
+joined=4 sum=28
+Native worked-example probe acknowledged 0000000000000000000000000000001f {"monotonicNs": "144020748202958", "wallNs": "1796596044785676047"}
+Native worked-example probe acknowledged 00000000000000000000000000000020 {"monotonicNs": "144020808094440", "wallNs": "1796596044845567538"}
+PASS actual host-native threads/2 main.c starter/edited: input=21 result=42 => input=12 result=24
+Native worked-example probe acknowledged 00000000000000000000000000000029 {"monotonicNs": "144020890462716", "wallNs": "1796596044927935815"}
+Native worked-example probe acknowledged 0000000000000000000000000000002a {"monotonicNs": "144020970585629", "wallNs": "1796596045008058697"}
+PASS actual host-native threads/3 main.c starter/edited: separate=1 whole=2 expected=2 => separate=2 whole=4 expected=4
+Native worked-example probe acknowledged 00000000000000000000000000000033 {"monotonicNs": "144021087814777", "wallNs": "1796596045125287865"}
+Native worked-example probe acknowledged 00000000000000000000000000000034 {"monotonicNs": "144021173852568", "wallNs": "1796596045211325646"}
+PASS actual host-native coordination/1 main.c starter/edited: wait_entered=1 result=42 => wait_entered=1 result=24
+Native worked-example probe acknowledged 0000000000000000000000000000003d {"monotonicNs": "144021255939943", "wallNs": "1796596045293413042"}
+Native worked-example probe acknowledged 0000000000000000000000000000003e {"monotonicNs": "144021357606012", "wallNs": "1796596045395079101"}
+Native worked-example probe acknowledged 0000000000000000000000000000003f {"monotonicNs": "144021487815922", "wallNs": "1796596045525289011"}
+Native worked-example probe acknowledged 00000000000000000000000000000040 {"monotonicNs": "144021621702394", "wallNs": "1796596045659175462"}
+PASS actual header capacity 1, zero rejected at compile, wrong source file rejected
+PASS actual host-native coordination/2 queue.h starter/edited: ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1 => ids=1,2,3,4,5,6,7,8
+capacity=3 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
+Native worked-example probe acknowledged 00000000000000000000000000000047 {"monotonicNs": "144021692761061", "wallNs": "1796596045730234139"}
+Native worked-example probe acknowledged 00000000000000000000000000000048 {"monotonicNs": "144021810134555", "wallNs": "1796596045847607664"}
+PASS actual host-native coordination/3 main.c starter/edited: completed=2 => completed=3
+PASS eight actual native rollout pairs, header rebuild/negative controls and immutable originals
+PASS actual host output parsed by current lesson summary os-mapping/1
+PASS actual host output parsed by current lesson summary os-mapping/2
+PASS actual host output parsed by current lesson summary threads/1
+PASS actual host output parsed by current lesson summary threads/2
+PASS actual host output parsed by current lesson summary threads/3
+PASS actual host output parsed by current lesson summary coordination/1
+PASS actual host output parsed by current lesson summary coordination/2
+PASS actual host output parsed by current lesson summary coordination/3
+Native worked-example probe acknowledged 00000000000000000000000000000065 {"monotonicNs": "144021946329350", "wallNs": "1796596045983802398"}
+Native worked-example probe acknowledged 00000000000000000000000000000066 {"monotonicNs": "144022050983103", "wallNs": "1796596046088456212"}
+PASS actual host NE2 persistence-3 starter/current pages=1 byte7=42 missing=1 => pages=1 byte7=17 missing=1
+Native worked-example probe acknowledged 00000000000000000000000000000067 {"monotonicNs": "144022144644172", "wallNs": "1796596046182117281"}
+Native worked-example probe acknowledged 00000000000000000000000000000068 {"monotonicNs": "144022242342619", "wallNs": "1796596046279815707"}
+PASS actual host NE2 persistence-4 starter/current gap_rejected=1 after_gap=0 valid=1 pages=1 marker=9 => gap_rejected=1 after_gap=0 valid=1 pages=1 marker=17
+Native worked-example probe acknowledged 00000000000000000000000000000069 {"monotonicNs": "144022330346325", "wallNs": "1796596046367819423"}
+Native worked-example probe acknowledged 0000000000000000000000000000006a {"monotonicNs": "144022438181273", "wallNs": "1796596046475654381"}
+PASS actual host NE2 persistence-6 starter/current rejected=1 reason=short row retained=1 count=1 => rejected=1 reason=bad header retained=1 count=1
+Native worked-example probe acknowledged 0000000000000000000000000000006b {"monotonicNs": "144022562551021", "wallNs": "1796596046600024079"}
+Native worked-example probe acknowledged 0000000000000000000000000000006c {"monotonicNs": "144022669208485", "wallNs": "1796596046706681573"}
+PASS actual host NE2 recovery-4 starter/current sync_calls_succeeded readback=1 value=42 => sync_calls_succeeded readback=1 value=17
+Native worked-example probe acknowledged 0000000000000000000000000000006d {"monotonicNs": "144022766274594", "wallNs": "1796596046803747682"}
+Native worked-example probe acknowledged 0000000000000000000000000000006e {"monotonicNs": "144022844330701", "wallNs": "1796596046881803779"}
+PASS actual host NE2 concurrent-storage-1 starter/current joined_result=42 => joined_result=17
+Native worked-example probe acknowledged 0000000000000000000000000000006f {"monotonicNs": "144022947766380", "wallNs": "1796596046985239479"}
+Native worked-example probe acknowledged 00000000000000000000000000000070 {"monotonicNs": "144023098442055", "wallNs": "1796596047135915163"}
+PASS actual host NE2 concurrent-storage-2 starter/current capacity=4 caller=9 closed_rejected=1 => capacity=4 caller=12 closed_rejected=1
+Native worked-example probe acknowledged 00000000000000000000000000000071 {"monotonicNs": "144023198079167", "wallNs": "1796596047235552255"}
+Native worked-example probe acknowledged 00000000000000000000000000000072 {"monotonicNs": "144023314363402", "wallNs": "1796596047351836510"}
+PASS actual host NE2 concurrent-storage-3 starter/current acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36 => acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21
+Native worked-example probe acknowledged 00000000000000000000000000000073 {"monotonicNs": "144023463816687", "wallNs": "1796596047501289765"}
+Native worked-example probe acknowledged 00000000000000000000000000000074 {"monotonicNs": "144023569584441", "wallNs": "1796596047607057540"}
+PASS actual host NE2 concurrent-storage-4 starter/current 20 start-drain-join cycles passed => 25 start-drain-join cycles passed
+Native worked-example probe acknowledged 00000000000000000000000000000075 {"monotonicNs": "144023673708474", "wallNs": "1796596047711181552"}
+Native worked-example probe acknowledged 00000000000000000000000000000076 {"monotonicNs": "144023758543286", "wallNs": "1796596047796016374"}
+PASS actual host NE2 maintenance-2 starter/current checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1 => checkpoint=17 applied_lsn=3 wal_bytes=0 wal_truncated=1
+Native worked-example probe acknowledged 00000000000000000000000000000077 {"monotonicNs": "144023825838608", "wallNs": "1796596047863311766"}
+PASS actual starter gcc gcc (Debian 14.2.0-19) 14.2.0 joined_result=42
+Native worked-example probe acknowledged 00000000000000000000000000000078 {"monotonicNs": "144023880398315", "wallNs": "1796596047917871423"}
+PASS actual current gcc gcc (Debian 14.2.0-19) 14.2.0 joined_result=17
+Native worked-example probe acknowledged 00000000000000000000000000000079 {"monotonicNs": "144023936050008", "wallNs": "1796596047973523266"}
+PASS actual starter clang Debian clang version 19.1.7 (3+b1) joined_result=42
+Native worked-example probe acknowledged 0000000000000000000000000000007a {"monotonicNs": "144024060794314", "wallNs": "1796596048098267423"}
+PASS actual current clang Debian clang version 19.1.7 (3+b1) joined_result=17
+Native worked-example probe acknowledged 0000000000000000000000000000007c {"monotonicNs": "144024155823155", "wallNs": "1796596048193296263"}
+Native worked-example probe acknowledged 0000000000000000000000000000007d {"monotonicNs": "144024156225688", "wallNs": "1796596048193698746"}
+Native worked-example probe acknowledged 0000000000000000000000000000007e {"monotonicNs": "144024237105696", "wallNs": "1796596048274578754"}
+PASS actual host raw-only variant extra-nonzero exit 7 'joined_result=42\nextra unexpected output\n'
+Native worked-example probe acknowledged 0000000000000000000000000000007f {"monotonicNs": "144024292159553", "wallNs": "1796596048329632632"}
+PASS actual host raw-only variant extra-zero exit 0 'joined_result=42\nextra unexpected output\n'
+Native worked-example probe acknowledged 00000000000000000000000000000080 {"monotonicNs": "144024346140413", "wallNs": "1796596048383613512"}
+PASS actual host raw-only variant recognized-nonzero exit 7 'joined_result=42\n'
+Native worked-example probe acknowledged 00000000000000000000000000000081 {"monotonicNs": "144024401047731", "wallNs": "1796596048438520829"}
+Native worked-example probe acknowledged 00000000000000000000000000000082 {"monotonicNs": "144024485831576", "wallNs": "1796596048523304655"}
+Native worked-example probe acknowledged 00000000000000000000000000000083 {"monotonicNs": "144024575294140", "wallNs": "1796596048612767188"}
+Native worked-example probe acknowledged 00000000000000000000000000000084 {"monotonicNs": "144024623885628", "wallNs": "1796596048661358686"}
+Native worked-example probe acknowledged 00000000000000000000000000000085 {"monotonicNs": "144024624304305", "wallNs": "1796596048661777353"}
+Native worked-example probe acknowledged 00000000000000000000000000000086 {"monotonicNs": "144024624580178", "wallNs": "1796596048662053186"}
+PASS actual two-file combined draft/zero capacity/wrong file/source selection controls
+Native worked-example probe acknowledged 00000000000000000000000000000087 {"monotonicNs": "144024624865476", "wallNs": "1796596048662338494"}
+Native worked-example probe acknowledged 00000000000000000000000000000088 {"monotonicNs": "144024691718165", "wallNs": "1796596048729191233"}
+Native worked-example probe acknowledged 00000000000000000000000000000089 {"monotonicNs": "144024710642379", "wallNs": "1796596048748115497"}
+Native worked-example probe acknowledged 0000000000000000000000000000008a {"monotonicNs": "144024729917949", "wallNs": "1796596048767391047"}
+Native worked-example probe acknowledged 0000000000000000000000000000008b {"monotonicNs": "144024746905982", "wallNs": "1796596048784379071"}
+Native worked-example probe acknowledged 0000000000000000000000000000008c {"monotonicNs": "144024765930968", "wallNs": "1796596048803404046"}
+Native worked-example probe acknowledged 0000000000000000000000000000008d {"monotonicNs": "144024783402255", "wallNs": "1796596048820875323"}
+Native worked-example probe acknowledged 0000000000000000000000000000008e {"monotonicNs": "144024801388003", "wallNs": "1796596048838861061"}
+PASS actual cancelled independent checker retains bound raw capture and no exit
+Native worked-example probe acknowledged 0000000000000000000000000000008f {"monotonicNs": "144024802123405", "wallNs": "1796596048839596473"}
+Native worked-example probe acknowledged 00000000000000000000000000000090 {"monotonicNs": "144024819637096", "wallNs": "1796596048857110164"}
+Native worked-example probe acknowledged 00000000000000000000000000000091 {"monotonicNs": "144024819914021", "wallNs": "1796596048857387049"}
+Native worked-example probe acknowledged 00000000000000000000000000000092 {"monotonicNs": "144024820268913", "wallNs": "1796596048857741971"}
+Native worked-example probe acknowledged 00000000000000000000000000000093 {"monotonicNs": "144024820570064", "wallNs": "1796596048858043082"}
+Native worked-example probe acknowledged 00000000000000000000000000000094 {"monotonicNs": "144024820809953", "wallNs": "1796596048858282971"}
+Native worked-example probe acknowledged 00000000000000000000000000000095 {"monotonicNs": "144024821107228", "wallNs": "1796596048858580256"}
+Native worked-example probe acknowledged 00000000000000000000000000000096 {"monotonicNs": "144024821402731", "wallNs": "1796596048858875749"}
+PASS actual independent checkpoint checker, immutable historical snapshots, wrong prediction/checker failure, malformed/collision/digest/action/size controls
+PASS bounded retained file quota and no symlink/FIFO/hardlink capture
+Native worked-example probe acknowledged 00000000000000000000000000000097 {"monotonicNs": "144024821779555", "wallNs": "1796596048859252583"}
+Native worked-example probe acknowledged 00000000000000000000000000000098 {"monotonicNs": "144024888764582", "wallNs": "1796596048926237670"}
+Native worked-example probe acknowledged 00000000000000000000000000000099 {"monotonicNs": "144024956883047", "wallNs": "1796596048994356155"}
+PASS four-run live digest registry quota/oldest eviction and wrong run identity rejection
+PASS original worked source and companion files byte-identical; no mutable workspace or archive was touched.
+PASS actual host receipt full summary and separate shape-only raw controls persistence-3
+PASS actual host receipt full summary and separate shape-only raw controls persistence-4
+PASS actual host receipt full summary and separate shape-only raw controls persistence-6
+PASS actual host receipt full summary and separate shape-only raw controls recovery-4
+PASS actual host receipt full summary and separate shape-only raw controls concurrent-storage-1
+PASS actual host receipt full summary and separate shape-only raw controls concurrent-storage-2
+PASS actual host receipt full summary and separate shape-only raw controls concurrent-storage-3
+PASS actual host receipt full summary and separate shape-only raw controls concurrent-storage-4
+PASS actual host receipt full summary and separate shape-only raw controls maintenance-2
+PASS actual host measured raw-only extra-nonzero exit 7
+PASS actual host measured raw-only extra-zero exit 0
+PASS actual host measured raw-only recognized-nonzero exit 7
+PASS actual independent checker positive/nonzero, stale value/WAL, exact identity, and 358 individual shape-only negative controls; no actual guest simulated.
+PASS shared runtime inventory: 4775 current rows (2700 controlled state fields), 188 controlled states, 25 scopes, 40 exact source regions; omission/state/template controls
+PASS all 29 Browser Linux links, on-demand loading, retained guest, explicit stop, command allowlist, optional TSan reading, tablet-friendly source editing, export, reset, draft preservation and storage failure
+PASS Linux editor negative control: Tab trap
+PASS Linux editor negative control: import masks storage failure
+PASS Linux editor negative control: reset masks failure
+PASS Linux editor negative control: recovery project missing its source
+PASS Linux editor negative control: app project missing its source
+PASS Linux editor negative control: column project missing its source
+PASS Linux editor negative control: operators project missing its source
+PASS Linux editor negative control: versions project missing its source
+PASS Linux editor negative control: journal project missing its source
+PASS Linux editor negative control: service project missing its source
+PASS Linux editor negative control: analytics project missing its source
+PASS Linux source audit: 8690 current fields; exact baseline, controlled storage/focus/import/reset and actual allowed commands
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.149s
+
+OK
+PASS local export reader rejects missing/partial/failed read and unavailable request, ignores detached session completion, reports only successful request
+PASS Chapter 1 audit reconciles 458 fields and 713 current items on 8 routes
+PASS Chapter 2 audit reconciles 238 fields and 326 current items on 7 routes
+PASS Chapter 3 audit reconciles 260 fields and 378 current items on 7 routes
+PASS Chapter 4 audit reconciles 289 fields and 458 current items on 8 routes
+PASS Chapter 5 audit reconciles 462 fields and 675 current items on 7 routes
+PASS Chapter 6 audit reconciles 358 fields and 446 current items on 7 routes
+PASS Chapter 7 audit reconciles 330 fields and 455 current items on 8 routes
+PASS Chapter 8 audit reconciles 362 fields and 462 current items on 8 routes
+PASS Chapter 9 audit reconciles 249 fields and 390 current items on 7 routes
+PASS Chapter 10 audit reconciles 425 fields and 610 current items on 9 routes
+PASS Chapter 11 audit reconciles 550 fields and 642 current items on 10 routes
+PASS Chapter 12 audit reconciles 332 fields and 359 current items on 8 routes
+PASS Chapter 13 audit reconciles 504 fields and 645 current items on 11 routes
+PASS Chapter 14 audit reconciles 282 fields and 355 current items on 7 routes
+PASS Chapter 15 audit reconciles 281 fields and 399 current items on 7 routes
+PASS Chapter 16 audit reconciles 459 fields and 509 current items on 8 routes
+PASS Chapter 17 audit reconciles 425 fields and 500 current items on 8 routes
+PASS Chapter 18 audit reconciles 421 fields and 501 current items on 9 routes
+PASS Chapter 19 audit reconciles 467 fields and 557 current items on 9 routes
+PASS Chapter 20 audit reconciles 576 fields and 665 current items on 9 routes
+PASS Chapter 21 audit reconciles 312 fields and 366 current items on 7 routes
+PASS Chapter 22 audit reconciles 349 fields and 434 current items on 8 routes
+PASS Chapter 23 audit reconciles 243 fields and 336 current items on 7 routes
+PASS Chapter 24 audit reconciles 344 fields and 482 current items on 8 routes
+PASS Chapter 25 audit reconciles 289 fields and 397 current items on 8 routes
+PASS Chapter 26 audit reconciles 351 fields and 422 current items on 8 routes
+PASS Chapter 27 audit reconciles 350 fields and 447 current items on 8 routes
+PASS Chapter 28 audit reconciles 300 fields and 392 current items on 8 routes
+PASS Chapter 29 audit reconciles 419 fields and 424 current items on 8 routes
+PASS Chapter 30 audit reconciles 480 fields and 605 current items on 10 routes
+PASS Chapter 31 audit reconciles 247 fields and 329 current items on 5 routes
+PASS Chapter 32 audit reconciles 687 fields and 833 current items on 13 routes
+PASS Chapter 33 audit reconciles 726 fields and 933 current items on 11 routes
+PASS Chapter 34 audit reconciles 725 fields and 847 current items on 7 routes
+PASS Chapter 35 audit reconciles 120 fields and 147 current items on 4 routes
+PASS Chapter 36 audit reconciles 93 fields and 115 current items on 4 routes
+PASS Chapter 37 audit reconciles 218 fields and 257 current items on 4 routes
+PASS Chapter 38 audit reconciles 180 fields and 230 current items on 4 routes
+PASS Chapter 39 audit reconciles 232 fields and 288 current items on 4 routes
+PASS Chapter 40 audit reconciles 253 fields and 330 current items on 4 routes
+PASS Chapter 41 audit reconciles 481 fields and 569 current items on 5 routes
+PASS Chapter 42 audit reconciles 502 fields and 601 current items on 5 routes
+PASS Chapter 43 audit reconciles 596 fields and 708 current items on 5 routes
+PASS Chapter 44 audit reconciles 231 fields and 270 current items on 5 routes
+PASS Chapter 45 audit reconciles 332 fields and 390 current items on 5 routes
+PASS Chapter 46 audit reconciles 248 fields and 329 current items on 6 routes
+PASS Chapter 47 audit reconciles 429 fields and 576 current items on 6 routes
+PASS Chapter 48 audit reconciles 183 fields and 211 current items on 4 routes
+PASS Chapter 49 audit reconciles 143 fields and 214 current items on 5 routes
+PASS Chapter 50 audit reconciles 136 fields and 164 current items on 4 routes
+PASS Chapter 51 audit reconciles 89 fields and 114 current items on 4 routes
+PASS Chapter 52 audit reconciles 97 fields and 122 current items on 4 routes
+PASS Chapter 53 audit reconciles 256 fields and 314 current items on 6 routes
+PASS Chapter 54 audit reconciles 338 fields and 573 current items on 10 routes
+PASS Chapter 55 audit reconciles 145 fields and 195 current items on 5 routes
+PASS Chapter 56 audit reconciles 990 fields and 1084 current items on 4 routes
+PASS Chapter 57 audit reconciles 193 fields and 245 current items on 4 routes
+PASS Chapter 58 audit reconciles 153 fields and 183 current items on 4 routes
+PASS Chapter 59 audit reconciles 313 fields and 359 current items on 4 routes
+PASS Chapter 60 audit reconciles 115 fields and 141 current items on 4 routes
+PASS Chapter 61 audit reconciles 148 fields and 208 current items on 5 routes
+PASS Chapter 62 audit reconciles 154 fields and 228 current items on 5 routes
+PASS Chapter 63 audit reconciles 205 fields and 277 current items on 5 routes
+PASS Chapter 64 audit reconciles 157 fields and 222 current items on 5 routes
+PASS Chapter 65 audit reconciles 193 fields and 287 current items on 6 routes
+PASS Chapter 66 audit reconciles 319 fields and 391 current items on 5 routes
+PASS Chapter 67 audit reconciles 236 fields and 327 current items on 5 routes
+PASS Chapter 68 audit reconciles 201 fields and 258 current items on 5 routes
+PASS Chapter 69 audit reconciles 181 fields and 240 current items on 5 routes
+PASS Chapter 70 audit reconciles 157 fields and 209 current items on 4 routes
+PASS Chapter 71 audit reconciles 266 fields and 335 current items on 5 routes
+PASS Chapter 72 audit reconciles 568 fields and 660 current items on 5 routes
+PASS Chapter 73 audit reconciles 150 fields and 200 current items on 5 routes
+PASS Chapter 74 audit reconciles 168 fields and 212 current items on 5 routes
+PASS Chapter 75 audit reconciles 109 fields and 157 current items on 4 routes
+PASS Chapter 76 audit reconciles 267 fields and 326 current items on 5 routes
+PASS Chapter 77 audit reconciles 164 fields and 214 current items on 5 routes
+PASS Chapter 78 audit reconciles 248 fields and 310 current items on 6 routes
+PASS chapter audit mutation checks

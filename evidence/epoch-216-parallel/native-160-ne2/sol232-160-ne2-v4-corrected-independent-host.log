@@ -1,0 +1,9 @@
+PASS actual independent gcc gcc (Debian 14.2.0-19) 14.2.0 joined_result=37
+PASS actual independent clang Debian clang version 19.1.7 (3+b1) joined_result=37
+PASS actual combined header/main distinct edits both source SHA and real capacity/caller output, shipped originals unchanged
+PASS actual retained SNP1 value31/WAL7 bounded bytes, independently chosen checker positive and wrong prediction nonzero
+ACTUAL nonzero edited output: 'joined_result=42\nextra unexpected output\n' exit 7
+PASS actual cancelled fixed checker capture has bound receipt/predictions/digests and raw streams
+PASS actual prior seek nonzero return1/raw fseek diagnostic retained
+PASS actual independent raw counterexample extra-zero 0 'joined_result=42\nindependent extra line\n'
+PASS actual independent raw counterexample recognized-nonzero 9 'joined_result=42\n'

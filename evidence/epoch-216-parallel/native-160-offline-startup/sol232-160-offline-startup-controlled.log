@@ -1,0 +1,70 @@
+PASS controlled v3 exact ownership handshake, stale/wrong route/version, malformed/late/missing/hung/cleanup and existing transport cancellation; no successful execution simulated
+PASS controlled event readiness: last-window (no program success simulated)
+PASS controlled event readiness: during-create (no program success simulated)
+PASS controlled event readiness: during-read (no program success simulated)
+PASS controlled event readiness: no-event-fallback (no program success simulated)
+PASS controlled event readiness: no-event-final-poll (no program success simulated)
+PASS controlled event readiness: stale-event (no program success simulated)
+PASS controlled event readiness: wrong-name (no program success simulated)
+PASS controlled event readiness: marker-event (no program success simulated)
+PASS controlled event readiness: malformed (no program success simulated)
+PASS controlled event readiness: wrong-version (no program success simulated)
+PASS controlled event readiness: wrong-route (no program success simulated)
+PASS controlled event readiness: wrong-file (no program success simulated)
+PASS controlled event readiness: deadline (no program success simulated)
+PASS controlled event readiness: late (no program success simulated)
+PASS controlled event readiness: late-read (no program success simulated)
+PASS controlled event readiness: no-event (no program success simulated)
+PASS controlled event readiness: flood (no program success simulated)
+PASS controlled event readiness: probe-write-failure (no program success simulated)
+PASS controlled event readiness: abandon (no program success simulated)
+PASS controlled default timer interrupted by exact write event (no program success simulated)
+PASS 13 separate worker-startup controls: actual-time boundary, cold 43.5s, marker read/write, absent/wrong worker, empty marker, events/deadline/flood and session ended; no probe or source written
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "144068915611781", "wallNs": "1796596092953084919"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "144069185005873", "wallNs": "1796596093222479151"}
+PASS actual host-native os-mapping/1 main.c starter/edited: bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1 => bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "144069409600597", "wallNs": "1796596093447073736"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "144069633075535", "wallNs": "1796596093670548683"}
+PASS actual host-native os-mapping/2 main.c starter/edited: private=AXCD file=ABCD => private=AYCD file=ABCD
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "144069862777248", "wallNs": "1796596093900250406"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "144070093098575", "wallNs": "1796596094130571693"}
+PASS actual host-native threads/1 main.c starter/edited: job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
+joined=4 sum=20 => job=0 input=2 result=4
+job=1 input=3 result=6
+job=2 input=4 result=8
+job=3 input=5 result=10
+joined=4 sum=28
+Native worked-example probe acknowledged 0000000000000000000000000000001f {"monotonicNs": "144070295928070", "wallNs": "1796596094333401209"}
+Native worked-example probe acknowledged 00000000000000000000000000000020 {"monotonicNs": "144070496868617", "wallNs": "1796596094534341775"}
+PASS actual host-native threads/2 main.c starter/edited: input=21 result=42 => input=12 result=24
+Native worked-example probe acknowledged 00000000000000000000000000000029 {"monotonicNs": "144070706513380", "wallNs": "1796596094743986529"}
+Native worked-example probe acknowledged 0000000000000000000000000000002a {"monotonicNs": "144071008755069", "wallNs": "1796596095046228208"}
+PASS actual host-native threads/3 main.c starter/edited: separate=1 whole=2 expected=2 => separate=2 whole=4 expected=4
+Native worked-example probe acknowledged 00000000000000000000000000000033 {"monotonicNs": "144071243866170", "wallNs": "1796596095281339349"}
+Native worked-example probe acknowledged 00000000000000000000000000000034 {"monotonicNs": "144071459545927", "wallNs": "1796596095497019126"}
+PASS actual host-native coordination/1 main.c starter/edited: wait_entered=1 result=42 => wait_entered=1 result=24
+Native worked-example probe acknowledged 0000000000000000000000000000003d {"monotonicNs": "144071672070219", "wallNs": "1796596095709543507"}
+Native worked-example probe acknowledged 0000000000000000000000000000003e {"monotonicNs": "144071928205394", "wallNs": "1796596095965678532"}
+Native worked-example probe acknowledged 0000000000000000000000000000003f {"monotonicNs": "144072194635924", "wallNs": "1796596096232109102"}
+Native worked-example probe acknowledged 00000000000000000000000000000040 {"monotonicNs": "144072438516910", "wallNs": "1796596096475990058"}
+PASS actual header capacity 1, zero rejected at compile, wrong source file rejected
+PASS actual host-native coordination/2 queue.h starter/edited: ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1 => ids=1,2,3,4,5,6,7,8
+capacity=3 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
+Native worked-example probe acknowledged 00000000000000000000000000000047 {"monotonicNs": "144072646571210", "wallNs": "1796596096684044339"}
+Native worked-example probe acknowledged 00000000000000000000000000000048 {"monotonicNs": "144072990480195", "wallNs": "1796596097027953343"}
+PASS actual host-native coordination/3 main.c starter/edited: completed=2 => completed=3
+PASS eight actual native rollout pairs, header rebuild/negative controls and immutable originals
+PASS actual host output parsed by current lesson summary os-mapping/1
+PASS actual host output parsed by current lesson summary os-mapping/2
+PASS actual host output parsed by current lesson summary threads/1
+PASS actual host output parsed by current lesson summary threads/2
+PASS actual host output parsed by current lesson summary threads/3
+PASS actual host output parsed by current lesson summary coordination/1
+PASS actual host output parsed by current lesson summary coordination/2
+PASS actual host output parsed by current lesson summary coordination/3

@@ -1,0 +1,13 @@
+PASS actual inline source/editor focus/width/draft/export/shared ownership files-bytes/1
+PASS actual inline source/editor focus/width/draft/export/shared ownership typed-transactions/2
+PASS actual inline source/editor focus/width/draft/export/shared ownership reliability/1
+PASS fresh saved offline source-only route and exact shared draft recovery (no guest launched)
+PASS actual source editor selection/width/traversal/export/shared ownership os-mapping/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership os-mapping/2 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/2 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership threads/3 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/1 main.c
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/2 queue.h
+PASS actual source editor selection/width/traversal/export/shared ownership coordination/3 main.c
+PASS all eight exact saved offline source drafts (header included); no guest launched
