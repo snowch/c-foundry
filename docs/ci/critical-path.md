@@ -268,8 +268,65 @@ diagnostic artifact, main-only tested site upload and gate dependencies
 remain unchanged.
 
 These bounded capacity corrections are not a promise that later workloads
-fit, a test reduction, a retry policy, or a performance claim. Keep the
-static, guest, portability and exchange caps unchanged; preserve all
-required contexts, the fail-closed aggregate, exact-head gates and
-main-only deployment. Do not widen the existing restored-phase object
-reuse or cache any test outcome.
+fit, a test reduction, a retry policy, or a performance claim. The first
+correction kept the static, guest, portability and exchange caps unchanged;
+the following actual corrected-head evidence motivates the separate learner
+capacity adjustment.
+
+## Measured F3 cumulative learner capacity (6 December 2026)
+
+The original F3 [learner job 145995163086](https://github.com/snowch/c-foundry/actions/runs/47622068855/job/145995163086)
+actually completed in 4282 seconds (71m22s): 46 cumulative learner
+invocations/389 logical translation units, followed by all thirteen
+edited-source digests and actual restored contracts in a fresh offline
+guest with no origin responses. The cumulative compiler/link phase
+took 3136.741 seconds and assertions 3.598 seconds. The entire guest
+command took 4204.460 seconds. This original run did not pass the overall
+gate because the native job was cancelled.
+
+On corrected head `ec2f291eaa364e2b867e91f49013e20b90080317`,
+[run 47628160208, learner job 146014304327](https://github.com/snowch/c-foundry/actions/runs/47628160208/job/146014304327)
+was cancelled at 5417 seconds (90m17s), at its 90-minute job cap.
+The source, original compiler/test commands and logical workload were
+unchanged from the preceding F3 head. All 46 cumulative learner invocations
+completed at 09:52:51 UTC: stage 4848.320 seconds, 389 logical translation
+units, 46 actual links, compiler/link time 4472.608 seconds and actual
+test execution 4.622 seconds. Both GCC and Clang F3 intended starter
+rejections and edited contracts completed. In the actual fresh offline
+guest, upload-limit and renamed-archive negative controls, all thirteen
+restored edited-source digests, and the first five restored contracts
+passed, the last at 09:58:32 UTC. At 09:59:55.978 GitHub reported
+`The operation was canceled.` during the next restored contract. There
+was no unexpected compiler or assertion failure in that captured prefix;
+the platform did not supply a more specific cancellation reason. The
+remaining restored contracts, final full profile and final offline
+evidence were not completed. The required aggregate failed and deploy
+skipped; no success is inferred from the partial evidence.
+
+For context, the first five actual restored contract waits totaled
+167.998 seconds on the original complete F3 run and 226.052 seconds on
+the interrupted corrected run. The remaining eight actual original
+contract waits totaled 487.425 seconds. These are measured prior elapsed
+times, not a promise or projection for the interrupted run. They show the
+existing cap can expire even after normal learner execution, before the
+unchanged complete restore has had capacity to finish. The required
+cumulative learner job therefore changes its bounded cap from **90 to
+120 minutes**. This is an extra thirty minutes of capacity for the actual
+workload, not a timing improvement, a blanket timeout increase, or a
+guarantee that F4/F5 workloads fit. The actual corrected full gate and
+publication must still pass.
+
+The same corrected F3 browser job succeeded after 2882 seconds (48m02s),
+with all 46 original browser/hub commands and both site fingerprints,
+exceeding its former 45-minute cap by 182 seconds. The corrected native
+job also completed all its compiler/sanitizer checks in 823 seconds.
+These observations confirm substantial runner/workload variability; no
+causal acceleration claim follows from a larger cap.
+
+Keep independent guest peer caps at 90 minutes, static at 15 minutes,
+native at 25 minutes, browser at 60 minutes and all other caps unchanged.
+Preserve every command, fresh link, starter/reference/edited assertion,
+actual full learner archive restoration, all required contexts, the
+fail-closed aggregate, exact-head gates and main-only deployment. Do not
+widen the existing restored-phase object reuse, share learner state
+between jobs, substitute reference objects, or cache any test outcome.
