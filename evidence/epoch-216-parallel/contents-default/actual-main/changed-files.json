@@ -1,0 +1,58 @@
+{
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "candidate": "2120cb99266cb89647c14f610cdebe87c26d5cf8",
+  "tree": "2b5256bb2efa02e93d0340c79a95f7a17378f05c",
+  "total_raw_bytes": 99761,
+  "files": [
+    {
+      "path": "dist/course-presentation.js",
+      "mode": "100644",
+      "status": "M",
+      "base_blob": "b2032928fe013b2d70eb4ea9fde30c5effe52e05",
+      "candidate_blob": "5a68d945014cfdd45dc614482ca7da061d3c8b14",
+      "bytes": 48915,
+      "sha256": "6efefa96a217ad05ea7c6e8beb1334e07d936d8841a516c83211033f7cb29c0e",
+      "payload": "/workspace/scratch/epoch216-course-contents-default-actual-main/payload/dist/course-presentation.js"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "status": "M",
+      "base_blob": "89f91513aa51650aeb608b9a04db149588008d0c",
+      "candidate_blob": "5341e669d472c47654956864434b0f6b8b39608c",
+      "bytes": 5441,
+      "sha256": "c2b7320276c14772e5f8342c0b272db9391a86d5cdf0956634559df7350f2b9a",
+      "payload": "/workspace/scratch/epoch216-course-contents-default-actual-main/payload/package.json"
+    },
+    {
+      "path": "tests/course-contents-default-browser.cjs",
+      "mode": "100644",
+      "status": "A",
+      "base_blob": null,
+      "candidate_blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+      "bytes": 9151,
+      "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b",
+      "payload": "/workspace/scratch/epoch216-course-contents-default-actual-main/payload/tests/course-contents-default-browser.cjs"
+    },
+    {
+      "path": "tests/course-hubs-browser.cjs",
+      "mode": "100644",
+      "status": "M",
+      "base_blob": "dc60edfa01948624bc7138675b626a4db30ef7cd",
+      "candidate_blob": "9f2090f9c87fddcb97a4694ae7f7c558f8a15dbd",
+      "bytes": 16778,
+      "sha256": "6f6c234ff1c4b84eab2ed9a294f5bac9794fd76a8dd9316e37105419c2503901",
+      "payload": "/workspace/scratch/epoch216-course-contents-default-actual-main/payload/tests/course-hubs-browser.cjs"
+    },
+    {
+      "path": "tests/shared-navigation-browser.cjs",
+      "mode": "100644",
+      "status": "M",
+      "base_blob": "f4019afe8b0f7c17a12256a2c1168000b6405c8e",
+      "candidate_blob": "a3edc5489a283291646145f53e2d168ac1328fe6",
+      "bytes": 19476,
+      "sha256": "fc64050e274f6e2036e45bb0185f8af9ca6cd217f869769555451a5b96e11404",
+      "payload": "/workspace/scratch/epoch216-course-contents-default-actual-main/payload/tests/shared-navigation-browser.cjs"
+    }
+  ]
+}
