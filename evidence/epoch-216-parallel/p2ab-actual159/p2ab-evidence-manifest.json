@@ -1,0 +1,38 @@
+{
+  "scope": "Exact local P2A/B commits on actual F5, evidence storage only, not target branch publication",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "commits": [
+    {
+      "sha": "073be93af5e6465b1755a8ee9fcfd41a89762c0a",
+      "tree": "5adfbf08130913d78ddbe25699334cbd637fb4c8",
+      "parent": "cda543055b36840c1630209bb026e9f912623132"
+    },
+    {
+      "sha": "22233d1a1723f38ce1ed54e285bb06baf736c623",
+      "tree": "a0cc42013032c8139873c9dec8681c4bcba254cc",
+      "parent": "073be93af5e6465b1755a8ee9fcfd41a89762c0a"
+    }
+  ],
+  "bytes": 4024672,
+  "sha256": "8020ff00cae1123f571d931015d8d67e1e898c07959cd38b2d69f198494203d1",
+  "parts": [
+    {
+      "name": "p2ab-actual159.bundle.part-001",
+      "bytes": 1572864,
+      "sha256": "c93f0c380f1e4bdc3d121251898b45904722cfc7a633859ed192573ee6ba94cc",
+      "gitBlob": "f7172cefff468d8952de729da0d1155bd70ab9c4"
+    },
+    {
+      "name": "p2ab-actual159.bundle.part-002",
+      "bytes": 1572864,
+      "sha256": "a49108fc7d9f7e4f97834ab666c7791dcdc1ed6ed0c1938d66841516fdc5ffce",
+      "gitBlob": "d833eb30a0637edbd6c822bd58170b1f60eb0835"
+    },
+    {
+      "name": "p2ab-actual159.bundle.part-003",
+      "bytes": 878944,
+      "sha256": "36b20c7c02783a477fa332d7c22a6059dd4188623067591c84f2ace38b86d114",
+      "gitBlob": "9cf1268093c4dbf2a34fcf7ec03968167f534554"
+    }
+  ]
+}
