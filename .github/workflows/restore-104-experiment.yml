@@ -1,0 +1,116 @@
+name: '#104 isolated restore-only feasibility — NOT release gate'
+on:
+  push:
+    branches: ['experiment/104-f4-restore-47647801496']
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  restore:
+    name: experimental offline restore (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [early, late]
+    steps:
+      - name: Exact prior tested F4 integration source (not experiment branch)
+        uses: actions/checkout@v4
+        with:
+          ref: eaf7b7f6a9e3d6c8a8a49fec5b541aabbb4af632
+          persist-credentials: false
+      - name: Read only isolated experiment harness
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .restore-experiment
+          persist-credentials: false
+      - name: Read immutable original workflow artifact, strictly scoped Actions read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/restore-104"
+          out="$RUNNER_TEMP/restore-104"
+          repo='repos/snowch/c-foundry'
+          gh api "$repo/actions/runs/47647801496" > "$out/run.json"
+          gh api "$repo/actions/jobs/146076665460" > "$out/job.json"
+          gh api "$repo/actions/artifacts/15990734846" > "$out/artifact.json"
+          gh api "$repo/actions/artifacts/15990734846/zip" > "$out/original.zip"
+          python3 .restore-experiment/experiments/restore-104/prepare.py . "$out/original.zip" "$out" --metadata "$out"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Select exact locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore only immutable Linux inputs; never save caches from experiment
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact original tested site
+        run: npm run build
+      - name: Fingerprint exact site
+        id: before
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Generate isolated experiment from untouched baseline checks
+        run: |
+          python3 .restore-experiment/experiments/restore-104/generate.py .
+          for script in tests/restore-104-*.cjs; do node --check "$script"; done
+      - name: Actual new offline guest restores previous genuine learner archive and executes fresh contracts
+        env:
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node tests/restore-104-run.cjs "$SHARD" "$RUNNER_TEMP/restore-104/exact-source.json" "$RUNNER_TEMP/restore-104/c-work.tar.gz"
+      - name: Verify identical tested site after contracts and no tracked source change
+        env:
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          python3 .github/scripts/pages_ci.py verify-site
+          git diff --exit-code HEAD
+      - name: Upload finished experimental shard proof only on success
+        uses: actions/upload-artifact@v4
+        with:
+          name: restore-104-pass-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: test-results/restore-104/passed.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload diagnostic evidence (not proof)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restore-104-diagnostic-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  experiment-union:
+    if: ${{ always() }}
+    needs: [restore]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require complete successful two-guest matrix
+        env:
+          MATRIX_RESULT: ${{ needs.restore.result }}
+        run: test "$MATRIX_RESULT" = success
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: restore-104-pass-*-${{ github.run_attempt }}
+          path: "${{ runner.temp }}/restore-104-proof"
+      - name: Exact disjoint contract union and archive/site/scope identity
+        env:
+          MATRIX_RESULT: ${{ needs.restore.result }}
+        run: python3 experiments/restore-104/union.py "$RUNNER_TEMP/restore-104-proof"
