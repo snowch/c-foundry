@@ -1,0 +1,25 @@
+Native worked-example probe acknowledged 00000000000000000000000000000001 {"monotonicNs": "139535021473103", "wallNs": "1796591559058946362"}
+Native worked-example probe acknowledged 00000000000000000000000000000002 {"monotonicNs": "139535331194653", "wallNs": "1796591559368667902"}
+Native worked-example probe acknowledged 00000000000000000000000000000003 {"monotonicNs": "139535580322052", "wallNs": "1796591559617795550"}
+files-bytes-1 starter Ada  exit 0
+files-bytes-1 edited  fseek: Invalid argument exit 1
+files-bytes-1 compiler error kept separate
+Native worked-example probe acknowledged 0000000000000000000000000000000b {"monotonicNs": "139535782879407", "wallNs": "1796591559820352555"}
+Native worked-example probe acknowledged 0000000000000000000000000000000c {"monotonicNs": "139536448318856", "wallNs": "1796591560485792044"}
+Native worked-example probe acknowledged 0000000000000000000000000000000d {"monotonicNs": "139537117796364", "wallNs": "1796591561155269522"}
+typed-transactions-2 starter duplicate=1 success=0 generation=0 score30=90 count=3 output=77  exit 0
+typed-transactions-2 edited duplicate=0 success=1 generation=1 score30=91 count=4 output=1  exit 0
+typed-transactions-2 compiler error kept separate
+Native worked-example probe acknowledged 00000000000000000000000000000015 {"monotonicNs": "139537732807627", "wallNs": "1796591561770280785"}
+Native worked-example probe acknowledged 00000000000000000000000000000016 {"monotonicNs": "139537972477470", "wallNs": "1796591562009950639"}
+Native worked-example probe acknowledged 00000000000000000000000000000017 {"monotonicNs": "139538205216342", "wallNs": "1796591562242689460"}
+reliability-1 starter controlled_requests=1 controlled_busy=1
+requests=4000 busy_bounded=1 observed_busy_attempts=375 exit 0
+reliability-1 edited controlled_requests=1 controlled_busy=1
+requests=2000 busy_bounded=1 observed_busy_attempts=0 exit 0
+reliability-1 compiler error kept separate
+PASS bounded continuous stdout/stderr drain and actual process-group timeout/cancel/exit cleanup
+PASS real host-native pilot compiler/output/exit and request isolation
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "139542940379582", "wallNs": "1796591566977852710"}
+Native worked-example probe acknowledged aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {"monotonicNs": "139542943222900", "wallNs": "1796591566980696029"}
+PASS actual same-inode guest probe writeback, exact timestamp/nonce/version/route, malformed/wrong marker/ownership rejection and cleanup
