@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-06T13:34:35.000Z",
-  "expires_at": "2026-12-06T14:04:35.000Z",
+  "heartbeat_at": "2026-12-06T13:59:10.000Z",
+  "expires_at": "2026-12-06T14:29:10.000Z",
   "finished_at": null,
-  "outcome": "Parallel F3 attempt2 exact OS active, retained18 successful proof; F4 exact18 successful, learner sole active. No new failures; dependent publication/merge held. Combined downstream exact backup/reviews and F5 helper ready.",
+  "outcome": "F3 actual publication verified all21, exact targeted OS retry succeeded. F4 #158 exact18 successes, final learner active, predecessor hold cleared; independent merge guard active. F5 helper and downstream combined reviewed backup ready.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -319,7 +319,10 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7457446273",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7457541675",
     "https://github.com/snowch/c-foundry/tree/5388bdc7d1c5d76fe4ceb1d033f78d51dd266002/evidence/epoch-216-parallel",
-    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7457891726"
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7457891726",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7458390878",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7458394526",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7458371324"
   ],
   "recovery_history": [
     {
@@ -359,5 +362,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-06T13:34:35.000Z"
+  "updated_at": "2026-12-06T13:59:10.000Z"
 }
