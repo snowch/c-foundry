@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path');
 const context={document:{addEventListener(){}}};context.window=context;vm.createContext(context);
 for(const file of ['lessons','course','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','manual-pages','references','concepts','readings'])vm.runInContext(fs.readFileSync('dist/'+file+'.js','utf8'),context);
 const tests={};fs.mkdirSync('native/examples',{recursive:true});
-const text=x=>x.replace(/<a href="#(.*?)">(.*?)<\/a>/g,'[$2](https://snowch.github.io/c-foundry/#$1)').replace(/<code>(.*?)<\/code>/g,'`$1`').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const text=x=>x.replace(/<a href="#(.*?)">(.*?)<\/a>/g,'[$2](https://snowch.github.io/c-foundry/#$1)').replace(/<a href="assets\/qualified-execution-guide\.txt">(.*?)<\/a>/g,'[$1](https://snowch.github.io/c-foundry/assets/qualified-execution-guide.txt)').replace(/<code>(.*?)<\/code>/g,'`$1`').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
  const content=context.authoredLessons.content[chapter.id];
  let markdown=`# Chapter ${chapter.number}: ${chapter.title}\n\nPart ${chapter.part+1}: ${context.COURSE.parts[chapter.part]}. Teaching baseline: C17.\n\n${content.intro}\n\n## Outcomes\n\n`+content.outcomes.map(x=>'- '+x).join('\n')+'\n\n';

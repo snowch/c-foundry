@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1573983,
-  "sha256": "9edc6547e5208e9dc6a88266ac1fa0544c09821d0f227cbd6c5c7dd6423a770f",
+  "bytes": 1590282,
+  "sha256": "a24153fe35de0ff45048b3b29f10d9fe8ebbefdece54c7f6bb0327155b9ff54b",
   "files": [
     {
       "path": "LICENSE",
@@ -690,6 +690,11 @@
       "sha256": "44de0e4126a7140e0e24d587ce78dc636a58b242f7365f7a88272888c8861f7b"
     },
     {
+      "path": "docs/qualified-execution.md",
+      "bytes": 16890,
+      "sha256": "b59d75a8ac93a2b512b88f252d67f3a7d827fedc544145e945e09bb0ef2cf445"
+    },
+    {
       "path": "docs/review.md",
       "bytes": 11406,
       "sha256": "34bb31405f62a889f767a7628eccf6a62aaf046f7ede3e77b18ff8edc7570675"
@@ -1041,8 +1046,8 @@
     },
     {
       "path": "native/chapters/files-bytes/README.md",
-      "bytes": 37329,
-      "sha256": "72a44dbfd08938e15619ea0553a46c00786ba2395281c89e637ebefe1a85680c"
+      "bytes": 38290,
+      "sha256": "b6fd4574dcca920c2a873af09e830a8ee0bb08238a6ecacd82ecd0bd02215577"
     },
     {
       "path": "native/chapters/first-program/README.md",
@@ -1291,8 +1296,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 21603,
-      "sha256": "efdf3bc2d4e755fa1303059cc93d9c3d9be6831ee5abde4772280a2a59d749a7"
+      "bytes": 22561,
+      "sha256": "22a617f3c4c138c8eb8e14d56dde0ab615b34eb3b467d9bba947e1a39644537b"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -2311,8 +2316,8 @@
     },
     {
       "path": "native/examples/files-bytes-5/README.md",
-      "bytes": 4351,
-      "sha256": "c7ac64b427179e4901b143650c11ffeeb4d69712d624356aefa7bd73407f742b"
+      "bytes": 5312,
+      "sha256": "7a020163ee8c4bba553d3e2d16b8244997d9dcd34bc454fb7afd55a223e08ba7"
     },
     {
       "path": "native/examples/files-bytes-5/main.c",
@@ -5460,6 +5465,51 @@
       "sha256": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7"
     },
     {
+      "path": "native/qualified-execution/arithmetic.c",
+      "bytes": 426,
+      "sha256": "37223e2b5734a938f7bbe1f4dbdb1e01444df7f1a3a8a4f8eda7e387aef2872a"
+    },
+    {
+      "path": "native/qualified-execution/debian-packages.txt",
+      "bytes": 1216,
+      "sha256": "fa0bad625af82515aefc677759923407f74c4c3fadd97841d07eb800a7030e41"
+    },
+    {
+      "path": "native/qualified-execution/driver.c",
+      "bytes": 2943,
+      "sha256": "86055cbab01320a4b44a1e42e452c2ea87eddee8162db86aa484aab2caef0f2d"
+    },
+    {
+      "path": "native/qualified-execution/evidence.txt",
+      "bytes": 7233,
+      "sha256": "8e91554b5aea5e80608972e14bd2b92032ddeb847efd78e280bd1c5daff3239f"
+    },
+    {
+      "path": "native/qualified-execution/leak.c",
+      "bytes": 569,
+      "sha256": "e65563ccc0a97b2707480f0109eba2be757253d704b7a8055fe1f0a3938a12c0"
+    },
+    {
+      "path": "native/qualified-execution/neon.c",
+      "bytes": 550,
+      "sha256": "60c91398769a2ac9dd51d8c3fc818248555014de03bd5ead56f3420cfcd38ad4"
+    },
+    {
+      "path": "native/qualified-execution/packed.h",
+      "bytes": 395,
+      "sha256": "f403422f3ef499611c69ca70a81a61f71c56fdba740837bb9068a20cca1dc453"
+    },
+    {
+      "path": "native/qualified-execution/sve.c",
+      "bytes": 575,
+      "sha256": "0a6910bef3aea1910e9d88b38b587468c98c6bfedb9db855a11718fa9c672d71"
+    },
+    {
+      "path": "native/qualified-execution/sync.c",
+      "bytes": 858,
+      "sha256": "14068dd1161901d8510fda18a7ce86dda3b94b905cdc813863e6fb9354c42aee"
+    },
+    {
       "path": "tools/build_browser_linux.py",
       "bytes": 2960,
       "sha256": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627"
@@ -5700,6 +5750,11 @@
       "sha256": "708a6e30a874d96fbd9aa592bc9c216ca25637772a5ee4794da096b8eebc05a8"
     },
     {
+      "path": "tools/check_qualified_execution.py",
+      "bytes": 13134,
+      "sha256": "5fc979f0ba9afd0844961b32617d258ec6285d35c3f8527ca7babb5c43c7d965"
+    },
+    {
       "path": "tools/check_reader_compatibility.py",
       "bytes": 2741,
       "sha256": "189cc94bbc6d2101b61af2e22432349bbcc01a9721587e10bb29bed8a980ace7"
@@ -5881,8 +5936,8 @@
     },
     {
       "path": "tools/sync_readings.cjs",
-      "bytes": 8783,
-      "sha256": "73bde39d79f860582978bcae355ba6b3ebd2db66f2b062edc8e6007074687d84"
+      "bytes": 8935,
+      "sha256": "fea31f590fb9a4fb2268e22fba0c6de4c907db4e1c9e0131a689c63c4760a83d"
     }
   ]
 }
