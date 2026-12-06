@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 213,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-05T23:29:47.393Z",
+  "epoch": 214,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-06T02:55:26.902Z",
   "role": "implementation",
-  "started_at": "2026-12-05T23:29:47.393Z",
-  "heartbeat_at": "2026-12-06T01:09:42.342Z",
-  "expires_at": null,
-  "finished_at": "2026-12-06T01:09:42.342Z",
-  "outcome": "Independent #150 merged actual main4e456107 all18 PR checks success; actual main publication47588676006 14 success/3 guest+browser active, no failures; all owner #151\u2013153 implemented independently tested actual-main prepared, F1 final ffe410cf exact npm+reviews and optional independent OS capacity d4d456, G offline and prefetch durable, #154 GPU adapter external limit. No open PR, next exact #150 publication verification then actual eligible F1/new package PR. Goal active.",
+  "started_at": "2026-12-06T02:55:26.902Z",
+  "heartbeat_at": "2026-12-06T02:55:26.902Z",
+  "expires_at": "2026-12-06T03:15:26.902Z",
+  "finished_at": null,
+  "outcome": "Actual #150 production workflow successful; independent public identity verification and next F1 candidate submission.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -290,5 +290,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-06T01:09:42.342Z"
+  "updated_at": "2026-12-06T02:55:26.902Z"
 }
