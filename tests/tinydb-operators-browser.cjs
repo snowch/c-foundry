@@ -91,13 +91,64 @@ const cases={
    await expect(page.locator('[data-operators-transfer]')).toHaveText('Transfer checked previously in this browser.');
    assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
   }
-  await page.goto(url+'#/chapter/typed-joins/practice');await expect(page.locator('.practice-content')).toBeVisible();
-  await expect(page.locator('.launch-command')).toHaveText('make project PROJECT=tinydb-operators');
-  const practiceEditor=page.locator('#editor');
-  await expect(practiceEditor).toHaveValue(fs.readFileSync('native/examples/typed-joins-4.c','utf8').replace('left=4,right=5,pairs=6','left=16,right=16,pairs=256').replace('heads=4,row_sort=10,pair_sort=12','heads=1,row_sort=30,pair_sort=255'));
-  await page.locator('#run-button').click();await page.waitForFunction(()=>!document.querySelector('#editor').readOnly);
-  assert.equal((await page.locator('#output').textContent()).trim(),cases['typed-joins/4'][2]);
+  for(const chapter of ['typed-selection','typed-joins']){
+   const selection=chapter==='typed-selection';
+   const route=chapter+'/'+(selection?'3':'4');
+   await page.goto(url+'#/chapter/'+chapter+'/practice');
+   const practice=page.locator('.practice-content'),panel=practice.locator('.execution-panel');
+   await expect(practice).toBeVisible();
+   await expect(practice.getByRole('heading',{name:'Inline warm-up (not the checkpoint)'})).toBeVisible();
+   await expect(practice.getByRole('heading',{name:'Implement your changes'})).toHaveCount(0);
+   await expect(practice).toContainText('This is not your TinyDB project and the inline output is not a checkpoint check.');
+   await expect(practice).toContainText(path);
+   await expect(practice.getByRole('link',{name:'checkpoint 11',exact:true})).toHaveAttribute('href','#/capstone/tinydb-checkpoint-eleven');
+   await expect(practice.getByRole('link',{name:selection?'the next practice':'the preceding practice'})).toHaveAttribute('href','#/chapter/'+(selection?'typed-joins':'typed-selection')+'/practice');
+   if(selection){
+    const oracle=practice.getByRole('link',{name:'row oracle in lesson 1'});
+    await expect(oracle).toHaveAttribute('href','#/chapter/typed-selection/1');
+    await expect(practice.getByRole('link',{name:'lesson 3'})).toHaveAttribute('href','#/chapter/typed-selection/3');
+    await expect(practice).toContainText('estimator draft');
+    await oracle.focus();await oracle.press('Enter');
+    await expect(page.locator('h1:visible')).toBeFocused();
+    await expect(page.locator('#editor')).toHaveValue(fs.readFileSync('native/examples/typed-selection-1.c','utf8').replace('score_hi=90','score_hi=100'));
+    await page.goBack();await expect(practice).toBeVisible();
+    await expect(panel).toContainText('expect failures until the next practice is implemented');
+   }else{
+    await expect(practice).toContainText('Changing constants does not run or measure the actual joins');
+    await expect(panel).toContainText('both selection orders and all three actual joins against independent fixtures');
+   }
+   await expect(panel).toContainText('retain your ten prior edited modules');
+   await expect(panel).toContainText('restore your work archive first if starting a fresh guest');
+   await expect(panel).toContainText('Edit a course file in this browser');
+   await expect(panel).toContainText('Run edited source in Linux');
+   await expect(panel.locator('.launch-command')).toHaveText('make project PROJECT=tinydb-operators');
+   const practiceEditor=page.locator('#editor');
+   let practiceSource=fs.readFileSync('native/examples/'+route.replace('/','-')+'.c','utf8');
+   for(const [before,after] of cases[route][1])practiceSource=practiceSource.replace(before,after);
+   await expect(practiceEditor).toHaveValue(practiceSource);
+   await page.locator('#run-button').click();await page.waitForFunction(()=>!document.querySelector('#editor').readOnly);
+   assert.equal(await page.locator('#engine-status').textContent(),'Run finished');
+   assert.equal((await page.locator('#output').textContent()).trim(),cases[route][2]);
+   const launch=panel.getByRole('link',{name:'Open Browser Linux'});
+   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
+    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),chapter+' practice overflow '+width+' '+theme);
+    await expect(launch).toBeVisible();
+   }
+   await launch.focus();await expect(launch).toBeFocused();await launch.press('Enter');
+   await page.waitForURL('**/#/linux/'+chapter+'/make%20project%20PROJECT%3Dtinydb-operators/practice');
+   await expect(page.locator('#linux-command')).toHaveText('make project PROJECT=tinydb-operators');
+   if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();
+   await expect(select).toHaveValue(path);
+   await expect(editor).toHaveValue(changed);
+   await expect(page.getByRole('button',{name:'Run edited source in Linux'})).toBeEnabled();
+   await expect(page.locator('#linux-return')).toHaveAttribute('href','#/chapter/'+chapter+'/practice');
+   await page.locator('#linux-return').focus();await page.keyboard.press('Enter');
+   await expect(practice).toBeVisible();
+   await expect(practiceEditor).toHaveValue(practiceSource);
+   assert.equal(await page.locator('[data-project-complete]').isChecked(),false);
+  }
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS actual checkpoint 11 responsive predictions, source selection/export, current offline retained source and terminal practice launch');
+  console.log('PASS actual checkpoint 11 responsive predictions, source selection/export, current offline retained source and both two-context keyboard practice launches');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -2,7 +2,7 @@
   "baseline": "d4d456569a974258a69b7fd2e70bbc5995643afe",
   "chapter": 65,
   "part": 11,
-  "reviewedItems": 277,
+  "reviewedItems": 283,
   "routes": {
     "#/chapter/typed-joins": {
       "prerequisites": [
@@ -38,14 +38,16 @@
       "prerequisites": [
         "Complete typed selection before joining two copied results."
       ],
-      "reviewedItems": 58
+      "reviewedItems": 64
     }
   },
   "rationales": {
-    "f2": "Typed selection preserves all row fields, bounded estimates and copied collaborator outputs; nested, merge and hash joins preserve all pair identities, repeated scores and collision equality. Vary concrete transfer questions and persist independent evidence without marking completion."
+    "f2": "Typed selection preserves all row fields, bounded estimates and copied collaborator outputs; nested, merge and hash joins preserve all pair identities, repeated scores and collision equality. Vary concrete transfer questions and persist independent evidence without marking completion.",
+    "f2-practice": "Separate bounded inline warm-ups from actual cumulative operator implementation; expose checkpoint 11, full learner source and command, preserve ten prior edited modules and require both selection and joins."
   },
   "evidence": {
-    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Provisional F1 dependency; independent accepted-base review and hosted gates mandatory."
+    "f2": "Actual native caller, original/transfer inline source, explicit wrong/correct cross-tab transfer marker tests and exact mirrors. Provisional F1 dependency; independent accepted-base review and hosted gates mandatory.",
+    "f2-practice": "Current rendered practice routes and focused browser coverage distinguish estimator/row oracle/model from actual learner file; keyboard, responsive, offline source chooser and launch/return tests. No emulated guest run claimed."
   },
   "fields": [
     {
@@ -3099,20 +3101,26 @@
       "source": "dist/readings.js",
       "field": "project.p.3",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Extend the example from Compare controlled bounded operator work."
+          "Implement these tasks in your actual learner project at checkpoint 11."
         ],
         [
           "a2",
           "add",
           null,
-          "The tasks below are changes for you to make; the page does not implement them automatically."
+          "Continue the typed selection from the preceding practice and complete the joins in the same file."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The page does not implement them automatically."
         ]
       ]
     },
@@ -3121,24 +3129,40 @@
       "source": "dist/readings.js",
       "field": "project.a.4",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Compare controlled bounded operator work"
+          "checkpoint 11"
         ]
       ]
     },
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.5",
+      "field": "project.a.5",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "the preceding practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.6",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3151,10 +3175,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.6",
+      "field": "project.li.7",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3167,10 +3191,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.7",
+      "field": "project.li.8",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3183,10 +3207,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.8",
+      "field": "project.li.9",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3211,10 +3235,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.9",
+      "field": "project.li.10",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3233,60 +3257,82 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.10",
+      "field": "project.h2.11",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Implement your changes"
+          "Inline warm-up (not the checkpoint)"
         ]
       ]
     },
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.p.11",
+      "field": "project.p.12",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The editor continues your saved draft of the chapter example."
+          "This inline editor continues your saved constant-display model from lesson 4."
         ],
         [
           "a2",
           "add",
           null,
-          "Changes here also appear when you return to that lesson."
+          "Changing constants does not run or measure the actual joins; the join excerpts in lessons 1–3 compare pair identities."
         ],
         [
           "a3",
           "add",
           null,
-          "Edit the source, choose Run code, and inspect Console."
+          "Edit it, choose Run code, and inspect Console."
         ],
         [
           "a4",
           "add",
           null,
-          "Use Input for any test input your program reads."
+          "This is not your TinyDB project and the inline output is not a checkpoint check."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Use Browser Linux below to edit native/projects/tinydb/operators.c in your cumulative learner project."
         ]
       ]
     },
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.h2.12",
+      "field": "project.a.13",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "lesson 4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/typed-joins/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.14",
+      "severity": "moderate",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3299,10 +3345,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.13",
+      "field": "project.li.15",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3315,10 +3361,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.14",
+      "field": "project.li.16",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3331,10 +3377,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.li.15",
+      "field": "project.li.17",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3347,10 +3393,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.p.16",
+      "field": "project.p.18",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3369,10 +3415,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.section.17.aria-label",
+      "field": "project.section.19.aria-label",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3385,10 +3431,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.h2.18",
+      "field": "project.h2.20",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3401,10 +3447,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.19",
+      "field": "project.p.21",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3435,26 +3481,38 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.20",
+      "field": "project.p.22",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Run the portable audit and inspect its independent fixtures in Browser Linux."
+          "In your learner tree in Browser Linux, retain your ten prior edited modules (restore your work archive first if starting a fresh guest)."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "In Edit a course file in this browser, select native/projects/tinydb/operators.c and choose Run edited source in Linux to apply your draft and check the actual checkpoint 11 contract."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "This command checks both selection orders and all three actual joins against independent fixtures, not the inline model."
         ]
       ]
     },
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.pre.21",
+      "field": "project.pre.23",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3467,10 +3525,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.22",
+      "field": "project.a.24",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3483,10 +3541,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.button.23",
+      "field": "project.button.25",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3499,10 +3557,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.24",
+      "field": "project.a.26",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3515,10 +3573,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.p.26",
+      "field": "project.p.28",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3543,10 +3601,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/execution.js",
-      "field": "project.a.27",
+      "field": "project.a.29",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3559,10 +3617,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.label.28",
+      "field": "project.label.30",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3575,10 +3633,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.nav.30.aria-label",
+      "field": "project.nav.32.aria-label",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3591,10 +3649,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.a.31",
+      "field": "project.a.33",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",
@@ -3607,10 +3665,10 @@
     {
       "route": "#/chapter/typed-joins/practice",
       "source": "dist/readings.js",
-      "field": "project.a.32",
+      "field": "project.a.34",
       "severity": "moderate",
-      "rationale": "f2",
-      "evidence": "f2",
+      "rationale": "f2-practice",
+      "evidence": "f2-practice",
       "items": [
         [
           "a1",

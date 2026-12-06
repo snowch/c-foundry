@@ -78,3 +78,24 @@ rather than the actual range action's sorted output. The final reading
 displays observed reference counts as an editable constant model; changing
 those constants does not measure actual work. Actual native project/benchmark
 actions independently compute the relevant results and counts.
+
+
+## Practice: learner project versus inline warm-up
+
+Both typed-operator practice pages separate the inline draft from the actual
+cumulative checkpoint 11 implementation. The inline selection draft is the
+lesson-3 estimator; the lesson-1 full-row oracle is linked independently.
+The inline join draft is the lesson-4 constant-display model, not measured
+work or an implementation of joins. Each practice links to the real
+checkpoint and opens the Browser Linux learner command with
+`native/projects/tinydb/operators.c` selected, retaining the previous ten
+learner modules. The selection practice begins the implementation; the whole
+contract is expected to fail until the joins are also implemented. The join
+practice continues the same learner file and checks both selection orders and
+all three joins with the independent caller. The practice browser test
+verifies keyboard navigation and return context, responsive light/dark
+layouts, independent draft retention, and the same actual learner source
+selected from either practice even after offline reload; it does not claim
+a running guest. The Part 11 hub has 31 reading routes, including all seven
+typed-operator readings, and retains the existing copied-column first route
+and checkpoint-9 primary entry.
