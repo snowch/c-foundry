@@ -1,0 +1,18 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "parent": "48c05bf9824ea2c00699ac48715f5dd8292cf98b",
+  "commit": "b710087687843ad9ade9418ba3964b968bf73e51",
+  "tree": "851014325809fd28ef9d929f090101da824f3b6b",
+  "scope": "NE6 pre-UI clarity correction only; host GCC Debian14.2.0-19 only; actual guest/browser/offline/archive restore/deployment pending; Clang unavailable",
+  "hostBuildRecords": 30,
+  "hostProgramRecords": 29,
+  "files": {
+    "sol229-160-ne6-correction.bundle": "c6eedd9d1f26ee93410841660cf0d7ce751ecaf0f74e1cac521fb6d047cea161",
+    "native-ne6-corrected-host-receipts.json": "bd4ffcbf5d4aa5c7e8212bacb86c2c23440631ce2b925c074a6667ef4b23aec8",
+    "native-ne6-corrected-host.log": "dfdf5d638c4355b460fb5204461826ef92cf1e3584f5f4df247fc9f32679ffbe",
+    "native-ne6-corrected-route-data.log": "feee72d21df34b328a05fc5d51f12d8c7cd13969b0215142e5e4c988a113791e",
+    "native-ne6-corrected-original-examples.log": "1d792d3e02fcd748e3a557d71b21113fa295d1b29d88c523efc981b4b04265e2",
+    "native-ne6-corrected-original-f3.log": "40e17d76e8ac02c8067c751976fa517766a0111baf231d6712245909932e134c",
+    "sol229-160-ne6-correction-handoff.md": "981b390046b4ab708cf6a67b1d22ecc08e892fd43f5b58d99b41b48167c4c54d"
+  }
+}

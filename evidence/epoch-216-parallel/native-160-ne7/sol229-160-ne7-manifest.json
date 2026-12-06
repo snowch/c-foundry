@@ -1,0 +1,24 @@
+{
+  "base": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+  "baseTree": "d92b552e7a34d1e367565dc46d3e019e835084b7",
+  "commit": "31bf969b5ac62a824f865e44e986004508aed1e5",
+  "tree": "c1f45bb1aa34978a3c825f6635530be9ac89ddc7",
+  "scope": "NE7 current F5 preparation only; native GCC host evidence; Clang unavailable; actual browser/guest/offline/full guest archive/deployment pending",
+  "hostBuildRecords": 30,
+  "hostProgramRecords": 29,
+  "archiveRestoredOrdinaryProjectChecks": 17,
+  "independentGate": "pending",
+  "files": {
+    "sol229-160-ne7.bundle": "00f2433e99b861f8fb791d21d85ebba534ec1be6fd21f613b411dff67b952801",
+    "sol229-160-ne7-handoff.md": "d7dbf282accc0bbd947f20d0b9eb9e175406cc5fdc6291eed002bf6e9ee87e7d",
+    "sol229-160-ne7-host-receipts.json": "0f4329319290bbd08c3ba6ea8b9419a12ac3dc9d1479baa195a76209b83326ef",
+    "sol229-160-ne7-host.log": "bb6f35172cd630165dadd614f0365e3b35f6a06dd4182446a3b4ce767d9ea66c",
+    "sol229-160-ne7-route-data.log": "758ae466d9ff343a0fd51d2ec0324a4f0d26dc53ef0f7f7a3d6f4a1f37acf1f7",
+    "sol229-160-ne7-original-examples.log": "555f7341463a5711b13dc8b58ee463edaa908bc5678c98b091e5920365217860",
+    "sol229-160-ne7-original-f5.log": "be81f660d5be22d639fc424d1585a0871d4a1baf916c0132a9787c3832820447",
+    "sol229-160-ne7-original-archive.log": "763381d3cdba5b0d626384d7d0568fc4c8c3a5da2b8d05aabb8c640d0bc48ce2",
+    "sol229-160-ne7-host-archive-receipts.json": "710bfa7dc2a292e5142e411682a8f75d35f87e5bf080ba18a4597b6f9efd858e",
+    "sol229-160-ne7-host-archive.log": "a4f1fc30fc79a3d78ac70a9a9f2a32ba984ca334ed3f2d9a8abf14c1c95beb7e",
+    "sol229-160-ne7-bundleverify.log": "c071056d5fd76ee5bd250572f7becc3c6814ebf4954c86785271803f9d4dcc8a"
+  }
+}
