@@ -14,8 +14,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 8. Concurrency in C | 10 | 29 | 49 | 4254 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 8 | 24 | 40 | 2724 |
-| **Total** | **68** | **282** | **428** | **26925** |
+| 11. Advanced TinyDB | 8 | 24 | 40 | 2750 |
+| **Total** | **68** | **282** | **428** | **26951** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -82,7 +82,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [59. Parallel scaling and work partitioning](chapter-59.json) | 4 | 359 |
 | [60. Arithmetic intensity and resource bounds](chapter-60.json) | 4 | 141 |
 | [61. Composing columnar operators](chapter-61.json) | 5 | 208 |
-| [62. Filtered column aggregates](chapter-62.json) | 5 | 200 |
+| [62. Filtered column aggregates](chapter-62.json) | 5 | 226 |
 | [63. Richer queries](chapter-63.json) | 5 | 277 |
 | [64. Multiple clients, one safe writer](chapter-64.json) | 5 | 391 |
 | [65. Concurrent readers and isolation](chapter-65.json) | 5 | 327 |
@@ -116,7 +116,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 24802 current fields across 789 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
-- [TinyDB capstone / checkpoints 1–10](tinydb-capstone.json): 5636 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+- [TinyDB capstone / checkpoints 1–10](tinydb-capstone.json): 5859 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
 - [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
 

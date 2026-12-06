@@ -17,8 +17,12 @@ typedef struct {
  * copied in storage order. Empty selection has zero sum/min/max and false
  * has_rows (not SQL NULL). All nonnull objects occupy separate valid storage.
  * Invalid input or collaborator failure leaves the caller's output unchanged.
- * Neither action mutates input. Mode is forwarded to each filter; no new ISA
- * path or performance claim is inferred from this composition. */
+ * Neither action mutates input. Mode is forwarded to each filter and governs
+ * the optional SUM specialization. AUTO may reduce complete batches with
+ * guarded x86-64 SSE2; rejected lanes contribute zero, tails remain scalar.
+ * PORTABLE selects scalar source for SUM (compiler optimization is separate).
+ * Portable-only learner code is valid. Gather and min/max stay scalar in
+ * both paths; no new result field, ISA guarantee or performance claim. */
 DbStatus db_column_analytics(const DbColumnSnapshot *snapshot, int lo, int hi,
                              DbColumnMode mode, DbAnalyticsResult *out);
 /* A fresh owned snapshot of the initialized app each time. */

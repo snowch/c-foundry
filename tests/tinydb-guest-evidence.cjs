@@ -191,6 +191,7 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
 const analyticsOutput=[
  'analytics range: masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90; fresh count=6 sum=513',
  'analytics oracle: 5151 ranges x 2 modes; all counts 0..16; max sum=1600',
+ 'analytics oracle: all 16 full-batch masks',
  'PASS TinyDB checkpoint 10: composed masks, row oracle, aggregates, fresh action and rejection'
 ];
 function assertAnalyticsJourney(lines){
