@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T04:26:44.124Z",
   "role": "implementation",
   "started_at": "2026-12-06T04:26:44.124Z",
-  "heartbeat_at": "2026-12-06T08:13:24.000Z",
-  "expires_at": "2026-12-06T08:43:24.000Z",
+  "heartbeat_at": "2026-12-06T08:36:15.000Z",
+  "expires_at": "2026-12-06T09:06:15.000Z",
   "finished_at": null,
-  "outcome": "F3 original17 success, native15m cap cancelled, browser44m55s passed; reference26/208 and POSIX22 pass, cumulative learner only active. Consolidated native25/browser60 exact local patch; wait learner terminal before committing and new independent review/CI.",
+  "outcome": "F3 original run native cap only, actual13 restore passed. Corrected head ec2f291e native25/browser60 exact, fresh independent technical and learner approvals, new exact full CI active. F4 guard updated. All exact downstream bundles backed up.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -286,7 +286,13 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7453624602",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7453832041",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7453860775",
-    "https://github.com/snowch/c-foundry/tree/evidence/epoch-215-cumulative-backup/evidence/epoch-215-backup"
+    "https://github.com/snowch/c-foundry/tree/evidence/epoch-215-cumulative-backup/evidence/epoch-215-backup",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7454421165",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7454433478",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7454451221",
+    "https://github.com/snowch/c-foundry/pull/157#issuecomment-7454495949",
+    "https://github.com/snowch/c-foundry/actions/runs/47628160208",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7454440003"
   ],
   "recovery_history": [
     {
@@ -317,5 +323,5 @@
       "previous_blob_sha": "3bab2c68a26a1592f598d7eea30db7a18423e6ce"
     }
   ],
-  "updated_at": "2026-12-06T08:13:24.000Z"
+  "updated_at": "2026-12-06T08:36:15.000Z"
 }
