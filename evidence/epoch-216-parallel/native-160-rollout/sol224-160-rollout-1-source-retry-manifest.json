@@ -1,0 +1,71 @@
+{
+  "base": "f1da7ebde6c256abf14fc3788d6ac88428a69d95",
+  "candidate": "1cb55b5cc39c7a158668b65914f7005260d5d449",
+  "tree": "25ad438b5453ff29ecf4c32af26abafab13506b7",
+  "scope": "source loading synchronous failure retry correction only; no actual guest qualification",
+  "bundle": {
+    "path": "/workspace/scratch/sol224-160-rollout-1-source-retry.bundle",
+    "sha256": "a6f32cef0f8e303c641f3b261054e747f04ee8650ed1f4b6fe2f6d1b47582736",
+    "bytes": 3271
+  },
+  "sourceOnlyRelease": {
+    "id": "81eccc4b0962804f11511b0c68e78cb2011d3a5a424de12b6138b7fbbe785ae6",
+    "receiptSha256": "fed330b63a69d8108ac17f68e878c72f02f422a425c092af4917adc9055669f1",
+    "files": 251,
+    "bytes": 56524559
+  },
+  "files": [
+    {
+      "path": "dist/browser-linux.js",
+      "old": {
+        "blob": "72e57dc837907f5e2f55131c779e31c1e4d11855",
+        "bytes": 45811,
+        "sha256": "19f525b3cce29e829d7653f0524dccc88149d10837c72ccc3b00dd44d83d34ec"
+      },
+      "new": {
+        "blob": "7f773b1c9a8d5027bbf45b4a274f9ad488736ecf",
+        "bytes": 46003,
+        "sha256": "20725355daadea02c537e907086c9a4e8033e6dcfe8dd8b187ab65823c0ebfaa"
+      }
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "old": {
+        "blob": "26c72d6feecffcb934334227890f2471aecab14c",
+        "bytes": 3704228,
+        "sha256": "2f057646a7b7c0e71836ff81ae8f0ba63c04fd1208057afe195403bac421b7e3"
+      },
+      "new": {
+        "blob": "eee71c4cba57aae768772b88c9203df63a39cff9",
+        "bytes": 3712064,
+        "sha256": "19ea43dd7a36a6daf38c24312958b697456ac07de89ee5fe4195d77f6e006629"
+      }
+    },
+    {
+      "path": "tests/native-rollout-runtime-fixtures.cjs",
+      "old": {
+        "blob": "5630b5c8e386ba6e17546ffc5184eb204e91c3d0",
+        "bytes": 3699,
+        "sha256": "10a8a4f747b35d7b3bf58f8776a136782d921482d45162cddc590fbbb9fb06fc"
+      },
+      "new": {
+        "blob": "4f4aa60a3935b036e02cafe0129020c6d6eef7fd",
+        "bytes": 3995,
+        "sha256": "11221aaeaeff281c7613aaf307cce8301be17c6d144adda2ae8e8652768e8af5"
+      }
+    },
+    {
+      "path": "tests/shared-runtime-audit.cjs",
+      "old": {
+        "blob": "80ba2970af6a71653a9081fdb3d6d3e538d80894",
+        "bytes": 28949,
+        "sha256": "763f5be8fa399adc3d6d3270cf0c71ed4d6fe2fa51fe7b808d1b8d3e055cb0e4"
+      },
+      "new": {
+        "blob": "24a79696c004f1b04ae7096329e4a24125087c71",
+        "bytes": 28975,
+        "sha256": "1bd366f7608d45acb9f0cc6078b13d02ccaad45e4ef106c35bfe80e4648fdee7"
+      }
+    }
+  ]
+}
