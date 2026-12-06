@@ -215,3 +215,61 @@ PR revision, verify cancellation/skips cannot satisfy the full required
 gate, and preserve main-only exact artifact publication. Local tests
 check the exact workflow expression and gate mapping; hosted behavior
 remains to be independently verified.
+
+
+## Measured F3 native and browser job capacity correction (6 December 2026)
+
+The original coverage table above describes the historical split. The native
+job retains the exact checkout, Dockerfile/toolchain, command sequence, compiler
+and sanitizer coverage, diagnostics, independent controls and required
+`native` check. Native is still a mandatory deployment dependency. Its bounded
+job cap is changed from **15 minutes to 25 minutes**, not as a speed improvement
+or an assumption that any test passed.
+
+Actual hosted observations: F2 PR #156 [run 47610499945, native
+145958832835](https://github.com/snowch/c-foundry/actions/runs/47610499945/job/145958832835)
+completed in 838 seconds; F2 main [run 47615536808, native
+145974708819](https://github.com/snowch/c-foundry/actions/runs/47615536808/job/145974708819)
+completed in 583 seconds. These include toolchain image creation and the full
+native workload, not a physical CPU benchmark. The F3 PR #157 initial exact-head
+[run 47622068855, native
+145995163322](https://github.com/snowch/c-foundry/actions/runs/47622068855/job/145995163322)
+was cancelled after 915 seconds (07:16:53–07:32:08 UTC). Its Docker image
+completed in 61 seconds; the native command ran 07:18:01–07:32:06 UTC.
+The actual unsanitized CP12/13 GCC and Clang checks passed. At 07:31:57.688
+the job began the existing F2 GCC-sanitized operators checker; at
+07:32:06.455 GitHub reported `The operation was canceled.` There was no
+unexpected compiler, sanitizer or assertion failure in the captured prefix.
+The cancellation coincides with the configured job-wide 15-minute cap;
+the platform did not supply a more specific reason. Remaining native
+checks were not executed, so no success is inferred.
+
+The bounded extra ten minutes accommodates observed native workload growth and
+runner variation without relying on an unchanged retry. Actual F3 full native
+duration remains to be measured on the corrected integrated head.
+
+The same initial F3 [browser job 145995163337](https://github.com/snowch/c-foundry/actions/runs/47622068855/job/145995163337)
+succeeded after 2695 seconds (07:16:53–08:01:48 UTC), only five seconds below
+its 45-minute job cap. All 46 actual browser/hub commands passed; their
+decoded command timings sum to 2632.179 seconds, including the new F3
+browser journey (92.175 seconds). Chromium installation and exact site
+build took 21 and 20 seconds. F2 PR/main browser jobs took 2307 and 2587
+seconds, respectively, with 45 commands; this difference is observed
+workload and runner variation, not a controlled speed comparison.
+
+The F3 PR correctly skipped the main-only Pages setup and artifact upload.
+In the actual F2 main [browser job 145974708832](https://github.com/snowch/c-foundry/actions/runs/47615536808/job/145974708832),
+the Pages artifact (439,369,188 bytes) upload took 14 seconds; actual F1
+main upload also took 14 seconds. The five-second F3 PR margin would not
+cover even that observed upload on a comparable main runner. The bounded
+browser cap is therefore changed from **45 to 60 minutes**. All existing
+browser/hub commands, before/after exact-checkout site identity,
+diagnostic artifact, main-only tested site upload and gate dependencies
+remain unchanged.
+
+These bounded capacity corrections are not a promise that later workloads
+fit, a test reduction, a retry policy, or a performance claim. Keep the
+static, guest, portability and exchange caps unchanged; preserve all
+required contexts, the fail-closed aggregate, exact-head gates and
+main-only deployment. Do not widen the existing restored-phase object
+reuse or cache any test outcome.

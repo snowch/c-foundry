@@ -48,6 +48,94 @@ class PagesCI(unittest.TestCase):
         native = workflow.split("\n  native:", 1)[1].split("\n  portable:", 1)[0]
         self.assertIn("make check-projects SANITIZE=1 && python3 tests/project-profile-diagnostics.py && make check-structures", native)
 
+    def assert_bounded_capacity_preserves_required_gate(self, workflow):
+        sections = dict(re.findall(r"^  ([a-z0-9-]+):\n(.*?)(?=^  [a-z0-9-]+:\n|\Z)", workflow, re.M | re.S))
+        native, browser = sections["native"], sections["browser-checks"]
+        # This is the measured F3 capacity correction, not permissive or
+        # unlimited jobs. Static and guest caps remain unchanged.
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", native), ["25"])
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", sections["static-checks"]), ["15"])
+        self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", browser), ["60"])
+        for job in GUEST_SHARDS:
+            self.assertEqual(re.findall(r"(?m)^    timeout-minutes: (.+)$", sections[job]), ["90"])
+        self.assertNotRegex(native, r"(?m)^ +if:")
+        self.assertNotRegex(native, r"(?m)^    (needs|strategy):")
+        self.assertNotIn("continue-on-error:", native)
+        self.assertEqual(native.count("docker build -f .github/native/Dockerfile -t c-foundry-native ."), 1)
+        self.assertEqual(native.count("c-foundry-native sh -c '"), 1)
+        self.assertIn("make check-projects && make check-projects CC=clang && make check-projects SANITIZE=1 && python3 tests/project-profile-diagnostics.py", native)
+        self.assertNotRegex(browser, r"(?m)^    (if|needs|strategy):")
+        self.assertNotIn("continue-on-error:", browser)
+        # Inspect each complete step body, irrespective of YAML key order.
+        # A false condition placed after a run key must not silently pass.
+        browser_entries = re.findall(r"^      - name: ([^\n]+)\n(.*?)(?=^      - name: |\Z)", browser, re.M | re.S)
+        browser_steps = dict(browser_entries)
+        self.assertEqual(len(browser_entries), len(browser_steps))
+        allowed_conditions = {
+            "Restore predecessor cache for locked inputs only": "steps.locked-input-cache.outputs.cache-hit != 'true'",
+            "Discard generated state and verify locked inputs": "steps.locked-input-cache.outputs.cache-hit != 'true'",
+            "Save browser verification screenshots and logs": "always()",
+            "Configure GitHub Pages": "github.ref == 'refs/heads/main'",
+            "Upload current tested site": "github.ref == 'refs/heads/main'",
+        }
+        self.assertTrue(set(allowed_conditions) <= set(browser_steps))
+        for name, body in browser_steps.items():
+            self.assertEqual(re.findall(r"(?m)^        if:[ \t]*(.*)$", body),
+                             [allowed_conditions[name]] if name in allowed_conditions else [],
+                             "Unexpected/missing browser step condition: " + name)
+        self.assertIn("        run: npm run build\n", browser_steps["Build exact checkout"])
+        self.assertIn("        run: python3 .github/scripts/pages_ci.py run browser-checks\n",
+                      browser_steps["Test shared controls, browser journeys and focused lab hubs"])
+        before, after = browser_steps["Verify site before testing"], browser_steps["Verify site after testing"]
+        self.assertIn("        id: original-site\n", before)
+        self.assertIn('        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"\n', before)
+        self.assertIn("        id: verified-site\n", after)
+        self.assertIn("          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}\n", after)
+        self.assertIn('        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"\n', after)
+        upload = browser_steps["Upload current tested site"]
+        self.assertIn("        uses: actions/upload-pages-artifact@v3\n", upload)
+        self.assertIn("          path: .build/site\n", upload)
+        self.assertIn("needs: [test-and-package, native, portable-exchange]", sections["deploy"])
+
+    def test_bounded_capacity_preserves_required_gate(self):
+        workflow = Path(".github/workflows/pages.yml").read_text()
+        self.assert_bounded_capacity_preserves_required_gate(workflow)
+        # A real allowed condition remains valid when its mapping key follows
+        # the action rather than preceding it. Only unexpected conditions fail.
+        reordered = workflow.replace("      - name: Upload current tested site\n        if: github.ref == 'refs/heads/main'\n        uses: actions/upload-pages-artifact@v3\n",
+                                     "      - name: Upload current tested site\n        uses: actions/upload-pages-artifact@v3\n        if: github.ref == 'refs/heads/main'\n")
+        self.assertNotEqual(reordered, workflow)
+        self.assert_bounded_capacity_preserves_required_gate(reordered)
+        native_cap = "  native:\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n"
+        browser_cap = "  browser-checks:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n"
+        for changed in (
+            workflow.replace(native_cap, native_cap.replace("25", "15")),
+            workflow.replace(native_cap, native_cap.replace("25", "90")),
+            workflow.replace(native_cap, native_cap.replace("    timeout-minutes: 25\n", "")),
+            workflow.replace("  native:\n", "  native:\n    if: false\n"),
+            workflow.replace("  native:\n", "  native:\n    continue-on-error: true\n"),
+            workflow.replace("      - name: Test native foundations with GCC, Clang, and sanitizers\n", "      - name: Test native foundations with GCC, Clang, and sanitizers\n        if: false\n"),
+            workflow.replace("make check-projects CC=clang && ", ""),
+            workflow.replace(browser_cap, browser_cap.replace("60", "45")),
+            workflow.replace(browser_cap, browser_cap.replace("60", "90")),
+            workflow.replace(browser_cap, browser_cap.replace("    timeout-minutes: 60\n", "")),
+            workflow.replace("  browser-checks:\n", "  browser-checks:\n    if: false\n"),
+            workflow.replace("  browser-checks:\n", "  browser-checks:\n    continue-on-error: true\n"),
+            workflow.replace("      - name: Test shared controls, browser journeys and focused lab hubs\n", "      - name: Test shared controls, browser journeys and focused lab hubs\n        if: false\n"),
+            workflow.replace("        run: python3 .github/scripts/pages_ci.py run browser-checks\n", "        run: python3 .github/scripts/pages_ci.py run browser-checks\n        if: false\n"),
+            workflow.replace('        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"\n', '        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"\n        if: false\n', 1),
+            workflow.replace('        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"\n', '        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"\n        if: false\n', 1),
+            workflow.replace("      - name: Upload current tested site\n        if: github.ref == 'refs/heads/main'\n", "      - name: Upload current tested site\n        if: false\n"),
+            workflow.replace("        run: python3 .github/scripts/pages_ci.py run browser-checks", "        run: true"),
+            workflow.replace("id: original-site\n        run: python3 .github/scripts/pages_ci.py fingerprint", "id: original-site\n        run: python3 .github/scripts/pages_ci.py verify-site"),
+            workflow.replace("run: python3 .github/scripts/pages_ci.py verify-site", "run: true"),
+            workflow.replace("          path: .build/site\n", "          path: dist\n"),
+            workflow.replace("needs: [test-and-package, native, portable-exchange]", "needs: [test-and-package, portable-exchange]"),
+        ):
+            self.assertNotEqual(changed, workflow)
+            with self.assertRaises(AssertionError):
+                self.assert_bounded_capacity_preserves_required_gate(changed)
+
     def test_unmapped_command(self):
         scripts = json.loads(Path("package.json").read_text())["scripts"]
         scripts["test:browser"] += " && npm run other"
