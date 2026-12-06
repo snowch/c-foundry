@@ -1,0 +1,102 @@
+{
+  "actualGuest": {
+    "artifact": "/workspace/scratch/sol226-160-guided-debugger-pty-16008400293.zip",
+    "artifactSha256": "1b51a01b068a8d98c67db7909aaf7a7475c1503d78aff49540cd26545e1ff3b0",
+    "releaseReceiptSha256": "693baaba70394b8f92a807c4693cf2f42fe5a6f0e3ce1514c848cbbb617fe5b6",
+    "commit": "3bb12fcb2552eb6549b65edf5022168fdddb6423",
+    "releaseId": "6ef43ade2bd59a9e266f15c3f59b28337414a290ec91c3c16ef33455687781bc",
+    "stages": [
+      [
+        "gdb_identity",
+        0,
+        23484
+      ],
+      [
+        "gdb_pty_preflight",
+        0,
+        5316
+      ],
+      [
+        "gdb_pty_mount",
+        0,
+        2282
+      ],
+      [
+        "gdb_static_protocol",
+        1,
+        13115
+      ]
+    ],
+    "qualified": false,
+    "environment": {
+      "gdb": "GNU gdb (GDB) 16.3",
+      "gcc": "i586-alpine-linux-musl",
+      "static": true,
+      "workerSha256": "8fd85352fea96d5d1d321dc6500360dcb9cd308c752b40c94dcd2c4f4b3c2cbd"
+    },
+    "ptyBefore": {
+      "ok": false,
+      "step": "openpty",
+      "errno": 2,
+      "message": "[Errno 2] No such file or directory"
+    },
+    "ptyAfter": {
+      "ok": true,
+      "slave": "/dev/pts/0",
+      "masterToSlave": true,
+      "slaveToMaster": true
+    },
+    "actualStoppedLineBeforeStep": 10,
+    "actualInScopeValues": {
+      "count": "3",
+      "i": "1",
+      "total": "0",
+      "values[i]": "8"
+    },
+    "actualStepCommand": "-exec-next",
+    "actualStepResult": {
+      "stage": "inferior-wait",
+      "errorType": "Failure",
+      "errno": null,
+      "message": "Inferior stopped unexpectedly: signal-received SIGSEGV"
+    },
+    "actualUnexpectedStop": {
+      "signal": "SIGSEGV",
+      "sourceFunction": "main",
+      "sourceLine": 15
+    },
+    "namedGdbReceipts": 1,
+    "requiredNamedGdbReceipts": 11
+  },
+  "pinnedPackage": {
+    "registry": "https://registry.npmjs.org/v86/0.5.473",
+    "metadataSha256": "230c43f3508e8c865fb30cbd991cc235b266fea6a68dc3f1ba264fb581f3eda7",
+    "version": "0.5.473",
+    "repository": "git+https://github.com/copy/v86.git",
+    "publishedTarball": "https://registry.npmjs.org/v86/-/v86-0.5.473.tgz",
+    "tarballBytes": 4218519,
+    "tarballSha256": "364ab67a68c1d83646e2ddf7caf73c24574694a132b2b43689ad0f72e7242636",
+    "tarballSha1": "281e7ced57fba1ee57de35a4e6700fc0f8508f52",
+    "verifiedPublishedIntegrity": "sha512-mNHB0DXDmfxn0CrlqCmlgMR1W7aKuD+sHmSctLcTROOwpOvbE4qsAhmaE6Vy+riQfcE4PfA2xvW59/ZXsYnHNw==",
+    "actualRuntimeAssetMatches": {
+      "libv86.mjs": {
+        "bytes": 359819,
+        "sha256": "f9f3b4cae7dafb882e10e51aae9137ec52d5aed5ffbc9026f9081c73bbaae4c8",
+        "exactPinnedRuntime": true
+      },
+      "v86.wasm": {
+        "bytes": 2007347,
+        "sha256": "2f0c4150f266415b754a84a32e6f8e4c975a1d3abb94c78b047fa30027db1ef1",
+        "exactPinnedRuntime": true
+      }
+    },
+    "readme": {
+      "path": "package/Readme.md",
+      "bytes": 11551,
+      "sha256": "3b580d883b88ad6c22e00dd74bafed216aa44eed134690541770ab5a183b6c16",
+      "line": 11,
+      "documentedMissingFeature": "Single stepping (trap flag, debug registers)"
+    }
+  },
+  "conclusion": "Pinned runtime documents missing single-step; actual GDB step failed; no guest qualification."
+}
