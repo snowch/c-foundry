@@ -1,0 +1,70 @@
+name: Read-only native editor rollout 1 evidence
+
+on:
+  push:
+    branches: [experiment/216-native-editor-rollout-1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-editor-rollout-1-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-editor-rollout-1:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-editor-rollout-1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOCK_SHA256: b1722c22896aa7659c7cb7187ac55157d7816c518a7e2471e6c51de059f4363f
+    steps:
+      - name: Check out branch-only experiment launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import pinned public evidence locally (no remote writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-rollout-launcher"
+          cp experiments/native-editor-rollout-1/run.py experiments/native-editor-rollout-1/lock.json "$RUNNER_TEMP/native-rollout-launcher/"
+          python3 "$RUNNER_TEMP/native-rollout-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-rollout-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-rollout-bundles" --evidence-dir "$RUNNER_TEMP/native-rollout-evidence"
+      - name: Set up Node for exact imported candidate
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install exact candidate dependencies
+        run: npm ci
+      - name: Determine pinned Linux input paths
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Reproduce exact source-only receipt, build full guest and test prior and new routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-rollout-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-rollout-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-rollout-bundles" --evidence-dir "$RUNNER_TEMP/native-rollout-evidence"
+      - name: Upload evidence receipts and logs (not a site or deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-editor-rollout-1-experiment-evidence
+          path: ${{ runner.temp }}/native-rollout-evidence/
+          if-no-files-found: ignore
