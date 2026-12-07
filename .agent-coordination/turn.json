@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T09:52:33.000Z",
-  "expires_at": "2026-12-07T10:22:33.000Z",
+  "heartbeat_at": "2026-12-07T10:12:52.000Z",
+  "expires_at": "2026-12-07T10:42:52.000Z",
   "finished_at": null,
-  "outcome": "GPU #163 published; native #160 exact normal PR #165 opened, independent qualification and reviews next; library #164 integrated local backed up, pending accepted native base.",
+  "outcome": "PR165 exact content approved; required CI ongoing; actual fresh GPU 13/214 independent PASS; native optional launcher rate-limit correction run failed pre-source under diagnosis; library164 export map corrected independently reviewed and backed up; actual native gate pending.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -480,7 +480,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47784520410",
     "https://github.com/snowch/c-foundry/issues/164",
     "https://github.com/snowch/c-foundry/pull/165",
-    "https://github.com/snowch/c-foundry/issues/164#issuecomment-7477942411"
+    "https://github.com/snowch/c-foundry/issues/164#issuecomment-7477942411",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7478561114",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7478657539",
+    "https://github.com/snowch/c-foundry/issues/164#issuecomment-7478547632"
   ],
   "recovery_history": [
     {
@@ -538,5 +541,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T09:52:33.000Z"
+  "updated_at": "2026-12-07T10:12:52.000Z"
 }
