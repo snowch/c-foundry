@@ -1,0 +1,246 @@
+{
+  "repository": "snowch/c-foundry",
+  "origin": "https://github.com/snowch/c-foundry.git",
+  "critical_inputs": [
+    {
+      "path": "optional/tinydb-gpu/build_export.py",
+      "size": 5589,
+      "sha256": "e2be4b2a40819b76adbfcb56480ff1ee59eaa5287a53d951b13fedf006d71e92",
+      "blob": "c854f3776740b8738177185c0a2ca6d59ad61cf4"
+    },
+    {
+      "path": "optional/tinydb-gpu/apply_project.py",
+      "size": 14932,
+      "sha256": "bf73df3d1977956a3ee58574c741e53c53e1172bd491de51b21cdb1fcfac154b",
+      "blob": "f59ace4399d70403ef9000fe2f1dc9e8fb04f86e"
+    },
+    {
+      "path": "optional/tinydb-gpu/unpack_export.py",
+      "size": 6228,
+      "sha256": "6a3657717de1edb7d73f294e3170ded26b8bec630575a10c7ed41ca96d1b9b36",
+      "blob": "f888c8f5735d1ddac00b5ea3db786f7b5125b89c"
+    },
+    {
+      "path": "optional/tinydb-gpu/prepare_qualification.py",
+      "size": 4303,
+      "sha256": "1716b3b65d830693fa216c718ad06f66402c1d3f9f62830d3e37c79566666719",
+      "blob": "60927264c58e313f1a48446107c3c54d42a64140"
+    },
+    {
+      "path": "optional/tinydb-gpu/source-provenance.json",
+      "size": 32529,
+      "sha256": "b1229ee9199038f7404fa185cbd3363a71a5a5e4ea2b73f24bf46a45bba1c9b2",
+      "blob": "830abdc1958c686131822e0a53ed739d669e6162"
+    },
+    {
+      "path": "optional/tinydb-gpu/OPTIONAL-GPU-README.md",
+      "size": 11857,
+      "sha256": "b5afc79a3709c19eb086f719823a86002c0166cc33efe5e0fedc98ac64ba7b29",
+      "blob": "f2f67a35364d9b838c80f3abce7235a53a46ccda"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "size": 99075,
+      "sha256": "48e951a713fa5daee4ec1efb05620e3a2f064c701ee0fe6ba4476f87ecc85ae5",
+      "blob": "d62a8ed5c7b5fc201589efb756b5c14b2da2bc72"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "size": 13770,
+      "sha256": "81f9488ea02300af38eada7ab052621396505238dd5bfcc3728c6a17bb849668",
+      "blob": "40917a53a6ac9ab275f0d47ed543a17901ecc9ae"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-unpack.py",
+      "size": 6228,
+      "sha256": "6a3657717de1edb7d73f294e3170ded26b8bec630575a10c7ed41ca96d1b9b36",
+      "blob": "f888c8f5735d1ddac00b5ea3db786f7b5125b89c"
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "size": 1770481,
+      "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6",
+      "blob": "f1258fc4514ddde0939b3488dfab6087952c903d"
+    },
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "size": 251779,
+      "sha256": "a7386be6f8e4dbfe36c18a7799fc0c9702b711633743e35e5f1d7069af9bb6d3",
+      "blob": "376a063c15ae9601df45f0fab664c6e43afe59a1"
+    },
+    {
+      "path": "dist/assets/browser-linux-sources.json",
+      "size": 1102505,
+      "sha256": "64fbb77f870e3379b03a5f8a75307157524d71bd6cc61765774dbf6e3cd1bbd3",
+      "blob": "ddfe885a4335d79121fd57fd91fde02b9f62e32d"
+    },
+    {
+      "path": "tools/build_browser_linux.py",
+      "size": 3231,
+      "sha256": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
+      "blob": "f7f52cb3cfb4d975292230e8efe23144f6345755"
+    },
+    {
+      "path": "tools/offline.mjs",
+      "size": 6130,
+      "sha256": "98c5809490d05fa95aa3f4646c2c7bfd9d8d13515a477f085576d29050e277f7",
+      "blob": "225309cbef95c1d4355a8a38a6ff75fe8fc2fe9b"
+    },
+    {
+      "path": "tools/service-worker.js",
+      "size": 43937,
+      "sha256": "78d96bf4eef2cd8a52ed63a6870a2a2a96c89720439174b20914c5d99bd3a385",
+      "blob": "8f848afc7fcd1691d0acf46b7fd231f7bfb95096"
+    },
+    {
+      "path": "dist/release-contract.mjs",
+      "size": 1337,
+      "sha256": "62bbd0cb2f7cc50054a0f3260aab819e283b7a30a920aed6b7af56dbc4ba0e66",
+      "blob": "8ddcee5baff6c328a2696f261f9a07bc7c6636fb"
+    },
+    {
+      "path": "dist/part12.html",
+      "size": 44861,
+      "sha256": "9431d6380d12a3d5ef6993ead379829acb51333e8ee7c567fea5eb5105a3531f",
+      "blob": "4725486ea8fbce46c192d8b0641261e3f2f45898"
+    }
+  ],
+  "simulator": {
+    "base_digest": "sha256:1ae7da75d01d7b1317621c7a8f8b0f507a6e26182232f0ebfc38beb45ed3362d",
+    "revision": "c3eeb6d19016960ab66789efdd8a3200cc30222a",
+    "cuda_release": "12.8.61",
+    "c_compiler_version": "13.3.0",
+    "config_receipt": [
+      "8ccad878b6abfec8254ecd6c7e0efee2714908dc3a04f611ff8787000e277bd3  ./gpgpusim.config",
+      "c9b1f4d6039c08401c38bcd0e0a16f6fa98e3af61d493c17b748d5bcd2ca3684  ./config_volta_islip.icnt",
+      "48a4dd2b51fd58aefee4b4dc330851cb22f3f6f80696fc2b07acfc9db8e60533  ./accelwattch_ptx_sim.xml",
+      "cb02495fbabea2cf16d1d92c82fcb20e3b3db2001454fd0848d4e751126be712  ./accelwattch_ptx_sim_alt.xml",
+      "38f5ef2585bc414db7cda1c0d40604f772d382d3287d50973466305a592e8227  ./accelwattch_sass_hw.xml",
+      "2c1fdc945ffb2b367691f2a6430c001b64d8cfe090eb4d23f23ddda60bae56fd  ./accelwattch_sass_hybrid.xml",
+      "887dcef47215e1dbbc493685d43ece9c9a1f7db64dd82441f7a1dd5e5789eb38  ./accelwattch_sass_sim.xml",
+      "b1697af1df8fc9ee532fdcaee56bfffd87588c7cce702ed97ad22c9d83ab8c13  ./accelwattch_sass_sim_alt.xml"
+    ],
+    "dockerfile_sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+    "min_free_bytes": 32212254720
+  },
+  "prepared": {
+    "receipt_sha256": "4dc5902a2bd729c01bebe6f5dee2ba68cc338fbb1dd98c5d73619db26c8f546c",
+    "receipt_files": 154,
+    "historical_files": 54,
+    "core_project_files": 98,
+    "prior_selected_inputs": 50
+  },
+  "case_graph": {
+    "files_sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27",
+    "cases": 13,
+    "expected_named_launches": 214,
+    "per_case_launches": {
+      "reference": 36,
+      "starter": 0,
+      "edited-positive": 36,
+      "edited-negative": 2,
+      "phase0-regression": 36,
+      "group/reference": 42,
+      "group/starter": 0,
+      "group/edited-positive": 42,
+      "group/edited-negative": 3,
+      "join/reference": 8,
+      "join/starter": 0,
+      "join/edited-positive": 8,
+      "join/edited-negative": 1
+    }
+  },
+  "schema": 2,
+  "trigger_ref": "refs/heads/experiment/218-tinydb-gpu-native160-165-final",
+  "scope": "Isolated read-only #154 GPU functional requalification of exact current #160 ordinary PR; no ordinary required CI/deploy/physical GPU",
+  "base": {
+    "sha": "0b2326b73101fc212b8e712227f382c273fac711",
+    "tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d",
+    "parent": "c8eb26a04f93f8a173ffcb13c6e69baf27f72109"
+  },
+  "target": {
+    "sha": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+    "tree": "7e997ccdb2895a8c15e3ddc5f46a3fe60acf8640",
+    "parent": "c2afb952ef38aceb6656852ce2fabc48428c9e6e"
+  },
+  "chain": [
+    {
+      "sha": "0d5e39223dd981a88609943100e535731a25bbac",
+      "tree": "4ae53e235be35a9b924a5eb47e5beb32a86974cd",
+      "parent": "0b2326b73101fc212b8e712227f382c273fac711"
+    },
+    {
+      "sha": "15b2f539af50d711e9a010363622b06e248af497",
+      "tree": "e1df7faeb77c7573ced9daec82c04dc412a2c745",
+      "parent": "0d5e39223dd981a88609943100e535731a25bbac"
+    },
+    {
+      "sha": "6b77fe53a31c332c937c8720e4952f9d1d0d91a3",
+      "tree": "cc6ee3c5dd84d65818475b2ceb05ff0e10902d0c",
+      "parent": "15b2f539af50d711e9a010363622b06e248af497"
+    },
+    {
+      "sha": "182e1cfb640a2f43042626adfdfe67e80e918e77",
+      "tree": "5e8deb1a46d2a3b21ecb13c6533c4d9333705016",
+      "parent": "6b77fe53a31c332c937c8720e4952f9d1d0d91a3"
+    },
+    {
+      "sha": "17a8454eacf58c0af98182f06201f14e110ac624",
+      "tree": "732c1ebc878f9fa5fdffb8edf3d735b8cbcb0729",
+      "parent": "182e1cfb640a2f43042626adfdfe67e80e918e77"
+    },
+    {
+      "sha": "0b33b49fa2ff3e1f4e0f276002ec72327548a276",
+      "tree": "112503d076ec144024e2e4ccec22bde9fb27d20a",
+      "parent": "17a8454eacf58c0af98182f06201f14e110ac624"
+    },
+    {
+      "sha": "2aaa410d74f1f049037dc401e078c09330a94a96",
+      "tree": "a774b0c05814035067b20e1eecfdf3331fdbd7ea",
+      "parent": "0b33b49fa2ff3e1f4e0f276002ec72327548a276"
+    },
+    {
+      "sha": "dcfd63e15f2ac5a459a15a18839d60cf0ade5c3a",
+      "tree": "ccde5b014a372058261637c4de650ad2ecb4b497",
+      "parent": "2aaa410d74f1f049037dc401e078c09330a94a96"
+    },
+    {
+      "sha": "7e4867437f5e9c93f28448ea9667ce2d9260d4ab",
+      "tree": "e591820ea629cbbf0419412a1a1b8d22c0041493",
+      "parent": "dcfd63e15f2ac5a459a15a18839d60cf0ade5c3a"
+    },
+    {
+      "sha": "c2afb952ef38aceb6656852ce2fabc48428c9e6e",
+      "tree": "3a105888f09a1d6d441626d6b49baa2e60bbb72c",
+      "parent": "7e4867437f5e9c93f28448ea9667ce2d9260d4ab"
+    },
+    {
+      "sha": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+      "tree": "7e997ccdb2895a8c15e3ddc5f46a3fe60acf8640",
+      "parent": "c2afb952ef38aceb6656852ce2fabc48428c9e6e"
+    }
+  ],
+  "source_pr": 165,
+  "source_ref": "refs/heads/feature/160-native-lesson-editors",
+  "source_only": {
+    "commit": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+    "date": "2026-12-07",
+    "id": "385081eebdecdae2efab98270bef296f076c2b0396f55ed2d9c15c831f458b25",
+    "bytes": 28292773,
+    "files": 235,
+    "receipt_sha256": "55ea86e9596204f624c54d686318b76e54d0fad9f8de39a44fd7092883793f63"
+  },
+  "launcher_paths": [
+    ".github/workflows/tinydb-gpu-standalone-simulator-experiment.yml",
+    "experiments/tinydb-gpu-standalone/README.md",
+    "experiments/tinydb-gpu-standalone/lock.json",
+    "experiments/tinydb-gpu-standalone/run.py"
+  ],
+  "prior_actual_simulator": {
+    "run": 47795501096,
+    "sha": "ec2f6f4c734453935fae31ba8a0c46b976d82bb7",
+    "tree": "9fae4fddbd5854df3aaba1dadac0cc259c0cdeaf",
+    "prior_target": "17a8454eacf58c0af98182f06201f14e110ac624",
+    "scope": "Historical only, not imported as current qualification"
+  }
+}
