@@ -1,0 +1,110 @@
+{
+  "base": "92036f16cf33ecdc37825f45f2423da0223918bc",
+  "commit": "1afcdd329a221580ba0939ce93575f675d00b835",
+  "tree": "fff29fa41f3e5ea5ef13eb98acd465c386e43b52",
+  "bundle": "gpu-b-algorithms.bundle",
+  "bundle_bytes": 24137,
+  "bundle_sha256": "40e909e9fefba3e0af50b3a6e6456797fd3ea895e7d1c9871702dd065cb37308",
+  "added_paths": [
+    {
+      "path": "dist/gpu-b/add-offset.wgsl",
+      "bytes": 460,
+      "sha256": "02b590a85ad7498d555ff423b578c5238106025f930df76c723a22a16e7e2f6b"
+    },
+    {
+      "path": "dist/gpu-b/algorithms.cu",
+      "bytes": 9272,
+      "sha256": "4e03c6cc73234e7e45c0db0aec58946d7a3bafee12635264ead8a40fbcf250f2"
+    },
+    {
+      "path": "dist/gpu-b/compact.wgsl",
+      "bytes": 683,
+      "sha256": "2c7820c17c481ec3bcadc06991d90148efbabfb337bc1581e082d811ef2781fe"
+    },
+    {
+      "path": "dist/gpu-b/contract.mjs",
+      "bytes": 7564,
+      "sha256": "3592a9322992cbbdbb5d5819a48d3f31789f6e33991126fb7f69fa40fd52bd6f"
+    },
+    {
+      "path": "dist/gpu-b/fixtures.json",
+      "bytes": 1686,
+      "sha256": "d0cdc6beb9e6f4e55b65cdc5611f846f35c220c0a0d9452605dea64e72087930"
+    },
+    {
+      "path": "dist/gpu-b/gather.wgsl",
+      "bytes": 379,
+      "sha256": "ea360082accbf68e16139c30f1b54dd7f2c320a1424e92caf10ab6560c16d365"
+    },
+    {
+      "path": "dist/gpu-b/group-scan.wgsl",
+      "bytes": 901,
+      "sha256": "d67b25fb32cba82c0749c9b8848320fc21ff77c2c0b47bd21a42c51f343d810a"
+    },
+    {
+      "path": "dist/gpu-b/lessons.mjs",
+      "bytes": 9467,
+      "sha256": "4976e1c0716a879d54ad7b2a6ad05997ef2a49c137f7e1b9dd364c8b85c73293"
+    },
+    {
+      "path": "dist/gpu-b/local-scan.wgsl",
+      "bytes": 1114,
+      "sha256": "578a3e1781e1fc81901b3c52f9e0e0d0d49cc954bc196af848680355c52521d9"
+    },
+    {
+      "path": "dist/gpu-b/mask.wgsl",
+      "bytes": 379,
+      "sha256": "ccf1ed9d3d42ac083adce124e7919d3e809e7ffce175a2c9a1634ee6d358a585"
+    },
+    {
+      "path": "dist/gpu-b/neighbor.wgsl",
+      "bytes": 618,
+      "sha256": "749290300028d294dfe9b380cb8e2c85ee185a15c3cc9fa9c3a166c493b1b3bc"
+    },
+    {
+      "path": "dist/gpu-b/reduce.wgsl",
+      "bytes": 789,
+      "sha256": "3149bce66574f9507a2112a18c050b5e79ac086167d55eaeb459a673ab53c5ee"
+    },
+    {
+      "path": "dist/gpu-b/scalar.c",
+      "bytes": 3310,
+      "sha256": "d773b56527a2a78ba81e5121e7849a23fd963b10a18c641910904ec9288da2a2"
+    },
+    {
+      "path": "dist/gpu-b/scatter.wgsl",
+      "bytes": 376,
+      "sha256": "bf378be5ff5b505b9ddd53f666ab9baf15a6cce1cc4f15bc5fecfe815e19f4fd"
+    },
+    {
+      "path": "dist/gpu-b/tiled-transpose.wgsl",
+      "bytes": 984,
+      "sha256": "ceca83e986865c23327a6f4bbe17143716f3eee03838b54a38f4ab76dbdbd71e"
+    },
+    {
+      "path": "dist/gpu-b/transpose.wgsl",
+      "bytes": 494,
+      "sha256": "172c9fbd5f213216807af8d4facd2b5f8b01e879a27c959b83906752179630c6"
+    },
+    {
+      "path": "docs/gpu/gpu-b-algorithms.md",
+      "bytes": 8543,
+      "sha256": "88eb8e83a09e5c554f7f2593861527241b2d2507f3ab759228b69f2f495a432d"
+    },
+    {
+      "path": "tests/gpu-b-contract.mjs",
+      "bytes": 3922,
+      "sha256": "dd8332ac8f2fa56e0ca3f6f23e37b98b4e1eaacd7ca0d0daa66b67d738d67150"
+    },
+    {
+      "path": "tests/gpu-b-native.py",
+      "bytes": 6812,
+      "sha256": "fbec23d5fb0a20f744ba45c5d53f30720749cf4cf5845d1fce8f7fcb0d266ec9"
+    }
+  ],
+  "evidence": [
+    "native.log",
+    "contract.log"
+  ],
+  "scope": "Source-only local; no actual WGSL/CUDA or integration qualification"
+}
