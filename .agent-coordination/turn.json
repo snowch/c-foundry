@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T17:46:41.000Z",
-  "expires_at": "2026-12-07T18:16:41.000Z",
+  "heartbeat_at": "2026-12-07T18:09:56.000Z",
+  "expires_at": "2026-12-07T18:39:56.000Z",
   "finished_at": null,
-  "outcome": "Order #165→#164→#154. 26a ordinary attempt1 31 success, macOS no-run cancellation with skipped dependencies; exact targeted attempt2 Mac queued. Native 23 success/5 in progress, fresh independent NE7 online raw scope passed all 14 route-major and 16 strict capacity receipts. CUDA-C v4 provisional actual corrected 6c99 guest success; independent raw review underway. No merge before full gates.",
+  "outcome": "Order #165→#164→#154. Exact ordinary 26a attempt2 terminal: 31 success; macOS cancelled before runner allocation again, exchange/deploy skipped (external blocker recorded #165 comment7490997239). Fresh native 27/28 successes, 25/26 actual guest role raw independent PASS all 189 exact card pairs; final default3 offline expiry still in progress. Corrected 6c99 GPU-C actual v4 provisional PASS independently reviewed #154 comment7490954206. No bypass or further runner retry without availability evidence.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -585,5 +585,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T17:46:41.000Z"
+  "updated_at": "2026-12-07T18:09:56.000Z"
 }
