@@ -63,7 +63,25 @@ const cases=[
    await expect(editor).toHaveValue(original);
    const edited=original.replace(old,changed);assert.notEqual(edited,original);
    await editor.fill(edited);drafts.set(main,edited);
-   await expect(page.locator('#linux-source-status')).toContainText('Draft saved here');
+   const status=page.locator('#linux-source-status');
+   async function savedDraft(){
+    await expect(editor).toHaveValue(edited);
+    await expect.poll(()=>page.evaluate(file=>localStorage.getItem('c-foundry-linux-source:'+file),main)).toBe(edited);
+    // A late details toggle can redisplay the just-saved draft; either
+    // truthful state is meaningful, but exact persisted bytes are required.
+    await expect(status).toHaveText(/^(Draft saved here|Browser draft restored)\. Choose Run edited source in Linux to apply it and run the displayed command\.$/);
+   }
+   await savedDraft();
+   if(id==='1'){
+    // Controlled actual UI event ordering: re-run the open details toggle
+    // handler after the input. It must restore exactly the saved draft.
+    await page.locator('#linux-source-tools').evaluate(details=>{
+     if(!details.open)throw new Error('source details unexpectedly closed');
+     details.dispatchEvent(new Event('toggle'));
+    });
+    await expect(status).toContainText('Browser draft restored');
+    await savedDraft();
+   }
    const common='native/examples/os-loopback-'+id+'/local.c';
    await page.locator('#linux-source-file').selectOption(common);
    await expect(editor).toHaveValue(fs.readFileSync(common,'utf8'));
