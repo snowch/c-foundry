@@ -1,0 +1,374 @@
+name: Optional exact F5 part-split experiment
+
+# Branch-only evidence collection. Never a required check or Pages deployment.
+on:
+  push:
+    branches: [experiment/216-ci-part-split]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: optional-part-split-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: cda543055b36840c1630209bb026e9f912623132
+  PLAN_SHA256: 4ae96f0ea27c51557178ead6c65cc405da3dd63e36a166311595a3c754c6bd1e
+  LAUNCHER_SHA256: 8d8a6675ce5fa4db270da9fbb9744ac64f1bafee8e7240819b8b1d0cf91978f6
+  TIMING_SHA256: 97c5125e73a10266a20f313387a6d96cd3f3658bff8a8f2bb4ff057950e49c6f
+  SITE_ARTIFACT: part-split-site-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  builder:
+    name: Part pilot / build
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-ci-part-split'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      receipt: ${{ steps.seal.outputs.receipt_sha256 }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/ci-part-split
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/ci-part-split
+          printf '%s  %s\n' "$PLAN_SHA256" manifest.json "$LAUNCHER_SHA256" part_pilot.py "$TIMING_SHA256" timing_report.py | sha256sum -c -
+      - name: Set up exact Node version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact npm dependencies
+        working-directory: source
+        run: npm ci
+      - name: List immutable Linux input cache paths
+        id: inputs
+        working-directory: source
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      # Use the original root-relative cache paths unchanged so the existing
+      # cache version can match. Move restored immutable inputs into the exact
+      # source checkout, then validate them. Never save generated state.
+      - name: Restore immutable Linux inputs
+        id: locked-input-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('source/tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Validate locked inputs and discard generated cache state
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          stage = Path(".cache/local-linux")
+          target = Path("source/.cache/local-linux")
+          if stage.exists() or stage.is_symlink():
+              if not stage.is_dir() or stage.is_symlink() or stage.parent.is_symlink():
+                  raise SystemExit("Unexpected immutable input staging directory")
+              if target.exists() or target.is_symlink() or target.parent.is_symlink():
+                  raise SystemExit("Unexpected pre-existing source cache")
+              target.parent.mkdir(parents=True, exist_ok=True)
+              stage.rename(target)
+          PY
+          cd source
+          python3 .github/scripts/pages_ci.py seed-cache
+      - name: Build once and seal site artifact
+        id: seal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-builder"
+          mkdir -p "$out"
+          python3 pilot/experiments/ci-part-split/part_pilot.py build \
+            --repo source --commit "$SOURCE_SHA" \
+            --artifact "$out/site.tar" --receipt "$out/build.json" 2>&1 | tee "$out/build.log"
+          digest="$(sha256sum "$out/build.json" | cut -d ' ' -f1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'receipt_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Upload immutable site artifact
+        id: site-upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SITE_ARTIFACT }}
+          path: |
+            ${{ runner.temp }}/part-split-builder/site.tar
+            ${{ runner.temp }}/part-split-builder/build.json
+          # Linux assets are already compressed and duplicated in the release.
+          # Measure uncompressed transport overhead rather than assuming a win.
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Collect raw builder evidence separately from site
+        if: always()
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ steps.site-upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.site-upload.outputs.artifact-digest }}
+          RECEIPT: ${{ steps.seal.outputs.receipt_sha256 }}
+          CACHE_HIT: ${{ steps.locked-input-cache.outputs.cache-hit }}
+          CACHE_PRIMARY_KEY: ${{ steps.locked-input-cache.outputs.cache-primary-key }}
+          CACHE_MATCHED_KEY: ${{ steps.locked-input-cache.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-builder"
+          evidence="$RUNNER_TEMP/part-split-builder-evidence"
+          mkdir -p "$evidence"
+          for file in build.log build.json; do
+            if [[ -f "$out/$file" ]]; then cp "$out/$file" "$evidence/$file"; fi
+          done
+          python3 - <<'PY' > "$evidence/artifact-metadata.json"
+          import json, os
+          print(json.dumps({
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "site_artifact": os.environ["SITE_ARTIFACT"],
+              "artifact_id": os.environ["ARTIFACT_ID"],
+              "artifact_digest": os.environ["ARTIFACT_DIGEST"],
+              "receipt_sha256": os.environ["RECEIPT"],
+              "cache_hit": os.environ["CACHE_HIT"],
+              "cache_primary_key": os.environ["CACHE_PRIMARY_KEY"],
+              "cache_matched_key": os.environ["CACHE_MATCHED_KEY"],
+          }, indent=2))
+          PY
+      - name: Upload raw builder evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-split-builder-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/part-split-builder-evidence/
+          retention-days: 7
+          if-no-files-found: error
+
+  lanes:
+    name: Part pilot / ${{ matrix.lane }}
+    needs: builder
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-ci-part-split'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [foundations, tinydb-content, systems-performance, shared-companion]
+    env:
+      LANE: ${{ matrix.lane }}
+      EXPECTED_BUILD_RECEIPT: ${{ needs.builder.outputs.receipt }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/ci-part-split
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/ci-part-split
+          printf '%s  %s\n' "$PLAN_SHA256" manifest.json "$LAUNCHER_SHA256" part_pilot.py "$TIMING_SHA256" timing_report.py | sha256sum -c -
+      - name: Set up exact Node version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact npm dependencies
+        working-directory: source
+        run: npm ci
+      - name: Install Chromium
+        working-directory: source
+        run: npx playwright install --with-deps chromium
+      - name: Download exact same-attempt site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.SITE_ARTIFACT }}
+          path: ${{ runner.temp }}/part-split-input
+      - name: Verify artifact and execute exact lane
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-lane"
+          input="$RUNNER_TEMP/part-split-input"
+          mkdir -p "$out"
+          python3 pilot/experiments/ci-part-split/part_pilot.py run \
+            --repo source --commit "$SOURCE_SHA" --lane "$LANE" \
+            --artifact "$input/site.tar" --receipt "$input/build.json" \
+            --expected-build-receipt "$EXPECTED_BUILD_RECEIPT" --output "$out/lane.json" 2>&1 | tee "$out/lane.log"
+      - name: Collect raw lane evidence even on failure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-lane"
+          mkdir -p "$out"
+          if [[ -d source/test-results ]]; then
+            mkdir -p "$out/test-results"
+            cp -a source/test-results/. "$out/test-results/"
+          fi
+          python3 - <<'PY' > "$out/attempt.json"
+          import json, os
+          print(json.dumps({
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "lane": os.environ["LANE"],
+              "receipt_sha256": os.environ["EXPECTED_BUILD_RECEIPT"],
+          }, indent=2))
+          PY
+      - name: Upload raw lane evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-split-lane-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/part-split-lane/
+          retention-days: 7
+          if-no-files-found: error
+
+  union:
+    name: Part pilot / union
+    needs: [builder, lanes]
+    if: ${{ always() && github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-ci-part-split' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPECTED_BUILD_RECEIPT: ${{ needs.builder.outputs.receipt }}
+      BUILDER_RESULT: ${{ needs.builder.result }}
+      LANES_RESULT: ${{ needs.lanes.result }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/ci-part-split
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/ci-part-split
+          printf '%s  %s\n' "$PLAN_SHA256" manifest.json "$LAUNCHER_SHA256" part_pilot.py "$TIMING_SHA256" timing_report.py | sha256sum -c -
+      - name: Download builder receipt and raw evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: part-split-builder-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/part-split-union-builder
+      - name: Download all lane evidence
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-split-lane-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/part-split-union-lanes
+          merge-multiple: false
+      - name: Collect actual attempt-specific job and step timings
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-union-evidence"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$out/jobs.json"
+          python3 pilot/experiments/ci-part-split/timing_report.py \
+            --jobs "$out/jobs.json" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$out/timings.json" 2>&1 | tee "$out/timing.log"
+          if [[ "$BUILDER_RESULT" == success ]]; then
+            artifact_id="$(python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          meta = json.loads((Path(os.environ["RUNNER_TEMP"]) / "part-split-union-builder/artifact-metadata.json").read_text())
+          value = meta["artifact_id"]
+          if not re.fullmatch(r"\d+", value):
+              raise SystemExit("Missing actual uploaded site artifact ID")
+          print(value)
+          PY
+            )"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$out/site-artifact.json"
+          fi
+      - name: Check exact successful union
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/part-split-union-evidence"
+          mkdir -p "$out"
+          {
+            test "$BUILDER_RESULT" = success || { echo "Builder result: $BUILDER_RESULT"; exit 1; }
+            test "$LANES_RESULT" = success || { echo "Lane matrix result: $LANES_RESULT"; exit 1; }
+            test -f "$RUNNER_TEMP/part-split-union-builder/build.json" || { echo "Missing actual build receipt"; exit 1; }
+            lanes="$RUNNER_TEMP/part-split-union-lanes"
+            suffix="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            expected=()
+            receipts=()
+            for lane in foundations tinydb-content systems-performance shared-companion; do
+              dir="part-split-lane-$lane-$suffix"
+              expected+=("$dir")
+              receipts+=("$lanes/$dir/lane.json")
+              test -f "$lanes/$dir/lane.json" || { echo "Missing lane receipt: $lane"; exit 1; }
+            done
+            diff <(printf '%s\n' "${expected[@]}" | sort) <(find "$lanes" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort) || exit 1
+            python3 - <<'PY' || exit 1
+          import json, os, re
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          run, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+          digest = os.environ["EXPECTED_BUILD_RECEIPT"]
+          builder = json.loads((root / "part-split-union-builder/artifact-metadata.json").read_text())
+          def require(ok, message):
+              if not ok:
+                  raise SystemExit(message)
+          require(builder["run_id"] == run and builder["run_attempt"] == attempt, "Builder metadata is not same attempt")
+          require(builder["receipt_sha256"] == digest, "Builder metadata receipt differs")
+          require(builder["site_artifact"] == os.environ["SITE_ARTIFACT"], "Unexpected site artifact name")
+          require(re.fullmatch(r"\d+", builder["artifact_id"]), "Missing actual artifact ID")
+          require(re.fullmatch(r"(?:sha256:)?[0-9a-f]{64}", builder["artifact_digest"]), "Missing actual artifact digest")
+          for lane in ("foundations", "tinydb-content", "systems-performance", "shared-companion"):
+              path = root / f"part-split-union-lanes/part-split-lane-{lane}-{run}-{attempt}/attempt.json"
+              actual = json.loads(path.read_text())
+              require(actual == {"run_id": run, "run_attempt": attempt, "lane": lane, "receipt_sha256": digest},
+                      "Lane metadata is not same attempt: " + lane)
+          PY
+            python3 pilot/experiments/ci-part-split/part_pilot.py report \
+              --repo source --commit "$SOURCE_SHA" --receipt "$RUNNER_TEMP/part-split-union-builder/build.json" \
+              --expected-build-receipt "$EXPECTED_BUILD_RECEIPT" "${receipts[@]}"
+          } 2>&1 | tee "$out/union.log"
+      - name: Upload actual attempt and union evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-split-union-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/part-split-union-evidence/
+          retention-days: 7
+          if-no-files-found: error
