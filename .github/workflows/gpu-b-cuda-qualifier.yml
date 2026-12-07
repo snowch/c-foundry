@@ -1,0 +1,46 @@
+name: Read-only CUDA GPU-B algorithm lesson functional simulator qualification
+
+# Isolated optional experiment; no ordinary main, PR, required CI or Pages/deploy trigger.
+on:
+  push:
+    branches: [experiment/218-gpu-b-cuda-algorithm-qualifier]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cuda-gpu-b-algorithm-functional-evidence
+  cancel-in-progress: false
+
+jobs:
+  optional-cuda-gpu-b-functional:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/218-gpu-b-cuda-algorithm-qualifier'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LOCK_SHA256: 28de5f66b4c5efa420d6a0a23f9d4355057a282895d79d15288814696c3ebfa6
+      RUN_SHA256: c9c0ddefbe3bfce3cdf79779c251eee9d1da2794d098fdc120b6e1bef64f783b
+    steps:
+      - name: Check out only the isolated experiment launcher
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact isolated source and run actual external GPU-B simulator cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$LOCK_SHA256" experiments/gpu-b-cuda/lock.json | sha256sum -c -
+          printf '%s  %s\n' "$RUN_SHA256" experiments/gpu-b-cuda/qualify-algorithms.py | sha256sum -c -
+          python3 experiments/gpu-b-cuda/qualify-algorithms.py --execute-hosted \
+            --lock-sha256 "$LOCK_SHA256" --checkout "$GITHUB_WORKSPACE" \
+            --work "$RUNNER_TEMP/gpu-b-cuda-work" --upload "$RUNNER_TEMP/gpu-b-cuda-upload"
+      - name: Upload only bounded actual raw evidence or failure summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cuda-gpu-b-algorithm-functional-evidence
+          path: ${{ runner.temp }}/gpu-b-cuda-upload/
+          if-no-files-found: warn
+          retention-days: 14
