@@ -1,0 +1,74 @@
+Pilot artifact restore and verification seconds: 1.231
++ node tests/portability.cjs
+PASS practical portability syllabus, nine portable C lessons, questions, audit command/files, completion and cross-host producer/consumer workflow
+Pilot command timing: {"kind": "source", "command": ["node", "tests/portability.cjs"], "status": "success", "elapsed_seconds": 1.653}
++ node tests/simd-foundations-browser.cjs
+PASS browser SIMD original, edit, transfer and draft: simd-lanes/1
+PASS browser SIMD original, edit, transfer and draft: simd-lanes/2
+PASS browser compiler original and edited full arrays and interior corruption control
+PASS browser SIMD original, edit, transfer and draft: simd-compiler/1
+PASS browser SIMD original, edit, transfer and draft: simd-compiler/2
+PASS browser SIMD original, edit, transfer and draft: simd-memory/1
+PASS browser SIMD original, edit, transfer and draft: simd-memory/2
+PASS browser SIMD original, edit, transfer and draft: simd-reductions/1
+PASS browser SIMD original, edit, transfer and draft: simd-reductions/2
+PASS SIMD current-version offline route, source draft, transfer and native export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/simd-foundations-browser.cjs"], "status": "success", "elapsed_seconds": 177.113}
++ node tests/simd-applications-browser.cjs
+PASS browser SIMD original, edit, transfer and draft: simd-layout/1
+PASS browser SIMD original, edit, transfer and draft: simd-layout/2
+PASS browser SIMD original, edit, transfer and draft: simd-selection/1
+PASS browser SIMD original, edit, transfer and draft: simd-selection/2
+Inline compiler simd-dispatch/1 capability=portable scalar packed-auto=0 packed-forced=0
+PASS browser SIMD original, edit, transfer and draft: simd-dispatch/1
+Inline compiler simd-dispatch/2 capability=portable scalar packed-auto=0 packed-forced=0
+PASS browser SIMD original, edit, transfer and draft: simd-dispatch/2
+Inline compiler simd-dispatch/3 capability=portable scalar packed-auto=0 packed-forced=0
+PASS browser SIMD original, edit, transfer and draft: simd-dispatch/3
+Browser WebAssembly SIMD engine probe (separate from C target): {"supported":true,"negative":65535,"zero":0}
+PASS SIMD current-version offline route, source draft, transfer and native export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/simd-applications-browser.cjs"], "status": "success", "elapsed_seconds": 143.295}
++ node tests/performance-browser.cjs
+PASS performance browser original/edit/transfer/draft: perf-method/1
+PASS performance browser original/edit/transfer/draft: perf-method/2
+PASS performance browser original/edit/transfer/draft: perf-method/3
+PASS performance browser original/edit/transfer/draft: perf-compiler/1
+PASS performance browser original/edit/transfer/draft: perf-compiler/2
+PASS performance browser original/edit/transfer/draft: perf-locality/1
+PASS performance browser original/edit/transfer/draft: perf-locality/2
+PASS performance responsive source trace and current offline draft/export, transfer separate from completion
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/performance-browser.cjs"], "status": "success", "elapsed_seconds": 116.449}
++ node tests/performance-d2-browser.cjs
+PASS D2 browser original/edit/transfer/draft: perf-counters/1
+PASS D2 browser original/edit/transfer/draft: perf-counters/2
+PASS D2 browser original/edit/transfer/draft: perf-scaling/1
+PASS D2 browser original/edit/transfer/draft: perf-scaling/2
+PASS D2 browser original/edit/transfer/draft: perf-intensity/1
+PASS D2 browser original/edit/transfer/draft: perf-intensity/2
+PASS D2 responsive model tables and current offline draft/export, transfer separate from completion
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/performance-d2-browser.cjs"], "status": "success", "elapsed_seconds": 65.003}
++ node tests/advanced-c-browser.cjs
+PASS E1 browser original/edit/transfer/draft: advanced-declarations/1
+PASS E1 browser original/edit/transfer/draft: advanced-declarations/2
+PASS E1 browser original/edit/transfer/draft: advanced-objects/1
+PASS E1 browser original/edit/transfer/draft: advanced-objects/2
+PASS E1 browser original/edit/transfer/draft: advanced-interfaces/1
+PASS E1 browser original/edit/transfer/draft: advanced-interfaces/2
+PASS E1 responsive declarator/qualifier tables and current offline draft/export, transfer separate from completion
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/advanced-c-browser.cjs"], "status": "success", "elapsed_seconds": 65.234}
++ node tests/os-processes-browser.cjs
+PASS E2 process routes, exact native source/command, independent transfer, responsive table and offline practice
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/os-processes-browser.cjs"], "status": "success", "elapsed_seconds": 23.297}
++ node tests/os-fd-io-browser.cjs
+PASS E2.2 descriptor routes, exact native source/command, independent transfer, responsive table and offline practice
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/os-fd-io-browser.cjs"], "status": "success", "elapsed_seconds": 24.156}
++ node tests/os-mapping-browser.cjs
+PASS E2.3 mapping routes, exact native source/command, independent transfer, responsive table and offline practice
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/os-mapping-browser.cjs"], "status": "success", "elapsed_seconds": 29.05}
++ node tests/os-e24-browser.cjs
+PASS E2.4 six routes, literal inline C original/edit, exact POSIX source and commands, separate transfer, six responsive tables, current-version offline edits and practice
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/os-e24-browser.cjs"], "status": "success", "elapsed_seconds": 90.562}
++ node tests/os-loopback-browser.cjs
+PASS E3 three routes, exact multi-file source and commands, independent transfer, responsive tables, current-version offline source drafts and practice without guest startup
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/os-loopback-browser.cjs"], "status": "success", "elapsed_seconds": 70.035}
+Pilot final source/site verification seconds: 0.613

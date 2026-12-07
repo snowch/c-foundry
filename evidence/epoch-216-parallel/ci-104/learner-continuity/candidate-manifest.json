@@ -1,0 +1,102 @@
+{
+  "scope": "Corrected local isolated optional whole-work continuity lane; HOLD until independent re-review + exact prior range run terminal success + resource decision; no remote mutation or required CI changes",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "supersedes": "f7dd87fe1ec869a2cf5e867fb6c2af37496b9ae4",
+  "supersededTree": "6f174a44d7b8833028b9eef195252b3a7ef6911b",
+  "sourcePin": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "sourcePinTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "rangeRun": 47720500767,
+  "rangeAttempt": 1,
+  "rangeLauncher": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+  "commit": "4619d9e1a03e39d17e40ba1ece0f36c261d01382",
+  "tree": "e9f3380c3b80d0df93c871f509c00a7623d32df8",
+  "ref": "refs/heads/local/epoch216-learner-continuity-corrected",
+  "optionalBranch": "experiment/216-learner-continuity",
+  "files": [
+    {
+      "path": ".github/workflows/experiment-216-learner-continuity.yml",
+      "bytes": 7144,
+      "sha256": "77440314d9bb2a0f24f0b62b6c42a5ce926e77c688e9f5acbb0b799b776398ca",
+      "gitBlob": "5cf5348e4becf7e0e4b0b3bf24d1cf65e8fa74b0"
+    },
+    {
+      "path": "experiments/216-learner-continuity/README.md",
+      "bytes": 13113,
+      "sha256": "f20652059af1907d5a625902b47676f6ba28067aaac965609152cce43a5c8b7d",
+      "gitBlob": "7e52a9c9a303b9db0b3ad426cb69573c54b9d8e4"
+    },
+    {
+      "path": "experiments/216-learner-continuity/archive.py",
+      "bytes": 3418,
+      "sha256": "63fd6dd617c0d3280aed4bc24f81d9c2ba4fc1d3cd24cf72da91c1b7175fb487",
+      "gitBlob": "b612550cd2eb8e4364545ecf11766a653c7a1383"
+    },
+    {
+      "path": "experiments/216-learner-continuity/control-archive.py",
+      "bytes": 2656,
+      "sha256": "e41b24a8f688a4d00a82d20881692b7a6ef98a871f70d329debb1dcdba73dedf",
+      "gitBlob": "2520dc04a7299d215aee894f077da9d425c2e08e"
+    },
+    {
+      "path": "experiments/216-learner-continuity/control-raw-integrity.cjs",
+      "bytes": 10264,
+      "sha256": "266f66ebfcb8173d85e2daa0b2fdb06379cec0a6c46d7d6466abb27017e4d2de",
+      "gitBlob": "80de5bc6a7f2ddd9e8e77caea58ef11e521ece5a"
+    },
+    {
+      "path": "experiments/216-learner-continuity/control.cjs",
+      "bytes": 5235,
+      "sha256": "183d65a1a589296f5d300da033168b2d606967f441a052b94aff151c749edaf2",
+      "gitBlob": "46ae12f7579a2ada3b01aba2b3814829427860d9"
+    },
+    {
+      "path": "experiments/216-learner-continuity/full_archive.py",
+      "bytes": 3126,
+      "sha256": "b6067da8b26be9bd48ce3544fe12f2da24d0c84dea1cbace4dbad74ab2d3c536",
+      "gitBlob": "90277c81363f44d89d2bcf167b51a9108bd3dbd3"
+    },
+    {
+      "path": "experiments/216-learner-continuity/generate.py",
+      "bytes": 8396,
+      "sha256": "521301d4e3a59313cfeaf7fb24db92b86d43b1131086dda669399fba1eba0f8e",
+      "gitBlob": "06b79dba8edf9c28ce2017864f650afad0c50af6"
+    },
+    {
+      "path": "experiments/216-learner-continuity/range-runtime.cjs",
+      "bytes": 34560,
+      "sha256": "fb1d3e6dd1e062ab88d05c8d00785170a878b4b36b1598d8caa2d6609cfc04d6",
+      "gitBlob": "cde276ef9c3437dad11a877035af0f659f343287"
+    },
+    {
+      "path": "experiments/216-learner-continuity/raw-integrity.cjs",
+      "bytes": 7741,
+      "sha256": "ebde5c8bd413b73baa1b80c0f6d2ba820612dd138aa7f63c0e60f9153d043796",
+      "gitBlob": "e2d639753ce071d7469a72dc3641678f6b112fd7"
+    },
+    {
+      "path": "experiments/216-learner-continuity/runtime.cjs",
+      "bytes": 16912,
+      "sha256": "f372e5d10f912e412234b8031f67b04f52e9a92f575dad7f5506c0b9080bcdbd",
+      "gitBlob": "836ea01d377282fbcb50d94da4627004d67c2346"
+    },
+    {
+      "path": "experiments/216-learner-continuity/site_bundle.py",
+      "bytes": 4260,
+      "sha256": "5820a915cd9e1c5806f9a84b4d88c54b2f603249deaed91bd4b536f34d710460",
+      "gitBlob": "db63a39063aa8fb48067e2944a1651efd8d75866"
+    }
+  ],
+  "learner-continuity-corrected.patch": {
+    "bytes": 121382,
+    "sha256": "e47980992ec2cd7b7819b0577753741d005985d40463fe7990b0feea36454dfe"
+  },
+  "integrity-correction-only.patch": {
+    "bytes": 37992,
+    "sha256": "f4639629426ed9755b0a945d893dde1c234337603af6a2f3eaa84c55cc6284e5"
+  },
+  "learner-continuity-corrected.bundle": {
+    "bytes": 41893,
+    "sha256": "09c9e969d87e2295db1dae7d825718b9d97a451896b488a928cd235eb7f63ed3"
+  }
+}

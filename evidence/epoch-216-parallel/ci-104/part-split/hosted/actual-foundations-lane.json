@@ -1,0 +1,48 @@
+{
+  "artifact": "3c16a23e1601943cd13807d2902085ab03a0b1b2eb4115e7d2aa55fb015db978",
+  "build_receipt": "e89ec6b6598025231f7c3eab33ebbe1f5b770f85aad2fde783ec845f16666b8b",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "tests/part1.cjs"
+      ],
+      "elapsed_seconds": 2.502,
+      "kind": "source",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/part2.cjs"
+      ],
+      "elapsed_seconds": 2.299,
+      "kind": "source",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/first-program-browser.cjs"
+      ],
+      "elapsed_seconds": 21.036,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/part1-chapters-browser.cjs"
+      ],
+      "elapsed_seconds": 284.194,
+      "kind": "browser",
+      "status": "success"
+    }
+  ],
+  "commit": "cda543055b36840c1630209bb026e9f912623132",
+  "execution": "c5cb4338933af1d970623f130cca46175e0a01a66247c173c019ac4592e71413",
+  "lane": "foundations",
+  "plan": "4ae96f0ea27c51557178ead6c65cc405da3dd63e36a166311595a3c754c6bd1e",
+  "site": "71155b8d911d2efe209ff720e4e5d7c18728873b849cd96cde2c6c81a2b036a8",
+  "tree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e"
+}

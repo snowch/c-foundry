@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "run_id": 47719907968,
+  "run_attempt": 1,
+  "captured_at": "2026-12-07T00:33:42.184596+00:00",
+  "observed_wall_through_build_and_lanes_seconds": 1646.0,
+  "observed_wall_through_completed_jobs_seconds": 1667.0,
+  "final_wall_seconds": 1667.0,
+  "completed_runner_seconds": 3647.0,
+  "jobs": {
+    "build": {
+      "job_id": 146304903679,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:03:56Z",
+      "started_at": "2026-12-07T00:03:59Z",
+      "completed_at": "2026-12-07T00:04:52Z",
+      "queue_seconds": 3.0,
+      "runner_seconds": 53.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:00Z",
+          "completed_at": "2026-12-07T00:04:01Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:01Z",
+          "completed_at": "2026-12-07T00:04:02Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:04:02Z",
+          "completed_at": "2026-12-07T00:04:07Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:07Z",
+          "completed_at": "2026-12-07T00:04:07Z"
+        },
+        "Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:07Z",
+          "completed_at": "2026-12-07T00:04:08Z"
+        },
+        "Install exact npm dependencies": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 2.0,
+          "started_at": "2026-12-07T00:04:08Z",
+          "completed_at": "2026-12-07T00:04:10Z"
+        },
+        "List immutable Linux input cache paths": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:10Z",
+          "completed_at": "2026-12-07T00:04:10Z"
+        },
+        "Restore immutable Linux inputs": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:04:10Z",
+          "completed_at": "2026-12-07T00:04:13Z"
+        },
+        "Validate locked inputs and discard generated cache state": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:13Z",
+          "completed_at": "2026-12-07T00:04:13Z"
+        },
+        "Build once and seal site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 29.0,
+          "started_at": "2026-12-07T00:04:13Z",
+          "completed_at": "2026-12-07T00:04:42Z"
+        },
+        "Upload immutable site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:04:42Z",
+          "completed_at": "2026-12-07T00:04:47Z"
+        },
+        "Collect raw builder evidence separately from site": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:47Z",
+          "completed_at": "2026-12-07T00:04:47Z"
+        },
+        "Upload raw builder evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:47Z",
+          "completed_at": "2026-12-07T00:04:48Z"
+        },
+        "Post Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:48Z",
+          "completed_at": "2026-12-07T00:04:49Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:49Z",
+          "completed_at": "2026-12-07T00:04:49Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:49Z",
+          "completed_at": "2026-12-07T00:04:49Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:49Z",
+          "completed_at": "2026-12-07T00:04:49Z"
+        }
+      }
+    },
+    "systems-performance": {
+      "job_id": 146305216739,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:04:52Z",
+      "started_at": "2026-12-07T00:04:54Z",
+      "completed_at": "2026-12-07T00:19:03Z",
+      "queue_seconds": 2.0,
+      "runner_seconds": 849.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:55Z",
+          "completed_at": "2026-12-07T00:04:56Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:56Z",
+          "completed_at": "2026-12-07T00:04:57Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:04:57Z",
+          "completed_at": "2026-12-07T00:05:02Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:05:02Z",
+          "completed_at": "2026-12-07T00:05:02Z"
+        },
+        "Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:02Z",
+          "completed_at": "2026-12-07T00:05:03Z"
+        },
+        "Install exact npm dependencies": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:03Z",
+          "completed_at": "2026-12-07T00:05:04Z"
+        },
+        "Install Chromium": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 22.0,
+          "started_at": "2026-12-07T00:05:04Z",
+          "completed_at": "2026-12-07T00:05:26Z"
+        },
+        "Download exact same-attempt site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 7.0,
+          "started_at": "2026-12-07T00:05:26Z",
+          "completed_at": "2026-12-07T00:05:33Z"
+        },
+        "Verify artifact and execute exact lane": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 808.0,
+          "started_at": "2026-12-07T00:05:33Z",
+          "completed_at": "2026-12-07T00:19:01Z"
+        },
+        "Collect raw lane evidence even on failure": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:19:01Z",
+          "completed_at": "2026-12-07T00:19:01Z"
+        },
+        "Upload raw lane evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:19:01Z",
+          "completed_at": "2026-12-07T00:19:02Z"
+        },
+        "Post Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:19:02Z",
+          "completed_at": "2026-12-07T00:19:02Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:19:02Z",
+          "completed_at": "2026-12-07T00:19:02Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:19:02Z",
+          "completed_at": "2026-12-07T00:19:02Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:19:02Z",
+          "completed_at": "2026-12-07T00:19:02Z"
+        }
+      }
+    },
+    "foundations": {
+      "job_id": 146305216742,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:04:52Z",
+      "started_at": "2026-12-07T00:04:55Z",
+      "completed_at": "2026-12-07T00:11:11Z",
+      "queue_seconds": 3.0,
+      "runner_seconds": 376.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:04:55Z",
+          "completed_at": "2026-12-07T00:04:58Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 4.0,
+          "started_at": "2026-12-07T00:04:58Z",
+          "completed_at": "2026-12-07T00:05:02Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:02Z",
+          "completed_at": "2026-12-07T00:05:03Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:05:03Z",
+          "completed_at": "2026-12-07T00:05:03Z"
+        },
+        "Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:05:03Z",
+          "completed_at": "2026-12-07T00:05:06Z"
+        },
+        "Install exact npm dependencies": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:05:06Z",
+          "completed_at": "2026-12-07T00:05:09Z"
+        },
+        "Install Chromium": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 40.0,
+          "started_at": "2026-12-07T00:05:09Z",
+          "completed_at": "2026-12-07T00:05:49Z"
+        },
+        "Download exact same-attempt site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 6.0,
+          "started_at": "2026-12-07T00:05:49Z",
+          "completed_at": "2026-12-07T00:05:55Z"
+        },
+        "Verify artifact and execute exact lane": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 312.0,
+          "started_at": "2026-12-07T00:05:55Z",
+          "completed_at": "2026-12-07T00:11:07Z"
+        },
+        "Collect raw lane evidence even on failure": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:11:07Z",
+          "completed_at": "2026-12-07T00:11:07Z"
+        },
+        "Upload raw lane evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:11:07Z",
+          "completed_at": "2026-12-07T00:11:08Z"
+        },
+        "Post Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:11:08Z",
+          "completed_at": "2026-12-07T00:11:08Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:11:08Z",
+          "completed_at": "2026-12-07T00:11:09Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:11:09Z",
+          "completed_at": "2026-12-07T00:11:09Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:11:09Z",
+          "completed_at": "2026-12-07T00:11:09Z"
+        }
+      }
+    },
+    "shared-companion": {
+      "job_id": 146305216744,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:04:52Z",
+      "started_at": "2026-12-07T00:04:55Z",
+      "completed_at": "2026-12-07T00:31:22Z",
+      "queue_seconds": 3.0,
+      "runner_seconds": 1587.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:55Z",
+          "completed_at": "2026-12-07T00:04:56Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:56Z",
+          "completed_at": "2026-12-07T00:04:57Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 6.0,
+          "started_at": "2026-12-07T00:04:57Z",
+          "completed_at": "2026-12-07T00:05:03Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:05:03Z",
+          "completed_at": "2026-12-07T00:05:03Z"
+        },
+        "Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:03Z",
+          "completed_at": "2026-12-07T00:05:04Z"
+        },
+        "Install exact npm dependencies": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:04Z",
+          "completed_at": "2026-12-07T00:05:05Z"
+        },
+        "Install Chromium": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 22.0,
+          "started_at": "2026-12-07T00:05:05Z",
+          "completed_at": "2026-12-07T00:05:27Z"
+        },
+        "Download exact same-attempt site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 30.0,
+          "started_at": "2026-12-07T00:05:27Z",
+          "completed_at": "2026-12-07T00:05:57Z"
+        },
+        "Verify artifact and execute exact lane": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1519.0,
+          "started_at": "2026-12-07T00:05:57Z",
+          "completed_at": "2026-12-07T00:31:16Z"
+        },
+        "Collect raw lane evidence even on failure": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:16Z",
+          "completed_at": "2026-12-07T00:31:16Z"
+        },
+        "Upload raw lane evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:31:16Z",
+          "completed_at": "2026-12-07T00:31:19Z"
+        },
+        "Post Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:19Z",
+          "completed_at": "2026-12-07T00:31:19Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:19Z",
+          "completed_at": "2026-12-07T00:31:19Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:19Z",
+          "completed_at": "2026-12-07T00:31:19Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:19Z",
+          "completed_at": "2026-12-07T00:31:19Z"
+        }
+      }
+    },
+    "tinydb-content": {
+      "job_id": 146305216797,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:04:52Z",
+      "started_at": "2026-12-07T00:04:54Z",
+      "completed_at": "2026-12-07T00:17:38Z",
+      "queue_seconds": 2.0,
+      "runner_seconds": 764.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:04:55Z",
+          "completed_at": "2026-12-07T00:04:56Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:04:56Z",
+          "completed_at": "2026-12-07T00:04:56Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:04:56Z",
+          "completed_at": "2026-12-07T00:05:01Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:05:01Z",
+          "completed_at": "2026-12-07T00:05:01Z"
+        },
+        "Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:05:01Z",
+          "completed_at": "2026-12-07T00:05:02Z"
+        },
+        "Install exact npm dependencies": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 2.0,
+          "started_at": "2026-12-07T00:05:02Z",
+          "completed_at": "2026-12-07T00:05:04Z"
+        },
+        "Install Chromium": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 19.0,
+          "started_at": "2026-12-07T00:05:04Z",
+          "completed_at": "2026-12-07T00:05:23Z"
+        },
+        "Download exact same-attempt site artifact": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:05:23Z",
+          "completed_at": "2026-12-07T00:05:28Z"
+        },
+        "Verify artifact and execute exact lane": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 728.0,
+          "started_at": "2026-12-07T00:05:28Z",
+          "completed_at": "2026-12-07T00:17:36Z"
+        },
+        "Collect raw lane evidence even on failure": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:17:36Z",
+          "completed_at": "2026-12-07T00:17:36Z"
+        },
+        "Upload raw lane evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:17:36Z",
+          "completed_at": "2026-12-07T00:17:37Z"
+        },
+        "Post Set up exact Node version": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:17:37Z",
+          "completed_at": "2026-12-07T00:17:37Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:17:37Z",
+          "completed_at": "2026-12-07T00:17:37Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:17:37Z",
+          "completed_at": "2026-12-07T00:17:37Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:17:37Z",
+          "completed_at": "2026-12-07T00:17:37Z"
+        }
+      }
+    },
+    "union": {
+      "job_id": 146314598591,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:31:22Z",
+      "started_at": "2026-12-07T00:31:25Z",
+      "completed_at": "2026-12-07T00:31:43Z",
+      "queue_seconds": 3.0,
+      "runner_seconds": 18.0,
+      "steps": {
+        "Set up job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:31:26Z",
+          "completed_at": "2026-12-07T00:31:27Z"
+        },
+        "Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 2.0,
+          "started_at": "2026-12-07T00:31:27Z",
+          "completed_at": "2026-12-07T00:31:29Z"
+        },
+        "Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 5.0,
+          "started_at": "2026-12-07T00:31:29Z",
+          "completed_at": "2026-12-07T00:31:34Z"
+        },
+        "Verify exact launcher pins": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:34Z",
+          "completed_at": "2026-12-07T00:31:34Z"
+        },
+        "Download builder receipt and raw evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:31:34Z",
+          "completed_at": "2026-12-07T00:31:35Z"
+        },
+        "Download all lane evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 3.0,
+          "started_at": "2026-12-07T00:31:35Z",
+          "completed_at": "2026-12-07T00:31:38Z"
+        },
+        "Collect actual attempt-specific job and step timings": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:38Z",
+          "completed_at": "2026-12-07T00:31:38Z"
+        },
+        "Check exact successful union": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:31:38Z",
+          "completed_at": "2026-12-07T00:31:39Z"
+        },
+        "Upload actual attempt and union evidence": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:31:39Z",
+          "completed_at": "2026-12-07T00:31:40Z"
+        },
+        "Post Checkout exact source": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:40Z",
+          "completed_at": "2026-12-07T00:31:40Z"
+        },
+        "Post Checkout branch-only launcher": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 1.0,
+          "started_at": "2026-12-07T00:31:40Z",
+          "completed_at": "2026-12-07T00:31:41Z"
+        },
+        "Complete job": {
+          "status": "completed",
+          "conclusion": "success",
+          "runner_seconds": 0.0,
+          "started_at": "2026-12-07T00:31:41Z",
+          "completed_at": "2026-12-07T00:31:41Z"
+        }
+      }
+    }
+  }
+}

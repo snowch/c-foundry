@@ -1,0 +1,135 @@
+Pilot artifact restore and verification seconds: 1.037
++ node tests/tinydb-capstone-audit.cjs
+PASS capstone audit: 10103 current fields and 10111 exact delta rows, contract/source/link and mutation checks
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-capstone-audit.cjs"], "status": "success", "elapsed_seconds": 7.764}
++ node tests/tinydb-query-delta.cjs
+PASS exact TinyDB query delta: 788 fields against prior checkpoint inventory
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-query-delta.cjs"], "status": "success", "elapsed_seconds": 0.06}
++ node tests/tinydb-persistence-delta.cjs
+PASS exact TinyDB persistence delta: 1287 fields against prior checkpoint inventory
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-persistence-delta.cjs"], "status": "success", "elapsed_seconds": 0.071}
++ node tests/tinydb-pager-delta.cjs
+PASS exact TinyDB pager delta: 1924 fields against prior checkpoint inventory
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-pager-delta.cjs"], "status": "success", "elapsed_seconds": 0.088}
++ node tests/tinydb-index-delta.cjs
+PASS exact TinyDB index delta: 2497 fields against prior checkpoint inventory
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-index-delta.cjs"], "status": "success", "elapsed_seconds": 0.094}
++ node tests/tinydb-planner-delta.cjs
+PASS exact TinyDB planner delta: 2989 fields against prior checkpoint inventory
+PASS exact TinyDB recovery delta: 3529 fields against prior checkpoint inventory
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+PASS exact TinyDB retained versions and journal delta: 1302 fields; merged thirteen-module inventory reconstructed
+PASS exact TinyDB transactions and coordinator delta: 1375 fields; merged eleven-module inventory reconstructed
+PASS exact TinyDB operators delta: 1100 fields; merged ten-module inventory reconstructed
+PASS exact TinyDB analytics delta: 833 fields; accepted nine-module inventory reconstructed
+PASS exact restored-only object reuse runner delta: 383 fields; accepted ninth checkpoint reconstructed
+PASS exact TinyDB column delta: 627 changed fields; prior eight-module/profile snapshot reconstructed
+PASS exact profiling-only runner delta: 81 changed fields; accepted checkpoint 8 inventory retained
+PASS exact TinyDB app delta: 4102 fields against prior checkpoint inventory
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-planner-delta.cjs"], "status": "success", "elapsed_seconds": 0.538}
++ node tests/tinydb-analytics-delta.cjs
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+PASS exact TinyDB retained versions and journal delta: 1302 fields; merged thirteen-module inventory reconstructed
+PASS exact TinyDB transactions and coordinator delta: 1375 fields; merged eleven-module inventory reconstructed
+PASS exact TinyDB operators delta: 1100 fields; merged ten-module inventory reconstructed
+PASS exact TinyDB analytics delta: 833 fields; accepted nine-module inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-analytics-delta.cjs"], "status": "success", "elapsed_seconds": 0.259}
++ node tests/tinydb-operators-delta.cjs
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+PASS exact TinyDB retained versions and journal delta: 1302 fields; merged thirteen-module inventory reconstructed
+PASS exact TinyDB transactions and coordinator delta: 1375 fields; merged eleven-module inventory reconstructed
+PASS exact TinyDB operators delta: 1100 fields; merged ten-module inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-operators-delta.cjs"], "status": "success", "elapsed_seconds": 0.225}
++ node tests/tinydb-f3-delta.cjs
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+PASS exact TinyDB retained versions and journal delta: 1302 fields; merged thirteen-module inventory reconstructed
+PASS exact TinyDB transactions and coordinator delta: 1375 fields; merged eleven-module inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-f3-delta.cjs"], "status": "success", "elapsed_seconds": 0.195}
++ node tests/tinydb-f4-delta.cjs
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+PASS exact TinyDB retained versions and journal delta: 1302 fields; merged thirteen-module inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-f4-delta.cjs"], "status": "success", "elapsed_seconds": 0.149}
++ node tests/tinydb-f5-delta.cjs
+PASS exact TinyDB local service delta: 749 fields; merged fifteen-module inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-f5-delta.cjs"], "status": "success", "elapsed_seconds": 0.1}
++ node tests/tinydb-capstone-browser.cjs
+PASS capstone real Part 5 entry, correct route links, prediction/reference disclosure, four widths/two themes, offline route and independent draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-capstone-browser.cjs"], "status": "success", "elapsed_seconds": 29.181}
++ node tests/tinydb-query-browser.cjs
+PASS actual second TinyDB checkpoint, project links, grammar, prediction, separate references, two-module backup, responsive offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-query-browser.cjs"], "status": "success", "elapsed_seconds": 2.658}
++ node tests/tinydb-persistence-browser.cjs
+PASS actual third TinyDB checkpoint, byte contract, prediction, responsive/offline controls, three-module backup instructions and draft export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-persistence-browser.cjs"], "status": "success", "elapsed_seconds": 3.796}
++ node tests/tinydb-pager-browser.cjs
+PASS actual fourth TinyDB checkpoint, independent page layout, prediction, responsive/offline controls, four-module backup instructions and draft export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-pager-browser.cjs"], "status": "success", "elapsed_seconds": 3.074}
++ node tests/tinydb-index-browser.cjs
+PASS actual TinyDB checkpoint 5, independent key/locator and range predictions, responsive/offline controls, five-module backup guidance and draft export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-index-browser.cjs"], "status": "success", "elapsed_seconds": 3.34}
++ node tests/tinydb-planner-browser.cjs
+PASS actual TinyDB checkpoint 6, independent estimates and transfer predictions, responsive/offline controls, six-module backup guidance and draft export
+PASS checkpoint 7 actual routes, literal and transfer predictions, keyboard/touch, offline draft and exact export
+PASS checkpoint 8 actual routes, literal SQL/range/replay/transfer predictions, responsive keyboard/touch, offline reading and app drafts, exact app export
+PASS checkpoint 9 actual lesson/deep links, literal rows and predictions, responsive keyboard/touch, offline draft and exact export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-planner-browser.cjs"], "status": "success", "elapsed_seconds": 33.924}
++ node tests/tinydb-analytics-browser.cjs
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-pipeline/1
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-pipeline/2
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-pipeline/3
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-aggregates/1
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-aggregates/2
+PASS original, edited, prediction, question, retained draft and checkpoint link columnar-aggregates/3
+PASS checkpoint 10 responsive keyboard/touch folded predictions, source editor, exact export, verified offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-analytics-browser.cjs"], "status": "success", "elapsed_seconds": 140.018}
++ node tests/tinydb-operators-browser.cjs
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-selection/1
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-selection/2
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-selection/3
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-joins/1
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-joins/2
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-joins/3
+PASS original, transferred, independent prediction, question, draft and actual checkpoint route typed-joins/4
+PASS actual checkpoint 11 responsive predictions, source selection/export, current offline retained source and both two-context keyboard practice launches
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-operators-browser.cjs"], "status": "success", "elapsed_seconds": 147.678}
++ node tests/tinydb-f3-browser.cjs
+PASS native actual lesson source/draft/export and independent cross-tab transfer typed-transactions/1
+PASS native actual lesson source/draft/export and independent cross-tab transfer typed-transactions/2
+PASS native actual lesson source/draft/export and independent cross-tab transfer typed-transactions/3
+PASS native actual lesson source/draft/export and independent cross-tab transfer bounded-coordinator/1
+PASS native actual lesson source/draft/export and independent cross-tab transfer bounded-coordinator/2
+PASS native actual lesson source/draft/export and independent cross-tab transfer bounded-coordinator/3
+PASS native actual lesson source/draft/export and independent cross-tab transfer snapshot-workers/1
+PASS native actual lesson source/draft/export and independent cross-tab transfer snapshot-workers/2
+PASS reference comparison distinct from actual learner practice and exact module launch typed-transactions
+PASS reference comparison distinct from actual learner practice and exact module launch bounded-coordinator
+PASS reference comparison distinct from actual learner practice and exact module launch snapshot-workers
+PASS retained exact learner source and transfer separate from completion in saved offline copy (no guest launch)
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-f3-browser.cjs"], "status": "success", "elapsed_seconds": 94.179}
++ node tests/tinydb-f4-browser.cjs
+PASS actual original/edit, transfer and checkpoint route retained-versions/1
+PASS actual original/edit, transfer and checkpoint route retained-versions/2
+PASS actual original/edit, transfer and checkpoint route retained-versions/3
+PASS actual original/edit, transfer and checkpoint route journal-replay/1
+PASS actual original/edit, transfer and checkpoint route journal-replay/2
+PASS actual original/edit, transfer and checkpoint route journal-replay/3
+PASS actual original/edit, transfer and checkpoint route verified-checkpoint/1
+PASS actual original/edit, transfer and checkpoint route verified-checkpoint/2
+PASS actual F4 practice model distinct from cumulative learner, responsive keyboard source launch retained-versions
+PASS actual F4 practice model distinct from cumulative learner, responsive keyboard source launch journal-replay
+PASS actual F4 practice model distinct from cumulative learner, responsive keyboard source launch verified-checkpoint
+PASS checkpoints 14/15 responsive disclosures, all three actual source exports, current offline retained drafts, transfer and practice
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-f4-browser.cjs"], "status": "success", "elapsed_seconds": 167.255}
++ node tests/tinydb-f5-browser.cjs
+PASS native actual lesson source/draft/export and independent cross-tab transfer service-frames/1
+PASS native actual lesson source/draft/export and independent cross-tab transfer service-frames/2
+PASS native actual lesson source/draft/export and independent cross-tab transfer service-frames/3
+PASS native actual lesson source/draft/export and independent cross-tab transfer local-db-service/1
+PASS native actual lesson source/draft/export and independent cross-tab transfer local-db-service/2
+PASS native actual lesson source/draft/export and independent cross-tab transfer local-db-service/3
+PASS native actual lesson source/draft/export and independent cross-tab transfer local-db-service/4
+PASS actual F5 practice comparison distinct from cumulative learner, responsive keyboard source launch service-frames
+PASS actual F5 practice comparison distinct from cumulative learner, responsive keyboard source launch local-db-service
+PASS retained exact learner source and transfer separate from completion in saved offline copy (no guest launch)
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tinydb-f5-browser.cjs"], "status": "success", "elapsed_seconds": 91.499}
+Pilot final source/site verification seconds: 0.529

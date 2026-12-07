@@ -1,0 +1,1419 @@
+Pilot artifact restore and verification seconds: 1.047
++ node tests/background-protocol.cjs
+PASS native abort handoff keeps consent, imports only verified responses, bounds unresolved records, resumes missing files, retains earlier complete course and stages a verified update and ignores late native events
+Pilot command timing: {"kind": "source", "command": ["node", "tests/background-protocol.cjs"], "status": "success", "elapsed_seconds": 10.072}
++ node tests/content-complete.cjs
+PASS all 78 chapters and 312 topics are authored: outcomes, explanations, complete programs, expected results, questions, feedback and experiments; no planned readings
+Pilot command timing: {"kind": "source", "command": ["node", "tests/content-complete.cjs"], "status": "success", "elapsed_seconds": 0.046}
++ node tests/course-audit.cjs
+PASS Chapter 1 audit reconciles 458 fields and 713 current items on 8 routes
+PASS Chapter 2 audit reconciles 238 fields and 326 current items on 7 routes
+PASS Chapter 3 audit reconciles 260 fields and 378 current items on 7 routes
+PASS Chapter 4 audit reconciles 289 fields and 458 current items on 8 routes
+PASS Chapter 5 audit reconciles 462 fields and 675 current items on 7 routes
+PASS Chapter 6 audit reconciles 358 fields and 446 current items on 7 routes
+PASS Chapter 7 audit reconciles 330 fields and 455 current items on 8 routes
+PASS Chapter 8 audit reconciles 362 fields and 462 current items on 8 routes
+PASS Chapter 9 audit reconciles 249 fields and 390 current items on 7 routes
+PASS Chapter 10 audit reconciles 425 fields and 603 current items on 9 routes
+PASS Chapter 11 audit reconciles 550 fields and 642 current items on 10 routes
+PASS Chapter 12 audit reconciles 332 fields and 359 current items on 8 routes
+PASS Chapter 13 audit reconciles 504 fields and 645 current items on 11 routes
+PASS Chapter 14 audit reconciles 282 fields and 355 current items on 7 routes
+PASS Chapter 15 audit reconciles 281 fields and 399 current items on 7 routes
+PASS Chapter 16 audit reconciles 404 fields and 438 current items on 7 routes
+PASS Chapter 17 audit reconciles 374 fields and 431 current items on 7 routes
+PASS Chapter 18 audit reconciles 374 fields and 434 current items on 8 routes
+PASS Chapter 19 audit reconciles 419 fields and 487 current items on 8 routes
+PASS Chapter 20 audit reconciles 515 fields and 582 current items on 8 routes
+PASS Chapter 21 audit reconciles 312 fields and 366 current items on 7 routes
+PASS Chapter 22 audit reconciles 349 fields and 434 current items on 8 routes
+PASS Chapter 23 audit reconciles 243 fields and 336 current items on 7 routes
+PASS Chapter 24 audit reconciles 344 fields and 482 current items on 8 routes
+PASS Chapter 25 audit reconciles 289 fields and 397 current items on 8 routes
+PASS Chapter 26 audit reconciles 351 fields and 422 current items on 8 routes
+PASS Chapter 27 audit reconciles 350 fields and 447 current items on 8 routes
+PASS Chapter 28 audit reconciles 300 fields and 392 current items on 8 routes
+PASS Chapter 29 audit reconciles 419 fields and 424 current items on 8 routes
+PASS Chapter 30 audit reconciles 480 fields and 605 current items on 10 routes
+PASS Chapter 31 audit reconciles 247 fields and 329 current items on 5 routes
+PASS Chapter 32 audit reconciles 687 fields and 833 current items on 13 routes
+PASS Chapter 33 audit reconciles 722 fields and 919 current items on 11 routes
+PASS Chapter 34 audit reconciles 725 fields and 847 current items on 7 routes
+PASS Chapter 35 audit reconciles 120 fields and 147 current items on 4 routes
+PASS Chapter 36 audit reconciles 93 fields and 115 current items on 4 routes
+PASS Chapter 37 audit reconciles 218 fields and 257 current items on 4 routes
+PASS Chapter 38 audit reconciles 180 fields and 230 current items on 4 routes
+PASS Chapter 39 audit reconciles 232 fields and 288 current items on 4 routes
+PASS Chapter 40 audit reconciles 253 fields and 330 current items on 4 routes
+PASS Chapter 41 audit reconciles 481 fields and 569 current items on 5 routes
+PASS Chapter 42 audit reconciles 502 fields and 601 current items on 5 routes
+PASS Chapter 43 audit reconciles 596 fields and 708 current items on 5 routes
+PASS Chapter 44 audit reconciles 227 fields and 259 current items on 5 routes
+PASS Chapter 45 audit reconciles 328 fields and 376 current items on 5 routes
+PASS Chapter 46 audit reconciles 244 fields and 317 current items on 6 routes
+PASS Chapter 47 audit reconciles 429 fields and 576 current items on 6 routes
+PASS Chapter 48 audit reconciles 183 fields and 211 current items on 4 routes
+PASS Chapter 49 audit reconciles 100 fields and 138 current items on 4 routes
+PASS Chapter 50 audit reconciles 136 fields and 164 current items on 4 routes
+PASS Chapter 51 audit reconciles 89 fields and 114 current items on 4 routes
+PASS Chapter 52 audit reconciles 97 fields and 122 current items on 4 routes
+PASS Chapter 53 audit reconciles 149 fields and 171 current items on 4 routes
+PASS Chapter 54 audit reconciles 131 fields and 188 current items on 5 routes
+PASS Chapter 55 audit reconciles 145 fields and 195 current items on 5 routes
+PASS Chapter 56 audit reconciles 395 fields and 454 current items on 4 routes
+PASS Chapter 57 audit reconciles 183 fields and 219 current items on 4 routes
+PASS Chapter 58 audit reconciles 135 fields and 165 current items on 4 routes
+PASS Chapter 59 audit reconciles 313 fields and 359 current items on 4 routes
+PASS Chapter 60 audit reconciles 115 fields and 141 current items on 4 routes
+PASS Chapter 61 audit reconciles 148 fields and 208 current items on 5 routes
+PASS Chapter 62 audit reconciles 154 fields and 228 current items on 5 routes
+PASS Chapter 63 audit reconciles 205 fields and 277 current items on 5 routes
+PASS Chapter 64 audit reconciles 157 fields and 222 current items on 5 routes
+PASS Chapter 65 audit reconciles 193 fields and 283 current items on 6 routes
+PASS Chapter 66 audit reconciles 319 fields and 391 current items on 5 routes
+PASS Chapter 67 audit reconciles 236 fields and 327 current items on 5 routes
+PASS Chapter 68 audit reconciles 201 fields and 258 current items on 5 routes
+PASS Chapter 69 audit reconciles 181 fields and 240 current items on 5 routes
+PASS Chapter 70 audit reconciles 157 fields and 209 current items on 4 routes
+PASS Chapter 71 audit reconciles 266 fields and 335 current items on 5 routes
+PASS Chapter 72 audit reconciles 568 fields and 660 current items on 5 routes
+PASS Chapter 73 audit reconciles 150 fields and 200 current items on 5 routes
+PASS Chapter 74 audit reconciles 168 fields and 212 current items on 5 routes
+PASS Chapter 75 audit reconciles 109 fields and 157 current items on 4 routes
+PASS Chapter 76 audit reconciles 267 fields and 326 current items on 5 routes
+PASS Chapter 77 audit reconciles 164 fields and 214 current items on 5 routes
+PASS Chapter 78 audit reconciles 248 fields and 310 current items on 6 routes
+PASS chapter audit mutation checks
+Pilot command timing: {"kind": "source", "command": ["node", "tests/course-audit.cjs"], "status": "success", "elapsed_seconds": 12.001}
++ node tests/interface.cjs
+PASS lesson sequence, selective examples, predictions, single changed value, and accessible step-to-exercise transition
+PASS drafts, output checks, cancellation, errors, and course drawer
+PASS all 78 chapter and 312 topic routes, preview labels, unknown route, and Big O comparison
+PASS direct topic deep link
+Pilot command timing: {"kind": "source", "command": ["node", "tests/interface.cjs"], "status": "success", "elapsed_seconds": 37.009}
++ node tests/cover.cjs
+PASS illustrated landing, Start/Continue, reading/tab progress, draft/input preservation, optional core completion, TOC jump and direct lesson links
+Pilot command timing: {"kind": "source", "command": ["node", "tests/cover.cjs"], "status": "success", "elapsed_seconds": 1.589}
++ node tests/execution.cjs
+PASS browser-only execution labels, all Part 8 chapters, CI toolchain path, internal Linux launch commands and clipboard success/fallback
+Pilot command timing: {"kind": "source", "command": ["node", "tests/execution.cjs"], "status": "success", "elapsed_seconds": 4.204}
++ node tests/browser-linux.cjs
+PASS all 29 Browser Linux links, on-demand loading, retained guest, explicit stop, command allowlist, optional TSan reading, tablet-friendly source editing, export, reset, draft preservation and storage failure
+PASS Linux editor negative control: Tab trap
+PASS Linux editor negative control: import masks storage failure
+PASS Linux editor negative control: reset masks failure
+PASS Linux editor negative control: recovery project missing its source
+PASS Linux editor negative control: app project missing its source
+PASS Linux editor negative control: column project missing its source
+PASS Linux editor negative control: operators project missing its source
+PASS Linux editor negative control: versions project missing its source
+PASS Linux editor negative control: journal project missing its source
+PASS Linux editor negative control: service project missing its source
+PASS Linux editor negative control: analytics project missing its source
+PASS Linux source audit: 8514 current fields; exact baseline, controlled storage/focus/import/reset and actual allowed commands
+Pilot command timing: {"kind": "source", "command": ["node", "tests/browser-linux.cjs"], "status": "success", "elapsed_seconds": 26.665}
++ node tests/references.cjs
+PASS help lesson, stable links/completion, offline lookup answers, 312 compact reference sections, 78 optional tasks, relevant APIs and native reading parity
+Pilot command timing: {"kind": "source", "command": ["node", "tests/references.cjs"], "status": "success", "elapsed_seconds": 2.231}
++ node tests/manuals.cjs
+PASS 491 rendered pre blocks, 870 redundant breaks removed, text, links, literal blank lines and indentation preserved
+PASS 96 offline manual entries, source hashes/licences, local manual cross-references and labelled online citations, CLI section/keyword lookup and absent-page feedback
+Pilot command timing: {"kind": "source", "command": ["node", "tests/manuals.cjs"], "status": "success", "elapsed_seconds": 2.966}
++ node tests/manual-navigation.cjs
+PASS manual section navigation, exact notation, ordinary keyword search, actionable no-result state, all 96 stable routes and preserved draft
+Pilot command timing: {"kind": "source", "command": ["node", "tests/manual-navigation.cjs"], "status": "success", "elapsed_seconds": 1.591}
++ node tests/manual-navigation-audit.cjs
+PASS shared manual/reference audit: 8072 current fields across 195 routes/states
+Pilot command timing: {"kind": "source", "command": ["node", "tests/manual-navigation-audit.cjs"], "status": "success", "elapsed_seconds": 9.9}
++ node tests/course-hubs-audit.cjs
+PASS landing, eleven part hubs and aliases: 3327 current fields and dynamic states
+Pilot command timing: {"kind": "source", "command": ["node", "tests/course-hubs-audit.cjs"], "status": "success", "elapsed_seconds": 52.877}
++ node tests/setup-audit.cjs
+PASS setup route and guide: 161 reconciled fields, commands and links
+Pilot command timing: {"kind": "source", "command": ["node", "tests/setup-audit.cjs"], "status": "success", "elapsed_seconds": 2.144}
++ node tests/shared-navigation-audit.cjs
+PASS shared navigation: 27474 current fields, 30255 exact delta rows; marks, current routes, disclosure, focus and mutation checks
+Pilot command timing: {"kind": "source", "command": ["node", "tests/shared-navigation-audit.cjs"], "status": "success", "elapsed_seconds": 76.002}
++ node tests/tsan-reading-audit.cjs
+PASS TSan reading audit: 112 current fields, 132 exact baseline delta rows and source/metadata mutations
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tsan-reading-audit.cjs"], "status": "success", "elapsed_seconds": 1.767}
++ node tests/tsan-probe-test.cjs
+PASS TSan probe distinguishes known missing linker support, unexpected compile failures, successful runs, detector reports and failed execution (including actual shell stubs)
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tsan-probe-test.cjs"], "status": "success", "elapsed_seconds": 0.084}
++ node tools/report_course_audit.cjs
+PASS audit coverage: 78 chapters, 312 readings, 478 chapter routes, 29382 chapter items
+Pilot command timing: {"kind": "source", "command": ["node", "tools/report_course_audit.cjs"], "status": "success", "elapsed_seconds": 0.307}
++ node tests/concepts.cjs
+PASS original diagrams across all nine parts, 92 valid placements, accessible text, local assets, model counts, native reading parity and preserved editor/completion state
+Pilot command timing: {"kind": "source", "command": ["node", "tests/concepts.cjs"], "status": "success", "elapsed_seconds": 1.392}
++ node tests/architecture.cjs
+PASS recorded source SHA, full listings, all sixteen input paths and complete independent state oracles, boundaries, transfer checks and local progress
+PASS predictor negative control: wrong threshold
+PASS predictor negative control: no update
+PASS predictor negative control: wrap at limits
+PASS predictor negative control: update before predict
+PASS literal predictor states, actual C evidence, independent transfer and four wrong-result controls
+PASS negative control: incorrect set division
+PASS negative control: incorrect tag division
+PASS negative control: wrong boundary byte
+PASS negative control: FIFO on hit
+PASS negative control: all revisits conflict
+PASS literal geometry, residents, LRU eviction, classification, transfer and both traversal traces
+PASS guest transcript regression: echoed/partial marker, stale compiler/invocation, missing/wrong outputs, nonzero exit and negative-control evidence
+PASS checkpoint-7 and all sixteen restore stage frame/contract controls
+PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line
+PASS column caller frame rejects missing or wrong named outputs and starter failure
+PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence
+PASS exact composed analytics frame and intentional-starter controls
+PASS exact operators frame and intentional-starter controls
+PASS exact transaction and coordinator frame controls, not completion labels alone
+PASS exact retained versions, journal replay and same-owner evidence frame controls
+PASS exact local service frames, capacity, acknowledgement and journal restart controls
+PASS actual cache route and embedded layout coexistence, every literal worked step, independent transfer and compiler evidence hashes
+PASS negative control: swapped root extraction
+PASS negative control: incorrect offset
+PASS negative control: ignore permission on TLB hit
+PASS negative control: FIFO instead of LRU
+PASS negative control: refresh denied hit
+PASS negative control: fill denied walk
+PASS literal two-level translation, TLB hit/fault, permissions, LRU and independent transfer
+PASS mapping guest oracle rejects wrong/missing values, nonzero status, skipped guest mapping; page size is observed
+PASS actual TLB route and embedded virtual model coexistence, literal worked states, independent transfer and compiler evidence hashes
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=1 elapsed=0 ms
+Cache geometry guest tail: "__FOUNDRY_CACHE_gcc_63832b8b31c1ac23012b660b91e9bfe0:BEGIN\r\n__FOUNDRY_CACHE_gcc_63832b8b31c1ac23012b660b91e9bfe0:EXIT:0\r\n"
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_4ee8debf8493158d0d302714b8be5704:BEGIN\r\n__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_4ee8debf8493158d0d302714b8be5704:EXIT:1\r\n"
+PASS early guest failure records per-compiler escaped diagnostic artifact before any archive restore
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+PASS failed restored contract retains raw evidence and does not advance lastCompleted
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-query_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-query_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+PASS same-owner exact all/learner/reference extra caller ownership and original bounds
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-pager_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-pager_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-query: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-planner_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-planner_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-pager: exit=0 elapsed=0 ms
+TinyDB checkpoint7_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint7_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-index: exit=0 elapsed=1 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB guest tail: ""
+PASS checkpoint 10 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB checkpoint8_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoint 11 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB restored_edit_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint8_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-app: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-operators: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-service: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=1 ms
+TinyDB restored_contract_tinydb-query: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-pager: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-index: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-app: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+PASS exact independent 34 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection
+TinyDB restored_contract_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint15_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-operators: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal-owner: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-service: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edit_source: exit=0 elapsed=0 ms
+PASS exact restored 16 source digest stages then 17 genuine contract command stages, same-owner and private scope ordering
+TinyDB checkpoint15_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoints 12–16 exact all/learner/reference order, historic waits and missing adapter source digest rejection
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture.cjs"], "status": "success", "elapsed_seconds": 1.106}
++ node tests/architecture-build.cjs
+PASS actual recorded sources/artifacts, independent 3-case build states, missing link stop, transfer and all five progress flags
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-build.cjs"], "status": "success", "elapsed_seconds": 0.478}
++ node tests/architecture-call.cjs
+PASS actual source/listing and independent 24 ABI model states, call/return boundaries and transfer
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-call.cjs"], "status": "success", "elapsed_seconds": 0.491}
++ node tests/architecture-loop.cjs
+PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-loop.cjs"], "status": "success", "elapsed_seconds": 0.526}
++ node tests/architecture-layout.cjs
+PASS actual layout/listings and independent 24 field states, static byte ranges/padding, targets, boundary and novel transfer
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-layout.cjs"], "status": "success", "elapsed_seconds": 0.532}
++ node tests/architecture-locality.cjs
+PASS actual locality source/listings and 52 independent source-access/cache states, stable matrix, boundaries and novel transfer
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-locality.cjs"], "status": "success", "elapsed_seconds": 0.612}
++ node tests/architecture-pipeline.cjs
+PASS actual pipeline source/listing evidence, 44 independent cycle states, schedule and ready values, transfer and boundaries
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-pipeline.cjs"], "status": "success", "elapsed_seconds": 0.552}
++ node tests/architecture-scheduler-model.cjs
+PASS all eight literal issue/ready/retire schedules and independent early/FIFO/retirement/latency/arithmetic/publication controls
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-scheduler-model.cjs"], "status": "success", "elapsed_seconds": 0.037}
++ node tests/architecture-scheduler.cjs
+PASS actual standalone and embedded scheduler DOM, source listing identity, all model states, prediction and independent transfer
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-scheduler.cjs"], "status": "success", "elapsed_seconds": 0.836}
++ node tests/architecture-multicore-model.cjs
+PASS independent multicore literal context schedules, pending-store visibility and placement traces; early issue, admission, state and wrong-result controls
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-multicore-model.cjs"], "status": "success", "elapsed_seconds": 0.033}
++ node tests/architecture-multicore.cjs
+PASS multicore actual source hashes, compiler listing, complete model DOM state, transfer and separate persisted checks
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-multicore.cjs"], "status": "success", "elapsed_seconds": 0.581}
++ node tests/architecture-virtual.cjs
+PASS independent virtual translation states, faults, backward/boundary, transfer and mutation controls
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-virtual.cjs"], "status": "success", "elapsed_seconds": 0.499}
++ node tests/architecture-simd.cjs
+PASS independent SIMD masks, tail and ordered row indices, all model steps, transfer and wrong-result controls
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-simd.cjs"], "status": "success", "elapsed_seconds": 0.532}
++ node tests/architecture-coherence.cjs
+PASS independent line ownership and joined totals, all model states and wrong-result controls
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-coherence.cjs"], "status": "success", "elapsed_seconds": 0.531}
++ node tests/architecture-audit.cjs --check
+PASS machine audit inventory: 38039 actual authored fields and dynamic states
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-audit.cjs", "--check"], "status": "success", "elapsed_seconds": 118.764}
++ node tests/architecture-stride-delta.cjs
+PASS stride delta against prior machine inventory: 1896 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-stride-delta.cjs"], "status": "success", "elapsed_seconds": 0.047}
++ node tests/architecture-width-delta.cjs
+PASS width delta against prior machine inventory: 3087 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-width-delta.cjs"], "status": "success", "elapsed_seconds": 0.057}
++ node tests/architecture-build-delta.cjs
+PASS build delta against prior machine inventory: 4008 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-build-delta.cjs"], "status": "success", "elapsed_seconds": 0.06}
++ node tests/architecture-call-delta.cjs
+PASS call delta against prior machine inventory: 5035 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-call-delta.cjs"], "status": "success", "elapsed_seconds": 0.068}
++ node tests/architecture-loop-delta.cjs
+PASS loop delta against prior machine inventory: 6842 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-loop-delta.cjs"], "status": "success", "elapsed_seconds": 0.08}
++ node tests/architecture-layout-delta.cjs
+PASS layout delta against prior machine inventory: 9657 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-layout-delta.cjs"], "status": "success", "elapsed_seconds": 0.1}
++ node tests/architecture-locality-delta.cjs
+PASS locality delta against prior machine inventory: 14982 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-locality-delta.cjs"], "status": "success", "elapsed_seconds": 0.132}
++ node tests/architecture-pipeline-delta.cjs
+PASS pipeline delta against prior machine inventory: 17378 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-pipeline-delta.cjs"], "status": "success", "elapsed_seconds": 0.135}
++ node tests/architecture-virtual-delta.cjs
+PASS virtual-address delta against prior machine inventory: 18609 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-virtual-delta.cjs"], "status": "success", "elapsed_seconds": 0.14}
++ node tests/architecture-simd-delta.cjs
+PASS SIMD delta against prior machine inventory: 20196 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-simd-delta.cjs"], "status": "success", "elapsed_seconds": 0.156}
++ node tests/architecture-coherence-delta.cjs
+PASS coherence delta against prior machine inventory: 21232 exact source/field decisions
+PASS predictor delta against prior machine inventory: 23210 exact source/field decisions
+PASS cache geometry delta against prior machine inventory: 26770 exact source/field decisions
+PASS TLB delta against prior machine inventory: 28715 exact source/field decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-coherence-delta.cjs"], "status": "success", "elapsed_seconds": 0.696}
++ node tests/architecture-scheduler-delta.cjs
+PASS changed-only scheduler delta: 6206 reviewed changes, exact prior inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-scheduler-delta.cjs"], "status": "success", "elapsed_seconds": 0.404}
++ node tests/architecture-multicore-delta.cjs
+PASS changed-only multicore delta: 2820 decisions; exact accepted scheduler inventory reconstructed
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-multicore-delta.cjs"], "status": "success", "elapsed_seconds": 0.424}
++ node tests/architecture-navigation-delta.cjs
+PASS changed-only architecture navigation delta: 2682 decisions
+Pilot command timing: {"kind": "source", "command": ["node", "tests/architecture-navigation-delta.cjs"], "status": "success", "elapsed_seconds": 0.171}
++ node tests/multifile.cjs
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 1.
+Disallowing rAF since exit code is 0.
+PASS multi-file inline editing, saved drafts/reload, reset, selected-file export, header/source edits, link diagnostics and recovery
+Pilot command timing: {"kind": "source", "command": ["node", "tests/multifile.cjs"], "status": "success", "elapsed_seconds": 2.131}
++ node tests/completion.cjs
+PASS explicit/reversible reading completion, native lessons, persistence, per-key tab reconciliation, TOC and chapter counts, unsaved feedback, preserved drafts/focus/quiz, and independent exercise checks
+Pilot command timing: {"kind": "source", "command": ["node", "tests/completion.cjs"], "status": "success", "elapsed_seconds": 2.315}
++ node tests/practice-flow.cjs
+PASS reading→practice→next lesson across all 17 exercises and 70 projects, return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback
+Pilot command timing: {"kind": "source", "command": ["node", "tests/practice-flow.cjs"], "status": "success", "elapsed_seconds": 20.099}
++ node tests/course.cjs
+PASS remaining 259 authored routes, questions, inline/native examples, source/command parity, all chapter workshops, expanded completion tracking and downloadable database fixture
+Pilot command timing: {"kind": "source", "command": ["node", "tests/course.cjs"], "status": "success", "elapsed_seconds": 22.944}
++ node tests/debugging.cjs
+PASS optional GDB lesson placement, native commands/source guides, skip links, editable/reference separation, questions and TOC completion
+Pilot command timing: {"kind": "source", "command": ["node", "tests/debugging.cjs"], "status": "success", "elapsed_seconds": 0.843}
++ node tests/smoke.cjs
+Disallowing rAF since exit code is 0.
+PASS Your first C program (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variables & loops (3 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers & memory (4 cases)
+Disallowing rAF since exit code is 0.
+PASS Allocate & release (3 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search (4 cases)
+Disallowing rAF since exit code is 0.
+PASS Insertion sort (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Merge two sorted runs (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Partition around the last value (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Your first database row (2 cases)
+Disallowing rAF since exit code is 0.
+PASS Insert & query rows (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Calculate a total and a share (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a guessing game (7 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a rectangle calculator (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Count characters and words (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a growable int array (8 cases)
+Disallowing rAF since exit code is 0.
+PASS Update a record collection (7 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a checked integer calculator (24 cases)
+Disallowing rAF since exit code is 0.
+PASS Run your first C program (1 cases)
+Disallowing rAF since exit code is 0.
+PASS main, statements, comments, and return values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Printing with printf (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reading compiler errors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS How the browser runs C (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Finding and reading C documentation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integers, floating-point numbers, characters, and Boolean values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variables, initialization, and constants (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Operators and precedence (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Conversions and casts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integer ranges, signed overflow, and unsigned arithmetic (1 cases)
+Disallowing rAF since exit code is 0.
+PASS if, else, and switch (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Logical expressions and short-circuit evaluation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS for and while loops (1 cases)
+Disallowing rAF since exit code is 0.
+PASS break and continue (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Number guessing and input validation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Parameters, return values, and prototypes (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Passing arguments by value (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Scope, lifetime, and storage duration (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Decomposing a problem into functions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Testing functions independently (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Array indexing and bounds (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Character arrays and zero termination (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reading lines with fgets (1 cases)
+Disallowing rAF since exit code is 0.
+PASS String comparison, copying, and parsing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Text statistics and word counting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Addresses, dereferencing, and null pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers as function arguments (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Arrays, pointers, and pointer arithmetic (1 cases)
+Disallowing rAF since exit code is 0.
+PASS const and pointer declarations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Swapping values through pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Stack storage and heap allocation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS malloc, calloc, realloc, and free (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Allocation failure and size calculations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Leaks, dangling pointers, and double frees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A growing array and string builder (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Structs, initialization, and member access (1 cases)
+Disallowing rAF since exit code is 0.
+PASS typedef, enums, and tagged unions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Padding, alignment, and sizeof (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers to structs and linked objects (1 cases)
+Disallowing rAF since exit code is 0.
+PASS An in-memory record collection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Header files and separate compilation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Declarations, definitions, linkage, and static (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Include guards and the preprocessor (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Function pointers and callbacks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Interfaces, ownership contracts, and error reporting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-width integers, bitwise operations, and masks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Endianness and explicit serialization (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Undefined behavior, assertions, and debugging (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Testing, sanitizers, portability, and browser runtime limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A portable binary record format (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Input size and counting work (1 cases)
+Disallowing rAF since exit code is 0.
+PASS O, Θ, and Ω notation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Constant, logarithmic, linear, linearithmic, and quadratic growth (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Best, average, and worst cases (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Time, auxiliary space, and amortized analysis (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Loop invariants and correctness arguments (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Predict growth before measuring it (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Linear search (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search and its sorted-input requirement (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inclusive versus half-open search intervals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Lower bounds, upper bounds, and duplicate values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Searching a sorted record collection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Selection sort and insertion sort (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Merge sort (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Quicksort and pivot selection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Stability, in-place algorithms, and memory costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Using qsort safely (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Comparisons, moves, and input order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Base cases and recursive progress (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Drawing the call stack (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursive versus iterative implementations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursion trees and simple recurrences (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursive directory-like tree traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Brute force and backtracking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Greedy choices and counterexamples (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bottom-up dynamic programming (1 cases)
+Disallowing rAF since exit code is 0.
+PASS One-dimensional and two-dimensional state (1 cases)
+Disallowing rAF since exit code is 0.
+PASS 0/1 knapsack and update order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Capacity growth and amortized append (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Singly and doubly linked lists (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Insertion, removal, and traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Ownership and iterator invalidation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Locality, memory overhead, and operation costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Array-backed stack operations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Circular buffers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bounded queue rejection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bracket matching (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Expression evaluation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Hash functions for integers and strings (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Separate chaining and open addressing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Collisions, load factor, and resizing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Deletion and tombstones (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Average versus worst-case complexity (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A word-frequency index (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary trees and traversals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search trees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why balancing matters (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Rotations and a balanced-tree implementation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary heaps and priority queues (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A task scheduler (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Adjacency matrices and adjacency lists (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Breadth-first and depth-first search (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Connected components and cycle detection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Topological sorting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Dijkstra’s shortest-path algorithm (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Route finding with a priority queue (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Records, tables, schemas, and keys (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Storage, indexes, and query execution (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Designing a deliberately small database (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Building a command loop (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defining behavior and writing acceptance tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Representing rows with structs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inserting and selecting records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Duplicate IDs and capacity limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Updating and deleting rows (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A working in-memory database (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Tokens, keywords, identifiers, and literals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Whitespace, quoted strings, and malformed input (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A small SQL grammar (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Building a statement representation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Clear syntax and validation errors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Table scans (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Filtering with WHERE (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Selecting columns (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Ordering and limiting results (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Simple aggregation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Separating parsing, validation, and execution (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Encoding a file header and schema (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Serializing rows without dumping raw structs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Browser-backed files, import, and export (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Page IDs, headers, and record offsets (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-length and variable-length records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Slotted pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Free space and deleted records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A bounded page cache (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inspecting a validated in-memory page (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why databases use page-oriented trees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Leaf pages and internal pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Searching and ordered traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inserting keys and splitting pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Range queries and linked leaves (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Deletion, redistribution, and merging (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Table scans versus index lookups (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Simple cost estimates and selectivity (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Index-assisted filtering and ordering (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Implementing EXPLAIN (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Measuring page reads and comparisons (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Optional: nested-loop joins (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Atomicity, consistency, isolation, and durability (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A single-writer transaction model (1 cases)
+Disallowing rAF since exit code is 0.
+PASS BEGIN, COMMIT, and ROLLBACK (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recovery after an interrupted write (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Browser storage guarantees and their limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS End-to-end SQL tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Property tests and fuzzing the parser (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fault injection and recovery tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Counting scan work before benchmarking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS C89/C90, C99, C11, C17, and C23 (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Language standards versus compiler extensions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Choosing a baseline and checking feature support (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defined, implementation-defined, unspecified, and undefined behavior (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integer representation, alignment, object lifetime, and aliasing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why code can behave differently under optimization (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Signed/unsigned comparisons and integer promotions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Narrowing conversions and range-checked casts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Checked addition, subtraction, and multiplication (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Division, remainder, and negating INT_MIN (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-width types, endianness, and binary compatibility (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Feature detection and conditional compilation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Text and binary streams, LF and CRLF (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Paths, filenames, case, and bounded construction (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Encodings, locale, and safe byte classification (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bounded records and reliable numeric parsing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Auditing assumptions about types and memory (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Multiple compilers and warning settings (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sanitizers and portability checks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Audit and exchange TinyDB files across platforms (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers to rows and arrays of pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Read-only access and pointer qualifiers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Flexible array ownership and overlap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bit-fields, initialization and byte encoding (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Generic selection and macro tokens (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variadic promotions and typed contracts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bounded byte frame decoding (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Independent lanes and unsigned wrap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Batch widths and leftover elements (1 cases)
+Disallowing rAF since exit code is 0.
+PASS From a scalar loop to target code (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Restricted pointers and valid overlap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Contiguous elements and safe bounds (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Predicate masks and stable selection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Wide integer sum, minimum and maximum (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Floating-point grouping and rounded results (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Rows and contiguous columns (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Blocking without padding reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Masks to stable row positions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Gather selected IDs and aggregate (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A guarded x86-64 SSE2 predicate (1 cases)
+Disallowing rAF since exit code is 0.
+PASS NEON, Wasm SIMD and scalable vectors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Optional AVX2 runtime dispatch (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Equivalent work before timing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Verify repeated trials (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sizes and clock boundaries (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Compare equivalent C reductions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Keep measured work observable (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Row, column and tiled order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Verify partial tiles and coverage (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Event totals, rates and IPC (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sample attribution and call stacks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Amdahl and fixed work (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Partition workers and verify ownership (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A synthetic Roofline bound (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Logical operations and payload bytes (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Intersect inclusive range masks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Gather stable row identities (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Check with an independent row oracle (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reduce selected scores (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Retain a snapshot, refresh an app action (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Count work without claiming hardware speed (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Joins, composite indexes, and prepared statements (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Better statistics and query planning (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Explaining and measuring execution choices (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bind inclusive ID and score predicates (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Compose ID-first and score-first access (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Estimate and choose the first predicate (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Enumerate repeated-score pairs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Merge complete equal-score runs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Resolve hash collisions and repeated matches (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Compare controlled bounded operator work (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Transaction boundaries (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Lost updates and inconsistent reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defining and testing an isolation contract (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Snapshot reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS An introduction to MVCC (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Visibility rules and reclaiming old versions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Extending the write-ahead log (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Free-page reuse, compaction, and integrity checking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Retain complete generation copies (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Compute conservative reclamation horizon (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Publish whole owner state only on success (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Encode complete typed log records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Predict complete and incomplete replay (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Validate full visible state before checkpoint (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Validate fresh candidate before selection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reset only in-memory log and continue generation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Cache behavior and allocation costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fault injection, fuzzing, and recovery testing (1 cases)
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+PASS documentation predictions: newline, literal percent, and printf return counts
+Disallowing rAF since exit code is 0.
+PASS binary floating-point: decimal tenth exposes approximation while one half is exact
+Disallowing rAF since exit code is 0.
+PASS learner compiler warnings remain visible
+Disallowing rAF since exit code is 1.
+PASS compiler diagnostics
+Disallowing rAF since exit code is 0.
+PASS arbitrary C after compile failure
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 7.
+PASS nonzero exit status
+Disallowing rAF since exit code is 0.
+PASS incorrect solution is rejected
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects "42x"
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects ""
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects "999999999999999999999999999999"
+Disallowing rAF since exit code is 0.
+PASS unfinished numbers is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished guess is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished functions is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished textstats is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished grow is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished records is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished arithmetic is rejected
+Disallowing rAF since exit code is 0.
+PASS infinite program can be terminated
+Pilot command timing: {"kind": "source", "command": ["node", "tests/smoke.cjs"], "status": "success", "elapsed_seconds": 14.482}
++ node tests/workspace-ui.cjs
+PASS workspace IndexedDB reload, unique draft copies, arguments, nonzero commit, cross-tab conflict, Stop, storage failure, explicit edits and independent lesson state
+Pilot command timing: {"kind": "source", "command": ["node", "tests/workspace-ui.cjs"], "status": "success", "elapsed_seconds": 1.07}
++ node tests/workspace-audit.cjs
+PASS workspace actual route and handler states/templates: 350 current fields
+Pilot command timing: {"kind": "source", "command": ["node", "tests/workspace-audit.cjs"], "status": "success", "elapsed_seconds": 2.931}
++ node tests/workspace.cjs
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 7.
+Disallowing rAF since exit code is 7.
+Disallowing rAF since exit code is 1.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 1.
+PASS Part 5 browser CLI export/import and damaged-file rejection
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 3.
+Disallowing rAF since exit code is 3.
+PASS command grammar, real multi-file compilation, argv/stdin UTF-8, file append/EOF, nonzero exits, failed builds, and TinyDB CRUD/import/temp preservation
+Pilot command timing: {"kind": "source", "command": ["node", "tests/workspace.cjs"], "status": "success", "elapsed_seconds": 1.189}
++ node tools/build_browser_programs.cjs --check
+Disallowing rAF since exit code is 0.
+PASS bundled TinyDB matches its C source and reproducible Wasm build
+Pilot command timing: {"kind": "source", "command": ["node", "tools/build_browser_programs.cjs", "--check"], "status": "success", "elapsed_seconds": 0.955}
++ python3 tools/build_browser_linux.py --check
+PASS browser Linux bundle: 1465 files, 1728866 bytes, reproducible and source-only
+Pilot command timing: {"kind": "source", "command": ["python3", "tools/build_browser_linux.py", "--check"], "status": "success", "elapsed_seconds": 0.51}
++ python3 tests/browser-linux-bundle.py
+PASS example runner accepts all current curriculum part choices, including Part 11
+PASS exact browser bundle provenance, safe archive paths, all twenty-nine process/concurrency sources, GDB starters/references, projects and editable C source parity
+Pilot command timing: {"kind": "source", "command": ["python3", "tests/browser-linux-bundle.py"], "status": "success", "elapsed_seconds": 0.295}
++ node tests/server-fixture-test.cjs
+PASS fixture publication: atomic replacement and failure cleanup, pinned length/bytes, retained concurrent reads, genuine 404 and I/O failure, stream/client-disconnect handle closure
+Pilot command timing: {"kind": "source", "command": ["node", "tests/server-fixture-test.cjs"], "status": "success", "elapsed_seconds": 3.138}
++ node tests/tinydb-guest-evidence-test.cjs
+PASS checkpoint-7 and all sixteen restore stage frame/contract controls
+PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line
+PASS column caller frame rejects missing or wrong named outputs and starter failure
+PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence
+PASS exact composed analytics frame and intentional-starter controls
+PASS exact operators frame and intentional-starter controls
+PASS exact transaction and coordinator frame controls, not completion labels alone
+PASS exact retained versions, journal replay and same-owner evidence frame controls
+PASS exact local service frames, capacity, acknowledgement and journal restart controls
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=1 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_9ccdc780cdc318d65947230d231f7a2a:BEGIN\r\n__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_9ccdc780cdc318d65947230d231f7a2a:EXIT:1\r\n"
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+PASS failed restored contract retains raw evidence and does not advance lastCompleted
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-query_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-query_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint12_starter_gcc: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+PASS same-owner exact all/learner/reference extra caller ownership and original bounds
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_starter_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-persistence_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint10_starter_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-pager_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-pager_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_gcc: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb: exit=0 elapsed=1 ms
+TinyDB checkpoint11_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-index_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-query: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-planner_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB reference_tinydb-planner_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint7_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-pager: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint7_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoint 10 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-index: exit=0 elapsed=0 ms
+TinyDB checkpoint8_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint8_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_gcc: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoint 11 exact all/learner/reference order; missing indirect source digest rejected
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint9_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_starter_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-app: exit=0 elapsed=1 ms
+TinyDB checkpoint10_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint10_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-operators: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint11_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint12_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=1 ms
+TinyDB checkpoint12_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_edit_tinydb-service: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-query: exit=0 elapsed=0 ms
+TinyDB checkpoint14_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-persistence: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_gcc: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-pager: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-index: exit=0 elapsed=0 ms
+TinyDB checkpoint14_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-planner: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-recovery: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_clang: exit=0 elapsed=0 ms
+PASS exact independent 34 reference commands with both compilers, no learner mutation, current framed oracles and unknown role rejection
+TinyDB restored_contract_tinydb-app: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint15_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint15_reference_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint16_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-column: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_starter_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_gcc: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-analytics: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-operators: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-transaction: exit=0 elapsed=0 ms
+TinyDB checkpoint16_reference_clang: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-coordinator: exit=0 elapsed=0 ms
+TinyDB checkpoint13_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-versions: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB checkpoint15_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+TinyDB checkpoint16_reference_gcc: exit=0 elapsed=0 ms
+TinyDB restored_contract_tinydb-journal-owner: exit=0 elapsed=0 ms
+TinyDB guest tail: ""
+PASS checkpoints 12–16 exact all/learner/reference order, historic waits and missing adapter source digest rejection
+TinyDB restored_contract_tinydb-service: exit=0 elapsed=0 ms
+PASS exact restored 16 source digest stages then 17 genuine contract command stages, same-owner and private scope ordering
+Pilot command timing: {"kind": "source", "command": ["node", "tests/tinydb-guest-evidence-test.cjs"], "status": "success", "elapsed_seconds": 0.127}
++ node tests/guest-project-profile-test.cjs
+PASS seven/eight/nine/ten/eleven/twelve/thirteen/fifteen/sixteen-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls
+PASS exact independent GCC/Clang reference and cumulative learner profile union, order, duplicate, wrong-role, adapter include routing and reuse rejection
+PASS restored object evidence: fresh scope, key/object lineage, no unadmitted/early hits, complete order, fresh link, fallback and accounting controls
+PASS independent reference checkout source, adapter and header digest validation; wrong literal source rejected
+Pilot command timing: {"kind": "source", "command": ["node", "tests/guest-project-profile-test.cjs"], "status": "success", "elapsed_seconds": 1.377}
++ node tests/shared-browser.cjs
+PASS same-version restart and independent reading: refresh-session
+PASS same-version restart and independent reading: blocked-session
+PASS same-version restart and independent reading: blocked-both
+PASS same-version restart and independent reading: blocked-read
+PASS unreadable session at startup: untouched raw records, truthful warning, blocked restart, current export and explicit reload recovery
+PASS session read failure during editing and after durable write: no destructive session mutation, verified in-place retry
+PASS active same-layout adoption: synced editor/input, actual compiler B:b, byte-exact export, unsaved active edit and caret preserved
+PASS offline manual links/search, readable compiler errors, and complete long output at phone/tablet widths
+PASS reconnect, fresh saved-copy verification, corruption detection and repair
+PASS one warm worker across inline/multifile/workspace, explicit startup, outline keyboard, saved work, workspace/Linux restart guards and real fresh-tab offline compilation
+PASS all 312 reading routes retain references and explicit completion
+PASS runtime HTTP503 modal, Escape and storage-blocked safe reload
+PASS first-use explanation precedes execution; Escape starts no compiler; idle release preserves results
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/shared-browser.cjs"], "status": "success", "elapsed_seconds": 57.091}
++ node tests/practice-browser.cjs
+PASS touch reading→practice→next lesson, genuine C checks independent of completion, contents marks, drafts/reload/Back/Forward, explicit marks and a single Next link and 320–1440px layout
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/practice-browser.cjs"], "status": "success", "elapsed_seconds": 3.535}
++ node tests/update-browser.cjs
+PASS actual offline availability: HTTP 503 pause, explicit cancel, terminal hash red, older verified copy green after failed update, actual unavailable-origin recovery
+PASS unsaved A, verified staged B, published C: retained offline readiness, explicit B restart, separate C download action, reconnection and learner work/offline execution preserved
+PASS old-tab Run, three-tab A→B download/restart, failed-save veto, independent drafts, prediction/result/completion and manual filter preservation, and updated offline execution
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/update-browser.cjs"], "status": "success", "elapsed_seconds": 44.733}
++ node tests/publication-links-browser.cjs
+Origin independently refused connection; fresh page navigator.onLine=true
+PASS production Linux source bundle/download and runtime licence, dynamic manual source/licence, exactly one release prefix, duplicate 404 control, current offline bytes and preserved draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/publication-links-browser.cjs"], "status": "success", "elapsed_seconds": 52.21}
++ node tests/background-handoff.cjs
+PASS runtime recovery: accessible pending save, veto, Escape/stale save, queued modal, responsive controls
+PASS stalled native download hands off to verified foreground save, reaches ready, preserves draft/prediction and opens a fresh offline lesson
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/background-handoff.cjs"], "status": "success", "elapsed_seconds": 4.412}
++ node tests/concept-browser.cjs
+PASS all 83 distinct figures: three widths, two themes, expanded text, preserved draft/completion, tree links and real fgets compilation
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/concept-browser.cjs"], "status": "success", "elapsed_seconds": 47.087}
++ node tests/architecture-browser.cjs
+PASS actual machine path, embedded anchors, complete states per input, touch/keyboard, opposite edges, four widths/two themes, separate progress, drafts and offline reload
+PASS cross-tab machine progress preserved and updated in both completion orders
+PASS prior three machine flags preserved and fourth transfer persists
+PASS actual predictor model: literal boundaries, responsive keyboard/touch, C links, independent transfer, current-version offline progress and editable C draft export
+PASS actual cache geometry routes, model boundaries, responsive keyboard/touch, independent transfer, current-version offline progress and both C drafts
+PASS actual TLB routes and literal faults/LRU, responsive keyboard/touch, independent transfer, offline allocation and mapping drafts, exact export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-browser.cjs"], "status": "success", "elapsed_seconds": 40.257}
++ node tests/architecture-build-browser.cjs
+PASS three actual build model scenarios, two anchors, four widths/two themes, opposite edges, draft, separate transfer and offline restore
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-build-browser.cjs"], "status": "success", "elapsed_seconds": 3.669}
++ node tests/architecture-call-browser.cjs
+PASS actual call states, four widths/two themes, opposite-edge controls, draft and offline progress
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-call-browser.cjs"], "status": "success", "elapsed_seconds": 3.485}
++ node tests/architecture-loop-browser.cjs
+PASS actual independent full loop traces, responsive opposite edges, keyboard/touch, draft and offline transfer
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-loop-browser.cjs"], "status": "success", "elapsed_seconds": 5.543}
++ node tests/architecture-layout-browser.cjs
+PASS actual layout model states, byte ranges/padding and named fields, responsive controls, independent transfer and offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-layout-browser.cjs"], "status": "success", "elapsed_seconds": 3.931}
++ node tests/architecture-locality-browser.cjs
+PASS actual locality cache model states, stable cells/slots, responsive controls, independent transfer and offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-locality-browser.cjs"], "status": "success", "elapsed_seconds": 5.265}
++ node tests/architecture-pipeline-browser.cjs
+PASS actual pipeline schedules/ready states, stable diagram, responsive controls, independent transfer and offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-pipeline-browser.cjs"], "status": "success", "elapsed_seconds": 9.474}
++ node tests/architecture-scheduler-browser.cjs
+PASS actual scheduler routes, literal cycles, responsive keyboard/touch, independent prediction and transfer, offline lesson and guest source drafts, exact source export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-scheduler-browser.cjs"], "status": "success", "elapsed_seconds": 15.293}
++ node tests/architecture-multicore-browser.cjs
+PASS actual multicore standalone and three embedded routes, literal schedules/state, responsive keyboard/touch, cross-tab transfer, current-version offline and exact learner source export
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-multicore-browser.cjs"], "status": "success", "elapsed_seconds": 195.194}
++ node tests/architecture-virtual-browser.cjs
+PASS actual virtual model, responsive controls, C edit/run/restore, transfer, offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-virtual-browser.cjs"], "status": "success", "elapsed_seconds": 8.113}
++ node tests/architecture-simd-browser.cjs
+PASS actual SIMD model, responsive stage controls, original C filter edit, export/restore, transfer and offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-simd-browser.cjs"], "status": "success", "elapsed_seconds": 8.166}
++ node tests/architecture-coherence-browser.cjs
+PASS actual coherence model, responsive controls, embedded route, independent transfer, draft export and offline progress
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/architecture-coherence-browser.cjs"], "status": "success", "elapsed_seconds": 5.657}
++ node tests/manual-navigation-browser.cjs
+PASS offline manual reading map and included puts cross-reference
+PASS header manual lookup via keyboard/touch, mobile/desktop both themes, standalone and embedded code spacing, offline service-worker lookup and preserved editor draft/completion
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/manual-navigation-browser.cjs"], "status": "success", "elapsed_seconds": 7.871}
++ node tests/course-hubs-browser.cjs
+PASS actual landing and all eleven parts/aliases at six widths and both themes, compact geometry and accessible names, touch/focus, links, cross-tab marks, draft preservation and offline shell reload
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/course-hubs-browser.cjs"], "status": "success", "elapsed_seconds": 42.043}
++ node tests/setup-browser.cjs
+PASS actual setup wayfinding, runtime/control labels, four widths/two themes, on-demand guest, offline shell/manual and retained draft
+PASS actual Linux editor retry, focus, UTF-8 import/export, storage failure/reset, changed selection, exact launch context and current-version offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/setup-browser.cjs"], "status": "success", "elapsed_seconds": 13.406}
++ node tests/workspace-audit-browser.cjs
+PASS actual workspace original/edited C, exact unsaved export, cross-tab recovery, TinyDB accessible prompt and offline saved files
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/workspace-audit-browser.cjs"], "status": "success", "elapsed_seconds": 4.887}
++ node tests/shared-navigation-browser.cjs
+PASS actual cross-tab reading/practice marks preserve browse, disclosure and keyboard focus; responsive controls, independent counts and offline draft
+PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels; open-panel geometry, panel/page scroll, keyboard lifecycle focus, retained successful timing, idle persistence, no lifecycle change on dismissal or in-app keyboard route, destination heading focus, touch and reduced motion
+PASS actual HTTP503 runtime failure, local recovery text, successful real compiler retry
+PASS synchronous Worker constructor refusal from first-use Run and explicit Start: real unavailable/recovery path, no stuck action/assets, successful actual worker retries
+PASS actual cold oversized editor source rejects before compiler assets and stays neutral; first real compile diagnostic and warm validation remain ready; valid retry reuses worker
+PASS negative control: real Start with handoff removed is rejected by keyboard focus assertion
+PASS actual Chromium 200% page zoom: 720 CSS px / DPR 2, both themes, open-panel bounds/scroll and keyboard reachability, no overflow, non-overlapping 44px targets
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/shared-navigation-browser.cjs"], "status": "success", "elapsed_seconds": 118.358}
++ node tests/tsan-reading-browser.cjs
+PASS actual optional TSan reading route, keyboard/touch prediction, source/guest links, no required runtime or marks, responsive offline draft
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/tsan-reading-browser.cjs"], "status": "success", "elapsed_seconds": 3.224}
++ npm run test:hub
+
+> c-foundry@0.1.0 test:hub
+> node tests/hub-selection.cjs && node tests/lab-hub.cjs && node tests/navigation.cjs && node tests/learning-paths-browser.cjs
+
+PASS hub fresh, unfinished resume, completed advance, earlier gaps and review
+PASS compact cards opt in, use supplied future part data, escape title and retain default shared renderer
+PASS numbered hub, shareable labs, 1/2/3 columns, themes, keyboard, progress, resume/advance/review, Back/Forward and no automatic runtime
+PASS all 11 part overviews and legacy URLs, 78 chapters/312 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.
+PASS map and Contents inventory, responsive disclosures and 44px targets
+PASS actual named routes, embedded C links and exact checkpoint focus
+PASS all 19 chapter links into named model + real state step + canonical return, 8 theme/width journeys, history/reload, desktop short-height orientation and independent marks
+PASS independent completion and cross-tab disclosure/focus retention
+PASS named learning paths: 21 standalone architecture routes, 19 embedded model links, 16 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline
+Pilot command timing: {"kind": "browser", "command": ["npm", "run", "test:hub"], "status": "success", "elapsed_seconds": 367.925}
+Pilot final source/site verification seconds: 0.527

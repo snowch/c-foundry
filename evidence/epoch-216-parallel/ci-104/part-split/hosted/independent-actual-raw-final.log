@@ -1,0 +1,39 @@
+{
+  "foundations": {
+    "source": 2,
+    "browser": 2,
+    "sum_command_seconds": 310.031,
+    "restore_seconds": 1.005,
+    "final_verify_seconds": 0.497,
+    "zip_bytes": 8355406,
+    "zip_sha256": "df90049b3b66ff3b13ad233a5558a839f2389995e6253ee45ceef1c4d71e9b2c"
+  },
+  "tinydb-content": {
+    "source": 11,
+    "browser": 11,
+    "sum_command_seconds": 726.145,
+    "restore_seconds": 1.037,
+    "final_verify_seconds": 0.529,
+    "zip_bytes": 70912,
+    "zip_sha256": "245f04af3ba8b6fe23e63b0d888c7cc0b563fb8e4606ce177078fae26b964883"
+  },
+  "systems-performance": {
+    "source": 1,
+    "browser": 10,
+    "sum_command_seconds": 805.847,
+    "restore_seconds": 1.231,
+    "final_verify_seconds": 0.613,
+    "zip_bytes": 2236,
+    "zip_sha256": "c513089f2a0e9691334c2fe6df7a570047ca904a6f27bb7483ea5608f5d4da37"
+  },
+  "shared-companion": {
+    "source": 62,
+    "browser": 25,
+    "sum_command_seconds": 1516.862,
+    "restore_seconds": 1.047,
+    "final_verify_seconds": 0.527,
+    "zip_bytes": 11558624,
+    "zip_sha256": "d6c33938bc7e807df47cd9625c47176ccc828c42ce8503b1360bfb7587f05d48"
+  }
+}
+PASS actual all four raw logs and receipt union 76 source/48 browser exact current attempt

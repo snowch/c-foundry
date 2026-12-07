@@ -1,0 +1,111 @@
+{
+  "artifact": "3c16a23e1601943cd13807d2902085ab03a0b1b2eb4115e7d2aa55fb015db978",
+  "build_receipt": "e89ec6b6598025231f7c3eab33ebbe1f5b770f85aad2fde783ec845f16666b8b",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "tests/portability.cjs"
+      ],
+      "elapsed_seconds": 1.653,
+      "kind": "source",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/simd-foundations-browser.cjs"
+      ],
+      "elapsed_seconds": 177.113,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/simd-applications-browser.cjs"
+      ],
+      "elapsed_seconds": 143.295,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/performance-browser.cjs"
+      ],
+      "elapsed_seconds": 116.449,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/performance-d2-browser.cjs"
+      ],
+      "elapsed_seconds": 65.003,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/advanced-c-browser.cjs"
+      ],
+      "elapsed_seconds": 65.234,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/os-processes-browser.cjs"
+      ],
+      "elapsed_seconds": 23.297,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/os-fd-io-browser.cjs"
+      ],
+      "elapsed_seconds": 24.156,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/os-mapping-browser.cjs"
+      ],
+      "elapsed_seconds": 29.05,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/os-e24-browser.cjs"
+      ],
+      "elapsed_seconds": 90.562,
+      "kind": "browser",
+      "status": "success"
+    },
+    {
+      "command": [
+        "node",
+        "tests/os-loopback-browser.cjs"
+      ],
+      "elapsed_seconds": 70.035,
+      "kind": "browser",
+      "status": "success"
+    }
+  ],
+  "commit": "cda543055b36840c1630209bb026e9f912623132",
+  "execution": "c5cb4338933af1d970623f130cca46175e0a01a66247c173c019ac4592e71413",
+  "lane": "systems-performance",
+  "plan": "4ae96f0ea27c51557178ead6c65cc405da3dd63e36a166311595a3c754c6bd1e",
+  "site": "71155b8d911d2efe209ff720e4e5d7c18728873b849cd96cde2c6c81a2b036a8",
+  "tree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e"
+}

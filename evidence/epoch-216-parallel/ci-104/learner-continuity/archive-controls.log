@@ -1,0 +1,9 @@
+PASS historical actual strict whole-work archive 1465 20 297 1e40d280d4871f1c4a260e044ab49c7c741fe2eed3c71b7c111ab5e1e0f08620
+REJECT missing actual generated service binary missing/extra generated products
+REJECT wrong generated executable permissions wrong generated permissions .build/projects/tinydb-service/student/tests
+REJECT wrong generated ownership unexpected guest ownership .build/projects/tinydb-service/student/tests
+REJECT wrong real ELF header not a real guest 32-bit x86 ELF .build/projects/tinydb-service/student/tests
+REJECT changed learner source wrong source bytes native/projects/tinydb/table.c
+REJECT missing original generated Python bytecode missing/extra generated products
+PASS same-shape binary mutation changes full metadata/content state; actual pre/post guest snapshot binding rejects
+PASS local archive controls only

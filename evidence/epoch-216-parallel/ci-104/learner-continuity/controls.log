@@ -1,0 +1,35 @@
+PASS historical last-successful original selected profile (diagnostic) 17 166 26.05 min
+REJECT omitted continuity invocation
+REJECT duplicate continuity invocation
+REJECT wrong final-successful compiler
+REJECT wrong exact edited source digest
+REJECT learner object reuse
+REJECT reference-mode substitution
+REJECT failed or absent fresh compile
+REJECT continuity differs from range last-successful source identity
+REJECT continuity range final compiler absent
+REJECT early actual edit marker omitted
+REJECT changed generated full-state digest
+PASS historical full-work archive strict 1465 source +20 generated +297 dirs (diagnostic) 1e40d280d4871f1c4a260e044ab49c7c741fe2eed3c71b7c111ab5e1e0f08620
+TinyDB checkpoint7_edited: exit=0 elapsed=0 ms
+TinyDB checkpoint8_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint8_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint9_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint9_edited_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint10_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint10_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint11_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint12_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint13_edited_clang: exit=0 elapsed=1 ms
+TinyDB checkpoint14_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint14_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint15_edited_clang: exit=0 elapsed=0 ms
+TinyDB journal_owner_edited_clang: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edit_source: exit=0 elapsed=0 ms
+TinyDB checkpoint16_edited_clang: exit=0 elapsed=0 ms
+PASS generated exact last-successful late command schedule, 10 edits + 11 original Clang contracts/owner, actual current finite caps (unit only)
+PASS local controls only; no actual new continuity guest

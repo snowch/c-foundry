@@ -1,0 +1,65 @@
+Pilot artifact restore and verification seconds: 1.005
++ node tests/part1.cjs
+PASS all 26 authored topics, quiz feedback, native parity, inline run/error/stop/reset, drafts and legacy links, ungraded progress, chapter order, and authored later chapters
+Pilot command timing: {"kind": "source", "command": ["node", "tests/part1.cjs"], "status": "success", "elapsed_seconds": 2.502}
++ node tests/part2.cjs
+PASS Part 2: 27 readings, 25 inline examples, 2 native tool examples, 2 project links, knowledge checks, direct topic navigation and all practice links
+Pilot command timing: {"kind": "source", "command": ["node", "tests/part2.cjs"], "status": "success", "elapsed_seconds": 2.299}
++ node tests/first-program-browser.cjs
+PASS Chapter 1 starter and edited C, build stages, keyboard/touch source steps, diagnostics, restore/undo, export, manual prediction and greeting practice
+main.c:4:22: error: expected ';' after expression
+    printf("Hello\n")
+                     ^
+                     ;
+1 error generated.
+Error: process exited with code 1.
+
+process exited with code 1.
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/first-program-browser.cjs"], "status": "success", "elapsed_seconds": 21.036}
++ node tests/part1-chapters-browser.cjs
+PASS values browser starters, edits, restored examples, models and graded practices
+PASS control-flow browser starters, edits, restored examples, models and graded practices
+PASS functions browser starters, edits, restored examples, models and graded practices
+PASS arrays-strings browser starters, edits, restored examples, models and graded practices
+PASS pointers browser starters, edits, restored examples, models and graded practices
+PASS allocation browser starters, edits, restored examples, models and graded practices
+PASS structured-data browser starters, edits, restored examples, models and graded practices
+PASS larger-programs browser starters, edits, restored examples, models and graded practices
+PASS files-bytes browser starters, edits, restored examples, models and graded practices
+PASS big-o browser starters, edits, restored examples, models and graded practices
+PASS searching browser starters, edits, restored examples, models and graded practices
+PASS sorting browser starters, edits, restored examples, models and graded practices
+PASS recursion browser starters, edits, restored examples, models and graded practices
+PASS strategies browser starters, edits, restored examples, models and graded practices
+PASS lists browser starters, edits, restored examples, models and graded practices
+PASS queues browser starters, edits, restored examples, models and graded practices
+PASS hash-tables browser starters, edits, restored examples, models and graded practices
+PASS trees-heaps browser starters, edits, restored examples, models and graded practices
+PASS graphs browser starters, edits, restored examples, models and graded practices
+PASS database-foundations browser starters, edits, restored examples, models and graded practices
+PASS tables browser starters, edits, restored examples, models and graded practices
+PASS parsing browser starters, edits, restored examples, models and graded practices
+PASS execution browser starters, edits, restored examples, models and graded practices
+PASS persistence browser starters, edits, restored examples, models and graded practices
+PASS pages browser starters, edits, restored examples, models and graded practices
+PASS bplus-trees browser starters, edits, restored examples, models and graded practices
+PASS planning browser starters, edits, restored examples, models and graded practices
+PASS recovery browser starters, edits, restored examples, models and graded practices
+PASS ship browser starters, edits, restored examples, models and graded practices
+PASS reliability browser starters, edits, restored examples, models and graded practices
+PASS richer-queries browser starters, edits, restored examples, models and graded practices
+PASS maintenance browser starters, edits, restored examples, models and graded practices
+PASS snapshots browser starters, edits, restored examples, models and graded practices
+PASS isolation browser starters, edits, restored examples, models and graded practices
+PASS multi-client browser starters, edits, restored examples, models and graded practices
+PASS concurrent-storage browser starters, edits, restored examples, models and graded practices
+PASS atomics browser starters, edits, restored examples, models and graded practices
+PASS coordination browser starters, edits, restored examples, models and graded practices
+PASS threads browser starters, edits, restored examples, models and graded practices
+PASS hardening-tinydb browser starters, edits, restored examples, models and graded practices
+PASS portable-c browser starters, edits, restored examples, models and graded practices
+PASS c-guarantees browser starters, edits, restored examples, models and graded practices
+Observed inline optional wide storage bits=128
+PASS standards-evolution browser starters, edits, restored examples, models and graded practices
+Pilot command timing: {"kind": "browser", "command": ["node", "tests/part1-chapters-browser.cjs"], "status": "success", "elapsed_seconds": 284.194}
+Pilot final source/site verification seconds: 0.497
