@@ -1,0 +1,943 @@
+{
+  "schema": 1,
+  "scope": "local standalone native #160 on provisional GPU 02b8, not yet final actual merged GPU base; no guest result, live publication or optional GPU compatibility PASS",
+  "base": {
+    "commit": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
+    "tree": "e4efa55cbbd39723e48948db5fb91f5c202da347"
+  },
+  "stages": [
+    {
+      "commit": "8afc8c06ad668d99f4ac9ebac2ab668ff1bd9529",
+      "tree": "fa371f4365738bb1f905c5b3336f0d7859930d37",
+      "parent": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
+      "bundle": {
+        "path": "/dev/shm/sol241-native160-standalone.bundle",
+        "bytes": 2112408,
+        "sha256": "77dc2e045edcd2c6678f2c59cccf24b920e551c842405174916b5ca5710272af"
+      },
+      "changes": [
+        {
+          "status": "M",
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "blob": "376a063c15ae9601df45f0fab664c6e43afe59a1",
+          "bytes": 251779,
+          "sha256": "a7386be6f8e4dbfe36c18a7799fc0c9702b711633743e35e5f1d7069af9bb6d3"
+        },
+        {
+          "status": "M",
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "blob": "f1258fc4514ddde0939b3488dfab6087952c903d",
+          "bytes": 1770481,
+          "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6"
+        },
+        {
+          "status": "A",
+          "path": "dist/assets/native-example-cases.json",
+          "blob": "0d210a768d0616a8a0f00b3b98812f0def4a93b5",
+          "bytes": 80760,
+          "sha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c"
+        },
+        {
+          "status": "M",
+          "path": "dist/browser-linux.js",
+          "blob": "c1df2eb78a3a487bcb94edac2b1c8205e0c5bd0c",
+          "bytes": 86096,
+          "sha256": "84cec2909747a275f56f92f2d023d1ca55675d9b054b3b19ecab2c59983bea32"
+        },
+        {
+          "status": "M",
+          "path": "dist/course-style.css",
+          "blob": "73c8ad87f5c17c9a84ab19b7971ddd3a1548599b",
+          "bytes": 38702,
+          "sha256": "c8d92375ed6107a3b2db0180d9d6d12744e1e9bfaaca093ae79f894cff6df468"
+        },
+        {
+          "status": "M",
+          "path": "dist/index.html",
+          "blob": "4d49bdf8232d34a948bec01bdba6e5575c9f30c3",
+          "bytes": 103442,
+          "sha256": "861e62c0337b01a7f49649991d785c39622f816d3d753cfe6dd2191b971986c5"
+        },
+        {
+          "status": "A",
+          "path": "dist/linux/native-exchange.mjs",
+          "blob": "ecb9c88aa79c117f2b487e4273d69db61758d610",
+          "bytes": 20210,
+          "sha256": "7777ca577541f6c71d1742e57d837b385702d2bfec555d9c7ad200cc3f77f3a4"
+        },
+        {
+          "status": "M",
+          "path": "dist/linux/terminal.mjs",
+          "blob": "167b7fb8cc40f573b75e71f94bcc9bb2ee40e45f",
+          "bytes": 21518,
+          "sha256": "e37421f1c5e19a68cedcc93123b218fb0a58be9fc283c6ae6f1ea72809bfa8d5"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-editor-ne4.js",
+          "blob": "bf82a8bf1669222432ba08e3c1fa3fd6dc8f213a",
+          "bytes": 11697,
+          "sha256": "f176bef9b130cf84e0e43f2c73736a3f643ea0eb0664e63921b646d3b18f73a0"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-ne3-ne7-adapter.js",
+          "blob": "01b76ad4850cf23ead40f3daeb4cca9b26c0a069",
+          "bytes": 25789,
+          "sha256": "91b5b7adb68eb11cec78e5936f5eacb90454fb1e65bce66b69789bf74848f522"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-ne3-routes.js",
+          "blob": "a84b83079493fab6b492d07de2a40b717bb4cd66",
+          "bytes": 9900,
+          "sha256": "6e947f73a09d0341c42d819597cb398681db482ad984c69a6132d9d6cedfa06d"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-ne5-routes.js",
+          "blob": "da7a47a338bb0cb198bc8415fd0803e0fcdbc0e1",
+          "bytes": 9830,
+          "sha256": "3afd9b580661c46ee00e550f4aaec066f2222a816b67f984ac1946c2f3754e45"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-ne6-routes.js",
+          "blob": "2c0f2a53a56d66003e2ebd0e80c98f991da0707f",
+          "bytes": 9729,
+          "sha256": "fac034127baf52db9ea568bc5389dbe6fe1bf980430a9b96cc46c25ef3a8a3a9"
+        },
+        {
+          "status": "A",
+          "path": "dist/native-ne7-routes.js",
+          "blob": "3e44dbdcb048e8d66a2646ee0c744ec8740d1e2b",
+          "bytes": 9686,
+          "sha256": "9103909202600a88ceaf376746622c5cfb991b8f2cf88a16567af88d768e97dd"
+        },
+        {
+          "status": "M",
+          "path": "dist/readings.js",
+          "blob": "6332c93a1abf0fab735ae27b2c2c4faa82cfec62",
+          "bytes": 47667,
+          "sha256": "83c9d7585112d96ffcf47e0bd2ad751e456b3ddec7a1ea058894dcec3046827a"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-advanced-integration.md",
+          "blob": "8f5abd9837918e07eb41ff7e847f75e49307fcf2",
+          "bytes": 7857,
+          "sha256": "839bd599266cab22f67ab70f3106738e4c01039ff9b778b8507f6312cd133d8b"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-lesson-ne2-v4.md",
+          "blob": "130c98bfefec98c6962c3167c49c7ecb68047f8f",
+          "bytes": 7832,
+          "sha256": "597896e284ba98291409756d239273d04d1387606c7c13577c986b99aa16aa77"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-lesson-pilot.md",
+          "blob": "caa38d150749f46b088ec12893f33becf39ccf1b",
+          "bytes": 12051,
+          "sha256": "1ad6ca3e6ba9d3bdc9d8ed784aaf010c49c458fd2f971ed7f9339e5c17dced99"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-lesson-readiness-diagnostics.md",
+          "blob": "06a15500df11b9356cfb2701f0522e7e452e4002",
+          "bytes": 3206,
+          "sha256": "0886d95019afee2546242ac5a5e9b1cd085196f630ac81945d2c8b4ee9740feb"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-lesson-readiness-handshake.md",
+          "blob": "73acc8ba9c001b21db0730c51a5db020ce6b5d5d",
+          "bytes": 13921,
+          "sha256": "0c00a14650d2ac0c268021f7478b6003ae79cd0ae555cdf09eb181143bab741c"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-lesson-rollout-1.md",
+          "blob": "5217b81308f0d4fa3ca8e93ef8a339f19b516942",
+          "bytes": 6072,
+          "sha256": "0c0476edddae14143e0c3d8155010f128e1ba2798bef517d33ea4e4c306417ef"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-ne5-preparation.md",
+          "blob": "515a02dfd30e15c4200bb5cb67f311ce943e8319",
+          "bytes": 9499,
+          "sha256": "6631727d31c05f4e23c472ecc178d4f2eb0313650f0f28ab7f846c820374573e"
+        },
+        {
+          "status": "A",
+          "path": "docs/course-audit/native-runtime.json",
+          "blob": "fb28cb3696f2300de1bca01c48ab566c4937eeee",
+          "bytes": 386238,
+          "sha256": "f519f2e329851e80f31c36af7a3736cca39c504f12674c186fedaa8b53fd7eb4"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-companion-runtime.md",
+          "blob": "da47555463fef7fc80c647df62882f7f927b7122",
+          "bytes": 5751,
+          "sha256": "f9e7f72c5cd271cfef188afe5c50e4944f0926ff77bd2a541bb1c3ba8aa19682"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-editor-ne4.md",
+          "blob": "8c8e0253e852a2192590d7c57cd36577d009735f",
+          "bytes": 11960,
+          "sha256": "f044c8380cd6d504bb8b8b18397ee762d5f3295a527f7570a6f63a7339d41613"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-editor-ne6.md",
+          "blob": "0138e61bc3810fb1444df4739b187744859b596a",
+          "bytes": 9583,
+          "sha256": "1a10f987c4d7b8ca85d6656ab128e67d073345f77e4a4aaaa8551cf25fcd72f0"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-editor-ne7.md",
+          "blob": "72c95f9be4be281989cdc08f6a3a538e9f9950b3",
+          "bytes": 9911,
+          "sha256": "3aa166c194ea6f0ed70a1544b1db9695f332b497b20a27528f5111de59fe5e53"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-editor-standalone.md",
+          "blob": "c62641d224014b38645dcdc02641d4a0f2ccf6c1",
+          "bytes": 3004,
+          "sha256": "cb3d557c84a0f2d3145d1b08924c1a170e9f0812b74597bc6ce667ad1351ffe3"
+        },
+        {
+          "status": "A",
+          "path": "docs/native-ne3-preparation.md",
+          "blob": "5f28c069ea1b6bd5b5915e273978655b91d4d976",
+          "bytes": 12246,
+          "sha256": "8bb4df0a98b98af3d4f068397bf03690f14a7ad707d9c2ee0bf921de849ac303"
+        },
+        {
+          "status": "M",
+          "path": "package.json",
+          "blob": "e81e81e97dd86c780b9c39d2afdf31f6598a9ba3",
+          "bytes": 6920,
+          "sha256": "a3366762c233d9d79ebd43dcf7eb159c456ba6df30cf717a469bd49c64bf7cd9"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-adapter-worker.cjs",
+          "blob": "6aab0e864c3861ec5d012b9eb94deda2e777260c",
+          "bytes": 7996,
+          "sha256": "f1d00fa0a7d12df69d2c81b330b2879292ce5a6e8224be77a49e864715e5ed5e"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-browser.cjs",
+          "blob": "9153d6d6b852303c82e681ba7b4367b2279a332d",
+          "bytes": 7518,
+          "sha256": "89ad9e8a7cafe7f375069407667f6bef7f3852c4e26cff2d9aea971df8bfe256"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-cases.cjs",
+          "blob": "bf7e587d32766ae6b00e2eef94f468aaa8f51b8c",
+          "bytes": 2540,
+          "sha256": "5156c8f12674578e2796b3295624434cbe1fc4af4ca2dc7f661edb890992cc12"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-guest.cjs",
+          "blob": "d245ab6904e7e0e60db3e0f04f73a64120f81321",
+          "bytes": 10043,
+          "sha256": "e3b9be3f555a78c2670c84cb8bf393cb0a8739355518ef362676f81c372b40d8"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-host.cjs",
+          "blob": "8e6dbe4d13e521c3084a697e51190b863faa44d4",
+          "bytes": 645,
+          "sha256": "729f9108f539a9ba34dddb69bbc2beeee6c50899d707b0dc35aad3f165f52071"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-presentation-browser.cjs",
+          "blob": "165f2806491f1e79c1964eccebccb4f0dcbfda9e",
+          "bytes": 9079,
+          "sha256": "36e697cf664b540da1107929782833dc537d2cf93b23456cdc3d92256a82e36e"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-advanced-worker.py",
+          "blob": "b66d325f609c708218ca7327670b43d37614f135",
+          "bytes": 5267,
+          "sha256": "4e2107c775bd49fc17b1724450d48f97fe7c113f870a14985566e5c390da2dc0"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-build-capacity-receipt.cjs",
+          "blob": "b9a718ce1e48033b35af837d1da4a1e7baa3ebc3",
+          "bytes": 4400,
+          "sha256": "2e0e94dc85d202d520929612c2864a90dd134677ddc3bf0d268442154f7fb039"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-companion-guest.cjs",
+          "blob": "c18f920304b465573bed4000bd4218de8bf11b9d",
+          "bytes": 10549,
+          "sha256": "b9de2e55c0bc35e8af1b0808631697903763a1c5900b94f5ae601b8389ae8ded"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-companion-receipt-control.cjs",
+          "blob": "bf5a36e7065fa77d2e9003aedd8cf8a30f2a895e",
+          "bytes": 3973,
+          "sha256": "cb6e2262a72a66de0e2dcbc07260f00cef1a509d1f10af20b624cd08a6ba7255"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-companion-receipt.cjs",
+          "blob": "8db528055beaf528a72880a0e6aa515b6690dfa5",
+          "bytes": 7324,
+          "sha256": "38d6feeb015a41ab03662fb54db255308eae3170fc2fad4308ea307f28bf3d4e"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-companion-runtime-fixtures.cjs",
+          "blob": "4c2ae584290795d0aa0c386e3eb268f42057e147",
+          "bytes": 10607,
+          "sha256": "cae136486b5be57efc760f1b2e4417fd4fa05ed3c05f38ab20d0d910a692572f"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-companion-worker.py",
+          "blob": "0597a41c62bc6bb1d91eb0ff51f646bae8ff7f41",
+          "bytes": 16223,
+          "sha256": "44818a7aaef38103dfd77e427fd109151d31c3cb33e8c7d3692ad351fecf9ad5"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-example-worker.py",
+          "blob": "33eadfa5481d2c0ac9ddea9bbb56542e3a3a455b",
+          "bytes": 21655,
+          "sha256": "3f30f716a17c791df79c05d380ef97f1ba4884bcfbbb32de75089297f68cc92c"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-exchange.cjs",
+          "blob": "80f49a81b9ae0687c8943b22bfd5deea61276823",
+          "bytes": 36498,
+          "sha256": "33bce5435bd5d396ee1584cfaf9675efb40dbdf43b809191e184477ad6d7cff2"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-guest-diagnostics.cjs",
+          "blob": "d0eb95d094cdf46c74e10d147968c1fc75a0608d",
+          "bytes": 6740,
+          "sha256": "c35bee1b225ed5ee2bfb70509f9bdda1aa8ede0d2e36a9a47eac09b1ddd871fd"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-guest-transcript-test.cjs",
+          "blob": "24d7a3ade4b7515b410701c6cdc2304fffdb8b4f",
+          "bytes": 4361,
+          "sha256": "fc8a9afa062468bd3d89e1557169988ae1c9f81905b8e1e2e0fc873f87bb058f"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-guest-transcript.cjs",
+          "blob": "44786f99f5892ad1e34250589f8920cd32c662ae",
+          "bytes": 2692,
+          "sha256": "cb9bbef203c7ca1e94b05388de8f18a320d2fdab3b2c78770f1d86b5fb1a3f13"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-lesson-browser.cjs",
+          "blob": "e1fce24d96cde6524ac87d7f88b3fa74b8723a4c",
+          "bytes": 5627,
+          "sha256": "4a29b1de5265bd35f8be2bc05776bd0302a3594a254e77ea10f69005a3427075"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-lesson-guest.cjs",
+          "blob": "de9177a523845ed170d2c2cd8516fd56e4078c66",
+          "bytes": 7581,
+          "sha256": "e48c3efbf4e9b5d37f2821d1353671b2bba4db78c125f2f667a3554558cc2f3a"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-browser.cjs",
+          "blob": "892cf9666005bc0b7400b436d3da60a58674c9ab",
+          "bytes": 5328,
+          "sha256": "0cf22846e1523618ed32173a0f5367b73ec934a52ba1ac8fef4d80aa58e32d1f"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-cases.json",
+          "blob": "b22e53fe0b34a493079b567a7c4cbe900a2dcb0d",
+          "bytes": 2467,
+          "sha256": "14547d7166e0fc576c8ba17025aa43e5217ef843e2e52e90f19738b28a92148d"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-guest.cjs",
+          "blob": "004b1ef1ca0222e59828698793ae8af2b044d651",
+          "bytes": 10792,
+          "sha256": "9a4e37d1f3807d99a3065168f314dfc8374c016fd4df343e9ef5e6b54032c6c7"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-presentation-browser.cjs",
+          "blob": "1164078b69a9e87f19c6962674911436d4aaddcf",
+          "bytes": 7599,
+          "sha256": "ebecc4eb9398d77452500c692b7f59f3eb46ae284328d8f28e875d753dca79ef"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-summary.cjs",
+          "blob": "320fb44b1c5700b4bd553e9de593ac8b6254aaff",
+          "bytes": 7306,
+          "sha256": "03e5ffa0ef478b56b57e6a7aae237aab52f5f84472cffdc8a2c3e11894957f1f"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne2-worker.py",
+          "blob": "317b57dd6a7b2ca2865be00f2edf11db43a685b4",
+          "bytes": 12247,
+          "sha256": "0ea8fee5a3f027b28fae6ef9b0f51a7edcb34bc9eabb4d0df7df35fca861189e"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne3-cases.json",
+          "blob": "6817f4f49c20fcc20e1753ce4be5f11e67ff9851",
+          "bytes": 19439,
+          "sha256": "af3a6f19016c8e7b9363160ab56a804ca3ea27a2ea8dadb7314fae6e64b8237a"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne3-host.py",
+          "blob": "51d75a60e18912a3bf5f692ca443ff17b5c0c448",
+          "bytes": 10570,
+          "sha256": "a6388396195e51cc0d7df4ccb85eb8427b0bf0a4ae567d94b589c34b01f2edf4"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne3-ne7-adapter.cjs",
+          "blob": "4224b72311134500de00de62c5f735cc8bfe67c7",
+          "bytes": 27138,
+          "sha256": "189c220ef5461308e455d7b06bb7b60286a213a238b83aa26ca2dff64fc019c0"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne3-route-data.cjs",
+          "blob": "aa190828d70a8ac9605598bbfca025aa40ecd2af",
+          "bytes": 4115,
+          "sha256": "8bd58424c0b5665f08ed67d949a6988c41ea330f055d006472d3e6548656293f"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne4-cases.json",
+          "blob": "8fad6ee506c5f03c2f4be067534443711e60f734",
+          "bytes": 3196,
+          "sha256": "79aa28fa42f6d9ae60969225569288262ea0c787f8ae263c91cb17033389f8f0"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne4-fixtures.py",
+          "blob": "3e36605f8e8b27a8475531bdb538c94068099e85",
+          "bytes": 14211,
+          "sha256": "909996fd4789ff121e7388a09bc1af3c54868c214dbff87b197627dcf1b68f21"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne5-cases.json",
+          "blob": "8c48fe83f2449daae3bb1ff3b020f8011f26b239",
+          "bytes": 9129,
+          "sha256": "479932950bef519facc5e6c2cbf88eba65bfc8ea484a4ab53c930ac069795d0a"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne5-host.py",
+          "blob": "6800a3bfc5e31ef26c00b542213db8289c1c73fc",
+          "bytes": 14403,
+          "sha256": "f93ba4b5f7f4b87d2ace22932da21aa25e283cfa386e0d73f67cc4611c6f07bc"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne5-route-data.cjs",
+          "blob": "27522604bde040a3d679625d98a443ba5d4ba2f4",
+          "bytes": 7154,
+          "sha256": "4d1bd402dc81d22e1a8cdfa5209e4beaccffc35663100adb13e619afce5d742c"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne6-cases.json",
+          "blob": "bbdb5b51f1d6e94a1cf6eb3bf776b3d59feda16f",
+          "bytes": 39554,
+          "sha256": "d3837b393f6ed35814d47ad63b28837fef31a4e4e975156d83d32eb3c4f55d29"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne6-host.py",
+          "blob": "07056cf3a0649be567414b2071800fa0d71fd0a6",
+          "bytes": 8293,
+          "sha256": "e55b48fd6d13bc389ffe0b277722081c53fac4220467235d9331088fb4a1c050"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne6-route-data.cjs",
+          "blob": "8d4ea61ea6dc8aefb9e8c93b2bfb5e2436289775",
+          "bytes": 8566,
+          "sha256": "e036a295c66a74fe43674cf94f08e0daea5fb12c31d806d9426e7200dfea83d4"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne7-archive.py",
+          "blob": "2f5680612103272bc9e69bf2ac043f9dd0b5b4e2",
+          "bytes": 6907,
+          "sha256": "0637172ca8ea5ca3a1081971fabef48ab91253fd4fb2b784aa3e74c83542b82e"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne7-cases.json",
+          "blob": "3ee5b4a519ba5a9df9ed810d789944869138006e",
+          "bytes": 34885,
+          "sha256": "6402b77adcd87adf72aa5536923443bdb6f996d0943996d74e9a25329352f571"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne7-host.py",
+          "blob": "c13acfe6bb726273d05ef70cb961cc110d010a06",
+          "bytes": 8657,
+          "sha256": "4c9ea5dea99123ac1772388c602bab716fdbcbf3735aeb80338365c7917841aa"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-ne7-route-data.cjs",
+          "blob": "9ff5d86d5f4bf41442f52d9d1d4c0eb046e065e4",
+          "bytes": 9444,
+          "sha256": "bec4567078ce90e3c39d194759d9d232fa31bf6d7eb5449f56aac664cad716b3"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-pilot-runtime-fixtures.cjs",
+          "blob": "36a81da5036bad2d6abe2eec6356811621a2e39a",
+          "bytes": 8054,
+          "sha256": "716273bab0a0dd9943d81ab42a749400c39952b960e4b44081be9620af7fea20"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-browser.cjs",
+          "blob": "7795b964781c0a3f6f708a4b9f59756cf39c6288",
+          "bytes": 6520,
+          "sha256": "82fcf81ca77057af483ba04311807886e4d6c4b5cc76d78941f53b01a054a2b7"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-cases.json",
+          "blob": "83e6ea2d49f77a3ae9b076082f515d9e9fb86606",
+          "bytes": 3141,
+          "sha256": "5753477ebe3286901022fa765f3eb963a41a16383a53c6070506dd9b75908ba8"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-guest.cjs",
+          "blob": "0d9c90f2a48c2736efbaff07855edc257d487bc3",
+          "bytes": 7101,
+          "sha256": "5a5f0fd975a4039c7d488dec70cbdf904817977df2e753ee3d090ccb909de058"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-runtime-fixtures.cjs",
+          "blob": "4f4aa60a3935b036e02cafe0129020c6d6eef7fd",
+          "bytes": 3995,
+          "sha256": "11221aaeaeff281c7613aaf307cce8301be17c6d144adda2ae8e8652768e8af5"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-summary.cjs",
+          "blob": "eba386ecfc40f7edf42e733229570abdafa14975",
+          "bytes": 2447,
+          "sha256": "782c59bb3ab40fb95161ef28e3585e98aebc0376166fc8d5767f8440b8625021"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-rollout-worker.py",
+          "blob": "b36f95f2a2ce46776e4159d3ab4cdac741aacdec",
+          "bytes": 4188,
+          "sha256": "a04da0cc8f00fd487d38d1d0918fa5d293689df5a5257eaf4a75725a989a23d7"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-runtime-audit.cjs",
+          "blob": "bbab7d4f764d89a0dca5dec0e90b22e4ef27bdb6",
+          "bytes": 7258,
+          "sha256": "851cdf63120e0e9ebaa2468161e599c9060366c7091bd563fcbb19aa62756674"
+        },
+        {
+          "status": "A",
+          "path": "tests/native-standalone-coverage.cjs",
+          "blob": "53a7d38174dcf29e77637326f5a3f23e134be281",
+          "bytes": 3639,
+          "sha256": "d1dfa855d103505ff9c4f4fb16b2d3405cf1e0c89e398c79a974e924c644ca89"
+        },
+        {
+          "status": "M",
+          "path": "tools/build_browser_linux.py",
+          "blob": "f7f52cb3cfb4d975292230e8efe23144f6345755",
+          "bytes": 3231,
+          "sha256": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934"
+        },
+        {
+          "status": "M",
+          "path": "tools/local-linux/build.py",
+          "blob": "7bc7320909a1e17708c15420c0689d9c25d9f7f0",
+          "bytes": 12792,
+          "sha256": "cb5a94f64066a07837425a28d17ea116766909ef705f7432d7c7a3197033b338"
+        },
+        {
+          "status": "M",
+          "path": "tools/local-linux/init",
+          "blob": "da9a57a6e3db9e10a61aa327a379f08e56d016bf",
+          "bytes": 1787,
+          "sha256": "a62e6a07a813d4361cf2c541b806783e9644aa367998c483a461de6d6f947e68"
+        },
+        {
+          "status": "A",
+          "path": "tools/local-linux/native_companion.py",
+          "blob": "f9373f18705acf539008203f55cc600f6945373f",
+          "bytes": 30274,
+          "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600"
+        },
+        {
+          "status": "A",
+          "path": "tools/local-linux/native_example_worker.py",
+          "blob": "e1862b444e45a8094ab97dc12628f1bfda4533ac",
+          "bytes": 50684,
+          "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0"
+        }
+      ]
+    },
+    {
+      "commit": "bfd0bc5c23be1fe55865fe95260dc903a4147f3f",
+      "tree": "e1df7faeb77c7573ced9daec82c04dc412a2c745",
+      "parent": "8afc8c06ad668d99f4ac9ebac2ab668ff1bd9529",
+      "bundle": {
+        "path": "/dev/shm/sol241-native160-standalone-policy.bundle",
+        "bytes": 1341,
+        "sha256": "c6960ffb3da51372b6bb91cfe6f82f063be79969eda45697079d01ccfc0e380b"
+      },
+      "changes": [
+        {
+          "status": "M",
+          "path": ".github/scripts/learner_ci.py",
+          "blob": "f7739faa2aae80ec8f5d5c992a68b0a74c17082e",
+          "bytes": 17221,
+          "sha256": "8be8a37142249ee8c5171b0c43d6604a49a04192efaf6058a6cf0b5ff878dbf3"
+        },
+        {
+          "status": "M",
+          "path": ".github/scripts/learner_plan.json",
+          "blob": "caca4a922d4fb2bde90b5644ac2229bfd218ff88",
+          "bytes": 4134,
+          "sha256": "5cc0b4afc267ff0278e0ccd569a5060a08fdba5812f70d776c8fe0855a1d8b6e"
+        },
+        {
+          "status": "M",
+          "path": ".github/scripts/test_learner_ci.py",
+          "blob": "bebcb540e52ffa10ebdf92444b4ecce4a692ccda",
+          "bytes": 9903,
+          "sha256": "6f914882ffd73bb87c511d1e520b44b4481edc4f0d00d38b75af4f8998375366"
+        },
+        {
+          "status": "M",
+          "path": "docs/course-audit/coverage.md",
+          "blob": "94cca5c70880c0f350fe49e123fbbccec56ee6d2",
+          "bytes": 13966,
+          "sha256": "1068ecadb3e9de6e6872bb884d2bddfd2dd0f25ded5e080d184b84d8b1bc600a"
+        }
+      ]
+    }
+  ],
+  "sourceArtifacts": {
+    "dist/assets/c-foundry-browser.tar.gz": {
+      "status": "M",
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "blob": "f1258fc4514ddde0939b3488dfab6087952c903d",
+      "bytes": 1770481,
+      "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6"
+    },
+    "dist/assets/c-foundry-browser-manifest.json": {
+      "status": "M",
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "blob": "376a063c15ae9601df45f0fab664c6e43afe59a1",
+      "bytes": 251779,
+      "sha256": "a7386be6f8e4dbfe36c18a7799fc0c9702b711633743e35e5f1d7069af9bb6d3"
+    },
+    "dist/assets/browser-linux-sources.json": {
+      "path": "dist/assets/browser-linux-sources.json",
+      "blob": "ddfe885a4335d79121fd57fd91fde02b9f62e32d",
+      "bytes": 1102505,
+      "sha256": "64fbb77f870e3379b03a5f8a75307157524d71bd6cc61765774dbf6e3cd1bbd3"
+    },
+    "dist/assets/native-example-cases.json": {
+      "status": "A",
+      "path": "dist/assets/native-example-cases.json",
+      "blob": "0d210a768d0616a8a0f00b3b98812f0def4a93b5",
+      "bytes": 80760,
+      "sha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c"
+    }
+  },
+  "core": {
+    "members": 1473,
+    "bytes": 1770481,
+    "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6",
+    "actualCourseReadingRoutes": 312,
+    "editorRoutes": 63,
+    "selectedFiles": 64,
+    "sourceIndexEntries": 860,
+    "projectFiles": 98,
+    "projectSha256": "8f7813275b0242aafa404cba038eda46604d7c29b6465c86117e2911d34ffbe3",
+    "nativeManifestSha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c",
+    "helper116ProjectPins": [
+      "46185af57f6d7b7916349099e215baa9fc0f2b0fc3194d7b12c6deda17f6cd0d",
+      "a0ce762876ab7ea5f1b094ab6df0dec442b9f608bd56f9e8c82bf72502bd6db8",
+      "fda44c54b49f16f945f33b5a7cdf8ac2de6c29d04205b0569b77526734a940b5",
+      "9764b64868d3c37f2f2946ed7042eb0b51d2eebaa68134f685b5fa9b31123ce6"
+    ]
+  },
+  "sourceOnlySite": {
+    "commit": "8afc8c06ad668d99f4ac9ebac2ab668ff1bd9529",
+    "releaseId": "5870c6c50bf6a2ae7deaabf711d1b0ed34e9070a6f406e68e33fcff0073ffa04",
+    "files": 235,
+    "bytes": 28292777,
+    "releaseSha256": "ad714bcb3c9a35acb0d784fd4b88b323bce3ffeb5d6b6417a77a486cfca02cc3",
+    "beforeAfterFingerprint": "2e17c7698bcea2c884523bd8268bab2e2653b09396f31b403c43e39a83cd6d1d",
+    "qualification": "Actual local Chromium source enrollment/editor/header/double selection, anchors, fresh saved offline; no Browser Linux guest here. bfd0 changes no dist."
+  },
+  "evidence": [
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/adapter.log",
+      "bytes": 725,
+      "sha256": "cabd97a5b462f4db31d9b780e3726927eed710a5a13e6383ea0380138055778b"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/archive-clang.json",
+      "bytes": 112151,
+      "sha256": "8f31f13a789986f5e37412f4b97a1e55104f969f355d4d357b2c008b28038f6d"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/archive-clang.log",
+      "bytes": 2160,
+      "sha256": "215166a8c086c1c89037e642cf67f7add92469d4228f76fdd4342aaf0d9bb42c"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/archive-gcc.json",
+      "bytes": 111157,
+      "sha256": "d532505e0e895aa9f6916f29deaf970c875ed5ed822d8e1c1a74b4241ebb114a"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/archive-gcc.log",
+      "bytes": 2160,
+      "sha256": "215166a8c086c1c89037e642cf67f7add92469d4228f76fdd4342aaf0d9bb42c"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/course-contents-default-browser.log",
+      "bytes": 220,
+      "sha256": "7bc291adcb744843956d5148d5d30c05cc2cf73a92a57c338cb50ddf801553fa"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/derived-check.log",
+      "bytes": 688,
+      "sha256": "18a71847f120a0b2f8c20de6f68b548c7486c6d172e57925753ec3d5e524cde7"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/derived-controls.log",
+      "bytes": 100,
+      "sha256": "ed866032d4c9ed989df095122214987060bd9ee7fcefc2080979b7fd1542285d"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/learner-policy.log",
+      "bytes": 525,
+      "sha256": "fd9d8cf76436d6a8eb75d0fb6f4d41790c22caee80acc69fb3b4ee8b6f1519d6"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-advanced-browser.log",
+      "bytes": 5474,
+      "sha256": "9ad4ebe57bc48166180d757890fed8b24e2c8bcea2d9a5f224e97cbfaec8e0f6"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-advanced-worker.log",
+      "bytes": 41915,
+      "sha256": "86cadde9ac30a14cb1caaf953e06ac6302c04a5d23a9be5171c6f64b532bf4dc"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-companion-worker.log",
+      "bytes": 2524,
+      "sha256": "eafc2a1d619d594cfa48ede7c0e42479bf6fadd90ddefdb74bc96fe2dd5284bc"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-example-worker.log",
+      "bytes": 9432,
+      "sha256": "ed479d2d26439f202a5e9f9c847d6006f979fd4feade87e3dea6bab6545c0487"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-exchange.log",
+      "bytes": 2607,
+      "sha256": "85149d64d863b95edbdee66e497210543ded3b68db429a7d255138621c21c972"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-lesson-browser.log",
+      "bytes": 369,
+      "sha256": "376319d5e5c1f442e62e062040af4009686c67bf85aea1838d61b7002a785a33"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-ne2-browser.log",
+      "bytes": 835,
+      "sha256": "b3ba2a5104538894bec7b5e7e1099e3fde7380660e35688a69f9fde05d6545a9"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-ne2-worker.log",
+      "bytes": 9810,
+      "sha256": "729ff15dae9a440435052c22ebef62529722254b53cea91418183fc87464d8c3"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-rollout-browser.log",
+      "bytes": 852,
+      "sha256": "55d38d8d8d7ba5ce8c68e4f13b4607e4133cffb3eb51b30bb3d15328d61326e7"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/native-rollout-worker.log",
+      "bytes": 4034,
+      "sha256": "188eee2a0ee96a1a57a90cb472005070c96a5d812de15b75e38905f42a00c9bb"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne3.json",
+      "bytes": 81598,
+      "sha256": "da8ddcae1fe7916a13bcdaa43d3c3d86e3bb2ffd16d0919873285ba6f0b79e55"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne3.log",
+      "bytes": 5023,
+      "sha256": "65d8cbac3a73dc66c092d5607f21024a396fa76c244f77ac9d434b88a0cc8f87"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne4-gcc.json",
+      "bytes": 53449,
+      "sha256": "aa94374005e846c84319e624fc262d22533efa091c5a1b86d81b9244ba2f1cc4"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne4-gcc.log",
+      "bytes": 1557,
+      "sha256": "167335165d2e69006021a7a14aa96a8b32b56708e4114270ada7f9814776f403"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne4.json",
+      "bytes": 107089,
+      "sha256": "2eda93287647a06fb999e362878bb25ce82bb6ff013eb11f85c8323cef987359"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne4.log",
+      "bytes": 3076,
+      "sha256": "e01d007f10ac223569af15adf80b24d5e72f05e9a32f36331c117eb3dc6b39b9"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne5.json",
+      "bytes": 130578,
+      "sha256": "01ded507cbb77075e8d4e9896c67481eb6490e7d89e9c11055d3a692b0cc3820"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne5.log",
+      "bytes": 3422,
+      "sha256": "fd2c5bcdb8c9b16d0cf5c9c31cdf5ae06962b24894a201bd52b456285245deae"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne6.json",
+      "bytes": 271376,
+      "sha256": "6009eb75df811eeb6841e2482a5d081234f2726eae2e4ea0ca4a27e00d02e645"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne6.log",
+      "bytes": 8020,
+      "sha256": "228bc478075b1f251272d7cb88b329ec46b18af3b8c7a21ea7800bdf1b58c777"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne7.json",
+      "bytes": 228562,
+      "sha256": "30f9044fbec6c610a34817c258111db60fc2617c6af68a38c6396b1597e93bc0"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/ne7.log",
+      "bytes": 7698,
+      "sha256": "3dbe31425122656aee247622e6e31622ccf9b0fb3cd38e812d1a1c919f5db290"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/optional-gpu-export-browser.log",
+      "bytes": 1633,
+      "sha256": "bf27abb05c26b4d7d053c64cf9967d279cccf1e21706950f682dc67e62f9c69e"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/pages-policy.log",
+      "bytes": 26884,
+      "sha256": "b32d3ef74eb1e43229b7f33a951f2221ec1b47333e8035708e8081895d728233"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/part-policy.log",
+      "bytes": 4083,
+      "sha256": "4a2e31760a48ee664dc04a8e0117d7d1f3d12fc5e329ccd8a7966b6d4b1ff2a7"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/quick-policy.log",
+      "bytes": 261,
+      "sha256": "d7fd7c5f0e132a991eb35f5a1caa99e1f88f8fc4483282154a5bde4336e220be"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/reference-policy.log",
+      "bytes": 1623,
+      "sha256": "c80148bc2853159bea135f7c371b9bb211d9b81189b2eca59ab0b34d985ee833"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/source-only-release-8afc.json",
+      "bytes": 29295,
+      "sha256": "ad714bcb3c9a35acb0d784fd4b88b323bce3ffeb5d6b6417a77a486cfca02cc3"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-host-evidence/source-only-site-after.log",
+      "bytes": 190,
+      "sha256": "5bca7e383f85b3050b520c9ea4c8cc5d171b3a88fb9bad9fa125c8cae4f720c2"
+    },
+    {
+      "path": "/dev/shm/sol241-native-archive.log",
+      "bytes": 386,
+      "sha256": "95802593ffcb8adc8b61b001b501d6661789473437a29c4c925979daed8b46b9"
+    },
+    {
+      "path": "/dev/shm/sol241-native-runtime-audit.log",
+      "bytes": 337,
+      "sha256": "fd151537a978dd5be425dbdca0df3cad62be95890c3d7c36817f6abde939d244"
+    },
+    {
+      "path": "/dev/shm/sol241-native-coverage.log",
+      "bytes": 184,
+      "sha256": "5b89f89aead8d39ca235b95567a7a059abecf86dd5596bd535fba11fe53e25ba"
+    },
+    {
+      "path": "/dev/shm/sol241-native-coverage-derived.log",
+      "bytes": 88,
+      "sha256": "b36d55c74c28f7577662d44c0c35924c65091dc6b56a8db05a7a9bdb6eaf051a"
+    },
+    {
+      "path": "/dev/shm/sol241-native160-bundle.log",
+      "bytes": 10444,
+      "sha256": "ce1111dcc232bf507e3edd43054f5ec0a47dc643a7a503e88bfe46ae659394af"
+    }
+  ],
+  "holds": [
+    "Optional GPU export current core exact compatibility pin rejected, independent narrow GPU retarget owner preparing successor.",
+    "Actual default native companion workflow guest runtime online/offline and canonical required gate not yet qualified.",
+    "Final actual GPU main reanchor after verified GPU publication."
+  ],
+  "hostFixtureLimit": "Sparse worktree materialized file bytes for source and host checks; unmodified optional executable fixture modes not all restored. Git tree modes remain exact. Full checkout/executable parity not claimed."
+}

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scope": "test-only strict raw readiness and guest compiler provenance correction, no current actual guest proof",
+  "commit": "63bd5a03f8e4e6527ae3e0d033489f7997af7c4e",
+  "tree": "5e8deb1a46d2a3b21ecb13c6533c4d9333705016",
+  "parent": "cb15d33c395c054e7283c9a6ff8deea58a98f9b3",
+  "bundle": {
+    "path": "/dev/shm/sol243-native-raw-evidence-strict/native-raw-evidence-strict.bundle",
+    "bytes": 4166,
+    "sha256": "4d858df6b3a2c3a7e69076190004891aae95f55c40c48e3a50af060835ec57ae"
+  },
+  "changedPaths": [
+    {
+      "path": "tests/native-companion-guest-evidence.cjs",
+      "blob": "5e84ab6b070239b0edebe63fa687e12d3f610476",
+      "bytes": 23451,
+      "sha256": "938d1739313553806bf1e7e1e71ffe032aff39ceb75685ad50dd9d97e796ad56"
+    },
+    {
+      "path": "tests/native-companion-receipt-control.cjs",
+      "blob": "6ea18dc1a143ba4e320db23de72213e557820c9a",
+      "bytes": 20160,
+      "sha256": "0465b1fe6f78257739dc2f3ce1a862202b27b516d26cb83240608df79877cbcb"
+    }
+  ],
+  "unchangedScopeTrees": {
+    "dist": "70a327eec1d0244a6667c1f940c026b577a4fa5d",
+    "native": "98af0161e3f607df484739a2f78b13163acde01b",
+    "tools": "9ffc3a7954c28851d94af692d80dbb001480575f",
+    "package.json": "e81e81e97dd86c780b9c39d2afdf31f6598a9ba3",
+    ".github": "6feb685f7cc4e7ff10d0c981e6d1eb7fed9c0cfa"
+  },
+  "exactGuestCompilerProvenance": {
+    "priorActualRun": 47741253893,
+    "currentImmutableInputPins": {
+      "tools/local-linux/assets.json": {
+        "blob": "f0ed771e4bba52e0a757c77c172e653483e69910",
+        "bytes": 11967,
+        "sha256": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e"
+      },
+      "tools/local-linux/packages.tsv": {
+        "blob": "0f22e03e30c552fa1d86544b507a97fcc0e5206f",
+        "bytes": 10706,
+        "sha256": "0b0b36a987819af230a8f94484f7b7691050ed3b69f9133afd4282cdd4ff291e"
+      }
+    },
+    "priorActualRawDriverReceipts": [
+      {
+        "route": "native-companion-guest-local-db-service-1",
+        "transcript": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-1/guest-transcript.txt",
+          "bytes": 110688,
+          "sha256": "ae2527704137eb480c1806bbba7d1c572898793229557f49f034d7f95c386f5c"
+        },
+        "lockedInputReceipt": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-1/locked-inputs.json",
+          "bytes": 12468,
+          "sha256": "e6b7ac561b405029cb648b527dbdafafc0db451f9a5773cbfb4d7ca551dab0f9"
+        },
+        "toolchainDetailSha256": "3d61c4efb8834c0c3ec2bd2203dce46b07dca0e42bec5d9f0c52a4606242de6b",
+        "driver": {
+          "path": "/usr/bin/gcc",
+          "resolved": "/usr/bin/gcc",
+          "sha256": "cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee"
+        },
+        "version": "gcc (Alpine 15.2.0) 15.2.0",
+        "target": "i586-alpine-linux-musl"
+      },
+      {
+        "route": "native-companion-guest-local-db-service-2",
+        "transcript": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-2/guest-transcript.txt",
+          "bytes": 110613,
+          "sha256": "0b18a2eca14da7947327f10ebcc70992889ab69547c97fea865f9abde949c5f4"
+        },
+        "lockedInputReceipt": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-2/locked-inputs.json",
+          "bytes": 12468,
+          "sha256": "e6b7ac561b405029cb648b527dbdafafc0db451f9a5773cbfb4d7ca551dab0f9"
+        },
+        "toolchainDetailSha256": "f0461042e012521ad08076c674bec94206996201eb65b92e6af2ef872faf28bc",
+        "driver": {
+          "path": "/usr/bin/gcc",
+          "resolved": "/usr/bin/gcc",
+          "sha256": "cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee"
+        },
+        "version": "gcc (Alpine 15.2.0) 15.2.0",
+        "target": "i586-alpine-linux-musl"
+      },
+      {
+        "route": "native-companion-guest-local-db-service-3",
+        "transcript": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-3/guest-transcript.txt",
+          "bytes": 110444,
+          "sha256": "1cf87ce9489d0847da2dd022bd40c50bd791d796bd2bb1163cb519948e27d822"
+        },
+        "lockedInputReceipt": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-3/locked-inputs.json",
+          "bytes": 12468,
+          "sha256": "e6b7ac561b405029cb648b527dbdafafc0db451f9a5773cbfb4d7ca551dab0f9"
+        },
+        "toolchainDetailSha256": "8fe8e7e77cb363e14eca83dc4f352e57292c8967e180cf9c45813e27e4169f96",
+        "driver": {
+          "path": "/usr/bin/gcc",
+          "resolved": "/usr/bin/gcc",
+          "sha256": "cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee"
+        },
+        "version": "gcc (Alpine 15.2.0) 15.2.0",
+        "target": "i586-alpine-linux-musl"
+      },
+      {
+        "route": "native-companion-guest-local-db-service-4",
+        "transcript": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-4/guest-transcript.txt",
+          "bytes": 110661,
+          "sha256": "60ea2548e898a620c69f528548aef07b151e65cfff0bc909422ad48d58bad90d"
+        },
+        "lockedInputReceipt": {
+          "path": "/dev/shm/sol238-companion-actual-artifacts/native-companion-guest-local-db-service-4/locked-inputs.json",
+          "bytes": 12468,
+          "sha256": "e6b7ac561b405029cb648b527dbdafafc0db451f9a5773cbfb4d7ca551dab0f9"
+        },
+        "toolchainDetailSha256": "4f9dee31cdb88a9104c797f3e93706a50ec3f8ae5f6a0ddb64198e10bd623ce4",
+        "driver": {
+          "path": "/usr/bin/gcc",
+          "resolved": "/usr/bin/gcc",
+          "sha256": "cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee"
+        },
+        "version": "gcc (Alpine 15.2.0) 15.2.0",
+        "target": "i586-alpine-linux-musl"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "/dev/shm/sol243-native-raw-evidence-strict/logs/host-worker-exact.log",
+      "bytes": 3044,
+      "sha256": "1d219f605321b52e36985d4f09f3985261a43034844fa6e2b22af5bd4cf42b6b"
+    }
+  ],
+  "holds": [
+    "Independent exact successor review and actual current full Browser Linux guest runtime/default/online/fresh saved offline remain pending.",
+    "No fixture/controlled host accepted as actual guest."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Provisional standalone native #160 exact optional GPU source provenance retarget; not actual merged #163 successor yet",
+  "parent": "bfd0bc5c23be1fe55865fe95260dc903a4147f3f",
+  "parent_tree": "e1df7faeb77c7573ced9daec82c04dc412a2c745",
+  "commit": "6b1415ff83ad178e48ca4de2d3aa23f4226a3376",
+  "tree": "b74dd381052822f55d98cffea4c65ed25335392e",
+  "ref": "refs/heads/prepared/160-gpu-provenance-on-native",
+  "full_recursive_tree": {
+    "bytes": 191904,
+    "sha256": "97b8ae267e4333ae9d8880d1d76d1229c792ea36fc2eb0b6170588fd9e289574"
+  },
+  "base_recursive_tree": {
+    "bytes": 191904,
+    "sha256": "9d766d98c70621e0433ed1278fe4ce44e3d9986b189c297fc5ba9b4e843c1700"
+  },
+  "tracked_files": 2135,
+  "delta_paths": 3,
+  "delta": [
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4b5922e2b425670d2dad396d5205f2c94d185ed9"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c94aacfbf4fbc061b84e18e48e5affb38fb6982"
+      },
+      "bytes": 13770,
+      "sha256": "4442540a6cda7a828a7c5cd6aed8ebb66ba08d9b63a485872c3a1e81a4d63fb0"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1bc0382a9a6153de6219185731713abb8fe67bc5"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "21c15d35fa51794866aa60870861fcb4a23b0d4e"
+      },
+      "bytes": 99079,
+      "sha256": "bbe3c87d5622b58acad26db21d0e2ac6013f1a1aa269ced3ab220e87bcb00ead"
+    },
+    {
+      "path": "optional/tinydb-gpu/source-provenance.json",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7556b4ad3173b83a5cb118a7a4e82a5b13e039d2"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f86dea7ea6ac4fbc99c5894e97a6f450c6f985b3"
+      },
+      "bytes": 32529,
+      "sha256": "c14c89df33ba664256cb6e9fd0068180509ac6648fefdb184b9db3d803789158"
+    }
+  ],
+  "bundle": {
+    "bytes": 24010,
+    "sha256": "4ef8d0165235152a544de9fa6487b5a111361d6f8775e35985ecaab8fa14eb84"
+  },
+  "compatibility_proof": {
+    "bytes": 64522,
+    "sha256": "5da51d843ad0bc15b22fc07a0acf5f62579fca1bf98e54a7eee7db5bc82e7463"
+  },
+  "core_archive": {
+    "bytes": 1770481,
+    "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6"
+  },
+  "prepared_receipt": {
+    "bytes": 29926,
+    "sha256": "bdf08277a2cff0d9f81bc0c5f04d002898251297fdebfd3463d8468350c9593c"
+  },
+  "graph": {
+    "bytes": 80698,
+    "sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27"
+  },
+  "expected_cases": 13,
+  "expected_named_launches": 214
+}

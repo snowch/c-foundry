@@ -1,0 +1,170 @@
+{
+  "scope": "Provisional native standalone exact immutable evidence; not current target publication; final GPU base and exact requalification pending",
+  "base": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
+  "native": "bfd0bc5c23be1fe55865fe95260dc903a4147f3f",
+  "gpu": "6b1415ff83ad178e48ca4de2d3aa23f4226a3376",
+  "raw": "63bd5a03f8e4e6527ae3e0d033489f7997af7c4e",
+  "inventory": [
+    {
+      "name": "native-standalone.bundle",
+      "sha256": "77dc2e045edcd2c6678f2c59cccf24b920e551c842405174916b5ca5710272af",
+      "bytes": 2112408,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/native-standalone.bundle.part-000",
+          "blob": "83c41f25c87ba01616749dd6f9c90d99fe61b7ac",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-218/native160-standalone-provisional/native-standalone.bundle.part-001",
+          "blob": "da987e05591287a65c5ec7650270847aa9233b6b",
+          "bytes": 539544
+        }
+      ]
+    },
+    {
+      "name": "native-policy.bundle",
+      "sha256": "c6960ffb3da51372b6bb91cfe6f82f063be79969eda45697079d01ccfc0e380b",
+      "bytes": 1341,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/native-policy.bundle",
+          "blob": "2bae1d1dc4004d681ea2be0a2331b96ec8121fc4",
+          "bytes": 1341
+        }
+      ]
+    },
+    {
+      "name": "gpu-provenance.bundle",
+      "sha256": "4ef8d0165235152a544de9fa6487b5a111361d6f8775e35985ecaab8fa14eb84",
+      "bytes": 24010,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/gpu-provenance.bundle",
+          "blob": "4b58a2170606ede762f171aaf080a280e458896f",
+          "bytes": 24010
+        }
+      ]
+    },
+    {
+      "name": "raw-evidence.bundle",
+      "sha256": "f73d5332d01f97126a0976b0586b8861fcb1cc50c68aea88ac20338dca3ad2ab",
+      "bytes": 16243,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/raw-evidence.bundle",
+          "blob": "8f5720dbf7f11cef46dfe6041762aac7f87c184c",
+          "bytes": 16243
+        }
+      ]
+    },
+    {
+      "name": "raw-evidence-strict.bundle",
+      "sha256": "4d858df6b3a2c3a7e69076190004891aae95f55c40c48e3a50af060835ec57ae",
+      "bytes": 4166,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/raw-evidence-strict.bundle",
+          "blob": "69246f9df8361b4bb451a4ec47d1894849e687d5",
+          "bytes": 4166
+        }
+      ]
+    },
+    {
+      "name": "gpu-provenance-manifest.json",
+      "sha256": "4e3694aa417399b03cc1777cfe22bb4f24217a9f5452bf563539b0ca6054cec7",
+      "bytes": 2802,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/gpu-provenance-manifest.json",
+          "blob": "7fabe8f10cdafe1211efa2f5d3c7451e82ad6c0b",
+          "bytes": 2802
+        }
+      ]
+    },
+    {
+      "name": "gpu-provenance-handoff.md",
+      "sha256": "974cc7ef5d4bfb7fddbd00bed8b880e4746bbc6ae1027c01c4e5e0e3fdb9e067",
+      "bytes": 6688,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/gpu-provenance-handoff.md",
+          "blob": "e56b34dee7d04fc6a5b76c21bfe5738c5aea9ddf",
+          "bytes": 6688
+        }
+      ]
+    },
+    {
+      "name": "sol241-native160-standalone-manifest.json",
+      "sha256": "7ebde8287433b75eedd2a96c48e1b34543126141d1602134019c83d02945ad40",
+      "bytes": 37165,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol241-native160-standalone-manifest.json",
+          "blob": "bfe55b7b7392ee541eeb94bc3f78bfe726cf76ba",
+          "bytes": 37165
+        }
+      ]
+    },
+    {
+      "name": "sol241-native160-standalone-handoff.md",
+      "sha256": "b9cefb86c26c4f4f25736512d4f3f21584191d80d753f5c8c972e83547d22a07",
+      "bytes": 6686,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol241-native160-standalone-handoff.md",
+          "blob": "28e1c487353a17cfdb1c59f56683ff96537d36cc",
+          "bytes": 6686
+        }
+      ]
+    },
+    {
+      "name": "sol241-native160-standalone-independent-technical-review.md",
+      "sha256": "146423cdf18de7208d73017f3bff17bca8136a5647c1bcd374bde441deded746",
+      "bytes": 6702,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol241-native160-standalone-independent-technical-review.md",
+          "blob": "a8bc93c48c07d483f65c884126ef749f576cf124",
+          "bytes": 6702
+        }
+      ]
+    },
+    {
+      "name": "sol243-native-raw-evidence-strict-manifest.json",
+      "sha256": "66da7bc04150da09c00314149144e0126233fe6fdcca613c9024becec46d2944",
+      "bytes": 6453,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol243-native-raw-evidence-strict-manifest.json",
+          "blob": "957c1cfd18affdd9c1aa9b243c4bfb7b63b1f167",
+          "bytes": 6453
+        }
+      ]
+    },
+    {
+      "name": "sol243-native-raw-evidence-strict-handoff.md",
+      "sha256": "79e4feaa857cad371532b906aa56d41f786bb884864b85d3f9d44316cb2a98eb",
+      "bytes": 4032,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol243-native-raw-evidence-strict-handoff.md",
+          "blob": "83b9856d5fb5b4f3f6fddc49c0220a251785e880",
+          "bytes": 4032
+        }
+      ]
+    },
+    {
+      "name": "sol243-native-raw-evidence-strict-independent-review.md",
+      "sha256": "a0223d8a18fb892d8686a7d290bf59ce073bd318c502ad2785ed05905b520d02",
+      "bytes": 2709,
+      "parts": [
+        {
+          "path": "epoch-218/native160-standalone-provisional/sol243-native-raw-evidence-strict-independent-review.md",
+          "blob": "b20573a9abd2e986f0a6ad54383684ac36690ea3",
+          "bytes": 2709
+        }
+      ]
+    }
+  ]
+}
