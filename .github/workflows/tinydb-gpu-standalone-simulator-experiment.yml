@@ -1,6 +1,6 @@
 name: Read-only standalone TinyDB functional simulator requalification
 
-# Local isolated sole child of actual main #163; independent review/authorization required.
+# Isolated exact authentication-only correction of prior transport-failed launcher; review required.
 # No ordinary main, PR, required CI or Pages/deploy trigger.
 on:
   push:
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: tinydb-gpu-standalone-functional-evidence
@@ -21,20 +22,26 @@ jobs:
     timeout-minutes: 90
     env:
       LOCK_SHA256: 26fabd50b66b27eec145782ac57750eaad5aad084b50d4c9d53ccb8d9d79241a
-      RUN_SHA256: 7c1e82524e7f19562dce60cefd2030ffc8b586623ee18f02dac1d5ce040735e0
+      RUN_SHA256: b03e370591b68eb6c2ab73af6799eaf87ebe3ab2bf509bd8bb58c0809685a5b0
     steps:
       - name: Check out only the isolated experiment launcher
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
-      - name: Fetch exact current ordinary public PR head and run current isolated functional gate
+      - name: Verify exact isolated lock and driver without API credential
         shell: bash
         run: |
           set -euo pipefail
           printf '%s  %s\n' "$LOCK_SHA256" experiments/tinydb-gpu-standalone/lock.json | sha256sum -c -
           printf '%s  %s\n' "$RUN_SHA256" experiments/tinydb-gpu-standalone/run.py | sha256sum -c -
-          python3 experiments/tinydb-gpu-standalone/run.py --execute-hosted \
+      - name: Fetch exact current ordinary public PR head and run current isolated functional gate
+        shell: bash
+        env:
+          GPU_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          exec python3 experiments/tinydb-gpu-standalone/run.py --execute-hosted \
             --lock experiments/tinydb-gpu-standalone/lock.json --lock-sha256 "$LOCK_SHA256" \
             --launcher-checkout "$GITHUB_WORKSPACE" \
             --work "$RUNNER_TEMP/tinydb-gpu-standalone-work" \

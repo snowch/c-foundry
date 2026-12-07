@@ -17,14 +17,21 @@ import shutil
 import stat
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from contextlib import contextmanager
 
 REPO = "snowch/c-foundry"
 ORIGIN = "https://github.com/snowch/c-foundry.git"
+# Step-local Actions token is consumed before any child command is created.
+# It is retained only for exact read-only PR metadata requests in this process.
+_PR_READ_TOKEN = os.environ.pop("GPU_PR_READ_TOKEN", None)
 TRIGGER = 'refs/heads/experiment/218-tinydb-gpu-native160-165-origin-denial'
 BASE = '0b2326b73101fc212b8e712227f382c273fac711'
 BASE_TREE = '6c929ee808db5d9b1b14de1dfee0afb773839d3d'
+# Exact failed transport-only launcher; current correction is its sole child.
+PREVIOUS_LAUNCHER = {"sha":"82260d08a5528286c1ebb9d88af72df82408f1bf","tree":"582db536f063c0fc01b8a3bc85c66018bb8ddcbc","parent":BASE}
+CORRECTION_PATHS = [".github/workflows/tinydb-gpu-standalone-simulator-experiment.yml","experiments/tinydb-gpu-standalone/README.md","experiments/tinydb-gpu-standalone/run.py"]
 # Historical successful run is preserved as scoped provenance only, never evidence reused.
 PRIOR_ACTUAL_SIMULATOR = {'run': 47807860950, 'sha': '0f2ff0b21dd064932289c6e68299ff20963b6899', 'tree': '41d38418bc28f9b9a9e71e58de730418d3f5006a', 'prior_target': '5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b', 'scope': 'Historical only, not imported as current qualification'}
 TARGET = '738a49e07fe3019a214dbc558a40838fbae1cad6'
@@ -177,14 +184,32 @@ def ls_tree(repo, commit):
     return result
 
 
+class NoPRRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirection for the exact GitHub PR metadata endpoint."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def public_pull(lock):
-    """Read actual current ordinary public PR identity, no credentials/user data."""
-    url="https://api.github.com/repos/"+REPO+"/pulls/"+str(lock["source_pr"])
+    """Exact public PR identity; scoped hosted read-only API credential only."""
+    need(lock["source_pr"]==SOURCE_PR,"wrong exact PR metadata endpoint")
+    url="https://api.github.com/repos/"+REPO+"/pulls/"+str(SOURCE_PR)
     request=urllib.request.Request(url,headers={"User-Agent":"c-foundry-exact-functional-qualification",
-                                               "Accept":"application/vnd.github+json"})
-    with urllib.request.urlopen(request,timeout=30) as response:
-        need(response.geturl()==url and response.status==200,"ordinary public PR lookup did not return exact endpoint")
-        raw=response.read(2*1024*1024+1)
+                                               "Accept":"application/vnd.github+json"},method="GET")
+    if os.environ.get("GITHUB_ACTIONS")=="true":
+        # Actions tokens are opaque; enforce only bounded safe HTTP-header bytes.
+        need(isinstance(_PR_READ_TOKEN,str) and 0<len(_PR_READ_TOKEN)<=8192 and all(33<=ord(c)<=126 for c in _PR_READ_TOKEN),"missing/invalid read-only PR API credential")
+        request.add_unredirected_header("Authorization","Bearer "+_PR_READ_TOKEN)
+    opener=urllib.request.build_opener(NoPRRedirect())
+    try:
+        with opener.open(request,timeout=30) as response:
+            need(response.geturl()==url and response.status==200,"ordinary public PR lookup did not return exact endpoint")
+            raw=response.read(2*1024*1024+1)
+    except urllib.error.HTTPError as error:
+        # Never serialize headers, response body or request/credential data.
+        raise RuntimeError("ordinary PR API HTTP failure: "+str(error.code)) from None
+    except (urllib.error.URLError,TimeoutError,OSError):
+        raise RuntimeError("ordinary PR API transport failure") from None
     need(len(raw)<=2*1024*1024,"ordinary PR response exceeds bound")
     value=json.loads(raw)
     expected={"number":lock["source_pr"],"state":"open","merged":False,
@@ -251,9 +276,11 @@ def hosted_import(launcher, work, logs, lock):
     need(text(launcher,"rev-parse","HEAD")==os.environ.get("GITHUB_SHA"),"event checkout identity mismatch")
     need(text(launcher,"remote","get-url","origin") in {ORIGIN,ORIGIN.removesuffix(".git")},"unexpected launcher origin")
     event=text(launcher,"rev-parse","HEAD")
-    event_detail={"sha":event,"tree":text(launcher,"rev-parse","HEAD^{tree}"),"parent":BASE}
+    event_detail={"sha":event,"tree":text(launcher,"rev-parse","HEAD^{tree}"),"parent":PREVIOUS_LAUNCHER["sha"]}
     launcher_inventory=verify_checkout(launcher,event_detail)
+    identity(launcher,PREVIOUS_LAUNCHER)
     identity(launcher,lock["base"])
+    need(text(launcher,"diff","--name-status",PREVIOUS_LAUNCHER["sha"],event).splitlines()==["M\t"+path for path in CORRECTION_PATHS],"unexpected isolated credential correction paths")
     need(os.geteuid()!=0,"host qualification must run as ordinary non-root user")
     repo=work/"import-repo"
     repo.mkdir();git(repo,"init");git(repo,"remote","add","origin",ORIGIN)
@@ -272,7 +299,7 @@ def hosted_import(launcher, work, logs, lock):
     inventory=verify_checkout(repo,lock["target"])
     need(public_pull(lock)==pr and public_refs(repo,lock)==refs,"ordinary source drifted during direct checkout")
     write_json(logs/"exact-import.json",{"launcher_commit":event,"launcher_tree":event_detail["tree"],
-               "launcher_inventory":launcher_inventory,"base":lock["base"],"prior_actual_simulator":PRIOR_ACTUAL_SIMULATOR,
+               "launcher_inventory":launcher_inventory,"launcher_predecessor":PREVIOUS_LAUNCHER,"base":lock["base"],"prior_actual_simulator":PRIOR_ACTUAL_SIMULATOR,
                "current":lock["target"],"chain":lock["chain"],"ordinary_pr":pr,"public_refs":refs,"source_checkout":inventory})
     print("PASS exact current public ordinary PR branch checkout, full source/index bytes, exact reviewed ancestry from accepted base",flush=True)
     return repo
