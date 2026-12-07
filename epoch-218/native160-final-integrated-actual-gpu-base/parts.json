@@ -1,0 +1,97 @@
+{
+  "scope": "Exact final local native standalone integrated source evidence; not normal target publication; actual GPU production and independent full actual guest required",
+  "base": "0b2326b73101fc212b8e712227f382c273fac711",
+  "final": "17a8454eacf58c0af98182f06201f14e110ac624",
+  "tree": "732c1ebc878f9fa5fdffb8edf3d735b8cbcb0729",
+  "inventory": [
+    {
+      "name": "native160-integrated-actual-gpu.bundle",
+      "sha256": "de18e9f4ebd7b196570b2dd2b4282b303069c471fd7a3e7fe29edf325b731732",
+      "bytes": 2154368,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/native160-integrated-actual-gpu.bundle.part-000",
+          "blob": "0beeb8ec16420d25078034d20231ce8c2b230157",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/native160-integrated-actual-gpu.bundle.part-001",
+          "blob": "bfdb6f3ec3bb7c8c691a17cddca975335b601923",
+          "bytes": 581504
+        }
+      ]
+    },
+    {
+      "name": "native160-gpu-provenance-actual.bundle",
+      "sha256": "844fdff5e8bf318b38c76b2f7ab3df7bf904b65892401a2ed691499f159e959e",
+      "bytes": 24145,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/native160-gpu-provenance-actual.bundle",
+          "blob": "5b6ca9f40607cda5f78d5f9d90c215d2c4d80c53",
+          "bytes": 24145
+        }
+      ]
+    },
+    {
+      "name": "integrated-manifest.json",
+      "sha256": "79e6a006b69dfa3b16b1ef2ee460842887888ea2f66d1db926d17a29dd30c815",
+      "bytes": 36639,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/integrated-manifest.json",
+          "blob": "a2d219aa1ef0fac098f84c6d5c11b1a24cb7a5c7",
+          "bytes": 36639
+        }
+      ]
+    },
+    {
+      "name": "HANDOFF.md",
+      "sha256": "eb99b9a9f5bb89bf97d20c87b9de903f7fc69331fc771344a99e114003250569",
+      "bytes": 7660,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/HANDOFF.md",
+          "blob": "fedfdc0907d92c5832ed7c7e8247753380634fc0",
+          "bytes": 7660
+        }
+      ]
+    },
+    {
+      "name": "sol244-native160-final-integrated-independent-technical-review.md",
+      "sha256": "eafe7267ece56ad9639c1aed5e4f2d4672436878546264c61102fc8213af131b",
+      "bytes": 4335,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/sol244-native160-final-integrated-independent-technical-review.md",
+          "blob": "886351ef70d28724c1881dc9c88d26bd8d860b48",
+          "bytes": 4335
+        }
+      ]
+    },
+    {
+      "name": "sol244-native160-integrated-REVIEW-CURRICULUM.md",
+      "sha256": "8efbf577513fce303871fa946e4e7d331aeb93204ea37d1e34facbadc3932696",
+      "bytes": 6107,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/sol244-native160-integrated-REVIEW-CURRICULUM.md",
+          "blob": "a7287ef73f6a4735a1958a2b46c7bd7c72702832",
+          "bytes": 6107
+        }
+      ]
+    },
+    {
+      "name": "sol244-native160-integrated-source-only-manifest.json",
+      "sha256": "b17aebe20278c3f4a3c9fd590b6e55b98b3ef35ff8d9811821ebce2c15fc1ee6",
+      "bytes": 7466,
+      "parts": [
+        {
+          "path": "epoch-218/native160-final-integrated-actual-gpu-base/sol244-native160-integrated-source-only-manifest.json",
+          "blob": "47a864c51307d0a9e8489ba46c6ffcb6dab60461",
+          "bytes": 7466
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "scope": "actual local exact source-only site and Chromium source/draft/export/offline qualification; no actual Browser Linux guest/GPU execution or publication",
+  "commit": "17a8454eacf58c0af98182f06201f14e110ac624",
+  "tree": "732c1ebc878f9fa5fdffb8edf3d735b8cbcb0729",
+  "parent": "182e1cfb640a2f43042626adfdfe67e80e918e77",
+  "actualBase": "0b2326b73101fc212b8e712227f382c273fac711",
+  "exactOptionalDelta": [
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "blob": "40917a53a6ac9ab275f0d47ed543a17901ecc9ae",
+      "bytes": 13770,
+      "sha256": "81f9488ea02300af38eada7ab052621396505238dd5bfcc3728c6a17bb849668"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "blob": "d62a8ed5c7b5fc201589efb756b5c14b2da2bc72",
+      "bytes": 99075,
+      "sha256": "48e951a713fa5daee4ec1efb05620e3a2f064c701ee0fe6ba4476f87ecc85ae5"
+    },
+    {
+      "path": "optional/tinydb-gpu/source-provenance.json",
+      "blob": "830abdc1958c686131822e0a53ed739d669e6162",
+      "bytes": 32529,
+      "sha256": "b1229ee9199038f7404fa185cbd3363a71a5a5e4ea2b73f24bf46a45bba1c9b2"
+    }
+  ],
+  "combinedFiveStageBundle": {
+    "path": "/dev/shm/sol244-native-gpu-actual-provenance/native160-integrated-actual-gpu.bundle",
+    "bytes": 2154368,
+    "sha256": "de18e9f4ebd7b196570b2dd2b4282b303069c471fd7a3e7fe29edf325b731732"
+  },
+  "combinedSourceManifest": {
+    "path": "/dev/shm/sol244-native-gpu-actual-provenance/integrated-manifest.json",
+    "bytes": 36639,
+    "sha256": "79e6a006b69dfa3b16b1ef2ee460842887888ea2f66d1db926d17a29dd30c815"
+  },
+  "nativeFourStageManifest": {
+    "path": "/workspace/scratch/sol244-native160-final-on-actual-gpu-manifest.json",
+    "bytes": 37445,
+    "sha256": "d984a750cee38b3f54986ee145cc77a446ffc42f3f9782469303aa780f5aba83"
+  },
+  "site": {
+    "commit": "17a8454eacf58c0af98182f06201f14e110ac624",
+    "releaseId": "385081eebdecdae2efab98270bef296f076c2b0396f55ed2d9c15c831f458b25",
+    "fileCount": 235,
+    "bytes": 28292773,
+    "releaseSha256": "2a8d967ec2a37d9399226297fab6ba4e9bc364c74b8653828a6890d419ec3f14",
+    "siteFingerprint": "c581fe637705136269c2d0598f5d7c175f82aac8b283888683a562b8e710273d",
+    "postBrowserVerified": true
+  },
+  "sourceFixture": {
+    "commit": "17a8454eacf58c0af98182f06201f14e110ac624",
+    "pathCounts": {
+      ".github": 29,
+      "LICENSE": 1,
+      "Makefile": 1,
+      "README.md": 1,
+      "dist": 235,
+      "docs": 241,
+      "native": 1227,
+      "optional": 60,
+      "package-lock.json": 1,
+      "package.json": 1,
+      "tests": 233,
+      "tools": 104
+    },
+    "missing": [],
+    "mismatches": [],
+    "postBrowserVerified": true
+  },
+  "rawEvidence": [
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/course-contents-default-browser.log",
+      "bytes": 220,
+      "sha256": "7bc291adcb744843956d5148d5d30c05cc2cf73a92a57c338cb50ddf801553fa"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/fixture-exact-content-after.json",
+      "bytes": 386,
+      "sha256": "ddcd425721393d5e81e7e90710eb1ab4a9208bb2496934c5ff4a690d6cb06a1d"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/fixture-exact-content.json",
+      "bytes": 444,
+      "sha256": "41a8ad852251265338503c10e27fb1d451b949bf26fd4cd9fef34c51a2f3c780"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/native-advanced-browser.log",
+      "bytes": 5474,
+      "sha256": "9ad4ebe57bc48166180d757890fed8b24e2c8bcea2d9a5f224e97cbfaec8e0f6"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/native-lesson-browser.log",
+      "bytes": 369,
+      "sha256": "376319d5e5c1f442e62e062040af4009686c67bf85aea1838d61b7002a785a33"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/native-ne2-browser.log",
+      "bytes": 835,
+      "sha256": "b3ba2a5104538894bec7b5e7e1099e3fde7380660e35688a69f9fde05d6545a9"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/native-rollout-browser.log",
+      "bytes": 852,
+      "sha256": "55d38d8d8d7ba5ce8c68e4f13b4607e4133cffb3eb51b30bb3d15328d61326e7"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/optional-gpu-export-browser.log",
+      "bytes": 430,
+      "sha256": "4859f11ea0707ae1a7c41243245278b2ed90cfb658bd9ba9607b269e44dd621d"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/site-after.json",
+      "bytes": 390,
+      "sha256": "b6bfb39848b53e3d049a33b3728d094ca77e2662bb7445705fe68e7a97f74dd1"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/site-before.json",
+      "bytes": 359,
+      "sha256": "9862767ef76efb9c49c870fd4ccc12f11c8934da7e667985271d1af1d26d10f7"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/source-only-build.log",
+      "bytes": 167,
+      "sha256": "74c754720b9f4ce5fd788bcca2fb413320a097047947da7f7844b795b27b1898"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/logs/source-only-release.json",
+      "bytes": 29295,
+      "sha256": "2a8d967ec2a37d9399226297fab6ba4e9bc364c74b8653828a6890d419ec3f14"
+    }
+  ],
+  "actualOwnerScreenshots": [
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-dark-1440.png",
+      "bytes": 119770,
+      "sha256": "f4c835c2675e0aa8f2e5cd6e0ce01e34d3baf1314114cca62bbbd167e2daa3e6"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-dark-390.png",
+      "bytes": 67200,
+      "sha256": "b03d3b5bc7cb3df9b6d07c2162f614e723abcb8e7104855b9efe56d0baeae50c"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-dark-768.png",
+      "bytes": 108998,
+      "sha256": "4e70ed73d836e3e2c6f8717f56642767c982ea97995c658d324e0e05c29dc42f"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-dark-820.png",
+      "bytes": 114204,
+      "sha256": "30aeadce42c6765d63144f396602893f1f961598943804e9f858c1fdc38c057f"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-light-1440.png",
+      "bytes": 118585,
+      "sha256": "18d66188f48fc8bd9941474a9b6aaa26d382624edb4b849294039cf370118ab7"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-light-390.png",
+      "bytes": 66142,
+      "sha256": "a88f0edb0d2511c3a4ad017d63459787b2bf3fc11b3142f5f0912001e5a7fa47"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-light-768.png",
+      "bytes": 107639,
+      "sha256": "520f28dd0eebeed8e8da8e9175a53f4dae4ce43bf6be6ccd662ecac8d123f01d"
+    },
+    {
+      "path": "/dev/shm/sol244-native160-integrated-source-only/test-results/default-contents-light-820.png",
+      "bytes": 113189,
+      "sha256": "159ebc067a81f550227298d66e112cfc2252a95bb58f8381f51df9fac939395d"
+    }
+  ],
+  "holds": [
+    "No actual full guest runtime included in this source-only site.",
+    "No actual GPU simulator/kernel claimed (optional export+CPU reference only).",
+    "Exact current full site, native real guest default/63 routes, fresh full saved offline, canonical required CI and publication still pending."
+  ]
+}
