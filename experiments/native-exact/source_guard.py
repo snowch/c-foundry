@@ -3,6 +3,10 @@ import hashlib, os, re, stat, subprocess, json, urllib.request
 from pathlib import Path,PurePosixPath
 REPO='snowch/c-foundry'
 ORIGIN='https://github.com/snowch/c-foundry.git'
+# The read-only API credential is removed from process environment at import;
+# no source subprocess, browser, git or helper receives it.
+_PR_READ_TOKEN=os.environ.pop("NATIVE_PR_READ_TOKEN", None)
+_PREVIOUS_LAUNCHER={"sha":"f8b672f7f29458313ca00c4ba2a5cf24a7680e01","tree":"5e79484f63a6c3ff600deede22f7c08f2de35d2b","parent":"0b2326b73101fc212b8e712227f382c273fac711"}
 def need(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -112,10 +116,14 @@ def verify_checkout(repo,detail):
 
 
 def public_pull(lock):
-    """Read actual current ordinary public PR identity, no credentials/user data."""
+    """Read exact ordinary public PR identity using only the hosted read-only API credential."""
     url="https://api.github.com/repos/"+REPO+"/pulls/"+str(lock["source_pr"])
     request=urllib.request.Request(url,headers={"User-Agent":"c-foundry-exact-functional-qualification",
                                                "Accept":"application/vnd.github+json"})
+    if os.environ.get("GITHUB_ACTIONS")=="true":
+        need(isinstance(_PR_READ_TOKEN,str) and bool(re.fullmatch(r"[A-Za-z0-9_]+",_PR_READ_TOKEN)),"missing/invalid read-only PR API credential")
+        # Nonredirecting header: never forwarded by urllib to another endpoint.
+        request.add_unredirected_header("Authorization","Bearer "+_PR_READ_TOKEN)
     with urllib.request.urlopen(request,timeout=30) as response:
         need(response.geturl()==url and response.status==200,"ordinary public PR lookup did not return exact endpoint")
         raw=response.read(2*1024*1024+1)
@@ -146,7 +154,9 @@ def check_launcher(launcher,lock):
     event=text(launcher,"rev-parse","HEAD")
     need(event==os.environ.get("GITHUB_SHA"),"wrong launcher event checkout")
     need(text(launcher,"remote","get-url","origin") in {ORIGIN,ORIGIN.removesuffix(".git")},"wrong launcher origin")
-    detail={"sha":event,"tree":text(launcher,"rev-parse","HEAD^{tree}"),"parent":lock["base"]["sha"]}
+    need(_PREVIOUS_LAUNCHER["parent"]==lock["base"]["sha"],"wrong correction predecessor base")
+    identity(launcher,_PREVIOUS_LAUNCHER)
+    detail={"sha":event,"tree":text(launcher,"rev-parse","HEAD^{tree}"),"parent":_PREVIOUS_LAUNCHER["sha"]}
     verify_checkout(launcher,detail);identity(launcher,lock["base"])
     a,b=ls_tree(launcher,lock["base"]["sha"]),ls_tree(launcher,event)
     need(set(a)<=set(b) and all(a[k]==b[k] for k in a) and sorted(set(b)-set(a))==sorted(lock["launcher_paths"]),"launcher has unexpected product/required paths")

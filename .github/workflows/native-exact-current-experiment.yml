@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: native-exact-current-qualification
@@ -35,10 +36,12 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -53,6 +56,8 @@ jobs:
       - name: Build one fresh exact current full site and seal transfer
         id: sealed
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py build --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -84,10 +89,12 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -104,6 +111,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Actual host source, archive, controlled and presentation preflight once
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py preflight --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -133,10 +142,12 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -158,6 +169,8 @@ jobs:
           path: ${{ runner.temp }}/native-exact-site
       - name: Restore immutable site and execute exact actual guest role
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py lane --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -186,10 +199,12 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
@@ -208,6 +223,8 @@ jobs:
       - name: Require complete actual raw independent union
         if: always()
         shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 experiments/native-exact/run.py union --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
