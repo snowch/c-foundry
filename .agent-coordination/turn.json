@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T14:54:56.000Z",
-  "expires_at": "2026-12-07T15:24:56.000Z",
+  "heartbeat_at": "2026-12-07T15:12:52.000Z",
+  "expires_at": "2026-12-07T15:42:52.000Z",
   "finished_at": null,
-  "outcome": "Current a935 #165 technical/curriculum/gpu actual13/214 approvals, ordinary fresh19 pass/no failures/native fresh builder+preflight pass and guest queue. User merge when ready. CUDA-only effbb final24 scoped reviewed/backed, current vector/B actual passes. Provisional actual CUDA GPU-C guest full exact source/prior continuity/full site build passed then preguest absent diagnostics API on published older runtime; explicit source-compatible diagnostic adapter under review, no learner failure or result claimed. #164 pending accepted native.",
+  "outcome": "User merge when ready. Current #165 actuala935 exact tech/curriculum/GPU13/214 PASS, fresh ordinary27 pass/one macOS no-run cancellation/4 active/2 queued (single targeted rerun after terminal), native current first strict actual offline NE5 PASS with actual CDP/reset zero-byte denial, fresh matrix ongoing no failures. CUDA-only effbb final24 source backed both reviews PASS, current vector/B actual qualification PASS; provisional actual GPU-C guest v2 using actual compatible prior archive/source full build PASS, real mounted guest executing. #164 pending native accepted.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -518,7 +518,8 @@
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7485347587",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7485691425",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7485444551",
-    "https://github.com/snowch/c-foundry/actions/runs/47845887686"
+    "https://github.com/snowch/c-foundry/actions/runs/47845887686",
+    "https://github.com/snowch/c-foundry/actions/runs/47848019598"
   ],
   "recovery_history": [
     {
@@ -576,5 +577,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T14:54:56.000Z"
+  "updated_at": "2026-12-07T15:12:52.000Z"
 }
