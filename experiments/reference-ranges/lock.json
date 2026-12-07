@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "source_commit": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "source_tree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "branch_parent": "cda543055b36840c1630209bb026e9f912623132",
+  "sources": {
+    ".github/scripts/pages_ci.py": "b36be2a8ec657fef704eddf956d826f4c5dbf5b6839204db00dfa9f1f2079e5a",
+    ".github/workflows/pages.yml": "be1b06772ee51d25cc93a5bed2af80418442122853acb592bbeb605d03752eed",
+    "package.json": "c2b7320276c14772e5f8342c0b272db9391a86d5cdf0956634559df7350f2b9a",
+    "tests/self-hosted-linux.cjs": "2cc10bfee169ecd49b09b8ae00dcec43de4d4eb72d0a03cb1e2dee5709e221a4",
+    "tests/tinydb-guest-evidence.cjs": "0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e",
+    "tests/guest-project-profile.cjs": "61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3",
+    "tests/guest-journey-plan.cjs": "835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2",
+    "tests/cache-geometry-guest-evidence.cjs": "108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275",
+    "tests/guest-input-libraries.cjs": "73f9be81ee48ea8909c482eb7458b296b9cfe572604f85b0b778c9d094aeac15",
+    "tools/project.py": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388"
+  },
+  "groups": {
+    "core-parts5-6": {
+      "projects": [
+        "tinydb",
+        "tinydb-query",
+        "tinydb-persistence",
+        "tinydb-pager",
+        "tinydb-index",
+        "tinydb-planner",
+        "tinydb-recovery",
+        "tinydb-app"
+      ],
+      "translation_units": 88,
+      "stages": [
+        {
+          "project": "tinydb",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb_gcc",
+          "timeout": 180000
+        },
+        {
+          "project": "tinydb",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb_clang",
+          "timeout": 180000
+        },
+        {
+          "project": "tinydb-query",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb-query_gcc",
+          "timeout": 180000
+        },
+        {
+          "project": "tinydb-query",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb-query_clang",
+          "timeout": 180000
+        },
+        {
+          "project": "tinydb-persistence",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb-persistence_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-persistence",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb-persistence_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-pager",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb-pager_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-pager",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb-pager_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-index",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb-index_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-index",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb-index_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-planner",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "reference_tinydb-planner_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-planner",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "reference_tinydb-planner_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-recovery",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint7_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-recovery",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint7_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-app",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint8_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-app",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint8_reference_clang",
+          "timeout": 240000
+        }
+      ]
+    },
+    "advanced-query-transaction": {
+      "projects": [
+        "tinydb-column",
+        "tinydb-analytics",
+        "tinydb-operators",
+        "tinydb-transaction"
+      ],
+      "translation_units": 92,
+      "stages": [
+        {
+          "project": "tinydb-column",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint9_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-column",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint9_reference_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-analytics",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint10_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-analytics",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint10_reference_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-operators",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint11_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-operators",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint11_reference_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-transaction",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint12_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-transaction",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint12_reference_clang",
+          "timeout": 240000
+        }
+      ]
+    },
+    "advanced-coordination-versions": {
+      "projects": [
+        "tinydb-coordinator",
+        "tinydb-versions"
+      ],
+      "translation_units": 56,
+      "stages": [
+        {
+          "project": "tinydb-coordinator",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint13_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-coordinator",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint13_reference_clang",
+          "timeout": 360000
+        },
+        {
+          "project": "tinydb-versions",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint14_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-versions",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint14_reference_clang",
+          "timeout": 240000
+        }
+      ]
+    },
+    "advanced-journal-service": {
+      "projects": [
+        "tinydb-journal",
+        "tinydb-journal-owner",
+        "tinydb-service"
+      ],
+      "translation_units": 96,
+      "stages": [
+        {
+          "project": "tinydb-journal",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint15_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-journal",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint15_reference_clang",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-journal-owner",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "journal_owner_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-journal-owner",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "journal_owner_reference_clang",
+          "timeout": 360000
+        },
+        {
+          "project": "tinydb-service",
+          "phase": "reference",
+          "compiler": "gcc",
+          "label": "checkpoint16_reference_gcc",
+          "timeout": 240000
+        },
+        {
+          "project": "tinydb-service",
+          "phase": "reference",
+          "compiler": "clang",
+          "label": "checkpoint16_reference_clang",
+          "timeout": 360000
+        }
+      ]
+    }
+  },
+  "full": {
+    "invocations": 34,
+    "translation_units": 332,
+    "headers": 816
+  }
+}

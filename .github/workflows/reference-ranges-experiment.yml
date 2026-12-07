@@ -1,0 +1,341 @@
+name: Optional exact reference checkpoint ranges
+
+# Branch-only evidence collection. Never a required check or Pages deployment.
+on:
+  push:
+    branches: [experiment/216-reference-ranges]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: optional-reference-ranges-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: 1ddfd405ad73c67124773b62ab621124b25cd73f
+  LOCK_SHA256: 456813e5cc2b67be2f53864071bd437d72e05f1ae03d2964b746e974d4764839
+  LAUNCHER_SHA256: c779d3fbc0a1c77de36e1c09867e57d75c4cb5071e98f42f3da9db2c8abbea2e
+  ADAPTER_SHA256: bd3b52da30feef27a59d9f752c8996f31f0de8e1c65eabe0fd7a0ec78c649401
+  SITE_ARTIFACT: reference-site-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  builder:
+    name: Reference range / build
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-reference-ranges'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      receipt: ${{ steps.seal.outputs.receipt_sha256 }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/reference-ranges
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/reference-ranges
+          printf '%s  %s\n' "$LOCK_SHA256" lock.json "$LAUNCHER_SHA256" reference_pilot.py "$ADAPTER_SHA256" adapter.cjs | sha256sum -c -
+      - name: Set up exact Node version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact npm dependencies
+        working-directory: source
+        run: npm ci
+      - name: List immutable Linux input cache paths
+        id: inputs
+        working-directory: source
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      # Use the original root-relative cache paths unchanged so the existing
+      # cache version can match. Move restored immutable inputs into the exact
+      # source checkout, then validate them. Never save generated state.
+      - name: Restore immutable Linux inputs
+        id: locked-input-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('source/tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Validate locked inputs and discard generated cache state
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          stage = Path(".cache/local-linux")
+          target = Path("source/.cache/local-linux")
+          if stage.exists() or stage.is_symlink():
+              if not stage.is_dir() or stage.is_symlink() or stage.parent.is_symlink():
+                  raise SystemExit("Unexpected immutable input staging directory")
+              if target.exists() or target.is_symlink() or target.parent.is_symlink():
+                  raise SystemExit("Unexpected pre-existing source cache")
+              target.parent.mkdir(parents=True, exist_ok=True)
+              stage.rename(target)
+          PY
+          cd source
+          python3 .github/scripts/pages_ci.py seed-cache
+      - name: Build once and seal site artifact
+        id: seal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-builder"
+          mkdir -p "$out"
+          python3 pilot/experiments/reference-ranges/reference_pilot.py build \
+            --repo source --lock pilot/experiments/reference-ranges/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --archive "$out/site.tar" --receipt "$out/build.json" 2>&1 | tee "$out/build.log"
+          digest="$(sha256sum "$out/build.json" | cut -d ' ' -f1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'receipt_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Upload immutable site artifact
+        id: site-upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SITE_ARTIFACT }}
+          path: |
+            ${{ runner.temp }}/reference-builder/site.tar
+            ${{ runner.temp }}/reference-builder/build.json
+          # Linux assets are already compressed and duplicated in the release.
+          # Measure uncompressed transport overhead rather than assuming a win.
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Collect raw builder evidence separately from site
+        if: always()
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ steps.site-upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.site-upload.outputs.artifact-digest }}
+          RECEIPT: ${{ steps.seal.outputs.receipt_sha256 }}
+          CACHE_HIT: ${{ steps.locked-input-cache.outputs.cache-hit }}
+          CACHE_PRIMARY_KEY: ${{ steps.locked-input-cache.outputs.cache-primary-key }}
+          CACHE_MATCHED_KEY: ${{ steps.locked-input-cache.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-builder"
+          evidence="$RUNNER_TEMP/reference-builder-evidence"
+          mkdir -p "$evidence"
+          for file in build.log build.json; do
+            if [[ -f "$out/$file" ]]; then cp "$out/$file" "$evidence/$file"; fi
+          done
+          python3 - <<'PY' > "$evidence/artifact-metadata.json"
+          import json, os
+          print(json.dumps({
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "site_artifact": os.environ["SITE_ARTIFACT"],
+              "artifact_id": os.environ["ARTIFACT_ID"],
+              "artifact_digest": os.environ["ARTIFACT_DIGEST"],
+              "receipt_sha256": os.environ["RECEIPT"],
+              "cache_hit": os.environ["CACHE_HIT"],
+              "cache_primary_key": os.environ["CACHE_PRIMARY_KEY"],
+              "cache_matched_key": os.environ["CACHE_MATCHED_KEY"],
+          }, indent=2))
+          PY
+      - name: Upload raw builder evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-builder-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference-builder-evidence/
+          retention-days: 7
+          if-no-files-found: error
+
+  lanes:
+    name: Reference range / ${{ matrix.lane }}
+    needs: builder
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-reference-ranges'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [core-parts5-6, advanced-query-transaction, advanced-coordination-versions, advanced-journal-service]
+    env:
+      LANE: ${{ matrix.lane }}
+      EXPECTED_BUILD_RECEIPT: ${{ needs.builder.outputs.receipt }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/reference-ranges
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/reference-ranges
+          printf '%s  %s\n' "$LOCK_SHA256" lock.json "$LAUNCHER_SHA256" reference_pilot.py "$ADAPTER_SHA256" adapter.cjs | sha256sum -c -
+      - name: Set up exact Node version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact npm dependencies
+        working-directory: source
+        run: npm ci
+      - name: Install Chromium
+        working-directory: source
+        run: npx playwright install --with-deps chromium
+      - name: Download exact same-attempt site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.SITE_ARTIFACT }}
+          path: ${{ runner.temp }}/reference-input
+      - name: Verify artifact and execute real reference range
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-range"
+          input="$RUNNER_TEMP/reference-input"
+          mkdir -p "$out"
+          python3 pilot/experiments/reference-ranges/reference_pilot.py run \
+            --repo source --lock pilot/experiments/reference-ranges/lock.json --lock-sha256 "$LOCK_SHA256" --group "$LANE" \
+            --archive "$input/site.tar" --receipt "$input/build.json" \
+            --expected-receipt "$EXPECTED_BUILD_RECEIPT" 2>&1 | tee "$out/lane.log"
+      - name: Collect raw lane evidence even on failure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-range"
+          mkdir -p "$out"
+          if [[ -d source/test-results ]]; then
+            cp -a source/test-results/. "$out/"
+          fi
+          python3 - <<'PY' > "$out/attempt.json"
+          import json, os
+          print(json.dumps({
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "lane": os.environ["LANE"],
+              "receipt_sha256": os.environ["EXPECTED_BUILD_RECEIPT"],
+          }, indent=2))
+          PY
+      - name: Upload raw lane evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-range-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference-range/
+          retention-days: 7
+          if-no-files-found: error
+
+  union:
+    name: Reference range / union
+    needs: [builder, lanes]
+    if: ${{ always() && github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-reference-ranges' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPECTED_BUILD_RECEIPT: ${{ needs.builder.outputs.receipt }}
+      BUILDER_RESULT: ${{ needs.builder.result }}
+      MATRIX_RESULT: ${{ needs.lanes.result }}
+    steps:
+      - name: Checkout branch-only launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          sparse-checkout: experiments/reference-ranges
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact launcher pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pilot/experiments/reference-ranges
+          printf '%s  %s\n' "$LOCK_SHA256" lock.json "$LAUNCHER_SHA256" reference_pilot.py "$ADAPTER_SHA256" adapter.cjs | sha256sum -c -
+      - name: Set up Node for original callback and profile replay
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download builder receipt and raw evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: reference-builder-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference-union-builder
+      - name: Download all lane evidence
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: reference-range-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference-union-lanes
+          merge-multiple: false
+      - name: Collect actual attempt-specific job and step timings
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-union-evidence"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$out/jobs.json"
+          python3 pilot/experiments/reference-ranges/reference_pilot.py timings \
+            --jobs "$out/jobs.json" --output "$out/timings.json" 2>&1 | tee "$out/timing.log"
+          if [[ "$BUILDER_RESULT" == success ]]; then
+            artifact_id="$(python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          meta = json.loads((Path(os.environ["RUNNER_TEMP"]) / "reference-union-builder/artifact-metadata.json").read_text())
+          value = meta["artifact_id"]
+          if not re.fullmatch(r"\d+", value):
+              raise SystemExit("Missing actual uploaded site artifact ID")
+          print(value)
+          PY
+            )"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$out/site-artifact.json"
+          fi
+      - name: Check exact successful reference union with original callbacks and full profile
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reference-union-evidence"
+          mkdir -p "$out"
+          python3 pilot/experiments/reference-ranges/reference_pilot.py union \
+            --repo source --lock pilot/experiments/reference-ranges/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --receipt "$RUNNER_TEMP/reference-union-builder/build.json" \
+            --expected-receipt "$EXPECTED_BUILD_RECEIPT" \
+            --lane-root "$RUNNER_TEMP/reference-union-lanes" 2>&1 | tee "$out/union.log"
+      - name: Upload actual attempt and union evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-union-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reference-union-evidence/
+          retention-days: 7
+          if-no-files-found: error
