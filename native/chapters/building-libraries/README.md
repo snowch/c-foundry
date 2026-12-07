@@ -301,7 +301,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Build an actual shared object on Linux ELF and distinguish link-time symbols from runtime loading.
 
-Compile library code with -fPIC so generated addressing can accommodate relocation; the compiler and target determine actual instructions. Link with -shared and an ELF SONAME of libsample.so.1. The caller still compiles against the public header. Its dynamic executable records required shared object names; the runtime loader locates the shared object using its platform search rules. The lab uses a private $ORIGIN runpath next to the executable, not a globally installed library. nm -D --defined-only lists defined dynamic symbols, while readelf -d shows dynamic metadata. An export map or visibility policy limits the dynamic interface; static helpers do not become part of the public API merely because a file is compiled into a library. The experimental version function is added here separately from Sample ownership.
+Compile library code with -fPIC so generated addressing can accommodate relocation; the compiler and target determine actual instructions. Link with -shared and an ELF SONAME of libsample.so.1. The caller still compiles against the public header. Its dynamic executable records required shared object names; the runtime loader locates the shared object using its platform search rules. The lab uses a private $ORIGIN runpath next to the executable, not a globally installed library. nm -D --defined-only lists defined dynamic symbols, while readelf -d shows dynamic metadata. The explicit anonymous ELF version map at native/libraries/sample/exports.txt permits exactly the five public Sample and ABI functions, making every other defined symbol local. Compiler/startup objects can otherwise expose additional symbols on some Linux targets. Static helpers and those implementation symbols are not the API; inspect the dynamic export list instead of assuming toolchain defaults. The experimental version function is added here separately from Sample ownership.
 
 ### Build actual ELF files
 
@@ -311,7 +311,7 @@ From the prepared course repository root, choose Open Browser Linux and wait for
 mkdir -p .build/library-3
 cc -fPIC -c native/examples/building-libraries-3/sample.c -o .build/library-3/sample.o
 cc -fPIC -c native/examples/building-libraries-3/version.c -o .build/library-3/version.o
-cc -shared -Wl,-soname,libsample.so.1 .build/library-3/sample.o .build/library-3/version.o -o .build/library-3/libsample.so.1
+cc -shared -Wl,-soname,libsample.so.1 -Wl,--version-script=native/libraries/sample/exports.txt .build/library-3/sample.o .build/library-3/version.o -o .build/library-3/libsample.so.1
 cc native/examples/building-libraries-3/main.c .build/library-3/libsample.so.1 -Wl,-rpath,'$ORIGIN' -o .build/library-3/client
 nm -D --defined-only .build/library-3/libsample.so.1
 readelf -d .build/library-3/client
@@ -422,7 +422,7 @@ Output:
 value=15 rejected=1 retained=1
 ```
 
-The executable runs against libsample.so.1. Its observable Sample behavior matches the archive despite a different delivery mechanism.
+The executable runs against libsample.so.1. Its observable Sample behavior matches the archive despite a different delivery mechanism; the actual dynamic export list is restricted to five public functions by the explicit map.
 
 **Watch for:** Do not assume -fPIC, -shared, ELF or the loader search policy exists in ISO C. No macOS dylib, Windows DLL, or WebAssembly shared loading is verified here.
 
@@ -439,7 +439,7 @@ The dynamic section of the actual executable. The ELF dynamic section records a 
 
 **Try:** Edit the example in Browser Linux.  Change both 15 values to 16. Run the edited source and inspect the same exported dynamic names; changing the data is not an ABI change.
 
-**Extend the example:** Run nm -D --defined-only on the scratch DSO and name precisely the expected sample_* functions. Compare nm without -D; distinguish undefined external dependencies from public exports.
+**Extend the example:** Run nm -D --defined-only on the scratch DSO: expect exactly sample_create, sample_set, sample_get, sample_free and sample_abi_version. Compare nm without -D; distinguish undefined external dependencies and local implementation symbols from public exports. The independent checker links a harmless non-public definition, verifies the map hides it, and rejects omission of the map.
 
 ### References and help
 
@@ -821,7 +821,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A reproducible library build declares input dependencies and supplies consumers with public build flags.
 
-Inspect native/libraries/sample/Makefile in the prepared source tree. It declares both source and public-header prerequisites for separate objects; changing a header must rebuild dependent objects. The pattern uses a private output directory, an order-only directory prerequisite, ar for the static artifact and a shared link for the shared artifact. install uses DESTDIR to stage public headers and library files under a temporary local root, not system directories. A sample.pc file records package version, include flags and link flags. pkg-config (or pkgconf) resolves the staged package; it is build-time metadata, not runtime loading configuration. The lesson copies the consumer away from the library source tree and compiles it with the staged flags; the runpath is specified separately. The Makefile is intentionally modest: two explicit object rules, not a production dependency discovery system.
+Inspect native/libraries/sample/Makefile in the prepared source tree. It declares both source and public-header prerequisites for separate objects; changing a header must rebuild dependent objects. The pattern uses a private output directory, an order-only directory prerequisite, ar for the static artifact and a shared link for the shared artifact with the explicit export map as an additional link dependency. install uses DESTDIR to stage public headers and library files under a temporary local root, not system directories. A sample.pc file records package version, include flags and link flags. pkg-config (or pkgconf) resolves the staged package; it is build-time metadata, not runtime loading configuration. The lesson copies the consumer away from the library source tree and compiles it with the staged flags; the runpath is specified separately. The Makefile is intentionally modest: two explicit object rules, not a production dependency discovery system.
 
 ### Stage and query metadata
 
@@ -987,11 +987,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A release contains headers, artifacts, metadata and a declared target/compatibility policy.
 
-The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.
+The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The explicit Sample export map permits exactly the public entry points in both the direct and staged shared builds. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.
 
 ### Stage and independently link a persistent consumer
 
-The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21.
+The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21. The dynamic export list must contain exactly the five named public entry points.
 
 ```text
 mkdir -p .build/library-7/source .build/library-7/consumer
@@ -1007,6 +1007,7 @@ make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.buil
 ls -l .build/library-7/stage/usr/lib
 readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0
 readelf -d .build/library-7/consumer/client
+nm -D --defined-only .build/library-7/stage/usr/lib/libsample.so.1.0.0
 ```
 
 ### main.c

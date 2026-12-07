@@ -403,7 +403,7 @@ function collect(chapterId, revision, overrides = {}) {
         if (chapterId === 'building-libraries') {
           collectNativeWorkspace(route,'native/libraries/tinydb');
           collectNativeWorkspace(route,'native/libraries/sample');
-          for (const tool of ['tools/library_lab.py','tools/check_building_libraries.py','native/libraries/sample/Makefile','native/libraries/tinydb/exports.txt'])
+          for (const tool of ['tools/library_lab.py','tools/check_building_libraries.py','native/libraries/sample/Makefile','native/libraries/sample/exports.txt','native/libraries/tinydb/exports.txt'])
             for (const [index,line] of sourceText(tool).split('\n').entries())
               if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
         }

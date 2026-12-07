@@ -154,6 +154,29 @@ def main():
         wrong=lab.run([loader,d/'wrong.so'],check=False)
         check(wrong.returncode==5 and wrong.stderr=='ABI refused: 2\n','known wrong ABI fixture refused')
     print('PASS actual ELF exports; missing file, missing symbol, wrong ABI refusal')
+    # A controlled non-public definition is safe to link, but must not become
+    # a dynamic API export. The exact public names are independently specified,
+    # not inferred from the version map or implementation.
+    with tempfile.TemporaryDirectory(prefix='library-export-boundary-') as path:
+        d=Path(path);src=d/'source';shutil.copytree(lab.EXAMPLES/'building-libraries-3',src)
+        unit=src/'sample.c'
+        unit.write_text(unit.read_text()+'\nint sample_internal_probe(void) { return 0; }\n')
+        want={'sample_create','sample_set','sample_get','sample_free','sample_abi_version'}
+        mapped=lab.shared_sample(cc,flags,src,d)
+        check(lab.export_names(mapped)==want,'non-public symbol escaped explicit map')
+        check('sample_internal_probe' in lab.run(['nm',mapped]).stdout,
+              'controlled non-public definition was not linked')
+        unmapped=d/'unmapped.so'
+        lab.run(cc+flags+['-shared']+lab.build_sample(cc,flags,src,d,shared=True)+['-o',unmapped])
+        check('sample_internal_probe' in lab.export_names(unmapped) and lab.export_names(unmapped)!=want,
+              'exact export oracle accepted deliberate map omission')
+        build=d/'objects'
+        lab.run(['make','-f',lab.SAMPLE/'Makefile',f'SRC={src}',f'BUILD={build}',
+                 'CC='+shlex.join(cc),'all'])
+        check(lab.export_names(build/'libsample.so.1.0.0')==want,
+              'Make shared library omitted explicit public export policy')
+    print('PASS actual Sample public export map hides linked non-public definition, strict omission control; Make and direct shared links')
+
     with tempfile.TemporaryDirectory(prefix='library-make-') as path:
         d=Path(path); src=d/'source'; shutil.copytree(lab.EXAMPLES/'building-libraries-6',src)
         build=d/'build'; base=['make','-f',lab.SAMPLE/'Makefile',f'SRC={src}',f'BUILD={build}',
@@ -165,6 +188,7 @@ def main():
         os.utime(src/'sample.h',None)
         check('sample.c' in lab.run(base).stdout and (build/'sample.o').stat().st_mtime_ns>first,'header rebuild')
         check('libsample.so.1' in lab.run(['readelf','-d',build/'libsample.so.1.0.0']).stdout,'SONAME metadata')
+        check(lab.export_names(build/'libsample.so.1.0.0')=={'sample_create','sample_set','sample_get','sample_free','sample_abi_version'},'Make exact public exports')
     print('PASS actual Make dependencies and ABI-major SONAME')
     # Exercise independent caller against references separately, then verify learner
     # path using isolated fixture copies and prove it does not silently substitute

@@ -9,6 +9,7 @@ CFLAGS ?= -O2
 STRICT = -std=c17 -Wall -Wextra -Wpedantic -Werror
 VERSION = 1.0.0
 MAJOR = 1
+EXPORTS := $(dir $(lastword $(MAKEFILE_LIST)))exports.txt
 .PHONY: all install
 all: $(BUILD)/libsample.a $(BUILD)/libsample.so.$(VERSION)
 $(BUILD):
@@ -19,8 +20,8 @@ $(BUILD)/version.o: $(SRC)/version.c $(SRC)/version.h | $(BUILD)
 	$(CC) $(STRICT) $(CFLAGS) -fPIC -c "$<" -o "$@"
 $(BUILD)/libsample.a: $(BUILD)/sample.o $(BUILD)/version.o
 	$(AR) rcs "$@" $^
-$(BUILD)/libsample.so.$(VERSION): $(BUILD)/sample.o $(BUILD)/version.o
-	$(CC) -shared $(CFLAGS) -Wl,-soname,libsample.so.$(MAJOR) -o "$@" $^
+$(BUILD)/libsample.so.$(VERSION): $(BUILD)/sample.o $(BUILD)/version.o $(EXPORTS)
+	$(CC) -shared $(CFLAGS) -Wl,-soname,libsample.so.$(MAJOR) -Wl,--version-script="$(EXPORTS)" -o "$@" "$(BUILD)/sample.o" "$(BUILD)/version.o"
 install: all
 	mkdir -p "$(DESTDIR)$(PREFIX)/include" "$(DESTDIR)$(PREFIX)/lib/pkgconfig"
 	cp "$(SRC)/sample.h" "$(SRC)/version.h" "$(DESTDIR)$(PREFIX)/include/"

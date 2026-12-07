@@ -991,7 +991,9 @@
         "The caller still compiles against the public header.",
         "Its dynamic executable records required shared object names; the runtime loader locates the shared object using its platform search rules.",
         "The lab uses a private $ORIGIN runpath next to the executable, not a globally installed library. nm -D --defined-only lists defined dynamic symbols, while readelf -d shows dynamic metadata.",
-        "An export map or visibility policy limits the dynamic interface; static helpers do not become part of the public API merely because a file is compiled into a library.",
+        "The explicit anonymous ELF version map at native/libraries/sample/exports.txt permits exactly the five public Sample and ABI functions, making every other defined symbol local.",
+        "Compiler/startup objects can otherwise expose additional symbols on some Linux targets.",
+        "Static helpers and those implementation symbols are not the API; inspect the dynamic export list instead of assuming toolchain defaults.",
         "The experimental version function is added here separately from Sample ownership."
       ]
     },
@@ -1080,7 +1082,7 @@
       "original": [],
       "replacement": [
         "The executable runs against libsample.so.1.",
-        "Its observable Sample behavior matches the archive despite a different delivery mechanism."
+        "Its observable Sample behavior matches the archive despite a different delivery mechanism; the actual dynamic export list is restricted to five public functions by the explicit map."
       ]
     },
     {
@@ -1162,8 +1164,9 @@
       "field": "topics.3.extension",
       "original": [],
       "replacement": [
-        "Run nm -D --defined-only on the scratch DSO and name precisely the expected sample_* functions.",
-        "Compare nm without -D; distinguish undefined external dependencies from public exports."
+        "Run nm -D --defined-only on the scratch DSO: expect exactly sample_create, sample_set, sample_get, sample_free and sample_abi_version.",
+        "Compare nm without -D; distinguish undefined external dependencies and local implementation symbols from public exports.",
+        "The independent checker links a harmless non-public definition, verifies the map hides it, and rejects omission of the map."
       ]
     },
     {
@@ -1204,7 +1207,7 @@
       "field": "topics.3.guide.0.command",
       "original": [],
       "replacement": [
-        "mkdir -p .build/library-3\ncc -fPIC -c native/examples/building-libraries-3/sample.c -o .build/library-3/sample.o\ncc -fPIC -c native/examples/building-libraries-3/version.c -o .build/library-3/version.o\ncc -shared -Wl,-soname,libsample.so.1 .build/library-3/sample.o .build/library-3/version.o -o .build/library-3/libsample.so.1\ncc native/examples/building-libraries-3/main.c .build/library-3/libsample.so.1 -Wl,-rpath,'$ORIGIN' -o .build/library-3/client\nnm -D --defined-only .build/library-3/libsample.so.1\nreadelf -d .build/library-3/client\n.build/library-3/client"
+        "mkdir -p .build/library-3\ncc -fPIC -c native/examples/building-libraries-3/sample.c -o .build/library-3/sample.o\ncc -fPIC -c native/examples/building-libraries-3/version.c -o .build/library-3/version.o\ncc -shared -Wl,-soname,libsample.so.1 -Wl,--version-script=native/libraries/sample/exports.txt .build/library-3/sample.o .build/library-3/version.o -o .build/library-3/libsample.so.1\ncc native/examples/building-libraries-3/main.c .build/library-3/libsample.so.1 -Wl,-rpath,'$ORIGIN' -o .build/library-3/client\nnm -D --defined-only .build/library-3/libsample.so.1\nreadelf -d .build/library-3/client\n.build/library-3/client"
       ]
     },
     {
@@ -2044,7 +2047,7 @@
       "replacement": [
         "Inspect native/libraries/sample/Makefile in the prepared source tree.",
         "It declares both source and public-header prerequisites for separate objects; changing a header must rebuild dependent objects.",
-        "The pattern uses a private output directory, an order-only directory prerequisite, ar for the static artifact and a shared link for the shared artifact. install uses DESTDIR to stage public headers and library files under a temporary local root, not system directories.",
+        "The pattern uses a private output directory, an order-only directory prerequisite, ar for the static artifact and a shared link for the shared artifact with the explicit export map as an additional link dependency. install uses DESTDIR to stage public headers and library files under a temporary local root, not system directories.",
         "A sample.pc file records package version, include flags and link flags. pkg-config (or pkgconf) resolves the staged package; it is build-time metadata, not runtime loading configuration.",
         "The lesson copies the consumer away from the library source tree and compiles it with the staged flags; the runpath is specified separately.",
         "The Makefile is intentionally modest: two explicit object rules, not a production dependency discovery system."
@@ -2364,6 +2367,7 @@
       "replacement": [
         "The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample.",
         "The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d.",
+        "The explicit Sample export map permits exactly the public entry points in both the direct and staged shared builds.",
         "The package version 1.0.0 can change for compatible releases without changing the ABI major.",
         "An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name.",
         "Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release.",
@@ -2573,7 +2577,8 @@
         "The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it.",
         "The pkg-config flags select only the staged package; the literal local runpath is separate.",
         "Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target.",
-        "The consumer should print abi=1 value=21."
+        "The consumer should print abi=1 value=21.",
+        "The dynamic export list must contain exactly the five named public entry points."
       ]
     },
     {
@@ -2583,7 +2588,7 @@
       "field": "topics.7.guide.0.command",
       "original": [],
       "replacement": [
-        "mkdir -p .build/library-7/source .build/library-7/consumer\ncp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/\ncp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c\nmake -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install\n(\n  export PKG_CONFIG_PATH=\"$PWD/.build/library-7/stage/usr/lib/pkgconfig\"\n  export PKG_CONFIG_LIBDIR=\"$PKG_CONFIG_PATH\"\n  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,\"$PWD/.build/library-7/stage/usr/lib\" -o .build/library-7/consumer/client\n)\n.build/library-7/consumer/client\nls -l .build/library-7/stage/usr/lib\nreadelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0\nreadelf -d .build/library-7/consumer/client"
+        "mkdir -p .build/library-7/source .build/library-7/consumer\ncp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/\ncp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c\nmake -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install\n(\n  export PKG_CONFIG_PATH=\"$PWD/.build/library-7/stage/usr/lib/pkgconfig\"\n  export PKG_CONFIG_LIBDIR=\"$PKG_CONFIG_PATH\"\n  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,\"$PWD/.build/library-7/stage/usr/lib\" -o .build/library-7/consumer/client\n)\n.build/library-7/consumer/client\nls -l .build/library-7/stage/usr/lib\nreadelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0\nreadelf -d .build/library-7/consumer/client\nnm -D --defined-only .build/library-7/stage/usr/lib/libsample.so.1.0.0"
       ]
     },
     {
@@ -4329,7 +4334,27 @@
       "original": [],
       "replacement": [
         "The Makefile accepts SRC and BUILD.",
-        "For example, from the course root:"
+        "Its explicit anonymous ELF export map"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "(exports.txt) limits the dynamic interface to the five public Sample/ABI"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line11",
+      "original": [],
+      "replacement": [
+        "functions; it also hides startup and implementation symbols on toolchains"
       ]
     },
     {
@@ -4339,27 +4364,9 @@
       "field": "line12",
       "original": [],
       "replacement": [
-        "mkdir -p .build/library-6/source"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "native/libraries/sample/README.md",
-      "field": "line13",
-      "original": [],
-      "replacement": [
-        "cp native/examples/building-libraries-6/sample.c native/examples/building-libraries-6/sample.h native/examples/building-libraries-6/version.c native/examples/building-libraries-6/version.h native/examples/building-libraries-6/main.c .build/library-6/source/"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "native/libraries/sample/README.md",
-      "field": "line14",
-      "original": [],
-      "replacement": [
-        "make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install"
+        "that otherwise export them.",
+        "The map is a shared-link dependency, not an object.",
+        "For example, from the course root:"
       ]
     },
     {
@@ -4369,7 +4376,7 @@
       "field": "line15",
       "original": [],
       "replacement": [
-        "make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all"
+        "mkdir -p .build/library-6/source"
       ]
     },
     {
@@ -4379,7 +4386,7 @@
       "field": "line16",
       "original": [],
       "replacement": [
-        "sleep 1"
+        "cp native/examples/building-libraries-6/sample.c native/examples/building-libraries-6/sample.h native/examples/building-libraries-6/version.c native/examples/building-libraries-6/version.h native/examples/building-libraries-6/main.c .build/library-6/source/"
       ]
     },
     {
@@ -4389,7 +4396,7 @@
       "field": "line17",
       "original": [],
       "replacement": [
-        "touch .build/library-6/source/sample.h"
+        "make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install"
       ]
     },
     {
@@ -4409,7 +4416,7 @@
       "field": "line19",
       "original": [],
       "replacement": [
-        "PKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --modversion sample"
+        "sleep 1"
       ]
     },
     {
@@ -4419,7 +4426,27 @@
       "field": "line20",
       "original": [],
       "replacement": [
-        "PKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --cflags --libs sample"
+        "touch .build/library-6/source/sample.h"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "PKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --modversion sample"
       ]
     },
     {
@@ -4427,6 +4454,16 @@
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
       "field": "line23",
+      "original": [],
+      "replacement": [
+        "PKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --cflags --libs sample"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line26",
       "original": [],
       "replacement": [
         "Only the copied scratch header is touched.",
@@ -4439,7 +4476,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line24",
+      "field": "line27",
       "original": [],
       "replacement": [
         "libsample.so; the ELF SONAME and runtime symlink are libsample.so.1; the"
@@ -4449,7 +4486,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line25",
+      "field": "line28",
       "original": [],
       "replacement": [
         "actual release file is libsample.so.1.0.0.",
@@ -4460,7 +4497,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line26",
+      "field": "line29",
       "original": [],
       "replacement": [
         "to its own metadata path.",
@@ -4471,7 +4508,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line27",
+      "field": "line30",
       "original": [],
       "replacement": [
         "The runner copies a public-only consumer into scratch and links using the"
@@ -4481,7 +4518,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line28",
+      "field": "line31",
       "original": [],
       "replacement": [
         "staged metadata, checks the actual NEEDED name and executes it."
@@ -4491,7 +4528,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line30",
+      "field": "line33",
       "original": [],
       "replacement": [
         "To inspect a persistent, separate consumer rather than the temporary checker"
@@ -4501,7 +4538,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line31",
+      "field": "line34",
       "original": [],
       "replacement": [
         "artifact, run these Lesson 7 commands at the course root.",
@@ -4512,7 +4549,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line32",
+      "field": "line35",
       "original": [],
       "replacement": [
         "metadata supplies flags; the explicitly local runpath locates the DSO at"
@@ -4522,7 +4559,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line33",
+      "field": "line36",
       "original": [],
       "replacement": [
         "runtime.",
@@ -4533,7 +4570,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line36",
+      "field": "line39",
       "original": [],
       "replacement": [
         "mkdir -p .build/library-7/source .build/library-7/consumer"
@@ -4543,7 +4580,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line37",
+      "field": "line40",
       "original": [],
       "replacement": [
         "cp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/"
@@ -4553,7 +4590,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line38",
+      "field": "line41",
       "original": [],
       "replacement": [
         "cp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c"
@@ -4563,7 +4600,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line39",
+      "field": "line42",
       "original": [],
       "replacement": [
         "make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install"
@@ -4573,7 +4610,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line40",
+      "field": "line43",
       "original": [],
       "replacement": [
         "("
@@ -4583,7 +4620,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line41",
+      "field": "line44",
       "original": [],
       "replacement": [
         "  export PKG_CONFIG_PATH=\"$PWD/.build/library-7/stage/usr/lib/pkgconfig\""
@@ -4593,7 +4630,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line42",
+      "field": "line45",
       "original": [],
       "replacement": [
         "  export PKG_CONFIG_LIBDIR=\"$PKG_CONFIG_PATH\""
@@ -4603,7 +4640,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line43",
+      "field": "line46",
       "original": [],
       "replacement": [
         "  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,\"$PWD/.build/library-7/stage/usr/lib\" -o .build/library-7/consumer/client"
@@ -4613,7 +4650,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line44",
+      "field": "line47",
       "original": [],
       "replacement": [
         ")"
@@ -4623,7 +4660,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line45",
+      "field": "line48",
       "original": [],
       "replacement": [
         ".build/library-7/consumer/client"
@@ -4633,7 +4670,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line46",
+      "field": "line49",
       "original": [],
       "replacement": [
         "ls -l .build/library-7/stage/usr/lib"
@@ -4643,7 +4680,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line47",
+      "field": "line50",
       "original": [],
       "replacement": [
         "readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0"
@@ -4653,7 +4690,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line48",
+      "field": "line51",
       "original": [],
       "replacement": [
         "readelf -d .build/library-7/consumer/client"
@@ -4663,7 +4700,17 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line51",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "nm -D --defined-only .build/library-7/stage/usr/lib/libsample.so.1.0.0"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line55",
       "original": [],
       "replacement": [
         "Expected consumer output: abi=1 value=21.",
@@ -4674,7 +4721,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line52",
+      "field": "line56",
       "original": [],
       "replacement": [
         "and the actual consumer NEEDED entry for libsample.so.1; other system"
@@ -4684,21 +4731,11 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line53",
+      "field": "line57",
       "original": [],
       "replacement": [
         "dependencies vary by target.",
-        "No root/system install is performed."
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "native/libraries/sample/README.md",
-      "field": "line55",
-      "original": [],
-      "replacement": [
-        "Run the independent check with each available Linux native compiler:"
+        "The dynamic export list must contain exactly"
       ]
     },
     {
@@ -4708,7 +4745,7 @@
       "field": "line58",
       "original": [],
       "replacement": [
-        "python3 tools/check_building_libraries.py --compiler gcc"
+        "sample_create, sample_set, sample_get, sample_free and sample_abi_version."
       ]
     },
     {
@@ -4718,6 +4755,36 @@
       "field": "line59",
       "original": [],
       "replacement": [
+        "No root/system install is performed."
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "Run the independent check with each available Linux native compiler:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_building_libraries.py --compiler gcc"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/README.md",
+      "field": "line65",
+      "original": [],
+      "replacement": [
         "python3 tools/check_building_libraries.py --compiler clang"
       ]
     },
@@ -4725,7 +4792,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line62",
+      "field": "line68",
       "original": [],
       "replacement": [
         "The Makefile uses GNU-compatible make/linker conventions; this is not a"
@@ -4735,7 +4802,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line63",
+      "field": "line69",
       "original": [],
       "replacement": [
         "claim that the ELF package can be loaded as a macOS dylib, Windows DLL or"
@@ -4745,7 +4812,7 @@
       "chapter": "building-libraries",
       "route": "#/chapter/building-libraries/practice",
       "source": "native/libraries/sample/README.md",
-      "field": "line64",
+      "field": "line70",
       "original": [],
       "replacement": [
         "inline WebAssembly artifact."
@@ -5348,17 +5415,7 @@
       "field": "line64",
       "original": [],
       "replacement": [
-        "def shared_sample(cc, flags, src, d, alternate=False):"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line65",
-      "original": [],
-      "replacement": [
-        "    lib = d/\"libsample.so.1\""
+        "SAMPLE_EXPORTS = {\"sample_create\",\"sample_set\",\"sample_get\",\"sample_free\",\"sample_abi_version\"}"
       ]
     },
     {
@@ -5368,7 +5425,7 @@
       "field": "line66",
       "original": [],
       "replacement": [
-        "    run(cc + flags + [\"-shared\", \"-Wl,-soname,libsample.so.1\"] +"
+        "def shared_sample(cc, flags, src, d, alternate=False):"
       ]
     },
     {
@@ -5378,7 +5435,7 @@
       "field": "line67",
       "original": [],
       "replacement": [
-        "        build_sample(cc, flags, src, d, alternate=alternate, shared=True) + [\"-o\", lib])"
+        "    lib = d/\"libsample.so.1\""
       ]
     },
     {
@@ -5388,7 +5445,17 @@
       "field": "line68",
       "original": [],
       "replacement": [
-        "    return lib"
+        "    run(cc + flags + [\"-shared\", \"-Wl,-soname,libsample.so.1\","
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line69",
+      "original": [],
+      "replacement": [
+        "                      \"-Wl,--version-script=\"+str(SAMPLE/\"exports.txt\")] +"
       ]
     },
     {
@@ -5398,7 +5465,7 @@
       "field": "line70",
       "original": [],
       "replacement": [
-        "def export_names(path):"
+        "        build_sample(cc, flags, src, d, alternate=alternate, shared=True) + [\"-o\", lib])"
       ]
     },
     {
@@ -5408,7 +5475,7 @@
       "field": "line71",
       "original": [],
       "replacement": [
-        "    result = run([\"nm\",\"-D\",\"--defined-only\",path])"
+        "    require(export_names(lib)==SAMPLE_EXPORTS,\"Sample public exports do not match contract\")"
       ]
     },
     {
@@ -5418,7 +5485,7 @@
       "field": "line72",
       "original": [],
       "replacement": [
-        "    return {line.split()[-1].split(\"@\")[0] for line in result.stdout.splitlines() if line.split()}"
+        "    return lib"
       ]
     },
     {
@@ -5428,7 +5495,7 @@
       "field": "line74",
       "original": [],
       "replacement": [
-        "def kit(cc, flags, src, d, reference, caller, shared=True):"
+        "def export_names(path):"
       ]
     },
     {
@@ -5438,7 +5505,7 @@
       "field": "line75",
       "original": [],
       "replacement": [
-        "    \"\"\"Only explicitly requested reference mode selects reference project modules.\"\"\""
+        "    result = run([\"nm\",\"-D\",\"--defined-only\",path])"
       ]
     },
     {
@@ -5448,17 +5515,7 @@
       "field": "line76",
       "original": [],
       "replacement": [
-        "    module_dir = PROJECT/\".reference\" if reference else PROJECT"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line77",
-      "original": [],
-      "replacement": [
-        "    wrapper = src/\".reference/tinydbkit.c\" if reference and src == KIT else src/\"tinydbkit.c\""
+        "    return {line.split()[-1].split(\"@\")[0] for line in result.stdout.splitlines() if line.split()}"
       ]
     },
     {
@@ -5468,7 +5525,7 @@
       "field": "line78",
       "original": [],
       "replacement": [
-        "    objects = []"
+        "def kit(cc, flags, src, d, reference, caller, shared=True):"
       ]
     },
     {
@@ -5478,7 +5535,7 @@
       "field": "line79",
       "original": [],
       "replacement": [
-        "    for unit in (wrapper,module_dir/\"table.c\",module_dir/\"query.c\"):"
+        "    \"\"\"Only explicitly requested reference mode selects reference project modules.\"\"\""
       ]
     },
     {
@@ -5488,7 +5545,7 @@
       "field": "line80",
       "original": [],
       "replacement": [
-        "        obj = d/(unit.stem+\".o\")"
+        "    module_dir = PROJECT/\".reference\" if reference else PROJECT"
       ]
     },
     {
@@ -5498,7 +5555,7 @@
       "field": "line81",
       "original": [],
       "replacement": [
-        "        compile_obj(cc,flags,unit,obj,(src,PROJECT),pic=shared)"
+        "    wrapper = src/\".reference/tinydbkit.c\" if reference and src == KIT else src/\"tinydbkit.c\""
       ]
     },
     {
@@ -5508,7 +5565,7 @@
       "field": "line82",
       "original": [],
       "replacement": [
-        "        objects.append(obj)"
+        "    objects = []"
       ]
     },
     {
@@ -5518,7 +5575,7 @@
       "field": "line83",
       "original": [],
       "replacement": [
-        "    stage=d/\"stage/usr\""
+        "    for unit in (wrapper,module_dir/\"table.c\",module_dir/\"query.c\"):"
       ]
     },
     {
@@ -5528,7 +5585,7 @@
       "field": "line84",
       "original": [],
       "replacement": [
-        "    public=stage/\"include\"; public.mkdir(parents=True)"
+        "        obj = d/(unit.stem+\".o\")"
       ]
     },
     {
@@ -5538,7 +5595,7 @@
       "field": "line85",
       "original": [],
       "replacement": [
-        "    libdir=stage/\"lib\"; pcdir=libdir/\"pkgconfig\";pcdir.mkdir(parents=True)"
+        "        compile_obj(cc,flags,unit,obj,(src,PROJECT),pic=shared)"
       ]
     },
     {
@@ -5548,7 +5605,7 @@
       "field": "line86",
       "original": [],
       "replacement": [
-        "    shutil.copyfile(src/\"tinydbkit.h\",public/\"tinydbkit.h\")"
+        "        objects.append(obj)"
       ]
     },
     {
@@ -5558,7 +5615,7 @@
       "field": "line87",
       "original": [],
       "replacement": [
-        "    (pcdir/\"tinydbkit.pc\").write_text("
+        "    stage=d/\"stage/usr\""
       ]
     },
     {
@@ -5568,7 +5625,7 @@
       "field": "line88",
       "original": [],
       "replacement": [
-        "        \"prefix=${pcfiledir}/../..\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\""
+        "    public=stage/\"include\"; public.mkdir(parents=True)"
       ]
     },
     {
@@ -5578,7 +5635,7 @@
       "field": "line89",
       "original": [],
       "replacement": [
-        "        \"Name: tinydbkit\\nDescription: Bounded TinyDB table/query library\\nVersion: 1.0.0\\n\""
+        "    libdir=stage/\"lib\"; pcdir=libdir/\"pkgconfig\";pcdir.mkdir(parents=True)"
       ]
     },
     {
@@ -5588,7 +5645,7 @@
       "field": "line90",
       "original": [],
       "replacement": [
-        "        \"Libs: -L${libdir} -ltinydbkit\\nCflags: -I${includedir}\\n\")"
+        "    shutil.copyfile(src/\"tinydbkit.h\",public/\"tinydbkit.h\")"
       ]
     },
     {
@@ -5598,7 +5655,7 @@
       "field": "line91",
       "original": [],
       "replacement": [
-        "    env=dict(os.environ,PKG_CONFIG_PATH=str(pcdir),PKG_CONFIG_LIBDIR=str(pcdir))"
+        "    (pcdir/\"tinydbkit.pc\").write_text("
       ]
     },
     {
@@ -5608,7 +5665,7 @@
       "field": "line92",
       "original": [],
       "replacement": [
-        "    pkg=shutil.which(\"pkg-config\") or shutil.which(\"pkgconf\")"
+        "        \"prefix=${pcfiledir}/../..\\nlibdir=${prefix}/lib\\nincludedir=${prefix}/include\\n\""
       ]
     },
     {
@@ -5618,7 +5675,7 @@
       "field": "line93",
       "original": [],
       "replacement": [
-        "    cflags=shlex.split(run([pkg,\"--cflags\",\"tinydbkit\"],env=env).stdout)"
+        "        \"Name: tinydbkit\\nDescription: Bounded TinyDB table/query library\\nVersion: 1.0.0\\n\""
       ]
     },
     {
@@ -5628,7 +5685,7 @@
       "field": "line94",
       "original": [],
       "replacement": [
-        "    libs=shlex.split(run([pkg,\"--libs\",\"tinydbkit\"],env=env).stdout)"
+        "        \"Libs: -L${libdir} -ltinydbkit\\nCflags: -I${includedir}\\n\")"
       ]
     },
     {
@@ -5638,7 +5695,7 @@
       "field": "line95",
       "original": [],
       "replacement": [
-        "    require(run([pkg,\"--modversion\",\"tinydbkit\"],env=env).stdout.strip()==\"1.0.0\",\"kit package version\")"
+        "    env=dict(os.environ,PKG_CONFIG_PATH=str(pcdir),PKG_CONFIG_LIBDIR=str(pcdir))"
       ]
     },
     {
@@ -5648,7 +5705,7 @@
       "field": "line96",
       "original": [],
       "replacement": [
-        "    client = d/\"caller.c\"; shutil.copyfile(caller,client)"
+        "    pkg=shutil.which(\"pkg-config\") or shutil.which(\"pkgconf\")"
       ]
     },
     {
@@ -5658,7 +5715,7 @@
       "field": "line97",
       "original": [],
       "replacement": [
-        "    caller_obj = d/\"caller.o\""
+        "    cflags=shlex.split(run([pkg,\"--cflags\",\"tinydbkit\"],env=env).stdout)"
       ]
     },
     {
@@ -5668,7 +5725,7 @@
       "field": "line98",
       "original": [],
       "replacement": [
-        "    run(cc+flags+cflags+[\"-c\",client,\"-o\",caller_obj])"
+        "    libs=shlex.split(run([pkg,\"--libs\",\"tinydbkit\"],env=env).stdout)"
       ]
     },
     {
@@ -5678,7 +5735,7 @@
       "field": "line99",
       "original": [],
       "replacement": [
-        "    if shared:"
+        "    require(run([pkg,\"--modversion\",\"tinydbkit\"],env=env).stdout.strip()==\"1.0.0\",\"kit package version\")"
       ]
     },
     {
@@ -5688,7 +5745,7 @@
       "field": "line100",
       "original": [],
       "replacement": [
-        "        lib = libdir/\"libtinydbkit.so.1.0.0\""
+        "    client = d/\"caller.c\"; shutil.copyfile(caller,client)"
       ]
     },
     {
@@ -5698,7 +5755,7 @@
       "field": "line101",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[\"-shared\",\"-Wl,-soname,libtinydbkit.so.1\","
+        "    caller_obj = d/\"caller.o\""
       ]
     },
     {
@@ -5708,7 +5765,7 @@
       "field": "line102",
       "original": [],
       "replacement": [
-        "            \"-Wl,--version-script=\"+str(KIT/\"exports.txt\")]+objects+[\"-o\",lib])"
+        "    run(cc+flags+cflags+[\"-c\",client,\"-o\",caller_obj])"
       ]
     },
     {
@@ -5718,7 +5775,7 @@
       "field": "line103",
       "original": [],
       "replacement": [
-        "        require(export_names(lib)=={\"tinydbkit_abi\",\"tinydbkit_open\",\"tinydbkit_statement\",\"tinydbkit_close\"},"
+        "    if shared:"
       ]
     },
     {
@@ -5728,7 +5785,7 @@
       "field": "line104",
       "original": [],
       "replacement": [
-        "                \"private TinyDB symbols escaped\")"
+        "        lib = libdir/\"libtinydbkit.so.1.0.0\""
       ]
     },
     {
@@ -5738,7 +5795,7 @@
       "field": "line105",
       "original": [],
       "replacement": [
-        "        (libdir/\"libtinydbkit.so.1\").symlink_to(lib.name)"
+        "        run(cc+flags+[\"-shared\",\"-Wl,-soname,libtinydbkit.so.1\","
       ]
     },
     {
@@ -5748,7 +5805,7 @@
       "field": "line106",
       "original": [],
       "replacement": [
-        "        (libdir/\"libtinydbkit.so\").symlink_to(\"libtinydbkit.so.1\")"
+        "            \"-Wl,--version-script=\"+str(KIT/\"exports.txt\")]+objects+[\"-o\",lib])"
       ]
     },
     {
@@ -5758,7 +5815,7 @@
       "field": "line107",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller_obj]+libs+[\"-Wl,-rpath,\"+str(libdir),\"-o\",d/\"client\"])"
+        "        require(export_names(lib)=={\"tinydbkit_abi\",\"tinydbkit_open\",\"tinydbkit_statement\",\"tinydbkit_close\"},"
       ]
     },
     {
@@ -5768,7 +5825,7 @@
       "field": "line108",
       "original": [],
       "replacement": [
-        "        require(\"libtinydbkit.so.1\" in run([\"readelf\",\"-d\",d/\"client\"]).stdout,\"kit NEEDED missing\")"
+        "                \"private TinyDB symbols escaped\")"
       ]
     },
     {
@@ -5778,7 +5835,7 @@
       "field": "line109",
       "original": [],
       "replacement": [
-        "    else:"
+        "        (libdir/\"libtinydbkit.so.1\").symlink_to(lib.name)"
       ]
     },
     {
@@ -5788,7 +5845,7 @@
       "field": "line110",
       "original": [],
       "replacement": [
-        "        lib=libdir/\"libtinydbkit.a\""
+        "        (libdir/\"libtinydbkit.so\").symlink_to(\"libtinydbkit.so.1\")"
       ]
     },
     {
@@ -5798,7 +5855,7 @@
       "field": "line111",
       "original": [],
       "replacement": [
-        "        run([\"ar\",\"rcs\",lib]+objects)"
+        "        run(cc+flags+[caller_obj]+libs+[\"-Wl,-rpath,\"+str(libdir),\"-o\",d/\"client\"])"
       ]
     },
     {
@@ -5808,7 +5865,7 @@
       "field": "line112",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller_obj,lib,\"-o\",d/\"client\"])"
+        "        require(\"libtinydbkit.so.1\" in run([\"readelf\",\"-d\",d/\"client\"]).stdout,\"kit NEEDED missing\")"
       ]
     },
     {
@@ -5818,7 +5875,17 @@
       "field": "line113",
       "original": [],
       "replacement": [
-        "    return run([d/\"client\"])"
+        "    else:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "        lib=libdir/\"libtinydbkit.a\""
       ]
     },
     {
@@ -5828,7 +5895,7 @@
       "field": "line115",
       "original": [],
       "replacement": [
-        "def check_kit_ownership(cc, flags, src, d, reference):"
+        "        run([\"ar\",\"rcs\",lib]+objects)"
       ]
     },
     {
@@ -5838,7 +5905,7 @@
       "field": "line116",
       "original": [],
       "replacement": [
-        "    module_dir = PROJECT/\".reference\" if reference else PROJECT"
+        "        run(cc+flags+[caller_obj,lib,\"-o\",d/\"client\"])"
       ]
     },
     {
@@ -5848,17 +5915,7 @@
       "field": "line117",
       "original": [],
       "replacement": [
-        "    wrapper = src/\".reference/tinydbkit.c\" if reference and src == KIT else src/\"tinydbkit.c\""
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line118",
-      "original": [],
-      "replacement": [
-        "    wrapper_obj = d/\"wrapper.o\""
+        "    return run([d/\"client\"])"
       ]
     },
     {
@@ -5868,7 +5925,7 @@
       "field": "line119",
       "original": [],
       "replacement": [
-        "    compile_obj(cc,flags+[\"-Dmalloc=kit_probe_malloc\",\"-Dcalloc=kit_probe_calloc\","
+        "def check_kit_ownership(cc, flags, src, d, reference):"
       ]
     },
     {
@@ -5878,7 +5935,7 @@
       "field": "line120",
       "original": [],
       "replacement": [
-        "                          \"-Dfree=kit_probe_free\"],wrapper,wrapper_obj,(src,PROJECT))"
+        "    module_dir = PROJECT/\".reference\" if reference else PROJECT"
       ]
     },
     {
@@ -5888,7 +5945,7 @@
       "field": "line121",
       "original": [],
       "replacement": [
-        "    objects=[wrapper_obj]"
+        "    wrapper = src/\".reference/tinydbkit.c\" if reference and src == KIT else src/\"tinydbkit.c\""
       ]
     },
     {
@@ -5898,7 +5955,7 @@
       "field": "line122",
       "original": [],
       "replacement": [
-        "    for module in (\"table\",\"query\"):"
+        "    wrapper_obj = d/\"wrapper.o\""
       ]
     },
     {
@@ -5908,7 +5965,7 @@
       "field": "line123",
       "original": [],
       "replacement": [
-        "        obj=d/(module+\".o\")"
+        "    compile_obj(cc,flags+[\"-Dmalloc=kit_probe_malloc\",\"-Dcalloc=kit_probe_calloc\","
       ]
     },
     {
@@ -5918,7 +5975,7 @@
       "field": "line124",
       "original": [],
       "replacement": [
-        "        compile_obj(cc,flags,module_dir/(module+\".c\"),obj,(PROJECT,))"
+        "                          \"-Dfree=kit_probe_free\"],wrapper,wrapper_obj,(src,PROJECT))"
       ]
     },
     {
@@ -5928,7 +5985,7 @@
       "field": "line125",
       "original": [],
       "replacement": [
-        "        objects.append(obj)"
+        "    objects=[wrapper_obj]"
       ]
     },
     {
@@ -5938,7 +5995,7 @@
       "field": "line126",
       "original": [],
       "replacement": [
-        "    probe_obj=d/\"probe.o\""
+        "    for module in (\"table\",\"query\"):"
       ]
     },
     {
@@ -5948,7 +6005,7 @@
       "field": "line127",
       "original": [],
       "replacement": [
-        "    probe=d/\"probe.c\"; shutil.copyfile(KIT/\"ownership_contract.c\",probe)"
+        "        obj=d/(module+\".o\")"
       ]
     },
     {
@@ -5958,7 +6015,7 @@
       "field": "line128",
       "original": [],
       "replacement": [
-        "    compile_obj(cc,flags,probe,probe_obj,(src,))"
+        "        compile_obj(cc,flags,module_dir/(module+\".c\"),obj,(PROJECT,))"
       ]
     },
     {
@@ -5968,7 +6025,7 @@
       "field": "line129",
       "original": [],
       "replacement": [
-        "    exe=d/\"ownership\""
+        "        objects.append(obj)"
       ]
     },
     {
@@ -5978,7 +6035,7 @@
       "field": "line130",
       "original": [],
       "replacement": [
-        "    run(cc+flags+[probe_obj]+objects+[\"-o\",exe])"
+        "    probe_obj=d/\"probe.o\""
       ]
     },
     {
@@ -5988,7 +6045,7 @@
       "field": "line131",
       "original": [],
       "replacement": [
-        "    result=run([exe])"
+        "    probe=d/\"probe.c\"; shutil.copyfile(KIT/\"ownership_contract.c\",probe)"
       ]
     },
     {
@@ -5998,7 +6055,7 @@
       "field": "line132",
       "original": [],
       "replacement": [
-        "    require(result.stdout==\"PASS TinyDB ownership: occupied/NULL refusal before allocation; NOMEM preserves output; allocations=2 releases=2\\n\","
+        "    compile_obj(cc,flags,probe,probe_obj,(src,))"
       ]
     },
     {
@@ -6008,7 +6065,7 @@
       "field": "line133",
       "original": [],
       "replacement": [
-        "            \"TinyDB ownership probe output\")"
+        "    exe=d/\"ownership\""
       ]
     },
     {
@@ -6018,7 +6075,17 @@
       "field": "line134",
       "original": [],
       "replacement": [
-        "    return result.stdout"
+        "    run(cc+flags+[probe_obj]+objects+[\"-o\",exe])"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "    result=run([exe])"
       ]
     },
     {
@@ -6028,7 +6095,7 @@
       "field": "line136",
       "original": [],
       "replacement": [
-        "def example(cc, flags, number, d, pkg):"
+        "    require(result.stdout==\"PASS TinyDB ownership: occupied/NULL refusal before allocation; NOMEM preserves output; allocations=2 releases=2\\n\","
       ]
     },
     {
@@ -6038,7 +6105,7 @@
       "field": "line137",
       "original": [],
       "replacement": [
-        "    src=EXAMPLES/f\"building-libraries-{number}\""
+        "            \"TinyDB ownership probe output\")"
       ]
     },
     {
@@ -6048,17 +6115,7 @@
       "field": "line138",
       "original": [],
       "replacement": [
-        "    exe=d/\"client\"; caller=d/\"caller.o\""
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line139",
-      "original": [],
-      "replacement": [
-        "    if number == 8:"
+        "    return result.stdout"
       ]
     },
     {
@@ -6068,7 +6125,7 @@
       "field": "line140",
       "original": [],
       "replacement": [
-        "        return kit(cc,flags,src,d,True,src/\"main.c\").stdout.strip()"
+        "def example(cc, flags, number, d, pkg):"
       ]
     },
     {
@@ -6078,7 +6135,7 @@
       "field": "line141",
       "original": [],
       "replacement": [
-        "    compile_obj(cc,flags,src/\"main.c\",caller,(src,))"
+        "    src=EXAMPLES/f\"building-libraries-{number}\""
       ]
     },
     {
@@ -6088,7 +6145,7 @@
       "field": "line142",
       "original": [],
       "replacement": [
-        "    if number == 1:"
+        "    exe=d/\"client\"; caller=d/\"caller.o\""
       ]
     },
     {
@@ -6098,7 +6155,7 @@
       "field": "line143",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller]+build_sample(cc,flags,src,d,False)+[\"-o\",exe])"
+        "    if number == 8:"
       ]
     },
     {
@@ -6108,7 +6165,7 @@
       "field": "line144",
       "original": [],
       "replacement": [
-        "    elif number == 2:"
+        "        return kit(cc,flags,src,d,True,src/\"main.c\").stdout.strip()"
       ]
     },
     {
@@ -6118,7 +6175,7 @@
       "field": "line145",
       "original": [],
       "replacement": [
-        "        lib=d/\"libsample.a\""
+        "    compile_obj(cc,flags,src/\"main.c\",caller,(src,))"
       ]
     },
     {
@@ -6128,7 +6185,7 @@
       "field": "line146",
       "original": [],
       "replacement": [
-        "        run([\"ar\",\"rcs\",lib]+build_sample(cc,flags,src,d,False))"
+        "    if number == 1:"
       ]
     },
     {
@@ -6138,7 +6195,7 @@
       "field": "line147",
       "original": [],
       "replacement": [
-        "        require(\"sample_get\" in run([\"nm\",lib]).stdout,\"archive symbol missing\")"
+        "        run(cc+flags+[caller]+build_sample(cc,flags,src,d,False)+[\"-o\",exe])"
       ]
     },
     {
@@ -6148,7 +6205,7 @@
       "field": "line148",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller,lib,\"-o\",exe])"
+        "    elif number == 2:"
       ]
     },
     {
@@ -6158,7 +6215,7 @@
       "field": "line149",
       "original": [],
       "replacement": [
-        "    elif number in (3,4):"
+        "        lib=d/\"libsample.a\""
       ]
     },
     {
@@ -6168,7 +6225,7 @@
       "field": "line150",
       "original": [],
       "replacement": [
-        "        lib=shared_sample(cc,flags,src,d)"
+        "        run([\"ar\",\"rcs\",lib]+build_sample(cc,flags,src,d,False))"
       ]
     },
     {
@@ -6178,7 +6235,7 @@
       "field": "line151",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller,lib,\"-Wl,-rpath,$ORIGIN\",\"-o\",exe])"
+        "        require(\"sample_get\" in run([\"nm\",lib]).stdout,\"archive symbol missing\")"
       ]
     },
     {
@@ -6188,7 +6245,7 @@
       "field": "line152",
       "original": [],
       "replacement": [
-        "        if number == 4:"
+        "        run(cc+flags+[caller,lib,\"-o\",exe])"
       ]
     },
     {
@@ -6198,7 +6255,7 @@
       "field": "line153",
       "original": [],
       "replacement": [
-        "            before=run([exe]).stdout"
+        "    elif number in (3,4):"
       ]
     },
     {
@@ -6208,7 +6265,7 @@
       "field": "line154",
       "original": [],
       "replacement": [
-        "            shared_sample(cc,flags,src,d,alternate=True)"
+        "        lib=shared_sample(cc,flags,src,d)"
       ]
     },
     {
@@ -6218,7 +6275,7 @@
       "field": "line155",
       "original": [],
       "replacement": [
-        "            require(run([exe]).stdout==before,\"unchanged caller changed result after private layout replacement\")"
+        "        run(cc+flags+[caller,lib,\"-Wl,-rpath,$ORIGIN\",\"-o\",exe])"
       ]
     },
     {
@@ -6228,7 +6285,7 @@
       "field": "line156",
       "original": [],
       "replacement": [
-        "    elif number == 5:"
+        "        if number == 4:"
       ]
     },
     {
@@ -6238,7 +6295,7 @@
       "field": "line157",
       "original": [],
       "replacement": [
-        "        lib=shared_sample(cc,flags,src,d)"
+        "            before=run([exe]).stdout"
       ]
     },
     {
@@ -6248,7 +6305,7 @@
       "field": "line158",
       "original": [],
       "replacement": [
-        "        run(cc+flags+[caller,\"-ldl\",\"-o\",exe])"
+        "            shared_sample(cc,flags,src,d,alternate=True)"
       ]
     },
     {
@@ -6258,7 +6315,7 @@
       "field": "line159",
       "original": [],
       "replacement": [
-        "        return run([exe,lib]).stdout.strip()"
+        "            require(run([exe]).stdout==before,\"unchanged caller changed result after private layout replacement\")"
       ]
     },
     {
@@ -6268,7 +6325,7 @@
       "field": "line160",
       "original": [],
       "replacement": [
-        "    elif number in (6,7):"
+        "    elif number == 5:"
       ]
     },
     {
@@ -6278,7 +6335,7 @@
       "field": "line161",
       "original": [],
       "replacement": [
-        "        stage=d/\"stage\"; build=d/\"objects\""
+        "        lib=shared_sample(cc,flags,src,d)"
       ]
     },
     {
@@ -6288,7 +6345,7 @@
       "field": "line162",
       "original": [],
       "replacement": [
-        "        run([\"make\",\"-f\",SAMPLE/\"Makefile\",f\"SRC={src}\",f\"BUILD={build}\","
+        "        run(cc+flags+[caller,\"-ldl\",\"-o\",exe])"
       ]
     },
     {
@@ -6298,7 +6355,7 @@
       "field": "line163",
       "original": [],
       "replacement": [
-        "             \"CC=\"+shlex.join(cc),\"CFLAGS=\"+shlex.join(flags[4:]),f\"DESTDIR={stage}\","
+        "        return run([exe,lib]).stdout.strip()"
       ]
     },
     {
@@ -6308,7 +6365,7 @@
       "field": "line164",
       "original": [],
       "replacement": [
-        "             \"PREFIX=/usr\",\"install\"])"
+        "    elif number in (6,7):"
       ]
     },
     {
@@ -6318,7 +6375,7 @@
       "field": "line165",
       "original": [],
       "replacement": [
-        "        pcdir=stage/\"usr/lib/pkgconfig\""
+        "        stage=d/\"stage\"; build=d/\"objects\""
       ]
     },
     {
@@ -6328,7 +6385,7 @@
       "field": "line166",
       "original": [],
       "replacement": [
-        "        env=dict(os.environ,PKG_CONFIG_PATH=str(pcdir),PKG_CONFIG_LIBDIR=str(pcdir))"
+        "        run([\"make\",\"-f\",SAMPLE/\"Makefile\",f\"SRC={src}\",f\"BUILD={build}\","
       ]
     },
     {
@@ -6338,7 +6395,7 @@
       "field": "line167",
       "original": [],
       "replacement": [
-        "        require(run([pkg,\"--modversion\",\"sample\"],env=env).stdout.strip()==\"1.0.0\",\"pkg-config version\")"
+        "             \"CC=\"+shlex.join(cc),\"CFLAGS=\"+shlex.join(flags[4:]),f\"DESTDIR={stage}\","
       ]
     },
     {
@@ -6348,7 +6405,7 @@
       "field": "line168",
       "original": [],
       "replacement": [
-        "        cflags=shlex.split(run([pkg,\"--cflags\",\"sample\"],env=env).stdout)"
+        "             \"PREFIX=/usr\",\"install\"])"
       ]
     },
     {
@@ -6358,7 +6415,7 @@
       "field": "line169",
       "original": [],
       "replacement": [
-        "        libs=shlex.split(run([pkg,\"--libs\",\"sample\"],env=env).stdout)"
+        "        require(export_names(stage/\"usr/lib/libsample.so.1.0.0\")==SAMPLE_EXPORTS,"
       ]
     },
     {
@@ -6368,7 +6425,7 @@
       "field": "line170",
       "original": [],
       "replacement": [
-        "        # Copy the client away from its original headers; use only installed headers."
+        "                \"staged Sample public exports do not match contract\")"
       ]
     },
     {
@@ -6378,7 +6435,7 @@
       "field": "line171",
       "original": [],
       "replacement": [
-        "        external=d/\"consumer.c\"; shutil.copyfile(src/\"main.c\",external)"
+        "        pcdir=stage/\"usr/lib/pkgconfig\""
       ]
     },
     {
@@ -6388,7 +6445,7 @@
       "field": "line172",
       "original": [],
       "replacement": [
-        "        run(cc+flags+cflags+[external]+libs+[\"-Wl,-rpath,\"+str(stage/\"usr/lib\"),\"-o\",exe])"
+        "        env=dict(os.environ,PKG_CONFIG_PATH=str(pcdir),PKG_CONFIG_LIBDIR=str(pcdir))"
       ]
     },
     {
@@ -6398,7 +6455,7 @@
       "field": "line173",
       "original": [],
       "replacement": [
-        "        if number==7:"
+        "        require(run([pkg,\"--modversion\",\"sample\"],env=env).stdout.strip()==\"1.0.0\",\"pkg-config version\")"
       ]
     },
     {
@@ -6408,7 +6465,7 @@
       "field": "line174",
       "original": [],
       "replacement": [
-        "            dynamic=run([\"readelf\",\"-d\",exe]).stdout"
+        "        cflags=shlex.split(run([pkg,\"--cflags\",\"sample\"],env=env).stdout)"
       ]
     },
     {
@@ -6418,7 +6475,7 @@
       "field": "line175",
       "original": [],
       "replacement": [
-        "            require(\"libsample.so.1\" in dynamic,\"consumer NEEDED missing ABI-major name\")"
+        "        libs=shlex.split(run([pkg,\"--libs\",\"sample\"],env=env).stdout)"
       ]
     },
     {
@@ -6428,7 +6485,7 @@
       "field": "line176",
       "original": [],
       "replacement": [
-        "            require(\"libsample.so.1\" in run([\"readelf\",\"-d\",stage/\"usr/lib/libsample.so.1.0.0\"]).stdout,\"SONAME absent\")"
+        "        # Copy the client away from its original headers; use only installed headers."
       ]
     },
     {
@@ -6438,7 +6495,17 @@
       "field": "line177",
       "original": [],
       "replacement": [
-        "    return run([exe]).stdout.strip()"
+        "        external=d/\"consumer.c\"; shutil.copyfile(src/\"main.c\",external)"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line178",
+      "original": [],
+      "replacement": [
+        "        run(cc+flags+cflags+[external]+libs+[\"-Wl,-rpath,\"+str(stage/\"usr/lib\"),\"-o\",exe])"
       ]
     },
     {
@@ -6448,7 +6515,7 @@
       "field": "line179",
       "original": [],
       "replacement": [
-        "def main():"
+        "        if number==7:"
       ]
     },
     {
@@ -6458,7 +6525,7 @@
       "field": "line180",
       "original": [],
       "replacement": [
-        "    p=argparse.ArgumentParser()"
+        "            dynamic=run([\"readelf\",\"-d\",exe]).stdout"
       ]
     },
     {
@@ -6468,7 +6535,7 @@
       "field": "line181",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--compiler\",default=\"gcc\")"
+        "            require(\"libsample.so.1\" in dynamic,\"consumer NEEDED missing ABI-major name\")"
       ]
     },
     {
@@ -6478,7 +6545,7 @@
       "field": "line182",
       "original": [],
       "replacement": [
-        "    modes=p.add_mutually_exclusive_group()"
+        "            require(\"libsample.so.1\" in run([\"readelf\",\"-d\",stage/\"usr/lib/libsample.so.1.0.0\"]).stdout,\"SONAME absent\")"
       ]
     },
     {
@@ -6488,17 +6555,7 @@
       "field": "line183",
       "original": [],
       "replacement": [
-        "    modes.add_argument(\"--example\",type=int,choices=range(1,9))"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line184",
-      "original": [],
-      "replacement": [
-        "    modes.add_argument(\"--learner\",action=\"store_true\")"
+        "    return run([exe]).stdout.strip()"
       ]
     },
     {
@@ -6508,7 +6565,7 @@
       "field": "line185",
       "original": [],
       "replacement": [
-        "    modes.add_argument(\"--reference\",action=\"store_true\")"
+        "def main():"
       ]
     },
     {
@@ -6518,7 +6575,7 @@
       "field": "line186",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--run-only\",action=\"store_true\")"
+        "    p=argparse.ArgumentParser()"
       ]
     },
     {
@@ -6528,7 +6585,7 @@
       "field": "line187",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--sanitize\",action=\"store_true\")"
+        "    p.add_argument(\"--compiler\",default=\"gcc\")"
       ]
     },
     {
@@ -6538,7 +6595,7 @@
       "field": "line188",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--static\",action=\"store_true\")"
+        "    modes=p.add_mutually_exclusive_group()"
       ]
     },
     {
@@ -6548,7 +6605,7 @@
       "field": "line189",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--caller\",type=Path,help=\"an extra public-only learner C caller, not the mandatory gate\")"
+        "    modes.add_argument(\"--example\",type=int,choices=range(1,9))"
       ]
     },
     {
@@ -6558,7 +6615,7 @@
       "field": "line190",
       "original": [],
       "replacement": [
-        "    p.add_argument(\"--manifest-expected\",help=\"exact expected value from the shipped example manifest\")"
+        "    modes.add_argument(\"--learner\",action=\"store_true\")"
       ]
     },
     {
@@ -6568,7 +6625,7 @@
       "field": "line191",
       "original": [],
       "replacement": [
-        "    args=p.parse_args()"
+        "    modes.add_argument(\"--reference\",action=\"store_true\")"
       ]
     },
     {
@@ -6578,7 +6635,7 @@
       "field": "line192",
       "original": [],
       "replacement": [
-        "    if args.caller and not args.learner: p.error(\"--caller requires --learner\")"
+        "    p.add_argument(\"--run-only\",action=\"store_true\")"
       ]
     },
     {
@@ -6588,7 +6645,7 @@
       "field": "line193",
       "original": [],
       "replacement": [
-        "    if args.caller and (not args.caller.is_file() or args.caller.suffix!=\".c\"):"
+        "    p.add_argument(\"--sanitize\",action=\"store_true\")"
       ]
     },
     {
@@ -6598,7 +6655,7 @@
       "field": "line194",
       "original": [],
       "replacement": [
-        "        p.error(\"--caller requires an existing C source file\")"
+        "    p.add_argument(\"--static\",action=\"store_true\")"
       ]
     },
     {
@@ -6608,7 +6665,7 @@
       "field": "line195",
       "original": [],
       "replacement": [
-        "    if args.static and not (args.learner or args.reference): p.error(\"--static requires a project mode\")"
+        "    p.add_argument(\"--caller\",type=Path,help=\"an extra public-only learner C caller, not the mandatory gate\")"
       ]
     },
     {
@@ -6618,7 +6675,7 @@
       "field": "line196",
       "original": [],
       "replacement": [
-        "    if args.run_only and (args.learner or args.reference): p.error(\"--run-only is for worked examples\")"
+        "    p.add_argument(\"--manifest-expected\",help=\"exact expected value from the shipped example manifest\")"
       ]
     },
     {
@@ -6628,7 +6685,7 @@
       "field": "line197",
       "original": [],
       "replacement": [
-        "    if args.manifest_expected is not None and (not args.example or args.run_only):"
+        "    args=p.parse_args()"
       ]
     },
     {
@@ -6638,7 +6695,7 @@
       "field": "line198",
       "original": [],
       "replacement": [
-        "        p.error(\"--manifest-expected requires a checked worked example\")"
+        "    if args.caller and not args.learner: p.error(\"--caller requires --learner\")"
       ]
     },
     {
@@ -6648,7 +6705,7 @@
       "field": "line199",
       "original": [],
       "replacement": [
-        "    if args.manifest_expected is not None:"
+        "    if args.caller and (not args.caller.is_file() or args.caller.suffix!=\".c\"):"
       ]
     },
     {
@@ -6658,7 +6715,7 @@
       "field": "line200",
       "original": [],
       "replacement": [
-        "        require(args.manifest_expected==EXPECTED[args.example],"
+        "        p.error(\"--caller requires an existing C source file\")"
       ]
     },
     {
@@ -6668,7 +6725,7 @@
       "field": "line201",
       "original": [],
       "replacement": [
-        "                \"example manifest expected output disagrees with independent library oracle\")"
+        "    if args.static and not (args.learner or args.reference): p.error(\"--static requires a project mode\")"
       ]
     },
     {
@@ -6678,7 +6735,7 @@
       "field": "line202",
       "original": [],
       "replacement": [
-        "    cc=shlex.split(args.compiler); flags=STRICT.copy()"
+        "    if args.run_only and (args.learner or args.reference): p.error(\"--run-only is for worked examples\")"
       ]
     },
     {
@@ -6688,7 +6745,7 @@
       "field": "line203",
       "original": [],
       "replacement": [
-        "    if args.sanitize: flags += [\"-fsanitize=address,undefined\",\"-fno-omit-frame-pointer\"]"
+        "    if args.manifest_expected is not None and (not args.example or args.run_only):"
       ]
     },
     {
@@ -6698,7 +6755,7 @@
       "field": "line204",
       "original": [],
       "replacement": [
-        "    if not cc or not shutil.which(cc[0]): raise RuntimeError(\"Requested compiler unavailable: \"+args.compiler)"
+        "        p.error(\"--manifest-expected requires a checked worked example\")"
       ]
     },
     {
@@ -6708,7 +6765,7 @@
       "field": "line205",
       "original": [],
       "replacement": [
-        "    pkg=tools_needed()"
+        "    if args.manifest_expected is not None:"
       ]
     },
     {
@@ -6718,7 +6775,7 @@
       "field": "line206",
       "original": [],
       "replacement": [
-        "    if args.learner or args.reference:"
+        "        require(args.manifest_expected==EXPECTED[args.example],"
       ]
     },
     {
@@ -6728,7 +6785,7 @@
       "field": "line207",
       "original": [],
       "replacement": [
-        "        caller=args.caller or KIT/\"contract.c\""
+        "                \"example manifest expected output disagrees with independent library oracle\")"
       ]
     },
     {
@@ -6738,7 +6795,7 @@
       "field": "line208",
       "original": [],
       "replacement": [
-        "        with tempfile.TemporaryDirectory(prefix=\"library-kit-\") as d:"
+        "    cc=shlex.split(args.compiler); flags=STRICT.copy()"
       ]
     },
     {
@@ -6748,7 +6805,7 @@
       "field": "line209",
       "original": [],
       "replacement": [
-        "            result=kit(cc,flags,KIT,Path(d),args.reference,caller,not args.static)"
+        "    if args.sanitize: flags += [\"-fsanitize=address,undefined\",\"-fno-omit-frame-pointer\"]"
       ]
     },
     {
@@ -6758,7 +6815,7 @@
       "field": "line210",
       "original": [],
       "replacement": [
-        "            if args.caller: print(\"Learner custom caller (not the independent acceptance gate):\")"
+        "    if not cc or not shutil.which(cc[0]): raise RuntimeError(\"Requested compiler unavailable: \"+args.compiler)"
       ]
     },
     {
@@ -6768,7 +6825,7 @@
       "field": "line211",
       "original": [],
       "replacement": [
-        "            print(result.stdout,end=\"\")"
+        "    pkg=tools_needed()"
       ]
     },
     {
@@ -6778,7 +6835,7 @@
       "field": "line212",
       "original": [],
       "replacement": [
-        "        if not args.caller:"
+        "    if args.learner or args.reference:"
       ]
     },
     {
@@ -6788,7 +6845,7 @@
       "field": "line213",
       "original": [],
       "replacement": [
-        "            with tempfile.TemporaryDirectory(prefix=\"library-kit-ownership-\") as d:"
+        "        caller=args.caller or KIT/\"contract.c\""
       ]
     },
     {
@@ -6798,7 +6855,7 @@
       "field": "line214",
       "original": [],
       "replacement": [
-        "                print(check_kit_ownership(cc,flags,KIT,Path(d),args.reference),end=\"\")"
+        "        with tempfile.TemporaryDirectory(prefix=\"library-kit-\") as d:"
       ]
     },
     {
@@ -6808,7 +6865,17 @@
       "field": "line215",
       "original": [],
       "replacement": [
-        "        return"
+        "            result=kit(cc,flags,KIT,Path(d),args.reference,caller,not args.static)"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line216",
+      "original": [],
+      "replacement": [
+        "            if args.caller: print(\"Learner custom caller (not the independent acceptance gate):\")"
       ]
     },
     {
@@ -6818,7 +6885,7 @@
       "field": "line217",
       "original": [],
       "replacement": [
-        "    for number in ([args.example] if args.example else range(1,9)):"
+        "            print(result.stdout,end=\"\")"
       ]
     },
     {
@@ -6828,7 +6895,7 @@
       "field": "line218",
       "original": [],
       "replacement": [
-        "        with tempfile.TemporaryDirectory(prefix=\"library-lab-\") as d:"
+        "        if not args.caller:"
       ]
     },
     {
@@ -6838,7 +6905,7 @@
       "field": "line219",
       "original": [],
       "replacement": [
-        "            actual=example(cc,flags,number,Path(d),pkg)"
+        "            with tempfile.TemporaryDirectory(prefix=\"library-kit-ownership-\") as d:"
       ]
     },
     {
@@ -6848,7 +6915,7 @@
       "field": "line220",
       "original": [],
       "replacement": [
-        "        if args.run_only: print(actual)"
+        "                print(check_kit_ownership(cc,flags,KIT,Path(d),args.reference),end=\"\")"
       ]
     },
     {
@@ -6858,17 +6925,7 @@
       "field": "line221",
       "original": [],
       "replacement": [
-        "        else:"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/library_lab.py",
-      "field": "line222",
-      "original": [],
-      "replacement": [
-        "            require(actual==EXPECTED[number],f\"lesson {number}: expected {EXPECTED[number]!r}, got {actual!r}\")"
+        "        return"
       ]
     },
     {
@@ -6878,7 +6935,7 @@
       "field": "line223",
       "original": [],
       "replacement": [
-        "            print(f\"PASS library lesson {number}: {actual}\")"
+        "    for number in ([args.example] if args.example else range(1,9)):"
       ]
     },
     {
@@ -6888,7 +6945,7 @@
       "field": "line224",
       "original": [],
       "replacement": [
-        "if __name__==\"__main__\":"
+        "        with tempfile.TemporaryDirectory(prefix=\"library-lab-\") as d:"
       ]
     },
     {
@@ -6898,7 +6955,7 @@
       "field": "line225",
       "original": [],
       "replacement": [
-        "    try: main()"
+        "            actual=example(cc,flags,number,Path(d),pkg)"
       ]
     },
     {
@@ -6908,7 +6965,7 @@
       "field": "line226",
       "original": [],
       "replacement": [
-        "    except (RuntimeError,AssertionError,OSError,subprocess.TimeoutExpired) as exc:"
+        "        if args.run_only: print(actual)"
       ]
     },
     {
@@ -6918,7 +6975,7 @@
       "field": "line227",
       "original": [],
       "replacement": [
-        "        print(str(exc),file=sys.stderr)"
+        "        else:"
       ]
     },
     {
@@ -6926,6 +6983,66 @@
       "route": "#/chapter/building-libraries/practice",
       "source": "tools/library_lab.py",
       "field": "line228",
+      "original": [],
+      "replacement": [
+        "            require(actual==EXPECTED[number],f\"lesson {number}: expected {EXPECTED[number]!r}, got {actual!r}\")"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line229",
+      "original": [],
+      "replacement": [
+        "            print(f\"PASS library lesson {number}: {actual}\")"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line230",
+      "original": [],
+      "replacement": [
+        "if __name__==\"__main__\":"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line231",
+      "original": [],
+      "replacement": [
+        "    try: main()"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line232",
+      "original": [],
+      "replacement": [
+        "    except (RuntimeError,AssertionError,OSError,subprocess.TimeoutExpired) as exc:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line233",
+      "original": [],
+      "replacement": [
+        "        print(str(exc),file=sys.stderr)"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/library_lab.py",
+      "field": "line234",
       "original": [],
       "replacement": [
         "        sys.exit(1)"
@@ -8468,7 +8585,7 @@
       "field": "line157",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='library-make-') as path:"
+        "    # A controlled non-public definition is safe to link, but must not become"
       ]
     },
     {
@@ -8478,7 +8595,7 @@
       "field": "line158",
       "original": [],
       "replacement": [
-        "        d=Path(path); src=d/'source'; shutil.copytree(lab.EXAMPLES/'building-libraries-6',src)"
+        "    # a dynamic API export. The exact public names are independently specified,"
       ]
     },
     {
@@ -8488,7 +8605,7 @@
       "field": "line159",
       "original": [],
       "replacement": [
-        "        build=d/'build'; base=['make','-f',lab.SAMPLE/'Makefile',f'SRC={src}',f'BUILD={build}',"
+        "    # not inferred from the version map or implementation."
       ]
     },
     {
@@ -8498,7 +8615,7 @@
       "field": "line160",
       "original": [],
       "replacement": [
-        "                               'CC='+shlex.join(cc),'all']"
+        "    with tempfile.TemporaryDirectory(prefix='library-export-boundary-') as path:"
       ]
     },
     {
@@ -8508,7 +8625,7 @@
       "field": "line161",
       "original": [],
       "replacement": [
-        "        lab.run(base)"
+        "        d=Path(path);src=d/'source';shutil.copytree(lab.EXAMPLES/'building-libraries-3',src)"
       ]
     },
     {
@@ -8518,7 +8635,7 @@
       "field": "line162",
       "original": [],
       "replacement": [
-        "        first=(build/'sample.o').stat().st_mtime_ns"
+        "        unit=src/'sample.c'"
       ]
     },
     {
@@ -8528,7 +8645,7 @@
       "field": "line163",
       "original": [],
       "replacement": [
-        "        check(' -c ' not in lab.run(base).stdout,'no unnecessary rebuild')"
+        "        unit.write_text(unit.read_text()+'\\nint sample_internal_probe(void) { return 0; }\\n')"
       ]
     },
     {
@@ -8538,7 +8655,7 @@
       "field": "line164",
       "original": [],
       "replacement": [
-        "        time.sleep(1.1) # portable make timestamp separation"
+        "        want={'sample_create','sample_set','sample_get','sample_free','sample_abi_version'}"
       ]
     },
     {
@@ -8548,7 +8665,7 @@
       "field": "line165",
       "original": [],
       "replacement": [
-        "        os.utime(src/'sample.h',None)"
+        "        mapped=lab.shared_sample(cc,flags,src,d)"
       ]
     },
     {
@@ -8558,7 +8675,7 @@
       "field": "line166",
       "original": [],
       "replacement": [
-        "        check('sample.c' in lab.run(base).stdout and (build/'sample.o').stat().st_mtime_ns>first,'header rebuild')"
+        "        check(lab.export_names(mapped)==want,'non-public symbol escaped explicit map')"
       ]
     },
     {
@@ -8568,7 +8685,7 @@
       "field": "line167",
       "original": [],
       "replacement": [
-        "        check('libsample.so.1' in lab.run(['readelf','-d',build/'libsample.so.1.0.0']).stdout,'SONAME metadata')"
+        "        check('sample_internal_probe' in lab.run(['nm',mapped]).stdout,"
       ]
     },
     {
@@ -8578,7 +8695,7 @@
       "field": "line168",
       "original": [],
       "replacement": [
-        "    print('PASS actual Make dependencies and ABI-major SONAME')"
+        "              'controlled non-public definition was not linked')"
       ]
     },
     {
@@ -8588,7 +8705,7 @@
       "field": "line169",
       "original": [],
       "replacement": [
-        "    # Exercise independent caller against references separately, then verify learner"
+        "        unmapped=d/'unmapped.so'"
       ]
     },
     {
@@ -8598,7 +8715,7 @@
       "field": "line170",
       "original": [],
       "replacement": [
-        "    # path using isolated fixture copies and prove it does not silently substitute"
+        "        lab.run(cc+flags+['-shared']+lab.build_sample(cc,flags,src,d,shared=True)+['-o',unmapped])"
       ]
     },
     {
@@ -8608,7 +8725,7 @@
       "field": "line171",
       "original": [],
       "replacement": [
-        "    # the reference after an incorrect learner edit."
+        "        check('sample_internal_probe' in lab.export_names(unmapped) and lab.export_names(unmapped)!=want,"
       ]
     },
     {
@@ -8618,7 +8735,7 @@
       "field": "line172",
       "original": [],
       "replacement": [
-        "    for shared in (True,False):"
+        "              'exact export oracle accepted deliberate map omission')"
       ]
     },
     {
@@ -8628,7 +8745,7 @@
       "field": "line173",
       "original": [],
       "replacement": [
-        "        with tempfile.TemporaryDirectory(prefix='library-reference-') as path:"
+        "        build=d/'objects'"
       ]
     },
     {
@@ -8638,7 +8755,7 @@
       "field": "line174",
       "original": [],
       "replacement": [
-        "            result=lab.kit(cc,flags,lab.KIT,Path(path),True,lab.KIT/'contract.c',shared)"
+        "        lab.run(['make','-f',lab.SAMPLE/'Makefile',f'SRC={src}',f'BUILD={build}',"
       ]
     },
     {
@@ -8648,7 +8765,7 @@
       "field": "line175",
       "original": [],
       "replacement": [
-        "            check(result.stdout.startswith('PASS TinyDB library independent caller:'),'reference caller')"
+        "                 'CC='+shlex.join(cc),'all'])"
       ]
     },
     {
@@ -8658,7 +8775,7 @@
       "field": "line176",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='kit-reference-owner-') as path:"
+        "        check(lab.export_names(build/'libsample.so.1.0.0')==want,"
       ]
     },
     {
@@ -8668,7 +8785,7 @@
       "field": "line177",
       "original": [],
       "replacement": [
-        "        check(lab.check_kit_ownership(cc,flags,lab.KIT,Path(path),True).startswith('PASS TinyDB ownership:'),"
+        "              'Make shared library omitted explicit public export policy')"
       ]
     },
     {
@@ -8678,17 +8795,7 @@
       "field": "line178",
       "original": [],
       "replacement": [
-        "              'reference allocation caller')"
-      ]
-    },
-    {
-      "chapter": "building-libraries",
-      "route": "#/chapter/building-libraries/practice",
-      "source": "tools/check_building_libraries.py",
-      "field": "line179",
-      "original": [],
-      "replacement": [
-        "    mirror=lab.EXAMPLES/'building-libraries-8'"
+        "    print('PASS actual Sample public export map hides linked non-public definition, strict omission control; Make and direct shared links')"
       ]
     },
     {
@@ -8698,7 +8805,7 @@
       "field": "line180",
       "original": [],
       "replacement": [
-        "    check((mirror/'tinydbkit.h').read_bytes()==(lab.KIT/'tinydbkit.h').read_bytes(),'public header mirror')"
+        "    with tempfile.TemporaryDirectory(prefix='library-make-') as path:"
       ]
     },
     {
@@ -8708,7 +8815,7 @@
       "field": "line181",
       "original": [],
       "replacement": [
-        "    check((mirror/'tinydbkit.c').read_bytes()==(lab.KIT/'.reference/tinydbkit.c').read_bytes(),'reference wrapper mirror')"
+        "        d=Path(path); src=d/'source'; shutil.copytree(lab.EXAMPLES/'building-libraries-6',src)"
       ]
     },
     {
@@ -8718,7 +8825,7 @@
       "field": "line182",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='kit-mirror-owner-') as path:"
+        "        build=d/'build'; base=['make','-f',lab.SAMPLE/'Makefile',f'SRC={src}',f'BUILD={build}',"
       ]
     },
     {
@@ -8728,7 +8835,7 @@
       "field": "line183",
       "original": [],
       "replacement": [
-        "        check(lab.check_kit_ownership(cc,flags,mirror,Path(path),True).startswith('PASS TinyDB ownership:'),"
+        "                               'CC='+shlex.join(cc),'all']"
       ]
     },
     {
@@ -8738,7 +8845,7 @@
       "field": "line184",
       "original": [],
       "replacement": [
-        "              'worked mirror allocation caller')"
+        "        lab.run(base)"
       ]
     },
     {
@@ -8748,7 +8855,7 @@
       "field": "line185",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='library-learner-fixture-') as path:"
+        "        first=(build/'sample.o').stat().st_mtime_ns"
       ]
     },
     {
@@ -8758,7 +8865,7 @@
       "field": "line186",
       "original": [],
       "replacement": [
-        "        d=Path(path); project=d/'project'; project.mkdir(); kit=d/'kit';shutil.copytree(lab.KIT,kit)"
+        "        check(' -c ' not in lab.run(base).stdout,'no unnecessary rebuild')"
       ]
     },
     {
@@ -8768,7 +8875,7 @@
       "field": "line187",
       "original": [],
       "replacement": [
-        "        for unit in ('table','query'):"
+        "        time.sleep(1.1) # portable make timestamp separation"
       ]
     },
     {
@@ -8778,7 +8885,7 @@
       "field": "line188",
       "original": [],
       "replacement": [
-        "            shutil.copyfile(lab.PROJECT/(unit+'.h'),project/(unit+'.h'))"
+        "        os.utime(src/'sample.h',None)"
       ]
     },
     {
@@ -8788,7 +8895,7 @@
       "field": "line189",
       "original": [],
       "replacement": [
-        "            shutil.copyfile(lab.PROJECT/'.reference'/(unit+'.c'),project/(unit+'.c'))"
+        "        check('sample.c' in lab.run(base).stdout and (build/'sample.o').stat().st_mtime_ns>first,'header rebuild')"
       ]
     },
     {
@@ -8798,7 +8905,7 @@
       "field": "line190",
       "original": [],
       "replacement": [
-        "        original_project,original_kit=lab.PROJECT,lab.KIT"
+        "        check('libsample.so.1' in lab.run(['readelf','-d',build/'libsample.so.1.0.0']).stdout,'SONAME metadata')"
       ]
     },
     {
@@ -8808,7 +8915,7 @@
       "field": "line191",
       "original": [],
       "replacement": [
-        "        lab.PROJECT=project;lab.KIT=kit"
+        "        check(lab.export_names(build/'libsample.so.1.0.0')=={'sample_create','sample_set','sample_get','sample_free','sample_abi_version'},'Make exact public exports')"
       ]
     },
     {
@@ -8818,7 +8925,7 @@
       "field": "line192",
       "original": [],
       "replacement": [
-        "        try:"
+        "    print('PASS actual Make dependencies and ABI-major SONAME')"
       ]
     },
     {
@@ -8828,7 +8935,7 @@
       "field": "line193",
       "original": [],
       "replacement": [
-        "            def learner(name,shared=True):"
+        "    # Exercise independent caller against references separately, then verify learner"
       ]
     },
     {
@@ -8838,7 +8945,7 @@
       "field": "line194",
       "original": [],
       "replacement": [
-        "                out=d/name;out.mkdir()"
+        "    # path using isolated fixture copies and prove it does not silently substitute"
       ]
     },
     {
@@ -8848,7 +8955,7 @@
       "field": "line195",
       "original": [],
       "replacement": [
-        "                return lab.kit(cc,flags,kit,out,False,kit/'contract.c',shared)"
+        "    # the reference after an incorrect learner edit."
       ]
     },
     {
@@ -8858,7 +8965,7 @@
       "field": "line196",
       "original": [],
       "replacement": [
-        "            try:"
+        "    for shared in (True,False):"
       ]
     },
     {
@@ -8868,7 +8975,7 @@
       "field": "line197",
       "original": [],
       "replacement": [
-        "                learner('starter')"
+        "        with tempfile.TemporaryDirectory(prefix='library-reference-') as path:"
       ]
     },
     {
@@ -8878,7 +8985,7 @@
       "field": "line198",
       "original": [],
       "replacement": [
-        "            except RuntimeError as error:"
+        "            result=lab.kit(cc,flags,lab.KIT,Path(path),True,lab.KIT/'contract.c',shared)"
       ]
     },
     {
@@ -8888,7 +8995,7 @@
       "field": "line199",
       "original": [],
       "replacement": [
-        "                check('contract failed' in str(error),'starter must fail independent caller')"
+        "            check(result.stdout.startswith('PASS TinyDB library independent caller:'),'reference caller')"
       ]
     },
     {
@@ -8898,7 +9005,7 @@
       "field": "line200",
       "original": [],
       "replacement": [
-        "            else:"
+        "    with tempfile.TemporaryDirectory(prefix='kit-reference-owner-') as path:"
       ]
     },
     {
@@ -8908,7 +9015,7 @@
       "field": "line201",
       "original": [],
       "replacement": [
-        "                raise AssertionError('incomplete wrapper unexpectedly passed')"
+        "        check(lab.check_kit_ownership(cc,flags,lab.KIT,Path(path),True).startswith('PASS TinyDB ownership:'),"
       ]
     },
     {
@@ -8918,7 +9025,7 @@
       "field": "line202",
       "original": [],
       "replacement": [
-        "            shutil.copyfile(kit/'.reference/tinydbkit.c',kit/'tinydbkit.c')"
+        "              'reference allocation caller')"
       ]
     },
     {
@@ -8928,7 +9035,7 @@
       "field": "line203",
       "original": [],
       "replacement": [
-        "            check(learner('completed').stdout.startswith('PASS TinyDB library'),'isolated completed learner path')"
+        "    mirror=lab.EXAMPLES/'building-libraries-8'"
       ]
     },
     {
@@ -8938,7 +9045,7 @@
       "field": "line204",
       "original": [],
       "replacement": [
-        "            check(learner('completed-static',False).stdout.startswith('PASS TinyDB library'),'isolated completed learner archive')"
+        "    check((mirror/'tinydbkit.h').read_bytes()==(lab.KIT/'tinydbkit.h').read_bytes(),'public header mirror')"
       ]
     },
     {
@@ -8948,7 +9055,7 @@
       "field": "line205",
       "original": [],
       "replacement": [
-        "            alloc=d/'learner-owner';alloc.mkdir()"
+        "    check((mirror/'tinydbkit.c').read_bytes()==(lab.KIT/'.reference/tinydbkit.c').read_bytes(),'reference wrapper mirror')"
       ]
     },
     {
@@ -8958,7 +9065,7 @@
       "field": "line206",
       "original": [],
       "replacement": [
-        "            check(lab.check_kit_ownership(cc,flags,kit,alloc,False).startswith('PASS TinyDB ownership:'),"
+        "    with tempfile.TemporaryDirectory(prefix='kit-mirror-owner-') as path:"
       ]
     },
     {
@@ -8968,7 +9075,7 @@
       "field": "line207",
       "original": [],
       "replacement": [
-        "                  'isolated actual learner allocation caller')"
+        "        check(lab.check_kit_ownership(cc,flags,mirror,Path(path),True).startswith('PASS TinyDB ownership:'),"
       ]
     },
     {
@@ -8978,7 +9085,7 @@
       "field": "line208",
       "original": [],
       "replacement": [
-        "            custom=kit/'transfer.c';custom_output=StringIO()"
+        "              'worked mirror allocation caller')"
       ]
     },
     {
@@ -8988,7 +9095,7 @@
       "field": "line209",
       "original": [],
       "replacement": [
-        "            with patch.object(sys,'argv',['library_lab.py','--learner','--caller',str(custom),'--compiler',args.compiler]),redirect_stdout(custom_output):"
+        "    with tempfile.TemporaryDirectory(prefix='library-learner-fixture-') as path:"
       ]
     },
     {
@@ -8998,7 +9105,7 @@
       "field": "line210",
       "original": [],
       "replacement": [
-        "                lab.main()"
+        "        d=Path(path); project=d/'project'; project.mkdir(); kit=d/'kit';shutil.copytree(lab.KIT,kit)"
       ]
     },
     {
@@ -9008,7 +9115,7 @@
       "field": "line211",
       "original": [],
       "replacement": [
-        "            check(custom_output.getvalue()=='Learner custom caller (not the independent acceptance gate):\\ntransfer copied row remains: 3 Ada 42\\n',"
+        "        for unit in ('table','query'):"
       ]
     },
     {
@@ -9018,7 +9125,7 @@
       "field": "line212",
       "original": [],
       "replacement": [
-        "                  'actual custom CLI caller')"
+        "            shutil.copyfile(lab.PROJECT/(unit+'.h'),project/(unit+'.h'))"
       ]
     },
     {
@@ -9028,7 +9135,7 @@
       "field": "line213",
       "original": [],
       "replacement": [
-        "            # Use a safely changed open guard: both independent fixed caller and"
+        "            shutil.copyfile(lab.PROJECT/'.reference'/(unit+'.c'),project/(unit+'.c'))"
       ]
     },
     {
@@ -9038,7 +9145,7 @@
       "field": "line214",
       "original": [],
       "replacement": [
-        "            # controlled adapter must reject replacement of a live owner."
+        "        original_project,original_kit=lab.PROJECT,lab.KIT"
       ]
     },
     {
@@ -9048,7 +9155,7 @@
       "field": "line215",
       "original": [],
       "replacement": [
-        "            wrapper=kit/'tinydbkit.c';correct=wrapper.read_text()"
+        "        lab.PROJECT=project;lab.KIT=kit"
       ]
     },
     {
@@ -9058,7 +9165,7 @@
       "field": "line216",
       "original": [],
       "replacement": [
-        "            anchor='if (!out || *out) return TINYDBKIT_INVALID;'"
+        "        try:"
       ]
     },
     {
@@ -9068,7 +9175,7 @@
       "field": "line217",
       "original": [],
       "replacement": [
-        "            check(correct.count(anchor)==1,'kit occupied guard mutation anchor')"
+        "            def learner(name,shared=True):"
       ]
     },
     {
@@ -9078,7 +9185,7 @@
       "field": "line218",
       "original": [],
       "replacement": [
-        "            wrapper.write_text(correct.replace(anchor,'if (!out) return TINYDBKIT_INVALID;'))"
+        "                out=d/name;out.mkdir()"
       ]
     },
     {
@@ -9088,7 +9195,7 @@
       "field": "line219",
       "original": [],
       "replacement": [
-        "            try:"
+        "                return lab.kit(cc,flags,kit,out,False,kit/'contract.c',shared)"
       ]
     },
     {
@@ -9098,7 +9205,7 @@
       "field": "line220",
       "original": [],
       "replacement": [
-        "                learner('wrong-owner')"
+        "            try:"
       ]
     },
     {
@@ -9108,7 +9215,7 @@
       "field": "line221",
       "original": [],
       "replacement": [
-        "            except RuntimeError as error:"
+        "                learner('starter')"
       ]
     },
     {
@@ -9118,7 +9225,7 @@
       "field": "line222",
       "original": [],
       "replacement": [
-        "                check('occupied open replaced its owner' in str(error),'occupied wrong-owner result')"
+        "            except RuntimeError as error:"
       ]
     },
     {
@@ -9128,7 +9235,7 @@
       "field": "line223",
       "original": [],
       "replacement": [
-        "            else:"
+        "                check('contract failed' in str(error),'starter must fail independent caller')"
       ]
     },
     {
@@ -9138,7 +9245,7 @@
       "field": "line224",
       "original": [],
       "replacement": [
-        "                raise AssertionError('occupied wrong-owner unexpectedly passed')"
+        "            else:"
       ]
     },
     {
@@ -9148,7 +9255,7 @@
       "field": "line225",
       "original": [],
       "replacement": [
-        "            alloc=d/'wrong-owner-alloc';alloc.mkdir()"
+        "                raise AssertionError('incomplete wrapper unexpectedly passed')"
       ]
     },
     {
@@ -9158,7 +9265,7 @@
       "field": "line226",
       "original": [],
       "replacement": [
-        "            try:"
+        "            shutil.copyfile(kit/'.reference/tinydbkit.c',kit/'tinydbkit.c')"
       ]
     },
     {
@@ -9168,7 +9275,7 @@
       "field": "line227",
       "original": [],
       "replacement": [
-        "                lab.check_kit_ownership(cc,flags,kit,alloc,False)"
+        "            check(learner('completed').stdout.startswith('PASS TinyDB library'),'isolated completed learner path')"
       ]
     },
     {
@@ -9178,7 +9285,7 @@
       "field": "line228",
       "original": [],
       "replacement": [
-        "            except RuntimeError:"
+        "            check(learner('completed-static',False).stdout.startswith('PASS TinyDB library'),'isolated completed learner archive')"
       ]
     },
     {
@@ -9188,7 +9295,7 @@
       "field": "line229",
       "original": [],
       "replacement": [
-        "                pass"
+        "            alloc=d/'learner-owner';alloc.mkdir()"
       ]
     },
     {
@@ -9198,7 +9305,7 @@
       "field": "line230",
       "original": [],
       "replacement": [
-        "            else:"
+        "            check(lab.check_kit_ownership(cc,flags,kit,alloc,False).startswith('PASS TinyDB ownership:'),"
       ]
     },
     {
@@ -9208,7 +9315,7 @@
       "field": "line231",
       "original": [],
       "replacement": [
-        "                raise AssertionError('occupied allocation mutation unexpectedly passed')"
+        "                  'isolated actual learner allocation caller')"
       ]
     },
     {
@@ -9218,7 +9325,17 @@
       "field": "line232",
       "original": [],
       "replacement": [
-        "            wrapper.write_text(correct)"
+        "            custom=kit/'transfer.c';custom_output=StringIO()"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line233",
+      "original": [],
+      "replacement": [
+        "            with patch.object(sys,'argv',['library_lab.py','--learner','--caller',str(custom),'--compiler',args.compiler]),redirect_stdout(custom_output):"
       ]
     },
     {
@@ -9228,7 +9345,7 @@
       "field": "line234",
       "original": [],
       "replacement": [
-        "            source=(project/'query.c').read_text()"
+        "                lab.main()"
       ]
     },
     {
@@ -9238,7 +9355,7 @@
       "field": "line235",
       "original": [],
       "replacement": [
-        "            # Rename the internal executor only and add a controlled invalid return;"
+        "            check(custom_output.getvalue()=='Learner custom caller (not the independent acceptance gate):\\ntransfer copied row remains: 3 Ada 42\\n',"
       ]
     },
     {
@@ -9248,7 +9365,7 @@
       "field": "line236",
       "original": [],
       "replacement": [
-        "            # no memory access or signature mismatch is performed."
+        "                  'actual custom CLI caller')"
       ]
     },
     {
@@ -9258,7 +9375,7 @@
       "field": "line237",
       "original": [],
       "replacement": [
-        "            anchor='DbStatus db_execute('"
+        "            # Use a safely changed open guard: both independent fixed caller and"
       ]
     },
     {
@@ -9268,7 +9385,7 @@
       "field": "line238",
       "original": [],
       "replacement": [
-        "            check(source.count(anchor)==1,'learner query mutation anchor')"
+        "            # controlled adapter must reject replacement of a live owner."
       ]
     },
     {
@@ -9278,7 +9395,7 @@
       "field": "line239",
       "original": [],
       "replacement": [
-        "            (project/'query.c').write_text(source.replace(anchor,'DbStatus observed_execute(')+"
+        "            wrapper=kit/'tinydbkit.c';correct=wrapper.read_text()"
       ]
     },
     {
@@ -9288,7 +9405,7 @@
       "field": "line240",
       "original": [],
       "replacement": [
-        "               '\\nDbStatus db_execute(DbTable *t,const DbQuery *q,DbRow *r){(void)t;(void)q;(void)r;return DB_INVALID;}\\n')"
+        "            anchor='if (!out || *out) return TINYDBKIT_INVALID;'"
       ]
     },
     {
@@ -9298,7 +9415,7 @@
       "field": "line241",
       "original": [],
       "replacement": [
-        "            try:"
+        "            check(correct.count(anchor)==1,'kit occupied guard mutation anchor')"
       ]
     },
     {
@@ -9308,7 +9425,7 @@
       "field": "line242",
       "original": [],
       "replacement": [
-        "                learner('mutated')"
+        "            wrapper.write_text(correct.replace(anchor,'if (!out) return TINYDBKIT_INVALID;'))"
       ]
     },
     {
@@ -9318,7 +9435,7 @@
       "field": "line243",
       "original": [],
       "replacement": [
-        "            except RuntimeError as error:"
+        "            try:"
       ]
     },
     {
@@ -9328,7 +9445,7 @@
       "field": "line244",
       "original": [],
       "replacement": [
-        "                check('contract failed' in str(error),'learner query mutation was not exercised')"
+        "                learner('wrong-owner')"
       ]
     },
     {
@@ -9338,7 +9455,7 @@
       "field": "line245",
       "original": [],
       "replacement": [
-        "            else:"
+        "            except RuntimeError as error:"
       ]
     },
     {
@@ -9348,7 +9465,7 @@
       "field": "line246",
       "original": [],
       "replacement": [
-        "                raise AssertionError('learner query mutation unexpectedly passed')"
+        "                check('occupied open replaced its owner' in str(error),'occupied wrong-owner result')"
       ]
     },
     {
@@ -9358,7 +9475,7 @@
       "field": "line247",
       "original": [],
       "replacement": [
-        "        finally:"
+        "            else:"
       ]
     },
     {
@@ -9368,7 +9485,7 @@
       "field": "line248",
       "original": [],
       "replacement": [
-        "            lab.PROJECT=original_project;lab.KIT=original_kit"
+        "                raise AssertionError('occupied wrong-owner unexpectedly passed')"
       ]
     },
     {
@@ -9378,7 +9495,7 @@
       "field": "line249",
       "original": [],
       "replacement": [
-        "    print('PASS separate reference and learner-path fixed/custom callers, allocation ownership, starter/completed/wrong-owner/wrong-query checks')"
+        "            alloc=d/'wrong-owner-alloc';alloc.mkdir()"
       ]
     },
     {
@@ -9386,6 +9503,236 @@
       "route": "#/chapter/building-libraries/practice",
       "source": "tools/check_building_libraries.py",
       "field": "line250",
+      "original": [],
+      "replacement": [
+        "            try:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line251",
+      "original": [],
+      "replacement": [
+        "                lab.check_kit_ownership(cc,flags,kit,alloc,False)"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line252",
+      "original": [],
+      "replacement": [
+        "            except RuntimeError:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line253",
+      "original": [],
+      "replacement": [
+        "                pass"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line254",
+      "original": [],
+      "replacement": [
+        "            else:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line255",
+      "original": [],
+      "replacement": [
+        "                raise AssertionError('occupied allocation mutation unexpectedly passed')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line256",
+      "original": [],
+      "replacement": [
+        "            wrapper.write_text(correct)"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line258",
+      "original": [],
+      "replacement": [
+        "            source=(project/'query.c').read_text()"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line259",
+      "original": [],
+      "replacement": [
+        "            # Rename the internal executor only and add a controlled invalid return;"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line260",
+      "original": [],
+      "replacement": [
+        "            # no memory access or signature mismatch is performed."
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line261",
+      "original": [],
+      "replacement": [
+        "            anchor='DbStatus db_execute('"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line262",
+      "original": [],
+      "replacement": [
+        "            check(source.count(anchor)==1,'learner query mutation anchor')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line263",
+      "original": [],
+      "replacement": [
+        "            (project/'query.c').write_text(source.replace(anchor,'DbStatus observed_execute(')+"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line264",
+      "original": [],
+      "replacement": [
+        "               '\\nDbStatus db_execute(DbTable *t,const DbQuery *q,DbRow *r){(void)t;(void)q;(void)r;return DB_INVALID;}\\n')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line265",
+      "original": [],
+      "replacement": [
+        "            try:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line266",
+      "original": [],
+      "replacement": [
+        "                learner('mutated')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line267",
+      "original": [],
+      "replacement": [
+        "            except RuntimeError as error:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line268",
+      "original": [],
+      "replacement": [
+        "                check('contract failed' in str(error),'learner query mutation was not exercised')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line269",
+      "original": [],
+      "replacement": [
+        "            else:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line270",
+      "original": [],
+      "replacement": [
+        "                raise AssertionError('learner query mutation unexpectedly passed')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line271",
+      "original": [],
+      "replacement": [
+        "        finally:"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line272",
+      "original": [],
+      "replacement": [
+        "            lab.PROJECT=original_project;lab.KIT=original_kit"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line273",
+      "original": [],
+      "replacement": [
+        "    print('PASS separate reference and learner-path fixed/custom callers, allocation ownership, starter/completed/wrong-owner/wrong-query checks')"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "tools/check_building_libraries.py",
+      "field": "line274",
       "original": [],
       "replacement": [
         "if __name__=='__main__': main()"
@@ -9508,7 +9855,7 @@
       "field": "line12",
       "original": [],
       "replacement": [
-        ".PHONY: all install"
+        "EXPORTS := $(dir $(lastword $(MAKEFILE_LIST)))exports.txt"
       ]
     },
     {
@@ -9518,7 +9865,7 @@
       "field": "line13",
       "original": [],
       "replacement": [
-        "all: $(BUILD)/libsample.a $(BUILD)/libsample.so.$(VERSION)"
+        ".PHONY: all install"
       ]
     },
     {
@@ -9528,7 +9875,7 @@
       "field": "line14",
       "original": [],
       "replacement": [
-        "$(BUILD):"
+        "all: $(BUILD)/libsample.a $(BUILD)/libsample.so.$(VERSION)"
       ]
     },
     {
@@ -9538,7 +9885,7 @@
       "field": "line15",
       "original": [],
       "replacement": [
-        "\tmkdir -p \"$@\""
+        "$(BUILD):"
       ]
     },
     {
@@ -9548,7 +9895,7 @@
       "field": "line16",
       "original": [],
       "replacement": [
-        "$(BUILD)/sample.o: $(SRC)/sample.c $(SRC)/sample.h | $(BUILD)"
+        "\tmkdir -p \"$@\""
       ]
     },
     {
@@ -9558,7 +9905,7 @@
       "field": "line17",
       "original": [],
       "replacement": [
-        "\t$(CC) $(STRICT) $(CFLAGS) -fPIC -c \"$<\" -o \"$@\""
+        "$(BUILD)/sample.o: $(SRC)/sample.c $(SRC)/sample.h | $(BUILD)"
       ]
     },
     {
@@ -9568,7 +9915,7 @@
       "field": "line18",
       "original": [],
       "replacement": [
-        "$(BUILD)/version.o: $(SRC)/version.c $(SRC)/version.h | $(BUILD)"
+        "\t$(CC) $(STRICT) $(CFLAGS) -fPIC -c \"$<\" -o \"$@\""
       ]
     },
     {
@@ -9578,7 +9925,7 @@
       "field": "line19",
       "original": [],
       "replacement": [
-        "\t$(CC) $(STRICT) $(CFLAGS) -fPIC -c \"$<\" -o \"$@\""
+        "$(BUILD)/version.o: $(SRC)/version.c $(SRC)/version.h | $(BUILD)"
       ]
     },
     {
@@ -9588,7 +9935,7 @@
       "field": "line20",
       "original": [],
       "replacement": [
-        "$(BUILD)/libsample.a: $(BUILD)/sample.o $(BUILD)/version.o"
+        "\t$(CC) $(STRICT) $(CFLAGS) -fPIC -c \"$<\" -o \"$@\""
       ]
     },
     {
@@ -9598,7 +9945,7 @@
       "field": "line21",
       "original": [],
       "replacement": [
-        "\t$(AR) rcs \"$@\" $^"
+        "$(BUILD)/libsample.a: $(BUILD)/sample.o $(BUILD)/version.o"
       ]
     },
     {
@@ -9608,7 +9955,7 @@
       "field": "line22",
       "original": [],
       "replacement": [
-        "$(BUILD)/libsample.so.$(VERSION): $(BUILD)/sample.o $(BUILD)/version.o"
+        "\t$(AR) rcs \"$@\" $^"
       ]
     },
     {
@@ -9618,7 +9965,7 @@
       "field": "line23",
       "original": [],
       "replacement": [
-        "\t$(CC) -shared $(CFLAGS) -Wl,-soname,libsample.so.$(MAJOR) -o \"$@\" $^"
+        "$(BUILD)/libsample.so.$(VERSION): $(BUILD)/sample.o $(BUILD)/version.o $(EXPORTS)"
       ]
     },
     {
@@ -9628,7 +9975,7 @@
       "field": "line24",
       "original": [],
       "replacement": [
-        "install: all"
+        "\t$(CC) -shared $(CFLAGS) -Wl,-soname,libsample.so.$(MAJOR) -Wl,--version-script=\"$(EXPORTS)\" -o \"$@\" \"$(BUILD)/sample.o\" \"$(BUILD)/version.o\""
       ]
     },
     {
@@ -9638,7 +9985,7 @@
       "field": "line25",
       "original": [],
       "replacement": [
-        "\tmkdir -p \"$(DESTDIR)$(PREFIX)/include\" \"$(DESTDIR)$(PREFIX)/lib/pkgconfig\""
+        "install: all"
       ]
     },
     {
@@ -9648,7 +9995,7 @@
       "field": "line26",
       "original": [],
       "replacement": [
-        "\tcp \"$(SRC)/sample.h\" \"$(SRC)/version.h\" \"$(DESTDIR)$(PREFIX)/include/\""
+        "\tmkdir -p \"$(DESTDIR)$(PREFIX)/include\" \"$(DESTDIR)$(PREFIX)/lib/pkgconfig\""
       ]
     },
     {
@@ -9658,7 +10005,7 @@
       "field": "line27",
       "original": [],
       "replacement": [
-        "\tcp \"$(BUILD)/libsample.a\" \"$(BUILD)/libsample.so.$(VERSION)\" \"$(DESTDIR)$(PREFIX)/lib/\""
+        "\tcp \"$(SRC)/sample.h\" \"$(SRC)/version.h\" \"$(DESTDIR)$(PREFIX)/include/\""
       ]
     },
     {
@@ -9668,7 +10015,7 @@
       "field": "line28",
       "original": [],
       "replacement": [
-        "\tln -sfn \"libsample.so.$(VERSION)\" \"$(DESTDIR)$(PREFIX)/lib/libsample.so.$(MAJOR)\""
+        "\tcp \"$(BUILD)/libsample.a\" \"$(BUILD)/libsample.so.$(VERSION)\" \"$(DESTDIR)$(PREFIX)/lib/\""
       ]
     },
     {
@@ -9678,7 +10025,7 @@
       "field": "line29",
       "original": [],
       "replacement": [
-        "\tln -sfn \"libsample.so.$(MAJOR)\" \"$(DESTDIR)$(PREFIX)/lib/libsample.so\""
+        "\tln -sfn \"libsample.so.$(VERSION)\" \"$(DESTDIR)$(PREFIX)/lib/libsample.so.$(MAJOR)\""
       ]
     },
     {
@@ -9688,7 +10035,57 @@
       "field": "line30",
       "original": [],
       "replacement": [
+        "\tln -sfn \"libsample.so.$(MAJOR)\" \"$(DESTDIR)$(PREFIX)/lib/libsample.so\""
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/Makefile",
+      "field": "line31",
+      "original": [],
+      "replacement": [
         "\tprintf '%s\\n' 'prefix=$${pcfiledir}/../..' 'libdir=$${prefix}/lib' 'includedir=$${prefix}/include' 'Name: sample' 'Description: C Foundry Sample library' 'Version: $(VERSION)' 'Libs: -L$${libdir} -lsample' 'Cflags: -I$${includedir}' > \"$(DESTDIR)$(PREFIX)/lib/pkgconfig/sample.pc\""
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/exports.txt",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "{"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/exports.txt",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "    global: sample_create; sample_set; sample_get; sample_free; sample_abi_version;"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/exports.txt",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "    local: *;"
+      ]
+    },
+    {
+      "chapter": "building-libraries",
+      "route": "#/chapter/building-libraries/practice",
+      "source": "native/libraries/sample/exports.txt",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "};"
       ]
     },
     {

@@ -61,10 +61,14 @@ def build_sample(cc, flags, src, d, version=True, alternate=False, shared=False)
         objects.append(obj)
     return objects
 
+SAMPLE_EXPORTS = {"sample_create","sample_set","sample_get","sample_free","sample_abi_version"}
+
 def shared_sample(cc, flags, src, d, alternate=False):
     lib = d/"libsample.so.1"
-    run(cc + flags + ["-shared", "-Wl,-soname,libsample.so.1"] +
+    run(cc + flags + ["-shared", "-Wl,-soname,libsample.so.1",
+                      "-Wl,--version-script="+str(SAMPLE/"exports.txt")] +
         build_sample(cc, flags, src, d, alternate=alternate, shared=True) + ["-o", lib])
+    require(export_names(lib)==SAMPLE_EXPORTS,"Sample public exports do not match contract")
     return lib
 
 def export_names(path):
@@ -162,6 +166,8 @@ def example(cc, flags, number, d, pkg):
         run(["make","-f",SAMPLE/"Makefile",f"SRC={src}",f"BUILD={build}",
              "CC="+shlex.join(cc),"CFLAGS="+shlex.join(flags[4:]),f"DESTDIR={stage}",
              "PREFIX=/usr","install"])
+        require(export_names(stage/"usr/lib/libsample.so.1.0.0")==SAMPLE_EXPORTS,
+                "staged Sample public exports do not match contract")
         pcdir=stage/"usr/lib/pkgconfig"
         env=dict(os.environ,PKG_CONFIG_PATH=str(pcdir),PKG_CONFIG_LIBDIR=str(pcdir))
         require(run([pkg,"--modversion","sample"],env=env).stdout.strip()=="1.0.0","pkg-config version")

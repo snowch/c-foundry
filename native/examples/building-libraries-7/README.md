@@ -6,11 +6,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A release contains headers, artifacts, metadata and a declared target/compatibility policy.
 
-The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.
+The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The explicit Sample export map permits exactly the public entry points in both the direct and staged shared builds. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.
 
 ### Stage and independently link a persistent consumer
 
-The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21.
+The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21. The dynamic export list must contain exactly the five named public entry points.
 
 ```text
 mkdir -p .build/library-7/source .build/library-7/consumer
@@ -26,6 +26,7 @@ make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.buil
 ls -l .build/library-7/stage/usr/lib
 readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0
 readelf -d .build/library-7/consumer/client
+nm -D --defined-only .build/library-7/stage/usr/lib/libsample.so.1.0.0
 ```
 
 ### main.c

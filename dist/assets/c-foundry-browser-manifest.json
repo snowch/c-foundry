@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1810283,
-  "sha256": "fb4fc73b16979c7cf7f7e4f7790df0877f6d6548f4026c8a37177fa4f0b2ef21",
+  "bytes": 1811522,
+  "sha256": "db5dab6b69d2b91fff4f0a6cad9d5d03af08a864b3aab7ab3b8ecde066d79c08",
   "files": [
     {
       "path": "LICENSE",
@@ -1041,8 +1041,8 @@
     },
     {
       "path": "native/chapters/building-libraries/README.md",
-      "bytes": 60858,
-      "sha256": "d0007905a913fb91ceb838e9095e7c57d0cfed0040626ea507cc9a694f194927"
+      "bytes": 61767,
+      "sha256": "71f4d6a73189eaddfc2c1ff3c979c1810dba8d1cd1ccb3e5c9b346d1ad333a84"
     },
     {
       "path": "native/chapters/c-guarantees/README.md",
@@ -2241,8 +2241,8 @@
     },
     {
       "path": "native/examples/building-libraries-3/README.md",
-      "bytes": 6583,
-      "sha256": "9da93c09eadba49c28b34a244d06c4470f9df4f968f4ae8c794e1acf56a8a8cf"
+      "bytes": 7162,
+      "sha256": "b7c9823f07edcd4b69b8702d8573148799e1913fa9130780e090ea46756ba46f"
     },
     {
       "path": "native/examples/building-libraries-3/main.c",
@@ -2336,8 +2336,8 @@
     },
     {
       "path": "native/examples/building-libraries-6/README.md",
-      "bytes": 7227,
-      "sha256": "d08bafdaeedb8f0a99831b9a334c202d5ac1098b9a69d289aaf499706ad202e4"
+      "bytes": 7289,
+      "sha256": "512bfd8ee5b1e6045b79cb661cde5226698984f1c9475aa36089625d59b5a7b0"
     },
     {
       "path": "native/examples/building-libraries-6/main.c",
@@ -2366,8 +2366,8 @@
     },
     {
       "path": "native/examples/building-libraries-7/README.md",
-      "bytes": 7553,
-      "sha256": "de1ae2ebe2b74d22be8f1905f0511d222ed50ec4adb04688db077258c5005816"
+      "bytes": 7821,
+      "sha256": "2fe28e37e1b5bfdb26f87597985e65a9bb57d4db915aff94cbbe2c912d1b7ca3"
     },
     {
       "path": "native/examples/building-libraries-7/main.c",
@@ -5931,13 +5931,18 @@
     },
     {
       "path": "native/libraries/sample/Makefile",
-      "bytes": 1474,
-      "sha256": "d93dbb15670bd2ee6a38240f485b8182caa662963c73b50f943116e661943cc2"
+      "bytes": 1615,
+      "sha256": "221864093a4f2870ff54e7761412a1f07953aa18f6d6bc2abd06fb4db80b8590"
     },
     {
       "path": "native/libraries/sample/README.md",
-      "bytes": 3871,
-      "sha256": "677a21c84de225e538a365125699e199d0a9db5d478e0f3656f41fbe757dfb5a"
+      "bytes": 4327,
+      "sha256": "bacebed848b4c638d020325b0cbe74d5849863733d27bc8ac6131aec6686e08c"
+    },
+    {
+      "path": "native/libraries/sample/exports.txt",
+      "bytes": 103,
+      "sha256": "2cee233530f3178ccb10b3f4b9d0c1581e09eb8bc5b1c97e1a70fc0378c59f81"
     },
     {
       "path": "native/libraries/sample/ownership_contract.c",
@@ -7201,8 +7206,8 @@
     },
     {
       "path": "tools/check_building_libraries.py",
-      "bytes": 15975,
-      "sha256": "85f9904b078cdc9d731b35f40487014eb95f757b1842fe29833bd94fd2810da5"
+      "bytes": 17765,
+      "sha256": "732fe01f0c01a2cf2902042a2a1bc534b94d720dd6b45cdc6811b30f1224fad8"
     },
     {
       "path": "tools/check_checkpoint_fixture.py",
@@ -7566,8 +7571,8 @@
     },
     {
       "path": "tools/library_lab.py",
-      "bytes": 11537,
-      "sha256": "256048ec75e92fce9ffc6601d8b45a9d77c185f5d9d33d129a8c789c093e67b5"
+      "bytes": 11952,
+      "sha256": "c4c3a99fada04fd51c076589e2b8affc60f95de39cdf610ef7fe9c941d19280b"
     },
     {
       "path": "tools/local-linux/build.py",

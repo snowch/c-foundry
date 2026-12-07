@@ -1,0 +1,4 @@
+{
+    global: sample_create; sample_set; sample_get; sample_free; sample_abi_version;
+    local: *;
+};

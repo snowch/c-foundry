@@ -58,3 +58,14 @@ The final Lesson 7 guide leaves a separately copied installed-header/pkg-config
 consumer in a persistent scratch path, executes it and inspects both the
 actual consumer NEEDED entry and library SONAME. The expected ABI-major name
 is libsample.so.1; other system dependencies depend on the Linux target.
+
+Pinned x86/musl image inspection showed actual musl startup objects define
+global default-visibility _init and _fini; the previous host-glibc export
+list must not imply a universal toolchain default. The Sample direct and
+staged ELF shared builds now use a single explicit anonymous version map,
+with the exact five public symbols as an independent oracle. A controlled
+non-public definition is actually linked, hidden by the map and visible
+when the map is intentionally omitted; the exact check rejects omission.
+No package/runtime lock change is needed. A host ELF32 cross-link using
+the exact pinned startup object bytes supports this correction but is not
+an actual Browser Linux guest receipt.

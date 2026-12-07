@@ -6,7 +6,10 @@ occupied-slot rejection. The previous chapter fixture is unchanged.
 Use the generated editable examples; do not edit the earlier chapter's
 canonical illustration unless you intend to revisit it.
 
-The Makefile accepts SRC and BUILD. For example, from the course root:
+The Makefile accepts SRC and BUILD. Its explicit anonymous ELF export map
+(exports.txt) limits the dynamic interface to the five public Sample/ABI
+functions; it also hides startup and implementation symbols on toolchains
+that otherwise export them. The map is a shared-link dependency, not an object. For example, from the course root:
 
 ```sh
 mkdir -p .build/library-6/source
@@ -46,11 +49,14 @@ make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.buil
 ls -l .build/library-7/stage/usr/lib
 readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0
 readelf -d .build/library-7/consumer/client
+nm -D --defined-only .build/library-7/stage/usr/lib/libsample.so.1.0.0
 ```
 
 Expected consumer output: abi=1 value=21. Inspect the staged library SONAME
 and the actual consumer NEEDED entry for libsample.so.1; other system
-dependencies vary by target. No root/system install is performed.
+dependencies vary by target. The dynamic export list must contain exactly
+sample_create, sample_set, sample_get, sample_free and sample_abi_version.
+No root/system install is performed.
 
 Run the independent check with each available Linux native compiler:
 
