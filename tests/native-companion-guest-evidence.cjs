@@ -37,9 +37,12 @@ function expectedFor(owned,s){
  if(s.strategy!==undefined)result.strategy=s.strategy;if(s.expectedStatus!==undefined)result.expectedStatus=s.expectedStatus;return result;
 }
 function selectedIdentity(s){const input=manifest[s.c.id][0].input;assert.equal(typeof input,'string');return {path:sourcePath(s.c),sourceSha256:sha(s.source),inputSha256:sha(input),inputBytes:Buffer.byteLength(input)};}
-function verifyOwnership(raw,s){
- const {owned,boot,startup,shareEvents}=raw,expected=expectedFor(owned,s);
- assert.equal(raw.variant,s.variant);assert.equal(raw.width??null,s.width??null);assert.deepEqual(raw.expected,expected);assert.deepEqual(raw.selected,selectedIdentity(s));
+function verifyReadiness({owned,boot,startup,shareEvents},c,mode,{first=false}={}){
+ const receipt=owned?.probeReceipt;
+ assert.ok(owned?.kind==='native-readiness'&&owned.expectedVersion==='4'&&owned.available===true&&owned.probeCreated===true&&owned.reason==='matching-worker-receipt-observed');
+ assert.equal(owned.id,receipt.id);assert.match(owned.id,/^[a-f0-9]{32}$/);assert.equal(owned.example,c.id);assert.equal(owned.mode,mode);
+ assert.equal(receipt.kind,'probe-receipt');assert.deepEqual(Object.keys(receipt.inode).sort(),['device','number']);assert.ok(['device','number'].every(k=>typeof receipt.inode[k]==='string'&&/^(0|[1-9][0-9]{0,23})$/.test(receipt.inode[k])));
+ assert.equal(receipt.example,c.id);assert.equal(receipt.file,c.file);assert.equal(receipt.mode,mode);assert.equal(receipt.version,'4');assert.equal(receipt.marker,'4');assert.equal(receipt.compiler,'gcc');assert.equal(receipt.action,'run');
  assert.ok(boot&&uint(boot.startedAt)&&uint(boot.shellReadyAt)&&boot.error===null&&boot.startedAt<=boot.shellReadyAt);
  assert.ok(startup&&startup.kind==='native-startup'&&startup.expectedVersion==='4'&&startup.launched===true&&startup.available===true&&startup.reason==='worker-marker-observed'&&startup.lastMarker==='4');
  const {hostStartedAt:a,hostFinishedAt:b,elapsedMs:d,deadline:e}=startup;
@@ -47,7 +50,7 @@ function verifyOwnership(raw,s){
  assert.ok(Array.isArray(startup.observations)&&startup.observations.length===startup.attempts&&startup.attempts>=1&&startup.attempts<=128);
  let cursor=a;for(const o of startup.observations){assert.ok(uint(o.hostAt)&&uint(o.hostAfter)&&cursor<=o.hostAt&&o.hostAt<=o.hostAfter&&o.hostAfter<=b&&['expected','empty','not-found','error'].includes(o.marker));cursor=o.hostAfter;}
  assert.equal(startup.observations.at(-1).marker,'expected');assert.equal(startup.observations.filter(o=>o.marker==='expected').length,1);
- assert.ok([startup.markerWriteHints,startup.markerWakeReads,startup.markerWakeWaits].every(uint)&&startup.markerWriteHints<=8&&startup.markerWakeReads<=startup.markerWriteHints&&startup.markerWakeWaits<=startup.markerWakeReads);
+ assert.ok([startup.markerWriteHints,startup.markerWakeReads,startup.markerWakeWaits].every(uint)&&startup.markerWriteHints<=8&&startup.markerWakeReads<=Math.min(startup.markerWriteHints,startup.attempts)&&startup.markerWakeWaits<=Math.min(startup.markerWakeReads,startup.attempts-1));
  for(const [field,value] of [['missingReads','not-found'],['readErrors','error']])assert.equal(startup[field],startup.observations.filter(o=>o.marker===value).length);
  const {hostStartedAt:x,hostFinishedAt:y,elapsedMs:z,observations}=owned;
  assert.ok([x,y,z].every(uint)&&b<=x&&x<=y&&z===y-x&&z<30000);
@@ -56,23 +59,37 @@ function verifyOwnership(raw,s){
  assert.equal(observations.at(-1).probe,'matching-receipt');assert.equal(observations.filter(o=>o.probe==='matching-receipt').length,1);
  const counts={missingReads:observations.filter(o=>o.marker==='not-found').length,timeoutReads:observations.filter(o=>o.marker==='timeout').length,otherReadErrors:observations.filter(o=>o.marker==='error').length,wrongVersionReads:observations.filter(o=>o.marker==='unexpected').length,probeInvalidReads:observations.filter(o=>['oversized','invalid-receipt'].includes(o.probe)).length,probeReadErrors:observations.filter(o=>o.probe==='read-error').length};
  for(const [k,v] of Object.entries(counts))assert.equal(owned[k],v);
- assert.ok([owned.probeWriteHints,owned.probeWakeReads,owned.probeWakeWaits].every(uint)&&owned.probeWriteHints<=8&&owned.probeWakeReads<=owned.probeWriteHints&&owned.probeWakeWaits<=owned.probeWakeReads);
- const receipt=owned.probeReceipt,guestStartup=receipt.startup;
+ assert.ok([owned.probeWriteHints,owned.probeWakeReads,owned.probeWakeWaits].every(uint)&&owned.probeWriteHints<=8&&owned.probeWakeReads<=Math.min(owned.probeWriteHints,owned.attempts)&&owned.probeWakeWaits<=Math.min(owned.probeWakeReads,owned.attempts-1));
+ const guestStartup=receipt.startup;
  assert.deepEqual(guestStartup.moduleImports.map(x=>x.module),modules);
  chronology([guestStartup.scriptEntry,...guestStartup.moduleImports,guestStartup.importsComplete,guestStartup.started,guestStartup.markerBefore,guestStartup.markerPublished,receipt.ackBefore].map(stamp));
  assert.ok(Array.isArray(shareEvents)&&shareEvents.length>=3&&shareEvents.length<=128);
- const marker='foundry-native-example-v4.ready',probe='foundry-native-example-'+expected.id+'.probe';
+ const marker='foundry-native-example-v4.ready',probe='foundry-native-example-'+owned.id+'.probe';
  chronology(shareEvents.map(o=>{assert.ok(uint(o.hostAt)&&uint(o.detail)&&boot.startedAt<=o.hostAt&&o.hostAt<=y);return o.hostAt;}));
- const created=shareEvents.filter(o=>o.name===marker&&o.kind==='9p-create'),written=shareEvents.filter(o=>o.name===marker&&o.kind==='9p-write-end'),ack=shareEvents.filter(o=>o.name===probe&&o.kind==='9p-write-end');
- assert.ok(ack.length>=1);
- // The terminal ring may lose OLD marker rows after 128 events in the
- // all43 invocation. The separately retained first-ready record proves
- // those; never waive the CURRENT exact nonce write.
- if(created.length){assert.equal(created.length,1);assert.ok(written.length>=1);assert.ok(written.every(o=>o.detail===1&&o.hostAt>=created[0].hostAt&&o.hostAt<=startup.observations.at(-1).hostAfter));}
- else assert.equal(shareEvents.length,128);
+ const markerRows=shareEvents.filter(o=>o.name===marker),created=markerRows.filter(o=>o.kind==='9p-create'),written=markerRows.filter(o=>o.kind==='9p-write-end'),ack=shareEvents.filter(o=>o.name===probe&&o.kind==='9p-write-end');
+ assert.equal(markerRows.length,created.length+written.length);assert.ok(ack.length>=1);
+ assert.ok(markerRows.every((o,i)=>shareEvents[i]===o),'retained lifecycle marker events must precede all probe writes');
+ assert.ok(written.every(o=>o.detail===1&&o.hostAt<=startup.observations.at(-1).hostAfter));
+ // Old marker rows may roll out of the bounded 128-event ring in the
+ // all43 invocation. The first-ready proof is retained separately, and
+ // the current exact nonce's writes must ALWAYS be independently present.
+ if(created.length){
+  assert.equal(created.length,1);assert.ok(written.length>=1);
+  assert.ok(written.every(o=>o.detail===1&&shareEvents.indexOf(o)>shareEvents.indexOf(created[0])&&o.hostAt>=created[0].hostAt&&o.hostAt<=startup.observations.at(-1).hostAfter));
+  assert.ok(ack.every(o=>written.every(w=>shareEvents.indexOf(o)>shareEvents.indexOf(w)&&o.hostAt>=w.hostAt)));
+  const interior=written.filter(o=>a<o.hostAt&&o.hostAt<b).length,inclusive=written.filter(o=>a<=o.hostAt&&o.hostAt<=b).length;
+  assert.ok(Math.min(8,interior)<=startup.markerWriteHints&&startup.markerWriteHints<=Math.min(8,inclusive));
+ }else{assert.ok(!first&&shareEvents.length===128);}
  assert.ok(ack.every(o=>o.detail>0&&o.hostAt>=x&&o.hostAt<=observations.at(-1).hostAfter));
- assert.ok(shareEvents.every(o=>o.name===marker||(/^foundry-native-example-[a-f0-9]{32}\.probe$/.test(o.name)&&o.kind==='9p-write-end'&&o.detail>0)));
- return expected;
+ assert.equal(owned.probeWriteHints,Math.min(8,ack.length));
+ assert.ok(shareEvents.every(o=>o.name===marker||(/^foundry-native-example-[a-f0-9]{32}\.probe$/.test(o.name)&&o.kind==='9p-write-end'&&o.detail>0&&o.hostAt>=b&&(o.name===probe||(!first&&o.hostAt<=x)))));
+ if(first)assert.equal(shareEvents.length,created.length+written.length+ack.length);
+ return receipt;
+}
+function verifyOwnership(raw,s){
+ const expected=expectedFor(raw.owned,s);
+ assert.equal(raw.variant,s.variant);assert.equal(raw.width??null,s.width??null);assert.deepEqual(raw.expected,expected);assert.deepEqual(raw.selected,selectedIdentity(s));
+ verifyReadiness(raw,s.c,s.mode);return expected;
 }
 async function captureRequest(frame,s){
  const d=await frame.evaluate(()=>foundryLinux.getNativeDiagnostics());assert.equal(d.ready,true);
@@ -93,19 +110,8 @@ function verifyCard(raw,s){
 }
 function verifyFirstGuest(first,plan,suite){
  assert.ok(first&&typeof first.transcript==='string'&&first.transcript.length<=16000&&first.transcript.includes('LAB_READY')&&first.transcript.includes('FOUNDRY_NATIVE_WORKER_LAUNCH_V4'));
- const d=first.diagnostics,c=plan.cases[0],mode=suite==='default'?'current':'starter';assert.ok(d?.ready===true&&d.requests.length===1);
- const raw=d.requests[0],r=raw.probeReceipt;assert.ok(raw.kind==='native-readiness'&&raw.expectedVersion==='4'&&raw.available===true&&raw.probeCreated===true&&raw.reason==='matching-worker-receipt-observed');
- assert.equal(raw.id,r.id);assert.match(raw.id,/^[a-f0-9]{32}$/);assert.equal(raw.example,c.id);assert.equal(raw.mode,mode);
- assert.equal(r.kind,'probe-receipt');assert.deepEqual(Object.keys(r.inode).sort(),['device','number']);assert.ok(['device','number'].every(k=>typeof r.inode[k]==='string'&&/^(0|[1-9][0-9]{0,23})$/.test(r.inode[k])));assert.equal(r.example,c.id);assert.equal(r.file,c.file);assert.equal(r.mode,mode);assert.equal(r.version,'4');assert.equal(r.marker,'4');assert.equal(r.compiler,'gcc');assert.equal(r.action,'run');
- assert.ok(uint(raw.hostStartedAt)&&uint(raw.hostFinishedAt)&&raw.hostStartedAt>=d.startup.hostFinishedAt&&raw.hostFinishedAt-raw.hostStartedAt===raw.elapsedMs&&raw.elapsedMs>=0&&raw.elapsedMs<30000);
- assert.equal(raw.observations.at(-1).probe,'matching-receipt');
- chronology([r.startup.scriptEntry,...r.startup.moduleImports,r.startup.importsComplete,r.startup.started,r.startup.markerBefore,r.startup.markerPublished,r.ackBefore].map(stamp));assert.deepEqual(r.startup.moduleImports.map(x=>x.module),modules);
- const marker='foundry-native-example-v4.ready',probe='foundry-native-example-'+raw.id+'.probe';assert.ok(Array.isArray(d.shareEvents)&&d.shareEvents.length>=3&&d.shareEvents.length<=128);
- chronology(d.shareEvents.map(o=>{assert.ok(uint(o.hostAt)&&uint(o.detail)&&d.boot.startedAt<=o.hostAt&&o.hostAt<=raw.hostFinishedAt);return o.hostAt;}));
- const created=d.shareEvents.filter(o=>o.name===marker&&o.kind==='9p-create'),written=d.shareEvents.filter(o=>o.name===marker&&o.kind==='9p-write-end'),ack=d.shareEvents.filter(o=>o.name===probe&&o.kind==='9p-write-end');
- assert.equal(created.length,1);assert.ok(written.length>=1&&ack.length>=1);assert.equal(d.shareEvents.length,created.length+written.length+ack.length);
- assert.ok(written.every(o=>o.detail===1&&o.hostAt>=created[0].hostAt&&o.hostAt<=d.startup.observations.at(-1).hostAfter));assert.ok(ack.every(o=>o.detail>0&&o.hostAt>=raw.hostStartedAt&&o.hostAt<=raw.observations.at(-1).hostAfter));
- return d;
+ const d=first.diagnostics,c=plan.cases[0],mode=suite==='default'?'current':'starter';assert.ok(d?.ready===true&&Array.isArray(d.requests)&&d.requests.length===1);
+ verifyReadiness({owned:d.requests[0],boot:d.boot,startup:d.startup,shareEvents:d.shareEvents},c,mode,{first:true});return d;
 }
 function mutablePaths(cases){
  const paths=new Set();for(const c of cases){paths.add(sourcePath(c));for(const p of manifest[c.id][0].sources)paths.add('native/examples/'+p);for(const n of fs.readdirSync('native/examples/'+c.id))if(/\.[ch]$/.test(n))paths.add('native/examples/'+c.id+'/'+n);}
@@ -121,10 +127,21 @@ function verifyMutableFrames(records,cases){
 const workerBody="grep -E '^Native (worked-example build capacity |companion (execution |ownership |unavailable |stopped ))' /tmp/native-example-worker.log";
 const advancedWorkerBody="grep -E '^Native (worked-example build capacity |companion (execution |ownership |unavailable ))' /tmp/native-example-worker.log";
 const toolchainBody='command -v gcc && gcc --version | head -1 && gcc -dumpmachine && sha256sum "$(command -v gcc)"';
-function verifyToolchain(record){
+// Exact driver independently observed in all four actual trial receipts
+// (run 47741253893), with these same immutable runtime input manifests.
+// The current guest image is rebuilt from those inputs; a changed toolchain
+// requires deliberate new qualification, not a generic host target match.
+const guestToolchainPins={assets:'ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e',packages:'0b0b36a987819af230a8f94484f7b7691050ed3b69f9133afd4282cdd4ff291e',driver:'cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee',path:'/usr/bin/gcc',version:'gcc (Alpine 15.2.0) 15.2.0',target:'i586-alpine-linux-musl'};
+function verifyToolchain(record,guest){
  const lines=boundedFrame(record,'NATIVE_COMPANION_TOOLCHAIN',toolchainBody);
  assert.equal(lines.length,4);assert.match(lines[0],/^\/[A-Za-z0-9_.+/-]+\/gcc$/);assert.match(lines[1],/^gcc \([^\r\n]+\) \d+\.\d+/);assert.match(lines[2],/^[A-Za-z0-9_.+-]+(?:-[A-Za-z0-9_.+-]+)+$/);
- assert.match(lines[3],/^[0-9a-f]{64}  \/[A-Za-z0-9_.+/-]+\/gcc$/);assert.equal(lines[3].slice(66),lines[0]);return lines;
+ assert.match(lines[3],/^[0-9a-f]{64}  \/[A-Za-z0-9_.+/-]+\/gcc$/);assert.equal(lines[3].slice(66),lines[0]);
+ if(guest){
+  assert.equal(sha(fs.readFileSync('tools/local-linux/assets.json')),guestToolchainPins.assets);assert.equal(sha(fs.readFileSync('tools/local-linux/packages.tsv')),guestToolchainPins.packages);
+  assert.ok(fs.readFileSync('tools/local-linux/packages.tsv','utf8').split('\n').some(line=>line.startsWith('gcc\t15.2.0-r2\t')));
+  assert.deepEqual(lines,[guestToolchainPins.path,guestToolchainPins.version,guestToolchainPins.target,guestToolchainPins.driver+'  '+guestToolchainPins.path]);
+ }
+ return lines;
 }
 function verifyDefaultTail(data,{expiry,route,expectations,result,lines,stopped}){
  assert.deepEqual(data.receipt,result);assert.deepEqual(data.stopped,stopped);assert.equal(result.companion.length,5);assert.equal(result.original.length,2);
@@ -152,8 +169,10 @@ function verifyWorkerOrder(expected,lines){
  }
  assert.equal(offset,lines.length,'unexpected extra raw worker receipt');
 }
-function verifyRawCompanionEvidence(data,{suite,route,expiry=false,offline=false,group=null}){
- assert.ok(suite==='default'||suite==='advanced');assert.equal(data.offline,offline);if(suite==='default'){assert.equal(data.route,route);assert.equal(data.expiry,expiry);assert.equal(data.actualScope,'default Browser Linux learner runtime');}else{assert.equal(data.group,group);assert.equal(data.scope,'exact local-service guest companion acquisition and fresh selected/link/run');}
+function verifyEvidence(data,{suite,route,expiry=false,offline=false,group=null},guest){
+ assert.ok(suite==='default'||suite==='advanced');assert.equal(data.offline,offline);
+ if(guest){assert.equal(data.controlledScope,undefined);if(suite==='default'){assert.equal(data.route,route);assert.equal(data.expiry,expiry);assert.equal(data.actualScope,'default Browser Linux learner runtime');}else{assert.equal(data.group,group);assert.equal(data.scope,'exact local-service guest companion acquisition and fresh selected/link/run');}}
+ else{assert.equal(suite,'advanced');assert.equal(data.group,group);assert.equal(data.scope,'controlled host compiler and browser packets; not guest qualification');assert.equal(data.controlledScope,'host-only');assert.equal(data.actualScope,undefined);}
  const plan=suite==='default'?defaultPlan(route,expiry):advancedPlan(group,offline),first=verifyFirstGuest(data.firstReady,plan,suite);
  assert.equal(data.requests.length,plan.requests.length);const seen=new Set(),expectations=[];let previousHost=0,previousGuest=0n;
  for(const [i,raw] of data.requests.entries()){
@@ -173,9 +192,13 @@ function verifyRawCompanionEvidence(data,{suite,route,expiry=false,offline=false
  if(suite==='default')verifyDefaultTail(data,{expiry,route,expectations,result,lines,stopped});
  else{assert.deepEqual(stopped,[]);assert.deepEqual(data.records,result);}
  const rows=verifyMutableFrames(data.mutableFrames,plan.cases);if(suite==='default')assert.deepEqual(data.mutable,rows);
- verifyToolchain(data.toolchainFrame);verifyOrigin(data.origin,offline);
+ verifyToolchain(data.toolchainFrame,guest);verifyOrigin(data.origin,offline);
  return result;
 }
+// Separate entrypoints: production guest never accepts a host mode switch.
+function verifyRawCompanionEvidence(data,scope){return verifyEvidence(data,scope,true);}
+function verifyControlledHostReplay(data,scope){return verifyEvidence(data,scope,false);}
+function verifyGuestToolchain(record){return verifyToolchain(record,true);}
 // Server-side request observation is independent of service-worker routing.
 // No origin requests after the fresh saved site goes offline are accepted.
 async function observeOrigin(server,context,url){
@@ -191,4 +214,4 @@ function verifyOrigin(record,offline){
  if(offline){assert.ok(typeof record.download==='string'&&record.download.includes('Downloaded and ready'));assert.ok(uint(record.offlineStart)&&record.offlineStart>0);assert.equal(record.finalOriginRequests,record.offlineStart);assert.deepEqual(record.offlineState,{online:false,controller:true,url:record.origin,iframes:0});}
  else{assert.equal(record.download,null);assert.equal(record.offlineStart,null);assert.equal(record.offlineState,null);}
 }
-module.exports={badSuffix,loop,sourcePath,defaultPlan,advancedPlan,expectedFor,selectedIdentity,captureRequest,observeCard,verifyOwnership,verifyCard,verifyFirstGuest,verifyDefaultTail,verifyWorkerOrder,verifyRawCompanionEvidence,verifyMutableFrames,mutablePaths,workerBody,advancedWorkerBody,toolchainBody,observeOrigin,verifyOrigin};
+module.exports={badSuffix,loop,sourcePath,defaultPlan,advancedPlan,expectedFor,selectedIdentity,captureRequest,observeCard,verifyReadiness,verifyOwnership,verifyCard,verifyFirstGuest,verifyDefaultTail,verifyWorkerOrder,verifyRawCompanionEvidence,verifyControlledHostReplay,verifyGuestToolchain,verifyMutableFrames,mutablePaths,workerBody,advancedWorkerBody,toolchainBody,observeOrigin,verifyOrigin};

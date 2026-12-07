@@ -68,9 +68,14 @@ try{
  const mutableFrames=[],names=evidence.mutablePaths(plan.cases);
  for(let offset=0;offset<names.length;offset+=24){const batch=names.slice(offset,offset+24),f=frames.checksumFrame(batch,offset,process.cwd()),frame=pty(f),rows=frames.verifyChecksums(frame.raw,f,batch.map(path=>({path,sha256:sha(fs.readFileSync(path))})));mutableFrames.push({offset,frame,rows});}
  const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},finalOriginRequests:10};
- const data={scope:'exact local-service guest companion acquisition and fresh selected/link/run',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
+ const data={scope:'controlled host compiler and browser packets; not guest qualification',controlledScope:'host-only',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
  const scope={suite:'advanced',offline:true,group:7};
- assert.equal(evidence.verifyRawCompanionEvidence(data,scope).companion.length,8);
+ assert.equal(evidence.verifyControlledHostReplay(data,scope).companion.length,8);
+ assert.throws(()=>evidence.verifyRawCompanionEvidence(data,scope));
+ const incompatible=structuredClone(data);delete incompatible.controlledScope;incompatible.scope='exact local-service guest companion acquisition and fresh selected/link/run';
+ assert.throws(()=>evidence.verifyRawCompanionEvidence(incompatible,scope),undefined,'coherent actual host compiler and actual-schema packet must still fail strict guest driver pin');
+ const rolledRing=(r,markerRow=null)=>{const events=r.shareEvents.filter(e=>e.name!==marker);const old=Array.from({length:128-events.length-(markerRow?1:0)},(_,i)=>({kind:'9p-write-end',name:'foundry-native-example-'+String((i+1).toString(16)).padStart(32,'0')+'.probe',detail:1,hostAt:events[0].hostAt-1}));return [...(markerRow?[markerRow]:[]),...old,...events];};
+ const ring=structuredClone(data.requests[0]);ring.shareEvents=rolledRing(ring);evidence.verifyReadiness(ring,plan.requests[0].c,plan.requests[0].mode);
  const mutations=[
   ['missing raw request',x=>x.requests.pop()],['duplicate raw request',x=>x.requests[1]=structuredClone(x.requests[0])],['reordered requests',x=>[x.requests[0],x.requests[1]]=[x.requests[1],x.requests[0]]],
   ['wrong width',x=>x.requests[0].width=768],['wrong variant',x=>x.requests[0].variant='edited'],['wrong expected source',x=>x.requests[0].expected.sourceSha256='0'.repeat(64)],['wrong exact manifest input digest',x=>x.requests[0].selected.inputSha256='0'.repeat(64)],['wrong selected path',x=>x.requests[0].selected.path='foreign.c'],
@@ -79,6 +84,19 @@ try{
   ['coherent readiness duration',x=>{const r=x.requests[0].owned;r.hostFinishedAt=r.hostStartedAt+30000;r.elapsedMs=30000;}],
   ['missing current raw share event',x=>{const r=x.requests[1];r.shareEvents=r.shareEvents.filter(e=>!e.name.includes(r.owned.id));}],
   ['contradictory wake receipts',x=>{const r=x.requests[0].owned;r.probeWakeReads=0;r.probeWakeWaits=1;}],
+  ['coherent nonce reads beyond attempts',x=>{const r=x.requests[0].owned;r.probeWriteHints=r.probeWakeReads=r.probeWakeWaits=8;}],
+  ['nonce wait on final sole read',x=>x.requests[0].owned.probeWakeWaits=1],
+  ['coherent startup reads beyond attempts on all carriers',x=>{for(const r of [x.firstReady.diagnostics,...x.requests]){r.startup.markerWriteHints=r.startup.markerWakeReads=r.startup.markerWakeWaits=8;}}],
+  ['startup wait on final sole read all carriers',x=>{for(const r of [x.firstReady.diagnostics,...x.requests])r.startup.markerWakeWaits=1;}],
+  ['first noncapacity impossible wake count',x=>{const o=x.firstReady.diagnostics.requests[0];o.probeWriteHints=o.probeWakeReads=o.probeWakeWaits=8;}],
+  ['first noncapacity impossible observations',x=>{const o=x.firstReady.diagnostics.requests[0];o.observations[0].hostAt=o.hostStartedAt-1;}],
+  ['first noncapacity missing-read counter',x=>x.firstReady.diagnostics.requests[0].missingReads=1],
+  ['first noncapacity attempts contradiction',x=>x.firstReady.diagnostics.requests[0].attempts=2],
+  ['first noncapacity event hint mismatch',x=>x.firstReady.diagnostics.requests[0].probeWriteHints=2],
+  ['unknown marker event on subsequent carrier',x=>{x.requests[0].shareEvents[0].kind='unknown';}],
+  ['unknown marker event in full rolled ring',x=>{const r=x.requests[0];r.shareEvents=rolledRing(r,{kind:'unknown',name:marker,detail:1,hostAt:r.startup.observations.at(-1).hostAt});}],
+  ['wrong retained marker size in full rolled ring',x=>{const r=x.requests[0];r.shareEvents=rolledRing(r,{kind:'9p-write-end',name:marker,detail:2,hostAt:r.startup.observations.at(-1).hostAt});}],
+  ['marker after earlier probe rows',x=>{const r=x.requests[0],e=r.shareEvents;const a=e[0].hostAt;e[2].hostAt=a;e[1].hostAt=a;[e[0],e[2]]=[e[2],e[0]];}],
   ['wrong first actual route',x=>x.firstReady.diagnostics.requests[0].example='foreign'],['missing first boot transcript',x=>x.firstReady.transcript='LAB_READY'],
   ['unbound card',x=>x.requests[0].card.text=x.requests[0].card.text.replace(x.requests[0].owned.id.slice(0,12),'f'.repeat(12))],['wrong actual stdout',x=>x.requests[0].card.pre[0]='unrelated output'],
   ['missing raw worker frame',x=>delete x.workerFrame],['truncated raw worker frame',x=>x.workerFrame.raw=x.workerFrame.raw.slice(0,-4)],['duplicate raw worker frame',x=>x.workerFrame.raw+=x.workerFrame.raw],
@@ -88,8 +106,14 @@ try{
   ['missing mutable frame',x=>x.mutableFrames.pop()],['coherent changed mutable row',x=>{const r=x.mutableFrames[0],row=r.rows[0],other='0'.repeat(64)+row.slice(64);r.rows[0]=other;r.frame.raw=r.frame.raw.replace(row,other);}],
   ['missing toolchain frame',x=>delete x.toolchainFrame],['offline origin contact',x=>x.origin.finalOriginRequests++],['nonfresh origin storage',x=>x.origin.initialWorkers=1],['wrong offline controller',x=>x.origin.offlineState.controller=false],
  ];
- for(const [label,fn] of mutations){const changed=structuredClone(data);fn(changed);assert.throws(()=>evidence.verifyRawCompanionEvidence(changed,scope),undefined,label);}
+ for(const [label,fn] of mutations){const changed=structuredClone(data);fn(changed);assert.throws(()=>evidence.verifyControlledHostReplay(changed,scope),undefined,label);}
  console.log('PASS raw replay actual host compiler/ACK lines + actual host PTY frames + '+mutations.length+' separate controlled ownership/frame/source/card/offline negatives; browser packet fixture controlled only, no actual guest assertion');
+ const pinFrame=frames.makeFrame('NATIVE_COMPANION_TOOLCHAIN','ABCDEF1234567890',':'),pinRows=['/usr/bin/gcc','gcc (Alpine 15.2.0) 15.2.0','i586-alpine-linux-musl','cd39ec5cd9de9c03672bae0fe65c6dd0f189b0c915b31c875d6989a3af6937ee  /usr/bin/gcc'];
+ const pinned={begin:pinFrame.begin,end:pinFrame.end,raw:[pinFrame.begin,...pinRows,pinFrame.end,''].join('\r\n')};
+ evidence.verifyGuestToolchain(pinned); // Controlled shape using independently observed prior exact guest driver pin.
+ for(const [label,old,value] of [['wrong path','/usr/bin/gcc','/opt/gcc'],['wrong version','gcc (Alpine 15.2.0) 15.2.0','gcc (Alpine 14.2.0) 14.2.0'],['wrong target','i586-alpine-linux-musl','x86_64-linux-gnu'],['wrong driver SHA',pinRows[3].slice(0,64),'0'.repeat(64)]]){const changed={...pinned,raw:pinned.raw.replaceAll(old,value)};assert.throws(()=>evidence.verifyGuestToolchain(changed),undefined,label);}
+ assert.throws(()=>evidence.verifyGuestToolchain(toolchainFrame));
+ console.log('PASS explicit host-only replay separation and exact guest driver path/version/target/SHA negative controls; no current guest asserted');
  // Direct, explicitly controlled default stop/expiry tail packets. The
  // prior actual host compile receipts supply cold admission/accepted clocks;
  // no host sleep or fake Browser Linux expiry is asserted.
