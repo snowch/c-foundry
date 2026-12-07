@@ -8,7 +8,7 @@ worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 cases=[c for c in json.loads((repo/"tests/native-ne7-cases.json").read_text())["cases"] if c["id"] in worker.HEAVY_BUILD_MANIFESTS]
 assert len(cases)==4
 serial=10000
-proof_expected=[];proof_lines=[];proof_collect=True
+proof_expected=[];proof_lines=[];proof_collect=True;proof_original=[]
 def req(route,mode,source=None):
     global serial
     serial+=1
@@ -29,6 +29,20 @@ def runner(manager,request,progress=lambda _:None,cancelled=lambda:False):
         r=receipts[0];proof_expected.append({"id":request["id"],"example":request["example"],"mode":request["mode"],
           "sourceSha256":result["executedSourceSha256"],"ackBefore":str(before),"strategy":r["strategy"]})
         proof_lines.extend(lines)
+    if proof_collect and not receipts and result.get("status")=="ran":
+        # Capture the actual first arbitrary current original fallback; derive
+        # expected command/source independently, not from returned receipt fields.
+        manifest=json.loads((repo/"native/examples/tests.json").read_text())[request["example"]][0]
+        flags=["-std=c17","-Wall","-Wextra","-Wpedantic","-Werror","-O1","-g",*manifest.get("flags",[])]
+        command=["gcc",*[x for x in flags if not x.startswith("-l")],
+                 *["native/examples/"+x for x in manifest["sources"]],
+                 *[x for x in flags if x.startswith("-l")],"-o","example"]
+        compact=lambda value:json.dumps(value,separators=(",",":"),ensure_ascii=False).encode()
+        source_bytes=request["source"] if request["mode"]=="current" else (repo/"native/examples"/request["example"]/request["file"]).read_text()
+        proof_original.append({"expected":{"id":request["id"],"example":request["example"],"file":request["file"],"mode":request["mode"],"compiler":"gcc",
+          "sourceSha256":hashlib.sha256(source_bytes.encode()).hexdigest(),"manifestSha256":hashlib.sha256(compact(dict(sorted(manifest.items())))).hexdigest(),
+          "commandSha256":hashlib.sha256(compact(command)).hexdigest(),"translationUnits":17,"budgetMaxSeconds":360,
+          "ackBefore":str(before),"strategy":"original","expectedStatus":"ran"},"lines":lines})
     return result,stages,receipts,lines
 def positive(result,want,source_bytes):
     assert result["status"]=="ran" and result["run"]["exit"]==want["exit"]==0
@@ -80,7 +94,8 @@ with tempfile.TemporaryDirectory(prefix="foundry-native-companion-host-") as tem
             acknowledge(manager,st)
             print("PASS actual cold exact original shadow and warm edited + warm starter fresh GCC",route)
         proof_collect=False
-        subprocess.run(["node",str(repo/"tests/native-companion-receipt-control.cjs")],input=json.dumps({"scope":"actual host compiler only","expected":proof_expected,"lines":proof_lines}),text=True,check=True)
+        assert len(proof_original)==1
+        subprocess.run(["node",str(repo/"tests/native-companion-receipt-control.cjs")],input=json.dumps({"scope":"actual host compiler only","expected":proof_expected,"lines":proof_lines,"original":proof_original[0]}),text=True,check=True)
         route=first["id"];original=source(first,0);edited=source(first,1)
         broken_request=req(route,"current",edited+"\n#error intentional_companion_selected_failure\n")
         broken,progress,receipts,_=runner(manager,broken_request)

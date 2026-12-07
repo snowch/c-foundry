@@ -3,6 +3,23 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),oracle=require('./native-companion-receipt.cjs');
 const input=JSON.parse(fs.readFileSync(0,'utf8'));
 assert.equal(input.scope,'actual host compiler only');const {expected,lines}=input;
+// Actual first original GCC fallback records from the same host worker run.
+// Companion-only expectation metadata must not contaminate the strict
+// original receipt, nor be used to ignore a non-success or foreign field.
+const original=input.original;
+assert.deepEqual(Object.keys(original).sort(),['expected','lines']);
+const originalPass=oracle.verifyCompanionReceipts([original.expected],original.lines);
+assert.equal(originalPass.original.length,1);assert.equal(originalPass.companion.length,0);
+const mixed=oracle.verifyCompanionReceipts([original.expected,...expected],[...original.lines,...lines]);
+assert.equal(mixed.original.length,1);assert.equal(mixed.companion.length,12);
+for(const change of [x=>x.expectedStatus='build-failed',x=>x.strategy='warm',x=>x.unknown='foreign',x=>x.sourceSha256='0'.repeat(64)]){
+ const want=structuredClone(original.expected);change(want);assert.throws(()=>oracle.verifyCompanionReceipts([want],original.lines));
+}
+const wrongRaw=structuredClone(original.lines),prefix='Native worked-example build capacity start ';
+assert.ok(wrongRaw[0].startsWith(prefix));const rawStart=JSON.parse(wrongRaw[0].slice(prefix.length));rawStart.strategy='original';
+wrongRaw[0]=prefix+JSON.stringify(rawStart);assert.throws(()=>oracle.verifyCompanionReceipts([original.expected],wrongRaw));
+console.log('PASS actual first original GCC strict raw receipt + mixed companion sequence and five metadata/identity/raw negatives; host only');
+
 const actual=oracle.verifyCompanionReceipts(expected,lines);assert.equal(actual.companion.length,12);assert.equal(actual.original.length,0);
 const mutate=(label,fn)=>{const copy=structuredClone(lines);const index=copy.findIndex(x=>x.startsWith(oracle.execution)&&JSON.parse(x.slice(oracle.execution.length)).strategy==='warm');const r=JSON.parse(copy[index].slice(oracle.execution.length));fn(r,copy,index);if(copy[index]?.startsWith(oracle.execution))copy[index]=oracle.execution+JSON.stringify(r);assert.throws(()=>oracle.verifyCompanionReceipts(expected,copy),undefined,label);};
 for(const [label,fn] of [

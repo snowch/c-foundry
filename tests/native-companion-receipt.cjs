@@ -37,7 +37,12 @@ function verifyCompanionReceipts(expected,lines,{requireAccelerated=true}={}){
   const r=records.get(want.id),prior=admitted.get(want.example),status=want.expectedStatus||'ran';
   if(!r){
    assert.ok(!requireAccelerated||want.strategy==='original','Expected actual companion route did not execute its qualified path');
-   assert.equal(acks.has(want.id),false);fallback.push(want);admitted.delete(want.example);continue;
+   // These two fields describe companion-oracle expectations, not the
+   // original GCC worker receipt. Validate before removing only those fields.
+   const {strategy,expectedStatus,...originalWant}=want;
+   assert.ok(strategy===undefined||['original','eligible','cold','warm'].includes(strategy));
+   assert.ok(expectedStatus===undefined||expectedStatus==='ran','Original capacity receipt requires a successful run');
+   assert.equal(acks.has(want.id),false);fallback.push(originalWant);admitted.delete(want.example);continue;
   }
   assert.notEqual(want.strategy,'original');assert.ok(!unavailable.has(want.id));assert.equal(r.example,want.example);assert.equal(r.mode,want.mode);assert.equal(r.sourceSha256,want.sourceSha256);
   assert.equal(r.status,status);assert.ok(['cold','warm'].includes(r.strategy));if(want.strategy&&want.strategy!=='eligible')assert.equal(r.strategy,want.strategy);
