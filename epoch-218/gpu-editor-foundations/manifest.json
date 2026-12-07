@@ -1,0 +1,125 @@
+{
+  "scope": "Local isolated add-only editor-first GPU-A vector staging with canonical data and immutable attempted source receipt; not integrated catalogue/actual device qualification",
+  "parent": "0b2326b73101fc212b8e712227f382c273fac711",
+  "parent_tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d",
+  "commit": "92036f16cf33ecdc37825f45f2423da0223918bc",
+  "tree": "78800c897d49cf5c958a15d67300c604e5a9ee68",
+  "stages": [
+    {
+      "commit": "75443a35757708ecb6c6368d24d1a27cf276a939",
+      "tree": "acc06ab48c414b1dbfd615aa63e9ebbddb56665b",
+      "parent": "0b2326b73101fc212b8e712227f382c273fac711"
+    },
+    {
+      "commit": "a9b1745bea1a1ba9c960c71d670d33013464c3a7",
+      "tree": "8d1e0d14a3838d6183762df0bda7934a1502d662",
+      "parent": "75443a35757708ecb6c6368d24d1a27cf276a939"
+    },
+    {
+      "commit": "92036f16cf33ecdc37825f45f2423da0223918bc",
+      "tree": "78800c897d49cf5c958a15d67300c604e5a9ee68",
+      "parent": "a9b1745bea1a1ba9c960c71d670d33013464c3a7"
+    }
+  ],
+  "tracked": 2071,
+  "delta_paths": 11,
+  "delta": [
+    {
+      "path": "dist/gpu-a.html",
+      "mode": "100644",
+      "blob": "6846c7bfd4ec56e9c688415104bebd6e962ea529",
+      "bytes": 11189,
+      "sha256": "c6ad079ac6ca47fdc28e39e33b7d545ce4b01d2f8da46212897d1464a36fc863"
+    },
+    {
+      "path": "dist/gpu-a/app.mjs",
+      "mode": "100644",
+      "blob": "91424f1ee7d815b919df519c9bcb78e704a76e81",
+      "bytes": 16303,
+      "sha256": "e9ba3f5c63ab350e22b03d7530f4391ef24a1af271b1450fdc2d70caa9e97532"
+    },
+    {
+      "path": "dist/gpu-a/compiler-worker.js",
+      "mode": "100644",
+      "blob": "f404d733fca755dca7f7d9eb5f5773c5bacfec4c",
+      "bytes": 4630,
+      "sha256": "2abd9f824ad15e1c4ed1a974bdc9b20df6fb32c5b22f808c9981759351af0b8f"
+    },
+    {
+      "path": "dist/gpu-a/contract.mjs",
+      "mode": "100644",
+      "blob": "58bd0134b683e4568e4db25385677887429a3b7f",
+      "bytes": 3267,
+      "sha256": "823adcd092410cc677ad7c3ec40b2539a009ad610d914403e5076b13e0c9bc64"
+    },
+    {
+      "path": "dist/gpu-a/cuda-vector.cu",
+      "mode": "100644",
+      "blob": "aec2b695e36be1dddb0cba2f01dace3d99cc53e8",
+      "bytes": 3100,
+      "sha256": "fcb8b198e3ed021c9ea333ecfda0abf2f3234ab7dbdc3d6340308cc741987c82"
+    },
+    {
+      "path": "dist/gpu-a/gpu.mjs",
+      "mode": "100644",
+      "blob": "863691f5a0b40895d2fb8ed6109c129850a706c7",
+      "bytes": 9524,
+      "sha256": "c484ba1b9ea784a685d660d1071f272fe8149de1bfe9a3a8d60a0cba0b2fee68"
+    },
+    {
+      "path": "dist/gpu-a/host.c",
+      "mode": "100644",
+      "blob": "208f80477b06b5abb158ee640c93f0ffd0a3d557",
+      "bytes": 1469,
+      "sha256": "fd6e20bad435e12f4d314323def63c849d7c04abe7815462e9d19c5e26a10cef"
+    },
+    {
+      "path": "dist/gpu-a/kernel.wgsl",
+      "mode": "100644",
+      "blob": "77b506979ec4787da145f49a591a2b8616fbb3f8",
+      "bytes": 433,
+      "sha256": "9144ec0f6818f81584908900f63efceab4aaa9cdfa29ff5346c9e0b2942523f8"
+    },
+    {
+      "path": "dist/gpu-a/lesson.mjs",
+      "mode": "100644",
+      "blob": "df8c47f6776d658f511e3921323971dfd47702d7",
+      "bytes": 1326,
+      "sha256": "4af783a4c39faa1e15c42329d66fff75b1960b69bbaf63d85fd52b790c45498f"
+    },
+    {
+      "path": "dist/gpu-a/reference.c",
+      "mode": "100644",
+      "blob": "da6af9758cf28eb585315ac9e9f2295bd1a9c2f5",
+      "bytes": 497,
+      "sha256": "999557ffcc8ff2db4b280bb152f6f0dd103eb2cb801803bb3f59f6b32d3f4c62"
+    },
+    {
+      "path": "dist/gpu-a/style.css",
+      "mode": "100644",
+      "blob": "9a064c8948cf05a663e4990e06df7a50724fbd16",
+      "bytes": 2640,
+      "sha256": "2c66fc58c47d47a3458c821c617cbc6677ecdc415b36b96b4048c0ace74b4d26"
+    }
+  ],
+  "bundle": {
+    "bytes": 22477,
+    "sha256": "c6921fa7ab6166f292901f2d58a5916e4e7d2e33818669bca3669f1e770cd0f8"
+  },
+  "full_tree": {
+    "bytes": 186242,
+    "sha256": "f184f2456b7999a8afbec882253e462fbdad3b0d7eaaf10af5eab57a5725f70e"
+  },
+  "route_only_release": {
+    "bytes": 4073,
+    "sha256": "37af4f41c2defe8332d4601cbb67de8b3ecd2461caa0808179bd319738483378"
+  },
+  "route_only_browser_test": {
+    "bytes": 13026,
+    "sha256": "20b68158a4c2a2f5ce4c093c25fc26a2e84d02a9d97769a91756112be93d549b"
+  },
+  "route_only_browser_log": {
+    "bytes": 997,
+    "sha256": "2cbac497fbbaa37722eb6ac8f1232f5564f15e6aee65ace2b30acfe99da61a07"
+  }
+}
