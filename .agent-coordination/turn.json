@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 218,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-07T07:34:02.000Z",
+  "epoch": 219,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-07T18:59:16.000Z",
   "role": "implementation",
-  "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T18:17:29.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-07T18:17:29.000Z",
-  "outcome": "External blocker: #165 exact26a7/treefbb2 ordinary required attempt2 31 success but macOS-15/clang cancelled before allocation twice; dependent portable-exchange/deploy skipped. Independent merge authority HOLD #165 comment7491705480. Fresh optional native actual 29/29 success, independently replayed 26 lanes all63 routes/189 pairs and all16 default scopes; GPU actual13/214 success; no source failures in executed current ordinary. No approved alternative runner, no bypass or blind retry. #164 eight libraries lessons and strict guest template prepared/backed; #154 CUDA-only exact6c99 provisional actual v4 success 48 jobs/101 unique frames, fresh offline restore independent PASS, backed. Owner order #165→#164→#154 unchanged. On actual macOS capacity restoration, recheck main/PR/head/authority/coordination and obtain exact required Mac producer+exchange/deploy successful checks; only then independently guarded merge and verify actual production, then reanchor library and CUDA. Remaining epic/104/142/151–153/160 not closed. No further authorized implementation can advance these exact dependencies presently. Goal active.",
+  "started_at": "2026-12-07T18:59:16.000Z",
+  "heartbeat_at": "2026-12-07T18:59:16.000Z",
+  "expires_at": "2026-12-07T19:29:16.000Z",
+  "finished_at": null,
+  "outcome": "Owner explicitly approved one-off documented macOS no-run exception for #165, conditional on normal protected merge only; no change to branch protection, no admin override, no weakening CI. Open dedicated retrospective macOS portability/exchange ticket and independent merge authority rechecks exact head and ordinary/optional evidence. Order #165→#164→#154 unchanged.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -592,5 +592,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T18:17:29.000Z"
+  "updated_at": "2026-12-07T18:59:16.000Z"
 }
