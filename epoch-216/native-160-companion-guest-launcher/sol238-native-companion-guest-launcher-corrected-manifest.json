@@ -1,0 +1,102 @@
+{
+  "scope": "Corrected optional read-only four-route origin-served external-blocked actual Browser Linux trial launcher; unchanged d3e full site and exact741aa helper; no saved offline/default/runtime/remote/guest success claim",
+  "supersedesLocalProposal": "e96a019d0d7e8c23b41477a527d66a23559ccc7c",
+  "parent": {
+    "sha": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+    "tree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b"
+  },
+  "target": {
+    "sha": "8564a048d0b6461e04b9ee2653eee0bb6c0363ab",
+    "tree": "0b50a23a309858dc6d624373def018b9d5d0d91e"
+  },
+  "lockedSiteSource": {
+    "sha": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "tree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138"
+  },
+  "trialSource": {
+    "sha": "741aa70d25889e187df47f9b63042c5cac92d949",
+    "tree": "3141ecff81da17e2909127abe393e61dbeb33443"
+  },
+  "branch": "experiment/216-native-companion-guest",
+  "bundle": {
+    "path": "/dev/shm/sol238-native-companion-guest-launcher-corrected.bundle",
+    "bytes": 84042,
+    "sha256": "325967546c6e03e7b3aa400136bf4091e11950c92ab414650adbd6096b03e71d",
+    "header": "# v2 git bundle\n-8cdf94ae43813f8f3b47092409cac3baf832cdc6 Default Course contents to Part 1, Chapter 1 (#161)\n8564a048d0b6461e04b9ee2653eee0bb6c0363ab refs/heads/experiment/216-native-companion-guest"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/native-companion-guest-experiment.yml",
+      "bytes": 5131,
+      "sha256": "27fabe54b63e63fad3b91132fe0f73cf2e6097e9bcef017f13ad099c3a27f508",
+      "gitBlob": "fec1bfb9f8f832e0c918207d6e07991e7072d9e0"
+    },
+    {
+      "path": "experiments/native-companion-guest/README.md",
+      "bytes": 7779,
+      "sha256": "066134eb0e038fdae923f17de5cc0fb99c06b78b4bf8901fd46996a8e50ac75a",
+      "gitBlob": "0b10314e2fa613c26ef3712767819328de112324"
+    },
+    {
+      "path": "experiments/native-companion-guest/browser.cjs",
+      "bytes": 6569,
+      "sha256": "25430948e6ce9558ed59dfec2ce026a34b730e7c65025993f66489049a252bd8",
+      "gitBlob": "d1ae1764c826fb3b64218bb3a85786ece4b83252"
+    },
+    {
+      "path": "experiments/native-companion-guest/guest.py",
+      "bytes": 13941,
+      "sha256": "087bec51c5075d896cf42afa343bc0b31b48011609cd3a34d3e91492a4bf8b60",
+      "gitBlob": "4813ea6d51cfd0bb69012a2c2aa543843d5a68a8"
+    },
+    {
+      "path": "experiments/native-companion-guest/lock.json",
+      "bytes": 275273,
+      "sha256": "9539db4827e11a0dfd9fec83473af04f64a6bea21ca9d43e4e375aa076d96610",
+      "gitBlob": "b29b578d2c39df70a4c52ced52c8f2a4d206b57d"
+    },
+    {
+      "path": "experiments/native-companion-guest/run.py",
+      "bytes": 79634,
+      "sha256": "c4c1c3cda4f277238843a8c591c3656af03f80c209a393b528663f9682a82b05",
+      "gitBlob": "66593a41f8ccd67b221dad12aecf3a311728f6a7"
+    }
+  ],
+  "localHostOnlyControls": {
+    "control.py": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/control.py",
+      "bytes": 1341,
+      "sha256": "01e2caf1b28765bba6135f8063794dbe6b7ab080c6aacfc4070d0cd4b8bc5cbc"
+    },
+    "check_oracle.py": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/check_oracle.py",
+      "bytes": 13383,
+      "sha256": "6ba830816d5d49e9823c568ef2e48e9d3185fb023843c86fda3b2bd648cda7e3"
+    },
+    "oracle-controls-final.log": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/oracle-controls-final.log",
+      "bytes": 2770,
+      "sha256": "e61c6a033317e4e95eeb1dc258504d0c59ce472a29b2b9cd20fae204038e1f41"
+    },
+    "actual-host-raw-final.txt.gz": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/actual-host-raw-final.txt.gz",
+      "bytes": 70407,
+      "sha256": "035cd99a21a2a9fb290ed328edd02a72a9908be32555efa865a061333b43b48f"
+    },
+    "provenance-final.log": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/provenance-final.log",
+      "bytes": 174,
+      "sha256": "dd44de7d94ced1a4dc5902dfbea7ff8681725651d57ac23c2c49b384cdbca5fe"
+    },
+    "public-trial-evidence.log": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/public-trial-evidence.log",
+      "bytes": 1590,
+      "sha256": "33b0a25db777822eb8b4380be7bfdab73d7b6af70c76ad43327c089f2bff75e7"
+    },
+    "source-bundle-actual.log": {
+      "path": "/dev/shm/sol238-native-companion-guest-oracle-host/source-bundle-actual.log",
+      "bytes": 83,
+      "sha256": "91fed7a12c305ab347a9d5d5da019aa81510e41e6cae8e730a1aa7c3eb003b65"
+    }
+  }
+}
