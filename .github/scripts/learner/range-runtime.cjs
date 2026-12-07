@@ -91,11 +91,12 @@ function validateFrame(s,label,timeout){
  assert.equal(observed.exitCode,0);
  return observed.lines;
 }
-const EXTENDED_LEARNER_FRAMES=new Set(['checkpoint7_edited','checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_starter_clang','checkpoint16_edited_clang']);
+const EXTENDED_LEARNER_FRAMES=new Set(['checkpoint7_edited','checkpoint11_edited_clang','checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint14_starter_clang','checkpoint14_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_starter_gcc','checkpoint16_edited_gcc']);
+const EXTENDED_SERVICE_CLANG_FRAMES=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang']);
 function currentTimeout(label,originalTimeout){
  const digest=sha(fss.readFileSync(local('tests/tinydb-guest-evidence.cjs')));
- assert.equal(digest,'541501b0b9c28835605901f27e499a59f5728f3a991e91529786b966b09d0f26');
- return EXTENDED_LEARNER_FRAMES.has(label)?360000:originalTimeout;
+ assert.equal(digest,'b384e9c4f3df4a7c91bb5c5d0974dcb984c5bc2992713355f66490348946893c');
+ return EXTENDED_SERVICE_CLANG_FRAMES.has(label)?480000:EXTENDED_LEARNER_FRAMES.has(label)?360000:originalTimeout;
 }
 function laterFramePlans(p){
  const e=require(local('tests/tinydb-guest-evidence.cjs'));

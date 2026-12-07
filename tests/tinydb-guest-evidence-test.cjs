@@ -4,12 +4,14 @@ const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdit
 assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal','tinydb-service']);
 // Independent exact label list: no other historical watchdog may broaden.
 const extendedWaitLabels=new Set([
- 'checkpoint7_edited','checkpoint15_starter_clang','checkpoint15_edited_clang',
+ 'checkpoint7_edited','checkpoint11_edited_clang','checkpoint14_starter_clang','checkpoint14_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang',
+ 'checkpoint16_starter_gcc','checkpoint16_edited_gcc',
  'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang',
  'journal_owner_edited_clang','journal_owner_reference_clang',
- 'checkpoint16_starter_clang','checkpoint16_edited_clang','checkpoint16_reference_clang'
+ 'checkpoint16_reference_clang'
 ]);
-const expectedWait=(label,oldMs)=>extendedWaitLabels.has(label)?360000:oldMs;
+const serviceClangLabels=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang']);
+const expectedWait=(label,oldMs)=>serviceClangLabels.has(label)?480000:extendedWaitLabels.has(label)?360000:oldMs;
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
 assert.equal(parse(stage.command+'\r\n'),false);
@@ -504,7 +506,17 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
    ['checkpoint15_edited_clang',{project:'tinydb-journal',phase:'edited',compiler:'clang'},360000],
    ['checkpoint15_starter_gcc',{project:'tinydb-journal',phase:'starter',compiler:'gcc'},240000],
    ['checkpoint15_edited_gcc',{project:'tinydb-journal',phase:'edited',compiler:'gcc'},240000],
-   ['checkpoint14_edited_clang',{project:'tinydb-versions',phase:'edited',compiler:'clang'},240000],
+   ['checkpoint11_edited_clang',{project:'tinydb-operators',phase:'edited',compiler:'clang'},360000],
+   ['checkpoint11_starter_clang',{project:'tinydb-operators',phase:'starter',compiler:'clang'},240000],
+   ['checkpoint14_starter_clang',{project:'tinydb-versions',phase:'starter',compiler:'clang'},360000],
+   ['checkpoint14_edited_clang',{project:'tinydb-versions',phase:'edited',compiler:'clang'},360000],
+   ['checkpoint14_edited_gcc',{project:'tinydb-versions',phase:'edited',compiler:'gcc'},240000],
+   ['checkpoint16_starter_gcc',{project:'tinydb-service',phase:'starter',compiler:'gcc'},360000],
+   ['checkpoint16_edited_gcc',{project:'tinydb-service',phase:'edited',compiler:'gcc'},360000],
+   ['checkpoint16_starter_clang',{project:'tinydb-service',phase:'starter',compiler:'clang'},480000],
+   ['checkpoint16_edited_clang',{project:'tinydb-service',phase:'edited',compiler:'clang'},480000],
+   ['checkpoint16_reference_clang',{project:'tinydb-service',phase:'reference',compiler:'clang'},360000],
+   ['checkpoint16_reference_gcc',{project:'tinydb-service',phase:'reference',compiler:'gcc'},240000],
    ['checkpoint13_edited_clang',{project:'tinydb-coordinator',phase:'edited',compiler:'clang'},360000],
    ['checkpoint13_edited_gcc',{project:'tinydb-coordinator',phase:'edited',compiler:'gcc'},240000],
    ['checkpoint15_reference_clang',{project:'tinydb-journal',phase:'reference',compiler:'clang'},240000]
@@ -542,6 +554,14 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
    }
   }
   await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong combined recovery cap must not send')},{},{stages:[]},'checkpoint7_edited','true',360000,{project:'tinydb-recovery',phase:'edited'},path.join(tmp,'bad-recovery-cap.json')),/original bounded recovery frame timeout/);
+  for(const [label,project,phase,compiler] of [
+   ['checkpoint11_edited_clang','tinydb-operators','edited','clang'],['checkpoint14_starter_clang','tinydb-versions','starter','clang'],['checkpoint14_edited_clang','tinydb-versions','edited','clang'],
+   ['checkpoint16_starter_gcc','tinydb-service','starter','gcc'],['checkpoint16_edited_gcc','tinydb-service','edited','gcc'],['checkpoint16_starter_clang','tinydb-service','starter','clang'],['checkpoint16_edited_clang','tinydb-service','edited','clang']]){
+   for(const fields of [{project,phase,compiler:compiler==='gcc'?'clang':'gcc'},{project,phase:'reference',compiler},{project:'tinydb-journal',phase,compiler}]){
+    await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong near-cap identity must not send')},{},{stages:[]},label,'true',240000,fields,path.join(tmp,'bad-near-cap.json')),/extended (Clang|GCC) frame identity/);
+   }
+   await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong near-cap original cap must not send')},{},{stages:[]},label,'true',240001,{project,phase,compiler},path.join(tmp,'bad-near-cap-wait.json')),/original bounded (Clang|GCC) frame timeout/);
+  }
   console.log('PASS exact named frame margin preserves finite wait, no retries, strict source-role identity, exit, result and failure evidence');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});

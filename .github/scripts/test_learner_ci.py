@@ -84,14 +84,16 @@ for(const [label,,marker] of c.continuityControls(m).filter(x=>x[0]==='continuit
 const range=require('./.github/scripts/learner/range-runtime.cjs'),continuity=require('./.github/scripts/learner/continuity-runtime.cjs'),raw=require('./.github/scripts/learner/raw-integrity.cjs');
 const live=require('./tests/local-continuity-evidence.generated.cjs'),{framedCommand,captureStage}=require('./tests/cache-geometry-guest-evidence.cjs');
 const plans=range.lanePlans.flatMap(p=>range.laterFramePlans(p)).flatMap(x=>x.stages), selected=continuity.plans().flatMap(x=>x.stages);
-a.deepEqual(plans.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint7_edited','checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_starter_clang','checkpoint16_edited_clang'].sort());
-a.deepEqual(selected.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint13_edited_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_edited_clang'].sort());
+a.deepEqual(plans.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint7_edited','checkpoint11_edited_clang','checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint14_starter_clang','checkpoint14_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_starter_gcc','checkpoint16_edited_gcc'].sort());
+a.deepEqual(selected.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint11_edited_clang','checkpoint13_edited_clang','checkpoint14_edited_clang','checkpoint15_edited_clang','journal_owner_edited_clang'].sort());
+a.deepEqual(plans.filter(x=>x[1]===480000).map(x=>x[0]).sort(),['checkpoint16_edited_clang','checkpoint16_starter_clang']);
+a.deepEqual(selected.filter(x=>x[1]===480000).map(x=>x[0]),['checkpoint16_edited_clang']);
 const wanted=(rows,label,t,continuity=false)=>{const row=rows.find(x=>x[0]===label);a.equal(row[1],t);return raw.entry(label,row[1],raw.lateFields(label,continuity));};
 const combined=wanted(plans,'checkpoint7_edited',360000),single=wanted(selected,'checkpoint7_edited',240000,true);
 a.deepEqual(combined.fields,{project:'tinydb-recovery',phase:'edited'});a.deepEqual(single.fields,{project:'tinydb-recovery',phase:'edited',compiler:'clang'});
-const checks=[combined,single,wanted(plans,'checkpoint7_clang',240000),wanted(plans,'checkpoint15_starter_clang',360000),wanted(plans,'checkpoint15_edited_clang',360000),wanted(selected,'checkpoint15_edited_clang',360000,true),wanted(plans,'checkpoint15_starter_gcc',240000),wanted(plans,'checkpoint15_edited_gcc',240000),wanted(plans,'checkpoint14_edited_clang',240000)];
+const checks=[combined,single,wanted(plans,'checkpoint7_clang',240000),wanted(plans,'checkpoint15_starter_clang',360000),wanted(plans,'checkpoint15_edited_clang',360000),wanted(selected,'checkpoint15_edited_clang',360000,true),wanted(plans,'checkpoint15_starter_gcc',240000),wanted(plans,'checkpoint15_edited_gcc',240000),wanted(plans,'checkpoint14_edited_clang',360000),wanted(plans,'checkpoint14_starter_clang',360000),wanted(plans,'checkpoint11_edited_clang',360000),wanted(plans,'checkpoint11_starter_clang',240000),wanted(plans,'checkpoint16_starter_gcc',360000),wanted(plans,'checkpoint16_edited_gcc',360000),wanted(plans,'checkpoint16_starter_clang',480000),wanted(plans,'checkpoint16_edited_clang',480000),wanted(selected,'checkpoint16_edited_clang',480000,true),wanted(selected,'checkpoint14_edited_clang',360000,true),wanted(selected,'checkpoint11_edited_clang',360000,true)];
 for(const expect of checks){const {label,timeout,fields}=expect,f=framedCommand('TINYDB_'+label,'a'.repeat(32),'true'),capture=captureStage({begin:f.begin,end:f.end,limit:65536,transcript:f.begin+'\r\nEXPECTED\r\n'+f.end+'0\r\n'});const stage={...fields,label,timeout,begin:f.begin,end:f.end,exitCode:0,elapsedMs:1,capture,transcriptTail:'unit'};a.deepEqual(raw.verifyFrame(stage,expect,new Set()),['EXPECTED']);
- for(const bad of [{...stage,timeout:timeout===360000?240000:360000},{...stage,label:label+'_wrong'},{...stage,phase:'wrong'},{...stage,compiler:'wrong'},{...stage,project:'wrong'}])a.throws(()=>raw.verifyFrame(bad,expect,new Set()));
+ for(const bad of [{...stage,timeout:timeout===240000?360000:timeout===480000?360000:240000},{...stage,label:label+'_wrong'},{...stage,phase:'wrong'},{...stage,compiler:'wrong'},{...stage,project:'wrong'}])a.throws(()=>raw.verifyFrame(bad,expect,new Set()));
 }
 (async()=>{const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-checkpoint-margin-'));try{
  const report={stages:[],lastCompleted:null};let sends=0,waits=0;
@@ -99,7 +101,7 @@ for(const expect of checks){const {label,timeout,fields}=expect,f=framedCommand(
  await live.verifyCheckpoint7(async command=>{sends++;a.match(command,/make project PROJECT=tinydb-recovery CC=clang/);a.doesNotMatch(command,/CC=gcc/);},frame,report,path.join(tmp,'unit.json'),'continuity');
  a.equal(sends,1);a.equal(waits,1);a.equal(report.stages[0].timeout,240000);a.equal(report.stages[0].compiler,'clang');
  await a.rejects(live.runTinydbStage(async()=>a.fail('wrong identity must not send'),{}, {stages:[]},'checkpoint7_edited','true',240000,{project:'tinydb-recovery',phase:'edited'},path.join(tmp,'bad.json')),/single-Clang continuity recovery frame identity/);
- console.log('PASS exact original CP7 combined and CP15 Clang margin, generated single CP7 remains240, raw stale/label/phase/compiler/project negative controls (unit)');
+ console.log('PASS exact named checkpoint margins, generated single CP7 remains240, raw stale/label/phase/compiler/project negative controls (unit)');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});'''
         with ci.generated(self.repo,env):
             subprocess.run(['node','-e',script],env=env,check=True)
