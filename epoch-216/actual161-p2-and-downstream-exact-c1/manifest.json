@@ -1,0 +1,3170 @@
+{
+  "scope": "local exact 20-stage P2A/B + G/prefetch/P0/#151\u2013153 on actual merged #161; independent review/hosted/publication HOLD; no remote",
+  "actual_main": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "actual_tree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "actual_parent": "cda543055b36840c1630209bb026e9f912623132",
+  "reviewed_pr_head": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "final": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+  "tree": "10f010cbd4e502149e048877803ea9320adedcbf",
+  "ref": "refs/heads/prepared/epoch-233/downstream-on-actual161-c1",
+  "repository": "/dev/shm/sol233-actual161-reanchor-c1.git",
+  "base_repository": "/dev/shm/sol233-actual161-base-c1.git",
+  "restore_repository": "/dev/shm/sol233-actual161-restore-c1.git",
+  "stages": [
+    {
+      "stage": 1,
+      "old_commit": "073be93af5e6465b1755a8ee9fcfd41a89762c0a",
+      "old_tree": "5adfbf08130913d78ddbe25699334cbd637fb4c8",
+      "old_parent": "cda543055b36840c1630209bb026e9f912623132",
+      "new_commit": "cde9de0e7b9481b37e02d286231a4049502f938e",
+      "new_tree": "633d0649986e1f43e3c1eda92b490b003f7ca7e7",
+      "parent": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+      "original_authored_paths": 57,
+      "new_stage_paths": 58,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "99492dfce7119a1dcf4fa8bfd55c6286590f2402",
+          "bytes": 251812,
+          "sha256": "28e37c04845118df1fe866ad3d666ce2674b9ea026e32231587a410d33807e13"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "a410bceacba191a2c9e990aab648a84437e0a0b3",
+          "bytes": 1751400,
+          "sha256": "67c6fd4f535e140bba32e4aa1275874b149dd93c148e9b589af6f1956c66fb1e"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "5a68d945014cfdd45dc614482ca7da061d3c8b14",
+          "bytes": 48915,
+          "sha256": "6efefa96a217ad05ea7c6e8beb1334e07d936d8841a516c83211033f7cb29c0e"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "59a76ba48cfd2ab332c32d04ab27cc83781895c3",
+          "bytes": 5487,
+          "sha256": "1f55e8310577a90708e599d1d5ee9a2e61dfe3c581fdbe48a762a486169ae725"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "a3edc5489a283291646145f53e2d168ac1328fe6",
+          "bytes": 19476,
+          "sha256": "fc64050e274f6e2036e45bb0185f8af9ca6cd217f869769555451a5b96e11404"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "23c1ebe9560084133e0ea8bb682cd712383a3e75",
+          "bytes": 39862,
+          "sha256": "68de57e0b5c860b523d6569c056e8baf3a112100f9b9dead59c55b7916def429"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "5213de5d4cf3ba533d8d48873624889fdd03c874",
+          "bytes": 34774,
+          "sha256": "0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 50,
+      "archive": {
+        "members": 1473,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1751400
+      }
+    },
+    {
+      "stage": 2,
+      "old_commit": "22233d1a1723f38ce1ed54e285bb06baf736c623",
+      "old_tree": "a0cc42013032c8139873c9dec8681c4bcba254cc",
+      "old_parent": "073be93af5e6465b1755a8ee9fcfd41a89762c0a",
+      "new_commit": "4fe4c6b42b12fa299669fd234a1d1ce9515d9fba",
+      "new_tree": "9cfce52f03c45506647f30d786ebc1c6cb8319fc",
+      "parent": "cde9de0e7b9481b37e02d286231a4049502f938e",
+      "original_authored_paths": 53,
+      "new_stage_paths": 53,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "4a6cc841a779e13a45fad7415fb2e89c04fa72a7",
+          "bytes": 252488,
+          "sha256": "4e5a2b973876769c7479e30d40e40c6eb07f86de6bb3b98c24fe95d38f58a34d"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "1d3c16abc1f205eb81f4e8485ec9041f60d19352",
+          "bytes": 1769429,
+          "sha256": "179f81527660b9b35fff1c9dc4e17c882899186f5c51a7d74ec3c50b3648c1b8"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "5a68d945014cfdd45dc614482ca7da061d3c8b14",
+          "bytes": 48915,
+          "sha256": "6efefa96a217ad05ea7c6e8beb1334e07d936d8841a516c83211033f7cb29c0e"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "59a76ba48cfd2ab332c32d04ab27cc83781895c3",
+          "bytes": 5487,
+          "sha256": "1f55e8310577a90708e599d1d5ee9a2e61dfe3c581fdbe48a762a486169ae725"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "a3edc5489a283291646145f53e2d168ac1328fe6",
+          "bytes": 19476,
+          "sha256": "fc64050e274f6e2036e45bb0185f8af9ca6cd217f869769555451a5b96e11404"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 50,
+      "archive": {
+        "members": 1477,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1769429
+      }
+    },
+    {
+      "stage": 3,
+      "old_commit": "79ec19db243e0e3b69073643565a01598fcd6aaa",
+      "old_tree": "e8d3ae11d61caa13047286d46d2b91b25ab41f11",
+      "old_parent": "22233d1a1723f38ce1ed54e285bb06baf736c623",
+      "new_commit": "34c83a032f48e29417368c2ff8534520a9f915e5",
+      "new_tree": "fc1318b8188490ec5f714c16ded652c0067594da",
+      "parent": "4fe4c6b42b12fa299669fd234a1d1ce9515d9fba",
+      "original_authored_paths": 21,
+      "new_stage_paths": 21,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "4fccd426f2fd26bf70fcd5931221131a7e52859e",
+          "bytes": 252658,
+          "sha256": "f72a6fa7e46414f7867440cd5bd38ac29ae618b370dcc0aa1aca6189e8fc38aa"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "deb3b1817efa78a717bc2bd9f60ca06b6be488a8",
+          "bytes": 1773398,
+          "sha256": "2959ae0ceeb96f18c9712254bb5e673f6ebb746b59e2b629e143a617457be7e3"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "5a68d945014cfdd45dc614482ca7da061d3c8b14",
+          "bytes": 48915,
+          "sha256": "6efefa96a217ad05ea7c6e8beb1334e07d936d8841a516c83211033f7cb29c0e"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "fb1568ef725e357e7bf89d730acf76abfd8d4f06",
+          "bytes": 5656,
+          "sha256": "bcb5ced7357ea991d9d3e14f63b806b153a10e373e3b33bb2524fed7bc6768f5"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "a3edc5489a283291646145f53e2d168ac1328fe6",
+          "bytes": 19476,
+          "sha256": "fc64050e274f6e2036e45bb0185f8af9ca6cd217f869769555451a5b96e11404"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 52,
+      "archive": {
+        "members": 1478,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1773398
+      }
+    },
+    {
+      "stage": 4,
+      "old_commit": "65ebceb09c7d380abcac8922d4f62dee58dea5bf",
+      "old_tree": "20982f967a8eba6ee2b62a4c977343d5dc9cfe5e",
+      "old_parent": "79ec19db243e0e3b69073643565a01598fcd6aaa",
+      "new_commit": "dfa82858bc289105370b8858b48f4254f298c2f2",
+      "new_tree": "99df59af5959e1c3be094e7b82a43015a80b28ba",
+      "parent": "34c83a032f48e29417368c2ff8534520a9f915e5",
+      "original_authored_paths": 62,
+      "new_stage_paths": 63,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "39e208341915215f7ee9fc97e10da9dc7de5d3ad",
+          "bytes": 255238,
+          "sha256": "94d34cd210df4f0b7812137567dc6232c8e4b0cae50533b0733a2c9f8464c223"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "893c70cd4e71fced9b1c1289ff020b304c169265",
+          "bytes": 1798741,
+          "sha256": "aeb3587adf32360f32fb23a96369037d1e2e4d320c05d2d4c26585f86d9982c3"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "1181c5d0f2bb5a88b052c30779ec42ef603037a1",
+          "bytes": 60227,
+          "sha256": "18e5de96b86f6305343b570f002a5b6b2ffb2f81a16ec0d8481990761c260e42"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "343275eed7d75ac91f70f983bca7bf70202fa89d",
+          "bytes": 5703,
+          "sha256": "1c5c3478b735eecde96a891215aa74d17e03e9cff44875ce58f0c3d37d938075"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 53,
+      "archive": {
+        "members": 1493,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1798741
+      }
+    },
+    {
+      "stage": 5,
+      "old_commit": "aee96f59d1341ea0ba4e5e879b252ccbaa66b168",
+      "old_tree": "7d584601bf84f821bf7c59c9fffe52a456334fc9",
+      "old_parent": "65ebceb09c7d380abcac8922d4f62dee58dea5bf",
+      "new_commit": "4d6eb4a22cf304cccfb0c6c2e2e2d1e0efa9727b",
+      "new_tree": "c2356870a942b6e40d231e52016c3e028839939e",
+      "parent": "dfa82858bc289105370b8858b48f4254f298c2f2",
+      "original_authored_paths": 2,
+      "new_stage_paths": 2,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "39e208341915215f7ee9fc97e10da9dc7de5d3ad",
+          "bytes": 255238,
+          "sha256": "94d34cd210df4f0b7812137567dc6232c8e4b0cae50533b0733a2c9f8464c223"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "893c70cd4e71fced9b1c1289ff020b304c169265",
+          "bytes": 1798741,
+          "sha256": "aeb3587adf32360f32fb23a96369037d1e2e4d320c05d2d4c26585f86d9982c3"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "1181c5d0f2bb5a88b052c30779ec42ef603037a1",
+          "bytes": 60227,
+          "sha256": "18e5de96b86f6305343b570f002a5b6b2ffb2f81a16ec0d8481990761c260e42"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "343275eed7d75ac91f70f983bca7bf70202fa89d",
+          "bytes": 5703,
+          "sha256": "1c5c3478b735eecde96a891215aa74d17e03e9cff44875ce58f0c3d37d938075"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 53,
+      "archive": null
+    },
+    {
+      "stage": 6,
+      "old_commit": "6d9502499e7d4883afd04898af5242f03fd08943",
+      "old_tree": "f0431b7b1a51ea1cd47c9b61fc504a5d3c863438",
+      "old_parent": "aee96f59d1341ea0ba4e5e879b252ccbaa66b168",
+      "new_commit": "b03cff99c42925d75acb0bdeec40bc34f5691675",
+      "new_tree": "a90a19874c78cf8091d145ecc11e5a3249b5907f",
+      "parent": "4d6eb4a22cf304cccfb0c6c2e2e2d1e0efa9727b",
+      "original_authored_paths": 27,
+      "new_stage_paths": 27,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "343275eed7d75ac91f70f983bca7bf70202fa89d",
+          "bytes": 5703,
+          "sha256": "1c5c3478b735eecde96a891215aa74d17e03e9cff44875ce58f0c3d37d938075"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 53,
+      "archive": {
+        "members": 1493,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1802203
+      }
+    },
+    {
+      "stage": 7,
+      "old_commit": "6f61a93e4a384eb729d29086f291a4058087ee63",
+      "old_tree": "324a9d30d1187894bdb215111506c695c1c723bf",
+      "old_parent": "6d9502499e7d4883afd04898af5242f03fd08943",
+      "new_commit": "b418cc6b83634f8513d7b88cbac7f109e4f786cc",
+      "new_tree": "9c56856f32deca8f6d30029681e23e1a5c630f67",
+      "parent": "b03cff99c42925d75acb0bdeec40bc34f5691675",
+      "original_authored_paths": 2,
+      "new_stage_paths": 2,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 8,
+      "old_commit": "6ab250f4e837e45d3a5812bc4fe4ee2160f800c7",
+      "old_tree": "ecfbff4949c888030b6e74371d20785a68856f7b",
+      "old_parent": "6f61a93e4a384eb729d29086f291a4058087ee63",
+      "new_commit": "ae3197e43cb223e07c212d5455f0d74f97abfa68",
+      "new_tree": "c7cca3188df30590ee8ca47e1ee887193b791b17",
+      "parent": "b418cc6b83634f8513d7b88cbac7f109e4f786cc",
+      "original_authored_paths": 1,
+      "new_stage_paths": 1,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 9,
+      "old_commit": "c3aada0c43fc83a18d07978aab76d88747d3595d",
+      "old_tree": "ae7a25306503cb9d1f499db55f1e69f413b42738",
+      "old_parent": "6ab250f4e837e45d3a5812bc4fe4ee2160f800c7",
+      "new_commit": "466bdc24884432b3b87cdc5f14a55c5ef2296950",
+      "new_tree": "ef493158f0ee433d4d7ceb8a19c7a75c509fbe4c",
+      "parent": "ae3197e43cb223e07c212d5455f0d74f97abfa68",
+      "original_authored_paths": 1,
+      "new_stage_paths": 1,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 10,
+      "old_commit": "9a6513d84a65c4f6870718bb465afd1e73d824ee",
+      "old_tree": "7728b744c65b97d040ef5779c0729705c876735e",
+      "old_parent": "c3aada0c43fc83a18d07978aab76d88747d3595d",
+      "new_commit": "add0b55fd754bf462ffa497d79159a1adacd0ae0",
+      "new_tree": "ca5ab48a46b96b7c0a989b2710d7d5a6f826649b",
+      "parent": "466bdc24884432b3b87cdc5f14a55c5ef2296950",
+      "original_authored_paths": 1,
+      "new_stage_paths": 1,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 11,
+      "old_commit": "9a9797c257840d22ee5a04328a13016f8d56262c",
+      "old_tree": "2db7c41c852391d590b17b0a9f9ce2cfccd2640b",
+      "old_parent": "9a6513d84a65c4f6870718bb465afd1e73d824ee",
+      "new_commit": "c8131c89182f1ab84152597fe22299b38a08c686",
+      "new_tree": "58acec32e827f1c4dd393ae9ed1b62c0e4169d73",
+      "parent": "add0b55fd754bf462ffa497d79159a1adacd0ae0",
+      "original_authored_paths": 1,
+      "new_stage_paths": 1,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 12,
+      "old_commit": "08424680e8b111b2d56e57c446ac3a98256af4cf",
+      "old_tree": "f0b68d1164e899ab183b4907b70e56b9dc86b521",
+      "old_parent": "9a9797c257840d22ee5a04328a13016f8d56262c",
+      "new_commit": "366e786a7368aec7519116556bbe31674129180c",
+      "new_tree": "16030a1e8e5cf95118ce0bf764e65ccf875ba316",
+      "parent": "c8131c89182f1ab84152597fe22299b38a08c686",
+      "original_authored_paths": 1,
+      "new_stage_paths": 1,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "51471f9cf393bca374fdcc9e0a07a28a24573833",
+          "bytes": 255238,
+          "sha256": "7a8c7be6758ec92dc335c746a3ec32fbe0fc03f6fe5b3a954f8b925add97df63"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "2ec5a6eddb24b3436ee973a2226dfa580d4d89c8",
+          "bytes": 1802203,
+          "sha256": "d691dc112e8d4eb6244351c23f3eb6f60e8819bee29d04c0ba4f3e71f87cbf6f"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": null
+    },
+    {
+      "stage": 13,
+      "old_commit": "e166a8a62f7d45ab2b3176bb25182fee4ca34013",
+      "old_tree": "529fd353a9be819822b6431fdf1c0bfcd055716b",
+      "old_parent": "08424680e8b111b2d56e57c446ac3a98256af4cf",
+      "new_commit": "4c118ea5fc9c48ac5cc4aec932d95f57543c901e",
+      "new_tree": "4722e9ac640bc73830cd1d94a494760ba6769e80",
+      "parent": "366e786a7368aec7519116556bbe31674129180c",
+      "original_authored_paths": 19,
+      "new_stage_paths": 19,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "8eb610562461d108c34fe67579479c21b99530ae",
+          "bytes": 255915,
+          "sha256": "b3fa0ee501c56576619b2f839861fe3e5389579dad7f49e40b7502c1703ee616"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "7444f04e24087cc3c76510b2ad95c0eab5be44c4",
+          "bytes": 1807918,
+          "sha256": "f862c64e16283133a9b355164b62c42aabd9a1f913442ed164bc3222557b0123"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "0d14d40c9bb20d11982f31c8b1b4739c3e8905ae",
+          "bytes": 5756,
+          "sha256": "5cf1f38bdea9b5b410db6e398075541276219a46c13af2dc16b26d42beab58f4"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 54,
+      "archive": {
+        "members": 1497,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1807918
+      }
+    },
+    {
+      "stage": 14,
+      "old_commit": "f65488e35e3071e36bb14d3e23ff6e8ce0163682",
+      "old_tree": "267ee7ed01913e7af4aaaeedc922ee13221ea83a",
+      "old_parent": "e166a8a62f7d45ab2b3176bb25182fee4ca34013",
+      "new_commit": "b73df742227e3e8d398962d493e4cd96dfd29c61",
+      "new_tree": "732e84da050eb46693008daa39f46bc502a3a9bd",
+      "parent": "4c118ea5fc9c48ac5cc4aec932d95f57543c901e",
+      "original_authored_paths": 12,
+      "new_stage_paths": 12,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "0fa457148362b50e81108f72940ce573739d090a",
+          "bytes": 255915,
+          "sha256": "a444c4cdffda3ba342fb27cf5c70cf1e1296f8a859f8c6ede5bd513a5b578cbb"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "bd7232bb278c3edb5ecc26183db25b94082acf15",
+          "bytes": 1808936,
+          "sha256": "7525fe80a1b65240911807d2e38209d89a9d324a76e2d8e2b5213ecd2563c201"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "fd3f1ad60e0056de0bbeccdb10e518860ec82365",
+          "bytes": 5838,
+          "sha256": "f893b167bc587a93496f38287e21b4b1131b192f721133f4a7578eadfcd02c45"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 55,
+      "archive": {
+        "members": 1497,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1808936
+      }
+    },
+    {
+      "stage": 15,
+      "old_commit": "90a3e9165cc30b26cc67fe8dfe21b98038752eef",
+      "old_tree": "ece07da38d68b201c44f7b22059d5335959886c4",
+      "old_parent": "f65488e35e3071e36bb14d3e23ff6e8ce0163682",
+      "new_commit": "9690e1d3c03ab019fd9c9d5369526aa2fefa57b7",
+      "new_tree": "70d682cc125667b28d4ac96451144c0900543cab",
+      "parent": "b73df742227e3e8d398962d493e4cd96dfd29c61",
+      "original_authored_paths": 5,
+      "new_stage_paths": 5,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "0fa457148362b50e81108f72940ce573739d090a",
+          "bytes": 255915,
+          "sha256": "a444c4cdffda3ba342fb27cf5c70cf1e1296f8a859f8c6ede5bd513a5b578cbb"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "bd7232bb278c3edb5ecc26183db25b94082acf15",
+          "bytes": 1808936,
+          "sha256": "7525fe80a1b65240911807d2e38209d89a9d324a76e2d8e2b5213ecd2563c201"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "fd3f1ad60e0056de0bbeccdb10e518860ec82365",
+          "bytes": 5838,
+          "sha256": "f893b167bc587a93496f38287e21b4b1131b192f721133f4a7578eadfcd02c45"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 55,
+      "archive": null
+    },
+    {
+      "stage": 16,
+      "old_commit": "76d54684fd91f0791e019e5a7367cc1bd40a21fe",
+      "old_tree": "9fd9663098da123e4d4c723832ecec6ceb4e9e60",
+      "old_parent": "90a3e9165cc30b26cc67fe8dfe21b98038752eef",
+      "new_commit": "1d48c3520ce2e3086df4b82873b69b13dcb751c6",
+      "new_tree": "a906ec4ea1e9c508f448d2f336755b44e0e3e22c",
+      "parent": "9690e1d3c03ab019fd9c9d5369526aa2fefa57b7",
+      "original_authored_paths": 11,
+      "new_stage_paths": 11,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "fd514b4ce1e6597c7252306575951ebf2645e1cd",
+          "bytes": 255915,
+          "sha256": "46583937a6ad601afacc30097453f52f5d8a71ebcf7a3594fe532cddd8a6eaf1"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "61e6feebb72aeb087fc4aa2b7d39db39c9dadc0b",
+          "bytes": 1808997,
+          "sha256": "a59ece888b7b2e928e4e59fe28fdbae7cafc5d86489810b10bd468228b6b61ac"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "13f05e4193fa640da13b02b895ea1d6f65aa72c5",
+          "bytes": 60271,
+          "sha256": "a58a94ad4d5740bbc24497333a621d26f872fee4e8fb009d02ea2938699be45f"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "9100e984d212f188cba044f82f2a13479dbe4991",
+          "bytes": 6379,
+          "sha256": "a42bdb0ef75bd02b4e8e2cf96c6ef4a5c7aa07ccf8acef9a1746bc1b4ebb9035"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "fd3f1ad60e0056de0bbeccdb10e518860ec82365",
+          "bytes": 5838,
+          "sha256": "f893b167bc587a93496f38287e21b4b1131b192f721133f4a7578eadfcd02c45"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "5c32fd4343b7a3149dcbd2e46662e650dc3b6308",
+          "bytes": 17199,
+          "sha256": "a1d5e79a5c8a1c9979263cf741975cf932290e7c585933c31b698985a5a7f0a5"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 20,
+      "browser_commands_build_inclusive": 55,
+      "archive": {
+        "members": 1497,
+        "changed_members": [
+          "docs/compiler-simd-depth.md"
+        ],
+        "bytes": 1808997
+      }
+    },
+    {
+      "stage": 17,
+      "old_commit": "3493f3e057534e4007100888813c9295b307acc1",
+      "old_tree": "2069af111ee84e173924c1ba7ea90a96e58ae0b9",
+      "old_parent": "76d54684fd91f0791e019e5a7367cc1bd40a21fe",
+      "new_commit": "c05e0f6cd170547658864c4675c670789e0cee37",
+      "new_tree": "0ab7b040dffd2b6162de5d8d0e9e68c6d73f750b",
+      "parent": "1d48c3520ce2e3086df4b82873b69b13dcb751c6",
+      "original_authored_paths": 82,
+      "new_stage_paths": 83,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "9fb537fa92bea5f2555a0f954e469e5ca1c6af31",
+          "bytes": 256911,
+          "sha256": "4424f504e4681ef1a643ef6c09ecb3aacf871c39885b4b1904396556a1ae9e4c"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "a841ec4f0269bd1ad84bf1bb9a3d726eae88779a",
+          "bytes": 1829186,
+          "sha256": "d693c5d9c8a324b936864a8959f7f0f931c756184852b62e2efe83e468802eeb"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "62b8f9cbe86a6c051bfe3074d651dcb41025b74f",
+          "bytes": 60846,
+          "sha256": "7b1d5b57b51339d3edaaac1d17d1ac172e8ca5d3ee16d40d60f31e84505d24dd"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "b103f4d9d09ba1789fbef2cc9c2a7c5d1f6863a5",
+          "bytes": 7228,
+          "sha256": "257226105c115da92d926aa870521812a6f59226bd9859f8c9c8a5395e471d82"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/curriculum-wasm-simd-delta.json",
+          "mode": "100644",
+          "blob": "733f5e1f79b1c9a352ced366d256fde689909ba4",
+          "bytes": 62883,
+          "sha256": "2863701b1898cb3dbb415861e9bd0dbb1060dd303e23c1e577b51e6d3b1df0fc"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "docs/wasm-simd128-profile.md",
+          "mode": "100644",
+          "blob": "58638f6674bef3423e0a1c8aad7b8d2238c82d51",
+          "bytes": 21061,
+          "sha256": "bf71ffc321cf8f510726cf4f605bd6b9fd1dac3a96ec172cb9da767446a5898c"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "91889e5e9077e9a5baa97c22975aa2976689ef06",
+          "bytes": 5932,
+          "sha256": "b94d8e9398db18c14b49c2d8630da548513dbeb4845e1ad26aa42abee6e03da7"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "8a387211a480741707cd21fdd58be334674b5633",
+          "bytes": 17253,
+          "sha256": "020c138f729219b46d912fe0e9ecacb9ca1a9d3bd25e7d9b4cbda2a824928d43"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 23,
+      "browser_commands_build_inclusive": 56,
+      "archive": {
+        "members": 1503,
+        "changed_members": [
+          "docs/compiler-simd-depth.md",
+          "docs/wasm-simd128-profile.md"
+        ],
+        "bytes": 1829186
+      }
+    },
+    {
+      "stage": 18,
+      "old_commit": "9395db169bccf453b1e997ccd564ef9cf4ac51be",
+      "old_tree": "2524d1aeb4ce075ef3976e3c2bdb6cbe82c5737a",
+      "old_parent": "3493f3e057534e4007100888813c9295b307acc1",
+      "new_commit": "2f060cf66aca838e53236c540be026e5813ee64a",
+      "new_tree": "a9de70d05463f19ff9f63a47dd91d00b5de0754d",
+      "parent": "c05e0f6cd170547658864c4675c670789e0cee37",
+      "original_authored_paths": 4,
+      "new_stage_paths": 4,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "9fb537fa92bea5f2555a0f954e469e5ca1c6af31",
+          "bytes": 256911,
+          "sha256": "4424f504e4681ef1a643ef6c09ecb3aacf871c39885b4b1904396556a1ae9e4c"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "a841ec4f0269bd1ad84bf1bb9a3d726eae88779a",
+          "bytes": 1829186,
+          "sha256": "d693c5d9c8a324b936864a8959f7f0f931c756184852b62e2efe83e468802eeb"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "62b8f9cbe86a6c051bfe3074d651dcb41025b74f",
+          "bytes": 60846,
+          "sha256": "7b1d5b57b51339d3edaaac1d17d1ac172e8ca5d3ee16d40d60f31e84505d24dd"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "b103f4d9d09ba1789fbef2cc9c2a7c5d1f6863a5",
+          "bytes": 7228,
+          "sha256": "257226105c115da92d926aa870521812a6f59226bd9859f8c9c8a5395e471d82"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/curriculum-wasm-simd-delta.json",
+          "mode": "100644",
+          "blob": "733f5e1f79b1c9a352ced366d256fde689909ba4",
+          "bytes": 62883,
+          "sha256": "2863701b1898cb3dbb415861e9bd0dbb1060dd303e23c1e577b51e6d3b1df0fc"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "docs/wasm-simd128-profile.md",
+          "mode": "100644",
+          "blob": "58638f6674bef3423e0a1c8aad7b8d2238c82d51",
+          "bytes": 21061,
+          "sha256": "bf71ffc321cf8f510726cf4f605bd6b9fd1dac3a96ec172cb9da767446a5898c"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "91889e5e9077e9a5baa97c22975aa2976689ef06",
+          "bytes": 5932,
+          "sha256": "b94d8e9398db18c14b49c2d8630da548513dbeb4845e1ad26aa42abee6e03da7"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "8a387211a480741707cd21fdd58be334674b5633",
+          "bytes": 17253,
+          "sha256": "020c138f729219b46d912fe0e9ecacb9ca1a9d3bd25e7d9b4cbda2a824928d43"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 23,
+      "browser_commands_build_inclusive": 56,
+      "archive": null
+    },
+    {
+      "stage": 19,
+      "old_commit": "c822339eb07734b48c0853739edc5ac755160270",
+      "old_tree": "977b4740ed64657cb5b3a45213a13c997edfcd8b",
+      "old_parent": "9395db169bccf453b1e997ccd564ef9cf4ac51be",
+      "new_commit": "da663ba9f95c15654eb7b88f6b32e318dbd9b16c",
+      "new_tree": "d3414cfe9ee8914bd8924de3128a26d003229446",
+      "parent": "2f060cf66aca838e53236c540be026e5813ee64a",
+      "original_authored_paths": 24,
+      "new_stage_paths": 24,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "9fb537fa92bea5f2555a0f954e469e5ca1c6af31",
+          "bytes": 256911,
+          "sha256": "4424f504e4681ef1a643ef6c09ecb3aacf871c39885b4b1904396556a1ae9e4c"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "a841ec4f0269bd1ad84bf1bb9a3d726eae88779a",
+          "bytes": 1829186,
+          "sha256": "d693c5d9c8a324b936864a8959f7f0f931c756184852b62e2efe83e468802eeb"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "ea601ee8b228325c31e703120916998b21b7a053",
+          "bytes": 61697,
+          "sha256": "5bfd39c98fef131689669d680d11ea9062757056fa6c0145bc6305829215ed06"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "b103f4d9d09ba1789fbef2cc9c2a7c5d1f6863a5",
+          "bytes": 7228,
+          "sha256": "257226105c115da92d926aa870521812a6f59226bd9859f8c9c8a5395e471d82"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/architecture-riscv-integration-delta.json",
+          "mode": "100644",
+          "blob": "a1d18d746bd0f415b2e659db1ae134a01a74cb62",
+          "bytes": 224352,
+          "sha256": "7104e900a22a9f6c7c3cfd73a427b2c98909f77c70230d7f11835e657790008d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/curriculum-wasm-simd-delta.json",
+          "mode": "100644",
+          "blob": "733f5e1f79b1c9a352ced366d256fde689909ba4",
+          "bytes": 62883,
+          "sha256": "2863701b1898cb3dbb415861e9bd0dbb1060dd303e23c1e577b51e6d3b1df0fc"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "docs/wasm-simd128-profile.md",
+          "mode": "100644",
+          "blob": "58638f6674bef3423e0a1c8aad7b8d2238c82d51",
+          "bytes": 21061,
+          "sha256": "bf71ffc321cf8f510726cf4f605bd6b9fd1dac3a96ec172cb9da767446a5898c"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "c4d3bc080ef6859324319e996f35695c4551793b",
+          "bytes": 5987,
+          "sha256": "5a43f28e3df47a3e825f0ac2603c3ecdcf13ce4fcd31f72d3aeb7012807cd63b"
+        },
+        {
+          "path": "tests/architecture-riscv-integration-delta.cjs",
+          "mode": "100644",
+          "blob": "20fd2385546b6cb597686ae7d223f1f4903c78ab",
+          "bytes": 4372,
+          "sha256": "39cd6d7009a041f837ec59a709fe795a09db98c15506dc230335f71289e6c72e"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "42ab7eb97c36658ab87e9435bdd63b1f6c24f487",
+          "bytes": 17328,
+          "sha256": "ecab992a0922848734fe3f9a7dc52bdd2ca3d6b9a2bbf2d5d809b9fb159a4c9f"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 23,
+      "browser_commands_build_inclusive": 56,
+      "archive": null
+    },
+    {
+      "stage": 20,
+      "old_commit": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+      "old_tree": "1ae75b6e76995dc77673e2b10eeea4d61de0f392",
+      "old_parent": "c822339eb07734b48c0853739edc5ac755160270",
+      "new_commit": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+      "new_tree": "10f010cbd4e502149e048877803ea9320adedcbf",
+      "parent": "da663ba9f95c15654eb7b88f6b32e318dbd9b16c",
+      "original_authored_paths": 43,
+      "new_stage_paths": 43,
+      "old_stage_reanchor_paths": [
+        {
+          "path": "dist/assets/c-foundry-browser-manifest.json",
+          "mode": "100644",
+          "blob": "8383c32c1c7195deb938a7488381f2913d940e0d",
+          "bytes": 258950,
+          "sha256": "930626cfaa8610e476e3ec79932e936109efaa793e4d3b5e798ceb99e2fca6cc"
+        },
+        {
+          "path": "dist/assets/c-foundry-browser.tar.gz",
+          "mode": "100644",
+          "blob": "78f379c9c825d1c6a4aacfcbd969be01c73eeb93",
+          "bytes": 1852829,
+          "sha256": "bfcd31e92dc555ad818116dc37f5a098e55818b2d7d76aa75fab6a8a9f4995dc"
+        },
+        {
+          "path": "dist/course-presentation.js",
+          "mode": "100644",
+          "blob": "ea601ee8b228325c31e703120916998b21b7a053",
+          "bytes": 61697,
+          "sha256": "5bfd39c98fef131689669d680d11ea9062757056fa6c0145bc6305829215ed06"
+        },
+        {
+          "path": "docs/ci/tinydb-frame-margin.md",
+          "mode": "100644",
+          "blob": "d793001851cf1e8dcc0604ecc844c409ad27fe26",
+          "bytes": 3480,
+          "sha256": "fcf329df7fc10af88d1e38e1f179c3db264ad373ce9b681b702ece76e5c52de5"
+        },
+        {
+          "path": "docs/compiler-simd-depth.md",
+          "mode": "100644",
+          "blob": "3a880f7f112c0a96c413a5b75ffac76ccbdf7a6a",
+          "bytes": 8012,
+          "sha256": "75ea3666cf0bcdbb471d12e21e3aa35d58ed76edbc057e9a3027d782b0f5f7b4"
+        },
+        {
+          "path": "docs/course-audit/architecture-compiler-depth-delta.json",
+          "mode": "100644",
+          "blob": "edf4d68d541e0d24650eb8fb482205b1296f8122",
+          "bytes": 54567,
+          "sha256": "59749bab4b2aaf143da823c444f754fe77ef5e9b98a4df9cc34f939b7e9bc73d"
+        },
+        {
+          "path": "docs/course-audit/architecture-riscv-integration-delta.json",
+          "mode": "100644",
+          "blob": "a1d18d746bd0f415b2e659db1ae134a01a74cb62",
+          "bytes": 224352,
+          "sha256": "7104e900a22a9f6c7c3cfd73a427b2c98909f77c70230d7f11835e657790008d"
+        },
+        {
+          "path": "docs/course-audit/curriculum-compiler-simd-depth-delta.json",
+          "mode": "100644",
+          "blob": "f8e733e51cc38941af76316fbae090e843c959ee",
+          "bytes": 95418,
+          "sha256": "0884418883ec22f4606b330b7db2c07a253fd35de5a6306a7ee0f32cae34eca3"
+        },
+        {
+          "path": "docs/course-audit/curriculum-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "e6c7b89cec6c1455a0e95f9c70541550a443065c",
+          "bytes": 238778,
+          "sha256": "3613bb9ceeec0a156c4441d588ebf925b48ef1c604f1bd0bb6a4999da960cc7a"
+        },
+        {
+          "path": "docs/course-audit/curriculum-qualified-execution-current-delta.json",
+          "mode": "100644",
+          "blob": "5139ef19bbc5b39127a4de788f03993723f32149",
+          "bytes": 8485,
+          "sha256": "7f905bc096af83881a09eb341b534f56d7df8b6fc7df772aca1244f6b174757e"
+        },
+        {
+          "path": "docs/course-audit/curriculum-wasm-simd-delta.json",
+          "mode": "100644",
+          "blob": "733f5e1f79b1c9a352ced366d256fde689909ba4",
+          "bytes": 62883,
+          "sha256": "2863701b1898cb3dbb415861e9bd0dbb1060dd303e23c1e577b51e6d3b1df0fc"
+        },
+        {
+          "path": "docs/course-audit/g4a-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8873be2219785de43b37589d0db496a0444751cc",
+          "bytes": 46672,
+          "sha256": "29d04de79a8a3663dea5720bc9952a5004a76de37c46b1e5b5f3b0ace7fe2060"
+        },
+        {
+          "path": "docs/course-audit/g4b-transfer-delta.json",
+          "mode": "100644",
+          "blob": "8e2e8e2e03e449e70b8d7096fcd3ecbe891747dd",
+          "bytes": 34362,
+          "sha256": "b5155ba84fa37dc556ad6b326b2d938b5ced444623ffbbd622dd5d4fd3b423ec"
+        },
+        {
+          "path": "docs/course-audit/g4c-delayed-retrieval-delta.json",
+          "mode": "100644",
+          "blob": "a1664a0e9bfc37e05da09cb851687c59ff62239b",
+          "bytes": 19334,
+          "sha256": "358ded9b6dd02e6a4027a271c7b9454322152f6469bd4bf01475bc3cfa610cd3"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-delta.json",
+          "mode": "100644",
+          "blob": "4162cbe24bdfe982b778e087479e0e38e29cc9de",
+          "bytes": 66794,
+          "sha256": "5a435beca6f24766367f7c45a4f76f8f7dcfc8faba2a76b169e5df48c0379e04"
+        },
+        {
+          "path": "docs/course-audit/native-prefetch-evidence.md",
+          "mode": "100644",
+          "blob": "3adeea368e8d273935e01ab2935216660edb9031",
+          "bytes": 4853,
+          "sha256": "27f3f2354cf38a91425d307fe00357cba7c57bdd74777cc9f917ed62ac543170"
+        },
+        {
+          "path": "docs/course-audit/tinydb-performance-depth-delta.json",
+          "mode": "100644",
+          "blob": "b28e2309af102434bce9a74a27992ac30e823f0f",
+          "bytes": 263168,
+          "sha256": "9e40e1403b5fae29d1e5aa82ebdf526181b1245814083d7e83832a92226b77e9"
+        },
+        {
+          "path": "docs/wasm-simd128-profile.md",
+          "mode": "100644",
+          "blob": "58638f6674bef3423e0a1c8aad7b8d2238c82d51",
+          "bytes": 21061,
+          "sha256": "bf71ffc321cf8f510726cf4f605bd6b9fd1dac3a96ec172cb9da767446a5898c"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "blob": "9f4e43deb165a17847a2010cbf37740916197fed",
+          "bytes": 6077,
+          "sha256": "a39778485a6a9af135a8902819e5c2eaa2e93d2ee25e3d02b5b68be3f946174c"
+        },
+        {
+          "path": "tests/architecture-riscv-integration-delta.cjs",
+          "mode": "100644",
+          "blob": "20fd2385546b6cb597686ae7d223f1f4903c78ab",
+          "bytes": 4372,
+          "sha256": "39cd6d7009a041f837ec59a709fe795a09db98c15506dc230335f71289e6c72e"
+        },
+        {
+          "path": "tests/course-contents-default-browser.cjs",
+          "mode": "100644",
+          "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+          "bytes": 9151,
+          "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+        },
+        {
+          "path": "tests/course-hubs-browser.cjs",
+          "mode": "100644",
+          "blob": "42ab7eb97c36658ab87e9435bdd63b1f6c24f487",
+          "bytes": 17328,
+          "sha256": "ecab992a0922848734fe3f9a7dc52bdd2ca3d6b9a2bbf2d5d809b9fb159a4c9f"
+        },
+        {
+          "path": "tests/shared-navigation-browser.cjs",
+          "mode": "100644",
+          "blob": "352f3f7c049fa74bd0d3fb9e7e803744e79b8ff7",
+          "bytes": 19578,
+          "sha256": "4223f9f068c458ba643e02db8ff4761d85d67a91f52ea2d19a4489a299553cc9"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence-test.cjs",
+          "mode": "100644",
+          "blob": "492b866e20574ee43b5fe42d3ae6b00271e8fa63",
+          "bytes": 41596,
+          "sha256": "501e1ccdab0f2945c57ead20e846c768764206346a0384567ca0eda06b34dbe2"
+        },
+        {
+          "path": "tests/tinydb-guest-evidence.cjs",
+          "mode": "100644",
+          "blob": "91de0206ca3d5022fc19e2c5ba2399efa0a5ec5a",
+          "bytes": 36915,
+          "sha256": "5467406dfe7dedc43b4b11549c459f1608b243874e5ed12eb4b91733c9d8264d"
+        },
+        {
+          "path": "tests/tinydb-performance-depth-delta.cjs",
+          "mode": "100644",
+          "blob": "f9b91c1d2e50af83602c7773468b41a5c8299919",
+          "bytes": 3656,
+          "sha256": "460f176ef54217eada4328a8449017d638f262ecde02eda801dbd21c3137e9a6"
+        }
+      ],
+      "simd_count": 23,
+      "browser_commands_build_inclusive": 57,
+      "archive": {
+        "members": 1515,
+        "changed_members": [
+          "docs/compiler-simd-depth.md",
+          "docs/wasm-simd128-profile.md"
+        ],
+        "bytes": 1852829
+      }
+    }
+  ],
+  "bundle": {
+    "path": "/dev/shm/sol233-actual161-prepared-c1/downstream-on-actual161.bundle",
+    "bytes": 47001687,
+    "sha256": "91ebeb78011b6dbd35736461135ed2f8a29c6a8ac3662abf8b81d811ea4dce12"
+  },
+  "archive_stages": 10,
+  "exact_owner_final_5_bytes": true,
+  "bundle_restore_exact": true
+}

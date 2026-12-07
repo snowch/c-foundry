@@ -1,0 +1,177 @@
+{
+  "scope": "Immutable evidence-only backup of authored local exact reanchor; not normal branch publication, not merge approval",
+  "base": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "final": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+  "tree": "10f010cbd4e502149e048877803ea9320adedcbf",
+  "inventory": [
+    {
+      "name": "downstream-on-actual161.bundle",
+      "sha256": "91ebeb78011b6dbd35736461135ed2f8a29c6a8ac3662abf8b81d811ea4dce12",
+      "bytes": 47001687,
+      "parts": [
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-000",
+          "blob": "1f91110bec2173239c6c265515d4d75512d20f93",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-001",
+          "blob": "9984525e56f3011aed23b2a4d8eca573ecf1b859",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-002",
+          "blob": "6702f875dd43ff13d968044e468d33e72e9b214c",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-003",
+          "blob": "563010b7622b2a41c7c997140e090bda52f683cb",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-004",
+          "blob": "e66ec05da3f7edee0a71c0b29c363ac23407fb80",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-005",
+          "blob": "6b8bf2821e9075320823dc7ad3343d0040c8ac3a",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-006",
+          "blob": "7529fba80b3aa326e6e1ed7bb990f04913a0d950",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-007",
+          "blob": "4cedff64168172eeb758d2dd8bafe1e9e42fc9da",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-008",
+          "blob": "67fd2c5b31ebb4336400dc8c6b8ebfde543cc1bd",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-009",
+          "blob": "bfcc1c216625932c5673c00a82aae7e3d48c9671",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-010",
+          "blob": "ba6cd35cbe8442e686aa8b7b179b62c008e60bf9",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-011",
+          "blob": "6b4013b29b927a933a95c07f658b5e2a6aead661",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-012",
+          "blob": "c75d7e88c95636185ed553d3cc83f82da56f36bb",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-013",
+          "blob": "ca0a45599ff97b290e9759b4d4684da2af12a3dc",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-014",
+          "blob": "b6cbd07598be58b3ee86e7a31ed6a7a38d599a79",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-015",
+          "blob": "7bf6c766dc156a2e695689758831bf5ef6795573",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-016",
+          "blob": "be46ca09c81619db0250152a65f5131fc575aac6",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-017",
+          "blob": "493663f6c0993d8987f18d07de82aad62ce43455",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-018",
+          "blob": "6115cc6dfa613014f89fad521de27042f7211c38",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-019",
+          "blob": "b7eaf1fbc59a4ae87d35e43dfb35df6acfd85041",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-020",
+          "blob": "1452d0689f108210ee0e835a9cde906cb46a434e",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-021",
+          "blob": "99488f20cc520a1ceeae304867df8fe2e916591a",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-022",
+          "blob": "61a717bd584c17911e4b7792cdfbfd6afd24698d",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-023",
+          "blob": "e7943d15dbca6e80c74cca5ef6b57b0f9bc6ec53",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-024",
+          "blob": "b5639ad1d21d1605c34c846e71e9d302f278a264",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-025",
+          "blob": "b785df9c64d2640ca14bb6d8277d66f3a8c1754e",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-026",
+          "blob": "c0443322a72f532f4384aa4ce1b826cccd6092e3",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-027",
+          "blob": "50ecf94e901778fb93d5f13d87c2cc4df10d5bfa",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-028",
+          "blob": "9d06bb9be7bd49b28d0720308b151f7269fa0a53",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/downstream-on-actual161.bundle.part-029",
+          "blob": "7fadc4b114ed8ae90cd7d20f4c53dca62d565a57",
+          "bytes": 1388631
+        }
+      ]
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "a3a360bd2d934e8b1fcb5906165111dd81472a3d7038137d16bad9efe14859e7",
+      "bytes": 127387,
+      "parts": [
+        {
+          "path": "epoch-216/actual161-p2-and-downstream-exact-c1/manifest.json",
+          "blob": "95b36adb1df2fcb5dd9052c314a20ce7561f75c3",
+          "bytes": 127387
+        }
+      ]
+    }
+  ]
+}
