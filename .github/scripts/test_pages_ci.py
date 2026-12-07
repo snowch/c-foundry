@@ -691,6 +691,33 @@ class PagesCI(unittest.TestCase):
                         if command[:3] == GUEST_LOCAL[1]]
         self.assertCountEqual(original_modes, ["simd", "performance", "os", "machine", "tinydb-learner", "tinydb-reference"])
 
+    def assert_independent_simd_application_watchdog(self, runner):
+        block = runner.split("await journey.run('simd-foundations',async()=>{", 1)[1].split(
+            "await journey.run('performance',async()=>{", 1)[0]
+        self.assertEqual(block.count("for(const cc of ['gcc','clang']){"), 1)
+        # Two actual compiler callbacks, unchanged commands, output and checker fields;
+        # only the measured Clang applications outer frame receives added margin.
+        self.assertEqual(re.findall(
+            r"runTinydbStage\(send,frame,simdReport,([^\n]+)", block), [
+            "'simd_foundations_'+cc,'python3 -u tools/check_simd_foundations.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{",
+            "'simd_applications_'+cc,'python3 -u tools/check_simd_applications.py --guest --compiler '+cc,cc==='clang'?600000:420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{",
+        ])
+
+    def test_independent_simd_application_watchdog(self):
+        runner = Path("tests/self-hosted-linux.cjs").read_text()
+        self.assert_independent_simd_application_watchdog(runner)
+        margin = "cc==='clang'?600000:420000"
+        for changed in (
+            runner.replace(margin, "420000"),
+            runner.replace(margin, "600000"),
+            runner.replace(margin, "cc==='gcc'?600000:420000"),
+            runner.replace("check_simd_foundations.py --guest --compiler '+cc,420000", "check_simd_foundations.py --guest --compiler '+cc,600000"),
+            runner.replace("check_simd_applications.py --guest --compiler", "check_simd_foundations.py --guest --compiler"),
+        ):
+            self.assertNotEqual(changed, runner)
+            with self.assertRaises(AssertionError):
+                self.assert_independent_simd_application_watchdog(changed)
+
     def assert_independent_performance_os_mapping(self, runner):
         # Validate the actual runner callbacks, not only the abstract plan:
         # both compiler loops stay intact, and the restored-object control

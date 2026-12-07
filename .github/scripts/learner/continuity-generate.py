@@ -2,7 +2,7 @@
 """Exact source extraction for separate continuity-only guest. No required edits."""
 import pathlib,sys,hashlib,subprocess,re
 ROOT=pathlib.Path(sys.argv[1]).resolve(); HERE=pathlib.Path(__file__).resolve().parent; T=ROOT/'tests'
-pins={'self-hosted-linux.cjs':'2cc10bfee169ecd49b09b8ae00dcec43de4d4eb72d0a03cb1e2dee5709e221a4','tinydb-guest-evidence.cjs':'0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
+pins={'self-hosted-linux.cjs':'41bb6478b893ed1bd8e380fa9bd8c6d39cfa7bda98396bac346f358c3884ab47','tinydb-guest-evidence.cjs':'0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
 for name,sha in pins.items():assert hashlib.sha256((T/name).read_bytes()).hexdigest()==sha,'wrong original '+name
 def write(name,content):
  p=T/name;assert not p.exists() or p.read_text()==content;p.write_text(content);subprocess.run(['node','--check',str(p)],check=True)

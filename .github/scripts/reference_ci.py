@@ -31,7 +31,7 @@ RAW_FILES = (
 RECEIPT = "reference-range-receipt.json"
 LOCK = Path(__file__).resolve().with_name("reference_plan.json")
 ADAPTER = Path(__file__).resolve().with_name("reference_ci.cjs")
-LOCK_SHA256 = "e5b6f267e038c731b05fcf7c3c3113195ed534815841a9395c05393110c2b939"
+LOCK_SHA256 = "e6e885145e45bda4032962777c62cdebdf5fe0985ada86b6549ecafc8d67f01c"
 
 
 def load_lock(repo):
