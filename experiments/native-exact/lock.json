@@ -124,6 +124,11 @@
       "parent": "4bd95d23f05e21aae81ba57415f5cf66ba3c0ceb",
       "sha": "a935d3971e03c0040465e8eb3a38bc417a365c04",
       "tree": "8a0749a9a368c32689f7d3feef674589c8ce89ee"
+    },
+    {
+      "parent": "a935d3971e03c0040465e8eb3a38bc417a365c04",
+      "sha": "26a7ac7ec622b8d3c09faf9c47f68a15a1a0f477",
+      "tree": "fbb2b614d1e4ac905f49aa4a866a67b4781edfc6"
     }
   ],
   "core_bundle": {
@@ -2517,10 +2522,10 @@
       "size": 2540
     },
     {
-      "blob": "7b5d467d7a8c3606ce4d9c760e86fb13a2eb9df5",
+      "blob": "24c61054d243ebc1c9838b2c51d3688935d4a236",
       "path": "tests/native-advanced-guest.cjs",
-      "sha256": "20a753a9661da1321a4a9bfe306f3051ea29e97c526b0f616d1a452de865b530",
-      "size": 11392
+      "sha256": "f43300fc7ff8d22498535467088f7a735d550c9b35a02aeb207b071ba0a0d133",
+      "size": 12272
     },
     {
       "blob": "8e6dbe4d13e521c3084a697e51190b863faa44d4",
@@ -2547,10 +2552,10 @@
       "size": 4400
     },
     {
-      "blob": "d77c9a23fd96c2a728fad4f145eb4841cb331095",
+      "blob": "85eae051b80c3c5ef9ebe33a0a8e7812ebdc349d",
       "path": "tests/native-companion-guest-evidence.cjs",
-      "sha256": "3de7c5f150d3b9d3883811e984ae6c2ac4c5b292c5a2f779c7d41eb60a985dac",
-      "size": 37665
+      "sha256": "39c630941bc3e4008724f54e8624ee4f82bcfc09468cae298cc10df4818b32d5",
+      "size": 37946
     },
     {
       "blob": "bd39a5d8f13a72fd588a8952f1de4ea688473bc9",
@@ -2559,10 +2564,10 @@
       "size": 14231
     },
     {
-      "blob": "15b50c70c22cd078c8c96e74c19d2394f5a4e4f6",
+      "blob": "4edf5bde6285be750c49a8fdac66aedcc10226e8",
       "path": "tests/native-companion-receipt-control.cjs",
-      "sha256": "08dcdb19bde9a165097194e3a82a4c70ede933f0925ecce062befe455d00c3d8",
-      "size": 34654
+      "sha256": "d2c575860933866bbb819634629d7feb94145e455c33d8e32273a348e7783bfd",
+      "size": 35970
     },
     {
       "blob": "d67080bedf068c10af36680964a0de2cd9a2d3a1",
@@ -3064,19 +3069,19 @@
   "schema": 1,
   "source_only": {
     "bytes": 28294236,
-    "commit": "a935d3971e03c0040465e8eb3a38bc417a365c04",
+    "commit": "26a7ac7ec622b8d3c09faf9c47f68a15a1a0f477",
     "date": "2026-12-07",
     "files": 235,
     "id": "d4454360dccae5cfb076ed4a34beb4817f748e75eaa266c7fc81b2440f06af20",
-    "receiptSha256": "b72f23d5f7602e842a7ba1363f81859d9683b3d6973a79d3014cdcdb8aed4b4e",
-    "siteFingerprint": "5504bd6c79861859917a74f81e65d7df03be380f83fa56c15c1d7ab434a31247"
+    "receiptSha256": "24c5bc47c34716859098186ff4f213bfd8f38fc268af42846322386e7a8b5ce4",
+    "siteFingerprint": "19af723eec3c77fd9e652a0eaf06e25ed9e8d82d93fd19bccbceb38fe5c6f8b9"
   },
   "source_pr": 165,
   "source_ref": "refs/heads/feature/160-native-lesson-editors",
   "target": {
-    "parent": "4bd95d23f05e21aae81ba57415f5cf66ba3c0ceb",
-    "sha": "a935d3971e03c0040465e8eb3a38bc417a365c04",
-    "tree": "8a0749a9a368c32689f7d3feef674589c8ce89ee"
+    "parent": "a935d3971e03c0040465e8eb3a38bc417a365c04",
+    "sha": "26a7ac7ec622b8d3c09faf9c47f68a15a1a0f477",
+    "tree": "fbb2b614d1e4ac905f49aa4a866a67b4781edfc6"
   },
   "trigger_ref": "refs/heads/experiment/native-exact-current"
 }

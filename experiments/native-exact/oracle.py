@@ -253,6 +253,23 @@ def split_log(path):
     need(raw.endswith("\n") and not any(x in raw for x in ("NATIVE_GUEST_FAILURE_DIAGNOSTIC","Actual native companion phase")), "truncated or failed actual raw suite")
     return raw[:-1].split("\n")
 
+def expected_card_order(suite,offline,prefix):
+    # Independently derive the exact responsive card order. Only scoped online
+    # NE7 runs both widths adjacently for each route; every pair remains required.
+    family=suite["family"]
+    widths=(390,) if offline else (390,768)
+    itinerary=([(r,w) for r in suite["routes"] for w in widths] if family=="advanced" and suite["package"]==7 and not offline
+               else [(r,w) for w in widths for r in suite["routes"]])
+    return [(prefix+route_name(r["id"])+(" "+r["file"] if family=="rollout" else "")+" width "+str(w),r["id"],w)
+            for r,w in itinerary]
+
+
+def verify_card_order(lines,expected,final):
+    observed=[(i,x) for i,x in enumerate(lines) if x.startswith("PASS ")]
+    need([x for _,x in observed]==[r[0] for r in expected]+[final] and observed[0][0]==1 and observed[-1][0]==len(lines)-1,"wrong exact ordered actual pair/final inventory")
+    return observed
+
+
 def check_cards(lock, directory, name, suite, offline, seen_nonces, seen_runs, replay):
     lines=split_log(directory/(name+".log"))
     need(lines[0].startswith("NATIVE_GUEST_READY_RECEIPT "),"actual first readiness must precede measured cards")
@@ -271,10 +288,8 @@ def check_cards(lock, directory, name, suite, offline, seen_nonces, seen_runs, r
         need(family=="advanced","wrong suite family")
         prefix="PASS actual v4 NE"+str(suite["package"])+" "
         final="PASS actual v4 guest "+str(len(suite["routes"]))+" routes "+("fresh saved offline" if offline else "online")+"; original mutable files "+str(suite["mutablePaths"])+" preserved. Raw CP results are not checkpoint qualification."
-    expected=[(prefix+route_name(r["id"])+(" "+r["file"] if family=="rollout" else "")+" width "+str(w),r["id"],w)
-              for w in ((390,) if offline else (390,768)) for r in suite["routes"]]
-    observed=[(i,x) for i,x in enumerate(lines) if x.startswith("PASS ")]
-    need([x for _,x in observed]==[r[0] for r in expected]+[final] and observed[0][0]==1 and observed[-1][0]==len(lines)-1,"wrong exact ordered actual pair/final inventory")
+    expected=expected_card_order(suite,offline,prefix)
+    observed=verify_card_order(lines,expected,final)
     trailing=observed[-1][0]; mutable_rows=0; batches=0; companion_data=None; all_ids=[]
     if family=="advanced":
         mi,mutable=one_record(lines,"NATIVE_GUEST_MUTABLE_SOURCE_RECEIPTS ")
