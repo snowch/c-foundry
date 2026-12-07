@@ -1,0 +1,109 @@
+{
+  "scope": "Evidence-only recovery; no normal source branch, PR, merge, publication, hosted CI, or actual full guest result implied.",
+  "bundle": "library164-corrected-nine-stage-from-merged165.bundle",
+  "bytes": 8114843,
+  "sha256": "7b535676d3548833ffc1b4629788d8d616fda16923b4c431cc8c8251b582f29a",
+  "prerequisite": "16439c734ff9aee103813aca0c03eb5f20774796",
+  "candidate": "4dac549b28efc35be160123d44918b404a078d2f",
+  "tree": "15d14ac244d12569c3f9a0cca711dd1ef8ae8094",
+  "stage_count": 9,
+  "source_manifest": {
+    "path": "corrected-source-bundle-manifest.json",
+    "sha256": "3e03cebfdba1bcd832b4e88ec7cc8a3982e756d154cfab2d51c9fce0abb9f741"
+  },
+  "strict_launcher": {
+    "path": "epoch220-library164-guest-launcher-ordinal-reanchor.tar.gz",
+    "bytes": 46073,
+    "sha256": "e8539b0c5fbc0c557e912eee37aa6a483f5111dbf6b2da3b81a05fc7b4d994ad",
+    "manifest_path": "launcher-manifest.json",
+    "manifest_sha256": "86f790ffdf92fd47913aaf471720b7a08c43ed6931f9a84c0e886196c5924f36"
+  },
+  "parts": [
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-000",
+      "offset": 0,
+      "size": 1500000,
+      "sha256": "ea181472f97828d79740521e35a69697d53292bd6b99869afa1a71ada846b5d7",
+      "git_blob": "253e07e58c10eae6fa07d5120b2e15110e9299c3"
+    },
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-001",
+      "offset": 1500000,
+      "size": 1500000,
+      "sha256": "a2f0560e4487b9750ed037c034ad268b4008b6a220b9b526a59bd8dc3a09d58c",
+      "git_blob": "af461eb82b344d5f73a771824f98677418e5a3d1"
+    },
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-002",
+      "offset": 3000000,
+      "size": 1500000,
+      "sha256": "747a7482ef41d3f66495a713a238542be9611711b41a248e2d990f26c7b442d1",
+      "git_blob": "6a2c3981c3dbedf0ab01c1b95a9df2e8da5db71f"
+    },
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-003",
+      "offset": 4500000,
+      "size": 1500000,
+      "sha256": "0ff694659d5ae52ea06091f11690afa1ab74c4a4fe1296bd90861b1a5cdb344c",
+      "git_blob": "fd51c274443490688517bada98cc444ab79c4672"
+    },
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-004",
+      "offset": 6000000,
+      "size": 1500000,
+      "sha256": "f2b2bd3028d15147786c5ca3f403b65256c4a596fce8a0abaa04e847deec6ed8",
+      "git_blob": "52535dd068da4b6881ac0ef1d1a470a91c137522"
+    },
+    {
+      "name": "library164-corrected-nine-stage-from-merged165.bundle.part-005",
+      "offset": 7500000,
+      "size": 614843,
+      "sha256": "99860e6bee0c575455fcfcc2111fbe12092fdc773502ccf899e47f5b10aaf7d9",
+      "git_blob": "6adcbc76458fb05e697772a1538ca18af81cb970"
+    }
+  ],
+  "additional_files": [
+    {
+      "name": "corrected-source-bundle-manifest.json",
+      "size": 124406,
+      "sha256": "3e03cebfdba1bcd832b4e88ec7cc8a3982e756d154cfab2d51c9fce0abb9f741",
+      "git_blob": "72a55d8c871e35271e3e6223ab7e709ab66562e2"
+    },
+    {
+      "name": "source-HANDOFF.md",
+      "size": 7368,
+      "sha256": "a81394cd16c9fbb178775ec7acb4ff3e3d2300cd235214436afb094ac8e9f600",
+      "git_blob": "416e9ba4b8725d318c97a142011e959baa685d6a"
+    },
+    {
+      "name": "corrected-final-source-check.json",
+      "size": 1683,
+      "sha256": "36a29ef46aa32447bc86c6fa3148de8982e611b24ac13864e0d1f40ee9cc557e",
+      "git_blob": "cfc03917b643c259e61749c77b516d6159252560"
+    },
+    {
+      "name": "epoch220-library164-guest-launcher-ordinal-reanchor.tar.gz",
+      "size": 46073,
+      "sha256": "e8539b0c5fbc0c557e912eee37aa6a483f5111dbf6b2da3b81a05fc7b4d994ad",
+      "git_blob": "96b0d69b66253d7812f3dfae2162192d6e3c4e26"
+    },
+    {
+      "name": "launcher-manifest.json",
+      "size": 4151,
+      "sha256": "86f790ffdf92fd47913aaf471720b7a08c43ed6931f9a84c0e886196c5924f36",
+      "git_blob": "617f0100a526fb69d8fab6b2ed92f3f7a3fb6332"
+    },
+    {
+      "name": "launcher-HANDOFF.md",
+      "size": 5543,
+      "sha256": "7395ceeab56639fca59578e2de4a05244bb9f9c685b765460462b572f958010c",
+      "git_blob": "a77e23a01e809845ef7b22bd292642f8195961d5"
+    },
+    {
+      "name": "README.md",
+      "size": 2575,
+      "sha256": "7222aa65dc11ae550742c445c42df982ff50c9cb11d87000c948114cb3da64b2",
+      "git_blob": "a1e1575c7e9eb2f792561de0156b43760893ab73"
+    }
+  ]
+}

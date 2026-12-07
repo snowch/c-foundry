@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "scope": "Independent external #164 actual full Browser Linux strict-offline template; exact accepted native route map ordinal reanchor; host-only source proof, not a guest result or source mutation.",
+  "authoredCommit": "1ffc11bb115e4902f6afa4984b65567ab32e6b71",
+  "authoredTree": "c52d563d6b0f23fc7cd8696d213505facd6676e5",
+  "requiredStages": 140,
+  "requiredGuestSourceHashes": 72,
+  "selectedSourceReceipts": 37,
+  "archiveMemberReceipts": 5,
+  "rawReceiptSchema": 2,
+  "previousManifestSha256": "c2bcff9de7cddf54f6a687e0d44c0f663a6959ed410f249b04137603efa1af5d",
+  "acceptedBase": "16439c734ff9aee103813aca0c03eb5f20774796",
+  "acceptedTree": "fbb2b614d1e4ac905f49aa4a866a67b4781edfc6",
+  "hostSourceCandidate": "4dac549b28efc35be160123d44918b404a078d2f",
+  "hostSourceTree": "15d14ac244d12569c3f9a0cca711dd1ef8ae8094",
+  "hostSourceCore": {
+    "bytes": 1811518,
+    "sha256": "16fb27796c5d9f3694d69ceb27838afd82faedb1d80150e232839ca9afb64b9c",
+    "members": 1532
+  },
+  "nativeMapPathsAndHelper": 171,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 14055,
+      "sha256": "42379cc2bd408709ea1b33b4a350956acfabb817fb1cdb706807c10c7e9be391"
+    },
+    {
+      "path": "host-offline-proof-controls.log",
+      "bytes": 246,
+      "sha256": "c6298635ce27a1fb3d795d618b8eed3bc441db6d90a57c2cfe8be3f9c4eabc5c"
+    },
+    {
+      "path": "host-offline-proof-current-controls.log",
+      "bytes": 246,
+      "sha256": "c6298635ce27a1fb3d795d618b8eed3bc441db6d90a57c2cfe8be3f9c4eabc5c"
+    },
+    {
+      "path": "host-oracle-controls.log",
+      "bytes": 449,
+      "sha256": "b6de598488e1ec2b7bbce1fa2b35cb48353b59afa3c6f09fb7df044b5034b81b"
+    },
+    {
+      "path": "host-oracle-current-controls.log",
+      "bytes": 449,
+      "sha256": "b6de598488e1ec2b7bbce1fa2b35cb48353b59afa3c6f09fb7df044b5034b81b"
+    },
+    {
+      "path": "host-ordinal-reanchor-controls.log",
+      "bytes": 4049,
+      "sha256": "86efc46b517d1ebf25b7820ada85b95aceae336fd5965bc0e9fa1cf33554ab45"
+    },
+    {
+      "path": "host-structure-controls.log",
+      "bytes": 185,
+      "sha256": "1fd36fe388d21a53e3152a871a33d8f79f7125eb95263b42ef9c9e87cb572789"
+    },
+    {
+      "path": "host-structure-current-controls.log",
+      "bytes": 185,
+      "sha256": "1fd36fe388d21a53e3152a871a33d8f79f7125eb95263b42ef9c9e87cb572789"
+    },
+    {
+      "path": "tests/building-libraries-authored-pins.json",
+      "bytes": 11583,
+      "sha256": "130a2d3d0632c3de56483f28cf137442c784d9fdb96227c5de4038d85632e0dd"
+    },
+    {
+      "path": "tests/building-libraries-guest-oracle.cjs",
+      "bytes": 16761,
+      "sha256": "19802c9cd4f02196d8378996d034479f1a4517c3ae184c7918157dda8d6ff9a1"
+    },
+    {
+      "path": "tests/building-libraries-guest-structures-test.py",
+      "bytes": 7058,
+      "sha256": "67a724ad03f2db5a213f9ed3f8e97d131c216138f2de56fb230373bbcc85fb0a"
+    },
+    {
+      "path": "tests/building-libraries-guest-test.cjs",
+      "bytes": 10064,
+      "sha256": "ca0a83c26bf883a9371905a94db80de4e0f3176ddaa8b5a1a2f51ed740049313"
+    },
+    {
+      "path": "tests/building-libraries-guest.cjs",
+      "bytes": 28702,
+      "sha256": "c65f639059993d715fc8465d60a9845046a9436408c35f11697509c1c10c8147"
+    },
+    {
+      "path": "tests/building-libraries-offline-proof-test.cjs",
+      "bytes": 4807,
+      "sha256": "0659db7052fb67b65e87bd4efde82a3fe9afc1827fe3de0d91e28d9bf3e53672"
+    },
+    {
+      "path": "tests/building-libraries-ordinal-reanchor-test.py",
+      "bytes": 4460,
+      "sha256": "80c037fc413181ce9a0683dd070da0c15bcc14418deb1030d12e187be9dc265c"
+    },
+    {
+      "path": "tests/check-building-libraries-work-archive.py",
+      "bytes": 1418,
+      "sha256": "310822d195d5418b6db57082346b04d3092adebe6f6f8ee631b8bc00ae239c5d"
+    },
+    {
+      "path": "tests/finalize-building-libraries-guest.py",
+      "bytes": 24969,
+      "sha256": "ff6985eb2afdb6413e6bf380fbc8f97b00def07996984e77fe52fae202b782c4"
+    },
+    {
+      "path": "tests/verify-building-libraries-guest-receipt.cjs",
+      "bytes": 16924,
+      "sha256": "9d1a0b700c72210c573c0c81c329587b715f04404ef902b7b6db0440572c946e"
+    }
+  ]
+}
