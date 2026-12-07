@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 146306818991,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEJDjrw",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146306818991",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146306818991",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:09:28Z",
+    "started_at": "2026-12-07T00:09:30Z",
+    "completed_at": "2026-12-07T00:11:55Z",
+    "name": "prepare",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T00:09:31Z",
+        "completed_at": "2026-12-07T00:09:31Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T00:09:31Z",
+        "completed_at": "2026-12-07T00:09:37Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T00:09:37Z",
+        "completed_at": "2026-12-07T00:09:42Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T00:09:42Z",
+        "completed_at": "2026-12-07T00:09:45Z"
+      },
+      {
+        "name": "Install test dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T00:09:45Z",
+        "completed_at": "2026-12-07T00:09:47Z"
+      },
+      {
+        "name": "Select locked Linux inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T00:09:47Z",
+        "completed_at": "2026-12-07T00:09:47Z"
+      },
+      {
+        "name": "Read exact cached immutable Linux inputs only",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T00:09:47Z",
+        "completed_at": "2026-12-07T00:09:50Z"
+      },
+      {
+        "name": "Read predecessor cache only when needed",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-07T00:09:50Z",
+        "completed_at": "2026-12-07T00:09:50Z"
+      },
+      {
+        "name": "Discard any generated cache state and verify locked inputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-12-07T00:09:50Z",
+        "completed_at": "2026-12-07T00:09:50Z"
+      },
+      {
+        "name": "Install Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T00:09:50Z",
+        "completed_at": "2026-12-07T00:10:07Z"
+      },
+      {
+        "name": "Build exactly once from immutable source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T00:10:07Z",
+        "completed_at": "2026-12-07T00:10:25Z"
+      },
+      {
+        "name": "Generate exact optional runner and pack common verified site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-07T00:10:25Z",
+        "completed_at": "2026-12-07T00:10:26Z"
+      },
+      {
+        "name": "Prepare genuine source-only predecessor exports in real fresh guest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-07T00:10:26Z",
+        "completed_at": "2026-12-07T00:11:45Z"
+      },
+      {
+        "name": "Verify exact site and source after predecessor export",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-07T00:11:45Z",
+        "completed_at": "2026-12-07T00:11:46Z"
+      },
+      {
+        "name": "Upload common exact current-run site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-07T00:11:46Z",
+        "completed_at": "2026-12-07T00:11:51Z"
+      },
+      {
+        "name": "Upload fresh predecessor source archives and raw receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-07T00:11:51Z",
+        "completed_at": "2026-12-07T00:11:52Z"
+      },
+      {
+        "name": "Upload raw preparation failures (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 17,
+        "started_at": "2026-12-07T00:11:52Z",
+        "completed_at": "2026-12-07T00:11:52Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 32,
+        "started_at": "2026-12-07T00:11:52Z",
+        "completed_at": "2026-12-07T00:11:52Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 33,
+        "started_at": "2026-12-07T00:11:52Z",
+        "completed_at": "2026-12-07T00:11:52Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 34,
+        "started_at": "2026-12-07T00:11:52Z",
+        "completed_at": "2026-12-07T00:11:53Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 35,
+        "started_at": "2026-12-07T00:11:53Z",
+        "completed_at": "2026-12-07T00:11:53Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146306818991",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027578,
+    "runner_name": "GitHub Actions 1000027578",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 146307696808,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEJ5IqA",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146307696808",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146307696808",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:11:55Z",
+    "started_at": "2026-12-07T00:11:58Z",
+    "completed_at": "2026-12-07T00:18:08Z",
+    "name": "ranges (part5)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T00:11:59Z",
+        "completed_at": "2026-12-07T00:12:00Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T00:12:00Z",
+        "completed_at": "2026-12-07T00:12:06Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T00:12:06Z",
+        "completed_at": "2026-12-07T00:12:11Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T00:12:11Z",
+        "completed_at": "2026-12-07T00:12:11Z"
+      },
+      {
+        "name": "Install test dependencies and Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T00:12:11Z",
+        "completed_at": "2026-12-07T00:12:30Z"
+      },
+      {
+        "name": "Download one common current-run exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T00:12:30Z",
+        "completed_at": "2026-12-07T00:12:38Z"
+      },
+      {
+        "name": "Independently unpack and verify common site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T00:12:38Z",
+        "completed_at": "2026-12-07T00:12:40Z"
+      },
+      {
+        "name": "Download genuine current-run predecessor source exports",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-07T00:12:40Z",
+        "completed_at": "2026-12-07T00:12:40Z"
+      },
+      {
+        "name": "Run exact current learner checkpoint range in separate fresh guest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-07T00:12:40Z",
+        "completed_at": "2026-12-07T00:18:03Z"
+      },
+      {
+        "name": "Verify exact site and source after range",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T00:18:03Z",
+        "completed_at": "2026-12-07T00:18:03Z"
+      },
+      {
+        "name": "Upload actual raw range proof and terminal source-only archive",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T00:18:03Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      },
+      {
+        "name": "Upload raw lane failure evidence (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-07T00:18:05Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-07T00:18:05Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-07T00:18:05Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-07T00:18:05Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-07T00:18:05Z",
+        "completed_at": "2026-12-07T00:18:05Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146307696808",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027580,
+    "runner_name": "GitHub Actions 1000027580",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 146307696810,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEJ5Iqg",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146307696810",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146307696810",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:11:55Z",
+    "started_at": "2026-12-07T00:11:58Z",
+    "completed_at": "2026-12-07T00:29:37Z",
+    "name": "ranges (part6)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T00:11:59Z",
+        "completed_at": "2026-12-07T00:12:00Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T00:12:00Z",
+        "completed_at": "2026-12-07T00:12:06Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T00:12:06Z",
+        "completed_at": "2026-12-07T00:12:11Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T00:12:11Z",
+        "completed_at": "2026-12-07T00:12:13Z"
+      },
+      {
+        "name": "Install test dependencies and Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T00:12:13Z",
+        "completed_at": "2026-12-07T00:12:35Z"
+      },
+      {
+        "name": "Download one common current-run exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T00:12:35Z",
+        "completed_at": "2026-12-07T00:12:46Z"
+      },
+      {
+        "name": "Independently unpack and verify common site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T00:12:46Z",
+        "completed_at": "2026-12-07T00:12:47Z"
+      },
+      {
+        "name": "Download genuine current-run predecessor source exports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-07T00:12:47Z",
+        "completed_at": "2026-12-07T00:12:49Z"
+      },
+      {
+        "name": "Run exact current learner checkpoint range in separate fresh guest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-07T00:12:49Z",
+        "completed_at": "2026-12-07T00:29:32Z"
+      },
+      {
+        "name": "Verify exact site and source after range",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T00:29:32Z",
+        "completed_at": "2026-12-07T00:29:32Z"
+      },
+      {
+        "name": "Upload actual raw range proof and terminal source-only archive",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T00:29:32Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      },
+      {
+        "name": "Upload raw lane failure evidence (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-07T00:29:34Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-07T00:29:34Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-07T00:29:34Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-07T00:29:34Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-07T00:29:34Z",
+        "completed_at": "2026-12-07T00:29:34Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146307696810",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027579,
+    "runner_name": "GitHub Actions 1000027579",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 146307696857,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEJ5I2Q",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146307696857",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146307696857",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:11:55Z",
+    "started_at": "2026-12-07T00:11:58Z",
+    "completed_at": "2026-12-07T00:58:30Z",
+    "name": "ranges (part11b)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T00:11:58Z",
+        "completed_at": "2026-12-07T00:11:59Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T00:11:59Z",
+        "completed_at": "2026-12-07T00:12:04Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T00:12:04Z",
+        "completed_at": "2026-12-07T00:12:09Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T00:12:09Z",
+        "completed_at": "2026-12-07T00:12:10Z"
+      },
+      {
+        "name": "Install test dependencies and Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T00:12:10Z",
+        "completed_at": "2026-12-07T00:12:36Z"
+      },
+      {
+        "name": "Download one common current-run exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T00:12:36Z",
+        "completed_at": "2026-12-07T00:12:41Z"
+      },
+      {
+        "name": "Independently unpack and verify common site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T00:12:41Z",
+        "completed_at": "2026-12-07T00:12:43Z"
+      },
+      {
+        "name": "Download genuine current-run predecessor source exports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-07T00:12:43Z",
+        "completed_at": "2026-12-07T00:12:43Z"
+      },
+      {
+        "name": "Run exact current learner checkpoint range in separate fresh guest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-07T00:12:43Z",
+        "completed_at": "2026-12-07T00:58:26Z"
+      },
+      {
+        "name": "Verify exact site and source after range",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T00:58:26Z",
+        "completed_at": "2026-12-07T00:58:26Z"
+      },
+      {
+        "name": "Upload actual raw range proof and terminal source-only archive",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T00:58:26Z",
+        "completed_at": "2026-12-07T00:58:27Z"
+      },
+      {
+        "name": "Upload raw lane failure evidence (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-07T00:58:27Z",
+        "completed_at": "2026-12-07T00:58:27Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-07T00:58:27Z",
+        "completed_at": "2026-12-07T00:58:27Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-07T00:58:27Z",
+        "completed_at": "2026-12-07T00:58:28Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-07T00:58:28Z",
+        "completed_at": "2026-12-07T00:58:28Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-07T00:58:28Z",
+        "completed_at": "2026-12-07T00:58:28Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146307696857",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027581,
+    "runner_name": "GitHub Actions 1000027581",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 146307696878,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEJ5I7g",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146307696878",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146307696878",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:11:55Z",
+    "started_at": "2026-12-07T00:11:58Z",
+    "completed_at": "2026-12-07T01:05:29Z",
+    "name": "ranges (part11a)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T00:11:59Z",
+        "completed_at": "2026-12-07T00:12:00Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T00:12:00Z",
+        "completed_at": "2026-12-07T00:12:07Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T00:12:07Z",
+        "completed_at": "2026-12-07T00:12:12Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T00:12:12Z",
+        "completed_at": "2026-12-07T00:12:13Z"
+      },
+      {
+        "name": "Install test dependencies and Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T00:12:13Z",
+        "completed_at": "2026-12-07T00:12:37Z"
+      },
+      {
+        "name": "Download one common current-run exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T00:12:37Z",
+        "completed_at": "2026-12-07T00:12:48Z"
+      },
+      {
+        "name": "Independently unpack and verify common site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T00:12:48Z",
+        "completed_at": "2026-12-07T00:12:50Z"
+      },
+      {
+        "name": "Download genuine current-run predecessor source exports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-07T00:12:50Z",
+        "completed_at": "2026-12-07T00:12:52Z"
+      },
+      {
+        "name": "Run exact current learner checkpoint range in separate fresh guest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-07T00:12:52Z",
+        "completed_at": "2026-12-07T01:05:23Z"
+      },
+      {
+        "name": "Verify exact site and source after range",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T01:05:23Z",
+        "completed_at": "2026-12-07T01:05:23Z"
+      },
+      {
+        "name": "Upload actual raw range proof and terminal source-only archive",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T01:05:23Z",
+        "completed_at": "2026-12-07T01:05:25Z"
+      },
+      {
+        "name": "Upload raw lane failure evidence (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-07T01:05:25Z",
+        "completed_at": "2026-12-07T01:05:25Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-07T01:05:25Z",
+        "completed_at": "2026-12-07T01:05:25Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-07T01:05:25Z",
+        "completed_at": "2026-12-07T01:05:25Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-07T01:05:25Z",
+        "completed_at": "2026-12-07T01:05:26Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-07T01:05:26Z",
+        "completed_at": "2026-12-07T01:05:26Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146307696878",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027582,
+    "runner_name": "GitHub Actions 1000027582",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 146326489567,
+    "run_id": 47720500767,
+    "workflow_name": "Optional TinyDB learner range experiment (not required)",
+    "head_branch": "experiment/216-learner-part-range",
+    "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47720500767",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVmuZW88AAAAiEb0J3w",
+    "head_sha": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+    "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146326489567",
+    "html_url": "https://github.com/snowch/c-foundry/actions/runs/47720500767/job/146326489567",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T01:05:29Z",
+    "started_at": "2026-12-07T01:05:31Z",
+    "completed_at": "2026-12-07T01:31:44Z",
+    "name": "union-and-final-restore",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-07T01:05:32Z",
+        "completed_at": "2026-12-07T01:05:33Z"
+      },
+      {
+        "name": "Fail closed on any absent or failed preparation/range",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-07T01:05:33Z",
+        "completed_at": "2026-12-07T01:05:33Z"
+      },
+      {
+        "name": "Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-07T01:05:33Z",
+        "completed_at": "2026-12-07T01:05:39Z"
+      },
+      {
+        "name": "Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-07T01:05:39Z",
+        "completed_at": "2026-12-07T01:05:44Z"
+      },
+      {
+        "name": "Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-07T01:05:44Z",
+        "completed_at": "2026-12-07T01:05:44Z"
+      },
+      {
+        "name": "Install test dependencies and Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-07T01:05:44Z",
+        "completed_at": "2026-12-07T01:06:07Z"
+      },
+      {
+        "name": "Download common current-run exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-07T01:06:07Z",
+        "completed_at": "2026-12-07T01:06:15Z"
+      },
+      {
+        "name": "Independently unpack and verify exact site",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-07T01:06:15Z",
+        "completed_at": "2026-12-07T01:06:17Z"
+      },
+      {
+        "name": "Download genuine current-run predecessor exports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-07T01:06:17Z",
+        "completed_at": "2026-12-07T01:06:18Z"
+      },
+      {
+        "name": "Download all four exact current-run range artifacts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-07T01:06:18Z",
+        "completed_at": "2026-12-07T01:06:19Z"
+      },
+      {
+        "name": "Verify exact archive lineage, all 60 learner links and 605 TUs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-07T01:06:19Z",
+        "completed_at": "2026-12-07T01:06:26Z"
+      },
+      {
+        "name": "Actual fresh offline recovery from genuine final source-only lane export (distinct pilot)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-07T01:06:26Z",
+        "completed_at": "2026-12-07T01:31:39Z"
+      },
+      {
+        "name": "Independently verify fresh offline restored 17 links, 166 TUs and current source bytes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-07T01:31:39Z",
+        "completed_at": "2026-12-07T01:31:40Z"
+      },
+      {
+        "name": "Upload independent union and distinct final source-only offline recovery evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-07T01:31:40Z",
+        "completed_at": "2026-12-07T01:31:41Z"
+      },
+      {
+        "name": "Upload raw union/restore failure evidence (never proof)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 15,
+        "started_at": "2026-12-07T01:31:41Z",
+        "completed_at": "2026-12-07T01:31:41Z"
+      },
+      {
+        "name": "Post Set up Node",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-07T01:31:41Z",
+        "completed_at": "2026-12-07T01:31:42Z"
+      },
+      {
+        "name": "Post Check out exact optional launcher",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-07T01:31:42Z",
+        "completed_at": "2026-12-07T01:31:42Z"
+      },
+      {
+        "name": "Post Check out immutable current course source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30,
+        "started_at": "2026-12-07T01:31:42Z",
+        "completed_at": "2026-12-07T01:31:42Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 31,
+        "started_at": "2026-12-07T01:31:42Z",
+        "completed_at": "2026-12-07T01:31:42Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146326489567",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000027589,
+    "runner_name": "GitHub Actions 1000027589",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]

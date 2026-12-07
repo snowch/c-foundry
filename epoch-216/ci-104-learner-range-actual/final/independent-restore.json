@@ -1,0 +1,33 @@
+{
+  "scope": "source-only-final-offline-restore",
+  "final": {
+    "prefix": 16,
+    "state": "54a7d2dce7c428a4b697ace85b68fa76aaa2e77198c73524ec50bd92f2ad49dd",
+    "archive": "a831c41254291fecb03aa7b00b9289580f0db74d1e32001ca29395089e6780ca"
+  },
+  "wallMs": 1512355,
+  "totals": {
+    "compileLinkMs": 1202779.100001,
+    "testRunMs": 3409.1999959999994,
+    "translationUnits": 166,
+    "linkedInvocations": 17,
+    "projectHeaderSnapshots": 408,
+    "repeatedUnitCandidates": 73,
+    "objectReuse": {
+      "scope": "foundry-restored-objects-06289a4eedd2c5d91a057dded6a298d0",
+      "hits": 73,
+      "misses": 46,
+      "fallbackUnits": 47,
+      "logicalUnits": 166,
+      "physicalCompiledUnits": 93,
+      "preprocessAttempts": 119,
+      "preprocessMs": 90045.44128,
+      "identityMs": 102954.39999700001,
+      "objectCompileMs": 526595.849999,
+      "linkMs": 20484.800000000003,
+      "fallbackCompileLinkMs": 443691.7,
+      "freshLinks": 17
+    }
+  },
+  "requiredJourneyUnchanged": true
+}

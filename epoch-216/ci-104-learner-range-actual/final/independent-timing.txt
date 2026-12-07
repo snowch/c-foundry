@@ -1,0 +1,111 @@
+run status completed success created 2026-12-07T00:09:27Z last completed 2026-12-07T01:31:44Z wall seconds 4937.0 runner occupancy seconds 9150.0
+
+ prepare 146306818991 success occupancy 145.0 schedule gap 3.0
+      0.0s  Set up job
+      6.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      3.0s  Set up Node
+      2.0s  Install test dependencies
+      0.0s  Select locked Linux inputs
+      3.0s  Read exact cached immutable Linux inputs only
+     17.0s  Install Chromium
+     18.0s  Build exactly once from immutable source
+      1.0s  Generate exact optional runner and pack common verified site
+     79.0s  Prepare genuine source-only predecessor exports in real fresh guest
+      1.0s  Verify exact site and source after predecessor export
+      5.0s  Upload common exact current-run site
+      1.0s  Upload fresh predecessor source archives and raw receipts
+      0.0s  Post Set up Node
+      0.0s  Post Check out exact optional launcher
+      1.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+ ranges (part5) 146307696808 success occupancy 370.0 schedule gap 3.0
+      1.0s  Set up job
+      6.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      0.0s  Set up Node
+     19.0s  Install test dependencies and Chromium
+      8.0s  Download one common current-run exact site
+      2.0s  Independently unpack and verify common site
+    323.0s  Run exact current learner checkpoint range in separate fresh guest
+      0.0s  Verify exact site and source after range
+      2.0s  Upload actual raw range proof and terminal source-only archive
+      0.0s  Post Set up Node
+      0.0s  Post Check out exact optional launcher
+      0.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+ ranges (part6) 146307696810 success occupancy 1059.0 schedule gap 3.0
+      1.0s  Set up job
+      6.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      2.0s  Set up Node
+     22.0s  Install test dependencies and Chromium
+     11.0s  Download one common current-run exact site
+      1.0s  Independently unpack and verify common site
+      2.0s  Download genuine current-run predecessor source exports
+   1003.0s  Run exact current learner checkpoint range in separate fresh guest
+      0.0s  Verify exact site and source after range
+      2.0s  Upload actual raw range proof and terminal source-only archive
+      0.0s  Post Set up Node
+      0.0s  Post Check out exact optional launcher
+      0.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+ ranges (part11b) 146307696857 success occupancy 2792.0 schedule gap 3.0
+      1.0s  Set up job
+      5.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      1.0s  Set up Node
+     26.0s  Install test dependencies and Chromium
+      5.0s  Download one common current-run exact site
+      2.0s  Independently unpack and verify common site
+      0.0s  Download genuine current-run predecessor source exports
+   2743.0s  Run exact current learner checkpoint range in separate fresh guest
+      0.0s  Verify exact site and source after range
+      1.0s  Upload actual raw range proof and terminal source-only archive
+      0.0s  Post Set up Node
+      1.0s  Post Check out exact optional launcher
+      0.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+ ranges (part11a) 146307696878 success occupancy 3211.0 schedule gap 3.0
+      1.0s  Set up job
+      7.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      1.0s  Set up Node
+     24.0s  Install test dependencies and Chromium
+     11.0s  Download one common current-run exact site
+      2.0s  Independently unpack and verify common site
+      2.0s  Download genuine current-run predecessor source exports
+   3151.0s  Run exact current learner checkpoint range in separate fresh guest
+      0.0s  Verify exact site and source after range
+      2.0s  Upload actual raw range proof and terminal source-only archive
+      0.0s  Post Set up Node
+      0.0s  Post Check out exact optional launcher
+      1.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+ union-and-final-restore 146326489567 success occupancy 1573.0 schedule gap 2.0
+      1.0s  Set up job
+      0.0s  Fail closed on any absent or failed preparation/range
+      6.0s  Check out immutable current course source
+      5.0s  Check out exact optional launcher
+      0.0s  Set up Node
+     23.0s  Install test dependencies and Chromium
+      8.0s  Download common current-run exact site
+      2.0s  Independently unpack and verify exact site
+      1.0s  Download genuine current-run predecessor exports
+      1.0s  Download all four exact current-run range artifacts
+      7.0s  Verify exact archive lineage, all 60 learner links and 605 TUs
+   1513.0s  Actual fresh offline recovery from genuine final source-only lane export (distinct pilot)
+      1.0s  Independently verify fresh offline restored 17 links, 166 TUs and current source bytes
+      1.0s  Upload independent union and distinct final source-only offline recovery evidence
+      1.0s  Post Set up Node
+      0.0s  Post Check out exact optional launcher
+      0.0s  Post Check out immutable current course source
+      0.0s  Complete job
+
+Sum schedule gaps: 17.0
+Critical-path schedule gap: 8.0
