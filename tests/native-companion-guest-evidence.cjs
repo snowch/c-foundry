@@ -29,7 +29,11 @@ function defaultPlan(route,expiry){
 function advancedPlan(group,offline){
  assert.ok(group===null||[3,4,5,6,7].includes(group));
  const cases=require('./native-advanced-cases.cjs').filter(c=>group===null||c.pkg===group),requests=[];
- for(const width of offline?[390]:[390,768])for(const c of cases)if(capacity.isCapacityRoute(c.id))for(const v of c.variants.slice(0,2))requests.push(spec(c,v.name,apply(c,v),{mode:v.name==='starter'?'starter':'current',width}));
+ const append=(c,width)=>{if(capacity.isCapacityRoute(c.id))for(const v of c.variants.slice(0,2))requests.push(spec(c,v.name,apply(c,v),{mode:v.name==='starter'?'starter':'current',width}));};
+ // Independent ordered raw oracle: only scoped online NE7 is route-major;
+ // no fallback or expired admission can satisfy its required companion path.
+ if(group===7&&!offline){for(const c of cases){append(c,390);append(c,768);}}
+ else for(const width of offline?[390]:[390,768])for(const c of cases)append(c,width);
  return {cases,requests};
 }
 function expectedFor(owned,s){

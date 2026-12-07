@@ -45,9 +45,17 @@ assert.ok(group===null||[3,4,5,6,7].includes(group));const cases=all.filter(c=>g
    await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
    await page.locator('#app-status-open').click();await page.locator('#download-update').click();await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:480000});const saved=await page.locator('#version-status').textContent();await page.locator('#app-status-close').click();await origin.offline(page,saved);await expect(page.locator('#linux-terminal iframe')).toHaveCount(0);
   }
-  for(width of offline?[390]:[390,768]){
-   await page.setViewportSize({width,height:850});
-   for(const c of cases){
+  // Keep each NE7 online route's responsive runs adjacent. Four cold
+  // admissions in width-major order can otherwise legitimately expire before
+  // that route's second edited run; the private 1800s entry TTL is unchanged.
+  // All other package/offline and unscoped sequences retain their order.
+  const widths=offline?[390]:[390,768];
+  const journeys=group===7&&!offline
+   ?cases.flatMap(c=>widths.map(width=>({c,width})))
+   :widths.flatMap(width=>cases.map(c=>({c,width})));
+  for(const journey of journeys){
+    const c=journey.c;width=journey.width;
+    await page.setViewportSize({width,height:850});
     phase=c.route+' width '+width+' starter';const original=fs.readFileSync(path(c),'utf8'),edited=apply(original,c.variants[1]);
     await page.goto(url+'#/chapter/'+c.route);await expect(run).toBeEnabled({timeout:30000});await expect(panel.locator('label[for="native-pilot-source"]')).toHaveText('Editable '+c.file);
     if(await editor.inputValue()!==original)await editor.fill(original);
@@ -55,7 +63,6 @@ assert.ok(group===null||[3,4,5,6,7].includes(group));const cases=all.filter(c=>g
     phase=c.route+' width '+width+' edited';await editor.fill(edited);await verifyRun(current,run,c,c.variants[1],edited);
     await expect(starter).toContainText('Program exit 0');await noKeyboard();
     console.log('PASS actual v4 NE'+c.pkg+' '+c.route+' width '+width+'\n'+await starter.textContent()+'\n'+await current.textContent());
-   }
   }
   // Actual compiler failures and separately meaningful expected nonzero
   // variants; no arbitrary command, no fabricated result or retry.
@@ -95,7 +102,15 @@ assert.ok(group===null||[3,4,5,6,7].includes(group));const cases=all.filter(c=>g
    await frame.waitForFunction(marker=>foundryLinux.getTranscript().replaceAll('\r\n','\n').includes('\n'+marker+'\n'),evidence.end,{timeout:90000});
    const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
    const workerFrame=transcriptEvidence.frameEvidence(transcript,evidence),lines=transcriptEvidence.replayFrame(workerFrame,evidence);
-   const measured=companion.verifyCompanionReceipts(capacityExpected,lines);
+   let measured;
+   try{measured=companion.verifyCompanionReceipts(capacityExpected,lines);}
+   catch(error){
+    // Preserve the already captured, bounded exact worker frame before
+    // outer diagnostics truncate the live terminal tail. Do not re-run or
+    // accept a fallback, expired admission, or any other failed assertion.
+    console.error('NATIVE_COMPANION_REJECTED_FRAME '+JSON.stringify({expected:capacityExpected,workerFrame}));
+    throw error;
+   }
    const toolchain=transcriptEvidence.makeFrame('NATIVE_COMPANION_TOOLCHAIN',randomBytes(8).toString('hex').toUpperCase(),rawEvidence.toolchainBody);
    await frame.locator('#terminal-command').fill(toolchain.command);await frame.locator('#send-command').tap();
    await frame.waitForFunction(marker=>foundryLinux.getTranscript().replaceAll('\r\n','\n').includes('\n'+marker+'\n'),toolchain.end,{timeout:90000});

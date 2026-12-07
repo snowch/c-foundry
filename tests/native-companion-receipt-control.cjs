@@ -90,6 +90,19 @@ console.log('PASS actual host worker receipt oracle 12 qualified acquisitions/re
 // controlled (explicitly NOT actual guest) browser ownership/UI/online packets.
 // No actual Browser Linux guest success or extra learner program is produced.
 const evidence=require('./native-companion-guest-evidence.cjs'),frames=require('./native-guest-transcript.cjs'),{spawnSync}=require('node:child_process'),{createHash}=require('node:crypto'),{mkdtempSync,rmSync,writeFileSync}=fs,os=require('node:os'),path=require('node:path');
+// Independently lock the four routes' two adjacent online widths and both
+// starter/current acquisitions; all seven NE7 cards are still exercised by
+// the actual browser harness and exact external card oracle.
+const orderedRoutes=['local-db-service-1','local-db-service-2','local-db-service-3','local-db-service-4'];
+const orderedReceipts=(rows)=>rows.map(r=>[r.c.id,r.width,r.mode]);
+const routeMajor=orderedRoutes.flatMap(id=>[390,768].flatMap(width=>['starter','current'].map(mode=>[id,width,mode])));
+const actualOnline=orderedReceipts(evidence.advancedPlan(7,false).requests);
+assert.deepEqual(actualOnline,routeMajor);
+const widthMajor=[390,768].flatMap(width=>orderedRoutes.flatMap(id=>['starter','current'].map(mode=>[id,width,mode])));
+for(const bad of [widthMajor,actualOnline.slice(1),[...actualOnline.slice(0,15),actualOnline[14]],[actualOnline[1],actualOnline[0],...actualOnline.slice(2)]])assert.throws(()=>assert.deepEqual(bad,routeMajor));
+assert.deepEqual(orderedReceipts(evidence.advancedPlan(7,true).requests),widthMajor.filter(r=>r[1]===390));
+assert.deepEqual(orderedReceipts(evidence.advancedPlan(null,false).requests),widthMajor);
+console.log('PASS controlled exact NE7-online adjacent route/width companion inventory, old width-major/missing/duplicate/reordered refused; no guest claim');
 const plan=evidence.advancedPlan(7,true),selected=expected.filter((_,i)=>i%3!==2),ids=new Set(selected.map(x=>x.id));
 assert.equal(selected.length,8);assert.equal(plan.requests.length,8);
 const allRaw=lines.filter(line=>ids.has(JSON.parse(line.slice(line.startsWith(oracle.execution)?oracle.execution.length:oracle.ackPrefix.length)).id));
