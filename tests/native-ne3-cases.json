@@ -1,0 +1,567 @@
+[
+  {
+    "route": "ship/5",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "ship-5/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "stream_closed=1 rows=1 equal=1\n",
+        "summary": "Stream closed: 1 · Rows: 1 · Equal: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK)return 1;",
+            "to": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK)return 1;\n  if(insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "stream_closed=1 rows=2 equal=1\n",
+        "summary": "Stream closed: 1 · Rows: 2 · Equal: 1"
+      },
+      {
+        "name": "duplicate-rejected",
+        "edits": [
+          {
+            "from": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK)return 1;",
+            "to": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK)return 1;\n  if(insert_row(&source,(Row){1,\"Grace\",80})!=OK)return 1;"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": ""
+      }
+    ]
+  },
+  {
+    "route": "ship/6",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "ship-6/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "version=2 rejected=1 status=bad header retained=1 rows=1\n",
+        "summary": "Version: 2 · Rejected: 1 · Status: bad header · Retained: 1 · Rows: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "unsigned char header[8]={0x54,0x44,0x42,0x31,2,40,0,0};",
+            "to": "unsigned char header[8]={0x54,0x44,0x42,0x31,3,40,0,0};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "version=3 rejected=1 status=bad header retained=1 rows=1\n",
+        "summary": "Version: 3 · Rejected: 1 · Status: bad header · Retained: 1 · Rows: 1"
+      },
+      {
+        "name": "supported-empty",
+        "edits": [
+          {
+            "from": "unsigned char header[8]={0x54,0x44,0x42,0x31,2,40,0,0};",
+            "to": "unsigned char header[8]={0x54,0x44,0x42,0x31,1,40,0,0};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "version=1 rejected=0 status=ok retained=0 rows=0\n",
+        "summary": "Version: 1 · Rejected: 0 · Status: ok · Retained: 0 · Rows: 0"
+      }
+    ]
+  },
+  {
+    "route": "ship/7",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "ship-7/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "release fixture rows=2 bytes=88 equal=1 exact=1\n",
+        "summary": "Rows: 2 · Bytes: 88 · Equal: 1 · Exact: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;",
+            "to": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;\n  if(insert_row(&source,(Row){3,\"Ken\",70})!=OK)return 1;"
+          },
+          {
+            "from": "const Table expected={.rows={{1,\"Ada\",90},{2,\"Grace\",80}},.count=2};",
+            "to": "const Table expected={.rows={{1,\"Ada\",90},{2,\"Grace\",80},{3,\"Ken\",70}},.count=3};"
+          },
+          {
+            "from": "const unsigned char expected_bytes[88]={",
+            "to": "const unsigned char expected_bytes[128]={"
+          },
+          {
+            "from": "[0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=2,",
+            "to": "[0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=3,"
+          },
+          {
+            "from": "[48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80",
+            "to": "[48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80,\n    [88]=3,[92]=0x4b,[93]=0x65,[94]=0x6e,[124]=70"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "release fixture rows=3 bytes=128 equal=1 exact=1\n",
+        "summary": "Rows: 3 · Bytes: 128 · Equal: 1 · Exact: 1"
+      },
+      {
+        "name": "insert-only-old-oracle",
+        "edits": [
+          {
+            "from": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;",
+            "to": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;\n  if(insert_row(&source,(Row){3,\"Ken\",70})!=OK)return 1;"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": ""
+      },
+      {
+        "name": "wrong-independent-byte",
+        "edits": [
+          {
+            "from": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;",
+            "to": "if(insert_row(&source,(Row){1,\"Ada\",90})!=OK||insert_row(&source,(Row){2,\"Grace\",80})!=OK)return 1;\n  if(insert_row(&source,(Row){3,\"Ken\",70})!=OK)return 1;"
+          },
+          {
+            "from": "const Table expected={.rows={{1,\"Ada\",90},{2,\"Grace\",80}},.count=2};",
+            "to": "const Table expected={.rows={{1,\"Ada\",90},{2,\"Grace\",80},{3,\"Ken\",70}},.count=3};"
+          },
+          {
+            "from": "const unsigned char expected_bytes[88]={",
+            "to": "const unsigned char expected_bytes[128]={"
+          },
+          {
+            "from": "[0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=2,",
+            "to": "[0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=3,"
+          },
+          {
+            "from": "[48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80",
+            "to": "[48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80,\n    [88]=3,[92]=0x4b,[93]=0x65,[94]=0x6e,[124]=71"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": ""
+      }
+    ],
+    "independentBytes": {
+      "starter": "54 44 42 31 01 28 02 00 01 00 00 00 41 64 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5a 00 00 00 02 00 00 00 47 72 61 63 65 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 00 00 00",
+      "edited": "54 44 42 31 01 28 03 00 01 00 00 00 41 64 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5a 00 00 00 02 00 00 00 47 72 61 63 65 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 00 00 00 03 00 00 00 4b 65 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 46 00 00 00"
+    }
+  },
+  {
+    "route": "c-guarantees/8",
+    "file": "main.c",
+    "flags": [
+      "-lm"
+    ],
+    "sources": [
+      "c-guarantees-8/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2\n",
+        "summary": "Sum: 0.30000000000000004 · Exact: 0 · Close: 1 · Rounded big: 9007199254740992 · Increment lost: 1 · Difference: 0 · Spacing: 2"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;",
+            "to": "volatile double a=0.1,b=0.2,big=0x1p53,one=2.0;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740994 small_increment_lost=0 lost=2 spacing=2\n",
+        "summary": "Sum: 0.30000000000000004 · Exact: 0 · Close: 1 · Rounded big: 9007199254740994 · Increment lost: 0 · Difference: 2 · Spacing: 2"
+      },
+      {
+        "name": "four-increment",
+        "edits": [
+          {
+            "from": "volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;",
+            "to": "volatile double a=0.1,b=0.2,big=0x1p53,one=4.0;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740996 small_increment_lost=0 lost=4 spacing=2\n",
+        "summary": "Sum: 0.30000000000000004 · Exact: 0 · Close: 1 · Rounded big: 9007199254740996 · Increment lost: 0 · Difference: 4 · Spacing: 2"
+      }
+    ]
+  },
+  {
+    "route": "c-guarantees/9",
+    "file": "main.c",
+    "flags": [
+      "-lm"
+    ],
+    "sources": [
+      "c-guarantees-9/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nnan_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+        "summary": "NaN self-equal: 0 · NaN classified: 1 · Infinity classified: 1 · Probe: nan · Rejected: 1 · Preserved: 1 · Finite accepted: 1 · Value: -1.25"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "bool bad=parse_finite(\"nan\",&value);printf(\"nan_rejected=%d preserved=%d\\n\",!bad,value==7.0);",
+            "to": "bool bad=parse_finite(\"inf\",&value);printf(\"inf_rejected=%d preserved=%d\\n\",!bad,value==7.0);"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\ninf_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+        "summary": "NaN self-equal: 0 · NaN classified: 1 · Infinity classified: 1 · Probe: inf · Rejected: 1 · Preserved: 1 · Finite accepted: 1 · Value: -1.25"
+      },
+      {
+        "name": "malformed",
+        "edits": [
+          {
+            "from": "bool bad=parse_finite(\"nan\",&value);printf(\"nan_rejected=%d preserved=%d\\n\",!bad,value==7.0);",
+            "to": "bool bad=parse_finite(\"12x\",&value);printf(\"malformed_rejected=%d preserved=%d\\n\",!bad,value==7.0);"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nmalformed_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+        "summary": "NaN self-equal: 0 · NaN classified: 1 · Infinity classified: 1 · Probe: malformed · Rejected: 1 · Preserved: 1 · Finite accepted: 1 · Value: -1.25"
+      },
+      {
+        "name": "separate-finite-probe",
+        "edits": [
+          {
+            "from": "bool bad=parse_finite(\"nan\",&value);printf(\"nan_rejected=%d preserved=%d\\n\",!bad,value==7.0);",
+            "to": "bool probe=parse_finite(\"0.5\",&value);printf(\"probe_accepted=%d value=%.2f\\n\",probe,value);"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nprobe_accepted=1 value=0.50\nfinite_accepted=1 value=-1.25\n"
+      }
+    ]
+  },
+  {
+    "route": "c-guarantees/10",
+    "file": "main.c",
+    "flags": [
+      "-lm"
+    ],
+    "sources": [
+      "c-guarantees-10/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0\n",
+        "summary": "Below minimum subnormal: 1 · Smallest positive: 1 · Scaled to zero: 1 · Finite subnormal: 1 · Lost is subnormal: 0"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "volatile double lost=scalbn(source,-1);",
+            "to": "volatile double lost=scalbn(source,0);"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=0 finite_subnormal=1 lost_is_subnormal=1\n",
+        "summary": "Below minimum subnormal: 1 · Smallest positive: 1 · Scaled to zero: 0 · Finite subnormal: 1 · Lost is subnormal: 1"
+      },
+      {
+        "name": "wrong-capability-guard",
+        "edits": [
+          {
+            "from": "volatile double half=scalbn(source,-1);",
+            "to": "volatile double half=scalbn(source,0);"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": ""
+      }
+    ]
+  },
+  {
+    "route": "portable-c/1",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "portable-c-1/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "portable\n",
+        "summary": "Output line: portable"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "fputs(\"portable\\n\", file)",
+            "to": "fputs(\"still portable\\n\", file)"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "still portable\n",
+        "summary": "Output line: still portable"
+      },
+      {
+        "name": "compile-failed",
+        "edits": [
+          {
+            "from": "fputs(\"portable\\n\", file)",
+            "to": "fputs(\"portable\\n\" file)"
+          }
+        ],
+        "build": false,
+        "exit": null,
+        "stdout": ""
+      }
+    ]
+  },
+  {
+    "route": "portable-c/4",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "portable-c-4/main.c",
+      "portable-c-4/core.c",
+      "portable-c-4/host.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "core.c": "5eac4124546c04d2838561907be90dcfbab2d2cfbd59d5d5e2e595cf8844b03c",
+      "host.c": "68b9a0fed8c4a98edfb247226036380c91ca07889fada4edefd1441836099ad3",
+      "main.c": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+      "sink.h": "051b562676d407f7edf28c5d80385677d341447c5323bd4a14aa649d375b42e8"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1\n",
+        "summary": "Portable bytes: 4 · Denied: 1 · Denied bytes: 0 · Short rejected: 1 · Short bytes: 2 · Prefix OK: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "partial = {{0}, 0, 2};",
+            "to": "partial = {{0}, 0, 4};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=0 short_bytes=4 prefix_ok=1\n",
+        "summary": "Portable bytes: 4 · Denied: 1 · Denied bytes: 0 · Short rejected: 0 · Short bytes: 4 · Prefix OK: 1"
+      },
+      {
+        "name": "three-bytes-still-partial",
+        "edits": [
+          {
+            "from": "partial = {{0}, 0, 2};",
+            "to": "partial = {{0}, 0, 3};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=3 prefix_ok=1\n",
+        "summary": "Portable bytes: 4 · Denied: 1 · Denied bytes: 0 · Short rejected: 1 · Short bytes: 3 · Prefix OK: 1"
+      }
+    ]
+  },
+  {
+    "route": "portable-c/9",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "portable-c-9/main.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "revisited=1 clean_eof=1\n",
+        "summary": "Revisited: 1 · Clean EOF: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "fputs(\"Ada\\nGrace\\n\", file)",
+            "to": "fputs(\"Ada\\nLinus\", file)"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "revisited=1 clean_eof=1\n",
+        "summary": "Revisited: 1 · Clean EOF: 1"
+      },
+      {
+        "name": "missing-second-record",
+        "edits": [
+          {
+            "from": "fputs(\"Ada\\nGrace\\n\", file)",
+            "to": "fputs(\"Ada\\n\", file)"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": ""
+      },
+      {
+        "name": "observe-record",
+        "edits": [
+          {
+            "from": "fputs(\"Ada\\nGrace\\n\", file)",
+            "to": "fputs(\"Ada\\nLinus\", file)"
+          },
+          {
+            "from": "printf(\"revisited=%d clean_eof=1\\n\", strcmp(second, again) == 0);",
+            "to": "printf(\"revisited=%d clean_eof=1\\n\", strcmp(second, again) == 0);\n    printf(\"second=%s again=%s\\n\", second, again);"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "revisited=1 clean_eof=1\nsecond=Linus again=Linus\n"
+      }
+    ]
+  },
+  {
+    "route": "hardening-tinydb/2",
+    "file": "main.c",
+    "flags": [],
+    "sources": [
+      "hardening-tinydb-2/main.c",
+      "hardening-tinydb-2/codec.c"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "codec.c": "83369221e7a906175bb62688bd836ac6e5dfb087824a09886cc071d8f65a2745",
+      "main.c": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+      "portable.h": "54ee9be0fab383b7116f5db82f3f8aebe09aca2623b97c704b8ee87c1b25ef0a"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "accepted=0 preserved=1 count=1\n",
+        "summary": "Accepted: 0 · Preserved: 1 · Count: 1"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 99, 40, 0, 0};",
+            "to": "unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 1, 40, 0, 0};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "accepted=1 preserved=0 count=0\n",
+        "summary": "Accepted: 1 · Preserved: 0 · Count: 0"
+      },
+      {
+        "name": "unsupported-two",
+        "edits": [
+          {
+            "from": "unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 99, 40, 0, 0};",
+            "to": "unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 2, 40, 0, 0};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "accepted=0 preserved=1 count=1\n",
+        "summary": "Accepted: 0 · Preserved: 1 · Count: 1"
+      }
+    ]
+  }
+]

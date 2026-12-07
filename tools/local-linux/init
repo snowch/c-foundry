@@ -13,6 +13,24 @@ if modprobe 9pnet_virtio && modprobe 9p && mount -t 9p -o trans=virtio,version=9
   if test -f /usr/local/lib/foundry/upload_worker.py; then
     python3 /usr/local/lib/foundry/upload_worker.py </dev/null >/tmp/upload-worker.log 2>&1 &
   fi
+  if test -f /usr/local/lib/foundry/native_example_worker.py; then
+    echo FOUNDRY_NATIVE_WORKER_LAUNCH_V4
+    (
+      read -r worker_uptime _ </proc/uptime
+      printf 'launch uptime=%s\n' "$worker_uptime" >/tmp/native-example-worker.lifecycle
+      # Keep actual Python import timing, including imports before script entry,
+      # in the existing diagnostic log (not on the interactive console).
+      python3 -u -X importtime /usr/local/lib/foundry/native_example_worker.py </dev/null >/tmp/native-example-worker.log 2>&1 &
+      worker_pid=$!
+      printf '%s\n' "$worker_pid" >/tmp/native-example-worker.pid
+      printf 'pid=%s\n' "$worker_pid" >>/tmp/native-example-worker.lifecycle
+      wait "$worker_pid"
+      worker_status=$?
+      read -r worker_uptime _ </proc/uptime
+      printf 'exit=%s uptime=%s\n' "$worker_status" "$worker_uptime" >>/tmp/native-example-worker.lifecycle
+      printf '%s\n' "$worker_status" >/tmp/native-example-worker.exit
+    ) &
+  fi
   echo LAB_READY
 else
   echo LAB_EXCHANGE_FAILED

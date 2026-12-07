@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1728866,
-  "sha256": "744037fd0a8f851695fa57d9ad3f55270a116c8c3807acc9c3160d6c797f13a9",
+  "bytes": 1770481,
+  "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6",
   "files": [
     {
       "path": "LICENSE",
@@ -678,6 +678,36 @@
       "path": "docs/manual-attributes.md",
       "bytes": 4812,
       "sha256": "caf6529157922cc8f75922fde98bd94d56fe9226ff4d99cfa19d15a42febbee3"
+    },
+    {
+      "path": "docs/native-companion-runtime.md",
+      "bytes": 5751,
+      "sha256": "f9e7f72c5cd271cfef188afe5c50e4944f0926ff77bd2a541bb1c3ba8aa19682"
+    },
+    {
+      "path": "docs/native-editor-ne4.md",
+      "bytes": 11960,
+      "sha256": "f044c8380cd6d504bb8b8b18397ee762d5f3295a527f7570a6f63a7339d41613"
+    },
+    {
+      "path": "docs/native-editor-ne6.md",
+      "bytes": 9583,
+      "sha256": "1a10f987c4d7b8ca85d6656ab128e67d073345f77e4a4aaaa8551cf25fcd72f0"
+    },
+    {
+      "path": "docs/native-editor-ne7.md",
+      "bytes": 9911,
+      "sha256": "3aa166c194ea6f0ed70a1544b1db9695f332b497b20a27528f5111de59fe5e53"
+    },
+    {
+      "path": "docs/native-editor-standalone.md",
+      "bytes": 3004,
+      "sha256": "cb3d557c84a0f2d3145d1b08924c1a170e9f0812b74597bc6ce667ad1351ffe3"
+    },
+    {
+      "path": "docs/native-ne3-preparation.md",
+      "bytes": 12246,
+      "sha256": "8bb4df0a98b98af3d4f068397bf03690f14a7ad707d9c2ee0bf921de849ac303"
     },
     {
       "path": "docs/navigation-review.md",
@@ -6871,8 +6901,8 @@
     },
     {
       "path": "tools/build_browser_linux.py",
-      "bytes": 2960,
-      "sha256": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627"
+      "bytes": 3231,
+      "sha256": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934"
     },
     {
       "path": "tools/build_browser_programs.cjs",
@@ -7251,13 +7281,23 @@
     },
     {
       "path": "tools/local-linux/build.py",
-      "bytes": 12375,
-      "sha256": "421aa00b3b3e40f9e8692eea1be3aba8d5ff0474285e64909cecd8c250849b9e"
+      "bytes": 12792,
+      "sha256": "cb5a94f64066a07837425a28d17ea116766909ef705f7432d7c7a3197033b338"
     },
     {
       "path": "tools/local-linux/lz4-legacy.py",
       "bytes": 762,
       "sha256": "44da758ff02b67ebcd725da214bb15cd7a635b4da736db9b23867d58a98ba8f5"
+    },
+    {
+      "path": "tools/local-linux/native_companion.py",
+      "bytes": 30274,
+      "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600"
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "bytes": 50684,
+      "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0"
     },
     {
       "path": "tools/local-linux/newc.py",

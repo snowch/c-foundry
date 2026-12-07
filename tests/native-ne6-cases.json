@@ -1,0 +1,640 @@
+{
+  "base": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
+  "manifestSha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c",
+  "projectFiles": {
+    "native/projects/tinydb/.reference/analytics.c": "353c19cbbe39da4baf3ea4fd057b7b2f228d09af3c8e83a2bf25799758d0c878",
+    "native/projects/tinydb/.reference/app.c": "f9460c398c4613c2d235f4fb013799c39fda3715be16743796fcacd2572008e3",
+    "native/projects/tinydb/.reference/column-portable.c": "7b294c8214f577570f87098b95f75c44bffadba8055a9065c5c255d6696935b6",
+    "native/projects/tinydb/.reference/column.c": "1b35207ce87b392372fdc4a0a2a6a666e8297db64b05692fc730e9cacb80d7e0",
+    "native/projects/tinydb/.reference/coordinator.c": "e3d208d3e88312c4d4cfd28d809fd81f15d0cd26ade37fd087406ba1f3284a74",
+    "native/projects/tinydb/.reference/index.c": "9b970a69cf880bb196831ee49b807336719ed11498ee3f923d4c4cc6a322ea97",
+    "native/projects/tinydb/.reference/journal.c": "52a5966644988471a347150458171a097c7893e9c03506f5ce01ea68133a1b37",
+    "native/projects/tinydb/.reference/operators.c": "dbe523e8aa30c6548d2e35a829dbab5c3eb7177a69b73587493d71cde64d88b3",
+    "native/projects/tinydb/.reference/pager.c": "9ce9af171a7cbad415d40caa8eab6abd7ba3592ab9a0f803918f5544adbd2b7d",
+    "native/projects/tinydb/.reference/persistence.c": "a0779357ee8e159647226b049c9dea842a5323ab4ed7ce499c604162df1b967c",
+    "native/projects/tinydb/.reference/planner.c": "4bfe7f97fd570a7fe19bc123d682863a69425b6861b556dc57543592e9c1a680",
+    "native/projects/tinydb/.reference/query.c": "d19d91ddc59333a9861a404a3a841d9871c2d335913540126da320ad4c138a87",
+    "native/projects/tinydb/.reference/recovery.c": "dbdb08b3111753af7bab337488ade7bed5e737530f320e736742e93f7ff0b7ba",
+    "native/projects/tinydb/.reference/service.c": "4229c7daf0291d44028e3692e243a40f9ca670d73e685415fbd687a56e5d154b",
+    "native/projects/tinydb/.reference/table.c": "ef698f8913e1825b12c9b2a9c4236a40d69425f3f0451d35ad70b9fd6a3e2fb4",
+    "native/projects/tinydb/.reference/transaction.c": "93c74bfcd115c30994a331e32ed5597bc9be020c3bb659651d4699fcad58a769",
+    "native/projects/tinydb/.reference/versions.c": "86eb20b6dd1f1ca8da137fcb2ad69233230ff804180328aa918bc7337280343e",
+    "native/projects/tinydb/ANALYTICS.md": "b4277b8ba79d2bc63a4b1e15fa4de80e5149e85da0619ff6aa6581bb2bb3a97e",
+    "native/projects/tinydb/APP.md": "d6bbf53dbd530de3baba24eb554d00a4a1b1415ddb088785669fa59852a1ac83",
+    "native/projects/tinydb/COLUMN.md": "1cf5e5aef7e6412cc9a731e290dd45303188bed799d30d136b704313426cf850",
+    "native/projects/tinydb/COORDINATOR.md": "fd4378cd2c321a63218d3dd12382083b7608a3794c9e84adcbd6c60061d05da1",
+    "native/projects/tinydb/INDEX.md": "0f121dc7c9550ef5aebed50c8f9cd98772d90159097dce97be23a8e51eee065a",
+    "native/projects/tinydb/JOURNAL.md": "b609e079f6c189bc6f6e507b429bd4e8c4a24d470320fc4aa19cf2f04db5f264",
+    "native/projects/tinydb/OPERATORS.md": "16a97497183cbcb4377af3943e21e99295f67e86f3f22eb49696f3a9834ac696",
+    "native/projects/tinydb/PAGER.md": "d47560d15290c0e485c9d3f43be787fb27c5879e2d75ad22a47b5006e7893171",
+    "native/projects/tinydb/PERSISTENCE.md": "ecfd0c5fb11e230d2d0757438a8de6be120e46a2fb3f8aeb5dcf31fa31cb5028",
+    "native/projects/tinydb/PLANNER.md": "4840a5236560f130047b25aceedcdee3aeac922c73e240e68ec7e2ab956ef8bc",
+    "native/projects/tinydb/QUERY.md": "84ebd7d7a822f210f5d3e615b75e702a804fe838dfd055a7e203678b9e00a744",
+    "native/projects/tinydb/README.md": "737a458b484b8e2e74704488e2b8e05a8ef60adcf36367c8532eeb1c89a0a7e0",
+    "native/projects/tinydb/RECOVERY.md": "c64bd43516078d8d7855250d5bd78bd67dc2cb1d3d0b0bd904428ed3a0307813",
+    "native/projects/tinydb/SERVICE.md": "4b664e728c11d2a3b9b5a6cbb8ede897bb48a2233865914f1ef501f0522bb1c1",
+    "native/projects/tinydb/TRANSACTION.md": "031bfcafe7972f745f4ed790a02d876c888972293921d72b9b67e6771b3f8de7",
+    "native/projects/tinydb/VERSIONS.md": "4370594dedeb9a1ab2d17823806d4b725c23f3ccef1fb2e13d9b65e35f33245f",
+    "native/projects/tinydb/analytics-column-observer.c": "85ee4ca7a5ca4b1cd809699bf2f605d5c67852a4c6711d7c8bfa95cb96eda9dd",
+    "native/projects/tinydb/analytics-column-observer.h": "5734f21c95d5ba0f8d25d6def769955e6ab465ab68b8a420c6b6539b4427e8a4",
+    "native/projects/tinydb/analytics-packed-observer.h": "fcbc6d3dac4635fb60e135edcc64570cb0a40e3bb68846c65058e4fe043064d4",
+    "native/projects/tinydb/analytics-tests.c": "815e10f61b0bc32f2457671215fd7f3976137d809a8fa6d42ca22b292ffdef9f",
+    "native/projects/tinydb/analytics.c": "cfc4bb760a670510f81633746c0e33204b1233df4f6863c224c0288e6374bfe1",
+    "native/projects/tinydb/analytics.h": "e1b21b28f8ac02646a8828849e73fa5a9958fc05b006def055185c77d2843378",
+    "native/projects/tinydb/app-tests.c": "f2ffdf43ab6de4077dac43ba8eaa00287bf43e693bf0d423fb09c037032be8b8",
+    "native/projects/tinydb/app.c": "a72b0bec1bc9b88243f9d38c83eb92c3c55eff5e8b55e0f7ddea103571b6ac59",
+    "native/projects/tinydb/app.h": "db6ddc8c478289b06ef7215733d69eb2e8f3fa83394e0e7cebe2354ef2c8a9e2",
+    "native/projects/tinydb/column-tests.c": "f3bcb5ef9102e1028d06cae896459a0faeb394c67c35cff9e28d72140449224f",
+    "native/projects/tinydb/column.c": "c4d2048ab8331852de6eb8d004ced399e0fd294539d0cdcd0422c481a7df32dd",
+    "native/projects/tinydb/column.h": "bd0dc9e2fe7d499582a102a7e8cb765605f4f234d6af07273c7475d868300041",
+    "native/projects/tinydb/coordinator-test-adapter.c": "f6a9882b0f5f2310f33c071cc7cbe9bc34af8dce9099593a031ee2a565fba487",
+    "native/projects/tinydb/coordinator-test-hooks.h": "1cf552c04c6e15ef666930b06346bedcf5a2dfa30ec355965e4d77cb24015c29",
+    "native/projects/tinydb/coordinator-tests.c": "aa6442c1cc9a00c019fb615bf1be9ecb83e9e01e00c148916ff8a07f065834a2",
+    "native/projects/tinydb/coordinator.c": "d52f8a12a57955eed4231c8950648cf7b06394b1c23725bd2ffb8340310d6d7d",
+    "native/projects/tinydb/coordinator.h": "05d0571219654601b5321ba10c00852531db1360f6519755f96e330c9a632c6b",
+    "native/projects/tinydb/index-tests.c": "b965801686f5a5c2336f3f93cae65e4d6ced910b08be0ef273286d7b4c291e84",
+    "native/projects/tinydb/index.c": "788669fd224b02554daaaab030c4b22db5fa0f44ba239e739e16c5934ed1620f",
+    "native/projects/tinydb/index.h": "d08748fa4948e609e86b17efced70d84284395d4c51906ddc9c799c6ef58b570",
+    "native/projects/tinydb/journal-coordinator.h": "e5a4362c0328fd2086c683f19eb090152a89d044cd0b6a6ddaf8e552ca7e73b2",
+    "native/projects/tinydb/journal-owner-tests.c": "ea257a6d8765b04abc5b202b87446563cf4c48506d5e0959b6086267f373cb1e",
+    "native/projects/tinydb/journal-persistence-observer.c": "70425cfda59c8108a7f9befe0b19e2acb2571938e44266f133f00cb9b47a3b17",
+    "native/projects/tinydb/journal-test-hooks.h": "eddb472a9cadd5b1358289d84300fb388d5aa64154a21de411f2a95d852aa319",
+    "native/projects/tinydb/journal-tests.c": "b87fcfc04ddc3d3202d0a608ef99d9bc5274de0ce207e870b81796e016618c85",
+    "native/projects/tinydb/journal.c": "17d1535085a5ddaebe549a98e2ff61ef3e9d4d1a6d8d865fac72817f2f5c3c68",
+    "native/projects/tinydb/journal.h": "b710f2e922051e70d682676a77ea7a755a2b6bf338d5e2d1c1033c611425cedc",
+    "native/projects/tinydb/operators-analytics-adapter.c": "cab962da5df57ead57685047a82c2ba0c175515c00fd7737ee710e5a3eea7c75",
+    "native/projects/tinydb/operators-app-observer.c": "7a30cac8ebd9573d1bf416d57d9f7c6e5f0c98b6f4c248a4108a63ed47ddfccc",
+    "native/projects/tinydb/operators-app-observer.h": "038a040cf13128c1002d3c3a3ed24a8d4870ae3f10a5a7f972496262ba077f29",
+    "native/projects/tinydb/operators-bench.c": "5ffcb7c8baa1e50fbc3318b6ec6ef13fb9776539eab947e3a090a26ace80a31d",
+    "native/projects/tinydb/operators-tests.c": "a1c6d95c3c4027dfc079489c2207b63aa78d84a7fbc85fcdc96e37b7fe768696",
+    "native/projects/tinydb/operators.c": "c1cbf5ab27877f4edf8ea7a8882f119deaf6a358c14d4ba4967d4c8bf1b8030a",
+    "native/projects/tinydb/operators.h": "4c19a03d1726d073f9d1af5fcc81659e2489b1fd0c89070940a7f902da54123a",
+    "native/projects/tinydb/pager-tests.c": "a246e4f87a1104214f1f61442ca80ff83deb1f68620784c6864bbe70a36f85eb",
+    "native/projects/tinydb/pager.c": "84b71449353d18ac6c5eff990340a0d80b93e36d5a7326f4c7cce7386f709039",
+    "native/projects/tinydb/pager.h": "86b70ddd45c2429763237227c7e1babce2ba7e720714a054671b8d8d28805d90",
+    "native/projects/tinydb/persistence-tests.c": "c813ffb76535168e35acd76fd23297293d2f1719c66bc6150775d58092181799",
+    "native/projects/tinydb/persistence.c": "af56badc8de4967632b632b32e4d2ac9358fb2071344e353f225f12c9a3fa2a3",
+    "native/projects/tinydb/persistence.h": "fdf13ebbc43c0f3b4c144b9f225c9f7b11ff20584f0c53e90f8e9b3305d99afa",
+    "native/projects/tinydb/planner-index-observer.c": "fbc58ed1097687597e09483139cc6a019820e4a7ce360c4a2bc411bd88e14c53",
+    "native/projects/tinydb/planner-index-observer.h": "a1c1a256a9e72e6a2aa160c785f8aca741ba559d0bd6b53333ce082beaf8328e",
+    "native/projects/tinydb/planner-tests.c": "fa3ae5c5a37d8f6d14ed92149202911474523135901b35682424e8602f190c0b",
+    "native/projects/tinydb/planner.c": "b748692d9fd55df71c584a3d9ae19ed186b17d3773a0162372536228de627dd7",
+    "native/projects/tinydb/planner.h": "dee6191e3aa82988d31fce7b4b94bb40627f9f5713efaa3e7ee387a86f11d4e0",
+    "native/projects/tinydb/query-tests.c": "194715626c43060ab007093e12a0316b45fcfa2d3faa33dd21415bbc3bdbdac7",
+    "native/projects/tinydb/query.c": "69231058988bbe319e52469d2c593971649fbea59c10b09e1bd694a5b7ef4b60",
+    "native/projects/tinydb/query.h": "14df63d593976c6ed3b71b0d9979f055fbc52687d36539e606839087e3523e5e",
+    "native/projects/tinydb/recovery-tests.c": "320023606d1e87b5a52e40f2c45311dd7b7bf91bced0af124266bb4e0a5991a8",
+    "native/projects/tinydb/recovery.c": "ee366c4c58569017cd6db7b5e1ad27f3b483a491d17c776d64736a8dd3e6b561",
+    "native/projects/tinydb/recovery.h": "3f0cb76467ad709f55391fc79bbd057e0f5d3f948ab0c01bb54ea9adb9819f97",
+    "native/projects/tinydb/service-test-adapter.c": "b0052d312cf06fb887114d9522ee9620dd69c431a50c283f8a3136efb335845e",
+    "native/projects/tinydb/service-test-hooks.h": "6aadc4d702a4a080a717746b9ef65037a875a758cddbd5964ed167e3ae75acbd",
+    "native/projects/tinydb/service-tests.c": "7afda4cd87ed7430f0e2dadc67000926ade468650f3238feb63a19e4690c34fa",
+    "native/projects/tinydb/service.c": "95dadd433298107552c9c743aa3fb7a5b986061046ebc8b0d885032668d81d2e",
+    "native/projects/tinydb/service.h": "a5e0b37cf14a4d74c2f00a1a49f45fe2968782404bdae6d9f86a9515b291689b",
+    "native/projects/tinydb/table.c": "2f214d5a261273996d9cd358822e32285a74736fdf76c5bac06d52f38fc1fbe2",
+    "native/projects/tinydb/table.h": "d432072810088f4a9e835bb893f0534847f221573cfa4f4ad13d3b59a0cd8589",
+    "native/projects/tinydb/tests.c": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7",
+    "native/projects/tinydb/transaction-tests.c": "005fccc5907b5b182b4e60465eec448c322e020850ae147718f89ceba94b5c7c",
+    "native/projects/tinydb/transaction.c": "c2a909d4d792954b7f47d5a4d5ca01cc0d6642d4094489fc36d3f54154775f99",
+    "native/projects/tinydb/transaction.h": "5a2225dc33edcb0bc95e448c35c4beb91e94411e3e8359e2f1b6c0897bfb9f32",
+    "native/projects/tinydb/versions-tests.c": "2deac5f8da55b1f4eda6d43875f3974ca7d1b6552a9979b8aa22062064bd724d",
+    "native/projects/tinydb/versions.c": "4e92fd5b8478f00d3c86caf755166e7090913c359d0be8a3bbd8542074ea94ac",
+    "native/projects/tinydb/versions.h": "771fd35788e2199e5ae0c92a62f70ad4707d8b3905ff5f76ee47c8dc7952bac3"
+  },
+  "cases": [
+    {
+      "id": "typed-transactions-1",
+      "file": "native/examples/typed-transactions-1/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "native/examples/typed-transactions-1/main.c",
+        "native/examples/typed-transactions-1/reference_table.c",
+        "native/examples/typed-transactions-1/reference_query.c",
+        "native/examples/typed-transactions-1/reference_persistence.c",
+        "native/examples/typed-transactions-1/reference_pager.c",
+        "native/examples/typed-transactions-1/reference_index.c",
+        "native/examples/typed-transactions-1/reference_planner.c",
+        "native/examples/typed-transactions-1/reference_recovery.c",
+        "native/examples/typed-transactions-1/reference_app.c",
+        "native/examples/typed-transactions-1/reference_column.c",
+        "native/examples/typed-transactions-1/reference_analytics.c",
+        "native/examples/typed-transactions-1/reference_operators.c",
+        "native/examples/typed-transactions-1/reference_transaction.c"
+      ],
+      "sourceFiles": {
+        "native/examples/typed-transactions-1/main.c": "a1da8ead0cb1754623233533bb078fd1461983858becb7b7c5e6cc738242be23",
+        "native/examples/typed-transactions-1/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/typed-transactions-1/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/typed-transactions-1/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/typed-transactions-1/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/typed-transactions-1/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/typed-transactions-1/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/typed-transactions-1/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/typed-transactions-1/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/typed-transactions-1/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/typed-transactions-1/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/typed-transactions-1/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/typed-transactions-1/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=88\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",89}"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=89\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",87}"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=87\n"
+        },
+        {
+          "name": "program-rejection",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",101}"
+            }
+          ],
+          "build": true,
+          "exit": 1,
+          "stdout": ""
+        },
+        {
+          "name": "compiler-error",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",missing_score}"
+            }
+          ],
+          "build": false
+        }
+      ]
+    },
+    {
+      "id": "typed-transactions-3",
+      "file": "native/examples/typed-transactions-3/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "native/examples/typed-transactions-3/main.c",
+        "native/examples/typed-transactions-3/reference_table.c",
+        "native/examples/typed-transactions-3/reference_query.c",
+        "native/examples/typed-transactions-3/reference_persistence.c",
+        "native/examples/typed-transactions-3/reference_pager.c",
+        "native/examples/typed-transactions-3/reference_index.c",
+        "native/examples/typed-transactions-3/reference_planner.c",
+        "native/examples/typed-transactions-3/reference_recovery.c",
+        "native/examples/typed-transactions-3/reference_app.c",
+        "native/examples/typed-transactions-3/reference_column.c",
+        "native/examples/typed-transactions-3/reference_analytics.c",
+        "native/examples/typed-transactions-3/reference_operators.c",
+        "native/examples/typed-transactions-3/reference_transaction.c"
+      ],
+      "sourceFiles": {
+        "native/examples/typed-transactions-3/main.c": "3d06069886153be82df6419c950c63a07245ffb1ebc046f2b29315e12d270636",
+        "native/examples/typed-transactions-3/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/typed-transactions-3/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/typed-transactions-3/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/typed-transactions-3/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/typed-transactions-3/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/typed-transactions-3/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/typed-transactions-3/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/typed-transactions-3/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/typed-transactions-3/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/typed-transactions-3/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/typed-transactions-3/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/typed-transactions-3/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 sum=170 sorted=10,30\ngeneration=1 sum=179 sorted=30,42\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "db_insert(&a.table,10,\"Lin\",80)",
+              "to": "db_insert(&a.table,10,\"Lin\",79)"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 sum=90 sorted=30\ngeneration=1 sum=179 sorted=30,42\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "db_insert(&a.table,10,\"Lin\",80)",
+              "to": "db_insert(&a.table,10,\"Lin\",81)"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 sum=171 sorted=10,30\ngeneration=1 sum=179 sorted=30,42\n"
+        }
+      ]
+    },
+    {
+      "id": "bounded-coordinator-1",
+      "file": "native/examples/bounded-coordinator-1/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "native/examples/bounded-coordinator-1/main.c",
+        "native/examples/bounded-coordinator-1/reference_table.c",
+        "native/examples/bounded-coordinator-1/reference_query.c",
+        "native/examples/bounded-coordinator-1/reference_persistence.c",
+        "native/examples/bounded-coordinator-1/reference_pager.c",
+        "native/examples/bounded-coordinator-1/reference_index.c",
+        "native/examples/bounded-coordinator-1/reference_planner.c",
+        "native/examples/bounded-coordinator-1/reference_recovery.c",
+        "native/examples/bounded-coordinator-1/reference_app.c",
+        "native/examples/bounded-coordinator-1/reference_column.c",
+        "native/examples/bounded-coordinator-1/reference_analytics.c",
+        "native/examples/bounded-coordinator-1/reference_operators.c",
+        "native/examples/bounded-coordinator-1/reference_transaction.c",
+        "native/examples/bounded-coordinator-1/reference_coordinator.c"
+      ],
+      "sourceFiles": {
+        "native/examples/bounded-coordinator-1/main.c": "d91383e2a88a59ec30799af5f3c0816efef458d664b1365242b12746b8c05de2",
+        "native/examples/bounded-coordinator-1/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/bounded-coordinator-1/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/bounded-coordinator-1/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/bounded-coordinator-1/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/bounded-coordinator-1/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/bounded-coordinator-1/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/bounded-coordinator-1/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/bounded-coordinator-1/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/bounded-coordinator-1/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/bounded-coordinator-1/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/bounded-coordinator-1/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/bounded-coordinator-1/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722",
+        "native/examples/bounded-coordinator-1/reference_coordinator.c": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "ticket=1 success=1 old=0/170 fresh=1/179\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",89}"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "ticket=1 success=1 old=0/170 fresh=1/180\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "{DB_TXN_INSERT,42,\"Bo\",88}",
+              "to": "{DB_TXN_INSERT,42,\"Bo\",87}"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "ticket=1 success=1 old=0/170 fresh=1/178\n"
+        }
+      ]
+    },
+    {
+      "id": "bounded-coordinator-2",
+      "file": "native/examples/bounded-coordinator-2/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "native/examples/bounded-coordinator-2/main.c",
+        "native/examples/bounded-coordinator-2/reference_table.c",
+        "native/examples/bounded-coordinator-2/reference_query.c",
+        "native/examples/bounded-coordinator-2/reference_persistence.c",
+        "native/examples/bounded-coordinator-2/reference_pager.c",
+        "native/examples/bounded-coordinator-2/reference_index.c",
+        "native/examples/bounded-coordinator-2/reference_planner.c",
+        "native/examples/bounded-coordinator-2/reference_recovery.c",
+        "native/examples/bounded-coordinator-2/reference_app.c",
+        "native/examples/bounded-coordinator-2/reference_column.c",
+        "native/examples/bounded-coordinator-2/reference_analytics.c",
+        "native/examples/bounded-coordinator-2/reference_operators.c",
+        "native/examples/bounded-coordinator-2/reference_transaction.c",
+        "native/examples/bounded-coordinator-2/reference_coordinator.c"
+      ],
+      "sourceFiles": {
+        "native/examples/bounded-coordinator-2/main.c": "557f3f06b18e041d2bd946123fdfb940a3f87c1a9ed49974ccce093269766384",
+        "native/examples/bounded-coordinator-2/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/bounded-coordinator-2/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/bounded-coordinator-2/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/bounded-coordinator-2/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/bounded-coordinator-2/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/bounded-coordinator-2/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/bounded-coordinator-2/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/bounded-coordinator-2/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/bounded-coordinator-2/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/bounded-coordinator-2/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/bounded-coordinator-2/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/bounded-coordinator-2/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722",
+        "native/examples/bounded-coordinator-2/reference_coordinator.c": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=4 full=1 final_generation=4\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "const size_t offers=5;",
+              "to": "const size_t offers=3;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=3 full=0 final_generation=3\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "const size_t offers=5;",
+              "to": "const size_t offers=4;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=4 full=0 final_generation=4\n"
+        }
+      ]
+    },
+    {
+      "id": "bounded-coordinator-3",
+      "file": "native/examples/bounded-coordinator-3/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "native/examples/bounded-coordinator-3/main.c",
+        "native/examples/bounded-coordinator-3/reference_table.c",
+        "native/examples/bounded-coordinator-3/reference_query.c",
+        "native/examples/bounded-coordinator-3/reference_persistence.c",
+        "native/examples/bounded-coordinator-3/reference_pager.c",
+        "native/examples/bounded-coordinator-3/reference_index.c",
+        "native/examples/bounded-coordinator-3/reference_planner.c",
+        "native/examples/bounded-coordinator-3/reference_recovery.c",
+        "native/examples/bounded-coordinator-3/reference_app.c",
+        "native/examples/bounded-coordinator-3/reference_column.c",
+        "native/examples/bounded-coordinator-3/reference_analytics.c",
+        "native/examples/bounded-coordinator-3/reference_operators.c",
+        "native/examples/bounded-coordinator-3/reference_transaction.c",
+        "native/examples/bounded-coordinator-3/reference_coordinator.c"
+      ],
+      "sourceFiles": {
+        "native/examples/bounded-coordinator-3/main.c": "29804947a6a09b491b1166b6a463aea7ced52995ffdbf98c5c5ab97d9463d95e",
+        "native/examples/bounded-coordinator-3/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/bounded-coordinator-3/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/bounded-coordinator-3/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/bounded-coordinator-3/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/bounded-coordinator-3/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/bounded-coordinator-3/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/bounded-coordinator-3/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/bounded-coordinator-3/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/bounded-coordinator-3/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/bounded-coordinator-3/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/bounded-coordinator-3/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/bounded-coordinator-3/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722",
+        "native/examples/bounded-coordinator-3/reference_coordinator.c": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=2 exhausted=1 stale_rejected=1 generation=2\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "const uintmax_t limit=2;",
+              "to": "const uintmax_t limit=3;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=3 exhausted=0 stale_rejected=1 generation=3\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "const uintmax_t limit=2;",
+              "to": "const uintmax_t limit=1;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "admitted=1 exhausted=2 stale_rejected=1 generation=1\n"
+        }
+      ]
+    },
+    {
+      "id": "snapshot-workers-1",
+      "file": "native/examples/snapshot-workers-1/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "native/examples/snapshot-workers-1/main.c",
+        "native/examples/snapshot-workers-1/reference_table.c",
+        "native/examples/snapshot-workers-1/reference_query.c",
+        "native/examples/snapshot-workers-1/reference_persistence.c",
+        "native/examples/snapshot-workers-1/reference_pager.c",
+        "native/examples/snapshot-workers-1/reference_index.c",
+        "native/examples/snapshot-workers-1/reference_planner.c",
+        "native/examples/snapshot-workers-1/reference_recovery.c",
+        "native/examples/snapshot-workers-1/reference_app.c",
+        "native/examples/snapshot-workers-1/reference_column.c",
+        "native/examples/snapshot-workers-1/reference_analytics.c",
+        "native/examples/snapshot-workers-1/reference_operators.c",
+        "native/examples/snapshot-workers-1/reference_transaction.c",
+        "native/examples/snapshot-workers-1/reference_coordinator.c"
+      ],
+      "sourceFiles": {
+        "native/examples/snapshot-workers-1/main.c": "5b17afb0ed898f755df27b0022f7eb9c4a122c94025bd876e335d2f151b68c37",
+        "native/examples/snapshot-workers-1/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/snapshot-workers-1/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/snapshot-workers-1/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/snapshot-workers-1/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/snapshot-workers-1/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/snapshot-workers-1/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/snapshot-workers-1/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/snapshot-workers-1/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/snapshot-workers-1/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/snapshot-workers-1/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/snapshot-workers-1/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/snapshot-workers-1/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722",
+        "native/examples/snapshot-workers-1/reference_coordinator.c": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 cut=4 two_jobs=1 masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "const int hi=90;",
+              "to": "const int hi=100;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 cut=4 two_jobs=1 masks=5,11,1 ids=30,50,40,60,80,90 count=6 sum=525 min=80 max=100\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "const int hi=90;",
+              "to": "const int hi=89;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "generation=0 cut=4 two_jobs=1 masks=0,10,1 ids=60,80,90 count=3 sum=245 min=80 max=85\n"
+        }
+      ]
+    },
+    {
+      "id": "snapshot-workers-2",
+      "file": "native/examples/snapshot-workers-2/main.c",
+      "input": "",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "native/examples/snapshot-workers-2/main.c",
+        "native/examples/snapshot-workers-2/reference_table.c",
+        "native/examples/snapshot-workers-2/reference_query.c",
+        "native/examples/snapshot-workers-2/reference_persistence.c",
+        "native/examples/snapshot-workers-2/reference_pager.c",
+        "native/examples/snapshot-workers-2/reference_index.c",
+        "native/examples/snapshot-workers-2/reference_planner.c",
+        "native/examples/snapshot-workers-2/reference_recovery.c",
+        "native/examples/snapshot-workers-2/reference_app.c",
+        "native/examples/snapshot-workers-2/reference_column.c",
+        "native/examples/snapshot-workers-2/reference_analytics.c",
+        "native/examples/snapshot-workers-2/reference_operators.c",
+        "native/examples/snapshot-workers-2/reference_transaction.c",
+        "native/examples/snapshot-workers-2/reference_coordinator.c"
+      ],
+      "sourceFiles": {
+        "native/examples/snapshot-workers-2/main.c": "c9e6145519990ea35e93a2804be89025c3bc22828536ce0bc15b7d0ffc6db708",
+        "native/examples/snapshot-workers-2/reference_table.c": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66",
+        "native/examples/snapshot-workers-2/reference_query.c": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272",
+        "native/examples/snapshot-workers-2/reference_persistence.c": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a",
+        "native/examples/snapshot-workers-2/reference_pager.c": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7",
+        "native/examples/snapshot-workers-2/reference_index.c": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037",
+        "native/examples/snapshot-workers-2/reference_planner.c": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79",
+        "native/examples/snapshot-workers-2/reference_recovery.c": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354",
+        "native/examples/snapshot-workers-2/reference_app.c": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95",
+        "native/examples/snapshot-workers-2/reference_column.c": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b",
+        "native/examples/snapshot-workers-2/reference_analytics.c": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092",
+        "native/examples/snapshot-workers-2/reference_operators.c": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48",
+        "native/examples/snapshot-workers-2/reference_transaction.c": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722",
+        "native/examples/snapshot-workers-2/reference_coordinator.c": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+      },
+      "variants": [
+        {
+          "name": "starter",
+          "edits": [],
+          "build": true,
+          "exit": 0,
+          "stdout": "rows=7 cut=0 two_jobs=0 selected=3 sum=260 oracle=1\n"
+        },
+        {
+          "name": "edited",
+          "edits": [
+            {
+              "from": "const size_t count=7;",
+              "to": "const size_t count=8;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "rows=8 cut=4 two_jobs=1 selected=4 sum=345 oracle=1\n"
+        },
+        {
+          "name": "wrong-result",
+          "edits": [
+            {
+              "from": "const size_t count=7;",
+              "to": "const size_t count=9;"
+            }
+          ],
+          "build": true,
+          "exit": 0,
+          "stdout": "rows=9 cut=4 two_jobs=1 selected=5 sum=425 oracle=1\n"
+        }
+      ]
+    }
+  ]
+}
