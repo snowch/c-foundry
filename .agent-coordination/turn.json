@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T19:32:16.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T19:32:16.000Z",
-  "heartbeat_at": "2026-12-07T19:53:01.000Z",
-  "expires_at": "2026-12-07T20:23:01.000Z",
+  "heartbeat_at": "2026-12-07T20:13:45.000Z",
+  "expires_at": "2026-12-07T20:43:45.000Z",
   "finished_at": null,
-  "outcome": "Owner keep going. Main16439c7 actual run47897503486 32 success/2 active, Mac/exchange raw PASS, deploy pending. #142 closed after independent current actual public smoke, #160 reopened to preserve real GDB externally blocked scope. #164 local actual merged reanchor994a independent source/rendered scopes passed, focused actual host found 4 README ordinal map pins mismatch; narrow corrected4dac (helper exact four input digests, no eligibility weakening), independent correction review/strict launcher successor ongoing; no remote push until corrected source reviews and tests. #154 backed provisional actual v4 PASS, final accepted-base after library.",
+  "outcome": "Owner keep going. #165 actual published16439c7 run47897503486 all37 and independent live275 root/pinned pair PASS; #166 closed. #142 closed, #160 reopened remaining GDB. #164 PR167 exact4dac pushed, two scoped approvals, source/launcher backed 51b27cc. Ordinary CI47907128366 revealed stale portability count 41 vs33 and manual-navigation audit, independent broad local audit found total six stale acceptance/ledger issues (concepts, architecture, practice, nav). Author consolidated corrections locally, independent technical/curriculum review and all81 source tests ongoing; no blind retry or optional launch stale head. Current corrected concept review doc changes canonical SHA360c305a; retarget all affected provenance/launcher pins after exact commit. #154 read-only preflight zero overlap new repins, final actual #164 publication mandatory.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -541,7 +541,13 @@
     "https://github.com/snowch/c-foundry/commit/16439c734ff9aee103813aca0c03eb5f20774796",
     "https://github.com/snowch/c-foundry/actions/runs/47897503486",
     "https://github.com/snowch/c-foundry/issues/166#issuecomment-7493320403",
-    "https://github.com/snowch/c-foundry/issues/142#issuecomment-7493908706"
+    "https://github.com/snowch/c-foundry/issues/142#issuecomment-7493908706",
+    "https://github.com/snowch/c-foundry/issues/166#issuecomment-7494409395",
+    "https://github.com/snowch/c-foundry/pull/167",
+    "https://github.com/snowch/c-foundry/pull/167#issuecomment-7494549265",
+    "https://github.com/snowch/c-foundry/pull/167#issuecomment-7494550526",
+    "https://github.com/snowch/c-foundry/actions/runs/47907128366",
+    "https://github.com/snowch/c-foundry/tree/51b27cc7c702320fddc868ef3cac2246c7e0bd16/epoch-220/library164-reanchor"
   ],
   "recovery_history": [
     {
@@ -599,5 +605,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T19:53:01.000Z"
+  "updated_at": "2026-12-07T20:13:45.000Z"
 }
