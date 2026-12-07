@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "scope": "External CPU-hosted CUDA functional simulator for exact current CUDA-only editor vector source; no browser/physical GPU/course gate",
+  "base": {
+    "commit": "0b2326b73101fc212b8e712227f382c273fac711",
+    "tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d"
+  },
+  "trigger": "refs/heads/experiment/218-gpu-vector-cuda-only-qualifier",
+  "lesson_source": {
+    "candidate": "3638e27a03670faf444d2788ffc7b2d2125d8659",
+    "tree": "f55b314bc02e7ebed1fe5018c8d16c9f59901829",
+    "path": "dist/gpu-a/cuda-vector.cu",
+    "bytes": 3097,
+    "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+    "blob": "e43ee17099ed7744d0ec7ef0d51edf010dc5ba6b"
+  },
+  "files": {
+    "cuda-vector.cu": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+    "run-vector.sh": "405dce704d43db2e7753070cb649af394afd9b931bc81da0c90abf10e93695c4",
+    "in-container-vector.sh": "0d986405239aacb6b81c58930183686d561b7fee48455fc1cd1ee594eea241b8",
+    "verify-vector.py": "7ca3dfba4581d1a24f618492700fc87d7413fc6b1bd858f5f2c51b0a06822f08",
+    "qualify-vector.py": "67965d41d47e97618e7927b9b1d735685f67de8fc458021aec11a07f3238c6df"
+  },
+  "original_inputs": {
+    "optional/tinydb-gpu/source/tools/run_tinydb_gpu_sim.sh": {
+      "bytes": 5203,
+      "sha256": "72fd79f6a37a13a2cf7b48c68211cfe146c4edc1edea0e7d90580f0b21e9fb17",
+      "blob": "5f9452c1e562ba8aa662aac3c6f638e01aad1a07"
+    },
+    "optional/tinydb-gpu/source/tools/gpu-sim/Dockerfile": {
+      "bytes": 1151,
+      "sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+      "blob": "0d0d963be80b749503cd248a96956fd436ef39c5"
+    }
+  },
+  "simulator": {
+    "base_digest": "sha256:1ae7da75d01d7b1317621c7a8f8b0f507a6e26182232f0ebfc38beb45ed3362d",
+    "revision": "c3eeb6d19016960ab66789efdd8a3200cc30222a",
+    "cuda_release": "12.8.61",
+    "c_compiler_version": "13.3.0",
+    "config_receipt": [
+      "8ccad878b6abfec8254ecd6c7e0efee2714908dc3a04f611ff8787000e277bd3  ./gpgpusim.config",
+      "c9b1f4d6039c08401c38bcd0e0a16f6fa98e3af61d493c17b748d5bcd2ca3684  ./config_volta_islip.icnt",
+      "48a4dd2b51fd58aefee4b4dc330851cb22f3f6f80696fc2b07acfc9db8e60533  ./accelwattch_ptx_sim.xml",
+      "cb02495fbabea2cf16d1d92c82fcb20e3b3db2001454fd0848d4e751126be712  ./accelwattch_ptx_sim_alt.xml",
+      "38f5ef2585bc414db7cda1c0d40604f772d382d3287d50973466305a592e8227  ./accelwattch_sass_hw.xml",
+      "2c1fdc945ffb2b367691f2a6430c001b64d8cfe090eb4d23f23ddda60bae56fd  ./accelwattch_sass_hybrid.xml",
+      "887dcef47215e1dbbc493685d43ece9c9a1f7db64dd82441f7a1dd5e5789eb38  ./accelwattch_sass_sim.xml",
+      "b1697af1df8fc9ee532fdcaee56bfffd87588c7cce702ed97ad22c9d83ab8c13  ./accelwattch_sass_sim_alt.xml"
+    ],
+    "dockerfile_sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+    "min_free_bytes": 32212254720
+  },
+  "cases": [
+    {
+      "name": "starter-0",
+      "variant": "starter",
+      "count": 0,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 0
+    },
+    {
+      "name": "starter-1",
+      "variant": "starter",
+      "count": 1,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 1
+    },
+    {
+      "name": "starter-3",
+      "variant": "starter",
+      "count": 3,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 1
+    },
+    {
+      "name": "starter-9",
+      "variant": "starter",
+      "count": 9,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 1
+    },
+    {
+      "name": "starter-32",
+      "variant": "starter",
+      "count": 32,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 1
+    },
+    {
+      "name": "starter-257",
+      "variant": "starter",
+      "count": 257,
+      "seed": 3,
+      "kind": "add",
+      "status": 0,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 1
+    },
+    {
+      "name": "edited-9",
+      "variant": "edited",
+      "count": 9,
+      "seed": 9,
+      "kind": "add",
+      "status": 0,
+      "sha256": "97758a868279879519ec805f7eb41be073c7f8e3a5df6c1351dc1120b37a1a46",
+      "expected_launches": 1
+    },
+    {
+      "name": "edited-257",
+      "variant": "edited",
+      "count": 257,
+      "seed": 9,
+      "kind": "add",
+      "status": 0,
+      "sha256": "97758a868279879519ec805f7eb41be073c7f8e3a5df6c1351dc1120b37a1a46",
+      "expected_launches": 1
+    },
+    {
+      "name": "wrong-arithmetic-9",
+      "variant": "wrong-arithmetic",
+      "count": 9,
+      "seed": 9,
+      "kind": "wrong-arithmetic",
+      "status": 1,
+      "sha256": "675eaa61a5442f3f3aedcd905aee1d4d8f6ad462aad682118338b0cb9dec333d",
+      "expected_launches": 1
+    },
+    {
+      "name": "wrong-tail-9",
+      "variant": "wrong-tail",
+      "count": 9,
+      "seed": 9,
+      "kind": "wrong-tail",
+      "status": 1,
+      "sha256": "f5c2747f8de240d550d8f070fd0d84620401f3ba542f18272dfe1c2cc5b0ab67",
+      "expected_launches": 1
+    },
+    {
+      "name": "invalid-258",
+      "variant": "starter",
+      "count": 258,
+      "seed": 3,
+      "kind": "add",
+      "status": 2,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 0
+    },
+    {
+      "name": "invalid-negative",
+      "variant": "starter",
+      "count": -1,
+      "seed": 3,
+      "kind": "add",
+      "status": 2,
+      "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd",
+      "expected_launches": 0
+    }
+  ],
+  "launcher_paths": [
+    ".github/workflows/gpu-vector-cuda-qualifier.yml",
+    "experiments/gpu-vector-cuda/README.md",
+    "experiments/gpu-vector-cuda/cuda-vector.cu",
+    "experiments/gpu-vector-cuda/in-container-vector.sh",
+    "experiments/gpu-vector-cuda/lock.json",
+    "experiments/gpu-vector-cuda/qualify-vector.py",
+    "experiments/gpu-vector-cuda/run-vector.sh",
+    "experiments/gpu-vector-cuda/verify-vector.py"
+  ]
+}
