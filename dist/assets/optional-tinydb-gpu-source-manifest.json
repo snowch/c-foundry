@@ -4,8 +4,8 @@
   "root": "c-foundry-optional-tinydb-gpu",
   "archive": {
     "filename": "optional-tinydb-gpu-source.tar.gz",
-    "bytes": 99075,
-    "sha256": "48e951a713fa5daee4ec1efb05620e3a2f064c701ee0fe6ba4476f87ecc85ae5"
+    "bytes": 99074,
+    "sha256": "3f5bd507a5e59b628f401bac8fc131f06bda9d316eda1a5d59c372a767a50f07"
   },
   "unpack_helper": {
     "filename": "optional-tinydb-gpu-unpack.py",
@@ -313,7 +313,7 @@
       "path": "source-provenance.json",
       "mode": 420,
       "bytes": 32529,
-      "sha256": "b1229ee9199038f7404fa185cbd3363a71a5a5e4ea2b73f24bf46a45bba1c9b2",
+      "sha256": "470726bfbc80693f7115eecf0fa04637acb09d5811dc157369849fafccd58b73",
       "kind": "export-integration"
     },
     {
