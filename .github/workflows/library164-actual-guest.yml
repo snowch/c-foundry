@@ -1,0 +1,88 @@
+name: 'Optional #164 exact full Browser Linux library guest v3'
+on:
+  push:
+    branches: ['ci/epoch-220-library164-actual-guest-v3']
+    paths:
+      - '.github/workflows/library164-actual-guest.yml'
+      - 'epoch-220/library164-actual-guest/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: library164-actual-guest-epoch-220-v3
+  cancel-in-progress: false
+jobs:
+  exact-library-actual-guest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    steps:
+      - name: Initialize raw evidence even before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/library164-actual-guest/evidence" "$RUNNER_TEMP/library164-actual-guest/site-evidence"
+          printf '%s\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/library164-actual-guest/evidence/launcher-run.txt"
+      - name: Checkout exact dedicated launcher only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: launcher
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout exact ordinary candidate independently (not launcher source)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1591453862f3018db8d46d483fbceb6b6de3af3d
+          path: product
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify exact launcher/source and extract reviewed immutable external package
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh prepare "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Build real full current immutable C guest site using locked inputs
+        shell: bash
+        timeout-minutes: 55
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh build "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Actual Browser Linux 140 ordered guest stages and strict physical offline restoration
+        shell: bash
+        timeout-minutes: 150
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh run "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Independent raw actual library guest receipt replay
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh replay "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Recheck exact source and site after guest or failure
+        if: always()
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh postflight "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Require current actual full gate and all raw evidence
+        shell: bash
+        run: |
+          bash launcher/epoch-220/library164-actual-guest/launch.sh gate "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/library164-actual-guest"
+      - name: Retain actual raw or failure evidence, independent pins and prior production capture
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: library164-actual-full-guest-v3-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/library164-actual-guest/evidence
+          retention-days: 21
+          if-no-files-found: error
+      - name: Retain exact sealed current full site for independent replay (not deployment)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: library164-exact-full-site-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/library164-actual-guest/site-evidence
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: warn

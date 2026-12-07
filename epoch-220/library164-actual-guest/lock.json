@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "scope": "Optional isolated v3 actual library guest qualification exact current1591; narrow compiler-selected intentional wrong-query diagnostic correction; historical v1/v2 raw failures separate; not ordinary CI/deploy.",
+  "repository": "snowch/c-foundry",
+  "branch": "ci/epoch-220-library164-actual-guest-v3",
+  "launcherParent": "16439c734ff9aee103813aca0c03eb5f20774796",
+  "launcherParentTree": "fbb2b614d1e4ac905f49aa4a866a67b4781edfc6",
+  "source": {
+    "commit": "1591453862f3018db8d46d483fbceb6b6de3af3d",
+    "tree": "17b63ad9014665881ab56c99d5f156d5a216f680",
+    "parent": "0d5a26f872fe72d42e36369a5739b340fea48e34",
+    "coreBytes": 1812595,
+    "coreSha256": "818a30bf50347d6a0fb68774e69847ad2fb9fde0a9655e6f4fd2c06b31296a14",
+    "coreMembers": 1532,
+    "coreGitBlob": "6062346edc322a764799dc94edab0dc1a7966af0",
+    "ordinaryCorrectionPathCount": 27
+  },
+  "launcherPackage": {
+    "path": "epoch-220/library164-actual-guest/launcher.tar.gz",
+    "bytes": 2005086,
+    "sha256": "35bccb81a7d50e644e3c19dc0e37f9c4948cf9ed6d26332890b8503c1b933151",
+    "manifestBytes": 13627,
+    "manifestSha256": "68d7987e2ec5bbd06bec38c6f6206f736dcdf5064f3559a8966be65959ea177b",
+    "configBytes": 48743,
+    "configSha256": "f8fb006318734630fa43fe26f271e9b564746aafdeee1179d0b334b4acf534ca",
+    "manifestRows": 49,
+    "files": 50
+  },
+  "required": {
+    "stages": 140,
+    "onlineSourceHashes": 72,
+    "offlineSourceHashes": 72,
+    "selectedReceipts": 37,
+    "archiveMembers": 5,
+    "rawSchema": 2,
+    "maxInteractiveCommandBytes": 1900
+  }
+}
