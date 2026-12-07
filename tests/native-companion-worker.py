@@ -144,7 +144,31 @@ with tempfile.TemporaryDirectory(prefix="foundry-native-companion-host-") as tem
         proof_collect=False
         assert len(proof_original)==1
         subprocess.run(["node",str(repo/"tests/native-companion-receipt-control.cjs")],input=json.dumps({"scope":"actual host compiler only","expected":proof_expected,"lines":proof_lines,"original":proof_original[0]}),text=True,check=True)
+        # Chapter-79 headings are immutable route inputs, just like C sources.
+        # Replacing only the reviewed ordinal with its prior value must fail
+        # the same complete 98+18 member gate; never ignore documentation bytes.
+        for index,case in enumerate(cases,1):
+            pinned=case["id"];readme=starter/"examples"/pinned/"README.md";saved=readme.read_bytes()
+            current=f"## 79.{index} ".encode();prior=f"## 78.{index} ".encode()
+            assert pinned==f"local-db-service-{index}" and saved.count(current)==1
+            assert manager.helper.input_tree(starter,pinned)==manager.helper.INPUT_PINS[pinned]
+            readme.write_bytes(saved.replace(current,prior))
+            try:
+                try:manager.helper.input_tree(starter,pinned)
+                except manager.helper.TrialFailure as error:assert "immutable full route/project input map mismatch" in str(error)
+                else:raise AssertionError("stale route README accepted")
+            finally:readme.write_bytes(saved)
         route=first["id"];original=source(first,0);edited=source(first,1)
+        readme=starter/"examples"/route/"README.md";saved=readme.read_bytes();readme.write_bytes(saved.replace(b"## 79.1 ",b"## 78.1 "))
+        try:
+            r,st,rr,lines=runner(manager,req(route,"current",edited));positive(r,first["variants"][1],edited);actual_fallback(r,st,rr,lines)
+            assert any("immutable full route/project input map mismatch" in x for x in lines) and route not in manager.trial.admissions
+            assert all(c["id"] in manager.trial.admissions for c in cases[1:])
+        finally:readme.write_bytes(saved)
+        recovered=req(route,"starter");r,_,rr,_=runner(manager,recovered);positive(r,first["variants"][0],original)
+        assert len(rr)==1 and rr[0]["strategy"]=="cold" and rr[0]["referenceVerified"] is True
+        acknowledge(manager,recovered)
+        print("PASS exact four current route README pins reject stale ordinals; actual warm fallback revokes only changed route, exact restore requalifies cold")
         broken_request=req(route,"current",edited+"\n#error intentional_companion_selected_failure\n")
         broken,progress,receipts,_=runner(manager,broken_request)
         assert broken["status"]=="build-failed" and broken["build"]["exit"]!=0 and "intentional_companion_selected_failure" in broken["build"]["stderr"]

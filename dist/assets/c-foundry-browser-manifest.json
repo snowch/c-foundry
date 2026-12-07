@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1811522,
-  "sha256": "db5dab6b69d2b91fff4f0a6cad9d5d03af08a864b3aab7ab3b8ecde066d79c08",
+  "bytes": 1811518,
+  "sha256": "16fb27796c5d9f3694d69ceb27838afd82faedb1d80150e232839ca9afb64b9c",
   "files": [
     {
       "path": "LICENSE",
@@ -7587,7 +7587,7 @@
     {
       "path": "tools/local-linux/native_companion.py",
       "bytes": 30331,
-      "sha256": "5d86e5e3f1aac553b2b99f36e670964490dfb359888640dbc93be02127c49635"
+      "sha256": "f94cbf47dfa9dc26d4f320d192d3b607b4f91ec84fd4e8ff75405ab7e7a2a2fd"
     },
     {
       "path": "tools/local-linux/native_example_worker.py",

@@ -38,7 +38,7 @@ MANIFESTS={
  'local-db-service-3':'9007e31b9994bfde875204d1487dc60111b6af54f9e821cc4e2f2fc477f08ba2',
  'local-db-service-4':'9791a276fe9c14e9fbfd9aad7072d2cb9534e537fc9839599ce3263db8c69ac9',
 }
-INPUT_PINS = {'local-db-service-1': '46185af57f6d7b7916349099e215baa9fc0f2b0fc3194d7b12c6deda17f6cd0d', 'local-db-service-2': 'a0ce762876ab7ea5f1b094ab6df0dec442b9f608bd56f9e8c82bf72502bd6db8', 'local-db-service-3': 'fda44c54b49f16f945f33b5a7cdf8ac2de6c29d04205b0569b77526734a940b5', 'local-db-service-4': '9764b64868d3c37f2f2946ed7042eb0b51d2eebaa68134f685b5fa9b31123ce6'} # exact current standalone 98 project +18 route members
+INPUT_PINS = {'local-db-service-1': '298123cab6544d76e28f968391a30d8d3a04a8ff83909bba91e926af01870cd7', 'local-db-service-2': '70f38aabecd04aed876243f34738d9ab1867d33663a45d238966e149691badc9', 'local-db-service-3': '96a0681e9165a9947ea21cd6abb9f9ea5be2ca1ea413ff27a2108388b46d5028', 'local-db-service-4': '20407a92856a0046982a3bd77c444edbcaecec1017d839727f7ab5b95b1ae330'} # exact current standalone 98 project +18 route members
 HEX=re.compile(r'[0-9a-f]{64}')
 TOKEN=re.compile(r'[A-Za-z0-9_./+@-]+')
 VOLATILE=re.compile(rb'\b__(?:DATE|TIME|TIMESTAMP)__\b')
