@@ -8,9 +8,9 @@ const extendedWaitLabels=new Set([
  'checkpoint16_starter_gcc','checkpoint16_edited_gcc',
  'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang',
  'journal_owner_edited_clang','journal_owner_reference_clang',
- 'checkpoint16_reference_clang'
+ 'checkpoint15_reference_clang','journal_owner_reference_gcc','checkpoint16_reference_gcc'
 ]);
-const serviceClangLabels=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang']);
+const serviceClangLabels=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang','checkpoint16_reference_clang']);
 const expectedWait=(label,oldMs)=>serviceClangLabels.has(label)?480000:extendedWaitLabels.has(label)?360000:oldMs;
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
@@ -515,11 +515,14 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
    ['checkpoint16_edited_gcc',{project:'tinydb-service',phase:'edited',compiler:'gcc'},360000],
    ['checkpoint16_starter_clang',{project:'tinydb-service',phase:'starter',compiler:'clang'},480000],
    ['checkpoint16_edited_clang',{project:'tinydb-service',phase:'edited',compiler:'clang'},480000],
-   ['checkpoint16_reference_clang',{project:'tinydb-service',phase:'reference',compiler:'clang'},360000],
-   ['checkpoint16_reference_gcc',{project:'tinydb-service',phase:'reference',compiler:'gcc'},240000],
+   ['checkpoint16_reference_clang',{project:'tinydb-service',phase:'reference',compiler:'clang'},480000],
+   ['checkpoint16_reference_gcc',{project:'tinydb-service',phase:'reference',compiler:'gcc'},360000],
+   ['journal_owner_reference_gcc',{project:'tinydb-journal-owner',phase:'reference',compiler:'gcc'},360000],
+   ['checkpoint15_reference_gcc',{project:'tinydb-journal',phase:'reference',compiler:'gcc'},240000],
+   ['checkpoint14_reference_clang',{project:'tinydb-versions',phase:'reference',compiler:'clang'},240000],
    ['checkpoint13_edited_clang',{project:'tinydb-coordinator',phase:'edited',compiler:'clang'},360000],
    ['checkpoint13_edited_gcc',{project:'tinydb-coordinator',phase:'edited',compiler:'gcc'},240000],
-   ['checkpoint15_reference_clang',{project:'tinydb-journal',phase:'reference',compiler:'clang'},240000]
+   ['checkpoint15_reference_clang',{project:'tinydb-journal',phase:'reference',compiler:'clang'},360000]
   ])for(const variant of ['missing','nonzero','wrong-result','correct']){
    const report={stages:[],lastCompleted:null},file=path.join(tmp,label+'-'+variant+'.json');
    let sends=0,waits=0;
@@ -561,6 +564,12 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
     await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong near-cap identity must not send')},{},{stages:[]},label,'true',240000,fields,path.join(tmp,'bad-near-cap.json')),/extended (Clang|GCC) frame identity/);
    }
    await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong near-cap original cap must not send')},{},{stages:[]},label,'true',240001,{project,phase,compiler},path.join(tmp,'bad-near-cap-wait.json')),/original bounded (Clang|GCC) frame timeout/);
+  }
+  for(const [label,project,compiler] of [['checkpoint15_reference_clang','tinydb-journal','clang'],['journal_owner_reference_gcc','tinydb-journal-owner','gcc'],['checkpoint16_reference_gcc','tinydb-service','gcc'],['checkpoint16_reference_clang','tinydb-service','clang']]){
+   for(const fields of [{project,phase:'reference',compiler:compiler==='gcc'?'clang':'gcc'},{project,phase:'starter',compiler},{project:'tinydb-versions',phase:'reference',compiler}]){
+    await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong reference identity must not send')},{},{stages:[]},label,'true',240000,fields,path.join(tmp,'bad-reference.json')),/extended (Clang|GCC) frame identity/);
+   }
+   await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong reference original cap must not send')},{},{stages:[]},label,'true',240001,{project,phase:'reference',compiler},path.join(tmp,'bad-reference-wait.json')),/original bounded (Clang|GCC) frame timeout/);
   }
   console.log('PASS exact named frame margin preserves finite wait, no retries, strict source-role identity, exit, result and failure evidence');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}

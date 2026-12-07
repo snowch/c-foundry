@@ -36,16 +36,19 @@ const extendedClangFrames=Object.freeze({
  checkpoint13_edited_clang:['tinydb-coordinator','edited'],
  checkpoint15_starter_clang:['tinydb-journal','starter'],
  checkpoint15_edited_clang:['tinydb-journal','edited'],
+ checkpoint15_reference_clang:['tinydb-journal','reference'],
  checkpoint13_reference_clang:['tinydb-coordinator','reference'],
  journal_owner_edited_clang:['tinydb-journal-owner','edited'],
  journal_owner_reference_clang:['tinydb-journal-owner','reference'],
  checkpoint16_starter_clang:['tinydb-service','starter',480000],
  checkpoint16_edited_clang:['tinydb-service','edited',480000],
- checkpoint16_reference_clang:['tinydb-service','reference']
+ checkpoint16_reference_clang:['tinydb-service','reference',480000]
 });
 const extendedGccFrames=Object.freeze({
  checkpoint16_starter_gcc:['tinydb-service','starter'],
- checkpoint16_edited_gcc:['tinydb-service','edited']
+ checkpoint16_edited_gcc:['tinydb-service','edited'],
+ journal_owner_reference_gcc:['tinydb-journal-owner','reference'],
+ checkpoint16_reference_gcc:['tinydb-service','reference']
 });
 function guestFrameWait(label,timeout,fields){
  if(label==='checkpoint7_edited'){

@@ -95,7 +95,7 @@ const EXTENDED_LEARNER_FRAMES=new Set(['checkpoint7_edited','checkpoint11_edited
 const EXTENDED_SERVICE_CLANG_FRAMES=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang']);
 function currentTimeout(label,originalTimeout){
  const digest=sha(fss.readFileSync(local('tests/tinydb-guest-evidence.cjs')));
- assert.equal(digest,'b384e9c4f3df4a7c91bb5c5d0974dcb984c5bc2992713355f66490348946893c');
+ assert.equal(digest,'dc6de7a73d9f99b39f25b87d9904da4f30750361d752c190b63093a6fddd55e3');
  return EXTENDED_SERVICE_CLANG_FRAMES.has(label)?480000:EXTENDED_LEARNER_FRAMES.has(label)?360000:originalTimeout;
 }
 function laterFramePlans(p){
