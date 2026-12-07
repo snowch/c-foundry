@@ -1,0 +1,127 @@
+{
+  "status": "LOCAL combined required adoption successor; HOLD actual main production and independent review, no remote changes",
+  "actualMain": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "baseTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "parent": "cd4ce67b6d88b9b28b51d7d512ee095bd6d8a002",
+  "parentTree": "063392f431135b99cc880592c2a667a9941b45ee",
+  "commit": "3457b0eb312e24c4409865c40176ae41c551442f",
+  "tree": "2de9b197a5c42f930cf447e1937df2ab9317658a",
+  "ref": "refs/heads/local/combined-required-part-reference-adoption",
+  "pilotRuns": [
+    47719907968,
+    47728480175
+  ],
+  "files": [
+    {
+      "path": ".github/scripts/part_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 17800,
+      "sha256": "5fd4861017db545a1ec43ace60249c0fe05dfd83aa7615da5d80b29cc4539a98",
+      "gitBlob": "77d980378c7cd6e48f3d90caece5017e66ff16c4"
+    },
+    {
+      "path": ".github/scripts/part_plan.json",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 10894,
+      "sha256": "7b5c19108e2f490c1be8763428ce40617494133676331188e7e6d9c9eef1e7b5",
+      "gitBlob": "691383c447a17a7e09bca1f64e83f522c91de3bc"
+    },
+    {
+      "path": ".github/scripts/reference_ci.cjs",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 20965,
+      "sha256": "798c9918c1daa0b8d2a378879c51822ab03266d4f73a4e30740a8fe458109589",
+      "gitBlob": "bb0de0786e0dd2f36b87c9c6c2dfddfb28623f08"
+    },
+    {
+      "path": ".github/scripts/reference_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 12372,
+      "sha256": "ef6b29128b2751097ab6dcb1c5e9035d38cd654d4a3f37ddf362e3ecd08ac3a6",
+      "gitBlob": "0a8506d87d9a3dcbadf642358f2fd67a71e39b66"
+    },
+    {
+      "path": ".github/scripts/reference_plan.json",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 8713,
+      "sha256": "e5b6f267e038c731b05fcf7c3c3113195ed534815841a9395c05393110c2b939",
+      "gitBlob": "e77afcedfe26b6c87a5056d683c515b2492d34e7"
+    },
+    {
+      "path": ".github/scripts/test_pages_ci.py",
+      "status": "M",
+      "mode": "100644",
+      "bytes": 54513,
+      "sha256": "bacf6eb6f7d28db72cb67c785222d708dabbb2e9fe3cd1d7a7714a40c75f2a33",
+      "gitBlob": "c11b0eba76d9c6b52d36ac3f6a91aefe018dc88c"
+    },
+    {
+      "path": ".github/scripts/test_part_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 18587,
+      "sha256": "82507a1de9a551362147fc4c9e52babd456021a205b4c2bf776640c088b0e452",
+      "gitBlob": "b3ce1250945a417dc098f55f4e6a5f7dc8f5e130"
+    },
+    {
+      "path": ".github/scripts/test_reference_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 11676,
+      "sha256": "3e734a223efbe14710a1ac4962e30352b7dbc5d74cd70a6fc4f6e2af6b4c3f8a",
+      "gitBlob": "5aa7a36fbef0e2a273161e41dc60ca74d5b3311f"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "status": "M",
+      "mode": "100644",
+      "bytes": 48856,
+      "sha256": "889b06b943155af55ee8c35987c8d2fba95a32dee3ffeba1981afec0f156356e",
+      "gitBlob": "b872c77d0cfb73a829c040b2e8a19661f50f6e44"
+    },
+    {
+      "path": "docs/ci/part-split-adoption.md",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 8228,
+      "sha256": "43f715803aa5e22653d290d775bdfbc9ca3f7c1406e3b57ef0ab99013a6c2703",
+      "gitBlob": "357f8b1208ed54e563e2995b9486696a0c1e3fa1"
+    },
+    {
+      "path": "docs/ci/reference-range-adoption.md",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 7820,
+      "sha256": "9d67ed70d18787414426b8e493912f8de2bdb1350d945755f372a55765d634c9",
+      "gitBlob": "45240cac8bc1d8ce949aca9bb1451675fb140963"
+    }
+  ],
+  "successorPaths": [
+    ".github/scripts/part_ci.py",
+    ".github/scripts/reference_ci.cjs",
+    ".github/scripts/reference_ci.py",
+    ".github/scripts/reference_plan.json",
+    ".github/scripts/test_pages_ci.py",
+    ".github/scripts/test_reference_ci.py",
+    ".github/workflows/pages.yml",
+    "docs/ci/part-split-adoption.md",
+    "docs/ci/reference-range-adoption.md"
+  ],
+  "combined-adoption.bundle": {
+    "bytes": 42930,
+    "sha256": "4247a492435bb86f17557629fbeab55bc8c4585330ce25757dbbacc84ab6a8ac"
+  },
+  "combined-adoption.patch": {
+    "bytes": 181490,
+    "sha256": "d7195e7323eccae820557a9583c9f8e1d2df7cc55618ade6719b06273b3021d7"
+  },
+  "reference-successor-only.patch": {
+    "bytes": 100640,
+    "sha256": "7fdd8cb0d9582438bbdc3127269ae2bd03c96eeb237ece0b33f3c8123031dd4b"
+  }
+}
