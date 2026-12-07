@@ -1,0 +1,3005 @@
+{
+  "first-program-1": [
+    {
+      "name": "Run your first C program",
+      "input": "",
+      "expected": "Hello, C!"
+    }
+  ],
+  "first-program-2": [
+    {
+      "name": "main, statements, comments, and return values",
+      "input": "",
+      "expected": "First\nSecond"
+    }
+  ],
+  "first-program-3": [
+    {
+      "name": "Printing with printf",
+      "input": "",
+      "expected": "Count: 3\nProgress: 100%"
+    }
+  ],
+  "first-program-4": [
+    {
+      "name": "Reading compiler errors",
+      "input": "",
+      "expected": "Hello"
+    }
+  ],
+  "first-program-5": [
+    {
+      "name": "How the browser runs C",
+      "input": "",
+      "expected": "This program runs in the browser."
+    }
+  ],
+  "first-program-6": [
+    {
+      "name": "Finding and reading C documentation",
+      "input": "",
+      "expected": "Hi!\ncount=4"
+    }
+  ],
+  "values-1": [
+    {
+      "name": "Integers, floating-point numbers, characters, and Boolean values",
+      "input": "",
+      "expected": "7 2.5 A 1\nrounded: 0.1\nmore digits: 0.10000000000000001"
+    }
+  ],
+  "values-2": [
+    {
+      "name": "Variables, initialization, and constants",
+      "input": "",
+      "expected": "21 4"
+    }
+  ],
+  "values-3": [
+    {
+      "name": "Operators and precedence",
+      "input": "",
+      "expected": "3 1\n14 20"
+    }
+  ],
+  "values-4": [
+    {
+      "name": "Conversions and casts",
+      "input": "",
+      "expected": "3.5 3.0"
+    }
+  ],
+  "values-5": [
+    {
+      "name": "Integer ranges, signed overflow, and unsigned arithmetic",
+      "input": "",
+      "expected": "1"
+    }
+  ],
+  "control-flow-1": [
+    {
+      "name": "if, else, and switch",
+      "input": "",
+      "expected": "pass\nstop"
+    }
+  ],
+  "control-flow-2": [
+    {
+      "name": "Logical expressions and short-circuit evaluation",
+      "input": "",
+      "expected": "not evaluated or too small"
+    }
+  ],
+  "control-flow-3": [
+    {
+      "name": "for and while loops",
+      "input": "",
+      "expected": "0\n1\n2\nremaining=0"
+    }
+  ],
+  "control-flow-4": [
+    {
+      "name": "break and continue",
+      "input": "",
+      "expected": "0\n1\n3\n4"
+    }
+  ],
+  "control-flow-5": [
+    {
+      "name": "Number guessing and input validation",
+      "input": "7",
+      "expected": "correct"
+    }
+  ],
+  "functions-1": [
+    {
+      "name": "Parameters, return values, and prototypes",
+      "input": "",
+      "expected": "42"
+    }
+  ],
+  "functions-2": [
+    {
+      "name": "Passing arguments by value",
+      "input": "",
+      "expected": "10 11"
+    }
+  ],
+  "functions-3": [
+    {
+      "name": "Scope, lifetime, and storage duration",
+      "input": "",
+      "expected": "1\n2"
+    }
+  ],
+  "functions-4": [
+    {
+      "name": "Decomposing a problem into functions",
+      "input": "",
+      "expected": "area=12 perimeter=14"
+    }
+  ],
+  "functions-5": [
+    {
+      "name": "Testing functions independently",
+      "input": "",
+      "expected": "checks passed\ntotal=10\nzero=0\nlimit=400\nrejected=-1\nbad value=-1"
+    }
+  ],
+  "arrays-strings-1": [
+    {
+      "name": "Array indexing and bounds",
+      "input": "",
+      "expected": "15"
+    }
+  ],
+  "arrays-strings-2": [
+    {
+      "name": "Character arrays and zero termination",
+      "input": "",
+      "expected": "length=3 capacity=4"
+    }
+  ],
+  "arrays-strings-3": [
+    {
+      "name": "Reading lines with fgets",
+      "input": "Ada Lovelace\n",
+      "expected": "Read: Ada Lovelace"
+    }
+  ],
+  "arrays-strings-4": [
+    {
+      "name": "String comparison, copying, and parsing",
+      "input": "",
+      "expected": "same=1 copy=Ada\nnumber=42"
+    }
+  ],
+  "arrays-strings-5": [
+    {
+      "name": "Text statistics and word counting",
+      "input": "C is fun\n",
+      "expected": "words=3"
+    }
+  ],
+  "pointers-1": [
+    {
+      "name": "Addresses, dereferencing, and null pointers",
+      "input": "",
+      "expected": "value=42\nnull=1"
+    }
+  ],
+  "pointers-2": [
+    {
+      "name": "Pointers as function arguments",
+      "input": "",
+      "expected": "42 10 10"
+    }
+  ],
+  "pointers-3": [
+    {
+      "name": "Arrays, pointers, and pointer arithmetic",
+      "input": "",
+      "expected": "4 6 3"
+    }
+  ],
+  "pointers-4": [
+    {
+      "name": "const and pointer declarations",
+      "input": "",
+      "expected": "11 20"
+    }
+  ],
+  "pointers-5": [
+    {
+      "name": "Swapping values through pointers",
+      "input": "",
+      "expected": "42 10 7"
+    }
+  ],
+  "allocation-1": [
+    {
+      "name": "Stack storage and heap allocation",
+      "input": "",
+      "expected": "15"
+    }
+  ],
+  "allocation-2": [
+    {
+      "name": "malloc, calloc, realloc, and free",
+      "input": "",
+      "expected": "first=0\nlast=6"
+    }
+  ],
+  "allocation-3": [
+    {
+      "name": "Allocation failure and size calculations",
+      "input": "",
+      "expected": "overflow rejected\nsimulated failure handled"
+    }
+  ],
+  "allocation-4": [
+    {
+      "name": "Leaks, dangling pointers, and double frees",
+      "input": "",
+      "expected": "Hi Bi"
+    }
+  ],
+  "allocation-5": [
+    {
+      "name": "A growing array and string builder",
+      "input": "",
+      "expected": "hello C\nlength=7 fits=1"
+    }
+  ],
+  "structured-data-1": [
+    {
+      "name": "Structs, initialization, and member access",
+      "input": "",
+      "expected": "1 | Ada\n2 | Ada"
+    }
+  ],
+  "structured-data-2": [
+    {
+      "name": "typedef, enums, and tagged unions",
+      "input": "",
+      "expected": "number=7\ntext=Ada"
+    }
+  ],
+  "structured-data-3": [
+    {
+      "name": "Padding, alignment, and sizeof",
+      "input": "",
+      "expected": "fields fit=1\ncount aligned=1"
+    }
+  ],
+  "structured-data-4": [
+    {
+      "name": "Pointers to structs and linked objects",
+      "input": "",
+      "expected": "sum=3"
+    }
+  ],
+  "structured-data-5": [
+    {
+      "name": "An in-memory record collection",
+      "input": "",
+      "expected": "Grace 99"
+    }
+  ],
+  "larger-programs-1": [
+    {
+      "name": "Header files and separate compilation",
+      "input": "",
+      "expected": "42",
+      "sources": [
+        "larger-programs-1/operations.c",
+        "larger-programs-1/main.c"
+      ]
+    }
+  ],
+  "larger-programs-2": [
+    {
+      "name": "Declarations, definitions, linkage, and static",
+      "input": "",
+      "expected": "calls=2 private=2",
+      "sources": [
+        "larger-programs-2/counter.c",
+        "larger-programs-2/main.c"
+      ]
+    }
+  ],
+  "larger-programs-3": [
+    {
+      "name": "Include guards and the preprocessor",
+      "input": "",
+      "expected": "21",
+      "sources": [
+        "larger-programs-3/main.c"
+      ]
+    }
+  ],
+  "larger-programs-4": [
+    {
+      "name": "Function pointers and callbacks",
+      "input": "",
+      "expected": "-3 0 7 7",
+      "sources": [
+        "larger-programs-4/main.c"
+      ]
+    }
+  ],
+  "larger-programs-5": [
+    {
+      "name": "Interfaces, ownership contracts, and error reporting",
+      "input": "",
+      "expected": "Ada\nbad input=1",
+      "sources": [
+        "larger-programs-5/main.c"
+      ]
+    }
+  ],
+  "files-bytes-1": [
+    {
+      "name": "Text and binary file I/O",
+      "input": "",
+      "expected": "Ada",
+      "sources": [
+        "files-bytes-1/main.c"
+      ]
+    }
+  ],
+  "files-bytes-2": [
+    {
+      "name": "Fixed-width integers, bitwise operations, and masks",
+      "input": "",
+      "expected": "hex=20 bit2=0 bit5=1",
+      "sources": [
+        "files-bytes-2/main.c"
+      ]
+    }
+  ],
+  "files-bytes-3": [
+    {
+      "name": "Endianness and explicit serialization",
+      "input": "",
+      "expected": "78 56 34 12\nround trip=1",
+      "sources": [
+        "files-bytes-3/main.c"
+      ]
+    }
+  ],
+  "files-bytes-4": [
+    {
+      "name": "Undefined behavior, assertions, and debugging",
+      "input": "",
+      "expected": "12",
+      "sources": [
+        "files-bytes-4/main.c"
+      ]
+    }
+  ],
+  "files-bytes-5": [
+    {
+      "name": "Testing, sanitizers, portability, and browser runtime limits",
+      "input": "",
+      "expected": "short=ok\ntoo-long=rejected",
+      "sources": [
+        "files-bytes-5/main.c"
+      ]
+    }
+  ],
+  "files-bytes-6": [
+    {
+      "name": "A portable binary record format",
+      "input": "",
+      "expected": "id=513 score=90\nbad version=1",
+      "sources": [
+        "files-bytes-6/main.c"
+      ]
+    }
+  ],
+  "files-bytes-7": [
+    {
+      "name": "Optional lab: Debugging C with GDB",
+      "input": "",
+      "expected": "total=20",
+      "sources": [
+        "files-bytes-7/main.c"
+      ]
+    }
+  ],
+  "big-o-1": [
+    {
+      "name": "Input size and counting work",
+      "input": "",
+      "expected": "comparisons=4"
+    }
+  ],
+  "big-o-2": [
+    {
+      "name": "O, Θ, and Ω notation",
+      "input": "",
+      "expected": "n=1 count=5 upper=5\nn=2 count=8 upper=10\nn=4 count=14 upper=20"
+    }
+  ],
+  "big-o-3": [
+    {
+      "name": "Constant, logarithmic, linear, linearithmic, and quadratic growth",
+      "input": "",
+      "expected": "n=4 constant=1 log=2 linear=4 nlog=8 square=16\nn=8 constant=1 log=3 linear=8 nlog=24 square=64"
+    }
+  ],
+  "big-o-4": [
+    {
+      "name": "Best, average, and worst cases",
+      "input": "",
+      "expected": "first=1 last=4 absent=4"
+    }
+  ],
+  "big-o-5": [
+    {
+      "name": "Time, auxiliary space, and amortized analysis",
+      "input": "",
+      "expected": "appends=8 copied=7 capacity=8"
+    }
+  ],
+  "big-o-6": [
+    {
+      "name": "Loop invariants and correctness arguments",
+      "input": "",
+      "expected": "before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=4\ntotal=8"
+    }
+  ],
+  "big-o-7": [
+    {
+      "name": "Predict growth before measuring it",
+      "input": "",
+      "expected": "small=4 large=8 ratio=2"
+    }
+  ],
+  "searching-1": [
+    {
+      "name": "Linear search",
+      "input": "",
+      "expected": "first=0"
+    }
+  ],
+  "searching-2": [
+    {
+      "name": "Binary search and its sorted-input requirement",
+      "input": "",
+      "expected": "position=3 found=1"
+    }
+  ],
+  "searching-3": [
+    {
+      "name": "Inclusive versus half-open search intervals",
+      "input": "",
+      "expected": "empty=0\nbefore=0 after=1"
+    }
+  ],
+  "searching-4": [
+    {
+      "name": "Lower bounds, upper bounds, and duplicate values",
+      "input": "",
+      "expected": "range=[1,4) count=3"
+    }
+  ],
+  "searching-5": [
+    {
+      "name": "Searching a sorted record collection",
+      "input": "",
+      "expected": "5 Grace"
+    }
+  ],
+  "sorting-1": [
+    {
+      "name": "Selection sort and insertion sort",
+      "input": "",
+      "expected": "1 2 3 4\n1 2 3 4\ncomparisons=6 swaps=2 shifts=4"
+    }
+  ],
+  "sorting-2": [
+    {
+      "name": "Merge sort",
+      "input": "",
+      "expected": "1 1 3 4 5"
+    }
+  ],
+  "sorting-3": [
+    {
+      "name": "Quicksort and pivot selection",
+      "input": "",
+      "expected": "1 2 3 4 5"
+    }
+  ],
+  "sorting-4": [
+    {
+      "name": "Stability, in-place algorithms, and memory costs",
+      "input": "",
+      "expected": "1B 2A 2C"
+    }
+  ],
+  "sorting-5": [
+    {
+      "name": "Using qsort safely",
+      "input": "",
+      "expected": "ordered=1 extremes=1"
+    }
+  ],
+  "sorting-6": [
+    {
+      "name": "Comparisons, moves, and input order",
+      "input": "",
+      "expected": "1 2 3 4\n1 2 3 4\ninsertion comparisons=6 shifts=6\nmerge comparisons=4"
+    }
+  ],
+  "recursion-1": [
+    {
+      "name": "Base cases and recursive progress",
+      "input": "",
+      "expected": "zero=1 five=120"
+    }
+  ],
+  "recursion-2": [
+    {
+      "name": "Drawing the call stack",
+      "input": "",
+      "expected": "enter 2\nenter 1\nenter 0\nleave 0\nleave 1\nleave 2"
+    }
+  ],
+  "recursion-3": [
+    {
+      "name": "Recursive versus iterative implementations",
+      "input": "",
+      "expected": "recursive=720 iterative=720"
+    }
+  ],
+  "recursion-4": [
+    {
+      "name": "Recursion trees and simple recurrences",
+      "input": "",
+      "expected": "nodes=15 leaves=8"
+    }
+  ],
+  "recursion-5": [
+    {
+      "name": "Recursive directory-like tree traversal",
+      "input": "",
+      "expected": "src\n  main.c\n  db.c"
+    }
+  ],
+  "strategies-1": [
+    {
+      "name": "Brute force and backtracking",
+      "input": "",
+      "expected": "target6=1 calls=3\ntarget5=0 calls=13"
+    }
+  ],
+  "strategies-2": [
+    {
+      "name": "Greedy choices and counterexamples",
+      "input": "",
+      "expected": "take 4\ntake 1\ntake 1\ngreedy=3 remaining=0 witness_count=2"
+    }
+  ],
+  "strategies-3": [
+    {
+      "name": "Bottom-up dynamic programming",
+      "input": "",
+      "expected": "0 0\n1 1\n2 2\n3 1\n4 1\n5 2\n6 2\noptimal=2"
+    }
+  ],
+  "strategies-4": [
+    {
+      "name": "One-dimensional and two-dimensional state",
+      "input": "",
+      "expected": "1 1 1\n1 2 3\n1 3 6"
+    }
+  ],
+  "strategies-5": [
+    {
+      "name": "0/1 knapsack and update order",
+      "input": "",
+      "expected": "capacity5=7"
+    }
+  ],
+  "lists-1": [
+    {
+      "name": "Capacity growth and amortized append",
+      "input": "",
+      "expected": "length=5 capacity=8 last=5"
+    }
+  ],
+  "lists-2": [
+    {
+      "name": "Singly and doubly linked lists",
+      "input": "",
+      "expected": "forward=1,9,2 backward=9"
+    }
+  ],
+  "lists-3": [
+    {
+      "name": "Insertion, removal, and traversal",
+      "input": "",
+      "expected": "removed=1\n1 3"
+    }
+  ],
+  "lists-4": [
+    {
+      "name": "Ownership and iterator invalidation",
+      "input": "",
+      "expected": "reacquired=20"
+    }
+  ],
+  "lists-5": [
+    {
+      "name": "Locality, memory overhead, and operation costs",
+      "input": "",
+      "expected": "value=6 link_steps=2 indexed=6"
+    }
+  ],
+  "queues-1": [
+    {
+      "name": "Array-backed stack operations",
+      "input": "",
+      "expected": "popped=20 remaining=1"
+    }
+  ],
+  "queues-2": [
+    {
+      "name": "Circular buffers",
+      "input": "",
+      "expected": "2 3 4 5"
+    }
+  ],
+  "queues-3": [
+    {
+      "name": "Bounded queue rejection",
+      "input": "",
+      "expected": "empty_ok=0 output=99 final_push_ok=0 count=4\n0 1 2 3"
+    }
+  ],
+  "queues-4": [
+    {
+      "name": "Bracket matching",
+      "input": "",
+      "expected": "balanced=1 crossed=0"
+    }
+  ],
+  "queues-5": [
+    {
+      "name": "Expression evaluation",
+      "input": "",
+      "expected": "ok=1 result=7"
+    }
+  ],
+  "hash-tables-1": [
+    {
+      "name": "Hash functions for integers and strings",
+      "input": "",
+      "expected": "bucket1=1 bucket9=1 same_text=1"
+    }
+  ],
+  "hash-tables-2": [
+    {
+      "name": "Separate chaining and open addressing",
+      "input": "",
+      "expected": "one=1 nine=2 missing=-1\nchained values=10,90"
+    }
+  ],
+  "hash-tables-3": [
+    {
+      "name": "Collisions, load factor, and resizing",
+      "input": "",
+      "expected": "key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16"
+    }
+  ],
+  "hash-tables-4": [
+    {
+      "name": "Deletion and tombstones",
+      "input": "",
+      "expected": "removed=-1 survivor=2 slot1=DEAD"
+    }
+  ],
+  "hash-tables-5": [
+    {
+      "name": "Average versus worst-case complexity",
+      "input": "",
+      "expected": "slot=-1 absent_probes=4"
+    }
+  ],
+  "hash-tables-6": [
+    {
+      "name": "A word-frequency index",
+      "input": "",
+      "expected": "red=3 blue=1 green=1 absent=0 distinct=3"
+    }
+  ],
+  "trees-heaps-1": [
+    {
+      "name": "Binary trees and traversals",
+      "input": "",
+      "expected": "inorder: 1 2 3\npreorder: 2 1 3\npostorder: 1 3 2"
+    }
+  ],
+  "trees-heaps-2": [
+    {
+      "name": "Binary search trees",
+      "input": "",
+      "expected": "three=1 second_missing=1"
+    }
+  ],
+  "trees-heaps-3": [
+    {
+      "name": "Why balancing matters",
+      "input": "",
+      "expected": "chain_height=3 balanced_height=2\nvisits=3,2"
+    }
+  ],
+  "trees-heaps-4": [
+    {
+      "name": "Rotations and a balanced-tree implementation",
+      "input": "",
+      "expected": "root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1"
+    }
+  ],
+  "trees-heaps-5": [
+    {
+      "name": "Binary heaps and priority queues",
+      "input": "",
+      "expected": "2 5 7"
+    }
+  ],
+  "trees-heaps-6": [
+    {
+      "name": "A task scheduler",
+      "input": "",
+      "expected": "priority=1 sequence=1 id=102\npriority=1 sequence=2 id=103\npriority=2 sequence=0 id=101"
+    }
+  ],
+  "graphs-1": [
+    {
+      "name": "Adjacency matrices and adjacency lists",
+      "input": "",
+      "expected": "vertices=4 undirected_edges=3 matrix_cells=16 list_entries=6\n0: 1 2\n1: 0\n2: 0 3\n3: 2"
+    }
+  ],
+  "graphs-2": [
+    {
+      "name": "Breadth-first and depth-first search",
+      "input": "",
+      "expected": "bfs: 0 1 2 3\ndfs: 0 1 3 2\ndistance: 0 1 1 2"
+    }
+  ],
+  "graphs-3": [
+    {
+      "name": "Connected components and cycle detection",
+      "input": "",
+      "expected": "components=2 cycle=0"
+    }
+  ],
+  "graphs-4": [
+    {
+      "name": "Topological sorting",
+      "input": "",
+      "expected": "order: 0 1 2 3\nacyclic=1 emitted=4"
+    }
+  ],
+  "graphs-5": [
+    {
+      "name": "Dijkstra’s shortest-path algorithm",
+      "input": "",
+      "expected": "distances=0,1,3,4"
+    }
+  ],
+  "graphs-6": [
+    {
+      "name": "Route finding with a priority queue",
+      "input": "",
+      "expected": "distances=0,1,3,4\ncost=4 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5"
+    }
+  ],
+  "database-foundations-1": [
+    {
+      "name": "Records, tables, schemas, and keys",
+      "input": "",
+      "expected": "1 | Ada | 90"
+    }
+  ],
+  "database-foundations-2": [
+    {
+      "name": "Storage, indexes, and query execution",
+      "input": "",
+      "expected": "position=1 id=2"
+    }
+  ],
+  "database-foundations-3": [
+    {
+      "name": "Designing a deliberately small database",
+      "input": "",
+      "expected": "inserted=1 duplicate=1 second_ok=0 rows=1\n1 | Ada | 90"
+    }
+  ],
+  "database-foundations-4": [
+    {
+      "name": "Building a command loop",
+      "input": "insert-demo\nselect\nwat\n",
+      "expected": "inserted\n1 | Ada | 90\nunknown command"
+    }
+  ],
+  "database-foundations-5": [
+    {
+      "name": "Defining behavior and writing acceptance tests",
+      "input": "",
+      "expected": "acceptance: insert duplicate preserve passed"
+    }
+  ],
+  "tables-1": [
+    {
+      "name": "Representing rows with structs",
+      "input": "",
+      "expected": "count=1 stored=Ada source=Xda"
+    }
+  ],
+  "tables-2": [
+    {
+      "name": "Inserting and selecting records",
+      "input": "",
+      "expected": "2 | Grace | 80\n1 | Ada | 90\nmissing=1"
+    }
+  ],
+  "tables-3": [
+    {
+      "name": "Duplicate IDs and capacity limits",
+      "input": "",
+      "expected": "duplicate=1 full=1 extra_ok=0 count=8 extra_present=0 reject_preserved=1"
+    }
+  ],
+  "tables-4": [
+    {
+      "name": "Updating and deleting rows",
+      "input": "",
+      "expected": "2 | Grace | 99\nmissing=1 count=1"
+    }
+  ],
+  "tables-5": [
+    {
+      "name": "A working in-memory database",
+      "input": "",
+      "expected": "2 | Grace | 88\ntable contract passed"
+    }
+  ],
+  "parsing-1": [
+    {
+      "name": "Tokens, keywords, identifiers, and literals",
+      "input": "",
+      "expected": "[0,6) WORD(SELECT)\n[7,8) STAR\n[9,13) WORD(FROM)\n[14,20) WORD(people)\n[20,21) SEMI\n[21,21) END\nwords=3 numbers=0 strings=0 punctuation=2",
+      "sources": [
+        "parsing-1/main.c",
+        "parsing-1/lexer.c"
+      ]
+    }
+  ],
+  "parsing-2": [
+    {
+      "name": "Whitespace, quoted strings, and malformed input",
+      "input": "",
+      "expected": "string=[Ada Lovelace] bytes=12\nstring=[O'Brien] bytes=7\nunterminated=1",
+      "sources": [
+        "parsing-2/main.c",
+        "parsing-2/lexer.c"
+      ]
+    }
+  ],
+  "parsing-3": [
+    {
+      "name": "A small SQL grammar",
+      "input": "",
+      "expected": "valid=1 second_rejected=1 trailing=1\nretained_insert=1 id=1 name=Ada score=90",
+      "sources": [
+        "parsing-3/main.c",
+        "parsing-3/lexer.c",
+        "parsing-3/parser.c"
+      ]
+    }
+  ],
+  "parsing-4": [
+    {
+      "name": "Building a statement representation",
+      "input": "",
+      "expected": "select=1 filtered=1 id=7\ninsert=1 id=1 name=Ada score=90",
+      "sources": [
+        "parsing-4/main.c",
+        "parsing-4/lexer.c",
+        "parsing-4/parser.c"
+      ]
+    }
+  ],
+  "parsing-5": [
+    {
+      "name": "Clear syntax and validation errors",
+      "input": "",
+      "expected": "accepted\nschema expected=valid kind, positive inserted ID and terminated nonempty name\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80",
+      "sources": [
+        "parsing-5/main.c",
+        "parsing-5/lexer.c",
+        "parsing-5/table.c",
+        "parsing-5/parser.c"
+      ]
+    }
+  ],
+  "execution-1": [
+    {
+      "name": "Table scans",
+      "input": "",
+      "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\nexamined=3 emitted=3",
+      "sources": [
+        "execution-1/main.c",
+        "execution-1/table.c"
+      ]
+    }
+  ],
+  "execution-2": [
+    {
+      "name": "Filtering with WHERE",
+      "input": "",
+      "expected": "Ada\nKen\nexamined=3 matched=2",
+      "sources": [
+        "execution-2/main.c",
+        "execution-2/table.c"
+      ]
+    }
+  ],
+  "execution-3": [
+    {
+      "name": "Selecting columns",
+      "input": "",
+      "expected": "1 | Ada\n2 | Grace\n3 | Ken",
+      "sources": [
+        "execution-3/main.c",
+        "execution-3/table.c"
+      ]
+    }
+  ],
+  "execution-4": [
+    {
+      "name": "Ordering and limiting results",
+      "input": "",
+      "expected": "result:\nGrace 80\nAda 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80",
+      "sources": [
+        "execution-4/main.c",
+        "execution-4/table.c"
+      ]
+    }
+  ],
+  "execution-5": [
+    {
+      "name": "Simple aggregation",
+      "input": "",
+      "expected": "count=3 sum=260 average=86.67",
+      "sources": [
+        "execution-5/main.c",
+        "execution-5/table.c"
+      ]
+    }
+  ],
+  "execution-6": [
+    {
+      "name": "Separating parsing, validation, and execution",
+      "input": "",
+      "expected": "matched=0\n1 | Ada | 90\nmatched=1\nrows=1",
+      "sources": [
+        "execution-6/main.c",
+        "execution-6/table.c",
+        "execution-6/lexer.c",
+        "execution-6/parser.c",
+        "execution-6/executor.c"
+      ]
+    }
+  ],
+  "persistence-1": [
+    {
+      "name": "Encoding a file header and schema",
+      "input": "",
+      "expected": "version=1 record_bytes=40 rows=2 reserved=0",
+      "sources": [
+        "persistence-1/main.c"
+      ]
+    }
+  ],
+  "persistence-2": [
+    {
+      "name": "Serializing rows without dumping raw structs",
+      "input": "",
+      "expected": "id_bytes=1,2,0,0 row=513:Ada:90",
+      "sources": [
+        "persistence-2/main.c",
+        "persistence-2/codec.c"
+      ]
+    }
+  ],
+  "persistence-3": [
+    {
+      "name": "Reading and writing fixed-size pages",
+      "input": "",
+      "expected": "pages=1 byte7=42 missing=1",
+      "sources": [
+        "persistence-3/main.c",
+        "persistence-3/pager.c"
+      ]
+    }
+  ],
+  "persistence-4": [
+    {
+      "name": "Building a pager abstraction",
+      "input": "",
+      "expected": "gap_rejected=1 after_gap=0 valid=1 pages=1 marker=9",
+      "sources": [
+        "persistence-4/main.c",
+        "persistence-4/pager.c"
+      ]
+    }
+  ],
+  "persistence-5": [
+    {
+      "name": "Browser-backed files, import, and export",
+      "input": "",
+      "expected": "exported=1 imported=1 rows=2 equal=1",
+      "sources": [
+        "persistence-5/main.c"
+      ]
+    }
+  ],
+  "persistence-6": [
+    {
+      "name": "Testing truncated and corrupt input",
+      "input": "",
+      "expected": "rejected=1 reason=short row retained=1 count=1\n9 | Keep | 1",
+      "sources": [
+        "persistence-6/main.c",
+        "persistence-6/codec.c",
+        "persistence-6/storage.c"
+      ]
+    }
+  ],
+  "pages-1": [
+    {
+      "name": "Page IDs, headers, and record offsets",
+      "input": "",
+      "expected": "slot=0 offset=61 length=3 text=Ada",
+      "sources": [
+        "pages-1/main.c",
+        "pages-1/page.c"
+      ]
+    }
+  ],
+  "pages-2": [
+    {
+      "name": "Fixed-length and variable-length records",
+      "input": "",
+      "expected": "lengths=1,5 used=6 free_end=58",
+      "sources": [
+        "pages-2/main.c",
+        "pages-2/page.c"
+      ]
+    }
+  ],
+  "pages-3": [
+    {
+      "name": "Slotted pages",
+      "input": "",
+      "expected": "slot=1 before=58 offset=58 text=Ken",
+      "sources": [
+        "pages-3/main.c",
+        "pages-3/page.c"
+      ]
+    }
+  ],
+  "pages-4": [
+    {
+      "name": "Free space and deleted records",
+      "input": "",
+      "expected": "before allocated=8 live=5 free=56\nlive_bytes=5 surviving_slot=1 offset=59 free=59 text=Grace slots=2",
+      "sources": [
+        "pages-4/main.c",
+        "pages-4/page.c"
+      ]
+    }
+  ],
+  "pages-5": [
+    {
+      "name": "A bounded page cache",
+      "input": "",
+      "expected": "modeled_reads=3 modeled_writes=0 cached1=1"
+    }
+  ],
+  "pages-6": [
+    {
+      "name": "Inspecting a validated in-memory page",
+      "input": "",
+      "expected": "slot0 deleted [61,61)\nslot1 live [58,61)\nfree=[0,58) allocated=6 live=3\nallocated bytes: 4b 65 6e 41 64 61",
+      "sources": [
+        "pages-6/main.c",
+        "pages-6/page.c"
+      ]
+    }
+  ],
+  "bplus-trees-1": [
+    {
+      "name": "Why databases use page-oriented trees",
+      "input": "",
+      "expected": "root_children=3 leaf_capacity=4 splits=2\nleaf0: 1 2\nleaf1: 3 4\nleaf2: 5 6 7",
+      "sources": [
+        "bplus-trees-1/main.c",
+        "bplus-trees-1/insert.c",
+        "bplus-trees-1/erase.c",
+        "bplus-trees-1/lookup.c",
+        "bplus-trees-1/inspect.c"
+      ]
+    }
+  ],
+  "bplus-trees-2": [
+    {
+      "name": "Leaf pages and internal pages",
+      "input": "",
+      "expected": "leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3\nroute5=2 route4=1 route0=0",
+      "sources": [
+        "bplus-trees-2/main.c",
+        "bplus-trees-2/insert.c",
+        "bplus-trees-2/erase.c",
+        "bplus-trees-2/lookup.c",
+        "bplus-trees-2/inspect.c"
+      ]
+    }
+  ],
+  "bplus-trees-3": [
+    {
+      "name": "Searching and ordered traversal",
+      "input": "",
+      "expected": "found=1 value=60 missing=1 retained=1",
+      "sources": [
+        "bplus-trees-3/main.c",
+        "bplus-trees-3/insert.c",
+        "bplus-trees-3/erase.c",
+        "bplus-trees-3/lookup.c",
+        "bplus-trees-3/inspect.c"
+      ]
+    }
+  ],
+  "bplus-trees-4": [
+    {
+      "name": "Inserting keys and splitting pages",
+      "input": "",
+      "expected": "leaves=2 left=2 right=3 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5",
+      "sources": [
+        "bplus-trees-4/main.c",
+        "bplus-trees-4/insert.c",
+        "bplus-trees-4/erase.c",
+        "bplus-trees-4/lookup.c",
+        "bplus-trees-4/inspect.c"
+      ]
+    }
+  ],
+  "bplus-trees-5": [
+    {
+      "name": "Range queries and linked leaves",
+      "input": "",
+      "expected": "keys=2 3 4 5 6 7\nvalues=20 30 40 50 60 70\ncount=6",
+      "sources": [
+        "bplus-trees-5/main.c",
+        "bplus-trees-5/insert.c",
+        "bplus-trees-5/erase.c",
+        "bplus-trees-5/lookup.c",
+        "bplus-trees-5/inspect.c"
+      ]
+    }
+  ],
+  "bplus-trees-6": [
+    {
+      "name": "Deletion, redistribution, and merging",
+      "input": "",
+      "expected": "start:\nleaf0: 1 2\nleaf1: 3 4 5\nafter delete 1:\nleaf0: 2 3\nleaf1: 4 5\nafter delete 2:\nleaf0: 3 4 5\nleaves=1 remaining=3 4 5",
+      "sources": [
+        "bplus-trees-6/main.c",
+        "bplus-trees-6/insert.c",
+        "bplus-trees-6/erase.c",
+        "bplus-trees-6/lookup.c",
+        "bplus-trees-6/inspect.c"
+      ]
+    }
+  ],
+  "planning-1": [
+    {
+      "name": "Table scans versus index lookups",
+      "input": "",
+      "expected": "narrow=index narrow_index_pages=4 wide=scan wide_index_pages=101 scan_pages=100"
+    }
+  ],
+  "planning-2": [
+    {
+      "name": "Simple cost estimates and selectivity",
+      "input": "",
+      "expected": "selectivity=0.01 percentage=1.00 expected_rows=10\nuniform_estimate=1.60 observed=4\njoint_independent=0.3125 joint_actual=0.5000"
+    }
+  ],
+  "planning-3": [
+    {
+      "name": "Index-assisted filtering and ordering",
+      "input": "",
+      "expected": "keys=4 6\nstart=2 search_comparisons=3 inspected=2 emitted=2"
+    }
+  ],
+  "planning-4": [
+    {
+      "name": "Implementing EXPLAIN",
+      "input": "",
+      "expected": "PLAN index estimated_matches=2 estimated_pages=5 scan_estimate=100 index_estimate=5"
+    }
+  ],
+  "planning-5": [
+    {
+      "name": "Measuring page reads and comparisons",
+      "input": "",
+      "expected": "scan keys=7 8\nrows=8 predicate_tests=8 index_comparisons=0 emitted=2 requests=8 hits=6 modeled_reads=2\nindex keys=7 8\nrows=2 predicate_tests=0 index_comparisons=3 emitted=2 requests=2 hits=1 modeled_reads=1\nsame=1",
+      "sources": [
+        "planning-5/main.c",
+        "planning-5/access.c"
+      ]
+    }
+  ],
+  "planning-6": [
+    {
+      "name": "Optional: nested-loop joins",
+      "input": "",
+      "expected": "Ada 20\nAda 30\nGrace 50\npairs=6 matches=3 index_probes=8 build_comparisons=3 equal=1",
+      "sources": [
+        "planning-6/main.c",
+        "planning-6/join.c"
+      ]
+    }
+  ],
+  "recovery-1": [
+    {
+      "name": "Atomicity, consistency, isolation, and durability",
+      "input": "",
+      "expected": "working=1,2 live=90,80\nafter_rollback=90,80\nafter_commit=95,85",
+      "sources": [
+        "recovery-1/main.c",
+        "recovery-1/tx.c"
+      ]
+    }
+  ],
+  "recovery-2": [
+    {
+      "name": "A single-writer transaction model",
+      "input": "",
+      "expected": "first=1 nested=0 competing=0 live_rows=0\nafter_release=1",
+      "sources": [
+        "recovery-2/main.c",
+        "recovery-2/tx.c"
+      ]
+    }
+  ],
+  "recovery-3": [
+    {
+      "name": "BEGIN, COMMIT, and ROLLBACK",
+      "input": "",
+      "expected": "after_commit=95\nworking=0 live=95\ncommitted_score=95 invalid_commit=1 idle_commit=1",
+      "sources": [
+        "recovery-3/main.c",
+        "recovery-3/tx.c"
+      ]
+    }
+  ],
+  "recovery-4": [
+    {
+      "name": "Write-ahead logging",
+      "input": "",
+      "expected": "sync_calls_succeeded readback=1 value=42",
+      "sources": [
+        "recovery-4/main.c",
+        "recovery-4/wal.c",
+        "recovery-4/sync.c"
+      ]
+    }
+  ],
+  "recovery-5": [
+    {
+      "name": "Recovery after an interrupted write",
+      "input": "",
+      "expected": "committed=10 status=open transaction stop=40\nprefix=19 value=0 status=short tail stop=16",
+      "sources": [
+        "recovery-5/main.c",
+        "recovery-5/wal.c"
+      ]
+    }
+  ],
+  "recovery-6": [
+    {
+      "name": "Browser storage guarantees and their limits",
+      "input": "",
+      "expected": "prefix=16 value=0 status=open transaction after_commit=7 status=ok",
+      "sources": [
+        "recovery-6/main.c",
+        "recovery-6/wal.c"
+      ]
+    }
+  ],
+  "ship-1": [
+    {
+      "name": "End-to-end SQL tests",
+      "input": "",
+      "expected": "7 | Ada | 90\nSQL contract passed",
+      "sources": [
+        "ship-1/main.c",
+        "ship-1/lexer.c",
+        "ship-1/executor.c",
+        "ship-1/parser.c",
+        "ship-1/table.c"
+      ]
+    }
+  ],
+  "ship-2": [
+    {
+      "name": "Property tests and fuzzing the parser",
+      "input": "",
+      "expected": "generated_cases=256 accepted=128 rejected=128 preserved=128 verified=256",
+      "sources": [
+        "ship-2/main.c",
+        "ship-2/lexer.c",
+        "ship-2/parser.c",
+        "ship-2/table.c"
+      ]
+    }
+  ],
+  "ship-3": [
+    {
+      "name": "Fault injection and recovery tests",
+      "input": "",
+      "expected": "25 interruption boundaries passed",
+      "sources": [
+        "ship-3/main.c",
+        "ship-3/wal.c"
+      ]
+    }
+  ],
+  "ship-4": [
+    {
+      "name": "Counting scan work before benchmarking",
+      "input": "",
+      "expected": "rows=8 absent_scan_comparisons=8 found=0\nrows=32 absent_scan_comparisons=32 found=0",
+      "sources": [
+        "ship-4/main.c"
+      ]
+    }
+  ],
+  "ship-5": [
+    {
+      "name": "Memory and resource audits",
+      "input": "",
+      "expected": "stream_closed=1 rows=1 equal=1",
+      "sources": [
+        "ship-5/main.c"
+      ]
+    }
+  ],
+  "ship-6": [
+    {
+      "name": "File-format documentation and compatibility",
+      "input": "",
+      "expected": "version=2 rejected=1 status=bad header retained=1 rows=1",
+      "sources": [
+        "ship-6/main.c"
+      ]
+    }
+  ],
+  "ship-7": [
+    {
+      "name": "Exportable database files and a browser demonstration",
+      "input": "",
+      "expected": "release fixture rows=2 bytes=88 equal=1 exact=1",
+      "sources": [
+        "ship-7/main.c"
+      ]
+    }
+  ],
+  "ship-8": [
+    {
+      "name": "Optional workshop: Repair a broken TinyDB with GDB",
+      "input": "",
+      "expected": "id=1 score=90\nid=2 score=99\nid=3 score=70",
+      "sources": [
+        "ship-8/main.c"
+      ]
+    }
+  ],
+  "standards-evolution-1": [
+    {
+      "name": "C89/C90, C99, C11, C17, and C23",
+      "input": "",
+      "expected": "revision=201710 C17_or_later=1 C11_or_later=1",
+      "sources": [
+        "standards-evolution-1/main.c"
+      ]
+    }
+  ],
+  "standards-evolution-2": [
+    {
+      "name": "Language standards versus compiler extensions",
+      "input": "",
+      "expected": "branch=uint64_fallback storage_bits=64 threshold=64 pass=1 preserves_uint64=1",
+      "sources": [
+        "standards-evolution-2/main.c"
+      ]
+    }
+  ],
+  "standards-evolution-3": [
+    {
+      "name": "Choosing a baseline and checking feature support",
+      "input": "",
+      "expected": "revision=201710 branch=revision_below_202311",
+      "sources": [
+        "standards-evolution-3/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-1": [
+    {
+      "name": "Defined, implementation-defined, unspecified, and undefined behavior",
+      "input": "",
+      "expected": "char_bits_at_least8=1 unsigned_wrap=0",
+      "sources": [
+        "c-guarantees-1/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-2": [
+    {
+      "name": "Integer representation, alignment, object lifetime, and aliasing",
+      "input": "",
+      "expected": "roundtrip=1 bytes=4",
+      "sources": [
+        "c-guarantees-2/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-3": [
+    {
+      "name": "Why code can behave differently under optimization",
+      "input": "",
+      "expected": "wrapped=0 sum=10",
+      "flags": [
+        "-O2"
+      ],
+      "sources": [
+        "c-guarantees-3/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-4": [
+    {
+      "name": "Signed/unsigned comparisons and integer promotions",
+      "input": "",
+      "expected": "converted_less=0 mathematical_less=1 valid_index=0\npromoted_sum=260 narrowed_sum=4"
+    }
+  ],
+  "c-guarantees-5": [
+    {
+      "name": "Narrowing conversions and range-checked casts",
+      "input": "",
+      "expected": "unsigned_narrow=4 signed_rejected=1 output=7\nlow_accepted=1 low=-128 high_accepted=1 high=127\nbelow_rejected=1 below_preserved=1 above_rejected=1 above_preserved=1 negative_unsigned=255"
+    }
+  ],
+  "c-guarantees-6": [
+    {
+      "name": "Checked addition, subtraction, and multiplication",
+      "input": "",
+      "expected": "add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=1 result=-42"
+    }
+  ],
+  "c-guarantees-7": [
+    {
+      "name": "Division, remainder, and negating INT_MIN",
+      "input": "",
+      "expected": "zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nzero_preserved=1 min_div_preserved=1 min_negate_preserved=1\nquotient=-2 remainder=-1"
+    }
+  ],
+  "c-guarantees-8": [
+    {
+      "name": "Floating-point rounding, cancellation, and tolerances",
+      "input": "",
+      "expected": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2",
+      "flags": [
+        "-lm"
+      ],
+      "sources": [
+        "c-guarantees-8/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-9": [
+    {
+      "name": "NaN, infinity, and finite numeric input",
+      "input": "",
+      "expected": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nnan_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25",
+      "flags": [
+        "-lm"
+      ],
+      "sources": [
+        "c-guarantees-9/main.c"
+      ]
+    }
+  ],
+  "c-guarantees-10": [
+    {
+      "name": "Floating-point underflow, subnormals, and range errors",
+      "input": "",
+      "expected": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0",
+      "flags": [
+        "-lm"
+      ],
+      "sources": [
+        "c-guarantees-10/main.c"
+      ]
+    }
+  ],
+  "portable-c-1": [
+    {
+      "name": "Standard library versus operating-system APIs",
+      "input": "",
+      "expected": "portable",
+      "sources": [
+        "portable-c-1/main.c"
+      ]
+    }
+  ],
+  "portable-c-2": [
+    {
+      "name": "Fixed-width types, endianness, and binary compatibility",
+      "input": "",
+      "expected": "bytes=4,3,2,1 value_ok=1",
+      "sources": [
+        "portable-c-2/main.c"
+      ]
+    }
+  ],
+  "portable-c-3": [
+    {
+      "name": "Feature detection and conditional compilation",
+      "input": "",
+      "expected": "monotonic_configured=0",
+      "sources": [
+        "portable-c-3/main.c"
+      ]
+    }
+  ],
+  "portable-c-4": [
+    {
+      "name": "A portable core and explicit host adapters",
+      "input": "",
+      "expected": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1",
+      "sources": [
+        "portable-c-4/main.c",
+        "portable-c-4/core.c",
+        "portable-c-4/host.c"
+      ]
+    }
+  ],
+  "portable-c-5": [
+    {
+      "name": "Text and binary streams, LF and CRLF",
+      "input": "",
+      "expected": "lf=3 crlf=3 equal=1 lone_cr=4",
+      "sources": [
+        "portable-c-5/main.c"
+      ]
+    }
+  ],
+  "portable-c-6": [
+    {
+      "name": "Paths, filenames, case, and bounded construction",
+      "input": "",
+      "expected": "path=data/people.tdb truncated_rejected=1 names_differ=1",
+      "sources": [
+        "portable-c-6/main.c"
+      ]
+    }
+  ],
+  "portable-c-7": [
+    {
+      "name": "Encodings, locale, and safe byte classification",
+      "input": "",
+      "expected": "utf8_bytes=6 ascii_letters=4",
+      "sources": [
+        "portable-c-7/main.c"
+      ]
+    }
+  ],
+  "portable-c-8": [
+    {
+      "name": "Bounded records and reliable numeric parsing",
+      "input": "",
+      "expected": "maximum=1 value=4294967295\noverflow_rejected=1 retained=7\nsign_rejected=1 sign_retained=7",
+      "sources": [
+        "portable-c-8/main.c"
+      ]
+    }
+  ],
+  "portable-c-9": [
+    {
+      "name": "Stream errors, EOF, and saved positions",
+      "input": "",
+      "expected": "revisited=1 clean_eof=1",
+      "sources": [
+        "portable-c-9/main.c"
+      ]
+    }
+  ],
+  "hardening-tinydb-1": [
+    {
+      "name": "Auditing assumptions about types and memory",
+      "input": "",
+      "expected": "oversize_rejected=1 output_preserved=1\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1",
+      "sources": [
+        "hardening-tinydb-1/main.c"
+      ]
+    }
+  ],
+  "hardening-tinydb-2": [
+    {
+      "name": "Versioning the database format",
+      "input": "",
+      "expected": "accepted=0 preserved=1 count=1",
+      "sources": [
+        "hardening-tinydb-2/main.c",
+        "hardening-tinydb-2/codec.c"
+      ]
+    }
+  ],
+  "hardening-tinydb-3": [
+    {
+      "name": "Multiple compilers and warning settings",
+      "input": "",
+      "expected": "bytes=48 exact_fixture=1 logical_roundtrip=1",
+      "sources": [
+        "hardening-tinydb-3/main.c",
+        "hardening-tinydb-3/codec.c"
+      ]
+    }
+  ],
+  "hardening-tinydb-4": [
+    {
+      "name": "Sanitizers and portability checks",
+      "input": "",
+      "expected": "short_rejected=1 output_preserved=1",
+      "sources": [
+        "hardening-tinydb-4/main.c",
+        "hardening-tinydb-4/codec.c"
+      ]
+    }
+  ],
+  "hardening-tinydb-5": [
+    {
+      "name": "Audit and exchange TinyDB files across platforms",
+      "input": "",
+      "expected": "rows=2 bytes=88 score=90 readback=1",
+      "sources": [
+        "hardening-tinydb-5/main.c",
+        "hardening-tinydb-5/codec.c",
+        "hardening-tinydb-5/files.c"
+      ]
+    }
+  ],
+  "advanced-declarations-1": [
+    {
+      "name": "Pointers to rows and arrays of pointers",
+      "input": "",
+      "expected": "row=6 indirect=4 result=6 ok=1\nrow stride equals row size=1\nempty=0 retained=6"
+    }
+  ],
+  "advanced-declarations-2": [
+    {
+      "name": "Read-only access and pointer qualifiers",
+      "input": "",
+      "expected": "before=12 first=2\nafter=16 suffix=14 q=8"
+    }
+  ],
+  "advanced-objects-1": [
+    {
+      "name": "Flexible array ownership and overlap",
+      "input": "",
+      "expected": "len=4 bytes=aabc\noverflow=1 retained=1\nempty=0"
+    }
+  ],
+  "advanced-objects-2": [
+    {
+      "name": "Bit-fields, initialization and byte encoding",
+      "input": "",
+      "expected": "encoded=1,5 copy_equal=1 zero=0,0\nafter_edit_equal=0"
+    }
+  ],
+  "advanced-interfaces-1": [
+    {
+      "name": "Generic selection and macro tokens",
+      "input": "",
+      "expected": "generic=6 i=4 double=2.5\ntoken=row2 value=7"
+    }
+  ],
+  "advanced-interfaces-2": [
+    {
+      "name": "Variadic promotions and typed contracts",
+      "input": "",
+      "expected": "ok=1 total=3.75\nwrong count=0 retained=3.75\npromoted float total=3.75"
+    }
+  ],
+  "os-processes-1": [
+    {
+      "name": "Separate process state and pipe bytes",
+      "input": "",
+      "expected": "parent=3 bytes=4 message=C17! child_status=7",
+      "sources": [
+        "os-processes-1/main.c"
+      ]
+    }
+  ],
+  "os-processes-2": [
+    {
+      "name": "Replacing a child program and collecting status",
+      "input": "",
+      "expected": "child_status=9 exec_demo_ok=1",
+      "sources": [
+        "os-processes-2/main.c"
+      ]
+    }
+  ],
+  "os-fd-io-1": [
+    {
+      "name": "Descriptor ownership, short reads and EOF",
+      "input": "",
+      "expected": "bytes=4 message=C17! at_least_two_reads=1 eof=1",
+      "sources": [
+        "os-fd-io-1/main.c"
+      ]
+    }
+  ],
+  "os-fd-io-2": [
+    {
+      "name": "Recoverable interruption and partial writes",
+      "input": "",
+      "expected": "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1",
+      "sources": [
+        "os-fd-io-2/main.c"
+      ]
+    }
+  ],
+  "os-mapping-1": [
+    {
+      "name": "Mapping bounded file bytes",
+      "input": "",
+      "expected": "bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1",
+      "sources": [
+        "os-mapping-1/main.c"
+      ]
+    }
+  ],
+  "os-mapping-2": [
+    {
+      "name": "Private mappings and the durability boundary",
+      "input": "",
+      "expected": "private=AXCD file=ABCD",
+      "sources": [
+        "os-mapping-2/main.c"
+      ]
+    }
+  ],
+  "os-readiness-1": [
+    {
+      "name": "Poll and buffered EOF",
+      "input": "",
+      "expected": "empty_timeout=1 ready=1 drained=C17! eof=1",
+      "sources": [
+        "os-readiness-1/main.c"
+      ]
+    }
+  ],
+  "os-readiness-2": [
+    {
+      "name": "Nonblocking flags and bounded retries",
+      "input": "",
+      "expected": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1",
+      "sources": [
+        "os-readiness-2/main.c"
+      ]
+    }
+  ],
+  "os-readiness-3": [
+    {
+      "name": "Signal dispositions and interruption policy",
+      "input": "",
+      "expected": "before=1 flag_set=1 restart_requested=0",
+      "sources": [
+        "os-readiness-3/main.c"
+      ]
+    }
+  ],
+  "os-ipc-1": [
+    {
+      "name": "Bounded byte frame decoding",
+      "input": "",
+      "expected": "frames=C17!,OK max16=1 zero_rejected=1 overlong=1 truncated=1",
+      "sources": [
+        "os-ipc-1/main.c"
+      ]
+    }
+  ],
+  "os-ipc-2": [
+    {
+      "name": "Local socketpair and directional shutdown",
+      "input": "",
+      "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1",
+      "sources": [
+        "os-ipc-2/main.c"
+      ]
+    }
+  ],
+  "os-ipc-3": [
+    {
+      "name": "A bounded exchange and cleanup",
+      "input": "",
+      "expected": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10",
+      "sources": [
+        "os-ipc-3/main.c"
+      ]
+    }
+  ],
+  "os-loopback-1": [
+    {
+      "name": "A loopback listener and connected sockets",
+      "input": "",
+      "expected": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3",
+      "sources": [
+        "os-loopback-1/main.c",
+        "os-loopback-1/local.c"
+      ]
+    }
+  ],
+  "os-loopback-2": [
+    {
+      "name": "Framed bytes over loopback TCP",
+      "input": "",
+      "expected": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3",
+      "sources": [
+        "os-loopback-2/main.c",
+        "os-loopback-2/local.c"
+      ]
+    }
+  ],
+  "os-loopback-3": [
+    {
+      "name": "Incomplete EOF and bounded connection teardown",
+      "input": "",
+      "expected": "complete=C17! frames=1 incomplete=1 reply=N closed=3",
+      "sources": [
+        "os-loopback-3/main.c",
+        "os-loopback-3/local.c"
+      ]
+    }
+  ],
+  "threads-1": [
+    {
+      "name": "Concurrency versus parallelism",
+      "input": "",
+      "expected": "job=0 input=1 result=2\njob=1 input=2 result=4\njob=2 input=3 result=6\njob=3 input=4 result=8\njoined=4 sum=20",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "threads-1/main.c"
+      ]
+    }
+  ],
+  "threads-2": [
+    {
+      "name": "Thread lifetimes and shared memory",
+      "input": "",
+      "expected": "input=21 result=42",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "threads-2/main.c"
+      ]
+    }
+  ],
+  "threads-3": [
+    {
+      "name": "Data races and reproducible interleavings",
+      "input": "",
+      "expected": "separate=1 whole=2 expected=2",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "threads-3/main.c"
+      ]
+    }
+  ],
+  "coordination-1": [
+    {
+      "name": "Mutexes and condition variables",
+      "input": "",
+      "expected": "wait_entered=1 result=42",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "coordination-1/main.c"
+      ]
+    }
+  ],
+  "coordination-2": [
+    {
+      "name": "Producer–consumer queues",
+      "input": "",
+      "expected": "ids=1,2,3,4,5,6,7,8\ncapacity=4 received=8 fifo=1 sum=36\nclosed_offer_rejected=1 drained=1 empty_preserved=1",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "coordination-2/main.c",
+        "coordination-2/queue.c"
+      ]
+    }
+  ],
+  "coordination-3": [
+    {
+      "name": "Lock ordering, deadlocks, and starvation",
+      "input": "",
+      "expected": "completed=2",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "coordination-3/main.c"
+      ]
+    }
+  ],
+  "atomics-1": [
+    {
+      "name": "Atomic operations and happens-before relationships",
+      "input": "",
+      "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "atomics-1/main.c"
+      ]
+    }
+  ],
+  "atomics-2": [
+    {
+      "name": "Sequential consistency first",
+      "input": "",
+      "expected": "previous=0 current=7\nsc_trials=40 both_zero=0",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "atomics-2/main.c"
+      ]
+    }
+  ],
+  "atomics-3": [
+    {
+      "name": "Acquire/release through concrete examples",
+      "input": "",
+      "expected": "published=42 twice=84",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "atomics-3/main.c"
+      ]
+    }
+  ],
+  "atomics-4": [
+    {
+      "name": "Why volatile does not provide thread synchronization",
+      "input": "",
+      "expected": "local_volatile=3 atomic_total=4000",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "atomics-4/main.c"
+      ]
+    }
+  ],
+  "concurrent-storage-1": [
+    {
+      "name": "C11 threading facilities versus POSIX threads",
+      "input": "",
+      "expected": "joined_result=42",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "concurrent-storage-1/main.c"
+      ]
+    }
+  ],
+  "concurrent-storage-2": [
+    {
+      "name": "A bounded work queue",
+      "input": "",
+      "expected": "capacity=4 caller=9 closed_rejected=1\ncopied=7 original_admitted=1\nremaining_ids=1,2,3\ndrained=4 closed_empty_preserved=1",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "concurrent-storage-2/main.c",
+        "concurrent-storage-2/queue.c"
+      ]
+    }
+  ],
+  "concurrent-storage-3": [
+    {
+      "name": "A single writer processing requests",
+      "input": "",
+      "expected": "acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36\nreject_id=0 writer_state=36 processed=8 applied=8 ack_ok=1\nacks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18,7:ok:25,8:ok:33\nreject_id=3 writer_state=33 processed=8 applied=7 ack_ok=1",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "concurrent-storage-3/main.c",
+        "concurrent-storage-3/queue.c"
+      ]
+    }
+  ],
+  "concurrent-storage-4": [
+    {
+      "name": "Shutdown, cancellation, and concurrency testing",
+      "input": "",
+      "expected": "20 start-drain-join cycles passed",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "concurrent-storage-4/main.c",
+        "concurrent-storage-4/queue.c"
+      ]
+    }
+  ],
+  "simd-lanes-1": [
+    {
+      "name": "Independent lanes and unsigned wrap",
+      "input": "",
+      "expected": "1,0,10,8,6"
+    }
+  ],
+  "simd-lanes-2": [
+    {
+      "name": "Batch widths and leftover elements",
+      "input": "",
+      "expected": "n=0 full=0 tail=0:\nn=1 full=0 tail=1: 1\nn=2 full=0 tail=2: 1 0\nn=3 full=0 tail=3: 1 0 10\nn=4 full=1 tail=0: 1 0 10 8\nn=5 full=1 tail=1: 1 0 10 8 6"
+    }
+  ],
+  "simd-compiler-1": [
+    {
+      "name": "From a scalar loop to target code",
+      "input": "",
+      "expected": "first=2 last=65"
+    }
+  ],
+  "simd-compiler-2": [
+    {
+      "name": "Restricted pointers and valid overlap",
+      "input": "",
+      "expected": "ordinary: 4 7 10\ndisjoint: 4 7 10\nin-place: 4 7 10"
+    }
+  ],
+  "simd-memory-1": [
+    {
+      "name": "Contiguous elements and safe bounds",
+      "input": "",
+      "expected": "batch at 0: 2 4 6 8\ntail 4: 10\nstride=1 distance=3"
+    }
+  ],
+  "simd-memory-2": [
+    {
+      "name": "Predicate masks and stable selection",
+      "input": "",
+      "expected": "n=0:\nn=1:\nn=2: 1\nn=3: 1\nn=4: mask=0xa 1 3\nn=5: mask=0xa 1 3 4"
+    }
+  ],
+  "simd-reductions-1": [
+    {
+      "name": "Wide integer sum, minimum and maximum",
+      "input": "",
+      "expected": "empty=1 sum=0 unchanged=1\nsum=8589934591 min=1 max=4294967295"
+    }
+  ],
+  "simd-reductions-2": [
+    {
+      "name": "Floating-point grouping and rounded results",
+      "input": "",
+      "expected": "left=0 right=1"
+    }
+  ],
+  "simd-layout-1": [
+    {
+      "name": "Rows and contiguous columns",
+      "input": "",
+      "expected": "30:90 10:20 50:90\nrow stride equals sizeof row: 1"
+    }
+  ],
+  "simd-layout-2": [
+    {
+      "name": "Blocking without padding reads",
+      "input": "",
+      "expected": "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:"
+    }
+  ],
+  "simd-selection-1": [
+    {
+      "name": "Masks to stable row positions",
+      "input": "",
+      "expected": "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8\ntail:"
+    }
+  ],
+  "simd-selection-2": [
+    {
+      "name": "Gather selected IDs and aggregate",
+      "input": "",
+      "expected": "ids: 30 50 40 60 80 90 count=6 sum=525\nids: count=0 sum=0\ninvalid rejected=1"
+    }
+  ],
+  "simd-dispatch-1": [
+    {
+      "name": "A guarded x86-64 SSE2 predicate",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
+  ],
+  "simd-dispatch-2": [
+    {
+      "name": "NEON, Wasm SIMD and scalable vectors",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
+  ],
+  "simd-dispatch-3": [
+    {
+      "name": "Optional AVX2 runtime dispatch",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
+  ],
+  "perf-method-1": [
+    {
+      "name": "Equivalent work before timing",
+      "input": "",
+      "expected": "row=78 visits=12\ncolumn=78 visits=12"
+    }
+  ],
+  "perf-method-2": [
+    {
+      "name": "Verify repeated trials",
+      "input": "",
+      "expected": "illustrative valid=1 median=5 range=6\nwrong result accepted=0 retained=5,6\nwrong trial count accepted=0"
+    }
+  ],
+  "perf-method-3": [
+    {
+      "name": "Sizes and clock boundaries",
+      "input": "",
+      "expected": "extent=1 size=12\noverflow=0 retained=12\nempty=1 size=0\nelapsed=1 ticks=5\nreversed=0 retained=5\nfailed=0 retained=5\nzero=1 ticks=0"
+    }
+  ],
+  "perf-compiler-1": [
+    {
+      "name": "Compare equivalent C reductions",
+      "input": "",
+      "expected": "ordinary=15 pairs=15\nempty=0 singleton=1"
+    }
+  ],
+  "perf-compiler-2": [
+    {
+      "name": "Keep measured work observable",
+      "input": "",
+      "expected": "seed=0 visits=33153 sum=1590546"
+    }
+  ],
+  "perf-locality-1": [
+    {
+      "name": "Row, column and tiled order",
+      "input": "",
+      "expected": "row: 1 2 3 4 5 6 7 8 9 10 11 12\ncolumn: 1 5 9 2 6 10 3 7 11 4 8 12\ntile: 1 2 3 5 6 7 4 8 9 10 11 12"
+    }
+  ],
+  "perf-locality-2": [
+    {
+      "name": "Verify partial tiles and coverage",
+      "input": "",
+      "expected": "odd edges=1 visits=12\none=1 visits=12\nlarge=1 visits=12\nempty=1 visits=0\ninvalid=0 retained=0"
+    }
+  ],
+  "perf-counters-1": [
+    {
+      "name": "Event totals, rates and IPC",
+      "input": "",
+      "expected": "illustrative IPC=1 value=2.00\nevents per unit=1 value=15.00\nzero denominator=0 retained=15.00"
+    }
+  ],
+  "perf-counters-2": [
+    {
+      "name": "Sample attribution and call stacks",
+      "input": "",
+      "expected": "synthetic leaves scan=3 parse=2 plan=1\nroot inclusive=6\ninvalid=0 retained=6"
+    }
+  ],
+  "perf-scaling-1": [
+    {
+      "name": "Amdahl and fixed work",
+      "input": "",
+      "expected": "modeled p=1 speedup=4/4\nmodeled p=2 speedup=8/5\nmodeled p=4 speedup=16/7\nmodeled p=8 speedup=32/11\ninvalid=0 retained=32/11"
+    }
+  ],
+  "perf-scaling-2": [
+    {
+      "name": "Partition workers and verify ownership",
+      "input": "",
+      "expected": "worker=0 range=0..6 visits=6 sum=21\nworker=1 range=6..12 visits=6 sum=57\nworker=2 range=12..18 visits=6 sum=93\nworker=3 range=18..23 visits=5 sum=105\ntotal visits=23 sum=276\nzero workers rejected=1"
+    }
+  ],
+  "perf-intensity-1": [
+    {
+      "name": "A synthetic Roofline bound",
+      "input": "",
+      "expected": "synthetic low=1 intensity=0.25 bound=1.00\nsynthetic high=1 intensity=2.00 bound=8.00\nzero bytes=0 retained=2.00/8.00"
+    }
+  ],
+  "perf-intensity-2": [
+    {
+      "name": "Logical operations and payload bytes",
+      "input": "",
+      "expected": "low sum=24 ops=8 model bytes=32\nhigh sum=80 ops=16 model bytes=32"
+    }
+  ],
+  "columnar-pipeline-1": [
+    {
+      "name": "Intersect inclusive range masks",
+      "input": "",
+      "expected": "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1"
+    }
+  ],
+  "columnar-pipeline-2": [
+    {
+      "name": "Gather stable row identities",
+      "input": "",
+      "expected": "0:30 2:50 5:60 7:80 8:90\ncount=5"
+    }
+  ],
+  "columnar-pipeline-3": [
+    {
+      "name": "Check with an independent row oracle",
+      "input": "",
+      "expected": "row_count=5 ordered_match=1"
+    }
+  ],
+  "columnar-aggregates-1": [
+    {
+      "name": "Reduce selected scores",
+      "input": "",
+      "expected": "count=5 sum=425 min=80 max=90 has_rows=1"
+    }
+  ],
+  "columnar-aggregates-2": [
+    {
+      "name": "Retain a snapshot, refresh an app action",
+      "input": "",
+      "expected": "retained 10:20 selected=0\nfresh 10:88 selected=1"
+    }
+  ],
+  "columnar-aggregates-3": [
+    {
+      "name": "Count work without claiming hardware speed",
+      "input": "",
+      "expected": "rows=9 filter_calls=2 logical_threshold_tests=18\nmask_intersections=3 lane_checks=9 reductions=5\npayload_elements=18"
+    }
+  ],
+  "richer-queries-1": [
+    {
+      "name": "Joins, composite indexes, and prepared statements",
+      "input": "",
+      "expected": "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1",
+      "sources": [
+        "richer-queries-1/main.c"
+      ]
+    }
+  ],
+  "richer-queries-2": [
+    {
+      "name": "Better statistics and query planning",
+      "input": "",
+      "expected": "uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1",
+      "sources": [
+        "richer-queries-2/main.c"
+      ]
+    }
+  ],
+  "richer-queries-3": [
+    {
+      "name": "Explaining and measuring execution choices",
+      "input": "",
+      "expected": "pairs=11:102,11:103,12:202,12:203,13:102,13:103,14:208\nnested=40 indexed=28 index_build=18 results=7 pairs_equal=1",
+      "sources": [
+        "richer-queries-3/main.c"
+      ]
+    }
+  ],
+  "typed-selection-1": [
+    {
+      "name": "Bind inclusive ID and score predicates",
+      "input": "",
+      "expected": "30 Ada 90\n50 Eve 90\n60 Kai 80\n80 Ali 85\ncount=4"
+    }
+  ],
+  "typed-selection-2": [
+    {
+      "name": "Compose ID-first and score-first access",
+      "input": "",
+      "expected": "ID first=7 score first=5 final=4"
+    }
+  ],
+  "typed-selection-3": [
+    {
+      "name": "Estimate and choose the first predicate",
+      "input": "",
+      "expected": "ID estimate=9 score estimate=1 AUTO=score\nfull domains: ID=9 score=9 AUTO=ID"
+    }
+  ],
+  "typed-joins-1": [
+    {
+      "name": "Enumerate repeated-score pairs",
+      "input": "",
+      "expected": "30,7:90\n30,9:90\n50,7:90\n50,9:90\n60,2:80\n80,6:85\npairs=6 comparisons=20"
+    }
+  ],
+  "typed-joins-2": [
+    {
+      "name": "Merge complete equal-score runs",
+      "input": "",
+      "expected": "60,2:80\n80,6:85\n30,7:90\n30,9:90\n50,7:90\n50,9:90\npairs=6 run heads=4"
+    }
+  ],
+  "typed-joins-3": [
+    {
+      "name": "Resolve hash collisions and repeated matches",
+      "input": "",
+      "expected": "10,7:84\n20,6:100\n30,2:80\n40,2:80\nbuild=5 probes=16 pairs=4 index_slots=20"
+    }
+  ],
+  "typed-joins-4": [
+    {
+      "name": "Compare controlled bounded operator work",
+      "input": "",
+      "expected": "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256"
+    }
+  ],
+  "multi-client-1": [
+    {
+      "name": "Request scheduling",
+      "input": "",
+      "expected": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "multi-client-1/main.c",
+        "multi-client-1/queue.c"
+      ]
+    }
+  ],
+  "multi-client-2": [
+    {
+      "name": "Transaction boundaries",
+      "input": "",
+      "expected": "zero_rejected=1 other_begin=1 other_set=1 other_commit=1 other_rollback=1\nowner_committed=1 value=42 active=0 owner=0\nnext_rollback=1 committed=42 working=42 active=0 owner=0",
+      "sources": [
+        "multi-client-2/main.c"
+      ]
+    }
+  ],
+  "multi-client-3": [
+    {
+      "name": "Contention and backpressure",
+      "input": "",
+      "expected": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "multi-client-3/main.c",
+        "multi-client-3/queue.c",
+        "multi-client-3/admission.c"
+      ]
+    }
+  ],
+  "isolation-1": [
+    {
+      "name": "Reader/writer locking",
+      "input": "",
+      "expected": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "isolation-1/main.c"
+      ]
+    }
+  ],
+  "isolation-2": [
+    {
+      "name": "Lost updates and inconsistent reads",
+      "input": "",
+      "expected": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1",
+      "sources": [
+        "isolation-2/main.c"
+      ]
+    }
+  ],
+  "isolation-3": [
+    {
+      "name": "Defining and testing an isolation contract",
+      "input": "",
+      "expected": "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1",
+      "sources": [
+        "isolation-3/main.c"
+      ]
+    }
+  ],
+  "typed-transactions-1": [
+    {
+      "name": "Stage ordered typed operations",
+      "input": "",
+      "expected": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=88",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-1/main.c",
+        "typed-transactions-1/reference_table.c",
+        "typed-transactions-1/reference_query.c",
+        "typed-transactions-1/reference_persistence.c",
+        "typed-transactions-1/reference_pager.c",
+        "typed-transactions-1/reference_index.c",
+        "typed-transactions-1/reference_planner.c",
+        "typed-transactions-1/reference_recovery.c",
+        "typed-transactions-1/reference_app.c",
+        "typed-transactions-1/reference_column.c",
+        "typed-transactions-1/reference_analytics.c",
+        "typed-transactions-1/reference_operators.c",
+        "typed-transactions-1/reference_transaction.c"
+      ]
+    }
+  ],
+  "typed-transactions-2": [
+    {
+      "name": "Discard the entire failed candidate",
+      "input": "",
+      "expected": "duplicate=1 success=0 generation=0 score30=90 count=3 output=77",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-2/main.c",
+        "typed-transactions-2/reference_table.c",
+        "typed-transactions-2/reference_query.c",
+        "typed-transactions-2/reference_persistence.c",
+        "typed-transactions-2/reference_pager.c",
+        "typed-transactions-2/reference_index.c",
+        "typed-transactions-2/reference_planner.c",
+        "typed-transactions-2/reference_recovery.c",
+        "typed-transactions-2/reference_app.c",
+        "typed-transactions-2/reference_column.c",
+        "typed-transactions-2/reference_analytics.c",
+        "typed-transactions-2/reference_operators.c",
+        "typed-transactions-2/reference_transaction.c"
+      ]
+    }
+  ],
+  "typed-transactions-3": [
+    {
+      "name": "Query retained and fresh owned snapshots",
+      "input": "",
+      "expected": "generation=0 sum=170 sorted=10,30\ngeneration=1 sum=179 sorted=30,42",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "typed-transactions-3/main.c",
+        "typed-transactions-3/reference_table.c",
+        "typed-transactions-3/reference_query.c",
+        "typed-transactions-3/reference_persistence.c",
+        "typed-transactions-3/reference_pager.c",
+        "typed-transactions-3/reference_index.c",
+        "typed-transactions-3/reference_planner.c",
+        "typed-transactions-3/reference_recovery.c",
+        "typed-transactions-3/reference_app.c",
+        "typed-transactions-3/reference_column.c",
+        "typed-transactions-3/reference_analytics.c",
+        "typed-transactions-3/reference_operators.c",
+        "typed-transactions-3/reference_transaction.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-1": [
+    {
+      "name": "Publish with one POSIX writer",
+      "input": "",
+      "expected": "ticket=1 success=1 old=0/170 fresh=1/179",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-1/main.c",
+        "bounded-coordinator-1/reference_table.c",
+        "bounded-coordinator-1/reference_query.c",
+        "bounded-coordinator-1/reference_persistence.c",
+        "bounded-coordinator-1/reference_pager.c",
+        "bounded-coordinator-1/reference_index.c",
+        "bounded-coordinator-1/reference_planner.c",
+        "bounded-coordinator-1/reference_recovery.c",
+        "bounded-coordinator-1/reference_app.c",
+        "bounded-coordinator-1/reference_column.c",
+        "bounded-coordinator-1/reference_analytics.c",
+        "bounded-coordinator-1/reference_operators.c",
+        "bounded-coordinator-1/reference_transaction.c",
+        "bounded-coordinator-1/reference_coordinator.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-2": [
+    {
+      "name": "Reserve request and response slots",
+      "input": "",
+      "expected": "admitted=4 full=1 final_generation=4",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-2/main.c",
+        "bounded-coordinator-2/reference_table.c",
+        "bounded-coordinator-2/reference_query.c",
+        "bounded-coordinator-2/reference_persistence.c",
+        "bounded-coordinator-2/reference_pager.c",
+        "bounded-coordinator-2/reference_index.c",
+        "bounded-coordinator-2/reference_planner.c",
+        "bounded-coordinator-2/reference_recovery.c",
+        "bounded-coordinator-2/reference_app.c",
+        "bounded-coordinator-2/reference_column.c",
+        "bounded-coordinator-2/reference_analytics.c",
+        "bounded-coordinator-2/reference_operators.c",
+        "bounded-coordinator-2/reference_transaction.c",
+        "bounded-coordinator-2/reference_coordinator.c"
+      ]
+    }
+  ],
+  "bounded-coordinator-3": [
+    {
+      "name": "Collect unique tickets and close safely",
+      "input": "",
+      "expected": "admitted=2 exhausted=1 stale_rejected=1 generation=2",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "bounded-coordinator-3/main.c",
+        "bounded-coordinator-3/reference_table.c",
+        "bounded-coordinator-3/reference_query.c",
+        "bounded-coordinator-3/reference_persistence.c",
+        "bounded-coordinator-3/reference_pager.c",
+        "bounded-coordinator-3/reference_index.c",
+        "bounded-coordinator-3/reference_planner.c",
+        "bounded-coordinator-3/reference_recovery.c",
+        "bounded-coordinator-3/reference_app.c",
+        "bounded-coordinator-3/reference_column.c",
+        "bounded-coordinator-3/reference_analytics.c",
+        "bounded-coordinator-3/reference_operators.c",
+        "bounded-coordinator-3/reference_transaction.c",
+        "bounded-coordinator-3/reference_coordinator.c"
+      ]
+    }
+  ],
+  "snapshot-workers-1": [
+    {
+      "name": "Split aligned column slices and reassemble",
+      "input": "",
+      "expected": "generation=0 cut=4 two_jobs=1 masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "snapshot-workers-1/main.c",
+        "snapshot-workers-1/reference_table.c",
+        "snapshot-workers-1/reference_query.c",
+        "snapshot-workers-1/reference_persistence.c",
+        "snapshot-workers-1/reference_pager.c",
+        "snapshot-workers-1/reference_index.c",
+        "snapshot-workers-1/reference_planner.c",
+        "snapshot-workers-1/reference_recovery.c",
+        "snapshot-workers-1/reference_app.c",
+        "snapshot-workers-1/reference_column.c",
+        "snapshot-workers-1/reference_analytics.c",
+        "snapshot-workers-1/reference_operators.c",
+        "snapshot-workers-1/reference_transaction.c",
+        "snapshot-workers-1/reference_coordinator.c"
+      ]
+    }
+  ],
+  "snapshot-workers-2": [
+    {
+      "name": "Verify ordinary fallback and joined results",
+      "input": "",
+      "expected": "rows=7 cut=0 two_jobs=0 selected=3 sum=260 oracle=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread"
+      ],
+      "sources": [
+        "snapshot-workers-2/main.c",
+        "snapshot-workers-2/reference_table.c",
+        "snapshot-workers-2/reference_query.c",
+        "snapshot-workers-2/reference_persistence.c",
+        "snapshot-workers-2/reference_pager.c",
+        "snapshot-workers-2/reference_index.c",
+        "snapshot-workers-2/reference_planner.c",
+        "snapshot-workers-2/reference_recovery.c",
+        "snapshot-workers-2/reference_app.c",
+        "snapshot-workers-2/reference_column.c",
+        "snapshot-workers-2/reference_analytics.c",
+        "snapshot-workers-2/reference_operators.c",
+        "snapshot-workers-2/reference_transaction.c",
+        "snapshot-workers-2/reference_coordinator.c"
+      ]
+    }
+  ],
+  "snapshots-1": [
+    {
+      "name": "Snapshot reads",
+      "input": "",
+      "expected": "snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=20",
+      "sources": [
+        "snapshots-1/main.c",
+        "snapshots-1/version.c"
+      ]
+    }
+  ],
+  "snapshots-2": [
+    {
+      "name": "An introduction to MVCC",
+      "input": "",
+      "expected": "snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=1 found=1 value=20\nsnapshot=4 old=0 new=1 found=1 value=20",
+      "sources": [
+        "snapshots-2/main.c",
+        "snapshots-2/version.c"
+      ]
+    }
+  ],
+  "snapshots-3": [
+    {
+      "name": "Visibility rules and reclaiming old versions",
+      "input": "",
+      "expected": "old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1\nduplicate_before=10,10 duplicate_after=10,10\none_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20",
+      "sources": [
+        "snapshots-3/main.c",
+        "snapshots-3/version.c",
+        "snapshots-3/registry.c"
+      ]
+    }
+  ],
+  "maintenance-1": [
+    {
+      "name": "Extending the write-ahead log",
+      "input": "",
+      "expected": "complete value=20 applied=6 status=complete skipped=3 processed=3\nrepeat value=20 applied=6 status=complete skipped=6 processed=0\nopen value=10 applied=3 status=open skipped=3 processed=2\ngap value=10 applied=3 status=invalid skipped=3 processed=2\nduplicate value=20 applied=6 status=invalid skipped=3 processed=3",
+      "sources": [
+        "maintenance-1/main.c"
+      ]
+    }
+  ],
+  "maintenance-2": [
+    {
+      "name": "Checkpoints and log truncation",
+      "input": "",
+      "expected": "checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1",
+      "isolated_files": true,
+      "sources": [
+        "maintenance-2/main.c"
+      ]
+    }
+  ],
+  "maintenance-3": [
+    {
+      "name": "Free-page reuse, compaction, and integrity checking",
+      "input": "",
+      "expected": "valid=1 overlap_rejected=1 compact_bad_rejected=1 unchanged=1\ncompact_valid=1 remaining_Ken=1\nroot_kept=1 snapshot_kept=1 wal_kept=1 reused=1 stale_rejected=1 reachable=2\nstale_link_rejected=1 cycle_rejected=1 full_preserved=1 saturated_preserved=1",
+      "sources": [
+        "maintenance-3/main.c",
+        "maintenance-3/page.c",
+        "maintenance-3/pool.c"
+      ]
+    }
+  ],
+  "retained-versions-1": [
+    {
+      "name": "Retain complete generation copies",
+      "input": "",
+      "expected": "g0 sum=170\ng1 sum=179"
+    }
+  ],
+  "retained-versions-2": [
+    {
+      "name": "Compute conservative reclamation horizon",
+      "input": "",
+      "expected": "horizon=0 reclaim=0 allow_next=0"
+    }
+  ],
+  "retained-versions-3": [
+    {
+      "name": "Publish whole owner state only on success",
+      "input": "",
+      "expected": "committed=0 generation=2 log=47"
+    }
+  ],
+  "journal-replay-1": [
+    {
+      "name": "Encode complete typed log records",
+      "input": "",
+      "expected": "54 44 4c 31 01 01 00 03 01 00 2a 00 00 00 47 03 45 76 65 05 01 00\nlength=22"
+    }
+  ],
+  "journal-replay-2": [
+    {
+      "name": "Predict complete and incomplete replay",
+      "input": "",
+      "expected": "length=44 status=OPEN_TAIL commits=1 stop=44"
+    }
+  ],
+  "journal-replay-3": [
+    {
+      "name": "Validate full visible state before checkpoint",
+      "input": "",
+      "expected": "complete commit match=1"
+    }
+  ],
+  "verified-checkpoint-1": [
+    {
+      "name": "Validate fresh candidate before selection",
+      "input": "",
+      "expected": "verified=0 selected=old log=47"
+    }
+  ],
+  "verified-checkpoint-2": [
+    {
+      "name": "Reset only in-memory log and continue generation",
+      "input": "",
+      "expected": "base=2 generation=2 log=4 next_id=1\nlater base=2 generation=3 log=22 next_id=2"
+    }
+  ],
+  "reliability-1": [
+    {
+      "name": "Concurrent workloads and contention measurements",
+      "input": "",
+      "expected": "controlled_requests=1 controlled_busy=1\nrequests=4000 busy_bounded=1",
+      "flags": [
+        "-pthread"
+      ],
+      "sources": [
+        "reliability-1/main.c"
+      ]
+    }
+  ],
+  "reliability-2": [
+    {
+      "name": "Cache behavior and allocation costs",
+      "input": "",
+      "expected": "individual_allocations=8 pooled_allocations=1 row_sum=360\nallocation_failure_cases=9 all_released=1\nmodeled_page_reads=2\ndirty_evictions=1 backing1=99 reload=99",
+      "sources": [
+        "reliability-2/main.c",
+        "reliability-2/rows.c",
+        "reliability-2/cache.c"
+      ]
+    }
+  ],
+  "reliability-3": [
+    {
+      "name": "Fault injection, fuzzing, and recovery testing",
+      "input": "",
+      "expected": "recovery_prefixes=50 unmatched_commit_preserved=1\nshort_records=40 valid_record=1 missing_id_preserved=1\nparser_accepted=128 parser_rejected=128 insert_validated=1 semantic_rejection=1",
+      "sources": [
+        "reliability-3/main.c",
+        "reliability-3/test_recovery.c",
+        "reliability-3/test_codec.c",
+        "reliability-3/test_parser.c"
+      ]
+    }
+  ],
+  "service-frames-1": [
+    {
+      "name": "Split a validated request frame",
+      "input": "",
+      "expected": "first_more=1 first_used=1 published=0\nready=1 next_used=35 payload=34 eof=1",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-1/main.c",
+        "service-frames-1/reference_service.c"
+      ]
+    }
+  ],
+  "service-frames-2": [
+    {
+      "name": "Consume coalesced frames and reject invalid length",
+      "input": "",
+      "expected": "frame1 consumed=3 value=X\nframe2 consumed=3 value=Y\ninvalid=1 consumed=2 preserved=Y",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-2/main.c",
+        "service-frames-2/reference_service.c"
+      ]
+    }
+  ],
+  "service-frames-3": [
+    {
+      "name": "Encode exact copied response fields",
+      "input": "",
+      "expected": "00 0a 01 00 00 00 08 0a 03 4c 69 6e\nrow=8,Lin,10",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-3/main.c",
+        "service-frames-3/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-1": [
+    {
+      "name": "Dispatch SQL through the same journal owner",
+      "input": "",
+      "expected": "code=0\ncode=1 row=8,Lin,10\ngeneration=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-1/main.c",
+        "local-db-service-1/reference_table.c",
+        "local-db-service-1/reference_query.c",
+        "local-db-service-1/reference_persistence.c",
+        "local-db-service-1/reference_pager.c",
+        "local-db-service-1/reference_index.c",
+        "local-db-service-1/reference_planner.c",
+        "local-db-service-1/reference_recovery.c",
+        "local-db-service-1/reference_app.c",
+        "local-db-service-1/reference_column.c",
+        "local-db-service-1/reference_analytics.c",
+        "local-db-service-1/reference_operators.c",
+        "local-db-service-1/reference_transaction.c",
+        "local-db-service-1/reference_coordinator.c",
+        "local-db-service-1/reference_versions.c",
+        "local-db-service-1/reference_journal.c",
+        "local-db-service-1/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-2": [
+    {
+      "name": "Serve one real local stream",
+      "input": "",
+      "expected": "sent_parts=1,42 reply=00 01 00 frames=1 eof=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-2/main.c",
+        "local-db-service-2/reference_table.c",
+        "local-db-service-2/reference_query.c",
+        "local-db-service-2/reference_persistence.c",
+        "local-db-service-2/reference_pager.c",
+        "local-db-service-2/reference_index.c",
+        "local-db-service-2/reference_planner.c",
+        "local-db-service-2/reference_recovery.c",
+        "local-db-service-2/reference_app.c",
+        "local-db-service-2/reference_column.c",
+        "local-db-service-2/reference_analytics.c",
+        "local-db-service-2/reference_operators.c",
+        "local-db-service-2/reference_transaction.c",
+        "local-db-service-2/reference_coordinator.c",
+        "local-db-service-2/reference_versions.c",
+        "local-db-service-2/reference_journal.c",
+        "local-db-service-2/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-3": [
+    {
+      "name": "Serve two local clients with explicit ownership",
+      "input": "",
+      "expected": "clients=2 replies=1,1 same=1 score=10",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-3/main.c",
+        "local-db-service-3/reference_table.c",
+        "local-db-service-3/reference_query.c",
+        "local-db-service-3/reference_persistence.c",
+        "local-db-service-3/reference_pager.c",
+        "local-db-service-3/reference_index.c",
+        "local-db-service-3/reference_planner.c",
+        "local-db-service-3/reference_recovery.c",
+        "local-db-service-3/reference_app.c",
+        "local-db-service-3/reference_column.c",
+        "local-db-service-3/reference_analytics.c",
+        "local-db-service-3/reference_operators.c",
+        "local-db-service-3/reference_transaction.c",
+        "local-db-service-3/reference_coordinator.c",
+        "local-db-service-3/reference_versions.c",
+        "local-db-service-3/reference_journal.c",
+        "local-db-service-3/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-4": [
+    {
+      "name": "Commit versus reply delivery",
+      "input": "",
+      "expected": "requests=1 complete_replies=0 generation=1 row=8,Lin,10",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-4/main.c",
+        "local-db-service-4/reference_table.c",
+        "local-db-service-4/reference_query.c",
+        "local-db-service-4/reference_persistence.c",
+        "local-db-service-4/reference_pager.c",
+        "local-db-service-4/reference_index.c",
+        "local-db-service-4/reference_planner.c",
+        "local-db-service-4/reference_recovery.c",
+        "local-db-service-4/reference_app.c",
+        "local-db-service-4/reference_column.c",
+        "local-db-service-4/reference_analytics.c",
+        "local-db-service-4/reference_operators.c",
+        "local-db-service-4/reference_transaction.c",
+        "local-db-service-4/reference_coordinator.c",
+        "local-db-service-4/reference_versions.c",
+        "local-db-service-4/reference_journal.c",
+        "local-db-service-4/reference_service.c"
+      ]
+    }
+  ]
+}

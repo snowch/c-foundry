@@ -1,36 +1,36 @@
 {
   "schema": 1,
   "sources": {
-    "tests/self-hosted-linux.cjs": "2cc10bfee169ecd49b09b8ae00dcec43de4d4eb72d0a03cb1e2dee5709e221a4",
-    "tests/tinydb-guest-evidence.cjs": "0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e",
+    "tests/self-hosted-linux.cjs": "50d5aa82b63790230ef2f710b473437898642d39fb1bae82b9977a9f23fdcb7a",
+    "tests/tinydb-guest-evidence.cjs": "dc6de7a73d9f99b39f25b87d9904da4f30750361d752c190b63093a6fddd55e3",
     "tests/guest-project-profile.cjs": "61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3",
     "tests/guest-journey-plan.cjs": "835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2",
     "tests/cache-geometry-guest-evidence.cjs": "108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275",
     "tests/guest-input-libraries.cjs": "73f9be81ee48ea8909c482eb7458b296b9cfe572604f85b0b778c9d094aeac15",
     "tests/tsan-probe.cjs": "5492ab4b42fd9fae1916abdce82fcd5e188a34f25d05418e6036844a75319426",
     "tests/tlb-guest-evidence.cjs": "43e2cb8fc6506ca66aad485d42224c35f53671f7a1e4c01788dbab71b35244bc",
-    "tests/guest-os-phases.cjs": "d47d66714d410a2f95ec71f1c3855379f4ac20db3a1375c2163724e63445b1c8",
+    "tests/guest-os-phases.cjs": "2d5e171defc96d004fc5ba04fece936675c726814d634462cc7f1d59876b9f80",
     "tools/project.py": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388",
     "tools/project_profile.py": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee",
     "tools/project_object_reuse.py": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c",
     "Makefile": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733",
-    "tools/build_browser_linux.py": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627",
+    "tools/build_browser_linux.py": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
-    "dist/browser-linux.js": "5e1acb08d0f062dfe041841a15b60a3e118239ed311d6ddcae033c9ec1d367e6",
+    "dist/browser-linux.js": "faf6c9057cc1c6f92a67ca538c07d3a04bc8a74b3ee779abf3459bbc8599ad10",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
-    ".github/scripts/learner/continuity-generate.py": "517e32318beefa3073804010e96e8b4f67f0a91e02a1b8cc3ab7f28849bed333",
-    ".github/scripts/learner/continuity-runtime.cjs": "8c688619cd390629fb4e1f89fcc1081160d460127b7c46c5cc90127d51510866",
-    ".github/scripts/learner/full_archive.py": "b6067da8b26be9bd48ce3544fe12f2da24d0c84dea1cbace4dbad74ab2d3c536",
-    ".github/scripts/learner/range-generate.py": "8a68c6de66978188cf3461df2066aed04f6ad47cd117956c4ab6b6f53d7c23ec",
-    ".github/scripts/learner/range-runtime.cjs": "74c446f23cf3557835a66892abbdcf05a13791c32bab9f35e7e269e306a74eec",
+    ".github/scripts/learner/continuity-generate.py": "dd9e853a438695ff60e9f4b7e9eae2fa6857dc04ed20a072d20dc494f04a1ea7",
+    ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",
+    ".github/scripts/learner/full_archive.py": "387b313aeefd7362ac5e5c2deb567e5bd2889fd229ad1a4a727383bdda5adc23",
+    ".github/scripts/learner/range-generate.py": "489045ae42d29860999eb1529353bbceb13c43e1e7b5cc7fb6e402f86385dd27",
+    ".github/scripts/learner/range-runtime.cjs": "1f320709e59266c2be10cbe4bab8819ecba89ec8cf61b4e083014269cc22c62d",
     ".github/scripts/learner/raw-integrity.cjs": "bc29eaa66a926b6cfafd3b97897a85b1d8a34b3c5e86f4a94344ab0400eab0bf",
     ".github/scripts/learner/verify.cjs": "0d5a3fabe99ec0df2244041f0c7bae940158ed0ee3d9886a3a4ee223bdf64025",
     ".github/scripts/learner/profile-schema.cjs": "28527c0ce671404b0ee4d03a10a9b7e34dbbe1eb85a646e34f55d37cfcfdb3b1",
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
   "inventory": {
-    "files": 1465,
-    "sha256": "81c62398fd9a0b0ae6be180c6876d6fb8d114ce366dfd3461309f55f15886f36"
+    "files": 1473,
+    "sha256": "b5beda0226bb36a282773f613720fa071aeeffbc573d2a653bc0433d5fa14a99"
   },
   "roles": {
     "prepare": {

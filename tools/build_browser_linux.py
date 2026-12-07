@@ -37,13 +37,16 @@ metadata={'format':1,'root':'c-foundry','bytes':len(data),'sha256':hashlib.sha25
 archive_path=root/'dist/assets/c-foundry-browser.tar.gz'
 manifest_path=root/'dist/assets/c-foundry-browser-manifest.json'
 source_path=root/'dist/assets/browser-linux-sources.json'
+example_cases_path=root/'dist/assets/native-example-cases.json'
+example_cases=(root/'native/examples/tests.json').read_bytes()
 source_text=json.dumps({'format':1,'files':{p.relative_to(root).as_posix():p.read_text() for p in files if p.relative_to(root).as_posix().startswith('native/') and p.suffix in {'.c','.h'}}},ensure_ascii=False,separators=(',',':'))+'\n'
 text=json.dumps(metadata,indent=2)+'\n'
 if args.check:
     assert archive_path.read_bytes()==data,'Rebuild the browser Linux bundle: python3 tools/build_browser_linux.py'
     assert manifest_path.read_text()==text,'Browser Linux bundle manifest is stale'
     assert source_path.read_text()==source_text,'Browser Linux editor source index is stale'
+    assert example_cases_path.read_bytes()==example_cases,'Native editor manifest asset is stale'
     print(f'PASS browser Linux bundle: {len(files)} files, {len(data)} bytes, reproducible and source-only')
 else:
-    archive_path.parent.mkdir(parents=True,exist_ok=True);archive_path.write_bytes(data);manifest_path.write_text(text);source_path.write_text(source_text)
+    archive_path.parent.mkdir(parents=True,exist_ok=True);archive_path.write_bytes(data);manifest_path.write_text(text);source_path.write_text(source_text);example_cases_path.write_bytes(example_cases)
     print(f'Built browser Linux bundle: {len(files)} files, {len(data)} bytes')

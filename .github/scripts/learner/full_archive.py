@@ -11,6 +11,17 @@ def req(x,msg):
     if not x:raise ValueError(msg)
 def digest(entries):
     return hashlib.sha256(''.join(f"{n}\n{e['type']}\n{e['mode']}\n{e['uid']}\n{e['gid']}\n{e['size']}\n{e['sha256']}\n" for n,e in sorted(entries.items())).encode()).hexdigest()
+def directory_inventory(source,generated):
+    dirs={'.'}
+    for n in [*source,*generated]:
+        p=posixpath.dirname(n)
+        while p:dirs.add(p);p=posixpath.dirname(p)
+    return dirs
+def expected_shape(bundle):
+    # Independently bound current canonical bytes/names, never observed guest counts.
+    source=archive.expected(bundle,16)
+    req(not (source.keys() & GENERATED),'canonical/generated path collision')
+    return {'files':len(source)+len(GENERATED),'dirs':len(directory_inventory(source,GENERATED))}
 def inspect(bundle,file):
     want=archive.expected(bundle,16); entries={}; source={}; generated={}
     with tarfile.open(file,'r:gz') as t:
@@ -32,10 +43,9 @@ def inspect(bundle,file):
     req(source.keys()==want.keys(),'missing/extra source files '+str(sorted(source.keys()^want.keys())[:10]))
     for n,v in want.items():req(source[n]==v,'wrong source bytes '+n)
     req(set(generated)==GENERATED,'missing/extra generated products')
-    dirs={'.'}
-    for n in [*source,*generated]:
-        p=posixpath.dirname(n)
-        while p:dirs.add(p);p=posixpath.dirname(p)
+    dirs=directory_inventory(source,generated)
     req({n for n,e in entries.items() if e['type']=='d'}==dirs,'wrong full archive directory inventory')
     return {'archive':archive.SHA(pathlib.Path(file).read_bytes()),'sourceState':archive.digest(source),'fullState':digest(entries),'sourceFiles':len(source),'generatedFiles':len(generated),'directoryCount':len(dirs),'generated':generated}
-if __name__=='__main__': print(json.dumps(inspect(*sys.argv[1:3]),sort_keys=True))
+if __name__=='__main__':
+    bundle,mode=sys.argv[1:]
+    print(json.dumps(expected_shape(bundle) if mode=='--expected-shape' else inspect(bundle,mode),sort_keys=True))

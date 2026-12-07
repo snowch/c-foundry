@@ -4,7 +4,7 @@ import pathlib,hashlib,sys,subprocess
 ROOT=pathlib.Path(sys.argv[1]).resolve()
 PILOT=pathlib.Path(__file__).parent.resolve()
 T=ROOT/'tests'
-pins={'self-hosted-linux.cjs':'2cc10bfee169ecd49b09b8ae00dcec43de4d4eb72d0a03cb1e2dee5709e221a4','tinydb-guest-evidence.cjs':'0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
+pins={'self-hosted-linux.cjs':'50d5aa82b63790230ef2f710b473437898642d39fb1bae82b9977a9f23fdcb7a','tinydb-guest-evidence.cjs':'dc6de7a73d9f99b39f25b87d9904da4f30750361d752c190b63093a6fddd55e3','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
 for file,sha in pins.items():
     assert hashlib.sha256((T/file).read_bytes()).hexdigest() in (sha if isinstance(sha,tuple) else (sha,)), 'wrong original '+file
 def lines(a,b):return ''.join((T/'self-hosted-linux.cjs').read_text().splitlines(keepends=True)[a-1:b])

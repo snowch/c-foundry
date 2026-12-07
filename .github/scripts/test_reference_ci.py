@@ -25,7 +25,8 @@ class PlanTests(unittest.TestCase):
         stages = [s for g in LOCK["groups"].values() for s in g["stages"]]
         self.assertEqual(len({s["label"] for s in stages}), 34)
         self.assertEqual([s["label"] for s in stages if s["timeout"] == 360000],
-                         ["checkpoint13_reference_clang", "journal_owner_reference_clang", "checkpoint16_reference_clang"])
+                         ["checkpoint13_reference_clang", "checkpoint15_reference_clang", "journal_owner_reference_gcc", "journal_owner_reference_clang", "checkpoint16_reference_gcc"])
+        self.assertEqual([s["label"] for s in stages if s["timeout"] == 480000], ["checkpoint16_reference_clang"])
         self.assertTrue(all(s["phase"] == "reference" for s in stages))
         self.assertEqual(len({r.coverage(LOCK, g) for g in r.GROUPS}), 4)
         # The current original full reference command/runner stays available;
@@ -36,6 +37,25 @@ const l=a.loadLock(process.argv[1],process.argv[2]);
 const {evidence,profile}=a.modules(process.cwd(),l,true);
 a.validatePlan(l,evidence,profile);
 ''', str(r.LOCK), r.LOCK_SHA256], check=True)
+
+    def test_exact_named_reference_watchdog_raw_frame_controls(self):
+        # Synthetic raw frames only; the production validator must reject a
+        # stale cap or contradictory identity, not infer timing from the guest.
+        subprocess.run(['node','-e',r'''
+const a=require('node:assert/strict'),ref=require('./.github/scripts/reference_ci.cjs'),{framedCommand,captureStage}=require('./tests/cache-geometry-guest-evidence.cjs');
+const lock=ref.loadLock(process.argv[1],process.argv[2]), group='advanced-journal-service';
+const rows=lock.groups[group].stages;
+a.deepEqual(rows.map(x=>[x.label,x.timeout]),[['checkpoint15_reference_gcc',240000],['checkpoint15_reference_clang',360000],['journal_owner_reference_gcc',360000],['journal_owner_reference_clang',360000],['checkpoint16_reference_gcc',360000],['checkpoint16_reference_clang',480000]]);
+const frames=rows.map((x,i)=>framedCommand('TINYDB_'+x.label,String(i+1).repeat(32),'true'));
+const stages=rows.map((x,i)=>{const f=frames[i];return {...x,begin:f.begin,end:f.end,exitCode:0,elapsedMs:1,transcriptTail:'unit',capture:captureStage({begin:f.begin,end:f.end,limit:65536,transcript:f.begin+'\r\nEXPECTED\r\n'+f.end+'0\r\n'})};});
+const last=stages.at(-1),report={stages,lastCompleted:{project:last.project,phase:last.phase,compiler:last.compiler,label:last.label,exitCode:0}},commands=frames.map(f=>({command:f.command}));
+a.equal(ref.verifyFrames(lock,group,report,commands,captureStage).length,6);
+const old={'checkpoint15_reference_clang':240000,'journal_owner_reference_gcc':240000,'checkpoint16_reference_gcc':240000,'checkpoint16_reference_clang':360000};
+for(let i=0;i<stages.length;i++){const stage=stages[i];for(const mutant of [{timeout:old[stage.label]??(stage.timeout===240000?360000:480000)},{label:stage.label+'_wrong'},{project:'tinydb-versions'},{phase:'edited'},{compiler:stage.compiler==='gcc'?'clang':'gcc'}]){
+ const wrong=structuredClone(report);Object.assign(wrong.stages[i],mutant);a.throws(()=>ref.verifyFrames(lock,group,wrong,commands,captureStage));
+}}
+console.log('PASS exact reference raw named watchdogs and stale cap/label/project/phase/compiler negative controls (unit only)');
+''',str(r.LOCK),r.LOCK_SHA256],check=True)
 
     def test_exact_lock_mutation_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:

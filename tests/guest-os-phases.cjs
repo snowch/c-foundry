@@ -34,7 +34,7 @@ function guestOsPhases(cc){
  return plans.flatMap(({tool,phases})=>phases.map(([phase,markers])=>({
   label:'os_'+tool+'_'+phase.replaceAll('-','_')+'_'+cc,
   command:'python3 -u tools/check_os_'+tool+'.py --compiler '+cc+' --phase '+phase,
-  timeout:420000, fields:{compiler:cc,phase}, markers:[...markers]
+  timeout:tool==='loopback'&&phase==='core'?600000:420000, fields:{compiler:cc,phase}, markers:[...markers]
  })));
 }
 function assertPhase(lines,markers){

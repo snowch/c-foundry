@@ -262,3 +262,23 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
  .chapter-length{font-size:.8rem}
  .outline-chapter>summary{gap:6px}
 }
+
+/* Native worked-example pilot: compact editable target; no terminal focus. */
+.native-pilot{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin-block:12px 24px}
+.native-pilot p{margin:8px 0}.native-pilot label{display:block;font-weight:600}
+.native-pilot textarea{display:block;width:100%;max-width:100%;min-height:144px;font:16px/1.45 var(--mono);padding:10px;border:1px solid var(--line);border-radius:6px;resize:vertical;scroll-margin-top:65px}
+.native-pilot .native-run-controls{position:sticky;top:var(--native-viewport-top,0px);z-index:2;background:var(--panel);padding:5px 0;display:flex;flex-wrap:wrap;gap:8px}
+.native-pilot .native-source-controls{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}.native-pilot button{min-height:44px;white-space:normal}
+.native-pilot [data-native-call-diagnostic]{border-left:3px solid var(--accent);padding-left:10px;overflow-wrap:anywhere;font-weight:600}
+.native-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.native-result-grid>section{min-width:0;border:1px solid var(--line);border-radius:6px;padding:9px}
+.native-result-grid h4,.native-result-grid h5{margin:5px 0}.native-result-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:15rem;overflow:auto;padding:8px;background:var(--soft);font-size:14px}
+.native-result-grid details{min-width:0;max-width:100%}.native-result-grid p{overflow-wrap:anywhere}
+@media(max-width:620px){.native-result-grid{grid-template-columns:minmax(0,1fr)}.native-pilot{padding:8px}.native-pilot .native-run-controls button{flex:1}}
+
+/* Bounded per-run retained file history: long digests wrap on touch widths. */
+.native-retained{min-width:0;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.native-retained pre{max-width:100%;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.native-retained input,.native-retained select,.native-pilot [data-native-file],.native-pilot [data-native-compiler]{display:block;max-width:100%;min-height:44px;margin:6px 0 10px}
+.native-retained button{margin:6px 0}
+
+.native-edit-guide{overflow-wrap:anywhere;margin-block:8px}.native-edit-guide summary{min-height:44px;display:list-item;padding-block:10px}.native-pilot [data-native-step]{display:block;max-width:100%;min-height:44px;margin:6px 0 10px}

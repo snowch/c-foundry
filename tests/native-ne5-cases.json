@@ -1,0 +1,338 @@
+[
+  {
+    "route": "atomics/1",
+    "file": "main.c",
+    "sources": [
+      "atomics-1/main.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "unsigned each = 1000;",
+            "to": "unsigned each = 250;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "relaxed_total=1000 seq_cst_total=1000 expected=1000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n"
+      }
+    ]
+  },
+  {
+    "route": "atomics/2",
+    "file": "main.c",
+    "sources": [
+      "atomics-2/main.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "previous=0 current=7\nsc_trials=40 both_zero=0\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "atomic_init(&state, 0);",
+            "to": "atomic_init(&state, 2);"
+          },
+          {
+            "from": "atomic_exchange(&state, 7)",
+            "to": "atomic_exchange(&state, 9)"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "previous=2 current=9\nsc_trials=40 both_zero=0\n"
+      },
+      {
+        "name": "ten-trials-separate",
+        "edits": [
+          {
+            "from": "unsigned trials = 40, both_zero = 0;",
+            "to": "unsigned trials = 10, both_zero = 0;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "previous=0 current=7\nsc_trials=10 both_zero=0\n"
+      }
+    ]
+  },
+  {
+    "route": "atomics/3",
+    "file": "main.c",
+    "sources": [
+      "atomics-3/main.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "published=42 twice=84\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "payload.value = 42;",
+            "to": "payload.value = 17;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "published=17 twice=34\n"
+      },
+      {
+        "name": "join-before-read-separate",
+        "edits": [
+          {
+            "from": "while (!atomic_load_explicit(&ready, memory_order_acquire))\n        sched_yield();\n    int value = payload.value, twice = payload.twice;\n    CHECK(pthread_join(writer, NULL));",
+            "to": "CHECK(pthread_join(writer, NULL));\n    int value = payload.value, twice = payload.twice;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "published=42 twice=84\n"
+      },
+      {
+        "name": "wrong-arithmetic-control",
+        "edits": [
+          {
+            "from": "payload.value = 42;",
+            "to": "payload.value = 17;"
+          },
+          {
+            "from": "payload.twice = payload.value * 2;",
+            "to": "payload.twice = payload.value * 3;"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "published=17 twice=51\n",
+        "mismatchAgainst": "edited"
+      }
+    ]
+  },
+  {
+    "route": "atomics/4",
+    "file": "main.c",
+    "sources": [
+      "atomics-4/main.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "local_volatile=3 atomic_total=4000\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "for (unsigned i = 0; i < 3; ++i)",
+            "to": "for (unsigned i = 0; i < 5; ++i)"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "local_volatile=5 atomic_total=4000\n"
+      },
+      {
+        "name": "nonzero-exit-control",
+        "edits": [
+          {
+            "from": "return 0;",
+            "to": "return 1;"
+          }
+        ],
+        "build": true,
+        "exit": 1,
+        "stdout": "local_volatile=3 atomic_total=4000\n"
+      }
+    ]
+  },
+  {
+    "route": "multi-client/1",
+    "file": "main.c",
+    "sources": [
+      "multi-client-1/main.c",
+      "multi-client-1/queue.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+      "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+      "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "enum { WORK_ITEMS = 8 };",
+            "to": "enum { WORK_ITEMS = 6 };"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6\nclients=2 scheduled=6 unique=1 session_order=1 replies_match=1 owner_total=21\n"
+      }
+    ]
+  },
+  {
+    "route": "multi-client/3",
+    "file": "queue.h",
+    "sources": [
+      "multi-client-3/main.c",
+      "multi-client-3/queue.c",
+      "multi-client-3/admission.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "admission.c": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5",
+      "admission.h": "3f671407e43f2a245068d5e947240a6399a9f6a1200cffed724da927febe43f6",
+      "main.c": "8862773b1e344ed880ac6e8c6a6b52fdc01e84764bd91c7cdc028336f8602479",
+      "queue.c": "de1341f4e32967924cd5badaf0f6556077b4faf4fd349b56f9e2cc445d4dfb64",
+      "queue.h": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "WORK_CAP = 4",
+            "to": "WORK_CAP = 2"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "queue_bound=2 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n"
+      },
+      {
+        "name": "one-slot-separate",
+        "edits": [
+          {
+            "from": "WORK_CAP = 4",
+            "to": "WORK_CAP = 1"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "queue_bound=1 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n"
+      },
+      {
+        "name": "zero-capacity-build-control",
+        "edits": [
+          {
+            "from": "WORK_CAP = 4",
+            "to": "WORK_CAP = 0"
+          }
+        ],
+        "build": false,
+        "exit": null,
+        "stdout": null,
+        "diagnostic": "queue capacity must be positive"
+      }
+    ]
+  },
+  {
+    "route": "isolation/1",
+    "file": "main.c",
+    "sources": [
+      "isolation-1/main.c"
+    ],
+    "flags": [
+      "-pthread"
+    ],
+    "input": "",
+    "sourceFiles": {
+      "main.c": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be"
+    },
+    "variants": [
+      {
+        "name": "starter",
+        "edits": [],
+        "build": true,
+        "exit": 0,
+        "stdout": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100\n"
+      },
+      {
+        "name": "edited",
+        "edits": [
+          {
+            "from": "Account account={.a=100,.b=0};",
+            "to": "Account account={.a=90,.b=10};"
+          }
+        ],
+        "build": true,
+        "exit": 0,
+        "stdout": "observations=2000 consistent=1 final_a=90 final_b=10 final_total=100\nseparate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100\n"
+      }
+    ]
+  }
+]

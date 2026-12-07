@@ -121,7 +121,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      assert.equal(lines.filter(line=>line==='Mode: guest: O2 + O0/O2/O3 compiler chapters').length,1);
      assert.equal(lines.filter(line=>line.startsWith('LISTING ')).length,6);
     });
-    await runTinydbStage(send,frame,simdReport,'simd_applications_'+cc,'python3 -u tools/check_simd_applications.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
+    await runTinydbStage(send,frame,simdReport,'simd_applications_'+cc,'python3 -u tools/check_simd_applications.py --guest --compiler '+cc,600000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
      for(const id of ['simd-layout-1','simd-layout-2','simd-selection-1','simd-selection-2','simd-dispatch-1','simd-dispatch-2','simd-dispatch-3'])assert.equal(lines.filter(line=>line==='PASS SIMD applications original and literal edit: '+id).length,1);
      assert.equal(lines.filter(line=>line==='PASS SIMD applications forced fallback, all/none/empty/odd and wrong base/equality/tail/order controls').length,1);
      assert.equal(lines.filter(line=>line.startsWith('Actual layout:')).length,1);

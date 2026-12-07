@@ -25,25 +25,48 @@ const restoredModules = [
  ['tinydb-service', 'service.c', 'service verification edit'],
 ];
 
-// Only these empirically long cumulative Clang frames have extra wall-clock
+// Only these empirically long exact frames have extra wall-clock
 // margin in the emulated guest. The executable's own test timeout and all
 // existing role/job caps, commands, exit codes and assertions stay unchanged.
 const extendedClangFrames=Object.freeze({
+ checkpoint11_edited_clang:['tinydb-operators','edited'],
+ checkpoint14_starter_clang:['tinydb-versions','starter'],
+ checkpoint14_edited_clang:['tinydb-versions','edited'],
  checkpoint13_starter_clang:['tinydb-coordinator','starter'],
  checkpoint13_edited_clang:['tinydb-coordinator','edited'],
+ checkpoint15_starter_clang:['tinydb-journal','starter'],
+ checkpoint15_edited_clang:['tinydb-journal','edited'],
+ checkpoint15_reference_clang:['tinydb-journal','reference'],
  checkpoint13_reference_clang:['tinydb-coordinator','reference'],
  journal_owner_edited_clang:['tinydb-journal-owner','edited'],
  journal_owner_reference_clang:['tinydb-journal-owner','reference'],
- checkpoint16_starter_clang:['tinydb-service','starter'],
- checkpoint16_edited_clang:['tinydb-service','edited'],
- checkpoint16_reference_clang:['tinydb-service','reference']
+ checkpoint16_starter_clang:['tinydb-service','starter',480000],
+ checkpoint16_edited_clang:['tinydb-service','edited',480000],
+ checkpoint16_reference_clang:['tinydb-service','reference',480000]
+});
+const extendedGccFrames=Object.freeze({
+ checkpoint16_starter_gcc:['tinydb-service','starter'],
+ checkpoint16_edited_gcc:['tinydb-service','edited'],
+ journal_owner_reference_gcc:['tinydb-journal-owner','reference'],
+ checkpoint16_reference_gcc:['tinydb-service','reference']
 });
 function guestFrameWait(label,timeout,fields){
+ if(label==='checkpoint7_edited'){
+  assert.equal(timeout,240000,'Unexpected original bounded recovery frame timeout');
+  assert.deepEqual(fields,{project:'tinydb-recovery',phase:'edited'},'Unexpected combined recovery frame identity');
+  return 360000;
+ }
+ if(Object.hasOwn(extendedGccFrames,label)){
+  const [project,phase]=extendedGccFrames[label];
+  assert.equal(timeout,240000,'Unexpected original bounded GCC frame timeout');
+  assert.deepEqual([fields.project,fields.phase,fields.compiler],[project,phase,'gcc'],'Unexpected extended GCC frame identity');
+  return 360000;
+ }
  if(!Object.hasOwn(extendedClangFrames,label))return timeout;
- const [project,phase]=extendedClangFrames[label];
+ const [project,phase,wait=360000]=extendedClangFrames[label];
  assert.equal(timeout,240000,'Unexpected original bounded Clang frame timeout');
  assert.deepEqual([fields.project,fields.phase,fields.compiler],[project,phase,'clang'],'Unexpected extended Clang frame identity');
- return 360000;
+ return wait;
 }
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {

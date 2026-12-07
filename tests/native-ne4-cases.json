@@ -1,0 +1,24 @@
+{
+  "pairs": [
+    {"route":"os-processes/1","starter":"parent=3 bytes=4 message=C17! child_status=7","edited":"parent=3 bytes=4 message=C23? child_status=9"},
+    {"route":"os-processes/2","starter":"child_status=9 exec_demo_ok=1","edited":"child_status=6 exec_demo_ok=1"},
+    {"route":"os-fd-io/1","starter":"bytes=4 message=C17! at_least_two_reads=1 eof=1","edited":"bytes=4 message=C23? at_least_two_reads=1 eof=1"},
+    {"route":"os-fd-io/2","starter":"interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1","edited":"interrupted done=4 bytes=C23? failed=0 calls=4\npartial done=2 bytes=C2 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1"},
+    {"route":"os-readiness/1","starter":"empty_timeout=1 ready=1 drained=C17! eof=1","edited":"empty_timeout=1 ready=1 drained=C23? eof=1"},
+    {"route":"os-readiness/2","starter":"would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1","edited":"would_block=1 bytes=NO eof=1 scripted=OK timeout_error_budget=1"},
+    {"route":"os-readiness/3","starter":"before=1 flag_set=1 restart_requested=0","edited":"before=1 flag_set=1 restart_requested=1"},
+    {"route":"os-ipc/2","starter":"frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1","edited":"frames=C23?,NO request_eof=1 reply=Y reply_eof=1 epipe=1"},
+    {"route":"os-ipc/3","starter":"actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10","edited":"actual=NO timeout=1 error=1 short_eof=1 budget=1 closed=10"},
+    {"route":"os-loopback/1","starter":"loopback=1 assigned_port=1 accepted=1 byte=Y closed=3","edited":"loopback=1 assigned_port=1 accepted=1 byte=Z closed=3"},
+    {"route":"os-loopback/2","starter":"frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3","edited":"frames=C23?,NO request_eof=1 reply=Y reply_eof=1 closed=3"},
+    {"route":"os-loopback/3","starter":"complete=C17! frames=1 incomplete=1 reply=N closed=3","edited":"complete=C23? frames=1 incomplete=1 reply=N closed=3"}
+  ],
+  "controls": [
+    {"name":"child-only-status-change","route":"os-processes/2","from":"return 9;","to":"return 6;","exit":5,"stdout":"child_status=6 exec_demo_ok=0"},
+    {"name":"truncated-pipe","route":"os-processes/1","from":"sizeof payload - 1","to":"2","exit":4,"stdout":""},
+    {"name":"scripted-second-write-error","route":"os-fd-io/2","from":"const int interrupted[] = {1, -1, 2, 1};","to":"const int interrupted[] = {1, -2, 2, 1};","exit":0,"stdout":"interrupted done=1 bytes=C failed=1 calls=2\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1"},
+    {"name":"changed-script-does-not-meet-contract","route":"os-readiness/2","from":"const enum Event success[] = {BYTE, INTERRUPT, NOT_READY, BYTE};","to":"const enum Event success[] = {BYTE, INTERRUPT, NOT_READY, TIMEOUT};","exit":2,"stdout":""},
+    {"name":"incomplete-local-pair-frame","route":"os-ipc/2","from":"{4,'C','1','7','!',2,'O','K'}","to":"{4,'C','1','7','!',2,'O'}","exit":2,"stdout":""},
+    {"name":"complete-local-loopback-frame-in-incomplete-lesson","route":"os-loopback/3","from":"{4,'C','1','7','!',3,'X'}","to":"{4,'C','1','7','!',3,'X','Y','Z'}","exit":1,"stdout":""}
+  ]
+}

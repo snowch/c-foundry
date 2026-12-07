@@ -53,7 +53,8 @@ function earlyEvidence(text){
  a.match(text,/54 44 42 33 01 01 00 00 01 02 0a 03 4c 69 6e/);
 }
 function plans(){
- return range.lanePlans.flatMap(p=>range.laterFramePlans(p)).map(x=>({...x,stages:x.stages.filter(([label])=>label==='checkpoint7_edited'||label.endsWith('_edit_source')||label.endsWith('_edited_clang')).map(([label,t,verify])=>[label,t,label==='checkpoint7_edited'?lines=>a.equal(lines.filter(x=>x.includes('PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot')).length,1):verify])}));
+ // Only the original combined recovery frame gains margin, not the generated single Clang frame.
+ return range.lanePlans.flatMap(p=>range.laterFramePlans(p)).map(x=>({...x,stages:x.stages.filter(([label])=>label==='checkpoint7_edited'||label.endsWith('_edit_source')||label.endsWith('_edited_clang')).map(([label,t,verify])=>[label,label==='checkpoint7_edited'?240000:t,label==='checkpoint7_edited'?lines=>a.equal(lines.filter(x=>x.includes('PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot')).length,1):verify])}));
 }
 async function lateFrames(dir,nonces=new Set()){
  for(const {file,stages} of plans()){
@@ -63,13 +64,29 @@ async function lateFrames(dir,nonces=new Set()){
  }
  return nonces;
 }
+function expectedFullShape(){
+ return JSON.parse(execFileSync('python3',['-B',path.join(__dirname,'full_archive.py'),local('dist/assets/c-foundry-browser.tar.gz'),'--expected-shape'],{encoding:'utf8',maxBuffer:2**20}));
+}
+function verifyFullState(lines,expectedState=null){
+ const matches=lines.filter(x=>x.startsWith('CONTINUITY_FULL '));a.equal(matches.length,1);
+ a.match(matches[0],/^CONTINUITY_FULL [a-f0-9]{64} \d+ \d+$/);
+ const [,state,files,dirs]=matches[0].split(' '),result={state,files:Number(files),dirs:Number(dirs)};
+ const expected=expectedFullShape();a.equal(result.files,expected.files);a.equal(result.dirs,expected.dirs);
+ if(expectedState!==null)a.equal(result.state,expectedState);
+ return result;
+}
+function verifyContinuityMarker(label,lines,marker){
+ if(label==='continuity_before_export'||label==='continuity_after_restore')verifyFullState(lines,marker.split(' ')[1]);
+ a.equal(lines.filter(x=>x===marker).length,1);
+}
 function continuityControls(m){
+ const {files,dirs}=expectedFullShape(),full='CONTINUITY_FULL '+m.fullState+' '+files+' '+dirs;
  return [
   ['continuity_initial',180000,'CONTINUITY_SOURCE '+range.archiveManifest(0).state],
-  ['continuity_before_export',180000,'CONTINUITY_FULL '+m.fullState+' 1485 297'],
+  ['continuity_before_export',180000,full],
   ['continuity_fresh_pristine',180000,'PILOT_STATE '+range.archiveManifest(-1).state],
   ['continuity_uploaded_archive',90000,m.archive+'  /root/c-foundry-work.tar.gz'],
-  ['continuity_after_restore',180000,'CONTINUITY_FULL '+m.fullState+' 1485 297']
+  ['continuity_after_restore',180000,full]
  ];
 }
 async function continuityRaw(out,m,nonces=new Set()){
@@ -81,7 +98,7 @@ async function continuityRaw(out,m,nonces=new Set()){
  for(const [label,t,marker] of continuityControls(m)){
   const d=await read(path.join(out,label+'.json'));
   const [lines]=strict.verifyReport(d,[strict.entry(label,t,{phase:'continuity'})],nonces);
-  a.equal(lines.filter(x=>x===marker).length,1);
+  verifyContinuityMarker(label,lines,marker);
   if(label==='continuity_uploaded_archive')a.equal(lines.filter(x=>x==='/root/c-foundry-work.tar.gz: OK').length,1);
  }
  strict.verifyRestoredFrames(await read(path.join(out,'restored-frames.json')),nonces);
@@ -127,9 +144,7 @@ async function learnerProfile(input,page,send,file,learnerMs){
 async function fullState(input,send,frame,label,expected=null){
  let result;
  await stage(input,send,frame,label,'python3 -B -c '+quote(fullPython),lines=>{
-  const matches=lines.filter(x=>/^CONTINUITY_FULL [a-f0-9]{64} \d+ \d+$/.test(x));a.equal(matches.length,1);
-  const [,state,files,dirs]=matches[0].split(' ');result={state,files:Number(files),dirs:Number(dirs)};
-  a.equal(result.files,1485);a.equal(result.dirs,297);
+  result=verifyFullState(lines);
   if(expected)a.deepEqual(result,expected,'Actual restored whole-work bytes/metadata differ from actual exported guest state');
  });
  return result;
@@ -189,4 +204,4 @@ async function verifyContinuity(out,identity,nonces=new Set()){
  return {receipt:r,records:profile.records};
 }
 
-module.exports={begin,initial,watchDownloads,early,learnerProfile,fullState,exported,pristine,uploaded,finish,verifyContinuity,verifyProfile,bindProfiles,selectedRecords,earlyEvidence,plans,lateFrames,fullPython,initialPython,manifest,verifyArchiveAgainstSnapshot,continuityRaw,continuityControls};
+module.exports={begin,initial,watchDownloads,early,learnerProfile,fullState,exported,pristine,uploaded,finish,verifyContinuity,verifyProfile,bindProfiles,selectedRecords,earlyEvidence,plans,lateFrames,fullPython,initialPython,manifest,verifyArchiveAgainstSnapshot,continuityRaw,continuityControls,expectedFullShape,verifyFullState,verifyContinuityMarker};

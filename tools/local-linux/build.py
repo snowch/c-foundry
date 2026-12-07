@@ -91,6 +91,10 @@ if kind == "c":
     support.mkdir(parents=True, exist_ok=True)
     shutil.copy2(here / "terminal_resize.py", support / "terminal_resize.py")
     shutil.copy2(here / "upload_worker.py", support / "upload_worker.py")
+    shutil.copy2(here / "native_example_worker.py", support / "native_example_worker.py")
+    shutil.copy2(here / "native_companion.py", support / "native_companion.py")
+    shutil.copy2(root / "tools/check_checkpoint_fixture.py", support / "check_checkpoint_fixture.py")
+    shutil.copytree(project / "c-foundry/native", support / "native-example-starter")
 else:
     extract(fetch(by_name["alpine-base.tar.gz"]), layer)
     base = cache / "module-root"
@@ -309,6 +313,8 @@ for name in [
     "split-image.py",
     "export_file",
     "upload_worker.py",
+    "native_example_worker.py",
+    "native_companion.py",
     "support.py",
     "build.py",
 ]:
