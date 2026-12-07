@@ -29,8 +29,8 @@
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
   "inventory": {
-    "files": 1531,
-    "sha256": "2f2ec51a1b88c0f583d0c0839a19ca818df36536b648d180309d8986363a2188"
+    "files": 1532,
+    "sha256": "381da1fa6939ab06ec85186a1df1eb47b919476967161b57b4d43151eb95261c"
   },
   "roles": {
     "prepare": {
