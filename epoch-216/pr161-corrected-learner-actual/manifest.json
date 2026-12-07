@@ -1,0 +1,20 @@
+{
+  "run": 47717962396,
+  "artifact": 16021195875,
+  "source": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "integrated": "b0a4f0abd5f42628659721c9ba9d9416fad84e30",
+  "sha256": "db1262110a6f44c5fc395cb1b055d719ea809991de8fa74436a061ce741d55f4",
+  "bytes": 2755732,
+  "parts": [
+    {
+      "path": "epoch-216/pr161-corrected-learner-actual/github-actions-artifact-16021195875.zip.part-000",
+      "blob": "c8a8f4daffe20874b4e1afc7a36b0ff9b0c59eaf",
+      "bytes": 1572864
+    },
+    {
+      "path": "epoch-216/pr161-corrected-learner-actual/github-actions-artifact-16021195875.zip.part-001",
+      "blob": "5b93fd6f41f022148fe52f57bb6e1927271261f3",
+      "bytes": 1182868
+    }
+  ]
+}
