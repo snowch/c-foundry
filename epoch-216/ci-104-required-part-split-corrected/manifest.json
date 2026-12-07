@@ -1,0 +1,69 @@
+{
+  "status": "LOCAL corrected adoption candidate; requires actual PR161 accepted base reanchor and independent review/full required hosted gate; no remote changes",
+  "supersedes": "57891d973d4574fcba833ce72b0912521867e8ee",
+  "pilotRun": 47719907968,
+  "base": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "baseTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "commit": "c4f83e4eb511bba0324d07ef68086aff3a92345f",
+  "tree": "063392f431135b99cc880592c2a667a9941b45ee",
+  "soleParent": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "ref": "refs/heads/local/required-part-split-corrected-on-pr161",
+  "files": [
+    {
+      "path": ".github/scripts/part_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 17609,
+      "sha256": "aea9a9d11be3c64ec4bda7061f3f6c4f66b2292869bbcb24696b9257ac92609a",
+      "gitBlob": "6976f773a94aa1448e5dfe4b4a4dde87c8b299c6"
+    },
+    {
+      "path": ".github/scripts/part_plan.json",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 10894,
+      "sha256": "7b5c19108e2f490c1be8763428ce40617494133676331188e7e6d9c9eef1e7b5",
+      "gitBlob": "691383c447a17a7e09bca1f64e83f522c91de3bc"
+    },
+    {
+      "path": ".github/scripts/test_pages_ci.py",
+      "status": "M",
+      "mode": "100644",
+      "bytes": 45235,
+      "sha256": "f5077671bb78d70a655566f5d2153600945872cbd07ed860de60631a6ddf7253",
+      "gitBlob": "caf1c16412379c9cf6f576e1b9924f193651e4f0"
+    },
+    {
+      "path": ".github/scripts/test_part_ci.py",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 18587,
+      "sha256": "82507a1de9a551362147fc4c9e52babd456021a205b4c2bf776640c088b0e452",
+      "gitBlob": "b3ce1250945a417dc098f55f4e6a5f7dc8f5e130"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "status": "M",
+      "mode": "100644",
+      "bytes": 41145,
+      "sha256": "81f6cd1c32e2ce450aef82664e4374fa41baf9a0f9b5bd4e69d3185a960a3c09",
+      "gitBlob": "2f540a78332941e0ae2523ab6cc5bffdced0a82f"
+    },
+    {
+      "path": "docs/ci/part-split-adoption.md",
+      "status": "A",
+      "mode": "100644",
+      "bytes": 7711,
+      "sha256": "32f0a7d2dd3973a05588fefcc180e106c92982ea8d072dfba6a31814d95b323c",
+      "gitBlob": "06960d4bca8585f5b0c3c96d945264f8c496c519"
+    }
+  ],
+  "required-part-split.bundle": {
+    "bytes": 20734,
+    "sha256": "d00a8ef2b852766d9828d56999c7b121cd2071d4de324d994f0185209e58873d"
+  },
+  "required-part-split.patch": {
+    "bytes": 93675,
+    "sha256": "6ee493f33f5660656d2fbfd6540f8c821d4e61c64a8e7dbd10e62236b405b24c"
+  }
+}
