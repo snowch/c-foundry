@@ -1,0 +1,56 @@
+{
+  "scope": "Trial-only local evidence; not default runtime enable",
+  "base": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+  "final": "741aa70d25889e187df47f9b63042c5cac92d949",
+  "tree": "3141ecff81da17e2909127abe393e61dbeb33443",
+  "inventory": [
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial.bundle",
+      "sha256": "eed67254989b9fbbb88de0cb51c6296c6dc655f6eeb6fb99209566cf287fbb1b",
+      "bytes": 18438,
+      "blob": "4ea8c76a89a4ed12be90de1e8f69106aea57e2f0"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-corrected.bundle",
+      "sha256": "20e59239952690d54ea45f0e0e7fedc1e53e09fd842adb5e2ca66746a1f1dc60",
+      "bytes": 5552,
+      "blob": "a8e7745e294be41b153c9fd3b37308e743c336c6"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-binary.bundle",
+      "sha256": "4f5e457f78d763e23211ba3e4701fe43d117a64d5e7769c3a34d83d2344693ac",
+      "bytes": 2984,
+      "blob": "a409be3e34a8c86ba95dd8667af594f112d6e2c3"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-manifest.json",
+      "sha256": "5f4d05fbac0d6ed2af08ed55523785bdad6b35d6122de65e9fad86a04df4c541",
+      "bytes": 2498,
+      "blob": "f3ddf1add34cb11ecf5214318725ddf9075eb4df"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-binary-manifest.json",
+      "sha256": "86a8e934d995060175769c9f260b1dccde03d2433a152e17c07a1b0da169832f",
+      "bytes": 2264,
+      "blob": "66a42c0c5d97b390f69d230cd9e61357368e974b"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-binary-handoff.md",
+      "sha256": "42b4f87e292743d0790632f180cab2fc8b77949ddcb8b42b1b473eee3d7c2392",
+      "bytes": 3982,
+      "blob": "bfc8e8355583029e655a6eb9e365cfdd7006c728"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-final-technical-review.md",
+      "sha256": "906403b9c34de0399a11ee714050f502a433b8377c6b50ee5fecfed99812aed5",
+      "bytes": 2976,
+      "blob": "b5fc6e65e6bccbb40007e7aacbd9342681ce93f1"
+    },
+    {
+      "path": "epoch-216/native-160-companion-object-trial/sol237-native-companion-trial-independent-review.md",
+      "sha256": "6154bc0bad750cc7636cef9a12ba875107a9b7ac5ccff5e7c9f04e32947da2b5",
+      "bytes": 4421,
+      "blob": "3fefc5c991bf6e89ef68013b1f32fe17b7319fae"
+    }
+  ]
+}

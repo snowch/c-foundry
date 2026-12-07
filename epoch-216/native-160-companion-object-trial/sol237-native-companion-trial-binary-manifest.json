@@ -1,0 +1,53 @@
+{
+  "scope": "Narrow trial-only executable identity correction; exact before/after actual split and reference launches, fail closed/revoke, no default/runtime/guest/remote change.",
+  "base": {
+    "sha": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "tree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138"
+  },
+  "parent": {
+    "sha": "00a883d255236fb26eaef8cae13d38e923d9b683",
+    "tree": "9ee2f49fb0378464469739f3e5e148372fb6a6ba"
+  },
+  "target": {
+    "sha": "741aa70d25889e187df47f9b63042c5cac92d949",
+    "tree": "3141ecff81da17e2909127abe393e61dbeb33443"
+  },
+  "bundle": {
+    "path": "/dev/shm/sol237-native-companion-trial-binary.bundle",
+    "bytes": 2984,
+    "sha256": "4f5e457f78d763e23211ba3e4701fe43d117a64d5e7769c3a34d83d2344693ac",
+    "header": "# v2 git bundle\n-00a883d255236fb26eaef8cae13d38e923d9b683 Revoke failed companion shadow admissions and bind selected source and live compiler identity\n741aa70d25889e187df47f9b63042c5cac92d949 refs/heads/prepared/160-native-companion-trial-binary"
+  },
+  "files": [
+    {
+      "path": "experiments/native-companion-trial/README.md",
+      "bytes": 8653,
+      "sha256": "d25ebb920752c8dd877727f6ef0baa81043d95ec48bb04ab9ed749c6d9b1b6c8",
+      "gitBlob": "610ab19b83b85d3a86d879c0782bbc8049074e6e"
+    },
+    {
+      "path": "experiments/native-companion-trial/helper.py",
+      "bytes": 28700,
+      "sha256": "f628a5a7fe4a9ae34e8805c6e9fc92343032190748412a3156ee559481408a12",
+      "gitBlob": "b8d79798e02c27db9042cce06c58e77024ce4f03"
+    },
+    {
+      "path": "experiments/native-companion-trial/test_host.py",
+      "bytes": 25648,
+      "sha256": "2dd3adbbc7fcecc7369880edcc23845463ff4e504454f7a178606f55441ac17a",
+      "gitBlob": "646b5030246177b4009aade40514bf48eb940a57"
+    }
+  ],
+  "logs": {
+    "sol237-native-companion-binary-host-final.log": {
+      "path": "/dev/shm/sol237-native-companion-binary-host-final.log",
+      "bytes": 2070,
+      "sha256": "11c91c6d10ea0eeb665b0f792415fd54241365a3f4281b4fca01e4e15eec07c9"
+    },
+    "sol237-native-companion-binary-host-proof.json.gz": {
+      "path": "/dev/shm/sol237-native-companion-binary-host-proof.json.gz",
+      "bytes": 17140,
+      "sha256": "e1eb137565ce43d233e34dd9dadc2e2e6480f82d0d7570bb10c3a5da5438fa30"
+    }
+  }
+}

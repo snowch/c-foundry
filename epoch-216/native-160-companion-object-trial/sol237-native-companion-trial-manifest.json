@@ -1,0 +1,58 @@
+{
+  "scope": "Local host-only explicit companion-object experiment; no default worker/runtime/CI/archive change, no actual guest or speed claim",
+  "base": {
+    "sha": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "tree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138"
+  },
+  "target": {
+    "sha": "9c7d7485667d06c3be64fc3b4dede00dcf0dd313",
+    "tree": "dc09dfd3b1853aab39462d169f81e3224a2a513d"
+  },
+  "bundle": {
+    "path": "/workspace/scratch/sol237-native-companion-trial.bundle",
+    "bytes": 18438,
+    "sha256": "eed67254989b9fbbb88de0cb51c6296c6dc655f6eeb6fb99209566cf287fbb1b",
+    "header": "# v2 git bundle\n-d3ebfde968c98a54d26310692eb038c8e46d7f00 Frame actual native guest mutable source checksum output beyond terminal echo\n9c7d7485667d06c3be64fc3b4dede00dcf0dd313 refs/heads/prepared/160-native-companion-trial"
+  },
+  "files": [
+    {
+      "path": "experiments/native-companion-trial/README.md",
+      "bytes": 7564,
+      "sha256": "5e9bb0535643e279e9e69e4aa06e4a56671198ca2a2b77744dbba8ede55aae5b",
+      "gitBlob": "3524f716a5bc4cdc47acd9c70daaf679accc8014"
+    },
+    {
+      "path": "experiments/native-companion-trial/helper.py",
+      "bytes": 22653,
+      "sha256": "f05609a64d434070fe809820e0b430151c1d6562fb8e922cc794cfe67f72e76e",
+      "gitBlob": "6e6bb49172c6b2162f529f6205eb26b5e1b75f8a"
+    },
+    {
+      "path": "experiments/native-companion-trial/shadow_feasibility.py",
+      "bytes": 4357,
+      "sha256": "065ee4c9e7ed692b82004834e94f7cdd7bc16fd1f19e8b8d3c16baf2e93e6550",
+      "gitBlob": "55e8e6c49626774455674776a2baf9af4453f67c"
+    },
+    {
+      "path": "experiments/native-companion-trial/test_host.py",
+      "bytes": 13692,
+      "sha256": "7f2340a844dcf9c8b8d0a0c17245d26d81b1d52cfb1b2ec22481bea993b4074d",
+      "gitBlob": "b575a5728e0aea39b5b2387c23407501bf8801a1"
+    }
+  ],
+  "logs": {
+    "sol237-native-companion-shadow-host.log": {
+      "bytes": 2805,
+      "sha256": "af988171c95903dd97fe7a03d4b8297a6beff1ac4dd8a47c33618e695e20f1d5"
+    },
+    "sol237-native-companion-trial-host.log": {
+      "bytes": 1532,
+      "sha256": "0f89b8042aa222b27b671a8aabdd5ba6cec5e1b32e559063f7f330765e8b0455"
+    },
+    "sol237-native-companion-host-proof.json.gz": {
+      "bytes": 17107,
+      "sha256": "9940b75244f28628984129e5737226541d0079219a2eb50b56ceb931982d7514"
+    }
+  },
+  "evidence": "actual host original/split/edited/warm byte+literal proof, bounded negative controls only; actual Alpine x86/v86 shadow and warm/cold performance HOLD"
+}
