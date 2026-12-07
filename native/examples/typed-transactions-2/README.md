@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 68.2 Discard the entire failed candidate
+## 69.2 Discard the entire failed candidate
 
 A failed later operation discards the complete staged candidate.
 

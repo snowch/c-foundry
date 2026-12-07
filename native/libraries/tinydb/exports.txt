@@ -1,0 +1,4 @@
+{
+ global: tinydbkit_abi; tinydbkit_open; tinydbkit_statement; tinydbkit_close;
+ local: *;
+};

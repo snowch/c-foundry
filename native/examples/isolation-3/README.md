@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 67.3 Defining and testing an isolation contract
+## 68.3 Defining and testing an isolation contract
 
 An isolation contract states which anomalies are allowed across a transaction’s sequence of operations. Protecting each statement does not automatically provide repeatable reads.
 

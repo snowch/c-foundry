@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 38.1 Separate process state and pipe bytes
+## 39.1 Separate process state and pipe bytes
 
 fork creates a child process; ordinary automatic objects are not a shared communication channel.
 

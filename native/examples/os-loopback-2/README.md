@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 43.2 Framed bytes over loopback TCP
+## 44.2 Framed bytes over loopback TCP
 
 Apply the same bounded binary frame decoder to a real loopback TCP byte stream.
 

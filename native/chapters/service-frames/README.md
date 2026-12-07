@@ -1,4 +1,4 @@
-# Chapter 77: Bounded TinyDB wire frames
+# Chapter 78: Bounded TinyDB wire frames
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Use the actual portable codec of the final bounded local TinyDB service. It vali
 - Stop at a complete frame and preserve remaining bytes for the next frame.
 - Encode and decode exact copied row/status bytes, not a native struct.
 
-## 77.1 Split a validated request frame
+## 78.1 Split a validated request frame
 
 An arbitrary stream read need not contain a complete frame.
 
@@ -89,7 +89,7 @@ make example EXAMPLE=service-frames-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 77.2 Consume coalesced frames and reject invalid length
+## 78.2 Consume coalesced frames and reject invalid length
 
 One read can hold two frames and part of the next.
 
@@ -170,7 +170,7 @@ make example EXAMPLE=service-frames-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 77.3 Encode exact copied response fields
+## 78.3 Encode exact copied response fields
 
 A response has an explicit wire code and optional copied row.
 

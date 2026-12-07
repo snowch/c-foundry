@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 42.2 Local socketpair and directional shutdown
+## 43.2 Local socketpair and directional shutdown
 
 Use the same framing rule on a real connected local stream and distinguish the two directions.
 

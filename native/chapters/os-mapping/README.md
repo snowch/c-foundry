@@ -1,4 +1,4 @@
-# Chapter 40: Mapped files, visibility and synchronization
+# Chapter 41: Mapped files, visibility and synchronization
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ A file mapping associates a range of virtual addresses with bytes of a file. The
 - Check mapping and synchronization results, reject invalid bounds and release resources.
 - Compare shared and private mappings using separate file reads and distinguish visibility from physical durability.
 
-## 40.1 Mapping bounded file bytes
+## 41.1 Mapping bounded file bytes
 
 A file-backed mapping gives access to real file bytes within a checked range.
 
@@ -124,7 +124,7 @@ make example EXAMPLE=os-mapping-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 40.2 Private mappings and the durability boundary
+## 41.2 Private mappings and the durability boundary
 
 A private mapping can change its local bytes without changing the backing file.
 

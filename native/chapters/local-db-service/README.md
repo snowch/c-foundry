@@ -1,4 +1,4 @@
-# Chapter 78: Bounded local TinyDB service
+# Chapter 79: Bounded local TinyDB service
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Add the final actual bounded local service over the same journaled single writer
 - Run finite local socketpair and IPv4 loopback comparisons with explicit shutdown.
 - Distinguish acknowledgement, BUSY and committed-state uncertainty after I/O failure.
 
-## 78.1 Dispatch SQL through the same journal owner
+## 79.1 Dispatch SQL through the same journal owner
 
 Dispatch existing SQL without bypassing the owner.
 
@@ -210,7 +210,7 @@ make example EXAMPLE=local-db-service-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 78.2 Serve one real local stream
+## 79.2 Serve one real local stream
 
 A real socketpair carries the exact framed request and response.
 
@@ -416,7 +416,7 @@ make example EXAMPLE=local-db-service-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 78.3 Serve two local clients with explicit ownership
+## 79.3 Serve two local clients with explicit ownership
 
 Two real local clients observe committed state, not an unbounded daemon.
 
@@ -647,7 +647,7 @@ make example EXAMPLE=local-db-service-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 78.4 Commit versus reply delivery
+## 79.4 Commit versus reply delivery
 
 A missing acknowledgement is not a rollback.
 

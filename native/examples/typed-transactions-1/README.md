@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 68.1 Stage ordered typed operations
+## 69.1 Stage ordered typed operations
 
 Stage the entire initialized application before publishing changes.
 

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 78.3 Serve two local clients with explicit ownership
+## 79.3 Serve two local clients with explicit ownership
 
 Two real local clients observe committed state, not an unbounded daemon.
 

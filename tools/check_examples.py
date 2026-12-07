@@ -23,6 +23,12 @@ build.mkdir(parents=True, exist_ok=True)
 for name, cases in tests.items():
     if name.rsplit('-', 1)[0] not in ids:
         continue
+    if name.startswith('building-libraries-'):
+        command = [sys.executable, str(root/'tools/library_lab.py'), '--example',
+                   name.rsplit('-', 1)[1], '--compiler', args.compiler]
+        if args.sanitize: command.append('--sanitize')
+        subprocess.run(command, check=True)
+        continue
     sources = cases[0].get('sources', [name + '.c'])
     binary = build / name
     flags = cases[0].get('flags', [])

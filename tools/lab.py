@@ -32,6 +32,14 @@ elif args.exercise or args.example:
     exercises = json.loads((ROOT / 'native' / folder / 'tests.json').read_text())
     if selected not in exercises:
         parser.error('Unknown exercise.')
+    if args.example and selected.startswith('building-libraries-'):
+        # These worked examples deliberately require archive/shared/install/loader
+        # stages, not a generic single executable compile of every C file.
+        command = ['python3', str(ROOT / 'tools/library_lab.py'), '--example',
+                   selected.rsplit('-', 1)[1], '--compiler', args.compiler]
+        if args.run_only: command.append('--run-only')
+        if args.sanitize: command.append('--sanitize')
+        raise SystemExit(subprocess.run(command).returncode)
     build = ROOT / '.build' / folder
     build.mkdir(parents=True, exist_ok=True)
     binary = build / selected
@@ -96,7 +104,7 @@ else:
     print('make example EXAMPLE=values-1  Compare the example with its original output')
     print('make example EXAMPLE=values-1 RUN_ONLY=1  Print the result of the current source')
     print('make project PROJECT=record-store  Run your Part 2 project checks')
-    print('make check-examples        Compile and run all 312 authored programs')
+    print('make check-examples        Compile and run all 320 authored programs')
     print('make debug-lab LAB=basics   Optional GDB investigation; use LAB=tinydb for repair')
     print('make debug-gdb LAB=basics   Launch the guided GDB session')
     print('make debug-check LAB=basics  Run student regression checks (initially fail)')

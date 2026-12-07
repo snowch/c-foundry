@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 39.1 Descriptor ownership, short reads and EOF
+## 40.1 Descriptor ownership, short reads and EOF
 
 A descriptor identifies an open resource; a short positive read is not EOF.
 

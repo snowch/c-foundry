@@ -1,4 +1,4 @@
-# Chapter 61: Composing columnar operators
+# Chapter 62: Composing columnar operators
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Compose the existing copied-column threshold operator into an inclusive score ra
 - Gather stable row identities from live lanes in their original order.
 - Use an independent row-first oracle to check the composed result.
 
-## 61.1 Intersect inclusive range masks
+## 62.1 Intersect inclusive range masks
 
 An inclusive interval is an intersection of two predicates.
 
@@ -104,7 +104,7 @@ make example EXAMPLE=columnar-pipeline-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 61.2 Gather stable row identities
+## 62.2 Gather stable row identities
 
 A mask is not yet the selected records.
 
@@ -180,7 +180,7 @@ make example EXAMPLE=columnar-pipeline-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 61.3 Check with an independent row oracle
+## 62.3 Check with an independent row oracle
 
 Test the result using a different algorithm, not a second run of the same operator.
 

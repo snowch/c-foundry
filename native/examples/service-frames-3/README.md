@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 77.3 Encode exact copied response fields
+## 78.3 Encode exact copied response fields
 
 A response has an explicit wire code and optional copied row.
 

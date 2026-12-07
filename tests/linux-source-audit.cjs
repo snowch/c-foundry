@@ -100,6 +100,8 @@ async function inventory(old=false,mutation=null){
     ['local-db-service','make project PROJECT=tinydb-service','native/projects/tinydb/service.c'],
     ['ship','make debug-lab LAB=tinydb','native/debugging/tinydb/main.c'],
     ['os-loopback','make example EXAMPLE=os-loopback-2 RUN_ONLY=1','native/examples/os-loopback-2/main.c'],
+    ['building-libraries','python3 tools/library_lab.py --learner --compiler gcc','native/libraries/tinydb/tinydbkit.c'],
+    ...Array.from({length:8},(_,i)=>['building-libraries','make example EXAMPLE=building-libraries-'+(i+1)+' RUN_ONLY=1','native/examples/building-libraries-'+(i+1)+'/main.c']),
     ['threads','make example EXAMPLE=threads-1',first]]){
     go(chapter,command);assert.equal($('linux-source-file').value,path,command+' must select its own source');
    }

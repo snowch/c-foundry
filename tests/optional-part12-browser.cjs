@@ -62,7 +62,7 @@ const {start}=require('./server.cjs');
  console.log('PASS all four actual downloaded edited C workbooks imported, locally compiled and independently checked');
 
  await home.goto(url+'#/course/contents');
- // Compare the actual core title search independently against the 312
+ // Compare the actual core title search independently against the 320
  // ready C readings, including a wide query. Optional entries never enter it.
  async function verifyCoreSearch(query,optionalCount) {
    await home.locator('#contents-search').fill(query);
@@ -150,8 +150,8 @@ const {start}=require('./server.cjs');
  }
  assert.deepEqual(await home.evaluate(()=>({reading:lessonCompletion.total(),practice:practiceCompletion.total()})),coreMarks);
  console.log('PASS actual seven optional subject queries, exact release-pinned chapter anchors, keyboard/touch new tabs and unsupported WebGPU/WGSL label');
- assert.ok(await home.locator('.contents-cover').innerText().then(t=>t.includes('11 parts')&&t.includes('78 chapters')&&t.includes('312 lessons')));
- console.log('PASS optional GPU search and unchanged 11 core parts/78 chapters/312 readings');
+ assert.ok(await home.locator('.contents-cover').innerText().then(t=>t.includes('11 parts')&&t.includes('79 chapters')&&t.includes('320 lessons')));
+ console.log('PASS optional GPU search and 11 core parts/79 chapters/320 readings');
  await p.locator('#app-status-open').click();await expect(p.locator('#download-update')).toBeVisible({timeout:120000});await p.locator('#download-update').click();await expect(p.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});await p.locator('#app-status-close').click();
  await c.setOffline(true);const q=await c.newPage();await q.goto(url+'#/course/contents');
  for(const [query,anchor,title] of subjects.filter(x=>x[1]!=='filter')){

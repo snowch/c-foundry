@@ -95,6 +95,7 @@
   };
   function defaultSource(){
     const {chapter,command}=sourceContext;
+    if(command==='python3 tools/library_lab.py --learner --compiler gcc')return 'native/libraries/tinydb/tinydbkit.c';
     const project=command.match(/^make project PROJECT=([a-z0-9-]+)(?:\s|$)/);
     if(project)return projectSources[project[1]]||'';
     const debug=command.match(/^make debug-(?:lab|gdb|check) LAB=([a-z0-9-]+)(?:\s|$)/);

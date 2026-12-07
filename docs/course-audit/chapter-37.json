@@ -30,12 +30,14 @@
     }
   },
   "rationales": {
-    "advanced": "New defined C17 lesson: explicit types, bounds, ownership, representations and caller contracts; compiler diagnostics are compile-only."
+    "advanced": "New defined C17 lesson: explicit types, bounds, ownership, representations and caller contracts; compiler diagnostics are compile-only.",
+    "libraries": "Dedicated coherent library chapter and current display order; preserve accepted earlier baseline originals. New host-backed C and ELF contracts distinguish reference from learner workspace."
   },
   "evidence": {
     "source": "Complete authored C source and independent expected original/edited results; current native mirror.",
     "browser": "Actual route, declarator and qualifier tables and independent transfer; no reading completion implied.",
-    "native": "Actual native compiler and separate link artifacts; explicit unsupported capability boundaries."
+    "native": "Actual native compiler and separate link artifacts; explicit unsupported capability boundaries.",
+    "library-source": "Current authored source/native mirrors and host GCC/Clang independent caller evidence; browser guest and independent curricular acceptance remain pending."
   },
   "fields": [
     {"route": "#/chapter/advanced-interfaces", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "advanced", "evidence": "source", "items": [["a1", "add", null, "Choose typed public interfaces and hide implementation details while inspecting language facilities."]]},
@@ -128,7 +130,7 @@
     {"route": "#/chapter/advanced-interfaces/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "moderate", "rationale": "advanced", "evidence": "browser", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/advanced-interfaces/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "moderate", "rationale": "advanced", "evidence": "browser", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/advanced-interfaces/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "advanced", "evidence": "browser", "items": [["a1", "add", null, "PreviousVariadic promotions and typed contracts"]]},
-    {"route": "#/chapter/advanced-interfaces/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "advanced", "evidence": "browser", "items": [["a1", "add", null, "Next lesson · Chapter 38Separate process state and pipe bytes"]]},
+    {"route": "#/chapter/advanced-interfaces/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "libraries", "evidence": "library-source", "items": [["a1", "add", null, "Next lesson · Chapter 38Public headers, private objects, and separate compilation"]]},
     {"route": "#/chapter/advanced-interfaces/practice", "source": "native/advanced-c/README.md", "field": "line1", "severity": "moderate", "rationale": "advanced", "evidence": "native", "items": [["a1", "add", null, "# Opaque C library, actual compiler and linker"]]},
     {"route": "#/chapter/advanced-interfaces/practice", "source": "native/advanced-c/README.md", "field": "line3", "severity": "moderate", "rationale": "advanced", "evidence": "native", "items": [["a1", "add", null, "The public header declares an incomplete type."], ["a2", "add", null, "The separate implementation owns"]]},
     {"route": "#/chapter/advanced-interfaces/practice", "source": "native/advanced-c/README.md", "field": "line4", "severity": "moderate", "rationale": "advanced", "evidence": "native", "items": [["a1", "add", null, "the flexible tail; the caller uses only checked accessors and releases the handle."]]},

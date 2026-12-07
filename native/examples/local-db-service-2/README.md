@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 78.2 Serve one real local stream
+## 79.2 Serve one real local stream
 
 A real socketpair carries the exact framed request and response.
 

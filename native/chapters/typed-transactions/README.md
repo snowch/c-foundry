@@ -1,4 +1,4 @@
-# Chapter 68: Typed staged transactions
+# Chapter 69: Typed staged transactions
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Extend your same eleven-module app with a portable C17 staged transaction and ow
 - Preserve complete live rows and output on a later failure.
 - Query owned old and fresh snapshots using the preceding analytics and typed selection.
 
-## 68.1 Stage ordered typed operations
+## 69.1 Stage ordered typed operations
 
 Stage the entire initialized application before publishing changes.
 
@@ -177,7 +177,7 @@ make example EXAMPLE=typed-transactions-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 68.2 Discard the entire failed candidate
+## 69.2 Discard the entire failed candidate
 
 A failed later operation discards the complete staged candidate.
 
@@ -354,7 +354,7 @@ make example EXAMPLE=typed-transactions-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 68.3 Query retained and fresh owned snapshots
+## 69.3 Query retained and fresh owned snapshots
 
 A retained snapshot owns values; it is not a live view.
 

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 43.1 A loopback listener and connected sockets
+## 44.1 A loopback listener and connected sockets
 
 Create one connected IPv4 loopback pair, discover the assigned port and stop admission.
 

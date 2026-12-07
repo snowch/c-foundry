@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 41.2 Nonblocking flags and bounded retries
+## 42.2 Nonblocking flags and bounded retries
 
 Keep descriptor flags and distinguish a temporary lack of bytes from EOF.
 

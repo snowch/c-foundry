@@ -1,4 +1,4 @@
-# Chapter 65: Typed joins and bounded work
+# Chapter 66: Typed joins and bounded work
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Join the full typed-selected rows from two independent actual TinyDB application
 - Preserve repeated score runs and resolve hash collisions with actual equality.
 - Measure controlled bounded actions after correctness and preserve the learner archive.
 
-## 65.1 Enumerate repeated-score pairs
+## 66.1 Enumerate repeated-score pairs
 
 Join by equality of score, not by equality of unique IDs.
 
@@ -91,7 +91,7 @@ make example EXAMPLE=typed-joins-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 65.2 Merge complete equal-score runs
+## 66.2 Merge complete equal-score runs
 
 Sorted equal-score runs produce a Cartesian product within each matching run.
 
@@ -190,7 +190,7 @@ make example EXAMPLE=typed-joins-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 65.3 Resolve hash collisions and repeated matches
+## 66.3 Resolve hash collisions and repeated matches
 
 A hash bucket narrows candidates; only actual score equality establishes a match.
 
@@ -289,7 +289,7 @@ make example EXAMPLE=typed-joins-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 65.4 Compare controlled bounded operator work
+## 66.4 Compare controlled bounded operator work
 
 Display previously observed reference work counts; compare distinct stages rather than a common unit of time.
 

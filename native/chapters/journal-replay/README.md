@@ -1,4 +1,4 @@
-# Chapter 74: Journal bytes and independent recovery
+# Chapter 75: Journal bytes and independent recovery
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Encode actual typed committed transactions into bounded TDL1 bytes and use the a
 - Predict exact accepted recovery statuses, offsets and visible rows.
 - Require matching full rows and generation before choosing a checkpoint.
 
-## 74.1 Encode complete typed log records
+## 75.1 Encode complete typed log records
 
 An actual typed transaction becomes complete bounded TDL1 bytes.
 
@@ -90,7 +90,7 @@ make example EXAMPLE=journal-replay-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 74.2 Predict complete and incomplete replay
+## 75.2 Predict complete and incomplete replay
 
 A valid completed prefix and an open or short tail have different outcomes.
 
@@ -170,7 +170,7 @@ make example EXAMPLE=journal-replay-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 74.3 Validate full visible state before checkpoint
+## 75.3 Validate full visible state before checkpoint
 
 Complete recovery is a necessary but insufficient checkpoint condition.
 

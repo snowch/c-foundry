@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 69.3 Collect unique tickets and close safely
+## 70.3 Collect unique tickets and close safely
 
 A collected response frees storage, not its ticket identity.
 

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 70.1 Split aligned column slices and reassemble
+## 71.1 Split aligned column slices and reassemble
 
 Split at a logical batch boundary before launching disjoint copied jobs.
 

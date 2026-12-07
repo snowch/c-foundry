@@ -1156,5 +1156,308 @@ window.PART_SEVEN = {
         "extension": "Run the separate translation-unit/library checker in the terminal. Inspect the public opaque declaration, private definition and archive linkage; the optional shared-library check identifies only actual supported toolchain output."
       }
     }
+  },
+  "building-libraries": {
+    "intro": "Build a reusable C library rather than a second program. Reuse the opaque Sample from Typed interfaces and composition to inspect separate translation units, archives, shared ELF libraries, ABI and explicit loading. Then distribute a staged package and apply the same public/private boundary to your actual TinyDB table/query modules. These commands require the supported Linux ELF compiler/linker and POSIX loader in Browser Linux or a native Linux host; no inline WebAssembly or non-Linux binary compatibility is claimed.",
+    "outcomes": [
+      "Separate a public header, private representation and independent caller; compile each translation unit and inspect real symbols.",
+      "Build a static archive and position-independent ELF shared object; explain link order, exported symbols and runtime search.",
+      "Distinguish API from ABI and test an old caller with a compatible private change; refuse known local loader failures before using the interface.",
+      "Stage an install with declared dependencies, pkg-config metadata and a SONAME; link an installed consumer independently.",
+      "Package your already-owned TinyDB table/query implementation as an opaque library and check its copied result, status, ownership and failure contracts using a separate caller."
+    ],
+    "practicePlan": {
+      "goal": "Build and distribute your own TinyDB reusable library using your already-owned checkpoint 1 and 2 modules.",
+      "tasks": [
+        "Run make project PROJECT=tinydb and make project PROJECT=tinydb-query with your actual learner modules under native/projects/tinydb. Keep table.c and query.c unchanged; resolve prerequisite failures before proceeding.",
+        "Edit native/libraries/tinydb/tinydbkit.c (not its .reference copy). Implement open, statement and close with the public ownership and output contract in tinydbkit.h. Map every private status, stage SELECT through a private DbRow, validate output capacity, and publish only after success. INSERT must preserve outputs, even if they are non-null.",
+        "Run python3 tools/library_lab.py --learner --compiler gcc and repeat with --static. The checker independently compiles the public client from a scratch include directory and builds your actual CP1/CP2 modules and wrapper; no reference file replaces them.",
+        "Repeat using --compiler clang if it is present. Add your own scratch public caller (do not edit contract.c) to check two independent handles and a copied result after its original handle closes.",
+        "Inspect the Sample staged install in lessons 6–7 and write a release note for your kit: public header, ABI major and statuses, bounded in-memory grammar, output ownership, toolchain and actual results. Export your edited wrapper with export_file and your complete work archive."
+      ],
+      "checks": [
+        "The original learner wrapper is intentionally incomplete. --learner must pass only after your implementation and prior modules meet the independent caller; --reference is a separate comparison.",
+        "The shared build exports exactly tinydbkit_abi, tinydbkit_open, tinydbkit_statement and tinydbkit_close; no DbTable or query internals appear in the dynamic export list.",
+        "Independent callers check two handles, copied row ownership, rejected short buffer, duplicate and full precedence, missing/error output retention and exact status. Both archive and shared links must work.",
+        "Explain why ABI and package versions are related but not interchangeable; identify the Linux ELF target and report actual compiler observations rather than claiming other systems."
+      ],
+      "example": "building-libraries-8",
+      "command": "python3 tools/library_lab.py --learner --compiler gcc",
+      "workspace": "native/libraries/tinydb"
+    },
+    "topics": {
+      "1": {
+        "intro": "A library is reusable compiled code with a public contract, not a second main function. Revisit the opaque Sample from Chapter 37 as the same library, now built separately from its caller.",
+        "explanation": "The public sample.h declares an incomplete Sample type, ownership and typed calls; sample.c privately defines its flexible-array representation. The caller can hold Sample * but cannot compute sizeof(Sample), allocate its own representation, or reach data. A translation unit is each C source after preprocessing and its included headers. Compile the caller and implementation separately using -c; undefined references in the caller object are normal until linking. The compiler checks only declarations visible in that unit; both sides must include the same public header. The linker resolves compatible symbol names but cannot establish the whole C contract. A successful link is not proof that ownership or behavior is correct.",
+        "code": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 9);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 9);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n"
+        },
+        "expected": "value=9 rejected=1 retained=1",
+        "walkthrough": "The caller creates two zero-initialized bytes, assigns index 1, and reads it. Index 2 is out of range, so sample_get returns false and does not change value. Both paths release the single handle.",
+        "pitfall": "Do not include sample.c in main.c, duplicate the struct in the client, or use a value after sample_free. The diagnostic for an incomplete type is compile-only.",
+        "question": "Which object knows the layout of Sample?",
+        "choices": [
+          "Only the private implementation translation unit",
+          "Every source including sample.h"
+        ],
+        "answer": 0,
+        "why": "The header declares an incomplete type; the implementation supplies its private definition.",
+        "prediction": "Predict value, rejected and retained before linking. Would sizeof(Sample) compile in the caller?",
+        "tryit": "Change the two occurrences of 9 in main.c to 7. Run make example EXAMPLE=building-libraries-1 RUN_ONLY=1 and predict value=7 rejected=1 retained=1.",
+        "extension": "Create a separate scratch caller including sample.h and containing sizeof(Sample). Compile it with -c only; retain the diagnostic rather than attempting execution.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Make separate objects",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The lesson command builds and links in a fresh scratch directory. To see both stages yourself, use the explicit commands below.",
+            "command": "mkdir -p .build/library-1\ncc -std=c17 -Wall -Wextra -Wpedantic -Werror -c native/examples/building-libraries-1/main.c -o .build/library-1/client.o\ncc -std=c17 -Wall -Wextra -Wpedantic -Werror -c native/examples/building-libraries-1/sample.c -o .build/library-1/sample.o\ncc .build/library-1/client.o .build/library-1/sample.o -o .build/library-1/client\n.build/library-1/client"
+          }
+        ]
+      },
+      "2": {
+        "intro": "An archive collects object files for link-time selection; it is not an executable.",
+        "explanation": "ar rcs creates or updates a static archive with an index. nm lists symbol names and kinds: U marks an undefined reference; T commonly identifies a global text symbol in these ELF objects. The ordinary GNU-compatible one-pass archive search needs unresolved caller references before the archive is visited. Compile without linking, archive sample.o, then link client.o followed by libsample.a. This copies needed member code into the resulting executable; it does not mean every platform dependency is static. The checker also tries the reversed order with the ordinary linker and requires a link diagnostic on the tested toolchain.",
+        "code": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 12) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 12);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 12) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 12);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n"
+        },
+        "expected": "value=12 rejected=1 retained=1",
+        "walkthrough": "The same separately built Sample is linked from libsample.a, not from sample.c. Its public operation preserves the output on a rejected index.",
+        "pitfall": "Do not treat archive member order, symbol names or one linker’s search algorithm as ISO C rules. An ordinary static archive link is not automatically a fully static executable.",
+        "question": "Why put client.o before libsample.a in this GNU-compatible link?",
+        "choices": [
+          "The archive is searched for preceding unresolved references",
+          "The header is only read after the archive"
+        ],
+        "answer": 0,
+        "why": "The client introduces its references before the archive is searched.",
+        "prediction": "Predict which object has undefined sample_get and which defines it.",
+        "tryit": "Reverse only the linker arguments in the scratch commands. Record whether your linker rejects the link; repair the order. Do not run a failed output.",
+        "extension": "Change both 12 values to 13 and use Run edited source in Linux or make example EXAMPLE=building-libraries-2 RUN_ONLY=1.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Inspect actual archive",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. Build in a separate directory, then inspect the archive and link the caller.",
+            "command": "mkdir -p .build/library-2\ncc -c native/examples/building-libraries-2/sample.c -o .build/library-2/sample.o\ncc -c native/examples/building-libraries-2/main.c -o .build/library-2/client.o\nar rcs .build/library-2/libsample.a .build/library-2/sample.o\nar t .build/library-2/libsample.a\nnm .build/library-2/client.o .build/library-2/libsample.a\ncc .build/library-2/client.o .build/library-2/libsample.a -o .build/library-2/client\n.build/library-2/client"
+          }
+        ]
+      },
+      "3": {
+        "intro": "Build an actual shared object on Linux ELF and distinguish link-time symbols from runtime loading.",
+        "explanation": "Compile library code with -fPIC so generated addressing can accommodate relocation; the compiler and target determine actual instructions. Link with -shared and an ELF SONAME of libsample.so.1. The caller still compiles against the public header. Its dynamic executable records required shared object names; the runtime loader locates the shared object using its platform search rules. The lab uses a private $ORIGIN runpath next to the executable, not a globally installed library. nm -D --defined-only lists defined dynamic symbols, while readelf -d shows dynamic metadata. An export map or visibility policy limits the dynamic interface; static helpers do not become part of the public API merely because a file is compiled into a library. The experimental version function is added here separately from Sample ownership.",
+        "code": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 15) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 15);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include <stdio.h>\nint main(void) {\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 1;\n    if (!sample_set(s, 1, 15) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 2;\n    }\n    int rejected = !sample_get(s, 2, &value);\n    printf(\"value=%u rejected=%d retained=%d\\n\", (unsigned)value,\n           rejected, value == 15);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n",
+          "version.h": "#ifndef SAMPLE_VERSION_H\n#define SAMPLE_VERSION_H\n#define SAMPLE_ABI 1u\nunsigned sample_abi_version(void);\n#endif\n",
+          "version.c": "#include \"version.h\"\n#ifndef IMPLEMENTED_ABI\n#define IMPLEMENTED_ABI SAMPLE_ABI\n#endif\nunsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }\n"
+        },
+        "expected": "value=15 rejected=1 retained=1",
+        "walkthrough": "The executable runs against libsample.so.1. Its observable Sample behavior matches the archive despite a different delivery mechanism.",
+        "pitfall": "Do not assume -fPIC, -shared, ELF or the loader search policy exists in ISO C. No macOS dylib, Windows DLL, or WebAssembly shared loading is verified here.",
+        "question": "Which evidence establishes that the executable requests a shared object?",
+        "choices": [
+          "The filename of sample.c",
+          "The dynamic section of the actual executable"
+        ],
+        "answer": 1,
+        "why": "The ELF dynamic section records a NEEDED dependency; the program run then observes loaded behavior.",
+        "prediction": "Predict the output and name the difference between the caller’s static and shared links.",
+        "tryit": "Change both 15 values to 16. Run the edited source and inspect the same exported dynamic names; changing the data is not an ABI change.",
+        "extension": "Run nm -D --defined-only on the scratch DSO and name precisely the expected sample_* functions. Compare nm without -D; distinguish undefined external dependencies from public exports.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Build actual ELF files",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. Use the following commands; the single quotes preserve the literal $ORIGIN for the loader.",
+            "command": "mkdir -p .build/library-3\ncc -fPIC -c native/examples/building-libraries-3/sample.c -o .build/library-3/sample.o\ncc -fPIC -c native/examples/building-libraries-3/version.c -o .build/library-3/version.o\ncc -shared -Wl,-soname,libsample.so.1 .build/library-3/sample.o .build/library-3/version.o -o .build/library-3/libsample.so.1\ncc native/examples/building-libraries-3/main.c .build/library-3/libsample.so.1 -Wl,-rpath,'$ORIGIN' -o .build/library-3/client\nnm -D --defined-only .build/library-3/libsample.so.1\nreadelf -d .build/library-3/client\n.build/library-3/client"
+          }
+        ]
+      },
+      "4": {
+        "intro": "Source compatibility and binary compatibility are related but different contracts.",
+        "explanation": "An API describes source-visible declarations, status, lifetime and behavior. An ABI also includes calling convention, target object representation, symbol names and their linkage. Keep the public Sample declarations and calling signatures unchanged. sample_v2.c changes only the private allocation layout, adding a private_tag before the flexible data. Both versions compute allocation size using their own definition, and the caller never uses sizeof or accesses the fields. The lab links a caller once, runs it, replaces only the shared library with the compatible private implementation, and runs the exact same caller again. The separate version function is an application-level major check; it is not comprehensive proof of ABI compatibility. Rebuilding the caller would conceal this specific binary-compatibility test.",
+        "code": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n",
+          "version.h": "#ifndef SAMPLE_VERSION_H\n#define SAMPLE_VERSION_H\n#define SAMPLE_ABI 1u\nunsigned sample_abi_version(void);\n#endif\n",
+          "version.c": "#include \"version.h\"\n#ifndef IMPLEMENTED_ABI\n#define IMPLEMENTED_ABI SAMPLE_ABI\n#endif\nunsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }\n",
+          "sample_v2.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned private_tag; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n"
+        },
+        "expected": "abi=1 value=9",
+        "walkthrough": "The old executable observes the same ABI version and value after the library replacement. The hidden representation has changed, but the public contract, calling signatures and tested behavior have not.",
+        "pitfall": "Do not test ABI breaks by calling an incompatible signature or loading an object with an incompatible representation. A changed public struct, calling convention, ownership rule or status meaning can break clients even with the same symbol name.",
+        "question": "What is deliberately not rebuilt for this comparison?",
+        "choices": [
+          "The private library",
+          "The already linked caller"
+        ],
+        "answer": 1,
+        "why": "Keeping exactly the old caller tests binary reuse on this target.",
+        "prediction": "Predict whether the caller needs to know the new private field.",
+        "tryit": "Change the client’s sample_set value 9 to 11; run the edited example and verify both private implementations print abi=1 value=11.",
+        "extension": "Explain which change would require a new ABI major. Write a compile-only check that sizeof(Sample) is unavailable; never call with a deliberately incompatible signature.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Test old client against both builds",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The command compiles the caller once, links it once, builds the original DSO and then the changed private DSO at the same private path. It checks that the two executions match.",
+            "command": "make example EXAMPLE=building-libraries-4"
+          }
+        ]
+      },
+      "5": {
+        "intro": "Explicit loading changes when a library is acquired and when the caller must validate its interface.",
+        "explanation": "On supported Linux/POSIX, dlopen acquires a handle to a known library built in this lab, with RTLD_NOW for immediate relocation checks and RTLD_LOCAL to avoid exporting its symbols globally. dlsym supplies a symbol address; clear dlerror before lookup and check its result after lookup. A null address alone is not a complete dlsym error test. POSIX defines converting the returned address to the appropriate function-pointer type; GNU-compatible __extension__ marks this single non-ISO-C expression. Call only the documented unsigned(void) version function. Reject a different ABI major before using other API calls. dlclose releases the acquired handle; no function pointer may be used after release. The filename comes from the private workshop path, never a search of unknown plugins.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <dlfcn.h>\n#include <stdio.h>\n#include <string.h>\n#include \"version.h\"\n\ntypedef unsigned (*VersionFn)(void);\nint main(int argc, char **argv) {\n    if (argc != 2 && argc != 3) return 2;\n    /* The caller supplies the exact path to the library built in this lab. */\n    void *handle = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);\n    if (!handle) { fprintf(stderr, \"open refused: %s\\n\", dlerror()); return 3; }\n    int status = 4;\n    (void)dlerror(); /* clear previous error before symbol lookup */\n    const char *symbol = argc == 3 ? \"sample_missing\" : \"sample_abi_version\";\n    void *raw = dlsym(handle, symbol);\n    const char *error = dlerror();\n    if (error || !raw) {\n        fputs(\"symbol refused\\n\", stderr);\n        goto done;\n    }\n    /* POSIX specifies this conversion; GNU-compatible __extension__\n       suppresses the ISO C pedantic diagnostic for this one expression. */\n    VersionFn version = __extension__ (VersionFn)raw;\n    unsigned abi = version();\n    if (abi != SAMPLE_ABI) {\n        fprintf(stderr, \"ABI refused: %u\\n\", abi);\n        status = 5;\n        goto done;\n    }\n    printf(\"loaded ABI %u\\n\", abi);\n    status = 0;\ndone:\n    if (dlclose(handle) != 0) return 6;\n    return status;\n}\n",
+        "files": {
+          "main.c": "#define _POSIX_C_SOURCE 200809L\n#include <dlfcn.h>\n#include <stdio.h>\n#include <string.h>\n#include \"version.h\"\n\ntypedef unsigned (*VersionFn)(void);\nint main(int argc, char **argv) {\n    if (argc != 2 && argc != 3) return 2;\n    /* The caller supplies the exact path to the library built in this lab. */\n    void *handle = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);\n    if (!handle) { fprintf(stderr, \"open refused: %s\\n\", dlerror()); return 3; }\n    int status = 4;\n    (void)dlerror(); /* clear previous error before symbol lookup */\n    const char *symbol = argc == 3 ? \"sample_missing\" : \"sample_abi_version\";\n    void *raw = dlsym(handle, symbol);\n    const char *error = dlerror();\n    if (error || !raw) {\n        fputs(\"symbol refused\\n\", stderr);\n        goto done;\n    }\n    /* POSIX specifies this conversion; GNU-compatible __extension__\n       suppresses the ISO C pedantic diagnostic for this one expression. */\n    VersionFn version = __extension__ (VersionFn)raw;\n    unsigned abi = version();\n    if (abi != SAMPLE_ABI) {\n        fprintf(stderr, \"ABI refused: %u\\n\", abi);\n        status = 5;\n        goto done;\n    }\n    printf(\"loaded ABI %u\\n\", abi);\n    status = 0;\ndone:\n    if (dlclose(handle) != 0) return 6;\n    return status;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n",
+          "version.h": "#ifndef SAMPLE_VERSION_H\n#define SAMPLE_VERSION_H\n#define SAMPLE_ABI 1u\nunsigned sample_abi_version(void);\n#endif\n",
+          "version.c": "#include \"version.h\"\n#ifndef IMPLEMENTED_ABI\n#define IMPLEMENTED_ABI SAMPLE_ABI\n#endif\nunsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }\n"
+        },
+        "expected": "loaded ABI 1",
+        "walkthrough": "The lab builds the known local library, then runs a standalone loader with its exact full pathname. The version symbol is found with its documented type and reports 1, and the handle is released.",
+        "pitfall": "Never load arbitrary untrusted libraries; loading may execute their initialization code. A major-version check is not sandboxing or proof of every contract. POSIX dlfcn is not part of ISO C or the inline WebAssembly runner.",
+        "question": "When can the caller invoke the typed version function?",
+        "choices": [
+          "Immediately after dlopen, without lookup",
+          "Only after checked lookup for its documented symbol and type"
+        ],
+        "answer": 1,
+        "why": "The handle itself is not the function pointer; the symbol may be absent.",
+        "prediction": "Predict which stage rejects a library with no requested symbol and which rejects a returned major of 2.",
+        "tryit": "Edit version.c to return 2 instead of IMPLEMENTED_ABI. Run make example EXAMPLE=building-libraries-5 RUN_ONLY=1 and observe a refused ABI plus a nonzero status; restore the edit.",
+        "extension": "Run the independent checker to observe missing-file, missing-symbol and wrong-major refusal without invoking any wrong-signature call. The caller closes every successfully acquired handle.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Load the owned fixture",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The lab compiles the library and the loader separately, links the loader with -ldl on Linux, and passes an exact temporary library pathname.",
+            "command": "make example EXAMPLE=building-libraries-5"
+          }
+        ]
+      },
+      "6": {
+        "intro": "A reproducible library build declares input dependencies and supplies consumers with public build flags.",
+        "explanation": "Inspect native/libraries/sample/Makefile in the prepared source tree. It declares both source and public-header prerequisites for separate objects; changing a header must rebuild dependent objects. The pattern uses a private output directory, an order-only directory prerequisite, ar for the static artifact and a shared link for the shared artifact. install uses DESTDIR to stage public headers and library files under a temporary local root, not system directories. A sample.pc file records package version, include flags and link flags. pkg-config (or pkgconf) resolves the staged package; it is build-time metadata, not runtime loading configuration. The lesson copies the consumer away from the library source tree and compiles it with the staged flags; the runpath is specified separately. The Makefile is intentionally modest: two explicit object rules, not a production dependency discovery system.",
+        "code": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 18) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 18) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n",
+          "version.h": "#ifndef SAMPLE_VERSION_H\n#define SAMPLE_VERSION_H\n#define SAMPLE_ABI 1u\nunsigned sample_abi_version(void);\n#endif\n",
+          "version.c": "#include \"version.h\"\n#ifndef IMPLEMENTED_ABI\n#define IMPLEMENTED_ABI SAMPLE_ABI\n#endif\nunsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }\n"
+        },
+        "expected": "abi=1 value=18",
+        "walkthrough": "The independent consumer has only the installed public headers and the library flags returned by pkg-config. The staged DSO is resolved at runtime using its separate runpath.",
+        "pitfall": "Do not put private source headers or absolute developer-machine paths in an installed public interface. Do not run sudo or install files into the real system as part of this exercise.",
+        "question": "What does pkg-config --libs sample provide?",
+        "choices": [
+          "Linker flags, not a promise about runtime loader paths",
+          "A copy of each required shared object"
+        ],
+        "answer": 0,
+        "why": "The metadata supplies build flags; runtime search is a separate matter.",
+        "prediction": "Predict whether changing sample.h should rebuild sample.o. Does changing main.c need to rebuild the library archive?",
+        "tryit": "Inspect native/libraries/sample/Makefile; in the scratch commands run make twice and compare whether the object recipes rerun. Touch a copied header in your scratch source, rerun and inspect the changed object output. Do not touch the prior learner project.",
+        "extension": "Change the sample_set argument 18 to 19 and run the stage/consumer example again; confirm the installed package version stays 1.0.0.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Stage and query metadata",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The normal example runs the complete stage/consumer build in a disposable path. To inspect persistent scratch metadata, use the following commands.",
+            "command": "mkdir -p .build/library-6\nmake -f native/libraries/sample/Makefile SRC=native/examples/building-libraries-6 BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install\nPKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --modversion sample\nPKG_CONFIG_PATH=\"$PWD/.build/library-6/stage/usr/lib/pkgconfig\" pkg-config --cflags --libs sample\nmake example EXAMPLE=building-libraries-6"
+          }
+        ]
+      },
+      "7": {
+        "intro": "A release contains headers, artifacts, metadata and a declared target/compatibility policy.",
+        "explanation": "The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.",
+        "code": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 21) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+        "files": {
+          "main.c": "#include \"sample.h\"\n#include \"version.h\"\n#include <stdio.h>\nint main(void) {\n    if (sample_abi_version() != SAMPLE_ABI) return 1;\n    Sample *s = NULL;\n    unsigned char value = 0;\n    if (!sample_create(2, &s)) return 2;\n    if (!sample_set(s, 1, 21) || !sample_get(s, 1, &value)) {\n        sample_free(s);\n        return 3;\n    }\n    printf(\"abi=%u value=%u\\n\", sample_abi_version(), (unsigned)value);\n    sample_free(s);\n    return 0;\n}\n",
+          "sample.h": "#ifndef SAMPLE_H\n#define SAMPLE_H\n#include <stddef.h>\ntypedef struct Sample Sample;\nint sample_create(size_t n,Sample **out);\nint sample_set(Sample *s,size_t i,unsigned char v);\nint sample_get(const Sample *s,size_t i,unsigned char *out);\nvoid sample_free(Sample *s);\n#endif\n",
+          "sample.c": "#include \"sample.h\"\n#include <stdint.h>\n#include <stdlib.h>\nstruct Sample { size_t n; unsigned char data[]; };\nint sample_create(size_t n,Sample **out){\n    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;\n    Sample *s=calloc(1,sizeof *s+n);\n    if(!s)return 0;\n    s->n=n;\n    *out=s;\n    return 1;\n}\nint sample_set(Sample *s,size_t i,unsigned char v){\n    if(!s || i>=s->n)return 0;\n    s->data[i]=v;\n    return 1;\n}\nint sample_get(const Sample *s,size_t i,unsigned char *out){\n    if(!s || !out || i>=s->n)return 0;\n    *out=s->data[i];\n    return 1;\n}\nvoid sample_free(Sample *s){free(s);}\n",
+          "version.h": "#ifndef SAMPLE_VERSION_H\n#define SAMPLE_VERSION_H\n#define SAMPLE_ABI 1u\nunsigned sample_abi_version(void);\n#endif\n",
+          "version.c": "#include \"version.h\"\n#ifndef IMPLEMENTED_ABI\n#define IMPLEMENTED_ABI SAMPLE_ABI\n#endif\nunsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }\n"
+        },
+        "expected": "abi=1 value=21",
+        "walkthrough": "The independently linked staged consumer reports the version and value from the local installed library. The checker inspects the real executable NEEDED entry for libsample.so.1.",
+        "pitfall": "A version string, SONAME or successful link does not prove behavioral compatibility, nor does this small release establish cross-platform binary compatibility.",
+        "question": "Which name should a compatible Linux ELF consumer continue to request?",
+        "choices": [
+          "The development symlink libsample.so",
+          "The ABI-major SONAME libsample.so.1"
+        ],
+        "answer": 1,
+        "why": "The shared link embeds the SONAME, not a promise about the exact patch-release filename.",
+        "prediction": "Predict the NEEDED entry and explain why 1.0.1 could have the same SONAME.",
+        "tryit": "Run the example and inspect the scratch install from lesson 6 with ls -l and readelf -d. Explain which file is needed at link time and which name is requested at runtime.",
+        "extension": "Create a release note describing supported Linux ELF only, source/header requirements, tested compiler versions, a compatible private change and a breaking public change. Use independent installed-caller checks; do not claim universal portability.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Inspect a distribution layout",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The lesson installs into a disposable root and checks the actual executable’s dynamic dependency.",
+            "command": "make example EXAMPLE=building-libraries-7\nls -l .build/library-6/stage/usr/lib\nreadelf -d .build/library-6/stage/usr/lib/libsample.so.1.0.0"
+          }
+        ]
+      },
+      "8": {
+        "intro": "Apply the library boundary to the actual TinyDB checkpoint 1 owned table and checkpoint 2 parser/executor that you already built.",
+        "explanation": "This worked comparison builds the separate reference table.c and query.c plus the complete wrapper shown below; it does not test your learner checkpoints. The wrapper owns an initialized DbTable behind TinyDbKit, parses each supported statement via db_parse, delegates INSERT and SELECT via db_execute, maps private statuses to stable public constants and copies a selected row only when all output pointers and capacity meet the contract. A missing/invalid/short-buffer result leaves every caller output unchanged. The client includes only tinydbkit.h; neither DbTable nor DbQuery escapes. The ELF export map restricts dynamic symbols to the four kit entry points. This is a bounded in-memory library, not full SQL, a persistence format, or a later database service. Now implement the separate learner wrapper in native/libraries/tinydb/tinydbkit.c and actually link your own unchanged CP1 and CP2 learner modules. No later checkpoint is required.",
+        "code": "#include \"tinydbkit.h\"\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    if (tinydbkit_abi() != TINYDBKIT_ABI) return 1;\n    TinyDbKit *db = NULL;\n    if (tinydbkit_open(&db) != TINYDBKIT_OK) return 2;\n    int id = -1, score = -1, exit_code = 3;\n    char name[32] = \"untouched\";\n    if (tinydbkit_statement(db, \"INSERT INTO people VALUES (8, 'Lin', 10);\",\n                             NULL, NULL, 0, NULL) != TINYDBKIT_OK) goto done;\n    if (tinydbkit_statement(db, \"SELECT * FROM people WHERE id = 8;\",\n                             &id, name, sizeof name, &score) != TINYDBKIT_OK) goto done;\n    printf(\"id=%d name=%s score=%d\\n\", id, name, score);\n    if (tinydbkit_statement(db, \"SELECT * FROM people WHERE id = 99;\",\n                             &id, name, sizeof name, &score) != TINYDBKIT_MISSING) goto done;\n    printf(\"missing retained=%d\\n\", id == 8 && score == 10 && strcmp(name, \"Lin\") == 0);\n    exit_code = 0;\ndone:\n    tinydbkit_close(db);\n    return exit_code;\n}\n",
+        "files": {
+          "main.c": "#include \"tinydbkit.h\"\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    if (tinydbkit_abi() != TINYDBKIT_ABI) return 1;\n    TinyDbKit *db = NULL;\n    if (tinydbkit_open(&db) != TINYDBKIT_OK) return 2;\n    int id = -1, score = -1, exit_code = 3;\n    char name[32] = \"untouched\";\n    if (tinydbkit_statement(db, \"INSERT INTO people VALUES (8, 'Lin', 10);\",\n                             NULL, NULL, 0, NULL) != TINYDBKIT_OK) goto done;\n    if (tinydbkit_statement(db, \"SELECT * FROM people WHERE id = 8;\",\n                             &id, name, sizeof name, &score) != TINYDBKIT_OK) goto done;\n    printf(\"id=%d name=%s score=%d\\n\", id, name, score);\n    if (tinydbkit_statement(db, \"SELECT * FROM people WHERE id = 99;\",\n                             &id, name, sizeof name, &score) != TINYDBKIT_MISSING) goto done;\n    printf(\"missing retained=%d\\n\", id == 8 && score == 10 && strcmp(name, \"Lin\") == 0);\n    exit_code = 0;\ndone:\n    tinydbkit_close(db);\n    return exit_code;\n}\n",
+          "tinydbkit.h": "#ifndef TINYDBKIT_H\n#define TINYDBKIT_H\n#include <stddef.h>\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n/* Public ABI major on the supported Linux ELF target only. */\n#define TINYDBKIT_ABI 1u\ntypedef struct TinyDbKit TinyDbKit;\nenum {\n    TINYDBKIT_OK = 0, TINYDBKIT_INVALID = 1, TINYDBKIT_DUPLICATE = 2,\n    TINYDBKIT_FULL = 3, TINYDBKIT_MISSING = 4, TINYDBKIT_NOMEM = 5\n};\nunsigned tinydbkit_abi(void);\n/* On failure, leave *out unchanged. On success, caller owns the handle. */\nint tinydbkit_open(TinyDbKit **out);\n/* INSERT leaves all output pointers/objects untouched (NULL allowed).\n * SELECT requires separate nonoverlapping caller-owned id, name, score;\n * name_capacity is the size in bytes of the provided name buffer.\n * Every failed operation preserves table and outputs. */\nint tinydbkit_statement(TinyDbKit *db, const char *statement,\n                        int *id, char *name, size_t name_capacity, int *score);\n/* Accepts NULL; release exactly once per successful open. */\nvoid tinydbkit_close(TinyDbKit *db);\n#ifdef __cplusplus\n}\n#endif\n#endif\n",
+          "tinydbkit.c": "#include \"tinydbkit.h\"\n#include \"query.h\"\n#include <stdlib.h>\n#include <string.h>\n\nstruct TinyDbKit { DbTable table; };\n\nstatic int public_status(DbStatus status) {\n    switch (status) {\n        case DB_OK: return TINYDBKIT_OK;\n        case DB_INVALID: return TINYDBKIT_INVALID;\n        case DB_DUPLICATE: return TINYDBKIT_DUPLICATE;\n        case DB_FULL: return TINYDBKIT_FULL;\n        case DB_NOT_FOUND: return TINYDBKIT_MISSING;\n    }\n    return TINYDBKIT_INVALID;\n}\nunsigned tinydbkit_abi(void) { return TINYDBKIT_ABI; }\nint tinydbkit_open(TinyDbKit **out) {\n    if (!out) return TINYDBKIT_INVALID;\n    TinyDbKit *db = malloc(sizeof *db);\n    if (!db) return TINYDBKIT_NOMEM;\n    db_init(&db->table);\n    *out = db;\n    return TINYDBKIT_OK;\n}\nint tinydbkit_statement(TinyDbKit *db, const char *statement,\n                        int *id, char *name, size_t name_capacity, int *score) {\n    if (!db || !statement) return TINYDBKIT_INVALID;\n    DbQuery q;\n    DbStatus status = db_parse(statement, &q);\n    if (status != DB_OK) return public_status(status);\n    if (q.kind == QUERY_INSERT)\n        return public_status(db_execute(&db->table, &q, NULL));\n    if (q.kind != QUERY_SELECT || !id || !name || !score)\n        return TINYDBKIT_INVALID;\n    DbRow row;\n    status = db_execute(&db->table, &q, &row);\n    if (status != DB_OK) return public_status(status);\n    size_t bytes = strlen(row.name) + 1;\n    if (bytes > name_capacity) return TINYDBKIT_INVALID;\n    memcpy(name, row.name, bytes);\n    *id = row.id;\n    *score = row.score;\n    return TINYDBKIT_OK;\n}\nvoid tinydbkit_close(TinyDbKit *db) { free(db); }\n"
+        },
+        "expected": "id=8 name=Lin score=10\nmissing retained=1",
+        "walkthrough": "The separate public caller inserts Lin, selects a copied row and then attempts a missing lookup. The last successful output stays intact; the caller closes the owned handle. Reference comparison is distinct from the learner contract.",
+        "pitfall": "Do not substitute reference table/query sources for your own when checking learner mode; do not copy a DbTable layout into the public header. Never expose a pointer into a row owned by the library.",
+        "question": "What must a failed SELECT preserve?",
+        "choices": [
+          "Only the table; output may be partially overwritten",
+          "The table and all caller-owned output objects"
+        ],
+        "answer": 1,
+        "why": "Stage a private row, validate the capacity and only then copy public result fields.",
+        "prediction": "Predict the selected row and whether a subsequent missing lookup changes it.",
+        "tryit": "Run make example EXAMPLE=building-libraries-8 for the reference comparison. Edit main.c to select ID 9 instead of 99 only in the missing lookup, predict unchanged output, and run with RUN_ONLY=1.",
+        "extension": "Complete the actual learner practice below. Run the independent caller with both shared and static builds; document a short-buffer, duplicate, full and missing case. Compare the separate reference only after attempting your own wrapper.",
+        "input": "",
+        "runtime": "native",
+        "guide": [
+          {
+            "title": "Reference comparison",
+            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. These reference modules are used only in the worked example.",
+            "command": "make example EXAMPLE=building-libraries-8"
+          },
+          {
+            "title": "Actual learner build",
+            "body": "First check your own prior table and query modules; then edit the wrapper and run the independent caller. No references are selected by --learner.",
+            "command": "make project PROJECT=tinydb\nmake project PROJECT=tinydb-query\npython3 tools/library_lab.py --learner --compiler gcc\npython3 tools/library_lab.py --learner --compiler gcc --static"
+          }
+        ]
+      }
+    }
   }
 };

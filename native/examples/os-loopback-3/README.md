@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 43.3 Incomplete EOF and bounded connection teardown
+## 44.3 Incomplete EOF and bounded connection teardown
 
 Reject incomplete EOF without losing an earlier complete frame; tear down every acquired socket.
 

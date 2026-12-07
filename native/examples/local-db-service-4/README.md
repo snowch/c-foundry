@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 78.4 Commit versus reply delivery
+## 79.4 Commit versus reply delivery
 
 A missing acknowledgement is not a rollback.
 

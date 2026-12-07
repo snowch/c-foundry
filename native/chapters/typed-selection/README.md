@@ -1,4 +1,4 @@
-# Chapter 64: Typed selection and access order
+# Chapter 65: Typed selection and access order
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Compose typed ID and score predicates on actual TinyDB tables. Use the existing 
 - Compare both actual access orders and retain full copied rows.
 - Choose an estimated first predicate while reporting actual candidates.
 
-## 64.1 Bind inclusive ID and score predicates
+## 65.1 Bind inclusive ID and score predicates
 
 A typed query shape has four bounds and two inclusive predicates.
 
@@ -96,7 +96,7 @@ make example EXAMPLE=typed-selection-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 64.2 Compose ID-first and score-first access
+## 65.2 Compose ID-first and score-first access
 
 First-predicate candidates differ even when the conjunction agrees.
 
@@ -176,7 +176,7 @@ make example EXAMPLE=typed-selection-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 64.3 Estimate and choose the first predicate
+## 65.3 Estimate and choose the first predicate
 
 A bounded estimate can choose a useful order without claiming measured cost.
 
@@ -264,10 +264,10 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Build a real conjunction action over the actual assembled app and prior analytics.
 
-1. Predict the literal four full rows and run the row oracle. Edit the upper score bound to 100 and explain the new row.
+1. Predict the literal four full rows and run the row oracle in lesson 1. Edit the upper score bound to 100 and explain the new row.
 2. Force both access orders in your actual operators.c; call db_app_range and db_app_analytics with validated existing modes.
 3. Implement AUTO with widened ID bounds and deterministic tie rule. Record actual candidate counts and copy full owned rows.
-4. Read native/projects/tinydb/OPERATORS.md; finish join composition in the next chapter before expecting the whole checkpoint to pass.
+4. Read OPERATORS.md in native/projects/tinydb; finish join composition in the next chapter before expecting the whole checkpoint to pass.
 
 ### Check your work
 
@@ -275,10 +275,10 @@ Build a real conjunction action over the actual assembled app and prior analytic
 - Distinguish estimates 9 and 1 from actual candidate counts 7 and 5.
 - Reject invalid/failed inputs without changing the prior result or app.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=typed-selection-3
+make project PROJECT=tinydb-operators
 ```
 
 Chapter workspace command: `make chapter CHAPTER=typed-selection`.

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 69.1 Publish with one POSIX writer
+## 70.1 Publish with one POSIX writer
 
 The owner publishes under the same mutex that protects copying.
 

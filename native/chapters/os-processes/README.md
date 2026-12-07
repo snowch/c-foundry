@@ -1,4 +1,4 @@
-# Chapter 38: Processes, pipes, and child status
+# Chapter 39: Processes, pipes, and child status
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ A process is a running program with its own virtual address space and operating-
 - Collect child data through a pipe without treating ordinary process variables as shared state.
 - Observe replacement of a child program and collect its termination status, including failure.
 
-## 38.1 Separate process state and pipe bytes
+## 39.1 Separate process state and pipe bytes
 
 fork creates a child process; ordinary automatic objects are not a shared communication channel.
 
@@ -130,7 +130,7 @@ make example EXAMPLE=os-processes-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 38.2 Replacing a child program and collecting status
+## 39.2 Replacing a child program and collecting status
 
 exec replaces the calling process image on success; waitpid observes termination, not successful replacement by itself.
 

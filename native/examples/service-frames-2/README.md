@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 77.2 Consume coalesced frames and reject invalid length
+## 78.2 Consume coalesced frames and reject invalid length
 
 One read can hold two frames and part of the next.
 

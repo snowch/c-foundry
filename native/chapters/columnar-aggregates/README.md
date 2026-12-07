@@ -1,4 +1,4 @@
-# Chapter 62: Filtered column aggregates
+# Chapter 63: Filtered column aggregates
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Reduce selected scores to count, sum, extrema and explicit empty state, then con
 - Compare old copied snapshot and fresh typed app action after a real table edit.
 - Count logical workload separately from setup, validation and physical measurement.
 
-## 62.1 Reduce selected scores
+## 63.1 Reduce selected scores
 
 Only selected rows contribute to aggregates.
 
@@ -95,7 +95,7 @@ make example EXAMPLE=columnar-aggregates-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.2 Retain a snapshot, refresh an app action
+## 63.2 Retain a snapshot, refresh an app action
 
 A new action must observe the actual current table, while an owned copy retains older values.
 
@@ -167,7 +167,7 @@ make example EXAMPLE=columnar-aggregates-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 62.3 Count work without claiming hardware speed
+## 63.3 Count work without claiming hardware speed
 
 Count bounded source-level work before interpreting performance.
 

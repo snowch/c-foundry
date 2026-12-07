@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 39.2 Recoverable interruption and partial writes
+## 40.2 Recoverable interruption and partial writes
 
 A partial write accepts some bytes even if a later call fails.
 
