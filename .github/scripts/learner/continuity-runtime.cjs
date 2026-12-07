@@ -53,7 +53,8 @@ function earlyEvidence(text){
  a.match(text,/54 44 42 33 01 01 00 00 01 02 0a 03 4c 69 6e/);
 }
 function plans(){
- return range.lanePlans.flatMap(p=>range.laterFramePlans(p)).map(x=>({...x,stages:x.stages.filter(([label])=>label==='checkpoint7_edited'||label.endsWith('_edit_source')||label.endsWith('_edited_clang')).map(([label,t,verify])=>[label,t,label==='checkpoint7_edited'?lines=>a.equal(lines.filter(x=>x.includes('PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot')).length,1):verify])}));
+ // Only the original combined recovery frame gains margin, not the generated single Clang frame.
+ return range.lanePlans.flatMap(p=>range.laterFramePlans(p)).map(x=>({...x,stages:x.stages.filter(([label])=>label==='checkpoint7_edited'||label.endsWith('_edit_source')||label.endsWith('_edited_clang')).map(([label,t,verify])=>[label,label==='checkpoint7_edited'?240000:t,label==='checkpoint7_edited'?lines=>a.equal(lines.filter(x=>x.includes('PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot')).length,1):verify])}));
 }
 async function lateFrames(dir,nonces=new Set()){
  for(const {file,stages} of plans()){

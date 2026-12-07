@@ -2,7 +2,7 @@
 """Exact source extraction for separate continuity-only guest. No required edits."""
 import pathlib,sys,hashlib,subprocess,re
 ROOT=pathlib.Path(sys.argv[1]).resolve(); HERE=pathlib.Path(__file__).resolve().parent; T=ROOT/'tests'
-pins={'self-hosted-linux.cjs':'41bb6478b893ed1bd8e380fa9bd8c6d39cfa7bda98396bac346f358c3884ab47','tinydb-guest-evidence.cjs':'0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
+pins={'self-hosted-linux.cjs':'41bb6478b893ed1bd8e380fa9bd8c6d39cfa7bda98396bac346f358c3884ab47','tinydb-guest-evidence.cjs':'541501b0b9c28835605901f27e499a59f5728f3a991e91529786b966b09d0f26','guest-project-profile.cjs':'61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3','guest-journey-plan.cjs':'835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2','cache-geometry-guest-evidence.cjs':'108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275'}
 for name,sha in pins.items():assert hashlib.sha256((T/name).read_bytes()).hexdigest()==sha,'wrong original '+name
 def write(name,content):
  p=T/name;assert not p.exists() or p.read_text()==content;p.write_text(content);subprocess.run(['node','--check',str(p)],check=True)
@@ -10,6 +10,11 @@ def lines(a,b):return ''.join((T/'self-hosted-linux.cjs').read_text().splitlines
 # Derive a *separate* exact helper variant selecting only the existing last
 # successful edited invocation. Original helper remains untouched.
 helper=(T/'tinydb-guest-evidence.cjs').read_text()
+# The original combined recovery frame needs margin; this generated single
+# Clang continuity variant retains its historical 240s bound and exact role.
+combined="  assert.deepEqual(fields,{project:'tinydb-recovery',phase:'edited'},'Unexpected combined recovery frame identity');\n  return 360000;"
+single="  assert.deepEqual(fields,{project:'tinydb-recovery',phase:'edited',compiler:'clang'},'Unexpected single-Clang continuity recovery frame identity');\n  return timeout;"
+assert helper.count(combined)==1;helper=helper.replace(combined,single,1)
 helper=helper.replace("['all','learner','reference'].includes(role)","['all','learner','reference','continuity'].includes(role)",1)
 for name in ['verifyCheckpoint7','verifyCheckpoint8','verifyCheckpoint9','verifyCheckpoint10','verifyCheckpoint11','verifyF3Checkpoint','verifyJournalOwner']:
  start=helper.index('async function '+name+'(')

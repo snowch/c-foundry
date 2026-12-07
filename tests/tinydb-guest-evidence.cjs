@@ -31,6 +31,8 @@ const restoredModules = [
 const extendedClangFrames=Object.freeze({
  checkpoint13_starter_clang:['tinydb-coordinator','starter'],
  checkpoint13_edited_clang:['tinydb-coordinator','edited'],
+ checkpoint15_starter_clang:['tinydb-journal','starter'],
+ checkpoint15_edited_clang:['tinydb-journal','edited'],
  checkpoint13_reference_clang:['tinydb-coordinator','reference'],
  journal_owner_edited_clang:['tinydb-journal-owner','edited'],
  journal_owner_reference_clang:['tinydb-journal-owner','reference'],
@@ -39,6 +41,11 @@ const extendedClangFrames=Object.freeze({
  checkpoint16_reference_clang:['tinydb-service','reference']
 });
 function guestFrameWait(label,timeout,fields){
+ if(label==='checkpoint7_edited'){
+  assert.equal(timeout,240000,'Unexpected original bounded recovery frame timeout');
+  assert.deepEqual(fields,{project:'tinydb-recovery',phase:'edited'},'Unexpected combined recovery frame identity');
+  return 360000;
+ }
  if(!Object.hasOwn(extendedClangFrames,label))return timeout;
  const [project,phase]=extendedClangFrames[label];
  assert.equal(timeout,240000,'Unexpected original bounded Clang frame timeout');

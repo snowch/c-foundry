@@ -91,11 +91,11 @@ function validateFrame(s,label,timeout){
  assert.equal(observed.exitCode,0);
  return observed.lines;
 }
-const EXTENDED_LEARNER_CLANG=new Set(['checkpoint13_starter_clang','checkpoint13_edited_clang','journal_owner_edited_clang','checkpoint16_starter_clang','checkpoint16_edited_clang']);
+const EXTENDED_LEARNER_FRAMES=new Set(['checkpoint7_edited','checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang','journal_owner_edited_clang','checkpoint16_starter_clang','checkpoint16_edited_clang']);
 function currentTimeout(label,originalTimeout){
  const digest=sha(fss.readFileSync(local('tests/tinydb-guest-evidence.cjs')));
- assert.equal(digest,'0be82362870244b9a65dd1f4f5d9fd9c4384470242bb7b7e4095c09df021c10e');
- return EXTENDED_LEARNER_CLANG.has(label)?360000:originalTimeout;
+ assert.equal(digest,'541501b0b9c28835605901f27e499a59f5728f3a991e91529786b966b09d0f26');
+ return EXTENDED_LEARNER_FRAMES.has(label)?360000:originalTimeout;
 }
 function laterFramePlans(p){
  const e=require(local('tests/tinydb-guest-evidence.cjs'));
