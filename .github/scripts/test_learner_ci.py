@@ -1,0 +1,151 @@
+"""Required learner static/transport controls. Synthetic receipts are never guest proof."""
+import copy
+import hashlib
+import os
+import shutil
+import subprocess
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import learner_ci as ci
+from pages_ci import JOB_NAMES,SITE_JOBS,file_sha
+
+class LearnerCI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo=Path.cwd();cls.value=ci.lock(cls.repo)
+        cls.identity={"commit":"a"*40,"tree":"b"*40,"plan":"c"*64}
+        cls.run_id="123";cls.attempt=2
+
+    def builder(self,attempt=None,run=None):
+        a=attempt or self.attempt;r=run or self.run_id
+        return {"site":"d"*64,"receipt":"e"*64,"plan":self.identity["plan"],"commit":self.identity["commit"],"artifact":ci.artifact_name(r,a)}
+
+    def needs(self):
+        b=self.builder();d={ci.BUILDER:{"result":"success","outputs":b}}
+        for r,j in ci.JOBS.items():d[j]={"result":"success","outputs":{**b,"coverage":ci.coverage(self.value,r),"evidence":"f"*64}}
+        return d
+
+    def test_exact_reviewed_source_inventory_and_plan(self):
+        self.assertEqual(self.value["full"],ci.FULL)
+        self.assertEqual(len(set(ci.ROLES)),6)
+        self.assertEqual(sum(self.value["roles"][r]["links"] for r in ci.ROLES[1:5]),60)
+        self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ci.ROLES[1:5]),605)
+        with patch.object(ci,"LOCK_SHA256","0"*64),self.assertRaises(ValueError):ci.lock(self.repo)
+        original=ci.file_sha
+        with patch.object(ci,"file_sha",side_effect=lambda p:"0"*64 if str(p).endswith("tests/self-hosted-linux.cjs") else original(p)):
+            with self.assertRaises(ValueError):ci.lock(self.repo)
+        self.assertEqual(self.value["inventory"]["files"],1465)
+
+    def test_generated_exact_helpers_cleanup_and_dynamic_bundle(self):
+        bundle=self.repo/ci.SOURCE_ARCHIVE
+        identity={"bundle_sha256":file_sha(bundle),"inventory_sha256":self.value["inventory"]["sha256"]}
+        before={name:file_sha(self.repo/name) for name in self.value["sources"]}
+        with ci.generated(self.repo,ci.environment(self.repo,identity)):
+            self.assertTrue(all((self.repo/"tests"/n).is_file() for n in ci.GENERATED))
+        self.assertTrue(all(not (self.repo/"tests"/n).exists() for n in ci.GENERATED))
+        with self.assertRaises(RuntimeError):
+            with ci.generated(self.repo,ci.environment(self.repo,identity)):raise RuntimeError("unit failure")
+        self.assertTrue(all(not (self.repo/"tests"/n).exists() for n in ci.GENERATED))
+        self.assertEqual(before,{name:file_sha(self.repo/name) for name in self.value["sources"]})
+
+    def test_sidecar_exact_site_bundle_and_producer_nonce(self):
+        # Tiny synthetic release for original independent site oracle, not a
+        # real course or guest build. Actual canonical bundle bytes are copied.
+        with tempfile.TemporaryDirectory() as tmp:
+            repo=Path(tmp);bundle=repo/ci.SOURCE_ARCHIVE;bundle.parent.mkdir(parents=True)
+            shutil.copyfile(self.repo/ci.SOURCE_ARCHIVE,bundle)
+            site=repo/".build/site";site.mkdir(parents=True)
+            release_id="8"*64;name="assets/c-foundry-browser.tar.gz";data=bundle.read_bytes()
+            for relative in (name,"releases/"+release_id+"/"+name):
+                p=site/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+            m={"schema":1,"id":release_id,"commit":self.identity["commit"],"bytes":len(data),
+                "files":[{"path":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}]}
+            text=json.dumps(m)
+            (site/"release.json").write_text(text);(site/"releases"/release_id/"release.json").write_text(text)
+            (site/"sw.js").write_text("// unit only")
+            archive=repo/"unit.tar";archive.write_text("unit")
+            outputs=self.builder();outputs["site"]=ci.fingerprint(site,self.identity["commit"])
+            producer={**self.identity,"schema":1,"site":outputs["site"],"run_id":self.run_id,
+                "producer_attempt":self.attempt,"artifact":outputs["artifact"],"tar_sha256":file_sha(archive),"nonce":"1"*64}
+            side=ci.sidecar(repo,self.value,self.identity,producer,outputs,archive)
+            self.assertEqual(side["bundle_sha256"],file_sha(bundle));self.assertEqual(side["tar_bytes"],archive.stat().st_size)
+            self.assertEqual(side["release_sha256"],file_sha(site/"release.json"))
+            self.assertEqual(side["worker_sha256"],file_sha(site/"sw.js"))
+            self.assertNotEqual(side["nonce"],ci.sidecar(repo,self.value,self.identity,{**producer,"nonce":"2"*64},outputs,archive)["nonce"])
+            with self.assertRaises(ValueError):ci.sidecar(repo,self.value,self.identity,producer,{**outputs,"site":"0"*64},archive)
+            bundle.write_bytes(data+b"changed")
+            with self.assertRaises(ValueError):ci.sidecar(repo,self.value,self.identity,producer,outputs,archive)
+
+    def test_exact_raw_profile_keys_types_roles(self):
+        subprocess.run(["node",".github/scripts/learner/profile-schema-test.cjs"],check=True)
+
+    def test_current_dependencies_fail_closed(self):
+        good=self.needs();self.assertEqual(ci.verify_dependencies(good,self.identity,self.value,self.run_id,self.attempt),self.builder())
+        for key in good:
+            bad=copy.deepcopy(good);bad.pop(key)
+            with self.assertRaises(ValueError):ci.verify_dependencies(bad,self.identity,self.value,self.run_id,self.attempt)
+        for status in ("failure","cancelled","skipped"):
+            for key in good:
+                bad=copy.deepcopy(good);bad[key]["result"]=status
+                with self.assertRaises(ValueError):ci.verify_dependencies(bad,self.identity,self.value,self.run_id,self.attempt)
+        bad=copy.deepcopy(good);bad["unexpected"]={"result":"success"}
+        with self.assertRaises(ValueError):ci.verify_dependencies(bad,self.identity,self.value,self.run_id,self.attempt)
+        for outputs in (self.builder(1),self.builder(2,"124")):
+            bad=copy.deepcopy(good);bad[ci.BUILDER]["outputs"]=outputs
+            with self.assertRaises(ValueError):ci.verify_dependencies(bad,self.identity,self.value,self.run_id,self.attempt)
+
+    def test_same_run_package_lineage_and_retry(self):
+        def make(b):
+            n={k:{"result":"success","outputs":{"site":b["site"]} if k in SITE_JOBS else {}} for k in JOB_NAMES}
+            n["browser-checks"]["outputs"]=b
+            n["guest-checks"]["outputs"]={**b,"coverage":ci.coverage(self.value)}
+            return n
+        for b in (self.builder(),self.builder(1)):
+            good=make(b);ci.package_lineage(good,self.identity,self.value,self.run_id,self.attempt)
+            for key,value in (("receipt","0"*64),("coverage","0"*64),("site","0"*64),("artifact",ci.artifact_name("999",1))):
+                bad=copy.deepcopy(good);bad["guest-checks"]["outputs"][key]=value
+                with self.assertRaises(ValueError):ci.package_lineage(bad,self.identity,self.value,self.run_id,self.attempt)
+        bad=make(self.builder());bad["guest-checks"]["result"]="skipped"
+        with self.assertRaises(ValueError):ci.package_lineage(bad,self.identity,self.value,self.run_id,self.attempt)
+
+    def test_exact_raw_role_inventory_and_coherent_wrong_identity(self):
+        # Tiny structural fixtures only: no actual browser/guest or outcomes.
+        for role in ci.ROLES:
+            with tempfile.TemporaryDirectory() as tmp:
+                d=Path(tmp);builder=self.builder()
+                producer={**self.identity,"schema":1,"site":builder["site"],"run_id":self.run_id,
+                    "producer_attempt":self.attempt,"artifact":builder["artifact"],"tar_sha256":"1"*64,"nonce":"2"*64}
+                for name in ci.role_files(role,self.value):
+                    p=d/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("synthetic control only")
+                (d/"build.json").write_text(json.dumps(producer))
+                builder["receipt"]=file_sha(d/"build.json")
+                identity={"commit":builder["commit"],"site":builder["site"],"nonce":"3"*32,"unit_only":True}
+                (d/"learner.json").write_text(json.dumps(identity))
+                actual=d/role/"receipt.json";actual.write_text(json.dumps({"commit":identity["commit"],"site":identity["site"],"run":identity["nonce"]}))
+                def reseal():
+                    file=d/ci.RECEIPT
+                    if file.exists():file.unlink()
+                    file.write_text(json.dumps(ci.receipt_data(d,role,self.value,identity,builder,receipt_present=False)))
+                    return {**builder,"coverage":ci.coverage(self.value,role),"evidence":file_sha(file)}
+                outputs=reseal()
+                def check(out=outputs):ci.verify_role(d,role,self.value,identity,builder,out,self.identity,self.run_id,self.attempt)
+                check()
+                bad={**outputs,"coverage":"0"*64}
+                with self.assertRaises(ValueError):check(bad)
+                old=(d/"runner.log").read_bytes();(d/"runner.log").write_bytes(b"tampered")
+                with self.assertRaises(ValueError):check()
+                (d/"runner.log").write_bytes(old)
+                extra=d/"unexpected";extra.write_text("wrong")
+                with self.assertRaises(ValueError):check()
+                extra.unlink()
+                (d/"runner.log").unlink();(d/"runner.log").symlink_to("build.json")
+                with self.assertRaises(ValueError):check()
+                (d/"runner.log").unlink();(d/"runner.log").write_bytes(old)
+                actual.write_text(json.dumps({"commit":identity["commit"],"site":identity["site"],"run":"9"*32}))
+                new=reseal()
+                with self.assertRaises(ValueError):check(new)
+
+if __name__=="__main__":unittest.main()
