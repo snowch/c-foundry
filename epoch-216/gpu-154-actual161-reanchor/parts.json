@@ -1,0 +1,44 @@
+{
+  "scope": "Immutable exact evidence-only local reanchor, no normal branch publication",
+  "base": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+  "final": "7c62ebb7035f8c93d0776570d18c24d72df27b8c",
+  "tree": "dee5c47872e32fe3688d664a919439422c5ed49a",
+  "inventory": [
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/optional-154-actual161-corrected.bundle",
+      "sha256": "25119b5d0026e404a1b81183e13caaaba43efc5d684d538c56ee7acbf2cb7cb6",
+      "bytes": 375340,
+      "blob": "533563f65e757554f09c9725f1cda6f76b4f688f"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/final-manifest.json",
+      "sha256": "26d2d8a3f794e8e6af15cfdee3f90d444c6d37089ea008b073dabc6fc62bad7b",
+      "bytes": 22229,
+      "blob": "41791b3d205da47cfb4ba3d0443e64af5311331f"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/final-stage-map.json",
+      "sha256": "53490d16fda2a4326a28979521d168cbcd054c9d15028379d906f4e23228bbf5",
+      "bytes": 12436,
+      "blob": "bf7cb93866cf7057097e677b939d5b30e294ae74"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/HANDOFF.md",
+      "sha256": "486974e852bf06ecf02c316a90457eff3617cbd73c3de48775ecc32a78eac556",
+      "bytes": 9508,
+      "blob": "c646f647af4b320834c7d0f4f06bacbeb2925a45"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/qualification-preparation.json",
+      "sha256": "04d0eecdb8d7aa8a9bfa794e1e8a683fbb6f8892dda4f5f582fa11c63878fbf7",
+      "bytes": 29928,
+      "blob": "dbfb4fa8d0cc90b6ebf19fb77b317afc8ac3e2ca"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-reanchor/REVIEW-INDEPENDENT-PASS.md",
+      "sha256": "0b8c342e93fe8154059fcf58bc2f7f2dc39a177babc85fedec48ebadcfdb29e4",
+      "bytes": 3807,
+      "blob": "6879e7e9e2c15194bc4846a74f52856f6c30ea8f"
+    }
+  ]
+}

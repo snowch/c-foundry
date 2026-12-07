@@ -1,0 +1,263 @@
+[
+  {
+    "old": "87c000386fcef6cd2ab00e3c81fdb7b86623e2b3",
+    "old_tree": "317c102a03a7726f4f85b734405431ad34f05d48",
+    "new": "84a2dc819227bc12c5640af8111612208293f037",
+    "tree": "ab8552ce42c07890398d692ad31e819571b89ca1",
+    "parent": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+    "changed_paths": [
+      "README.md",
+      "dist/course-presentation.js",
+      "dist/part12.css",
+      "dist/part12.html",
+      "dist/part12.js",
+      "docs/course-audit/shared-course-hubs.json",
+      "docs/course-audit/shared-navigation.json",
+      "docs/gpu/part12-course-integration.md",
+      "tests/course-hubs-audit.cjs",
+      "tests/optional-part12-browser.cjs",
+      "tests/optional-part12.cjs",
+      "tests/shared-navigation-audit.cjs"
+    ],
+    "audits": {
+      "docs/course-audit/shared-course-hubs.json": {
+        "old_rows": 3563,
+        "new_rows": 3570,
+        "added_rows": 7,
+        "changed_prior": []
+      },
+      "docs/course-audit/shared-navigation.json": {
+        "old_rows": 32191,
+        "new_rows": 32218,
+        "added_rows": 27,
+        "changed_prior": [
+          {
+            "route": "contents search c",
+            "field": "status/#text[0]",
+            "old": {
+              "route": "contents search c",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "Showing 20 of 535 matches. Narrow your search.",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            },
+            "new": {
+              "route": "contents search c",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "Showing 20 of 536 matches. Narrow your search.",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "old": "d71ac4afb6814555dbcfdcbd464d254865e5b728",
+    "old_tree": "617b561d44b1b3696deb6e4bbcda79a7408584b9",
+    "new": "e2651bf7679b91ab71a2780b15d0f676284c6dc4",
+    "tree": "c40c9df5d854ee9133ed2f8c5739b45f639ddd3b",
+    "parent": "84a2dc819227bc12c5640af8111612208293f037",
+    "changed_paths": [
+      "README.md",
+      "dist/course-presentation.js",
+      "dist/part12.html",
+      "docs/course-audit/shared-navigation.json",
+      "docs/gpu/part12-course-integration.md",
+      "tests/optional-part12-browser.cjs",
+      "tests/optional-part12.cjs",
+      "tests/shared-navigation-audit.cjs"
+    ],
+    "audits": {
+      "docs/course-audit/shared-navigation.json": {
+        "old_rows": 32218,
+        "new_rows": 32368,
+        "added_rows": 150,
+        "changed_prior": [
+          {
+            "route": "contents search gpgpu-sim cuda",
+            "field": "status/#text[0]",
+            "old": {
+              "route": "contents search gpgpu-sim cuda",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "1 match",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            },
+            "new": {
+              "route": "contents search gpgpu-sim cuda",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "2 matches",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            }
+          },
+          {
+            "route": "contents search gpgpu-sim cuda",
+            "field": "result count",
+            "old": {
+              "route": "contents search gpgpu-sim cuda",
+              "field": "result count",
+              "kind": "count",
+              "original": null,
+              "replacement": "1",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            },
+            "new": {
+              "route": "contents search gpgpu-sim cuda",
+              "field": "result count",
+              "kind": "count",
+              "original": null,
+              "replacement": "2",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            }
+          },
+          {
+            "route": "contents search c",
+            "field": "status/#text[0]",
+            "old": {
+              "route": "contents search c",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "Showing 20 of 536 matches. Narrow your search.",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            },
+            "new": {
+              "route": "contents search c",
+              "field": "status/#text[0]",
+              "kind": "text",
+              "original": null,
+              "replacement": "Showing 20 of 542 matches. Narrow your search.",
+              "disposition": "add",
+              "rationale": "Inventory actual bounded local concept search, result/prerequisite destinations, shareable owner location and focus without inferring completion or mastery."
+            }
+          }
+        ]
+      }
+    },
+    "audit_execution": "Generated complete ledger, stopped full navigation mutation suite at 17.03/17.18GiB cgroup; separate lower-memory current check follows."
+  },
+  {
+    "old": "2eec42590ada0993a82695a846ff418cab747ddf",
+    "old_tree": "293faa720c117d42743d01a23d0ee293e1ed33b8",
+    "new": "7b08214a4a0c3840425c733cef5cbcdcf8609670",
+    "tree": "b23f07101458d6df46ce1497eccc514f00c89254",
+    "parent": "e2651bf7679b91ab71a2780b15d0f676284c6dc4",
+    "changed_paths": [
+      "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "dist/assets/optional-tinydb-gpu-unpack.py",
+      "dist/part12.html",
+      "docs/gpu/part12-course-integration.md",
+      "optional/tinydb-gpu/OPTIONAL-GPU-README.md",
+      "optional/tinydb-gpu/apply_project.py",
+      "optional/tinydb-gpu/build_export.py",
+      "optional/tinydb-gpu/prepare_qualification.py",
+      "optional/tinydb-gpu/source-provenance.json",
+      "optional/tinydb-gpu/source/docs/gpu/ACCEPTANCE.md",
+      "optional/tinydb-gpu/source/docs/gpu/GPU.md",
+      "optional/tinydb-gpu/source/docs/gpu/GROUP.md",
+      "optional/tinydb-gpu/source/docs/gpu/JOIN.md",
+      "optional/tinydb-gpu/source/docs/gpu/NEXT-ACCEPTANCE.md",
+      "optional/tinydb-gpu/source/historical-workflows/tinydb-gpu-sim-part12.yml",
+      "optional/tinydb-gpu/source/historical-workflows/tinydb-gpu-sim-phase0.yml",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu-group-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu-group.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu-join-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu-join.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/.reference/gpu.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-device-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-device.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-device-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-device.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-owner-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-run.sh",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-group.md",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-cuda.cu",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-device-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-device.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-owner-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-run-cpu.sh",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-join.md",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-owner-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu-tests.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu.c",
+      "optional/tinydb-gpu/source/native/projects/tinydb/gpu.h",
+      "optional/tinydb-gpu/source/native/projects/tinydb/run-gpu-cpu.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/Dockerfile",
+      "optional/tinydb-gpu/source/tools/gpu-sim/PART12.md",
+      "optional/tinydb-gpu/source/tools/gpu-sim/README.md",
+      "optional/tinydb-gpu/source/tools/gpu-sim/artifact-budget.py",
+      "optional/tinydb-gpu/source/tools/gpu-sim/check-launch.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/in-container.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/part12-case.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/part12-in-container.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/part12-launch.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/part12-snapshot.py",
+      "optional/tinydb-gpu/source/tools/gpu-sim/part12.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/phase0.sh",
+      "optional/tinydb-gpu/source/tools/gpu-sim/snapshot.py",
+      "optional/tinydb-gpu/source/tools/run_tinydb_gpu_part12_sim.sh",
+      "optional/tinydb-gpu/source/tools/run_tinydb_gpu_sim.sh",
+      "optional/tinydb-gpu/unpack_export.py",
+      "tests/optional-gpu-export-browser.cjs",
+      "tests/optional-gpu-export.py"
+    ],
+    "audits": {},
+    "retarget_only_vs_provisional": [
+      "optional/tinydb-gpu/source-provenance.json",
+      "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "dist/assets/optional-tinydb-gpu-source-manifest.json"
+    ],
+    "changed_archive_members": [
+      "c-foundry-optional-tinydb-gpu/source-provenance.json"
+    ]
+  },
+  {
+    "old": "5399cc550a90ce53f86dbc6c9a7ccb0ad98a9dab",
+    "old_tree": "27e75221a3c18103ea6b8b68ed0d2b2af6e0c957",
+    "new": "7c62ebb7035f8c93d0776570d18c24d72df27b8c",
+    "tree": "dee5c47872e32fe3688d664a919439422c5ed49a",
+    "parent": "7b08214a4a0c3840425c733cef5cbcdcf8609670",
+    "changed_paths": [
+      "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "dist/part12.html",
+      "docs/gpu/part12-course-integration.md",
+      "optional/tinydb-gpu/OPTIONAL-GPU-README.md",
+      "optional/tinydb-gpu/apply_project.py",
+      "tests/optional-gpu-export.py"
+    ],
+    "audits": {},
+    "retarget_only_vs_provisional": [
+      "optional/tinydb-gpu/source-provenance.json",
+      "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "dist/assets/optional-tinydb-gpu-source-manifest.json"
+    ],
+    "changed_archive_members": [
+      "c-foundry-optional-tinydb-gpu/source-provenance.json"
+    ]
+  }
+]

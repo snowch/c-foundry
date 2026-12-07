@@ -1,0 +1,940 @@
+{
+  "schema": 1,
+  "scope": "prepared only; no simulator or physical accelerator execution",
+  "prepared_course_predecessor": "e2651bf7679b91ab71a2780b15d0f676284c6dc4",
+  "core_archive": {
+    "path": "dist/assets/c-foundry-browser.tar.gz",
+    "root": "c-foundry",
+    "bytes": 1852829,
+    "sha256": "bfcd31e92dc555ad818116dc37f5a098e55818b2d7d76aa75fab6a8a9f4995dc",
+    "tinydb_project_members": 98,
+    "git_blob": "78f379c9c825d1c6a4aacfcbd969be01c73eeb93"
+  },
+  "source_provenance_sha256": "04221b2bd3ce032c38712e5d912ff9a28c4f3eeb807efdadb4d98920c261426b",
+  "files": [
+    {
+      "path": "OPTIONAL-GPU-README.md",
+      "bytes": 11857,
+      "sha256": "b5afc79a3709c19eb086f719823a86002c0166cc33efe5e0fedc98ac64ba7b29",
+      "mode": 420
+    },
+    {
+      "path": "docs/gpu/ACCEPTANCE.md",
+      "bytes": 19141,
+      "sha256": "8b3efbba23216c1d825a7acb0b2e65741d5d6f3bfcfcd4c779499aa5c5f7ac1e",
+      "mode": 420
+    },
+    {
+      "path": "docs/gpu/GPU.md",
+      "bytes": 28401,
+      "sha256": "573f438da798430bae629ca8e283d89cab8bf418ebaea66a9ed789af806a4ae7",
+      "mode": 420
+    },
+    {
+      "path": "docs/gpu/GROUP.md",
+      "bytes": 15079,
+      "sha256": "58b3a51d2086b623aa256e9e779ff0eaa6c3d1849436d14a060a0e105d3ec26f",
+      "mode": 420
+    },
+    {
+      "path": "docs/gpu/JOIN.md",
+      "bytes": 14520,
+      "sha256": "043d620afd66e1a0b4561766fe93bf7b6e26bb5d83f11897ed7935c4b181c679",
+      "mode": 420
+    },
+    {
+      "path": "docs/gpu/NEXT-ACCEPTANCE.md",
+      "bytes": 14994,
+      "sha256": "867a4eabdcebddb579cdbfc1b1a77014a5f2367558fdba070938b6c8403c779f",
+      "mode": 420
+    },
+    {
+      "path": "historical-workflows/tinydb-gpu-sim-part12.yml",
+      "bytes": 1992,
+      "sha256": "9c3e87f4001b9cdb61507e8cff4bf13eb49ba30a4aa2e2c56c6b0ae465d92593",
+      "mode": 420
+    },
+    {
+      "path": "historical-workflows/tinydb-gpu-sim-phase0.yml",
+      "bytes": 1968,
+      "sha256": "a383e183b08e571663f1c3a3616e53a41a40b889815a1c1c48bba5edd256c222",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/analytics.c",
+      "bytes": 3742,
+      "sha256": "353c19cbbe39da4baf3ea4fd057b7b2f228d09af3c8e83a2bf25799758d0c878",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/app.c",
+      "bytes": 2166,
+      "sha256": "f9460c398c4613c2d235f4fb013799c39fda3715be16743796fcacd2572008e3",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/column-portable.c",
+      "bytes": 2438,
+      "sha256": "7b294c8214f577570f87098b95f75c44bffadba8055a9065c5c255d6696935b6",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/column.c",
+      "bytes": 3361,
+      "sha256": "1b35207ce87b392372fdc4a0a2a6a666e8297db64b05692fc730e9cacb80d7e0",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/coordinator.c",
+      "bytes": 15212,
+      "sha256": "e3d208d3e88312c4d4cfd28d809fd81f15d0cd26ade37fd087406ba1f3284a74",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-cuda.cu",
+      "bytes": 3714,
+      "sha256": "24f941d9fafb4fc7a03d5fda96061a358dc98e7d8afe8ec675f5e700f7f98e29",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-group-cuda.cu",
+      "bytes": 3700,
+      "sha256": "76307f0f158197ec371c41d911ad26bc0e63a16224614a3160630a6f110966ab",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-group.c",
+      "bytes": 5367,
+      "sha256": "da5c8d901b80b42a643b2883d5fdb3cc8d068aaceb7e1423b846ce50a5af11b0",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-join-cuda.cu",
+      "bytes": 3544,
+      "sha256": "3dadc2ac3fd4dce84c722a4f4b1673bda4a6c6ae5cf74d461e805a22ee567fc7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu-join.c",
+      "bytes": 6194,
+      "sha256": "764662a76078d89796cfac3c52de6495934474f1b2886bb15e004c1a75501d40",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/gpu.c",
+      "bytes": 4901,
+      "sha256": "12aea0eae67417d614f61194c08d0cf4f1eb07737cd8fa44ff00761559500ae8",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/index.c",
+      "bytes": 4296,
+      "sha256": "9b970a69cf880bb196831ee49b807336719ed11498ee3f923d4c4cc6a322ea97",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/journal.c",
+      "bytes": 6927,
+      "sha256": "52a5966644988471a347150458171a097c7893e9c03506f5ce01ea68133a1b37",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/operators.c",
+      "bytes": 8252,
+      "sha256": "dbe523e8aa30c6548d2e35a829dbab5c3eb7177a69b73587493d71cde64d88b3",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/pager.c",
+      "bytes": 5372,
+      "sha256": "9ce9af171a7cbad415d40caa8eab6abd7ba3592ab9a0f803918f5544adbd2b7d",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/persistence.c",
+      "bytes": 3722,
+      "sha256": "a0779357ee8e159647226b049c9dea842a5323ab4ed7ce499c604162df1b967c",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/planner.c",
+      "bytes": 3056,
+      "sha256": "4bfe7f97fd570a7fe19bc123d682863a69425b6861b556dc57543592e9c1a680",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/query.c",
+      "bytes": 3020,
+      "sha256": "d19d91ddc59333a9861a404a3a841d9871c2d335913540126da320ad4c138a87",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/recovery.c",
+      "bytes": 4414,
+      "sha256": "dbdb08b3111753af7bab337488ade7bed5e737530f320e736742e93f7ff0b7ba",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/service.c",
+      "bytes": 11393,
+      "sha256": "4229c7daf0291d44028e3692e243a40f9ca670d73e685415fbd687a56e5d154b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/table.c",
+      "bytes": 1776,
+      "sha256": "ef698f8913e1825b12c9b2a9c4236a40d69425f3f0451d35ad70b9fd6a3e2fb4",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/transaction.c",
+      "bytes": 2023,
+      "sha256": "93c74bfcd115c30994a331e32ed5597bc9be020c3bb659651d4699fcad58a769",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/.reference/versions.c",
+      "bytes": 3976,
+      "sha256": "86eb20b6dd1f1ca8da137fcb2ad69233230ff804180328aa918bc7337280343e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/ANALYTICS.md",
+      "bytes": 13603,
+      "sha256": "7eb513c10fb1861396267e9547dea28082c00d493958f3182beaeb2013eff1df",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/APP.md",
+      "bytes": 3979,
+      "sha256": "d6bbf53dbd530de3baba24eb554d00a4a1b1415ddb088785669fa59852a1ac83",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/COLUMN.md",
+      "bytes": 4970,
+      "sha256": "967860870534a0abaa59b591be4aee4e3ed39f89e584e37f1d1c119c14f75312",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/COORDINATOR.md",
+      "bytes": 6991,
+      "sha256": "dfaf6c7238d85bbbf8d2186c5ca0900e324b13e85c44cb0bc33c8202b49b9cf3",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/INDEX.md",
+      "bytes": 6447,
+      "sha256": "0f121dc7c9550ef5aebed50c8f9cd98772d90159097dce97be23a8e51eee065a",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/JOURNAL.md",
+      "bytes": 4983,
+      "sha256": "b609e079f6c189bc6f6e507b429bd4e8c4a24d470320fc4aa19cf2f04db5f264",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/OPERATORS.md",
+      "bytes": 12665,
+      "sha256": "de5e5f47306133024fe4653fff9f138d3138e62cbbc96e4ff9ae9ec3cddb2dd6",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/PAGER.md",
+      "bytes": 7295,
+      "sha256": "d47560d15290c0e485c9d3f43be787fb27c5879e2d75ad22a47b5006e7893171",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/PERSISTENCE.md",
+      "bytes": 6755,
+      "sha256": "ecfd0c5fb11e230d2d0757438a8de6be120e46a2fb3f8aeb5dcf31fa31cb5028",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/PLANNER.md",
+      "bytes": 3468,
+      "sha256": "4840a5236560f130047b25aceedcdee3aeac922c73e240e68ec7e2ab956ef8bc",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/QUERY.md",
+      "bytes": 4730,
+      "sha256": "84ebd7d7a822f210f5d3e615b75e702a804fe838dfd055a7e203678b9e00a744",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/README.md",
+      "bytes": 4560,
+      "sha256": "737a458b484b8e2e74704488e2b8e05a8ef60adcf36367c8532eeb1c89a0a7e0",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/RECOVERY.md",
+      "bytes": 3835,
+      "sha256": "c64bd43516078d8d7855250d5bd78bd67dc2cb1d3d0b0bd904428ed3a0307813",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/SERVICE.md",
+      "bytes": 6494,
+      "sha256": "4b664e728c11d2a3b9b5a6cbb8ede897bb48a2233865914f1ef501f0522bb1c1",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/TRANSACTION.md",
+      "bytes": 2807,
+      "sha256": "031bfcafe7972f745f4ed790a02d876c888972293921d72b9b67e6771b3f8de7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/VERSIONS.md",
+      "bytes": 2633,
+      "sha256": "4370594dedeb9a1ab2d17823806d4b725c23f3ccef1fb2e13d9b65e35f33245f",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics-column-observer.c",
+      "bytes": 1045,
+      "sha256": "85ee4ca7a5ca4b1cd809699bf2f605d5c67852a4c6711d7c8bfa95cb96eda9dd",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics-column-observer.h",
+      "bytes": 551,
+      "sha256": "5734f21c95d5ba0f8d25d6def769955e6ab465ab68b8a420c6b6539b4427e8a4",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics-packed-observer.h",
+      "bytes": 418,
+      "sha256": "fcbc6d3dac4635fb60e135edcc64570cb0a40e3bb68846c65058e4fe043064d4",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics-tests.c",
+      "bytes": 11143,
+      "sha256": "815e10f61b0bc32f2457671215fd7f3976137d809a8fa6d42ca22b292ffdef9f",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics.c",
+      "bytes": 1044,
+      "sha256": "cfc4bb760a670510f81633746c0e33204b1233df4f6863c224c0288e6374bfe1",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/analytics.h",
+      "bytes": 1503,
+      "sha256": "e1b21b28f8ac02646a8828849e73fa5a9958fc05b006def055185c77d2843378",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/app-tests.c",
+      "bytes": 10065,
+      "sha256": "f2ffdf43ab6de4077dac43ba8eaa00287bf43e693bf0d423fb09c037032be8b8",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/app.c",
+      "bytes": 1414,
+      "sha256": "a72b0bec1bc9b88243f9d38c83eb92c3c55eff5e8b55e0f7ddea103571b6ac59",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/app.h",
+      "bytes": 2257,
+      "sha256": "db6ddc8c478289b06ef7215733d69eb2e8f3fa83394e0e7cebe2354ef2c8a9e2",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/column-tests.c",
+      "bytes": 8417,
+      "sha256": "f3bcb5ef9102e1028d06cae896459a0faeb394c67c35cff9e28d72140449224f",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/column.c",
+      "bytes": 897,
+      "sha256": "c4d2048ab8331852de6eb8d004ced399e0fd294539d0cdcd0422c481a7df32dd",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/column.h",
+      "bytes": 1941,
+      "sha256": "bd0dc9e2fe7d499582a102a7e8cb765605f4f234d6af07273c7475d868300041",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-test-adapter.c",
+      "bytes": 4260,
+      "sha256": "f6a9882b0f5f2310f33c071cc7cbe9bc34af8dce9099593a031ee2a565fba487",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-test-hooks.h",
+      "bytes": 871,
+      "sha256": "1cf552c04c6e15ef666930b06346bedcf5a2dfa30ec355965e4d77cb24015c29",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-tests.c",
+      "bytes": 18054,
+      "sha256": "aa6442c1cc9a00c019fb615bf1be9ecb83e9e01e00c148916ff8a07f065834a2",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.c",
+      "bytes": 3895,
+      "sha256": "d52f8a12a57955eed4231c8950648cf7b06394b1c23725bd2ffb8340310d6d7d",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.h",
+      "bytes": 4769,
+      "sha256": "05d0571219654601b5321ba10c00852531db1360f6519755f96e330c9a632c6b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-cuda.cu",
+      "bytes": 3793,
+      "sha256": "a499947cd8ebeae1bba74e190047943ddb5d22e271196416b15a7ab80a46ab34",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-device-tests.c",
+      "bytes": 2045,
+      "sha256": "00b055e2017769d95f3d405a49609a5145cf7c6254405755a6171e3dae8c18f8",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-device.h",
+      "bytes": 1132,
+      "sha256": "0beef88b9ecee86733d6d3c2247fa121b6dc99a3723a0c9828a39bea5637bc68",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-cuda.cu",
+      "bytes": 3729,
+      "sha256": "7852d536dbbcc6a5f73810368032f0d415d3512a53edfec819f2d515c65d4cdb",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-device-tests.c",
+      "bytes": 3183,
+      "sha256": "2c63c13ee8b41b5fa91f325112f65c78e1f70047a56e507846573060cfe9b549",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-device.h",
+      "bytes": 1267,
+      "sha256": "a2918217edb5334403bb39a51e8e4b4e5f2cb4e01fc71d84d1a7398c8d236f9e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-owner-tests.c",
+      "bytes": 3423,
+      "sha256": "5c00365dfc058a3e8b935e19803fbdd7a733b7d9ead55bb67f31924ba97c8ece",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-run.sh",
+      "bytes": 1605,
+      "sha256": "38b11221a1f3486940f16d917f8325bc803c55b7d615878804eb86d4dd4662a7",
+      "mode": 493
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group-tests.c",
+      "bytes": 11167,
+      "sha256": "048f1c6ec7ead7d3abc4cad15289c63486023e55dc3728eb5bfbd985ec9b4a74",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.c",
+      "bytes": 5358,
+      "sha256": "d684b5a51fd0c9218d04b198c356240bdb647edf37f964c5ac542355319e58d8",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.h",
+      "bytes": 1907,
+      "sha256": "118dcd36e6bfd1a0ca5ae47b4de825880b6a7d97411a0ab07b7753059bb74d8b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-group.md",
+      "bytes": 5430,
+      "sha256": "0ba898b029879ea4bf89dd32b0a5372938afcd857bb028ace72fec55c2f1d361",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-cuda.cu",
+      "bytes": 3643,
+      "sha256": "6b6a241ba356b5e199ccebd07a19b36e27ac01b31d53acb3e4cd498052b73b50",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-device-tests.c",
+      "bytes": 2277,
+      "sha256": "0d5f647326b517625df2447cc0e7f4fc47b709c1fd4efa4a3d3a790362f68c18",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-device.h",
+      "bytes": 744,
+      "sha256": "b0961fab12f06c64b0e6132e7dc81ba23c81c77bf2a9f048a960f8b45159bf2b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-owner-tests.c",
+      "bytes": 2955,
+      "sha256": "22b354f37c17adff92c8d702ae57057777294c3c7fcd3ad475df54fdff9cc4e4",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-run-cpu.sh",
+      "bytes": 1551,
+      "sha256": "be5bba90b9cc8d45826cf6446f23f07944701597399a61ecc0592583cf207f5e",
+      "mode": 493
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join-tests.c",
+      "bytes": 10018,
+      "sha256": "11a5e780d4d33808e6e2e1ef6922406e0c42494cc8b67cf85e3cfcac31e85311",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.c",
+      "bytes": 6280,
+      "sha256": "2b95ca89d29901ce0edffa17213edc4dcb2856c157d86bf5050afd08f56ab7b2",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.h",
+      "bytes": 2286,
+      "sha256": "3d614f5d7359b83264abf9618bfc19f25f6ed79c098b579b8863413b6b4330f1",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-join.md",
+      "bytes": 5596,
+      "sha256": "6cffa2be4b8fe7e5ebc3e552d71818ceb717713c4aa9d2c9ce50097c63102c42",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-owner-tests.c",
+      "bytes": 3411,
+      "sha256": "cd24da93e105e5341ba4f9217842a179e37cefcdfa39c84e4894fe96d6a29d2f",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu-tests.c",
+      "bytes": 13625,
+      "sha256": "6105b1d2e5eff0b0244e01aac5f64c433a79c712214fbe9ed04f06eb122cb9a7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu.c",
+      "bytes": 4987,
+      "sha256": "0f90241461dfa8fb4453fe7548af4c18fb820768d84d816c6b8de13fc7054de7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/gpu.h",
+      "bytes": 2025,
+      "sha256": "368acc77b28c25f50e2cddb3f951f6d4c911609ee43a62efb17f17ff98e7ba99",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/index-tests.c",
+      "bytes": 10079,
+      "sha256": "b965801686f5a5c2336f3f93cae65e4d6ced910b08be0ef273286d7b4c291e84",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/index.c",
+      "bytes": 730,
+      "sha256": "788669fd224b02554daaaab030c4b22db5fa0f44ba239e739e16c5934ed1620f",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/index.h",
+      "bytes": 1398,
+      "sha256": "d08748fa4948e609e86b17efced70d84284395d4c51906ddc9c799c6ef58b570",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal-coordinator.h",
+      "bytes": 1905,
+      "sha256": "e5a4362c0328fd2086c683f19eb090152a89d044cd0b6a6ddaf8e552ca7e73b2",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal-owner-tests.c",
+      "bytes": 8474,
+      "sha256": "ea257a6d8765b04abc5b202b87446563cf4c48506d5e0959b6086267f373cb1e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal-persistence-observer.c",
+      "bytes": 1029,
+      "sha256": "70425cfda59c8108a7f9befe0b19e2acb2571938e44266f133f00cb9b47a3b17",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal-test-hooks.h",
+      "bytes": 250,
+      "sha256": "eddb472a9cadd5b1358289d84300fb388d5aa64154a21de411f2a95d852aa319",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal-tests.c",
+      "bytes": 8121,
+      "sha256": "b87fcfc04ddc3d3202d0a608ef99d9bc5274de0ce207e870b81796e016618c85",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal.c",
+      "bytes": 1404,
+      "sha256": "17d1535085a5ddaebe549a98e2ff61ef3e9d4d1a6d8d865fac72817f2f5c3c68",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/journal.h",
+      "bytes": 3043,
+      "sha256": "b710f2e922051e70d682676a77ea7a755a2b6bf338d5e2d1c1033c611425cedc",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators-analytics-adapter.c",
+      "bytes": 171,
+      "sha256": "cab962da5df57ead57685047a82c2ba0c175515c00fd7737ee710e5a3eea7c75",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators-app-observer.c",
+      "bytes": 1711,
+      "sha256": "7a30cac8ebd9573d1bf416d57d9f7c6e5f0c98b6f4c248a4108a63ed47ddfccc",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators-app-observer.h",
+      "bytes": 602,
+      "sha256": "038a040cf13128c1002d3c3a3ed24a8d4870ae3f10a5a7f972496262ba077f29",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators-bench.c",
+      "bytes": 19252,
+      "sha256": "6415b7f73e2482e7df7f2ff18bcb6a910bb189318912a46755a0c0fe31d75720",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators-tests.c",
+      "bytes": 17847,
+      "sha256": "a1c6d95c3c4027dfc079489c2207b63aa78d84a7fbc85fcdc96e37b7fe768696",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators.c",
+      "bytes": 938,
+      "sha256": "c1cbf5ab27877f4edf8ea7a8882f119deaf6a358c14d4ba4967d4c8bf1b8030a",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/operators.h",
+      "bytes": 3784,
+      "sha256": "4c19a03d1726d073f9d1af5fcc81659e2489b1fd0c89070940a7f902da54123a",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/pager-tests.c",
+      "bytes": 11913,
+      "sha256": "a246e4f87a1104214f1f61442ca80ff83deb1f68620784c6864bbe70a36f85eb",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/pager.c",
+      "bytes": 1049,
+      "sha256": "84b71449353d18ac6c5eff990340a0d80b93e36d5a7326f4c7cce7386f709039",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/pager.h",
+      "bytes": 1786,
+      "sha256": "86b70ddd45c2429763237227c7e1babce2ba7e720714a054671b8d8d28805d90",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/persistence-tests.c",
+      "bytes": 8164,
+      "sha256": "c813ffb76535168e35acd76fd23297293d2f1719c66bc6150775d58092181799",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/persistence.c",
+      "bytes": 458,
+      "sha256": "af56badc8de4967632b632b32e4d2ac9358fb2071344e353f225f12c9a3fa2a3",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/persistence.h",
+      "bytes": 793,
+      "sha256": "fdf13ebbc43c0f3b4c144b9f225c9f7b11ff20584f0c53e90f8e9b3305d99afa",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.c",
+      "bytes": 1193,
+      "sha256": "fbc58ed1097687597e09483139cc6a019820e4a7ce360c4a2bc411bd88e14c53",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.h",
+      "bytes": 388,
+      "sha256": "a1c1a256a9e72e6a2aa160c785f8aca741ba559d0bd6b53333ce082beaf8328e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/planner-tests.c",
+      "bytes": 9581,
+      "sha256": "fa3ae5c5a37d8f6d14ed92149202911474523135901b35682424e8602f190c0b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/planner.c",
+      "bytes": 733,
+      "sha256": "b748692d9fd55df71c584a3d9ae19ed186b17d3773a0162372536228de627dd7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/planner.h",
+      "bytes": 1123,
+      "sha256": "dee6191e3aa82988d31fce7b4b94bb40627f9f5713efaa3e7ee387a86f11d4e0",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/query-tests.c",
+      "bytes": 5641,
+      "sha256": "194715626c43060ab007093e12a0316b45fcfa2d3faa33dd21415bbc3bdbdac7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/query.c",
+      "bytes": 483,
+      "sha256": "69231058988bbe319e52469d2c593971649fbea59c10b09e1bd694a5b7ef4b60",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/query.h",
+      "bytes": 1074,
+      "sha256": "14df63d593976c6ed3b71b0d9979f055fbc52687d36539e606839087e3523e5e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/recovery-tests.c",
+      "bytes": 9220,
+      "sha256": "320023606d1e87b5a52e40f2c45311dd7b7bf91bced0af124266bb4e0a5991a8",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/recovery.c",
+      "bytes": 636,
+      "sha256": "ee366c4c58569017cd6db7b5e1ad27f3b483a491d17c776d64736a8dd3e6b561",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/recovery.h",
+      "bytes": 1169,
+      "sha256": "3f0cb76467ad709f55391fc79bbd057e0f5d3f948ab0c01bb54ea9adb9819f97",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/run-gpu-cpu.sh",
+      "bytes": 1639,
+      "sha256": "7fdd70c4c4c1f6280d8df329939bf070b332104e12e04fecd59fd9064b8ec6a2",
+      "mode": 493
+    },
+    {
+      "path": "native/projects/tinydb/service-test-adapter.c",
+      "bytes": 1028,
+      "sha256": "b0052d312cf06fb887114d9522ee9620dd69c431a50c283f8a3136efb335845e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/service-test-hooks.h",
+      "bytes": 314,
+      "sha256": "6aadc4d702a4a080a717746b9ef65037a875a758cddbd5964ed167e3ae75acbd",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/service-tests.c",
+      "bytes": 16437,
+      "sha256": "7afda4cd87ed7430f0e2dadc67000926ade468650f3238feb63a19e4690c34fa",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/service.c",
+      "bytes": 1226,
+      "sha256": "95dadd433298107552c9c743aa3fb7a5b986061046ebc8b0d885032668d81d2e",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/service.h",
+      "bytes": 3576,
+      "sha256": "a5e0b37cf14a4d74c2f00a1a49f45fe2968782404bdae6d9f86a9515b291689b",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/table.c",
+      "bytes": 897,
+      "sha256": "2f214d5a261273996d9cd358822e32285a74736fdf76c5bac06d52f38fc1fbe2",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/table.h",
+      "bytes": 1453,
+      "sha256": "d432072810088f4a9e835bb893f0534847f221573cfa4f4ad13d3b59a0cd8589",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/tests.c",
+      "bytes": 4783,
+      "sha256": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/transaction-tests.c",
+      "bytes": 6750,
+      "sha256": "005fccc5907b5b182b4e60465eec448c322e020850ae147718f89ceba94b5c7c",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/transaction.c",
+      "bytes": 834,
+      "sha256": "c2a909d4d792954b7f47d5a4d5ca01cc0d6642d4094489fc36d3f54154775f99",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/transaction.h",
+      "bytes": 1854,
+      "sha256": "5a2225dc33edcb0bc95e448c35c4beb91e94411e3e8359e2f1b6c0897bfb9f32",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/versions-tests.c",
+      "bytes": 5160,
+      "sha256": "2deac5f8da55b1f4eda6d43875f3974ca7d1b6552a9979b8aa22062064bd724d",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/versions.c",
+      "bytes": 1193,
+      "sha256": "4e92fd5b8478f00d3c86caf755166e7090913c359d0be8a3bbd8542074ea94ac",
+      "mode": 420
+    },
+    {
+      "path": "native/projects/tinydb/versions.h",
+      "bytes": 2314,
+      "sha256": "771fd35788e2199e5ae0c92a62f70ad4707d8b3905ff5f76ee47c8dc7952bac3",
+      "mode": 420
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 32529,
+      "sha256": "04221b2bd3ce032c38712e5d912ff9a28c4f3eeb807efdadb4d98920c261426b",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/Dockerfile",
+      "bytes": 1151,
+      "sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/PART12.md",
+      "bytes": 3663,
+      "sha256": "97597a6caeb68ba804c45117a7d78b36243276ab83228c532e1cac2924674727",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/README.md",
+      "bytes": 6776,
+      "sha256": "a25349ffdd1bc693caf220e4da70b157fa0f2acd0c566ae244e790cc9741dc56",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/artifact-budget.py",
+      "bytes": 710,
+      "sha256": "b458ff3caea37f462e08b34cfbfed9bb767276ad7f03a16d9c885759a3bcf35b",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/check-launch.sh",
+      "bytes": 476,
+      "sha256": "fc6879b09ca3647686dfba46408b112dce3ffcb43eb75b1787f96ebe765ca2af",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/in-container.sh",
+      "bytes": 3983,
+      "sha256": "18f323a435581186f14875eb959305a2aa60f319a4686566c36e27311c146ab5",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/part12-case.sh",
+      "bytes": 1541,
+      "sha256": "57cf547817c232c36a7bbe30e805fe91e7eddf5f0c95bf38a636f56c44fd6d97",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/part12-in-container.sh",
+      "bytes": 4060,
+      "sha256": "75c0ab7fbafd89ac11bfa5ad47254dff139351976f5387132b7047b6990f2a62",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/part12-launch.sh",
+      "bytes": 1269,
+      "sha256": "ebdb99869b5c9b50cf7c309ed6dc861a73af49790420b9114911c7b58060d876",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/part12-snapshot.py",
+      "bytes": 2233,
+      "sha256": "cc36cdfb468e83e7df0aaef125e0078cf7f509f8cdc6e9e4661c2b9bddc7a39c",
+      "mode": 420
+    },
+    {
+      "path": "tools/gpu-sim/part12.sh",
+      "bytes": 5799,
+      "sha256": "1d0d604d664e8a8d48114b91ef40f9049a4c6be6568b944a4b330d7d8d3880f5",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/phase0.sh",
+      "bytes": 3592,
+      "sha256": "d459114e9461496d777d6930addbaebf4b6e74a0a46c1fb6bc937e5619c06bb1",
+      "mode": 493
+    },
+    {
+      "path": "tools/gpu-sim/snapshot.py",
+      "bytes": 1897,
+      "sha256": "ef4cbcabf98290d6e58118040d577c10127e21f2c8f3fb6a276bb4586540245e",
+      "mode": 420
+    },
+    {
+      "path": "tools/run_tinydb_gpu_part12_sim.sh",
+      "bytes": 4677,
+      "sha256": "b89b8685655265300aac42a9ca3fbc277bd67e9200b20a5a82198c58654c98e6",
+      "mode": 493
+    },
+    {
+      "path": "tools/run_tinydb_gpu_sim.sh",
+      "bytes": 5203,
+      "sha256": "72fd79f6a37a13a2cf7b48c68211cfe146c4edc1edea0e7d90580f0b21e9fb17",
+      "mode": 493
+    }
+  ]
+}
