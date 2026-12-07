@@ -5,8 +5,9 @@ import os
 import shutil
 import subprocess
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
 import learner_ci as ci
@@ -38,6 +39,43 @@ class LearnerCI(unittest.TestCase):
         with patch.object(ci,"file_sha",side_effect=lambda p:"0"*64 if str(p).endswith("tests/self-hosted-linux.cjs") else original(p)):
             with self.assertRaises(ValueError):ci.lock(self.repo)
         self.assertEqual(self.value["inventory"]["files"],1473)
+
+    def test_continuity_exact_current_whole_work_shape_and_raw_markers(self):
+        bundle=self.repo/ci.SOURCE_ARCHIVE
+        identity={"bundle_sha256":file_sha(bundle),"inventory_sha256":self.value["inventory"]["sha256"]}
+        env=ci.environment(self.repo,identity)
+        # Independently enumerate canonical names and the fixed generated paths, not guest observations.
+        with tarfile.open(bundle,'r:gz') as t:
+            source={m.name.removeprefix('c-foundry/') for m in t if m.isfile()}
+        projects=('tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner',
+                  'tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics','tinydb-operators',
+                  'tinydb-transaction','tinydb-coordinator','tinydb-versions','tinydb-journal','tinydb-journal-owner','tinydb-service')
+        generated={f'.build/projects/{project}/student/tests' for project in projects}|{
+            '.build/native/counter','.build/clang-bridge/counter','tools/__pycache__/project_profile.cpython-312.pyc'}
+        self.assertEqual(len(generated),20)
+        self.assertFalse(source&generated)
+        self.assertEqual(len(source),self.value['inventory']['files'])
+        dirs={p for name in source|generated for p in PurePosixPath(name).parents}
+        script=r'''const a=require('node:assert/strict'), c=require('./.github/scripts/learner/continuity-runtime.cjs');
+const n=Number(process.argv[1]), d=Number(process.argv[2]), digest='a'.repeat(64), m={fullState:digest,archive:'b'.repeat(64)};
+const good='CONTINUITY_FULL '+digest+' '+n+' '+d;
+a.deepEqual(c.expectedFullShape(),{files:n,dirs:d});
+a.deepEqual(c.verifyFullState([good],digest),{state:digest,files:n,dirs:d});
+const bad=['CONTINUITY_FULL '+digest+' 1485 297','CONTINUITY_FULL '+digest+' '+(n-1)+' '+d,'CONTINUITY_FULL '+digest+' '+(n+1)+' '+d,'CONTINUITY_FULL '+digest+' '+n+' '+(d-1),'CONTINUITY_FULL '+digest+' '+n+' '+(d+1),'CONTINUITY_FULL '+'c'.repeat(64)+' '+n+' '+d];
+for(const [label,,marker] of c.continuityControls(m).filter(x=>x[0]==='continuity_before_export'||x[0]==='continuity_after_restore')){
+ a.equal(marker,good);c.verifyContinuityMarker(label,[good],marker);
+ for(const lines of [[],[good,good],[good,'CONTINUITY_FULL malformed'],...bad.map(x=>[x])]){
+  a.throws(()=>c.verifyFullState(lines,digest));a.throws(()=>c.verifyContinuityMarker(label,lines,marker));
+ }
+}'''
+        subprocess.run(['node','-e',script,str(len(source|generated)),str(len(dirs))],env=env,check=True)
+        # Refuse stale/unbound current canonical identity before deriving any expectation.
+        for key in identity:
+            wrong={**identity,key:'0'*64}
+            result=subprocess.run(['python3','-B','.github/scripts/learner/full_archive.py',str(bundle),'--expected-shape'],
+                                  env=ci.environment(self.repo,wrong),capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(result.stdout,b'')
 
     def test_generated_exact_helpers_cleanup_and_dynamic_bundle(self):
         bundle=self.repo/ci.SOURCE_ARCHIVE
