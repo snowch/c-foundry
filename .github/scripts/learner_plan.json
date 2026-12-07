@@ -9,7 +9,7 @@
     "tests/guest-input-libraries.cjs": "73f9be81ee48ea8909c482eb7458b296b9cfe572604f85b0b778c9d094aeac15",
     "tests/tsan-probe.cjs": "5492ab4b42fd9fae1916abdce82fcd5e188a34f25d05418e6036844a75319426",
     "tests/tlb-guest-evidence.cjs": "43e2cb8fc6506ca66aad485d42224c35f53671f7a1e4c01788dbab71b35244bc",
-    "tests/guest-os-phases.cjs": "d47d66714d410a2f95ec71f1c3855379f4ac20db3a1375c2163724e63445b1c8",
+    "tests/guest-os-phases.cjs": "4d109ac94f8ad8aaf1d3ee6986f94e1939ed55c79826aa697a90859feb1ab27c",
     "tools/project.py": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388",
     "tools/project_profile.py": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee",
     "tools/project_object_reuse.py": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c",

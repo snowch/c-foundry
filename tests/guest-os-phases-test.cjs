@@ -22,7 +22,8 @@ function check(args){
   ];
   assert.deepEqual(phases.map(p=>p.command),required.map(([tool,phase])=>'python3 -u tools/check_os_'+tool+'.py --compiler '+cc+' --phase '+phase));
   assert.deepEqual(phases.map(p=>p.label),required.map(([tool,phase])=>'os_'+tool+'_'+phase.replaceAll('-','_')+'_'+cc));
-  assert.ok(phases.every(p=>p.timeout===420000&&p.fields.compiler===cc));
+  assert.deepEqual(phases.map(p=>p.timeout),required.map(([tool,phase])=>cc==='clang'&&tool==='loopback'&&phase==='core'?600000:420000));
+  assert.deepEqual(phases.map(p=>p.fields),required.map(([,phase])=>({compiler:cc,phase})));
   assert.equal(new Set(phases.map(p=>p.label)).size,required.length);
   const actual=phases.map(p=>{
    const output=check(p.command.split(' ').slice(2));
