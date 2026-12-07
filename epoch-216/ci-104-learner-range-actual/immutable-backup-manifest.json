@@ -1,0 +1,90 @@
+{
+  "scope": "independent actual source-only range union, final fresh restore pending",
+  "run": 47720500767,
+  "attempt": 1,
+  "launcher": "94d2387aa5e3f929d53f0d1be94bd2c319010367",
+  "source": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "site": "65532d5ab90764c63564212f997cfc222566242703bafaf4a47efb157d3c09b0",
+  "raw_artifacts": [
+    {
+      "name": "prepare.zip",
+      "artifact_id": 16017905631,
+      "path": "/dev/shm/learner-actual-run-47720500767/prepare.zip",
+      "bytes": 5303803,
+      "sha256": "5624d57ebeeec8b7207b9d50ef554819591cd990b167979ecdd19fd36a2d202c"
+    },
+    {
+      "name": "part5.zip",
+      "artifact_id": 16018101034,
+      "path": "/dev/shm/learner-actual-run-47720500767/part5.zip",
+      "bytes": 1769754,
+      "sha256": "3dad39907291dcf809988caa15a8549dd34beda46d7c6cbf4a524da399b7a4d4"
+    },
+    {
+      "name": "part6.zip",
+      "artifact_id": 16018376290,
+      "path": "/dev/shm/learner-actual-run-47720500767/part6.zip",
+      "bytes": 1795189,
+      "sha256": "2629e42f95a659e05c62a61ec09e230fa53bcdf285d4be30696bd887b3c46d52"
+    },
+    {
+      "name": "part11a.zip",
+      "artifact_id": 16019039837,
+      "path": "/dev/shm/learner-actual-run-47720500767/part11a.zip",
+      "bytes": 1822953,
+      "sha256": "976644bb0bf9be68898f0645082c6b11a8ac2456dabfa3f85d8a6ae736bb33a6"
+    },
+    {
+      "name": "part11b.zip",
+      "artifact_id": 16018912902,
+      "path": "/dev/shm/learner-actual-run-47720500767/part11b.zip",
+      "bytes": 1809586,
+      "sha256": "68d054302b80af8a0bfa1df2d4296ad9a73fe0393851b1ec41591ce856095863"
+    }
+  ],
+  "review_files": [
+    {
+      "name": "independent-union.json",
+      "path": "/dev/shm/learner-actual-run-47720500767/independent-union.json",
+      "bytes": 3036,
+      "sha256": "18d586af20862d48ab3d816d5277073bfd04ae8dfdb8e51fa9c56adeb25afb48"
+    },
+    {
+      "name": "site-independent-audit.txt",
+      "path": "/dev/shm/learner-actual-run-47720500767/site-independent-audit.txt",
+      "bytes": 346,
+      "sha256": "9f2095b58226bd8a1977d6968d6f2459341af336206e6a8d2076bafb2b76505d"
+    },
+    {
+      "name": "continuity-equivalence-review.md",
+      "path": "/dev/shm/learner-actual-run-47720500767/continuity-equivalence-review.md",
+      "bytes": 6347,
+      "sha256": "1372e0d1bb417d294d406a218ce7d7b5e0073cbd2d28792da9e9d7f190faccef"
+    },
+    {
+      "name": "audit.py",
+      "path": "/dev/shm/learner-actual-run-47720500767/audit.py",
+      "bytes": 4996,
+      "sha256": "2bfa9287bd6c28352c82d644458e41aff42f1637b561c0dcf44b4ce980d50788"
+    },
+    {
+      "name": "audit_site.py",
+      "path": "/dev/shm/learner-actual-run-47720500767/audit_site.py",
+      "bytes": 2215,
+      "sha256": "7e44da6d43aae20185b38ca5a6f768b9feba997e0a58502c4633989312c73ec6"
+    },
+    {
+      "name": "check_lane.cjs",
+      "path": "/dev/shm/learner-actual-run-47720500767/check_lane.cjs",
+      "bytes": 1033,
+      "sha256": "289955141d377658440400a7898fc6910932e34c2839764e5e36a9bae7e9e0f3"
+    }
+  ],
+  "site_artifact": {
+    "artifact_id": 16016904493,
+    "bytes": 500562515,
+    "sha256": "d5544e1f3904eef8c8f2934d9e43ec6ad3525f5a312d6cdb02659dda1f470db6",
+    "inner_tar_sha": "ed7981ff3db5e9e81c7ef9a241d704cb3a96cb13dcb4b3698a9eec993876521d",
+    "note": "independently downloaded and streamed; discarded 500MB duplicate local ZIP after verification to conserve workspace; remote actual artifact retained"
+  }
+}

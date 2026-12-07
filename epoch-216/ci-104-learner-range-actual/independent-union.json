@@ -1,0 +1,112 @@
+{
+  "commit": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "site": "65532d5ab90764c63564212f997cfc222566242703bafaf4a47efb157d3c09b0",
+  "run": "b5eb031508a0fef074d8b2fe07f1b806",
+  "scope": "learner-range-union",
+  "final": {
+    "prefix": 16,
+    "state": "54a7d2dce7c428a4b697ace85b68fa76aaa2e77198c73524ec50bd92f2ad49dd",
+    "archive": "a831c41254291fecb03aa7b00b9289580f0db74d1e32001ca29395089e6780ca"
+  },
+  "note": "Optional learner range coverage only; full cumulative + fresh offline restore still required. External setup, actual runner queue and final end-to-end restore not measured here.",
+  "prepareMs": 78179,
+  "prepareBootstrapMs": 41904,
+  "preparedArchiveExportMs": [
+    [
+      3,
+      8570
+    ],
+    [
+      8,
+      8204
+    ],
+    [
+      13,
+      7703
+    ]
+  ],
+  "observedGuestWallMs": 3295507,
+  "sumGuestRunnerMs": 7295133,
+  "results": [
+    {
+      "lane": "part5",
+      "wallMs": 322342,
+      "startedAt": 1796602360918,
+      "completedAt": 1796602683260,
+      "bootstrapMs": 50623,
+      "restoreMs": 0,
+      "learnerMs": 248520,
+      "exportMs": 12207,
+      "totals": {
+        "compileLinkMs": 206925.90000200004,
+        "testRunMs": 277.999998,
+        "translationUnits": 27,
+        "linkedInvocations": 9,
+        "projectHeaderSnapshots": 216,
+        "repeatedUnitCandidates": 10
+      }
+    },
+    {
+      "lane": "part6",
+      "wallMs": 1002637,
+      "startedAt": 1796602369607,
+      "completedAt": 1796603372244,
+      "bootstrapMs": 38883,
+      "restoreMs": 8703,
+      "learnerMs": 932731,
+      "exportMs": 13504,
+      "totals": {
+        "compileLinkMs": 850294.200002,
+        "testRunMs": 834.4999990000001,
+        "translationUnits": 122,
+        "linkedInvocations": 17,
+        "projectHeaderSnapshots": 408,
+        "repeatedUnitCandidates": 75
+      }
+    },
+    {
+      "lane": "part11a",
+      "wallMs": 3150053,
+      "startedAt": 1796602372997,
+      "completedAt": 1796605523050,
+      "bootstrapMs": 71625,
+      "restoreMs": 16217,
+      "learnerMs": 3026849,
+      "exportMs": 19521,
+      "totals": {
+        "compileLinkMs": 2846362.1000009994,
+        "testRunMs": 3293.099998,
+        "translationUnits": 240,
+        "linkedInvocations": 20,
+        "projectHeaderSnapshots": 480,
+        "repeatedUnitCandidates": 144
+      }
+    },
+    {
+      "lane": "part11b",
+      "wallMs": 2741922,
+      "startedAt": 1796602364241,
+      "completedAt": 1796605106163,
+      "bootstrapMs": 66704,
+      "restoreMs": 15432,
+      "learnerMs": 2626246,
+      "exportMs": 19235,
+      "totals": {
+        "compileLinkMs": 2495519.0999979996,
+        "testRunMs": 2067.199996,
+        "translationUnits": 216,
+        "linkedInvocations": 14,
+        "projectHeaderSnapshots": 336,
+        "repeatedUnitCandidates": 88
+      }
+    }
+  ],
+  "totals": {
+    "compileLinkMs": 6399101.300003001,
+    "testRunMs": 6472.799991000001,
+    "translationUnits": 605,
+    "linkedInvocations": 60,
+    "projectHeaderSnapshots": 1440,
+    "repeatedUnitCandidates": 391
+  }
+}
