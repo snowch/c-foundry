@@ -1,0 +1,28 @@
+{
+  "dir": "gpu-c-workflow",
+  "sha256": "7ced0ee38fdb001d72c7395685c3bae707986cd119289f84798cad10b2362bd2",
+  "bytes": 25398,
+  "parts": [
+    {
+      "name": "source.bundle.part000",
+      "bytes": 8192,
+      "git_blob": "bdfea0fc5f9cfdee28bfa9d2c401967e3cebf1fa"
+    },
+    {
+      "name": "source.bundle.part001",
+      "bytes": 8192,
+      "git_blob": "e4f22cd0dff6e3fac8570dbdc0134f6a9ee5cebb"
+    },
+    {
+      "name": "source.bundle.part002",
+      "bytes": 8192,
+      "git_blob": "16d22adb5675d07a67880a0d83c026c3c8f41b45"
+    },
+    {
+      "name": "source.bundle.part003",
+      "bytes": 822,
+      "git_blob": "a2fc0033f486abf0871a963fe1f3894a4fd5c4a8"
+    }
+  ],
+  "restore": "Concatenate source.bundle.partNNN in ascending numeric order and verify SHA256 before git bundle verification."
+}

@@ -1,0 +1,78 @@
+{
+  "dir": "gpu-ab-integrated",
+  "sha256": "47b925058ee15ef0ad85cc768cc52a0cf840fd532f1c706103f416f48e681fdc",
+  "bytes": 113482,
+  "parts": [
+    {
+      "name": "source.bundle.part000",
+      "bytes": 8192,
+      "git_blob": "2070b08eaa1c7facc472ab19fed683f7a50958f5"
+    },
+    {
+      "name": "source.bundle.part001",
+      "bytes": 8192,
+      "git_blob": "450e1a0313b2d214932c45ac4ce731218ba6c514"
+    },
+    {
+      "name": "source.bundle.part002",
+      "bytes": 8192,
+      "git_blob": "0a47fa8e0d92caa3822a84860ee209d9c7967584"
+    },
+    {
+      "name": "source.bundle.part003",
+      "bytes": 8192,
+      "git_blob": "106d8b9474232cc9910d0e9b81395feceb03ead3"
+    },
+    {
+      "name": "source.bundle.part004",
+      "bytes": 8192,
+      "git_blob": "819614153f33bb7a3545597d20a7da8fe2ab0ed2"
+    },
+    {
+      "name": "source.bundle.part005",
+      "bytes": 8192,
+      "git_blob": "fc0c1ec82b4499f7d16f009f654abb96af354c13"
+    },
+    {
+      "name": "source.bundle.part006",
+      "bytes": 8192,
+      "git_blob": "189da1e96208d79762e1e9bdb6724231fc0af7c7"
+    },
+    {
+      "name": "source.bundle.part007",
+      "bytes": 8192,
+      "git_blob": "76210db8e7ec53b31a3c659abc08ec096189175c"
+    },
+    {
+      "name": "source.bundle.part008",
+      "bytes": 8192,
+      "git_blob": "5163dfa9593a8d900c030df39754129c405b67a0"
+    },
+    {
+      "name": "source.bundle.part009",
+      "bytes": 8192,
+      "git_blob": "b3309816845160db838f10c0e1459b716d4dfcc7"
+    },
+    {
+      "name": "source.bundle.part010",
+      "bytes": 8192,
+      "git_blob": "153c2d1399d997c8268854608a1ae3e4b5c1c6cc"
+    },
+    {
+      "name": "source.bundle.part011",
+      "bytes": 8192,
+      "git_blob": "eb27c9a374f17579765bf7feb0c39f1e5ac67737"
+    },
+    {
+      "name": "source.bundle.part012",
+      "bytes": 8192,
+      "git_blob": "2b5f11d685ed6288d9aa6d8c94c3be3496caf888"
+    },
+    {
+      "name": "source.bundle.part013",
+      "bytes": 6986,
+      "git_blob": "5b3495fd70ddcd46d3a848a9d6554f87329399e1"
+    }
+  ],
+  "restore": "Concatenate source.bundle.partNNN in ascending numeric order and verify SHA256 before git bundle verification."
+}

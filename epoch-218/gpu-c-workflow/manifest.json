@@ -1,0 +1,52 @@
+{
+  "base": "9e1a7cacae565f86902334275366371ef3c786fc",
+  "commit": "d7bdd7f30811b06d50a7677401c32187356c5311",
+  "tree": "a5553859185d329581e398240202485410886973",
+  "read_only_native_runtime_contract": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+  "bundle": "gpu-c-project.bundle",
+  "bundle_bytes": 25398,
+  "bundle_sha256": "7ced0ee38fdb001d72c7395685c3bae707986cd119289f84798cad10b2362bd2",
+  "added_paths": [
+    {
+      "path": "dist/gpu-c/guest-project.py",
+      "bytes": 17645,
+      "sha256": "df01c4790c175b7393d10ea89b398bc5fe50501a7f853165eb7106ea251dcd4d"
+    },
+    {
+      "path": "dist/gpu-c/project-caller.c",
+      "bytes": 11394,
+      "sha256": "3cafcc303917487689f948cbfe28254f8ecfe6fc5374d0fad43527e1df309f4e"
+    },
+    {
+      "path": "dist/gpu-c/project-panel.mjs",
+      "bytes": 13534,
+      "sha256": "a0b2eef5cdae27a917de955e9fcda72d5741837a6b397b05b5f4badbf9825eb1"
+    },
+    {
+      "path": "dist/gpu-c/project-workflow.mjs",
+      "bytes": 11939,
+      "sha256": "9f1c1244188c645162df0e8b70ab1af022bf9d1192a7a301d358e25e563fd78e"
+    },
+    {
+      "path": "docs/gpu/gpu-c-project-workflow.md",
+      "bytes": 10900,
+      "sha256": "bee0078ec752f11287b63bf9c89df084e095c451bbfe535529c0df13cd099f01"
+    },
+    {
+      "path": "tests/gpu-c-project-browser.mjs",
+      "bytes": 5418,
+      "sha256": "3fa5d6ba405b64abff4ca488d93d180c4d4ede1251927420452a9657b346c929"
+    },
+    {
+      "path": "tests/gpu-c-project-host.py",
+      "bytes": 8037,
+      "sha256": "cb0c22dedb9f1c3879088de610a0634a4c3b71233ad311023ea25f0f14108cd9"
+    }
+  ],
+  "evidence_sha256": {
+    "host.log": "21942835e80789c7152268fbba51e3729f13aaacf340937b6f76d699881d1689",
+    "browser.log": "b3e866235f02e8e0b8f1ece05e0c68149ef04120606ff759a522c2f72048d7ea",
+    "actual-host-receipts.json": "b434fa762a380b85bf55efe55afec04adc199307a1e888fcb101272d79af6c5d"
+  },
+  "scope": "Local host actual fixture + actual Chromium leaf; no real guest/actual user CP16/shared integration/remote"
+}
