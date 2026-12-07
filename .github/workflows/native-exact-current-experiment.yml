@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LOCK_SHA256: 72f3b32a17a97aa1cb38561bf3ab864d2663cb96bb03caa966b992b95f15de9f
+  LOCK_SHA256: faf970097b41d9acbb68e59f7f6790a29d55b895210defccbcbf6da78eafaa85
   PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -89,7 +89,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -142,7 +142,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -199,7 +199,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 6
+          fetch-depth: 7
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash

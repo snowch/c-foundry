@@ -9,7 +9,8 @@ _PR_READ_TOKEN=os.environ.pop("NATIVE_PR_READ_TOKEN", None)
 _FIRST_LAUNCHER={"sha":"f8b672f7f29458313ca00c4ba2a5cf24a7680e01","tree":"5e79484f63a6c3ff600deede22f7c08f2de35d2b","parent":"0b2326b73101fc212b8e712227f382c273fac711"}
 _SECOND_LAUNCHER={"sha":"b5c5b5a8382fef05939bf3b4436149578b2a9b26","tree":"46ebdbd91763dfb36c362352166588363fe158c2","parent":_FIRST_LAUNCHER["sha"]}
 _THIRD_LAUNCHER={"sha":"96853aa0860464229e2f1cb9fd518d18cd2a14fb","tree":"40a5a4c960a7bebc2ee3a7def9ac4f2d78d91404","parent":_SECOND_LAUNCHER["sha"]}
-_PREVIOUS_LAUNCHER={"sha":"845a86412ab4caa60468e50fe0fda446efd84dc9","tree":"6f6b08dfc894ae7de458a56514a974edddf82577","parent":_THIRD_LAUNCHER["sha"]}
+_FOURTH_LAUNCHER={"sha":"845a86412ab4caa60468e50fe0fda446efd84dc9","tree":"6f6b08dfc894ae7de458a56514a974edddf82577","parent":_THIRD_LAUNCHER["sha"]}
+_PREVIOUS_LAUNCHER={"sha":"b3f942a09c586bf8f14f41b59b890269bbb1ea1d","tree":"857303d7df6eca5de9fe7d8cb45062c1e0b10e4c","parent":_FOURTH_LAUNCHER["sha"]}
 def need(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -159,8 +160,8 @@ def check_launcher(launcher,lock):
     event=text(launcher,"rev-parse","HEAD")
     need(event==os.environ.get("GITHUB_SHA"),"wrong launcher event checkout")
     need(text(launcher,"remote","get-url","origin") in {ORIGIN,ORIGIN.removesuffix(".git")},"wrong launcher origin")
-    need(_FIRST_LAUNCHER["parent"]==lock["base"]["sha"] and _SECOND_LAUNCHER["parent"]==_FIRST_LAUNCHER["sha"] and _THIRD_LAUNCHER["parent"]==_SECOND_LAUNCHER["sha"] and _PREVIOUS_LAUNCHER["parent"]==_THIRD_LAUNCHER["sha"],"wrong correction predecessor base")
-    for row in (_FIRST_LAUNCHER,_SECOND_LAUNCHER,_THIRD_LAUNCHER,_PREVIOUS_LAUNCHER):identity(launcher,row)
+    need(_FIRST_LAUNCHER["parent"]==lock["base"]["sha"] and _SECOND_LAUNCHER["parent"]==_FIRST_LAUNCHER["sha"] and _THIRD_LAUNCHER["parent"]==_SECOND_LAUNCHER["sha"] and _FOURTH_LAUNCHER["parent"]==_THIRD_LAUNCHER["sha"] and _PREVIOUS_LAUNCHER["parent"]==_FOURTH_LAUNCHER["sha"],"wrong correction predecessor base")
+    for row in (_FIRST_LAUNCHER,_SECOND_LAUNCHER,_THIRD_LAUNCHER,_FOURTH_LAUNCHER,_PREVIOUS_LAUNCHER):identity(launcher,row)
     detail={"sha":event,"tree":text(launcher,"rev-parse","HEAD^{tree}"),"parent":_PREVIOUS_LAUNCHER["sha"]}
     verify_checkout(launcher,detail);identity(launcher,lock["base"])
     a,b=ls_tree(launcher,lock["base"]["sha"]),ls_tree(launcher,event)
