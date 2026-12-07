@@ -1,0 +1,66 @@
+{
+  "scope": "Final local #164 CI metadata only, exact previous four blobs on final authored/GPU retarget; actual #160 publication and #164 independent/hosted/deploy HOLD",
+  "base": "829714e15caa1f272db7c39bdeca9f19c55aea81",
+  "base_tree": "49aeb9f423f247ac87ea524f498729ea4e0cedf8",
+  "author": "97ed6b7cd04df289b001d8ae7a8e72d2794a4f33",
+  "author_tree": "ba3b4798a0b31e3baedd2366ddc6cd04e0629f3d",
+  "prior_provisional_metadata": "1f92c3998b672d6fb5d467ee33023cf0f42f0860",
+  "commit": "11ce2eb345a091f9b07083f5a174dfb8e7c4602b",
+  "tree": "8be69c1b7cbdf2ba2dc5e62a3e27c60215cd6fc6",
+  "ref": "refs/heads/prepared/epoch-244/library164-final-ci-metadata",
+  "repo": "/dev/shm/sol244-library164-ci-final.git",
+  "restore_repo": "/dev/shm/sol244-library164-ci-final-restore.git",
+  "bundle": {
+    "path": "/dev/shm/sol244-library164-ci-final/library164-final-ci-metadata.bundle",
+    "bytes": 1568,
+    "sha256": "276bd039ebb6c88a2f7cdc248242e7beb26cc86e21aa274db639743273fcfab5"
+  },
+  "learner_lock": "640a7990966cf419d210d5b5e8c094090d049b79d24f27d8e481a79b6021fdcb",
+  "learner_inventory": {
+    "files": 1531,
+    "sha256": "2f2ec51a1b88c0f583d0c0839a19ca818df36536b648d180309d8986363a2188"
+  },
+  "learner_roles_full_modules_unchanged": true,
+  "reference_unchanged": true,
+  "exact_four_prior_blobs": true,
+  "core_archive": {
+    "bytes": 1810234,
+    "sha256": "cc553af576f6f654fa6fa94d1ff3ea393dd2b23469fac910166f3aa909eeec64",
+    "members": 1531,
+    "updated_guide_members": [
+      "native/chapters/building-libraries/README.md",
+      "native/examples/building-libraries-7/README.md",
+      "native/libraries/sample/README.md"
+    ]
+  },
+  "changes": [
+    {
+      "path": ".github/scripts/learner_plan.json",
+      "mode": "100644",
+      "blob": "c98587c58a7f27b8fedd70d8fb0294e8f0c377c8",
+      "bytes": 4134,
+      "sha256": "640a7990966cf419d210d5b5e8c094090d049b79d24f27d8e481a79b6021fdcb"
+    },
+    {
+      "path": ".github/scripts/learner_ci.py",
+      "mode": "100644",
+      "blob": "f234414f038077ad6daa13021d4e2009bc971376",
+      "bytes": 17221,
+      "sha256": "24724f930c8bc8bc32eef9be9e4b63293fabfed48ef3d62804a6b26b22b5bf5a"
+    },
+    {
+      "path": ".github/scripts/test_learner_ci.py",
+      "mode": "100644",
+      "blob": "3eeb4610d827488712e013857493dd964e244c93",
+      "bytes": 9903,
+      "sha256": "8f44769a2976bc67bfbe82a6a73f8cc062a48891f0842dfd1f28d01e7b5973bc"
+    },
+    {
+      "path": ".github/scripts/test_pages_ci.py",
+      "mode": "100644",
+      "blob": "d60ba36d887fb244be0763bcc6acf9691269aceb",
+      "bytes": 65296,
+      "sha256": "ab0dff52707dee5fa6abdfac0d38528733488e3a812757342071a9036c2db3a1"
+    }
+  ]
+}

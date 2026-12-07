@@ -1,0 +1,75 @@
+{
+  "parent": "97ed6b7cd04df289b001d8ae7a8e72d2794a4f33",
+  "parent_tree": "ba3b4798a0b31e3baedd2366ddc6cd04e0629f3d",
+  "commit": "829714e15caa1f272db7c39bdeca9f19c55aea81",
+  "tree": "49aeb9f423f247ac87ea524f498729ea4e0cedf8",
+  "scope": "Final authored #164 GPU narrow retarget, provisional actual #160 base pending",
+  "tracked": 2197,
+  "delta": [
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "old": [
+        "100644",
+        "blob",
+        "40917a53a6ac9ab275f0d47ed543a17901ecc9ae"
+      ],
+      "new": [
+        "100644",
+        "blob",
+        "5dcc5053fb1524d51bac9cd33cd02b0228bfbbe5"
+      ],
+      "bytes": 13770,
+      "sha256": "7167852224be0bb636a417f5036561a8bbe978e6e18ccd08c7d5f4cf80d5a992"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "old": [
+        "100644",
+        "blob",
+        "d62a8ed5c7b5fc201589efb756b5c14b2da2bc72"
+      ],
+      "new": [
+        "100644",
+        "blob",
+        "eeb5bce6c6ba87464d79e92051eaf78933e9a4df"
+      ],
+      "bytes": 99079,
+      "sha256": "98180061af4c9d583fc351894851f16e1f1e350f7721db3bf57dfc916946c7c1"
+    },
+    {
+      "path": "optional/tinydb-gpu/source-provenance.json",
+      "old": [
+        "100644",
+        "blob",
+        "830abdc1958c686131822e0a53ed739d669e6162"
+      ],
+      "new": [
+        "100644",
+        "blob",
+        "84514cb19cca0fc9b26d9cc5588c34af5b9dbe0d"
+      ],
+      "bytes": 32529,
+      "sha256": "471810a9e698d0617383c00e17a59f2bd4821fb93ecaf82a741cb12c6af01a5d"
+    }
+  ],
+  "bundle": {
+    "bytes": 22658,
+    "sha256": "10f59afade8eb4a7e3a05b48f5f2ad95b3770ae81dbc7a3973fc2c40540c51df"
+  },
+  "tree_listing": {
+    "bytes": 197923,
+    "sha256": "79e1f4442208d5bf6160d7776efdb4cf73ec0c90703788c22f8214900262714a"
+  },
+  "proof": {
+    "bytes": 73433,
+    "sha256": "139ced08c60536f114321764fc380418db8592125d99bcc2cf7b56c3f9778fb9"
+  },
+  "prep": {
+    "bytes": 29926,
+    "sha256": "79a94089d9f3867d354ba70acee9f609998cf963490af850e7967384eaa6e226"
+  },
+  "graph": {
+    "bytes": 80698,
+    "sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27"
+  }
+}

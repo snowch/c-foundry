@@ -1,0 +1,145 @@
+{
+  "scope": "Exact local integrated library chapter source evidence; not current target publication. Actual #160 predecessor publication/reanchor and fresh full current qualification pending",
+  "base": "17a8454eacf58c0af98182f06201f14e110ac624",
+  "authored": "97ed6b7cd04df289b001d8ae7a8e72d2794a4f33",
+  "gpu": "829714e15caa1f272db7c39bdeca9f19c55aea81",
+  "final": "11ce2eb345a091f9b07083f5a174dfb8e7c4602b",
+  "tree": "8be69c1b7cbdf2ba2dc5e62a3e27c60215cd6fc6",
+  "inventory": [
+    {
+      "name": "library-authored-three-stage.bundle",
+      "sha256": "3c1cba7ceb6f843c8005fa3480aada3264c5acb966cb0181fbb928c99b3227f0",
+      "bytes": 6167519,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/library-authored-three-stage.bundle.part-000",
+          "blob": "dca93e59e1a99f1f59ed35aba2bec614b2e47fb3",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-218/library164-integrated-provisional/library-authored-three-stage.bundle.part-001",
+          "blob": "e9a1e9c94ed75338a690aa1f4e02f172fbc4c5dd",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-218/library164-integrated-provisional/library-authored-three-stage.bundle.part-002",
+          "blob": "c4e8847603932595fb505525516c241822a4fe5d",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-218/library164-integrated-provisional/library-authored-three-stage.bundle.part-003",
+          "blob": "690911d56a64c995e8cea09cc0d85ba3d26c36fe",
+          "bytes": 1448927
+        }
+      ]
+    },
+    {
+      "name": "gpu-provenance.bundle",
+      "sha256": "10f59afade8eb4a7e3a05b48f5f2ad95b3770ae81dbc7a3973fc2c40540c51df",
+      "bytes": 22658,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/gpu-provenance.bundle",
+          "blob": "5a9e8c19a2d4b1494bf6c86c2152ac1ce83c1735",
+          "bytes": 22658
+        }
+      ]
+    },
+    {
+      "name": "ci-metadata.bundle",
+      "sha256": "276bd039ebb6c88a2f7cdc248242e7beb26cc86e21aa274db639743273fcfab5",
+      "bytes": 1568,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/ci-metadata.bundle",
+          "blob": "df04b7e09ac417877c4dd61266f42d02bada9fc6",
+          "bytes": 1568
+        }
+      ]
+    },
+    {
+      "name": "ci-metadata-manifest.json",
+      "sha256": "5332027de8f0c4f94a61f28d2be2fee4c55b1adbd4ebbfb06f71cd25861ed02d",
+      "bytes": 2674,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/ci-metadata-manifest.json",
+          "blob": "21d15d0fa955fe183c33e751cbc8834230b1d708",
+          "bytes": 2674
+        }
+      ]
+    },
+    {
+      "name": "gpu-provenance-manifest.json",
+      "sha256": "e9f806c62b6c6fc0b6bb2a45c13be1666f71536b5f5226255a2e300cd8feeef8",
+      "bytes": 2162,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/gpu-provenance-manifest.json",
+          "blob": "fd0c1b407b5bd227ee4802d046c3aa0ba13ba07e",
+          "bytes": 2162
+        }
+      ]
+    },
+    {
+      "name": "authored-changed-paths.txt",
+      "sha256": "8886224faddda81203702e29096e036f433195a986d2944b1d8091d73c1db20e",
+      "bytes": 9522,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/authored-changed-paths.txt",
+          "blob": "c5839667cf65dbd89b139fda673913abdea8c4d5",
+          "bytes": 9522
+        }
+      ]
+    },
+    {
+      "name": "sol218-164-LIBRARY-CURRICULUM-PACKAGE.md",
+      "sha256": "66a503632a4b3fc1aecfc670c3c7b8bbd747a0822f245d9da076327dbd359290",
+      "bytes": 9348,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/sol218-164-LIBRARY-CURRICULUM-PACKAGE.md",
+          "blob": "57d2d05c9ea2dd7244af97db6c5bca8927959ff8",
+          "bytes": 9348
+        }
+      ]
+    },
+    {
+      "name": "sol218-164-LIBRARY-IMPLEMENTATION.md",
+      "sha256": "cd6becd87c9810049f491f8bddcafb71df93d801d61a8413446e8486e054cf8a",
+      "bytes": 7590,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/sol218-164-LIBRARY-IMPLEMENTATION.md",
+          "blob": "b95af615ad1d7cfb81cdb744dda2c5f6894c0e70",
+          "bytes": 7590
+        }
+      ]
+    },
+    {
+      "name": "sol218-164-97ed6b7c-REVIEW-CURRICULUM.md",
+      "sha256": "4109fc5bbac83f69b0d141d4b7082929bb182ed445722f5bbfbe09b09c0ebfb0",
+      "bytes": 3711,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/sol218-164-97ed6b7c-REVIEW-CURRICULUM.md",
+          "blob": "a85aa5c29a740bed17b0b4016defc950ed89a8f9",
+          "bytes": 3711
+        }
+      ]
+    },
+    {
+      "name": "sol218-164-library-corrected-independent-technical-review.md",
+      "sha256": "73f310fa0d11e95c3df65d2594d90fd8ffea1c7ea81c16dd04f38b60b54f91f7",
+      "bytes": 3107,
+      "parts": [
+        {
+          "path": "epoch-218/library164-integrated-provisional/sol218-164-library-corrected-independent-technical-review.md",
+          "blob": "6eeabb3840c4749b0b3e1ec590a10bf47b4c99b0",
+          "bytes": 3107
+        }
+      ]
+    }
+  ]
+}
