@@ -1,0 +1,240 @@
+name: Read-only exact current native all63 and default companion guest qualification
+
+# Isolated optional external qualification only. No ordinary PR, main or deploy trigger.
+on:
+  push:
+    branches: [experiment/epoch220-library164-native-exact-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: native-exact-current-qualification
+  cancel-in-progress: false
+
+env:
+  LOCK_SHA256: 8bae5c97d1e38e2a98406854039ea8579e4e3f424f39febe44cb6b4e1e2a48cf
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  build:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/epoch220-library164-native-exact-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      artifact: ${{ steps.sealed.outputs.artifact }}
+      receipt: ${{ steps.sealed.outputs.receipt }}
+      site: ${{ steps.sealed.outputs.site }}
+      nonce: ${{ steps.sealed.outputs.nonce }}
+      target: ${{ steps.sealed.outputs.target }}
+      lock: ${{ steps.sealed.outputs.lock }}
+      plan: ${{ steps.sealed.outputs.plan }}
+      artifactid: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Check out only the isolated qualification launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch and verify exact current ordinary public source
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source"
+      - name: Set up Node for exact current source
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact current source dependencies
+        working-directory: ${{ runner.temp }}/native-exact-source
+        run: npm ci
+      - name: Build one fresh exact current full site and seal transfer
+        id: sealed
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py build --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source" \
+            --transfer "$RUNNER_TEMP/native-exact-site" --raw "$RUNNER_TEMP/native-exact-evidence"
+      - name: Upload only immutable same-run fresh site input
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.sealed.outputs.artifact }}
+          path: ${{ runner.temp }}/native-exact-site/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Save producer actual raw build evidence (no full site)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-exact-evidence-builder-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-exact-evidence/
+          retention-days: 14
+          if-no-files-found: error
+
+  preflight:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/epoch220-library164-native-exact-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out only the isolated qualification launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch and verify exact current ordinary public source
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source"
+      - name: Set up Node for exact current source
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact current source dependencies
+        working-directory: ${{ runner.temp }}/native-exact-source
+        run: npm ci
+      - name: Install Chromium for actual current browser execution
+        working-directory: ${{ runner.temp }}/native-exact-source
+        run: npx playwright install --with-deps chromium
+      - name: Actual host source, archive, controlled and presentation preflight once
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py preflight --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source" --raw "$RUNNER_TEMP/native-exact-evidence"
+      - name: Save actual host and presentation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-exact-evidence-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-exact-evidence/
+          retention-days: 14
+          if-no-files-found: error
+
+  qualify:
+    needs: [build]
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/epoch220-library164-native-exact-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [pilot, rollout, ne2, ne3, ne4, ne5, ne6-online, ne6-offline, ne7-online, ne7-offline, default-1-online-cancel, default-1-online-expiry, default-1-offline-cancel, default-1-offline-expiry, default-2-online-cancel, default-2-online-expiry, default-2-offline-cancel, default-2-offline-expiry, default-3-online-cancel, default-3-online-expiry, default-3-offline-cancel, default-3-offline-expiry, default-4-online-cancel, default-4-online-expiry, default-4-offline-cancel, default-4-offline-expiry]
+    env:
+      NATIVE_ROLE: ${{ matrix.role }}
+      BUILD_OUTPUTS: ${{ toJSON(needs.build.outputs) }}
+    steps:
+      - name: Check out only the isolated qualification launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch and verify exact current ordinary public source
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source"
+      - name: Set up Node for exact current source
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact current source dependencies
+        working-directory: ${{ runner.temp }}/native-exact-source
+        run: npm ci
+      - name: Install Chromium for actual current browser execution
+        working-directory: ${{ runner.temp }}/native-exact-source
+        run: npx playwright install --with-deps chromium
+      - name: Download exact current same-run immutable site
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: ${{ runner.temp }}/native-exact-site
+      - name: Restore immutable site and execute exact actual guest role
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py lane --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source" \
+            --transfer "$RUNNER_TEMP/native-exact-site" --raw "$RUNNER_TEMP/native-exact-evidence" --role "$NATIVE_ROLE"
+      - name: Save bounded exact actual raw guest evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-exact-evidence-${{ matrix.role }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-exact-evidence/
+          retention-days: 14
+          if-no-files-found: error
+
+  union:
+    needs: [build, preflight, qualify]
+    if: ${{ always() && github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/epoch220-library164-native-exact-v2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUILD_OUTPUTS: ${{ toJSON(needs.build.outputs) }}
+      BUILDER_RESULT: ${{ needs.build.result }}
+      PREFLIGHT_RESULT: ${{ needs.preflight.result }}
+      MATRIX_RESULT: ${{ needs.qualify.result }}
+    steps:
+      - name: Check out only the isolated qualification launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch and verify exact current ordinary public source
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py fetch --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source"
+      - name: Set up Node for exact current source
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download exact current raw role artifacts only
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: native-exact-evidence-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-exact-role-artifacts
+          merge-multiple: false
+      - name: Require complete actual raw independent union
+        if: always()
+        shell: bash
+        env:
+          NATIVE_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 experiments/native-exact/run.py union --lock experiments/native-exact/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher "$GITHUB_WORKSPACE" --source "$RUNNER_TEMP/native-exact-source" \
+            --artifact-root "$RUNNER_TEMP/native-exact-role-artifacts" --output "$RUNNER_TEMP/native-exact-union"
+      - name: Save independent actual union verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-exact-union-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-exact-union/
+          retention-days: 14
+          if-no-files-found: warn
