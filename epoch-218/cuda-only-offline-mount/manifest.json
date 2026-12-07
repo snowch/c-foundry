@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "commit": "6c99f2ca6a20ba28d412ef70b1418928b40e4474",
+  "tree": "c591185de6069627fde251379b996c544c95cd0f",
+  "parent": "52cbbf5e93747e2844f983817b0180172a525b67",
+  "integratedPrerequisite": "effbb1d8a1174d2762130367ddba3d4374125d5b",
+  "paths": {
+    "dist/gpu-c/mount.mjs": {
+      "bytes": 9106,
+      "sha256": "9797c3d8e96287f7091129c091bf9de3e504bc83bf220824c6d64619c1cdf58d"
+    },
+    "tests/gpu-c-offline-mount-browser.mjs": {
+      "bytes": 12341,
+      "sha256": "c2f877366041a2eddd7af45b00bef7a72573f7f7b6701f3a563488699514b278"
+    }
+  },
+  "incrementalBundle": {
+    "bytes": 7232,
+    "sha256": "b1b834a3ae0e2b7920ce176d6d4b992671d185038dae540cc96bc567025eab5f"
+  },
+  "combinedBundleFromPublished": {
+    "bytes": 1670764,
+    "sha256": "3743ee9e1d22da1e090ad06bdfee3d5d7f3f72c0a69a20c071245265a221e041"
+  },
+  "actualV3Finding": {
+    "run": 47859216700,
+    "artifact": 16079479141,
+    "sha256": "b3c114ad2b83f78f1447ca6e66f46f5c8aed24a1b00aa356661d0dcf4f084a99",
+    "scope": "actual online34 plus actual strict physical offline/CDP boundary/first probe PASS; actual full offline mount HOLD"
+  },
+  "localActualSourceOnlyBrowserEvidence": {
+    "old-browser.log": {
+      "bytes": 89,
+      "sha256": "92c0b0f838019918e88d1690c05807d542afb0a0c794aa326458217d8cf50996"
+    },
+    "fresh-browser-exact.log": {
+      "bytes": 509,
+      "sha256": "1158d648f0758fd6a4eca7a63c3672f6e06d04dcd6f49bdc98c2a9c19cb2d369"
+    },
+    "fresh-source-fixture-inputs.json": {
+      "bytes": 32702,
+      "sha256": "0de8c5d9bb63bb84ca42fa05f855e9430bc672489ca90a2fe386176bbc358914"
+    },
+    "fresh-source-fixture-release.json": {
+      "bytes": 23907,
+      "sha256": "1c373dd5a54fd1640a1e3eefa1fb904258825c3d8f08277f75d36a6fdd19bd92"
+    }
+  },
+  "scope": "local exact narrow product correction, actual Chromium source fixture only; full actual fresh guest NOT RUN"
+}
