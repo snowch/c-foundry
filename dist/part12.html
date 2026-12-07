@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 12 (optional): CPU/GPU computing and TinyDB · C Foundry</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="course-style.css"><link rel="stylesheet" href="app-status.css"><link rel="stylesheet" href="part12.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("c-foundry-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
+</head>
+<body><header class="topbar part12-header"><a class="brand" href="index.html#/course" data-course-route="/course">C Foundry</a><!-- app-status-control --><button type="button" id="theme">Theme</button></header>
+<main class="part12-page">
+<nav aria-label="Course location"><a href="index.html#/course" data-course-route="/course">All parts</a> · Part 12 (optional)</nav>
+<p class="eyebrow">Optional extension · simulator-grounded workbook</p>
+<h1>CPU/GPU computing and TinyDB</h1>
+<p class="lesson-deck">Start from equivalent scalar C. Understand what a device could compute and what the host must still do, then inspect actual bounded CUDA functional simulation of TinyDB operators.</p>
+<div class="part12-callout"><p><strong>Choose your environment:</strong> C workbook: portable C17, in the existing command workspace or native CPU C compiler. Actual TinyDB/CUDA experiments: <a href="#evidence">download the separate optional source export</a> and use a separately provisioned x86-64 Linux Docker host, CPU-hosted GPGPU-Sim. Browser Linux is a 32-bit x86 emulator and cannot run that simulator. The earlier browser probe returned no adapter; WebGPU adapter/device execution is not verified. The presence of navigator.gpu alone would not prove a device or physical accelerator. A browser path would require actual adapter/device negotiation, storage buffers, a shader compiler, compute dispatch, submission and asynchronous readback with bounded resources and loss handling. There is no local GPU Run button or automatic CPU substitution.</p>
+<p>Optional Part 12 does not contribute to core reading counts, required practice or TinyDB checkpoints. Nothing here changes your existing project, guest files, saved marks or transaction semantics. The original browser WebGPU/C host/WGSL feasibility requirement remains open.</p></div>
+<p>Prerequisites: complete <a href="index.html#/part/9" data-course-route="/part/9">Part 9 (SIMD)</a>, <a href="index.html#/part/10" data-course-route="/part/10">Part 10 (performance engineering)</a> and <a href="index.html#/part/11" data-course-route="/part/11">Part 11 (advanced TinyDB)</a>; retain your independently tested learner-owned project through <a href="index.html#/capstone/tinydb-checkpoint-sixteen" data-course-route="/capstone/tinydb-checkpoint-sixteen">checkpoint 16</a>. Revisit <a href="index.html#/capstone/tinydb-checkpoint-nine" data-course-route="/capstone/tinydb-checkpoint-nine">copied columns (checkpoint 9)</a>, <a href="index.html#/capstone/tinydb-checkpoint-ten" data-course-route="/capstone/tinydb-checkpoint-ten">analytics (checkpoint 10)</a> and <a href="index.html#/capstone/tinydb-checkpoint-eleven" data-course-route="/capstone/tinydb-checkpoint-eleven">typed operators (checkpoint 11)</a>. You may use the workbook even without the external simulator. Export your own C drafts before closing this tab; they are separate from workspace imports and guest files.</p>
+<nav class="part12-nav" aria-label="Part 12 chapters"><h2>Chapters</h2><ol>
+<li><a href="#execution">Execution: CPU scalar, SIMD and GPU</a></li>
+<li><a href="#transfer">Data transfer, fixed-width buffers and bounds</a></li>
+<li><a href="#filter">TinyDB filter and reduction</a></li>
+<li><a href="#group">TinyDB grouped aggregation</a></li>
+<li><a href="#join">TinyDB bounded equijoin</a></li>
+<li><a href="#evidence">External simulator evidence and WebGPU/WGSL limits</a></li>
+</ol></nav>
+<section class="part12-chapter" id="execution"><p class="eyebrow">Chapter 1 · Execution</p><h2>CPU scalar, SIMD and GPU</h2>
+<p>A scalar C loop states one operation for each array element. A compiler can transform such a loop into CPU SIMD instructions operating on several values at once (revisit <a href="index.html#/chapter/simd-lanes/1" data-course-route="/chapter/simd-lanes/1">SIMD lanes</a>). A GPU compute invocation is instead a logical worker launched as part of a kernel. Workgroups (CUDA blocks in the CUDA example) organize workers; many workers may execute the same instruction stream, but the mapping to hardware is implementation-specific. Do not assume a C loop iteration, a Wasm SIMD lane and a CUDA thread are the same thing.</p>
+<p>Use vector addition to isolate independent work: each output index needs only the two input values at that index and owns its own output. Summing all output values is a reduction: combine many values into one. Simultaneously updating one shared sum without a defined synchronization or reduction method is not safe. A simple safe alternative creates private partials and then merges them.</p>
+<section class="part12-editor" data-filename="gpu-vector.c">
+<h3>Scalar C workbook: gpu-vector.c</h3>
+<p>Predict the output before running. The code below is complete editable C17 for a bounded teaching fixture, not a GPU implementation or the database itself.</p>
+<label for="gpu-vector-code">Edit gpu-vector.c</label>
+<textarea id="gpu-vector-code" maxlength="16384" rows="15" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off">#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+
+int main(void) {
+    const int a[] = {2, 9, 1, 5, 3};
+    const int b[] = {4, 1, 7, 0, 6};
+    const size_t n = 5;
+    int result[5] = {0};
+    int sum = 0;
+
+    if (n &gt; sizeof a / sizeof a[0] ||
+        n &gt; sizeof b / sizeof b[0] ||
+        n &gt; sizeof result / sizeof result[0])
+        return 1;
+    for (size_t i = 0; i &lt; n; ++i)
+        result[i] = a[i] + b[i];
+    printf(&quot;vector:&quot;);
+    for (size_t i = 0; i &lt; n; ++i) {
+        printf(&quot; %d&quot;, result[i]);
+        sum += result[i];
+    }
+    printf(&quot;\ncount=%zu sum=%d\n&quot;, n, sum);
+    return 0;
+}
+</textarea>
+<div class="part12-actions"><button type="button" data-export>Download current C</button><button type="button" data-reset>Restore original</button></div>
+<p class="part12-status" role="status">Download requires JavaScript. You can also copy the complete C text.</p>
+<p>Download current C, then open <a href="index.html#/workspace" data-course-route="/workspace" target="_blank" rel="noopener noreferrer">Command workspace (new tab)</a>. Under Files choose <strong>Import files</strong> and select the downloaded file. Confirm its actual name in Files (repeated imports may add a suffix). In Command, run these separately, substituting the imported filename if necessary:</p>
+<pre><code>cc gpu-vector.c -o gpu-vector
+./gpu-vector</code></pre>
+<p>The command workspace compiles C to Wasm on your device. Check the actual output and exit status; this page does not run the code. On native Linux you can instead compile the downloaded file with <code>cc -std=c17 -Wall -Wextra gpu-vector.c -o gpu-vector</code> and run it.</p>
+<details><summary>Compare the original output</summary><pre><code>vector: 6 10 8 5 9
+count=5 sum=38
+</code></pre></details>
+<p><strong>Try a change:</strong> Set n to 3, then 0. Predict the shortened vector and sum; for zero expect no elements and sum zero. Restore n=5 and change addition to subtraction. For these small input constants all int arithmetic stays in range; do not assume arbitrary input sums fit int. Which loop iteration may write each output element? Download the new draft, import it, and build and run it again. Keep the original expected output separate from the edited prediction.</p>
+</section>
+<p><strong>Understanding check:</strong> Would changing n from 5 to 3 mean an actual GPU used exactly three physical execution lanes?</p><details><summary>Compare your answer</summary><p>No. Three is the number of live logical outputs. Hardware scheduling and grouping can differ; the workbook is a CPU reference, not a device observation.</p></details>
+<p class="lesson-transition"><a href="#transfer">Next: data transfer and bounds →</a></p></section>
+<section class="part12-chapter" id="transfer"><p class="eyebrow">Chapter 2 · Transfer and layout</p><h2>Data transfer, fixed-width buffers and bounds</h2>
+<p>In a heterogeneous operation the host prepares data and launches a kernel, waits for the result, validates it, then consumes it. Copying between host and device may cost more than small arithmetic. Even integrated memory does not remove API synchronization and visibility requirements.</p>
+<pre>Host: owned inputs → fixed-width score columns
+                   ↓ upload/copy
+Device: guarded logical workers → disjoint partial words
+                   ↓ wait + read back
+Host: verify every field → gather stable IDs → publish</pre>
+<p>Diagram in words: the CPU owns original rows. Only bounded score columns and scalar parameters go to the device; each worker produces disjoint output words. The host copies results back, checks them and reconstructs IDs without giving the device a pointer to the live database.</p>
+<p>With 5 integers encoded as signed 32-bit words in each of two input columns, logical input payload = 2 × 5 × 4 = 40 bytes. Return 5 signed 32-bit words = 20 bytes. Total = 60 bytes, excluding allocation, metadata, staging or caches. Do not equate this count with measured traffic.</p>
+<p>One hypothetical group of 4 workers covering a 5-element vector would need 2 groups, 8 logical assignments, 5 live and 3 excess. Compute <code>i = block * 4 + local</code> then check <code>i &lt; n</code> before indexing. Handle n=0 on the host without a launch in an enabled backend. This four-worker example is explanatory; the actual TinyDB CUDA filter uses one block of 32 threads and one worker per four-row batch.</p>
+<p>A row struct may have padding or large names. A column of explicit 32-bit scores is a compact payload; IDs and names can stay host-owned. Never copy a live C pointer or assume C struct padding equals a CUDA or WGSL buffer layout. Verify exact widths, byte layout, live mask bits and arithmetic bounds. This track's CUDA ABI is not WGSL; the latter has a separate type/alignment contract and would require its own verified host bridge.</p>
+<p><strong>Predict:</strong> For n=9, how many four-row batches, live CUDA batch-workers and excess workers in one 32-thread block? What is the highest live bit in the tail?</p><details><summary>Compare</summary><p>3 batches, 3 live workers, 29 excess, and tail bit 0 only. For n=0 an enabled backend bypasses launch; an unavailable backend still reports unavailability. A successful empty result is not a device execution.</p></details>
+<p class="lesson-transition"><a href="#filter">Next: filter and reduction →</a></p></section>
+<section class="part12-chapter" id="filter"><p class="eyebrow">Chapter 3 · Selection and aggregate</p><h2>Filter and reduction on owned columns</h2>
+<p>Find all scores in the inclusive range [80,90], preserving storage order. Identity is an ID, not its array position; a survivor mask records positions. Both 80 and 90 qualify. The CPU may do selection and reduction in one loop. The actual device action in the verified TinyDB project owns one four-row batch per logical worker, using five unsigned 32-bit words per partial: mask/count/sum/min/max. It does not implement cooperative inter-thread reduction or a shared output append counter. The host merges partials and gathers selected IDs.</p>
+<p>For nine rows, the score payload is 9×4=36 bytes and the returned three partials are 3×5×4=60 bytes, total 96 logical bytes. The score domain is 0..100, capacity 16, so the maximum SUM is 1600. When no rows qualify, count/SUM/min/max are all zero and presence is false; a single score 0 is different. Compare every field, stable IDs and positions—not just SUM—against an independent row oracle.</p>
+<section class="part12-editor" data-filename="gpu-filter.c">
+<h3>Scalar C workbook: gpu-filter.c</h3>
+<p>Predict the output before running. The code below is complete editable C17 for a bounded teaching fixture, not a GPU implementation or the database itself.</p>
+<label for="gpu-filter-code">Edit gpu-filter.c</label>
+<textarea id="gpu-filter-code" maxlength="16384" rows="15" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off">#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+
+int main(void) {
+    const int id[] = {30, 10, 50, 20, 40, 60, 70, 80, 90};
+    const int score[] = {90, 20, 90, 0, 100, 80, 79, 85, 80};
+    const size_t n = sizeof score / sizeof score[0];
+    const int lo = 80, hi = 90;
+    unsigned masks[4] = {0};
+    int count = 0, sum = 0, min = 0, max = 0;
+
+    if (n != sizeof id / sizeof id[0] || n &gt; 16 ||
+        lo &lt; 0 || hi &gt; 100 || lo &gt; hi) return 1;
+
+    printf(&quot;IDs:&quot;);
+    for (size_t i = 0; i &lt; n; ++i) {
+        int s = score[i];
+        if (s &lt; 0 || s &gt; 100) return 1;
+        if (s &lt; lo || s &gt; hi) continue;
+        masks[i / 4] |= 1u &lt;&lt; (i % 4);
+        printf(&quot; %d&quot;, id[i]);
+        if (!count || s &lt; min) min = s;
+        if (!count || s &gt; max) max = s;
+        ++count;
+        sum += s;
+    }
+    printf(&quot;\nmasks:&quot;);
+    for (size_t batch = 0; batch &lt; (n + 3) / 4; ++batch)
+        printf(&quot; %u&quot;, masks[batch]);
+    printf(&quot;\n&quot;);
+    printf(&quot;count=%d sum=%d min=%d max=%d present=%d\n&quot;,
+           count, sum, min, max, count != 0);
+    return 0;
+}
+</textarea>
+<div class="part12-actions"><button type="button" data-export>Download current C</button><button type="button" data-reset>Restore original</button></div>
+<p class="part12-status" role="status">Download requires JavaScript. You can also copy the complete C text.</p>
+<p>Download current C, then open <a href="index.html#/workspace" data-course-route="/workspace" target="_blank" rel="noopener noreferrer">Command workspace (new tab)</a>. Under Files choose <strong>Import files</strong> and select the downloaded file. Confirm its actual name in Files (repeated imports may add a suffix). In Command, run these separately, substituting the imported filename if necessary:</p>
+<pre><code>cc gpu-filter.c -o gpu-filter
+./gpu-filter</code></pre>
+<p>The command workspace compiles C to Wasm on your device. Check the actual output and exit status; this page does not run the code. On native Linux you can instead compile the downloaded file with <code>cc -std=c17 -Wall -Wextra gpu-filter.c -o gpu-filter</code> and run it.</p>
+<details><summary>Compare the original output</summary><pre><code>IDs: 30 50 60 80 90
+masks: 5 10 1
+count=5 sum=425 min=80 max=90 present=1
+</code></pre></details>
+<p><strong>Try a change:</strong> Set lo=79 and hi=85. Predict IDs, masks, count, sum, min and max independently. Compare actual output. Then choose the range [1,1]: present must be zero, not a row with score zero. Restore and deliberately exclude the lower endpoint, keeping arithmetic safe; explain the mismatch, not just the fact compilation succeeded. Download the new draft, import it, and build and run it again. Keep the original expected output separate from the edited prediction.</p>
+</section>
+<p><strong>Walkthrough:</strong> bit <code>i % 4</code> belongs to batch <code>i / 4</code>. In batch one, slots 0 and 2 match: 1|4=5. Second batch has scores100,80,79,85, so slots 1 and 3 match: 2|8=10. The final batch contributes one bit. The print loop emits every live batch, using (n+3)/4 after checking n ≤ 16. It includes zero-valued masks for live batches with no matches. Only the first match initializes extrema. Order follows the increasing position, not ID sorting.</p>
+<p><strong>Predict a fourth-batch tail:</strong> Restore the original [80,90] range and append IDs 100, 110, 120, 130 and scores 0, 0, 0, 88 to the two arrays. There are now 13 rows and four batches; only bit 0 is live in the last batch. Predict all four masks and the selected IDs/count/SUM/min/max, then run the edited C and compare.</p>
+<details><summary>Compare the 13-row output</summary><pre><code>IDs: 30 50 60 80 90 130
+masks: 5 10 1 1
+count=6 sum=513 min=80 max=90 present=1</code></pre><p>The fourth printed mask is required. Omitting it hides the valid thirteenth row even if the IDs and aggregate are correct. For the no-match range [1,1] in this fixture, expect four zero masks and presence false.</p></details>
+<h3>Extend the actual learner-owned TinyDB</h3>
+<p>Open <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/docs/gpu/GPU.md" target="_blank" rel="noopener noreferrer">the detailed Phase0 workbook (online, new tab)</a> (its original draft status predates the independent simulator evidence below). In your completed checkpoint 16 project, keep all prior modules and edits. The actual C-compatible API is described by <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu.h" target="_blank" rel="noopener noreferrer">gpu.h (online, new tab)</a>. Complete the missing scalar inclusive predicate in <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu.c" target="_blank" rel="noopener noreferrer">gpu.c (online, new tab)</a> and independently the corresponding CUDA predicate in <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-cuda.cu" target="_blank" rel="noopener noreferrer">gpu-cuda.cu (online, new tab)</a>, following <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-device.h" target="_blank" rel="noopener noreferrer">the device-word contract (online, new tab)</a>. Inspect the actual learner tests and reference sources separately in <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-tests.c" target="_blank" rel="noopener noreferrer">gpu-tests.c (online, new tab)</a> and <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/.reference/gpu.c" target="_blank" rel="noopener noreferrer">reference gpu.c (online, new tab)</a>. Run the native and simulator commands in Chapter 6. Keep the supplied tests unchanged; compare a novel range [79,85] in a separate caller.</p>
+<p>Use actual owned snapshots—not borrowed mutable rows or pointers. Old copied inputs remain unchanged after a live owner update; a fresh copy may differ. The backend never edits the owner, its journal, generation, or service protocol. The .c files are ISO C17; the .cu files use CUDA C++ with a C-compatible bridge. They are not WGSL and are not compiled by the browser C17 workspace.</p>
+<details><summary>Independent range [79,85] prediction</summary><p>IDs60,70,80,90; masks0,14,1; count4, sum324, min79, max85, presence true. An excluded endpoint or missing tail is a semantic error even when the kernel runs successfully.</p></details>
+<p class="lesson-transition"><a href="#group">Next: grouped aggregation →</a></p></section>
+<section class="part12-chapter" id="group"><p class="eyebrow">Chapter 4 · Partition and aggregate</p><h2>Grouped aggregation</h2>
+<p>A group consists of rows sharing a key. This bounded model defines fixed disjoint inclusive bands 0–49, 50–79, 80–100. Every valid score belongs to exactly one band, and each group preserves original row position order. There is no new GROUP BY grammar. In the actual CUDA design, a worker owns a batch × band, reads up to four scores, and writes its own five-word partial. The host gathers each band's ordered membership and aggregates. Nine rows yield 3 batches × 3 bands = 9 live workers in one 32-thread block; return 9×5×4=180 logical bytes plus 36 score bytes =216. No timing follows from those counts.</p>
+<section class="part12-editor" data-filename="gpu-groups.c">
+<h3>Scalar C workbook: gpu-groups.c</h3>
+<p>Predict the output before running. The code below is complete editable C17 for a bounded teaching fixture, not a GPU implementation or the database itself.</p>
+<label for="gpu-groups-code">Edit gpu-groups.c</label>
+<textarea id="gpu-groups-code" maxlength="16384" rows="15" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off">#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+
+int main(void) {
+    const int id[] = {30, 10, 50, 20, 40, 60, 70, 80, 90};
+    const int score[] = {90, 20, 90, 0, 100, 80, 79, 85, 80};
+    const size_t n = sizeof score / sizeof score[0];
+    const int lo[] = {0, 50, 80}, hi[] = {49, 79, 100};
+    const char *band[] = {&quot;low&quot;, &quot;middle&quot;, &quot;high&quot;};
+    if (n != sizeof id / sizeof id[0] || n &gt; 16) return 1;
+    for (size_t i = 0; i &lt; n; ++i)
+        if (score[i] &lt; 0 || score[i] &gt; 100) return 1;
+
+    for (int g = 0; g &lt; 3; ++g) {
+        int count = 0, sum = 0, min = 0, max = 0;
+        printf(&quot;%s IDs:&quot;, band[g]);
+        for (size_t i = 0; i &lt; n; ++i) {
+            int s = score[i];
+            if (s &lt; lo[g] || s &gt; hi[g]) continue;
+            printf(&quot; %d&quot;, id[i]);
+            if (!count || s &lt; min) min = s;
+            if (!count || s &gt; max) max = s;
+            ++count;
+            sum += s;
+        }
+        printf(&quot;\ncount=%d sum=%d min=%d max=%d present=%d\n&quot;,
+               count, sum, min, max, count != 0);
+    }
+    return 0;
+}
+</textarea>
+<div class="part12-actions"><button type="button" data-export>Download current C</button><button type="button" data-reset>Restore original</button></div>
+<p class="part12-status" role="status">Download requires JavaScript. You can also copy the complete C text.</p>
+<p>Download current C, then open <a href="index.html#/workspace" data-course-route="/workspace" target="_blank" rel="noopener noreferrer">Command workspace (new tab)</a>. Under Files choose <strong>Import files</strong> and select the downloaded file. Confirm its actual name in Files (repeated imports may add a suffix). In Command, run these separately, substituting the imported filename if necessary:</p>
+<pre><code>cc gpu-groups.c -o gpu-groups
+./gpu-groups</code></pre>
+<p>The command workspace compiles C to Wasm on your device. Check the actual output and exit status; this page does not run the code. On native Linux you can instead compile the downloaded file with <code>cc -std=c17 -Wall -Wextra gpu-groups.c -o gpu-groups</code> and run it.</p>
+<details><summary>Compare the original output</summary><pre><code>low IDs: 10 20
+count=2 sum=20 min=0 max=20 present=1
+middle IDs: 70
+count=1 sum=79 min=79 max=79 present=1
+high IDs: 30 50 40 60 80 90
+count=6 sum=525 min=80 max=100 present=1
+</code></pre></details>
+<p><strong>Try a change:</strong> Change the copied score of ID10 from 20 to 88. Predict each band and compare all fields. Then try scores 49,50,79,80,0,100 in a separate six-row fixture with six distinct IDs. In the actual project, update the owner separately and take a fresh copy: do not edit the old copy in place. Download the new draft, import it, and build and run it again. Keep the original expected output separate from the edited prediction.</p>
+</section>
+<p><strong>Walkthrough:</strong> the workbook independently scans rows once per band. The actual provided scalar project action instead classifies a row once and appends directly to the chosen band. Count and sum totals across groups must equal the input totals, but those are not sufficient: exchanging two scores or identities can preserve totals while corrupting groups. Compare each group independently. An empty band's presence is false even though min/max/sum are zero; a group with one zero has true presence.</p>
+<details><summary>Predict masks and fresh-copy results</summary><p>For the original fixture, low masks10,0,0; middle0,4,0; high5,11,1. Their OR covers all live bits; pairwise AND is zero. After ID10→88 a fresh low group has ID20 only and presence true, middle is unchanged, high gains ID10 and has count7/sum613/min80/max100. Old copy stays unchanged.</p></details>
+<p>In your actual learner tree, finish Phase0 before adding <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-group.c" target="_blank" rel="noopener noreferrer">gpu-group.c (online, new tab)</a> and <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-group-cuda.cu" target="_blank" rel="noopener noreferrer">gpu-group-cuda.cu (online, new tab)</a>. Read <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/docs/gpu/GROUP.md" target="_blank" rel="noopener noreferrer">the grouped workbook (online, new tab)</a>, <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-group.h" target="_blank" rel="noopener noreferrer">gpu-group.h (online, new tab)</a>, <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-group-device.h" target="_blank" rel="noopener noreferrer">the group ABI (online, new tab)</a> and <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-group-tests.c" target="_blank" rel="noopener noreferrer">the independent caller (online, new tab)</a>. Complete the scalar band selector and independently the CUDA classifier. Check mask partition and exact all-field oracle. Change a boundary in your own disposable copy to demonstrate semantic rejection, then restore and compare again; don't change the tests.</p>
+<p class="lesson-transition"><a href="#join">Next: ordered equijoin →</a></p></section>
+<section class="part12-chapter" id="join"><p class="eyebrow">Chapter 5 · Join</p><h2>Match all equal pairs</h2>
+<p>An equijoin pairs a left and right row when their selected fields are equal. Repeated scores can yield many pairs; identity is unique inside each input but the same ID may occur on both sides. With at most 16 rows per immutable input, at most 256 pairs exist. The actual TinyDB typed selection and join contract orders pairs by ascending left ID, then right ID—not original storage order. Sort only owned copies, never live data.</p>
+<p>In the delivered CUDA design one worker owns one sorted left row, tests all live sorted right scores, and produces a 32-bit mask. One block of 32 threads has 9 live workers for this fixture. The host walks left index then right bits in increasing order, rejects invalid bits and false emitted equalities, then returns copied pairs. Correct structural bounds cannot detect every omitted equal pair. An independent nested loop checks the complete ordered sequence. No shared atomic counter or parallel hash join is implied.</p>
+<section class="part12-editor" data-filename="gpu-join.c">
+<h3>Scalar C workbook: gpu-join.c</h3>
+<p>Predict the output before running. The code below is complete editable C17 for a bounded teaching fixture, not a GPU implementation or the database itself.</p>
+<label for="gpu-join-code">Edit gpu-join.c</label>
+<textarea id="gpu-join-code" maxlength="16384" rows="15" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off">#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+
+int main(void) {
+    /* Two copies, already sorted by ascending ID. */
+    const int lid[] = {10,20,30,40,50,60,70,80,90};
+    const int ls[] = {20,0,90,100,90,80,79,85,80};
+    const int rid[] = {2,7,9,12,44,300,400};
+    const int rs[] = {100,90,88,90,0,79,80};
+    const size_t nl = sizeof lid / sizeof lid[0];
+    const size_t nr = sizeof rid / sizeof rid[0];
+    int count = 0;
+    if (nl &gt; 16 || nr &gt; 16 ||
+        nl != sizeof ls / sizeof ls[0] ||
+        nr != sizeof rs / sizeof rs[0]) return 1;
+
+    for (size_t i = 0; i &lt; nl; ++i) {
+        if (lid[i] &lt;= 0 || ls[i] &lt; 0 || ls[i] &gt; 100 ||
+            (i &amp;&amp; lid[i-1] &gt;= lid[i])) return 1;
+    }
+    for (size_t j = 0; j &lt; nr; ++j) {
+        if (rid[j] &lt;= 0 || rs[j] &lt; 0 || rs[j] &gt; 100 ||
+            (j &amp;&amp; rid[j-1] &gt;= rid[j])) return 1;
+    }
+    for (size_t i = 0; i &lt; nl; ++i)
+        for (size_t j = 0; j &lt; nr; ++j)
+            if (ls[i] == rs[j]) {
+                printf(&quot;%d %d %d\n&quot;, lid[i], rid[j], ls[i]);
+                ++count;
+            }
+    printf(&quot;pairs=%d\n&quot;, count);
+    return 0;
+}
+</textarea>
+<div class="part12-actions"><button type="button" data-export>Download current C</button><button type="button" data-reset>Restore original</button></div>
+<p class="part12-status" role="status">Download requires JavaScript. You can also copy the complete C text.</p>
+<p>Download current C, then open <a href="index.html#/workspace" data-course-route="/workspace" target="_blank" rel="noopener noreferrer">Command workspace (new tab)</a>. Under Files choose <strong>Import files</strong> and select the downloaded file. Confirm its actual name in Files (repeated imports may add a suffix). In Command, run these separately, substituting the imported filename if necessary:</p>
+<pre><code>cc gpu-join.c -o gpu-join
+./gpu-join</code></pre>
+<p>The command workspace compiles C to Wasm on your device. Check the actual output and exit status; this page does not run the code. On native Linux you can instead compile the downloaded file with <code>cc -std=c17 -Wall -Wextra gpu-join.c -o gpu-join</code> and run it.</p>
+<details><summary>Compare the original output</summary><pre><code>20 44 0
+30 7 90
+30 12 90
+40 2 100
+50 7 90
+50 12 90
+60 400 80
+70 300 79
+90 400 80
+pairs=9
+</code></pre></details>
+<p><strong>Try a change:</strong> Change the left score of ID10 to 88. Predict the new first pair and total count. Then use ascending left IDs 3,7,20 with scores 100,0,0 and ascending right IDs 2,5,20 with scores 0,100,0. Predict all five ordered pairs; IDs can overlap across two independent snapshots. Download the new draft, import it, and build and run it again. Keep the original expected output separate from the edited prediction.</p>
+</section>
+<p><strong>Walkthrough:</strong> each left score90 finds two right scores90, so four distinct pairs are required. A mask for that left row is 2|8=10, since sorted right IDs7 and12 are at indices1 and3. Do not use IDs as shifts. There are at most 9×7=63 logical equality tests here; score input payload (9+7)×4=64 bytes and nine returned masks 36 bytes, total100 logical bytes. A nonempty no-match case still performs requested enabled device work; an empty side bypasses launch in an enabled backend. Two snapshots do not imply an atomic shared database epoch.</p>
+<details><summary>Compare the independent 3×3 exercise</summary><pre>3 5 100
+7 2 0
+7 20 0
+20 2 0
+20 20 0
+pairs=5</pre></details>
+<p>After the grouped action, use <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/docs/gpu/JOIN.md" target="_blank" rel="noopener noreferrer">the actual join workbook (online, new tab)</a>, <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-join.h" target="_blank" rel="noopener noreferrer">gpu-join.h (online, new tab)</a> and <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-join-tests.c" target="_blank" rel="noopener noreferrer">the independent caller (online, new tab)</a>. Implement the missing equality predicate in <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-join.c" target="_blank" rel="noopener noreferrer">gpu-join.c (online, new tab)</a> and independently <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/native/projects/tinydb/gpu-join-cuda.cu" target="_blank" rel="noopener noreferrer">gpu-join-cuda.cu (online, new tab)</a>. For the actual app, reuse typed selections instead of inventing SQL syntax. Compare ordered IDs, score and count to the independent nested loop and existing CP11 typed join where contracts align. Any backend failure must leave the caller's result unchanged; never silently present a CPU fallback as CUDA success.</p>
+<p class="lesson-transition"><a href="#evidence">Next: simulator and evidence →</a></p></section>
+<section class="part12-chapter" id="evidence"><p class="eyebrow">Chapter 6 · Verification and capstone</p><h2>External simulator evidence and WebGPU/WGSL limits</h2>
+<p>The four workbook programs above are ordinary scalar-source C examples, not compiled GPU kernels. For the actual TinyDB GPU action provision a separate x86-64 Linux host with Docker, network for first build and ample disk/memory. The pinned CUDA base layers alone are 7.84 GB compressed before unpacking/build; do not attempt on a constrained tablet or inside Browser Linux. Read <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/tools/gpu-sim/README.md" target="_blank" rel="noopener noreferrer">Phase0 setup and provenance (online, new tab)</a> and <a href="https://github.com/snowch/c-foundry/blob/9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d/tools/gpu-sim/PART12.md" target="_blank" rel="noopener noreferrer">group/join setup and limits (online, new tab)</a> first.</p>
+<h3>Download the exact optional GPU source export</h3>
+<p>These small same-origin downloads contain the actual editable C/CUDA starter files, separate reference solutions, independent native and CUDA test callers, public headers, pinned external simulator build scripts and guides. They do not contain a compiler, simulator image, GPU execution environment or solved core TinyDB project. The source export is separate from the ordinary core course source archive. Save the three files below together; after saving this course for offline use, the files are available to download without an external checkout.</p>
+<ul class="part12-source-downloads">
+<li><a href="assets/optional-tinydb-gpu-source.tar.gz" download="optional-tinydb-gpu-source.tar.gz">Download optional TinyDB GPU source archive (.tar.gz)</a></li>
+<li><a href="assets/optional-tinydb-gpu-source-manifest.json" download="optional-tinydb-gpu-source-manifest.json">Download exact source manifest (.json)</a></li>
+<li><a href="assets/optional-tinydb-gpu-unpack.py" download="optional-tinydb-gpu-unpack.py">Download verified-unpack helper (.py)</a></li>
+</ul>
+<p>The prior independently qualified source is <code>9c9dbf1b588867ed83c12d7c1fe222bc8dff6a9d</code>; the source manifest inside the optional archive maps all 54 retained exact original files, including inactive historical workflow recipes, and identifies the compatible predecessor contracts. Current status: source export prepared; fresh integrated simulator qualification is still required. Prior simulator evidence is not fresh qualification of this exported package. Online source links in Chapters 3–5 identify those exact historical files; the same source files and guides are included locally in the optional archive.</p>
+<h3>Unpack and verify on a trusted external Linux host</h3>
+<p>Use a fresh scratch directory and the actual downloaded names. The Python helper checks the manifest, the archive and its own exact SHA256, bounds the expanded archive and validates every member before writing into a new directory. It refuses existing destinations and unsafe paths; do not unpack over your existing project. Download and run helpers only from a trusted course release.</p>
+<pre><code>python3 optional-tinydb-gpu-unpack.py \
+  optional-tinydb-gpu-source.tar.gz \
+  optional-tinydb-gpu-source-manifest.json gpu-source
+cd gpu-source</code></pre>
+<p>Read OPTIONAL-GPU-README.md from the extracted directory for the complete source and qualification instructions. To run the actual reference CPU helpers, also download the <a href="assets/c-foundry-browser.tar.gz" download="c-foundry-browser.tar.gz">ordinary core source archive (.tar.gz)</a> from the same release, not the guest image. Save it beside the optional downloads. The preparation helper checks that exact compatible core archive and creates a new isolated project from its pristine sources and the optional package; no Docker or simulator is launched.</p>
+<pre><code>python3 prepare_qualification.py \
+  --core-archive ../c-foundry-browser.tar.gz \
+  --destination ../gpu-reference
+sh ../gpu-reference/native/projects/tinydb/run-gpu-cpu.sh reference
+sh ../gpu-reference/native/projects/tinydb/gpu-group-run.sh reference
+sh ../gpu-reference/native/projects/tinydb/gpu-join-run-cpu.sh reference</code></pre>
+<p>For your actual learner-owned project, complete all sixteen preceding checkpoints and independently test your own restored CP16 archive on a separate external host. Use the full restored TinyDB project directory, and choose a new scratch destination outside it. This helper completely enumerates every prior file and directory twice before writing; inaccessible paths, collisions or unsupported file types are refused, never silently skipped. It preserves your prior files and edits and adds only the exact optional GPU project sources in a new scratch directory. The optional external receipt records the full prior and scratch file/directory inventories; use a new filename outside both projects. It never writes to the original directory, changes original permissions or substitutes reference C for learner C. Retain a separate original backup.</p>
+<pre><code>python3 apply_project.py \
+  --from-project /absolute/path/to/restored/tinydb \
+  --to-scratch /absolute/path/to/new/tinydb-gpu \
+  --receipt /absolute/path/to/new/tinydb-gpu-copy-receipt.json
+learner=/absolute/path/to/new/tinydb-gpu
+sh "$learner/run-gpu-cpu.sh" learner
+sh "$learner/gpu-group-run.sh" learner
+sh "$learner/gpu-join-run-cpu.sh" learner</code></pre>
+<p>Replace the example paths. The learner GPU starters intentionally fail until their own TODOs are solved; edit actual .c and .cu files in the new scratch project, not the supplied tests or separate references. Native reference/learner success includes independent CPU results and explicit unavailable requests (not CUDA execution); host-only injected adapter faults and owner snapshot checks are separately labelled. The source helper's identity checks do not establish successful CP16 learner checkpoint or simulator acceptance.</p>
+<p>Only on the provisioned, appropriate external host, build the pinned simulator image once or reuse an existing qualified immutable image receipt. From the new prepared gpu-reference root:</p>
+<pre><code>cd ../gpu-reference
+bash tools/run_tinydb_gpu_sim.sh build test-results/p12-build-01
+export TINYDB_GPU_BUILD_RECEIPT="$PWD/test-results/p12-build-01/image.id"
+bash tools/run_tinydb_gpu_sim.sh reference test-results/p12-filter-ref-01
+bash tools/run_tinydb_gpu_part12_sim.sh group reference test-results/p12-group-ref-01
+bash tools/run_tinydb_gpu_part12_sim.sh join reference test-results/p12-join-ref-01</code></pre>
+<p>All evidence directories must be fresh; use new suffixes for every attempt. After solving the C and CUDA TODOs, use the learner mode with your actual new GPU learner scratch directory as the final argument (replace the example path, do not use the original CP16 folder):</p>
+<pre><code>bash tools/run_tinydb_gpu_sim.sh learner test-results/p12-filter-edit-01 /absolute/path/to/new/tinydb-gpu
+bash tools/run_tinydb_gpu_part12_sim.sh group learner test-results/p12-group-edit-01 /absolute/path/to/new/tinydb-gpu
+bash tools/run_tinydb_gpu_part12_sim.sh join learner test-results/p12-join-edit-01 /absolute/path/to/new/tinydb-gpu</code></pre>
+<p>Use the reviewed actual C/CUDA files, stop concurrent edits during input capture and inspect compiler diagnostics, CPU oracle, named functional launch/execution/completion records, exact source before/container/after digests and simulator linkage/configuration. Reference/learner must both pass their independent all-field checks. Wrong-result controls must reach semantic rejection after actual functional launches, not merely fail compilation. A startup banner, unsupported request, empty enabled result, CPU PASS or elapsed simulator time is not evidence of physical GPU execution.</p>
+<h3>Previously measured, exact independent evidence</h3>
+<p><a href="https://github.com/snowch/c-foundry/actions/runs/47690948636" target="_blank" rel="noopener noreferrer">Isolated functional simulation run 47690948636 (online, new tab)</a> on prior exact commit above: CUDA 12.8.61, GPGPU-Sim CPU-hosted functional mode. Phase0 filter reference 36 named launches; group reference and edited learner 42 each; join reference and edited learner 8 each. Structurally valid wrong-group sum rejected after 3 launches and omitted join equality rejected after 1. The earlier <a href="https://github.com/snowch/c-foundry/actions/runs/47633951696" target="_blank" rel="noopener noreferrer">Phase0 run 47633951696 (online, new tab)</a> independently observed 36 launches each for filter reference and edited learner, and 2 for wrong CUDA lower-bound predicate before semantic rejection. These are prior exact-source records, not fresh device tests in this page.</p>
+<div class="table-scroll" role="region" aria-label="Evidence matrix" tabindex="0"><table><thead><tr><th>Subject</th><th>Evidence</th><th>Not established</th></tr></thead><tbody>
+<tr><td>Vector and layout</td><td>Scalar C source and predicted exact results; no launch</td><td>Actual vector CUDA/WGSL, Android/desktop GPU, hardware timing</td></tr>
+<tr><td>Filter/reduction</td><td>Actual historical TinyDB C + CUDA functional simulation</td><td>Actual GPU hardware, WGSL, accepted-base/guest restore</td></tr>
+<tr><td>Groups</td><td>Actual historical TinyDB C + CUDA functional simulation</td><td>Physical accelerator, cooperative reduction/atomics, accepted-base restore</td></tr>
+<tr><td>Join</td><td>Actual historical TinyDB C + CUDA functional simulation</td><td>Physical accelerator, parallel hash join, accepted-base restore</td></tr>
+<tr><td>Browser</td><td>Plain course page, exact C download, optional C/CUDA source archive and existing workspace route</td><td>GPU device availability, editable local C host/WGSL bridge, GPU lifecycle and physical tablet qualification</td></tr>
+</tbody></table></div>
+<h3>Capstone: choose a backend honestly</h3>
+<p>On your retained actual TinyDB, choose a small bounded input, make an immutable copy, predict the result, and run the CPU learner action. Use the qualified simulator only if provisioned and check the same contract with all named fields. Keep an experiment record: source identity, backend requested and actually used, input sizes and shape, payload bytes, actual result/independent oracle, and failure or unavailability. If two related queries use the same input, explain where copying or retaining device buffers could change cost; the delivered operators do not promise resident reuse. CPU SIMD evidence from Part 9 remains separate.</p>
+<p>For the filter/group/join fixtures calculate logical bytes and number of live work items. Explain why the scalar loops may be preferable for tiny tables, where offload allocation/upload/readback and host merging could dominate. Distinguish pipeline/setup, transfer, compute, readback and end-to-end time. We have no physical-device crossover, shader timestamp, real power/thermal or speedup data; do not fabricate any. The scalar workbook and optional source-only downloads are available with a saved course copy after existing workspace compiler preparation. Online reference links and the multi-gigabyte external simulator image are not included. The ordinary guest/source archive and its project files remain unchanged. Actual full saved-offline/guest release acceptance remains separate.</p>
+<p><a href="index.html#/course" data-course-route="/course">← All parts</a> · <a href="#execution">Review Chapter 1</a></p>
+</section>
+</main><footer class="copyright-notice"><a href="https://github.com/snowch/c-foundry/blob/main/LICENSE">Copyright © 2026 Christopher Snow. All rights reserved.</a></footer>
+<script src="reading-state.js"></script><script src="part12.js"></script>
+<script>document.getElementById('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('c-foundry-theme',document.documentElement.dataset.theme)}catch{}};</script>
+</body></html>

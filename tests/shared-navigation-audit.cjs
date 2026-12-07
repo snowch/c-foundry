@@ -13,6 +13,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
   if(node.nodeType===w.Node.TEXT_NODE){add(route,path,node.textContent);return;}
   if(node.nodeType!==w.Node.ELEMENT_NODE)return;
   for(const a of ['aria-label','aria-labelledby','aria-describedby','aria-current','aria-hidden','aria-controls','aria-expanded','aria-haspopup','role','title','href','data-completed','data-outline-chapter','value','for',...(!baseline?['data-outline-part','name']:[])])if(node.hasAttribute(a))add(route,path+'@'+a,node.getAttribute(a),'attribute');
+  if(node.hasAttribute('data-part12-link'))for(const a of ['target','rel'])if(node.hasAttribute(a))add(route,path+'@'+a,node.getAttribute(a),'attribute');
   for(const a of ['hidden','open','selected'])if(node.hasAttribute(a))add(route,path+'@'+a,'true','attribute');
   [...node.childNodes].forEach((child,i)=>walk(route,child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
  }
@@ -51,6 +52,31 @@ function inventory({baseline=false,mutation=null,short=false}={}){
   for(const p of parts)walk('active shell',partSummary(p.i),'part summary/'+(p.i+1));
   walk('active shell',q('.outline-workspaces'),'independent workspaces');
  if(!baseline)walk('learning paths',q('#course-contents .learning-paths'),'drawer paths');
+ if(!baseline){
+   // This source-only adapter fixture mounts the drawer, not the dedicated
+   // view's app-controlled visibility. Real dedicated focus/URL is browser-tested.
+   open();
+   const input=q('#contents-search'),results=q('#contents-results');
+   walk('contents search control',q('.contents-search-row'),'search control');
+   add('contents search control','placeholder',input.getAttribute('placeholder'),'attribute');
+   const searchState=(term,label=term)=>{
+     input.value=term;input.focus();input.dispatchEvent(new w.Event('input',{bubbles:true}));
+     const route='contents search '+label;
+     walk(route,results,'results');
+     add(route,'core result count',results.querySelectorAll(':scope > a').length,'count');
+     add(route,'optional result count',results.querySelectorAll('a[data-part12-link]').length,'count');
+     add(route,'owner location',w.location.hash,'state');
+     add(route,'full contents href',q('#contents-full-link').getAttribute('href'),'state');
+     add(route,'input focus',focusValue(),'state');
+     add(route,'part list hidden',q('.course-part-list').hidden,'state');
+   };
+   searchState('','empty');
+   for(const term of ['pointer','join','c','GPU','gpgpu-sim cuda','heterogeneous computing','GPU transfer layout','GPU filter reduction','GPU grouped aggregation','GPU join','WebGPU','WGSL','part 12','no-such-concept-zzzz','gpu gpu gpu gpu gpu gpu gpu gpu gpu gpu gpu gpu gpu'])searchState(term);
+   searchState('gpu '.repeat(150),'oversized input');
+   searchState('gpu'+' '.repeat(125)+'join','oversized spaced input');
+   searchState('','cleared');
+ }
+
  }
  for(const p of short?parts.slice(0,1):parts){
   const hash='#/part/'+(p.i+1);routeFields(hash);routeFields('#/lab/'+(p.i+1));
@@ -136,6 +162,8 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  live.window.close();return rows;
 }
 function rationale(row){
+ if(row.route==='learning paths'&&row.field.startsWith('drawer paths/section[3]'))return 'Optional separate same-origin Part 12 workbook; verify prerequisite, no core progress, external functional simulator and new-tab link.';
+ if(row.route.startsWith('contents search'))return 'Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings.';
  if(row.route==='fallback'||row.route.endsWith(' fallback'))return 'Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI.';
  if(row.route==='live mark update')return 'Completion changes must preserve the browsed part, outline chapter, workspace disclosure and equivalent keyboard focus; marks remain separate from mastery.';
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('marked')||row.field.includes('current outline link'))return 'Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery.';
@@ -145,10 +173,10 @@ function rationale(row){
 const disposition=(old,next)=>old===next?'retain':old===null?'add':next===null?'remove':'revise';
 function validate(ledger,expected){assert.equal(ledger.baseline,base);const recorded={},seen=new Set();for(const r of ledger.items){const k=JSON.stringify([r.route,r.field]);assert.ok(!seen.has(k),k);seen.add(k);assert.ok(r.original!==null||r.replacement!==null,k);assert.equal(r.disposition,disposition(r.original,r.replacement),k);assert.equal(r.rationale,rationale(r),k);if(r.replacement!==null)recorded[k]={route:r.route,field:r.field,kind:r.kind,value:r.replacement};}assert.deepEqual(recorded,expected);}
 const current=inventory();
-if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks and disclosure/focus state; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
+if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks and disclosure/focus state; separate optional GPU subjects in existing title search; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 const before=inventory({short:true});
-for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','Your open lesson','Unreviewed location'],['dist/course-presentation.js','Related computer architecture explorations','Unreviewed architecture label'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));']]){
+for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','Your open lesson','Unreviewed location'],['dist/course-presentation.js','Related computer architecture explorations','Unreviewed architecture label'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));'],['dist/course-presentation.js','gpu grouped aggregation groups band membership tinydb','removed group aliases'],['dist/course-presentation.js','["evidence","External simulator evidence and WebGPU/WGSL limits"','["wronganchor","External simulator evidence and WebGPU/WGSL limits"'],['dist/course-presentation.js','query.length > 120','query.length > 2000'],['dist/course-presentation.js','terms.length > 12','terms.length > 13']]){
  const after=inventory({short:true,mutation});assert.ok(JSON.stringify(before)!==JSON.stringify(after),mutation[1]);
  for(const [k,row] of Object.entries(before))if(JSON.stringify(row)!==JSON.stringify(after[k]))assert.notDeepEqual(current[k],after[k],k);
 }
