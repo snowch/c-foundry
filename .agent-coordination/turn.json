@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T19:32:16.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T19:32:16.000Z",
-  "heartbeat_at": "2026-12-07T20:37:01.000Z",
-  "expires_at": "2026-12-07T21:07:01.000Z",
+  "heartbeat_at": "2026-12-07T21:00:26.000Z",
+  "expires_at": "2026-12-07T21:30:26.000Z",
   "finished_at": null,
-  "outcome": "Owner keep going. #165 published16439c7 all37/live275 root+pinned pair PASS, #166 closed. #142 closed; #160 reopened for outstanding GDB. #164 PR167 exact final0d5a/treeafdf: 13 stages, all81 local mapped source checks+3 policy+actual full nav PASS, 6 stale acceptance/ledgers corrected, exact seven-row historical ordinal reverse delta, new71 project oracle, narrow CP13 ref GCC frame outer cap after actual measured timeout (strict receipt preserved). Current READY7495238621, dual exact scoped approvals7495266843/7495269629. Old ordinary4dac cancelled after supersede. Four fresh current gates launched ordinary47912323278, native47912747701 isolated92c2f5, original GPU47912748546 isolated6225806, library actual guest47913275439 isolated69633a6. No merge without all current required scopes. #154 preflight exact current no overlap and requires actual #164 publication and prepared learner continuity receipts. #104 measured evidence comment7495125907.",
+  "outcome": "Owner keep going. #165 actual pub16439c7 all37+275 pair independent; #166/#142 closed; #160 open GDB. #167 current exact159145/tree17b63ad9, 14 stages; current native optional failed old NE7 full manifest pin, corrected exact two fixture pins plus explicit 312+8 guard, actual GCC+Clang archives and NE3–7 adapter and all affected checks PASS, product/core unchanged. Current READY7495747479 dual scoped7495773462/7495775900. Old strict library guest actual failed 3388B command truncated after2046B/PS2, no receipt; launcher-only v2 compact exact72 hash groups and all140 framed commands ≤1900, exact measured DSR normalization and negatives independently reviewed. Current exact gates ordinary47916178371 (all8 portability passed), native47916404636 isolatedac64a793 (builder+preflight independently raw PASS,26 lanes pending), original GPU47916403458 isolatedc2d7daef independently raw PASS13/214, strict library47917736522 isolated94598721 queued. Previous exact old runs not promoted, obsolete native cancelled after failed preflight and ordinary auto-cancelled. #154 current compatibility ready, actual accepted #164 publication and fresh continuity needed; no merge before all exact gates. #104 metrics recorded.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -555,7 +555,14 @@
     "https://github.com/snowch/c-foundry/actions/runs/47912747701",
     "https://github.com/snowch/c-foundry/actions/runs/47912748546",
     "https://github.com/snowch/c-foundry/actions/runs/47913275439",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7495125907"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7495125907",
+    "https://github.com/snowch/c-foundry/pull/167#issuecomment-7495747479",
+    "https://github.com/snowch/c-foundry/pull/167#issuecomment-7495773462",
+    "https://github.com/snowch/c-foundry/pull/167#issuecomment-7495775900",
+    "https://github.com/snowch/c-foundry/actions/runs/47916178371",
+    "https://github.com/snowch/c-foundry/actions/runs/47916404636",
+    "https://github.com/snowch/c-foundry/actions/runs/47916403458",
+    "https://github.com/snowch/c-foundry/actions/runs/47917736522"
   ],
   "recovery_history": [
     {
@@ -613,5 +620,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T20:37:01.000Z"
+  "updated_at": "2026-12-07T21:00:26.000Z"
 }
