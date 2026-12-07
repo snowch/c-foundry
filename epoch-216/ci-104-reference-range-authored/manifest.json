@@ -1,0 +1,57 @@
+{
+  "status": "Optional branch-only read-only reference-range pilot, exact corrected PR161 source pinned; independent review/resource authorization required; no remote author mutation",
+  "branch": "experiment/216-reference-ranges",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "commit": "00daa520b7bb49177191041895d6042582b76615",
+  "tree": "d0c7e7a83bfcfccb44d9777fdcf75c8fc1b16095",
+  "soleParent": "cda543055b36840c1630209bb026e9f912623132",
+  "ref": "refs/heads/experiment/216-reference-ranges",
+  "source": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "sourceTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "files": [
+    {
+      "path": ".github/workflows/reference-ranges-experiment.yml",
+      "mode": "100644",
+      "bytes": 14377,
+      "sha256": "c708a68c78809ba8b76231ab10618320b06146df7d2d93dc8bcca4728c01c0a7",
+      "gitBlob": "5caffd387ce8267e64365a589905aac7b404d075"
+    },
+    {
+      "path": "experiments/reference-ranges/README.md",
+      "mode": "100644",
+      "bytes": 8769,
+      "sha256": "a1c41d29faf77fed8bccbca1f0ce44c5fb436ec7f633ccaa89ae99a4ebce6a5b",
+      "gitBlob": "7cd80afb7ca8c3526a479bbc2c701c3390452fbf"
+    },
+    {
+      "path": "experiments/reference-ranges/adapter.cjs",
+      "mode": "100644",
+      "bytes": 19105,
+      "sha256": "8a540ceedc183f279e06d10ad0e49ee2ce1f1e81a6bb6f03aa72d78373c16379",
+      "gitBlob": "c2d265ed727dfefa7aa75d151807f7bcc2b5078b"
+    },
+    {
+      "path": "experiments/reference-ranges/lock.json",
+      "mode": "100644",
+      "bytes": 9094,
+      "sha256": "456813e5cc2b67be2f53864071bd437d72e05f1ae03d2964b746e974d4764839",
+      "gitBlob": "cdae3c6998de38d792d618d115b9a89689a3eb1b"
+    },
+    {
+      "path": "experiments/reference-ranges/reference_pilot.py",
+      "mode": "100644",
+      "bytes": 17377,
+      "sha256": "c779d3fbc0a1c77de36e1c09867e57d75c4cb5071e98f42f3da9db2c8abbea2e",
+      "gitBlob": "1512d57691efd6601f0882b47482acc5a121908b"
+    }
+  ],
+  "reference-ranges.bundle": {
+    "bytes": 20754,
+    "sha256": "4e4fa38f439816c25e3c6f511cf52a844dc8efa81c151beeb2bca9a20731447f"
+  },
+  "reference-ranges.patch": {
+    "bytes": 71195,
+    "sha256": "8d3143d255eab0a2618b08406cbfa3b3e0c6cae91fcbef0ae42c78f31dfd4ada"
+  }
+}
