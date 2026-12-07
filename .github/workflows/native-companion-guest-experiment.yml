@@ -1,0 +1,112 @@
+name: Read-only exact native companion-object guest shadow trial
+
+on:
+  push:
+    branches: [experiment/216-native-companion-guest]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-companion-guest-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-companion-guest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [local-db-service-1, local-db-service-2, local-db-service-3, local-db-service-4]
+    env:
+      NATIVE_ROUTE: ${{ matrix.route }}
+      LOCK_SHA256: 9539db4827e11a0dfd9fec83473af04f64a6bea21ca9d43e4e375aa076d96610
+    steps:
+      - name: Check out branch-only read-only launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Import exact immutable evidence locally, never push imported refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-companion-guest-launcher"
+          cp experiments/native-companion-guest/run.py experiments/native-companion-guest/lock.json experiments/native-companion-guest/guest.py experiments/native-companion-guest/browser.cjs "$RUNNER_TEMP/native-companion-guest-launcher/"
+          python3 "$RUNNER_TEMP/native-companion-guest-launcher/run.py" import \
+            --lock "$RUNNER_TEMP/native-companion-guest-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-companion-guest-bundles" --evidence-dir "$RUNNER_TEMP/native-companion-guest-evidence"
+      - name: Set up Node for exact locally imported source
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Determine pinned Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore existing immutable Linux build inputs if available
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Verify restored inputs and discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium for actual full guest journeys
+        run: npx playwright install --with-deps chromium
+      - name: Actual one fresh disposable Browser Linux guest route, cold/warm shadows; no retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/native-companion-guest-launcher/run.py" qualify \
+            --lock "$RUNNER_TEMP/native-companion-guest-launcher/lock.json" --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-companion-guest-bundles" --evidence-dir "$RUNNER_TEMP/native-companion-guest-evidence" \
+            --route "$NATIVE_ROUTE"
+      - name: Upload raw actual logs and receipts even on failure, no full site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-companion-guest-${{ matrix.route }}
+          path: ${{ runner.temp }}/native-companion-guest-evidence/
+          if-no-files-found: ignore
+
+  verify:
+    needs: qualify
+    if: ${{ always() && github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/216-native-companion-guest' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOCK_SHA256: 9539db4827e11a0dfd9fec83473af04f64a6bea21ca9d43e4e375aa076d96610
+      QUALIFY_RESULT: ${{ needs.qualify.result }}
+    steps:
+      - name: Check out original exact read-only launcher
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Download only raw lane evidence, not source or full site
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: native-companion-guest-local-db-service-*
+          path: ${{ runner.temp }}/native-companion-guest-artifact/
+          merge-multiple: false
+      - name: Independently recompute raw actual trial frames, literal output, subprocess and stage union
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 experiments/native-companion-guest/run.py verify \
+            --lock experiments/native-companion-guest/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --staging "$RUNNER_TEMP/native-companion-guest-artifact" --evidence-dir "$RUNNER_TEMP/native-companion-guest-verdict"
+      - name: Upload separate scope-only raw verification verdict even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-companion-guest-verdict
+          path: ${{ runner.temp }}/native-companion-guest-verdict/
+          if-no-files-found: ignore
