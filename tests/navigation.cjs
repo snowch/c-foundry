@@ -288,12 +288,13 @@ const { chromium, expect } = require("playwright/test"),
       'larger-programs','files-bytes','big-o','searching','sorting','recursion','strategies',
       'lists','queues','hash-tables','trees-heaps','graphs','database-foundations','tables',
       'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
-      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
+      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','building-libraries','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
       'atomics','concurrent-storage','simd-lanes','simd-compiler','simd-memory','simd-reductions',
       'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability','service-frames','local-db-service'
     ].map(id=>'#/chapter/'+id+'/practice');
     assert.deepEqual(visitedProjects,expectedProjects);
-    assert.equal(visitedProjects.length,70);
+    assert.equal(visitedProjects.length,71);
+    assert.equal(visitedProjects.filter(href=>href!=='#/chapter/building-libraries/practice').length,70);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {

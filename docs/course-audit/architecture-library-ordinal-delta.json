@@ -1,0 +1,69 @@
+{
+  "baseline": "16439c734ff9aee103813aca0c03eb5f20774796",
+  "scope": "Changed-only #164 ordinal labels on the exact accepted #165 machine inventory; no route, model, evidence or historic audit changes.",
+  "items": [
+    {
+      "route": "/architecture/coherence",
+      "source": "dist/architecture.js",
+      "field": "root/div[2]/p[0]/#text[0]",
+      "original": "Related C lesson: Chapter 46: Atomics and the C memory model \u00b7",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore",
+      "source": "dist/multicore-ui.js",
+      "field": "root/section[3]/p[1]/#text[0]",
+      "original": "Related C lesson: Chapter 44: Threads, lifetimes, and shared state \u00b7",
+      "replacement": "Related C lesson: Chapter 45: Threads, lifetimes, and shared state \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore",
+      "source": "dist/multicore-ui.js",
+      "field": "root/section[4]/p[1]/#text[0]",
+      "original": "Related C lesson: Chapter 45: Locks and coordination \u00b7",
+      "replacement": "Related C lesson: Chapter 46: Locks and coordination \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore",
+      "source": "dist/multicore-ui.js",
+      "field": "root/section[5]/p[1]/#text[0]",
+      "original": "Related C lesson: Chapter 46: Atomics and the C memory model \u00b7",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore/buffers",
+      "source": "dist/multicore-ui.js",
+      "field": "root/p[2]/#text[0]",
+      "original": "Related C lesson: Chapter 46: Atomics and the C memory model \u00b7",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore/contexts",
+      "source": "dist/multicore-ui.js",
+      "field": "root/p[2]/#text[0]",
+      "original": "Related C lesson: Chapter 44: Threads, lifetimes, and shared state \u00b7",
+      "replacement": "Related C lesson: Chapter 45: Threads, lifetimes, and shared state \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    },
+    {
+      "route": "/architecture/multicore/placement",
+      "source": "dist/multicore-ui.js",
+      "field": "root/p[2]/#text[0]",
+      "original": "Related C lesson: Chapter 45: Locks and coordination \u00b7",
+      "replacement": "Related C lesson: Chapter 46: Locks and coordination \u00b7",
+      "disposition": "rewrite",
+      "rationale": "Chapter 38 library insertion advances this exact established reading ordinal by one; preserve route identity, model, evidence and historical decisions."
+    }
+  ]
+}
