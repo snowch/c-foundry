@@ -14,9 +14,9 @@
     "tools/project_profile.py": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee",
     "tools/project_object_reuse.py": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c",
     "Makefile": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733",
-    "tools/build_browser_linux.py": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627",
+    "tools/build_browser_linux.py": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
-    "dist/browser-linux.js": "5e1acb08d0f062dfe041841a15b60a3e118239ed311d6ddcae033c9ec1d367e6",
+    "dist/browser-linux.js": "84cec2909747a275f56f92f2d023d1ca55675d9b054b3b19ecab2c59983bea32",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
     ".github/scripts/learner/continuity-generate.py": "517e32318beefa3073804010e96e8b4f67f0a91e02a1b8cc3ab7f28849bed333",
     ".github/scripts/learner/continuity-runtime.cjs": "8c688619cd390629fb4e1f89fcc1081160d460127b7c46c5cc90127d51510866",
@@ -29,8 +29,8 @@
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
   "inventory": {
-    "files": 1465,
-    "sha256": "81c62398fd9a0b0ae6be180c6876d6fb8d114ce366dfd3461309f55f15886f36"
+    "files": 1473,
+    "sha256": "b5beda0226bb36a282773f613720fa071aeeffbc573d2a653bc0433d5fa14a99"
   },
   "roles": {
     "prepare": {
