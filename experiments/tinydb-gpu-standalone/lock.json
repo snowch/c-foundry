@@ -1,0 +1,206 @@
+{
+  "repository": "snowch/c-foundry",
+  "origin": "https://github.com/snowch/c-foundry.git",
+  "critical_inputs": [
+    {
+      "path": "optional/tinydb-gpu/build_export.py",
+      "size": 5589,
+      "sha256": "e2be4b2a40819b76adbfcb56480ff1ee59eaa5287a53d951b13fedf006d71e92",
+      "blob": "c854f3776740b8738177185c0a2ca6d59ad61cf4"
+    },
+    {
+      "path": "optional/tinydb-gpu/apply_project.py",
+      "size": 14932,
+      "sha256": "bf73df3d1977956a3ee58574c741e53c53e1172bd491de51b21cdb1fcfac154b",
+      "blob": "f59ace4399d70403ef9000fe2f1dc9e8fb04f86e"
+    },
+    {
+      "path": "optional/tinydb-gpu/unpack_export.py",
+      "size": 6228,
+      "sha256": "6a3657717de1edb7d73f294e3170ded26b8bec630575a10c7ed41ca96d1b9b36",
+      "blob": "f888c8f5735d1ddac00b5ea3db786f7b5125b89c"
+    },
+    {
+      "path": "optional/tinydb-gpu/prepare_qualification.py",
+      "size": 4303,
+      "sha256": "1716b3b65d830693fa216c718ad06f66402c1d3f9f62830d3e37c79566666719",
+      "blob": "60927264c58e313f1a48446107c3c54d42a64140"
+    },
+    {
+      "path": "optional/tinydb-gpu/source-provenance.json",
+      "size": 32529,
+      "sha256": "16c3cdf837540765d19035cfb8019652804239c54111ecc60aadf26ab7b29256",
+      "blob": "7556b4ad3173b83a5cb118a7a4e82a5b13e039d2"
+    },
+    {
+      "path": "optional/tinydb-gpu/OPTIONAL-GPU-README.md",
+      "size": 11857,
+      "sha256": "b5afc79a3709c19eb086f719823a86002c0166cc33efe5e0fedc98ac64ba7b29",
+      "blob": "f2f67a35364d9b838c80f3abce7235a53a46ccda"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
+      "size": 99079,
+      "sha256": "3a22190ea68acff642c2967839b197b606f46b1e412f71ff9a4be4cfb1069c19",
+      "blob": "1bc0382a9a6153de6219185731713abb8fe67bc5"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
+      "size": 13770,
+      "sha256": "dc9be78bf60bc49a78c5f44c19d0b77a4b88c734c3f6645fe5070b5f072ac99e",
+      "blob": "4b5922e2b425670d2dad396d5205f2c94d185ed9"
+    },
+    {
+      "path": "dist/assets/optional-tinydb-gpu-unpack.py",
+      "size": 6228,
+      "sha256": "6a3657717de1edb7d73f294e3170ded26b8bec630575a10c7ed41ca96d1b9b36",
+      "blob": "f888c8f5735d1ddac00b5ea3db786f7b5125b89c"
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "size": 1728866,
+      "sha256": "744037fd0a8f851695fa57d9ad3f55270a116c8c3807acc9c3160d6c797f13a9",
+      "blob": "7e8165805c93f9f334c7a3e786bb735b589226bf"
+    },
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "size": 250447,
+      "sha256": "6897ddc759e7cb3630dda225f2d9b022e4f58eb68de639aa0c5b0c4ee14b090e",
+      "blob": "c4859b802aad56008ab118716970e4a5c3b85d36"
+    },
+    {
+      "path": "dist/assets/browser-linux-sources.json",
+      "size": 1102505,
+      "sha256": "64fbb77f870e3379b03a5f8a75307157524d71bd6cc61765774dbf6e3cd1bbd3",
+      "blob": "ddfe885a4335d79121fd57fd91fde02b9f62e32d"
+    },
+    {
+      "path": "tools/build_browser_linux.py",
+      "size": 2960,
+      "sha256": "0e99dbf631c1007b81604b535411c480363216db7d7eaabff7b41fcb528e6627",
+      "blob": "2ba2f484dcfc2965731b629f41a4ab050429413c"
+    },
+    {
+      "path": "tools/offline.mjs",
+      "size": 6130,
+      "sha256": "98c5809490d05fa95aa3f4646c2c7bfd9d8d13515a477f085576d29050e277f7",
+      "blob": "225309cbef95c1d4355a8a38a6ff75fe8fc2fe9b"
+    },
+    {
+      "path": "tools/service-worker.js",
+      "size": 43937,
+      "sha256": "78d96bf4eef2cd8a52ed63a6870a2a2a96c89720439174b20914c5d99bd3a385",
+      "blob": "8f848afc7fcd1691d0acf46b7fd231f7bfb95096"
+    },
+    {
+      "path": "dist/release-contract.mjs",
+      "size": 1337,
+      "sha256": "62bbd0cb2f7cc50054a0f3260aab819e283b7a30a920aed6b7af56dbc4ba0e66",
+      "blob": "8ddcee5baff6c328a2696f261f9a07bc7c6636fb"
+    },
+    {
+      "path": "dist/part12.html",
+      "size": 44861,
+      "sha256": "9431d6380d12a3d5ef6993ead379829acb51333e8ee7c567fea5eb5105a3531f",
+      "blob": "4725486ea8fbce46c192d8b0641261e3f2f45898"
+    }
+  ],
+  "simulator": {
+    "base_digest": "sha256:1ae7da75d01d7b1317621c7a8f8b0f507a6e26182232f0ebfc38beb45ed3362d",
+    "revision": "c3eeb6d19016960ab66789efdd8a3200cc30222a",
+    "cuda_release": "12.8.61",
+    "c_compiler_version": "13.3.0",
+    "config_receipt": [
+      "8ccad878b6abfec8254ecd6c7e0efee2714908dc3a04f611ff8787000e277bd3  ./gpgpusim.config",
+      "c9b1f4d6039c08401c38bcd0e0a16f6fa98e3af61d493c17b748d5bcd2ca3684  ./config_volta_islip.icnt",
+      "48a4dd2b51fd58aefee4b4dc330851cb22f3f6f80696fc2b07acfc9db8e60533  ./accelwattch_ptx_sim.xml",
+      "cb02495fbabea2cf16d1d92c82fcb20e3b3db2001454fd0848d4e751126be712  ./accelwattch_ptx_sim_alt.xml",
+      "38f5ef2585bc414db7cda1c0d40604f772d382d3287d50973466305a592e8227  ./accelwattch_sass_hw.xml",
+      "2c1fdc945ffb2b367691f2a6430c001b64d8cfe090eb4d23f23ddda60bae56fd  ./accelwattch_sass_hybrid.xml",
+      "887dcef47215e1dbbc493685d43ece9c9a1f7db64dd82441f7a1dd5e5789eb38  ./accelwattch_sass_sim.xml",
+      "b1697af1df8fc9ee532fdcaee56bfffd87588c7cce702ed97ad22c9d83ab8c13  ./accelwattch_sass_sim_alt.xml"
+    ],
+    "dockerfile_sha256": "c81ee06cbb17e2dd0c75b04bbaba546c1b9ac26843f1d3b566ffb41a35b28836",
+    "min_free_bytes": 32212254720
+  },
+  "prepared": {
+    "receipt_sha256": "562e1760e77fd0befbdb2a3536ae28ad3736ffd0002272714a35ab9fb756540e",
+    "receipt_files": 154,
+    "historical_files": 54,
+    "core_project_files": 98,
+    "prior_selected_inputs": 50
+  },
+  "case_graph": {
+    "files_sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27",
+    "cases": 13,
+    "expected_named_launches": 214,
+    "per_case_launches": {
+      "reference": 36,
+      "starter": 0,
+      "edited-positive": 36,
+      "edited-negative": 2,
+      "phase0-regression": 36,
+      "group/reference": 42,
+      "group/starter": 0,
+      "group/edited-positive": 42,
+      "group/edited-negative": 3,
+      "join/reference": 8,
+      "join/starter": 0,
+      "join/edited-positive": 8,
+      "join/edited-negative": 1
+    }
+  },
+  "schema": 2,
+  "trigger_ref": "refs/heads/experiment/218-tinydb-gpu-standalone",
+  "scope": "Isolated read-only #154 current standalone ordinary PR exact source CPU-hosted GPGPU-Sim functional evidence; no ordinary required CI/deploy/physical GPU",
+  "base": {
+    "sha": "c8eb26a04f93f8a173ffcb13c6e69baf27f72109",
+    "tree": "1a9c332638c143b60ba035eb01c8c53c476a175c",
+    "parent": "8cdf94ae43813f8f3b47092409cac3baf832cdc6"
+  },
+  "target": {
+    "sha": "b737de6dcb7e307d8dd50e713d71c8e760889273",
+    "tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d",
+    "parent": "02b8a2e3abe80237d40a171d1f5ef176114eb68b"
+  },
+  "chain": [
+    {
+      "sha": "fcdd9191032a059be071eccef22d0202fee505a4",
+      "tree": "eb3e1628d63e74eb5e7f888ee4fcaf909c722461",
+      "parent": "c8eb26a04f93f8a173ffcb13c6e69baf27f72109"
+    },
+    {
+      "sha": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
+      "tree": "e4efa55cbbd39723e48948db5fb91f5c202da347",
+      "parent": "fcdd9191032a059be071eccef22d0202fee505a4"
+    },
+    {
+      "sha": "b737de6dcb7e307d8dd50e713d71c8e760889273",
+      "tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d",
+      "parent": "02b8a2e3abe80237d40a171d1f5ef176114eb68b"
+    }
+  ],
+  "source_pr": 163,
+  "source_ref": "refs/heads/feature/154-standalone-gpu",
+  "source_only": {
+    "commit": "b737de6dcb7e307d8dd50e713d71c8e760889273",
+    "date": "2026-12-07",
+    "id": "dc0e8e649e10cc0248fa9ea6f2bec782358526853dc527f204d1f9cb2a53f5cc",
+    "bytes": 27987150,
+    "files": 227,
+    "receipt_sha256": "463969ed53bd58edca0a7b9688e59af27792eda6c727ef160e85160274d9ffd3"
+  },
+  "launcher_paths": [
+    ".github/workflows/tinydb-gpu-standalone-simulator-experiment.yml",
+    "experiments/tinydb-gpu-standalone/README.md",
+    "experiments/tinydb-gpu-standalone/lock.json",
+    "experiments/tinydb-gpu-standalone/run.py"
+  ],
+  "prior_actual_simulator": {
+    "run": 47734777043,
+    "sha": "9f737134de107af31f9e4766705b4120fc26019a",
+    "tree": "ff4f7060299124bd739a6059e02ae4de7c7b5429",
+    "prior_target": "7c62ebb7035f8c93d0776570d18c24d72df27b8c",
+    "scope": "Historical only, not imported as current qualification"
+  }
+}
