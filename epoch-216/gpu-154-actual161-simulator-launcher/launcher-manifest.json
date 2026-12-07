@@ -1,0 +1,59 @@
+{
+  "scope": "local-only isolated launcher candidate; no remote write or launch; independent review/authorization required",
+  "base": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "base_tree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "head": "6efc811e04ec83b9715ccfe7ff56a9bd7799bf43",
+  "tree": "ff4f7060299124bd739a6059e02ae4de7c7b5429",
+  "ref": "refs/heads/experiment/237-tinydb-gpu-actual161",
+  "source_target": "7c62ebb7035f8c93d0776570d18c24d72df27b8c",
+  "source_tree": "dee5c47872e32fe3688d664a919439422c5ed49a",
+  "exact_added_paths": [
+    {
+      "path": ".github/workflows/tinydb-gpu-actual161-simulator-experiment.yml",
+      "mode": "100644",
+      "bytes": 2141,
+      "sha256": "85b4e41cc0ed6bb47daa2ad84c96f60319b113b4b0e5a3c4a972fd0501ac82e9",
+      "blob": "b1eebdf7ea54466e878ba448301f5700bd809a03"
+    },
+    {
+      "path": "experiments/tinydb-gpu-actual161/README.md",
+      "mode": "100644",
+      "bytes": 9523,
+      "sha256": "e1156a491d092bd46575f9c8713fa77659dcd9464228c742f6ec8ca8e2406f56",
+      "blob": "3ae8707e5573414dc21916935143499811c8c9fc"
+    },
+    {
+      "path": "experiments/tinydb-gpu-actual161/lock.json",
+      "mode": "100644",
+      "bytes": 27597,
+      "sha256": "59939e77d0fb5a6dd43cc9c01f2e193792b1a72dc1deaad2386763610f39b4c8",
+      "blob": "edbfe98ed62f25e2bc66019d011d491b2a5d909a"
+    },
+    {
+      "path": "experiments/tinydb-gpu-actual161/run.py",
+      "mode": "100644",
+      "bytes": 68007,
+      "sha256": "c241356bcae2f253f5820f99ef3928e8369046bfb65705aba6c0f96176451d6b",
+      "blob": "ef9d79e12a6132c3523fc735ccd043c0056aa053"
+    }
+  ],
+  "bundle": {
+    "path": "actual161-gpu-simulator-launcher.bundle",
+    "bytes": 35319,
+    "sha256": "ef13526694081b808311df5bc4b0073b5538f811f01192a2774c12b594587122"
+  },
+  "independent_restore": "/dev/shm/sol238-gpu-launcher/restored.git",
+  "old_actual_launcher": {
+    "sha": "65e76ac6bca4c8615df4d49b54b075f9a2261178",
+    "tree": "d0a05c4c730911087df044437d20110420615f85",
+    "run": 47706918068
+  },
+  "local_static": {
+    "path": "local-static.log",
+    "sha256": "3fab004b49bffdadd388848227c8231aa01b5928a510111458066a459699ba9d"
+  },
+  "expected_case_graph": {
+    "path": "expected-case-digests.json",
+    "sha256": "f2db6394597a35cc5238fdb3fcd357f5d72ccbfd1a9bdec97f8c02f55ed16c27"
+  }
+}
