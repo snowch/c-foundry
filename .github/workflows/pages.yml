@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
 
 jobs:
-  static-checks:
+  static-policy-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,14 +35,15 @@ jobs:
         run: python3 .github/scripts/test_pages_ci.py
       - name: Verify deterministic derived artifacts and negative controls
         run: python3 .github/scripts/test_derived_artifacts.py
-      - name: Test interface and WebAssembly compiler
-        run: python3 .github/scripts/pages_ci.py run static-checks
-
-  browser-checks:
+  site-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     outputs:
-      site: ${{ steps.verified-site.outputs.site }}
+      site: ${{ steps.sealed.outputs.site }}
+      receipt: ${{ steps.sealed.outputs.receipt }}
+      plan: ${{ steps.sealed.outputs.plan }}
+      commit: ${{ steps.sealed.outputs.commit }}
+      artifact: ${{ steps.sealed.outputs.artifact }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -72,27 +73,291 @@ jobs:
       - name: Discard generated state and verify locked inputs
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Build one exact site and seal transfer artifact
+        id: sealed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/required-part-site" test-results
+          python3 .github/scripts/part_ci.py build \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/site-build.log
+      - name: Seal exact current learner producer identity
+        run: |
+          python3 .github/scripts/learner_ci.py seal \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json"
+      - name: Upload immutable same-run tested-site input
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.sealed.outputs.artifact }}
+          path: |
+            ${{ runner.temp }}/required-part-site/site.tar
+            ${{ runner.temp }}/required-part-site/build.json
+            ${{ runner.temp }}/required-part-site/learner.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save builder logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-build-evidence-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  part-foundations:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
-      - name: Build exact checkout
-        run: npm run build
-      - name: Verify site before testing
-        id: original-site
-        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
-      - name: Test shared controls, browser journeys and focused lab hubs
-        run: python3 .github/scripts/pages_ci.py run browser-checks
-      - name: Verify site after testing
-        id: verified-site
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and run exact part commands
+        id: checked
         env:
-          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
-        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/part_ci.py run part-foundations \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/part-lane.log
+      - name: Save part verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-foundations-evidence-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  part-tinydb-content:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and run exact part commands
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/part_ci.py run part-tinydb-content \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/part-lane.log
+      - name: Save part verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-tinydb-content-evidence-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  part-systems-performance:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and run exact part commands
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/part_ci.py run part-systems-performance \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/part-lane.log
+      - name: Save part verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-systems-performance-evidence-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  part-shared-companion:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and run exact part commands
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/part_ci.py run part-shared-companion \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/part-lane.log
+      - name: Save part verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-shared-companion-evidence-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  static-checks:
+    # Stable required context; source commands run in all four part jobs.
+    if: ${{ always() }}
+    needs: [site-build, part-foundations, part-tinydb-content, part-systems-performance, part-shared-companion, static-policy-checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Require every part and original static policy check
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/part_ci.py gate static
+
+  browser-checks:
+    # Stable required context; only the exact successful union may package.
+    if: ${{ always() }}
+    needs: [site-build, part-foundations, part-tinydb-content, part-systems-performance, part-shared-companion]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      site: ${{ steps.checked-parts.outputs.site }}
+      receipt: ${{ steps.checked-parts.outputs.receipt }}
+      plan: ${{ steps.checked-parts.outputs.plan }}
+      commit: ${{ steps.checked-parts.outputs.commit }}
+      artifact: ${{ steps.checked-parts.outputs.artifact }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Require every part to pass with identical tested site and exact coverage
+        id: checked-parts
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/part_ci.py gate browser
+      - name: Collect raw part verification screenshots and logs
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-*-evidence-*
+          path: test-results/part-evidence
+          merge-multiple: false
       - name: Save browser verification screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-checks-evidence
+          name: ${{ github.run_attempt == 1 && 'browser-checks-evidence' || format('browser-checks-evidence-attempt-{0}', github.run_attempt) }}
           path: test-results/
           if-no-files-found: ignore
+      - name: Download current tested site for Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Restore and verify exact successful browser site for Pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          EXPECTED_SITE: ${{ steps.checked-parts.outputs.site }}
+        run: |
+          python3 .github/scripts/part_ci.py restore-pages \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json"
       # Publish only the current artifact whose bytes were verified after tests.
       # Deployment waits for the independent gate and all native/portable jobs.
       - name: Configure GitHub Pages
@@ -104,11 +369,18 @@ jobs:
         with:
           path: .build/site
 
-  guest-checks:
+  learner-prefix-prepare:
+    needs: [site-build]
     runs-on: ubuntu-latest
-    timeout-minutes: 160
+    timeout-minutes: 45
     outputs:
-      site: ${{ steps.verified-site.outputs.site }}
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -119,52 +391,56 @@ jobs:
           cache: npm
       - name: Install test dependencies
         run: npm ci
-      - name: Select locked Linux inputs for cache
-        id: inputs
-        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
-      - name: Cache validated immutable Linux inputs
-        id: locked-input-cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.inputs.outputs.paths }}
-          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
-          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
-      - name: Restore predecessor cache for locked inputs only
-        if: steps.locked-input-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/restore@v4
-        with:
-          path: .cache/local-linux
-          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
-      - name: Discard generated state and verify locked inputs
-        if: steps.locked-input-cache.outputs.cache-hit != 'true'
-        run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
-      - name: Build exact checkout
-        run: npm run build
-      - name: Verify site before testing
-        id: original-site
-        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
-      - name: Verify all cumulative learner TinyDB checkpoints and real fresh offline work recovery
-        run: python3 .github/scripts/pages_ci.py run guest-checks
-      - name: Verify site after testing
-        id: verified-site
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real learner role
+        id: checked
         env:
-          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
-        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
-      - name: Save browser verification screenshots and logs
-        if: always()
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run prepare \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
         uses: actions/upload-artifact@v4
         with:
-          name: guest-checks-evidence
-          path: test-results/
+          name: required-learner-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/prepare/
+            ${{ runner.temp }}/learner-proof/
           if-no-files-found: ignore
 
-  guest-reference-checks:
+  learner-range-part5:
+    needs: [site-build]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
-      site: ${{ steps.verified-site.outputs.site }}
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -175,44 +451,597 @@ jobs:
           cache: npm
       - name: Install test dependencies
         run: npm ci
-      - name: Select locked Linux inputs for cache
-        id: inputs
-        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
-      - name: Cache validated immutable Linux inputs
-        id: locked-input-cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.inputs.outputs.paths }}
-          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
-          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
-      - name: Restore predecessor cache for locked inputs only
-        if: steps.locked-input-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/restore@v4
-        with:
-          path: .cache/local-linux
-          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
-      - name: Discard generated state and verify locked inputs
-        if: steps.locked-input-cache.outputs.cache-hit != 'true'
-        run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
-      - name: Build exact checkout
-        run: npm run build
-      - name: Verify site before testing
-        id: original-site
-        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
-      - name: Verify all independent TinyDB references with both guest compilers
-        run: python3 .github/scripts/pages_ci.py run guest-reference-checks
-      - name: Verify site after testing
-        id: verified-site
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real learner role
+        id: checked
         env:
-          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
-        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
-      - name: Save browser verification screenshots and logs
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run part5 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-part5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-part5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/part5/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-range-part6:
+    needs: [site-build, learner-prefix-prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current preparation source and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-prefix-prepare.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run part6 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-part6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-part6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/part6/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-range-part11a:
+    needs: [site-build, learner-prefix-prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current preparation source and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-prefix-prepare.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run part11a \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-part11a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-part11a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/part11a/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-range-part11b:
+    needs: [site-build, learner-prefix-prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current preparation source and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-prefix-prepare.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run part11b \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-part11b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-part11b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/part11b/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-continuity:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run continuity \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/continuity/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  guest-checks:
+    # Stable required learner context; all current actual roles and whole-work binding.
+    if: ${{ always() }}
+    needs: [site-build, learner-prefix-prepare, learner-range-part5, learner-range-part6, learner-range-part11a, learner-range-part11b, learner-continuity]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      site: ${{ steps.checked-learner.outputs.site }}
+      receipt: ${{ steps.checked-learner.outputs.receipt }}
+      plan: ${{ steps.checked-learner.outputs.plan }}
+      commit: ${{ steps.checked-learner.outputs.commit }}
+      artifact: ${{ steps.checked-learner.outputs.artifact }}
+      coverage: ${{ steps.checked-learner.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node for complete learner oracle replay
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download all exact current-attempt raw learner artifacts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: required-learner-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/learner-evidence
+          merge-multiple: false
+      - name: Download exact producer site for independent binding
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Require complete actual learner ranges and genuine whole-work continuity restore
+        id: checked-learner
+        if: always()
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py gate \
+            --root test-results/learner-evidence \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-union" \
+            --evidence test-results/learner-union.json 2>&1 | tee test-results/learner-union.log
+      - name: Save learner union and actual raw role evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: guest-reference-checks-evidence
+          name: ${{ github.run_attempt == 1 && 'guest-checks-evidence' || format('guest-checks-evidence-attempt-{0}', github.run_attempt) }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  guest-reference-core:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real reference range
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/reference_ci.py run core-parts5-6 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/reference-lane.log
+      - name: Save actual reference range raw evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-reference-core-parts5-6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: error
+
+  guest-reference-query:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real reference range
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/reference_ci.py run advanced-query-transaction \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/reference-lane.log
+      - name: Save actual reference range raw evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-reference-advanced-query-transaction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: error
+
+  guest-reference-coordination:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real reference range
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/reference_ci.py run advanced-coordination-versions \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/reference-lane.log
+      - name: Save actual reference range raw evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-reference-advanced-coordination-versions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: error
+
+  guest-reference-journal:
+    needs: [site-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Verify immutable site and execute real reference range
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/reference_ci.py run advanced-journal-service \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" 2>&1 | tee test-results/reference-lane.log
+      - name: Save actual reference range raw evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-reference-advanced-journal-service-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: error
+
+  guest-reference-checks:
+    # Stable required reference context; no optional proof or prior raw lane.
+    if: ${{ always() }}
+    needs: [site-build, guest-reference-core, guest-reference-query, guest-reference-coordination, guest-reference-journal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked-reference.outputs.site }}
+      receipt: ${{ steps.checked-reference.outputs.receipt }}
+      plan: ${{ steps.checked-reference.outputs.plan }}
+      commit: ${{ steps.checked-reference.outputs.commit }}
+      artifact: ${{ steps.checked-reference.outputs.artifact }}
+      coverage: ${{ steps.checked-reference.outputs.coverage }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node for original reference oracle replay
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download all exact current-attempt raw reference artifacts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: required-reference-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/reference-evidence
+          merge-multiple: false
+      - name: Require all real reference ranges and original full callback profile oracle
+        id: checked-reference
+        if: always()
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/reference_ci.py gate \
+            --lane-root test-results/reference-evidence 2>&1 | tee test-results/reference-union.log
+      - name: Save original reference evidence context with raw range logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.run_attempt == 1 && 'guest-reference-checks-evidence' || format('guest-reference-checks-evidence-attempt-{0}', github.run_attempt) }}
           path: test-results/
           if-no-files-found: ignore
 
@@ -565,6 +1394,14 @@ jobs:
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: python3 .github/scripts/pages_ci.py gate
+      - name: Require browser and reference aggregate same immutable producer lineage
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/reference_ci.py package-lineage
+      - name: Require learner aggregate same immutable producer lineage
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/learner_ci.py package-lineage
 
   deploy:
     if: github.ref == 'refs/heads/main'
