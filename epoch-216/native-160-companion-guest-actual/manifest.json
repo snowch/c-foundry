@@ -1,0 +1,43 @@
+{
+  "run": 47741253893,
+  "scope": "Actual scoped fresh origin-served companion trial; not default/offline/NE7 repair",
+  "issueComment": 7470955187,
+  "inventory": [
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-companion-route1-16026288056.zip",
+      "sha256": "36bc6cf754d68aa8b03f9ddd9e75719c826e46a4954e17299fe26b98525a6fb1",
+      "bytes": 125018,
+      "blob": "250950d09b668cc9477e906e1cbe2c3aa2abb2af"
+    },
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-companion-route2-16026658717.zip",
+      "sha256": "0dbceea63e9c192c6421d3a812fb13bd0f227a07bb7531580d45269adea6dc64",
+      "bytes": 125040,
+      "blob": "b99b44c28110ea0596e5a75942be21eebb7376c6"
+    },
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-companion-route3-16026705988.zip",
+      "sha256": "f254a5cf8ae0b44cd08e029d38f3030b16ecc63776578368e3b110625350201a",
+      "bytes": 124858,
+      "blob": "ca5451a762a861cfa6b40cfe011f96ee2a4a21f1"
+    },
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-companion-route4-16026622756.zip",
+      "sha256": "4d0caec57f58bc8c8b09b95b7dadbd6f5e144c2343e6cb4313a25c65b953f328",
+      "bytes": 125009,
+      "blob": "7eaeb5bbabe77d5cf43f2b5e53271c2a9f6ec9eb"
+    },
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-companion-verdict-16026417679.zip",
+      "sha256": "369c318583c8d186d8cb48ee9fe124212d5a4ac9ecf08a52c213408d258ebe89",
+      "bytes": 2229,
+      "blob": "00864a596608b14c1403431dc36fb7f8869a6300"
+    },
+    {
+      "path": "epoch-216/native-160-companion-guest-actual/sol238-native-companion-guest-actual-review-progress.md",
+      "sha256": "4acfcee3cf061960d5693ac15b5bcfab19bfdad9f1d76695c6ab24ae22495242",
+      "bytes": 5570,
+      "blob": "63a53ac08e62ae3ddd0afe634d3daef9edeea27e"
+    }
+  ]
+}
