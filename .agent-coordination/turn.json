@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 218,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T18:09:56.000Z",
-  "expires_at": "2026-12-07T18:39:56.000Z",
-  "finished_at": null,
-  "outcome": "Order #165→#164→#154. Exact ordinary 26a attempt2 terminal: 31 success; macOS cancelled before runner allocation again, exchange/deploy skipped (external blocker recorded #165 comment7490997239). Fresh native 27/28 successes, 25/26 actual guest role raw independent PASS all 189 exact card pairs; final default3 offline expiry still in progress. Corrected 6c99 GPU-C actual v4 provisional PASS independently reviewed #154 comment7490954206. No bypass or further runner retry without availability evidence.",
+  "heartbeat_at": "2026-12-07T18:17:29.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-07T18:17:29.000Z",
+  "outcome": "External blocker: #165 exact26a7/treefbb2 ordinary required attempt2 31 success but macOS-15/clang cancelled before allocation twice; dependent portable-exchange/deploy skipped. Independent merge authority HOLD #165 comment7491705480. Fresh optional native actual 29/29 success, independently replayed 26 lanes all63 routes/189 pairs and all16 default scopes; GPU actual13/214 success; no source failures in executed current ordinary. No approved alternative runner, no bypass or blind retry. #164 eight libraries lessons and strict guest template prepared/backed; #154 CUDA-only exact6c99 provisional actual v4 success 48 jobs/101 unique frames, fresh offline restore independent PASS, backed. Owner order #165→#164→#154 unchanged. On actual macOS capacity restoration, recheck main/PR/head/authority/coordination and obtain exact required Mac producer+exchange/deploy successful checks; only then independently guarded merge and verify actual production, then reanchor library and CUDA. Remaining epic/104/142/151–153/160 not closed. No further authorized implementation can advance these exact dependencies presently. Goal active.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -137,7 +137,6 @@
     "https://github.com/snowch/c-foundry/pull/144#issuecomment-7423913888",
     "https://github.com/snowch/c-foundry/actions/runs/47421956451",
     "https://github.com/snowch/c-foundry/commit/079eb4d27ac28fe767aa831a2beca1a3c78f9cda",
-    "https://github.com/snowch/c-foundry/actions/runs/47415740984",
     "https://github.com/snowch/c-foundry/actions/runs/47426424390",
     "https://github.com/snowch/c-foundry/pull/144#issuecomment-7424428261",
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7424433412",
@@ -527,7 +526,15 @@
     "https://github.com/snowch/c-foundry/issues/154#issuecomment-7488996564",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7489218882",
     "https://github.com/snowch/c-foundry/actions/runs/47870899672",
-    "https://github.com/snowch/c-foundry/tree/be1792d6a4f10faa310a4980161fe839bca4be8d/epoch-218/cuda-only-offline-mount"
+    "https://github.com/snowch/c-foundry/tree/be1792d6a4f10faa310a4980161fe839bca4be8d/epoch-218/cuda-only-offline-mount",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7490997239",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7491632540",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7491653861",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7491705480",
+    "https://github.com/snowch/c-foundry/actions/runs/47865854429/attempts/2",
+    "https://github.com/snowch/c-foundry/actions/runs/47866520510",
+    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7490954206",
+    "https://github.com/snowch/c-foundry/tree/9043526011a96f14f23fe8d7d16b8ede3235eacc/epoch-218/library164-guest-template-strict"
   ],
   "recovery_history": [
     {
@@ -585,5 +592,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T18:09:56.000Z"
+  "updated_at": "2026-12-07T18:17:29.000Z"
 }
