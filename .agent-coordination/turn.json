@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T17:28:27.000Z",
-  "expires_at": "2026-12-07T17:58:27.000Z",
+  "heartbeat_at": "2026-12-07T17:46:41.000Z",
+  "expires_at": "2026-12-07T18:16:41.000Z",
   "finished_at": null,
-  "outcome": "Owner order #165→#164→#154. Exact 26a ordinary CI 28 successes, sole active learner job, macOS no-run cancellation and dependent skip: one targeted retry after terminal. Fresh native 12/28 successful; independent raw checks ongoing. CUDA-C v3 failed actual offline mount, fixed 6c99 source and v4 actual guest running. No merge without exact head and full gates.",
+  "outcome": "Order #165→#164→#154. 26a ordinary attempt1 31 success, macOS no-run cancellation with skipped dependencies; exact targeted attempt2 Mac queued. Native 23 success/5 in progress, fresh independent NE7 online raw scope passed all 14 route-major and 16 strict capacity receipts. CUDA-C v4 provisional actual corrected 6c99 guest success; independent raw review underway. No merge before full gates.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -585,5 +585,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T17:28:27.000Z"
+  "updated_at": "2026-12-07T17:46:41.000Z"
 }
