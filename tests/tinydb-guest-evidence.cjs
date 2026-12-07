@@ -25,15 +25,37 @@ const restoredModules = [
  ['tinydb-service', 'service.c', 'service verification edit'],
 ];
 
+// Only these empirically long cumulative Clang frames have extra wall-clock
+// margin in the emulated guest. The executable's own test timeout and all
+// existing role/job caps, commands, exit codes and assertions stay unchanged.
+const extendedClangFrames=Object.freeze({
+ checkpoint13_starter_clang:['tinydb-coordinator','starter'],
+ checkpoint13_edited_clang:['tinydb-coordinator','edited'],
+ checkpoint13_reference_clang:['tinydb-coordinator','reference'],
+ journal_owner_edited_clang:['tinydb-journal-owner','edited'],
+ journal_owner_reference_clang:['tinydb-journal-owner','reference'],
+ checkpoint16_starter_clang:['tinydb-service','starter'],
+ checkpoint16_edited_clang:['tinydb-service','edited'],
+ checkpoint16_reference_clang:['tinydb-service','reference']
+});
+function guestFrameWait(label,timeout,fields){
+ if(!Object.hasOwn(extendedClangFrames,label))return timeout;
+ const [project,phase]=extendedClangFrames[label];
+ assert.equal(timeout,240000,'Unexpected original bounded Clang frame timeout');
+ assert.deepEqual([fields.project,fields.phase,fields.compiler],[project,phase,'clang'],'Unexpected extended Clang frame identity');
+ return 360000;
+}
+
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
+ const waitMs=guestFrameWait(label,timeout,fields);
  const {begin,end,command}=framedCommand('TINYDB_'+label, randomBytes(16).toString('hex'), 'cd /root/work/c-foundry && '+body);
- const stage={...fields,label,begin,end,timeout,exitCode:null,elapsedMs:null,capture:null,transcriptTail:null};
+ const stage={...fields,label,begin,end,timeout:waitMs,exitCode:null,elapsedMs:null,capture:null,transcriptTail:null};
  report.stages.push(stage);
  const started=Date.now();
  let failure;
  try {
   await send(command);
-  const handle=await frame.waitForFunction(captureStage,{begin,end,limit:65536},{timeout,polling:250});
+  const handle=await frame.waitForFunction(captureStage,{begin,end,limit:65536},{timeout:waitMs,polling:250});
   stage.capture=await handle.jsonValue();await handle.dispose();
   assert.ok(stage.capture&&!stage.capture.error,stage.capture?.error||'Missing complete guest contract frame');
   stage.exitCode=stage.capture.exitCode;

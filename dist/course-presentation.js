@@ -331,6 +331,11 @@
   catalogue.hidden = true;
   $("curriculum-view").prepend(catalogue);
   const contentsPath = "#/course/contents";
+  const defaultContentsPath = contentsPath + "/" + courseParts[0].id + "/" + courseParts[0].chapters[0].id;
+  // The bare catalogue URL is a fresh entry, not an intentionally closed tree.
+  // Keep the latter shareable so reload and Back/Forward restore the choice.
+  const allPartsPath = contentsPath + "?view=parts";
+  let drawerCollapsed = false;
   function catalogueRoute() {
     return /^#\/course\/contents(?:[/?]|$)/.test(location.hash);
   }
@@ -340,9 +345,12 @@
     const part = contents.querySelector(".outline-part[open]");
     const chapter = part?.querySelector(".outline-chapter[open]");
     const query = $("contents-search").value;
+    const params = new URLSearchParams();
+    if (!part && (catalogueRoute() || drawerCollapsed)) params.set("view", "parts");
+    if (query.trim()) params.set("q", query);
     return contentsPath + (part ? "/" + part.dataset.outlinePart : "") +
       (chapter ? "/" + chapter.dataset.outlineChapter : "") +
-      (query.trim() ? "?" + new URLSearchParams({q:query}) : "");
+      (params.toString() ? "?" + params : "");
   }
   function updateContentsLocation(replace = false) {
     updateContentsProgress();
@@ -427,6 +435,7 @@
     const current=route();
     if(!outlineParts.length){initializeOutline();reset=true;}
     if(reset) {
+      drawerCollapsed = false;
       clearSearch();
       for(const {part,node} of outlineParts){
         node.open=part===current.part;
@@ -478,8 +487,7 @@
     outline();
   }
   function enterCatalogue() {
-    const initialPart = courseParts.find(part => part.lessons.some(lesson => lesson.id === last())) || courseParts[0];
-    location.hash = narrow.matches ? contentsPath : contentsPath + "/" + initialPart.id;
+    location.hash = defaultContentsPath;
   }
   button.onclick = () => contents.hidden ? openContents() : close();
   $("course-outline-button").onclick = enterCatalogue;
@@ -488,6 +496,10 @@
     if (back) {
       const part = back.closest(".outline-part");
       part.open = false;
+      drawerCollapsed = true;
+      if (catalogueRoute()) {
+        for (const chapter of part.querySelectorAll(".outline-chapter[open]")) chapter.open = false;
+      }
       updateContentsLocation();
       part.querySelector("summary").focus();
       return;
@@ -497,6 +509,7 @@
       const detail = summary.parentElement;
       event.preventDefault();
       detail.open = !detail.open;
+      if (detail.matches(".outline-part")) drawerCollapsed = !detail.open;
       if (catalogueRoute() && detail.matches(".outline-part")) {
         for (const chapter of contents.querySelectorAll(".outline-part:not([open]) .outline-chapter[open]"))
           chapter.open = false;
@@ -772,21 +785,26 @@
     catalogue.querySelector(".contents-error")?.remove();
     if (dedicated) {
       const [, , number, chapterId] = current.segments;
-      const part = outlineParts.find(entry => entry.part.id === number);
-      const chapter = outlineChapters.find(entry => entry.part === part?.part && entry.chapter.id === chapterId);
+      const params = new URLSearchParams(location.hash.split("?").slice(1).join("?"));
+      const fresh = number === undefined && params.get("view") !== "parts";
+      const part = fresh ? outlineParts[0] : outlineParts.find(entry => entry.part.id === number);
+      const chapter = fresh ? outlineChapters[0] : outlineChapters.find(entry => entry.part === part?.part && entry.chapter.id === chapterId);
       const invalid = current.segments.length > 4 || (number !== undefined && !part) ||
         (chapterId !== undefined && !chapter);
       if (invalid) {
         const error = document.createElement("section");
         error.className = "contents-error";
-        error.innerHTML = '<h1 tabindex="-1">Contents location not found</h1><p><a href="' + contentsPath + '">Browse all parts</a></p>';
+        error.innerHTML = '<h1 tabindex="-1">Contents location not found</h1><p><a href="' + allPartsPath + '">Browse all parts</a></p>';
         catalogue.prepend(error);
         document.title = "Contents location not found · C Foundry";
       } else {
         if (part) part.node.open = true;
         if (chapter) chapter.node.open = true;
+        // Canonicalize only fresh entries; keep the same history entry,
+        // including its search query, and never open a lesson as a side effect.
+        if (fresh) history.replaceState(history.state, "", defaultContentsPath + location.hash.slice(contentsPath.length));
         updateContentsProgress();
-        const query = new URLSearchParams(location.hash.split("?").slice(1).join("?")).get("q");
+        const query = params.get("q");
         if (query) {
           $("contents-search").value = query;
           searchLessons();
