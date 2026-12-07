@@ -1,0 +1,67 @@
+[
+  {
+    "name": "sol235-160-cp-capacity.bundle",
+    "sha256": "2e1d4531b5cc47f3e598ebcaf4562e5097e9cb3640f66617b6955c75b29b0524",
+    "bytes": 1890548,
+    "parts": [
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity.bundle.part-000",
+        "blob": "5d5adb8ad074e148efbc248f07411af2852b0fec",
+        "bytes": 1572864
+      },
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity.bundle.part-001",
+        "blob": "bfd0fe58c9a70dae5cd85f00921a847a4fbbceb3",
+        "bytes": 317684
+      }
+    ]
+  },
+  {
+    "name": "sol235-160-cp-capacity-corrected.bundle",
+    "sha256": "4ada7d2b86996c38439edad1dd7bf470a5b133939367f920dd4f0628627c2ad3",
+    "bytes": 2376,
+    "parts": [
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity-corrected.bundle",
+        "blob": "e05a993ff1af8c4dbca9e9ace50afca2b2933450",
+        "bytes": 2376
+      }
+    ]
+  },
+  {
+    "name": "sol235-160-cp-capacity-handoff.md",
+    "sha256": "55322a638cad5d1cf915ab7b36d3d1ace016c95b86c59859b53bdd687aaa387c",
+    "bytes": 7777,
+    "parts": [
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity-handoff.md",
+        "blob": "2f484d38caa1219e9dc2dd415680b86edfa82162",
+        "bytes": 7777
+      }
+    ]
+  },
+  {
+    "name": "sol235-160-cp-capacity-manifest.json",
+    "sha256": "c8c7374d5756db3daf53ae1f4691b0b2c6c0f052d2f9a6396d8086414ca14a17",
+    "bytes": 5851,
+    "parts": [
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity-manifest.json",
+        "blob": "476bc555b0120f7421c544c7be73900a9e6dd341",
+        "bytes": 5851
+      }
+    ]
+  },
+  {
+    "name": "sol235-160-cp-capacity-technical-review.md",
+    "sha256": "d91197499b3072f5f758142dfa6c7f2fe8f35160c48d9ed508db40c971f8f23d",
+    "bytes": 3800,
+    "parts": [
+      {
+        "path": "epoch-216/native-160-cp-capacity/sol235-160-cp-capacity-technical-review.md",
+        "blob": "e6c6db7bd78a198299b152d0dd136faaf7268bf3",
+        "bytes": 3800
+      }
+    ]
+  }
+]

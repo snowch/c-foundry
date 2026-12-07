@@ -1,0 +1,138 @@
+{
+  "scope": "Local exact four pinned 17-TU GCC build/result capacity correction and independently requested raw stage oracle correction. No current guest or remote claim.",
+  "base": "fcf6bc3c6e6b2b522639fe79f6043afabc798715",
+  "target": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+  "tree": "1d651992d99ccfadde0812d462dc8353ddc578b7",
+  "bundles": [
+    {
+      "commit": "666141cbd690ddc777812c4199db1e1ef23512cc",
+      "tree": "997e9275f4ec7a02b517656b4f6d58380d026a54",
+      "parent": "fcf6bc3c6e6b2b522639fe79f6043afabc798715",
+      "file": "sol235-160-cp-capacity.bundle",
+      "bytes": 1890548,
+      "sha256": "2e1d4531b5cc47f3e598ebcaf4562e5097e9cb3640f66617b6955c75b29b0524",
+      "header": "# v2 git bundle\n-fcf6bc3c6e6b2b522639fe79f6043afabc798715 Preserve unassociated native receipt precedence across stale context and request failures\n666141cbd690ddc777812c4199db1e1ef23512cc refs/heads/sol235-native-cp-capacity-local"
+    },
+    {
+      "commit": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+      "tree": "1d651992d99ccfadde0812d462dc8353ddc578b7",
+      "parent": "666141cbd690ddc777812c4199db1e1ef23512cc",
+      "file": "sol235-160-cp-capacity-corrected.bundle",
+      "bytes": 2376,
+      "sha256": "4ada7d2b86996c38439edad1dd7bf470a5b133939367f920dd4f0628627c2ad3",
+      "header": "# v2 git bundle\n-666141cbd690ddc777812c4199db1e1ef23512cc Scope native local-service build capacity to four exact manifests\n39a288ba887d5dc8159e4d810e1d709644ddda54 refs/heads/sol235-native-cp-capacity-corrected-local"
+    }
+  ],
+  "files": [
+    {
+      "path": "dist/assets/c-foundry-browser-manifest.json",
+      "bytes": 259775,
+      "sha256": "46122e2b870131d91c54db71536c87fe1af40a47a6bda45b906e08a327a47c34",
+      "gitBlob": "e6ef55b9c0236e164d65f26ec78718f2c070c784"
+    },
+    {
+      "path": "dist/assets/c-foundry-browser.tar.gz",
+      "bytes": 1877344,
+      "sha256": "ce1251ee9774420a5dce726cce7afaa9363395a63ffa5373934c01720e0cbfbb",
+      "gitBlob": "c01e7cb7145365640e5babe6ca8746ae295f64ba"
+    },
+    {
+      "path": "dist/linux/native-exchange.mjs",
+      "bytes": 16731,
+      "sha256": "f4104b83042cc9320c5867f1918381f9c639351ec5c832ec539e414aab4c5d19",
+      "gitBlob": "fb99984e1667ed8a9bcebf219d84d47adb4adc91"
+    },
+    {
+      "path": "docs/course-audit/shared-runtime.json",
+      "bytes": 4190490,
+      "sha256": "9ae5953807f46569daf4812a14cc0d03975e0d7082e409fe521ab3295f4e06ef",
+      "gitBlob": "8b53ffa52171f17329e6a75acfa3cec27b3996c3"
+    },
+    {
+      "path": "docs/native-editor-ne7.md",
+      "bytes": 9911,
+      "sha256": "3aa166c194ea6f0ed70a1544b1db9695f332b497b20a27528f5111de59fe5e53",
+      "gitBlob": "72c95f9be4be281989cdc08f6a3a538e9f9950b3"
+    },
+    {
+      "path": "tests/native-advanced-guest.cjs",
+      "bytes": 9578,
+      "sha256": "3b65fff50f85fce4baea8ce12f4dd6997f84d8696e8b3dc6b2a9838642b0f212",
+      "gitBlob": "cadf4e2ec35bd0b55c6aa9487e44ebf4895d7608"
+    },
+    {
+      "path": "tests/native-build-capacity-receipt.cjs",
+      "bytes": 4197,
+      "sha256": "6345569a51110b81283d5ddadbd4b05f68524ebee110f945883f3c02b7c586f9",
+      "gitBlob": "a87fd0341b67fd91f84e1c8e20bda53fad5cd0ed"
+    },
+    {
+      "path": "tests/native-example-worker.py",
+      "bytes": 21610,
+      "sha256": "c2410f0197b27fa6481c3f440a7fb0b2f2a0face1c483bf6bedd480ec3d1066a",
+      "gitBlob": "bbf349d4b80982ce882eae5f4205de7b4f1697c2"
+    },
+    {
+      "path": "tests/native-exchange.cjs",
+      "bytes": 29881,
+      "sha256": "330d36a238b3cf4d4dd5135ee8725703dbcb5a1b17d83925cb575c94ead0bdc8",
+      "gitBlob": "eea34789805068ef466a82f29632fe073139428b"
+    },
+    {
+      "path": "tests/native-guest-diagnostics.cjs",
+      "bytes": 6740,
+      "sha256": "c35bee1b225ed5ee2bfb70509f9bdda1aa8ede0d2e36a9a47eac09b1ddd871fd",
+      "gitBlob": "d0eb95d094cdf46c74e10d147968c1fc75a0608d"
+    },
+    {
+      "path": "tools/local-linux/native_example_worker.py",
+      "bytes": 31707,
+      "sha256": "44824e5b9986cb09e50fc1db5462211c8ff4fc4f24a5c0e4aefc6e1341247968",
+      "gitBlob": "df0776e53d04418c84cbfd5e16972e1c4074ff64"
+    }
+  ],
+  "sourceOnly": {
+    "id": "e4fca81404e99e729608e7a1406c61b881343d0fd83383760571cb9d50359c1c",
+    "files": 258,
+    "bytes": 56769502,
+    "receiptSha256": "d6c84ec0798f00e8f1aae0b338a92d76aa530afd58f2bb17aa23468d1306511a",
+    "siteFingerprint": "1c329e076b0b48f0c901b5855ed92ff7e13253cace6bdf5c148ed2204f7bdb3b",
+    "commit": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+    "date": "2026-12-07"
+  },
+  "rawPriorActualFailure": {
+    "path": "sol234-all63-ne7-16019141760.zip",
+    "sha256": "0083d8b710814789da3a12ddddcc5ddfe15c64a802cfaa89a92f16630a9ca006",
+    "bytes": 54957
+  },
+  "logs": {
+    "sol235-160-cp-capacity-host.log": {
+      "bytes": 9257,
+      "sha256": "a78ce61e578f5b0ab50917cc93bc274b05376b064532ce433ff07f1a7170199b"
+    },
+    "sol235-160-cp-capacity-all129-host.log": {
+      "bytes": 42096,
+      "sha256": "c97fc4aad7d387b3a07c18ecfc8d78831a8bcfb11dccb554376daa41c8984985"
+    },
+    "sol235-160-cp-capacity-all129-host.json.gz": {
+      "bytes": 31905,
+      "sha256": "fe580327679423d8fe7c5095795cea5d68ab1c4c05831ba4b22cba8598b1a1a9"
+    },
+    "sol235-160-cp-capacity-corrected-exchange.log": {
+      "bytes": 2287,
+      "sha256": "45c5c45748d4ff6e171e5f8614ab5bf87a03fd1bf9beef206004ea558ddaf22a"
+    },
+    "sol235-160-cp-capacity-corrected-audit.log": {
+      "bytes": 173,
+      "sha256": "36fd839eb152caa348fc41b520dd2863f3cc49badc91224919466c3c32ca7de7"
+    },
+    "sol235-160-cp-capacity-source-browser.log": {
+      "bytes": 5474,
+      "sha256": "9ad4ebe57bc48166180d757890fed8b24e2c8bcea2d9a5f224e97cbfaec8e0f6"
+    },
+    "sol235-160-cp-capacity-corrected-source-only-receipt.json": {
+      "bytes": 372,
+      "sha256": "72c860aff48e22970f3ffd077c5373d6f248e75acafa3789c10c2b11ad0c1b81"
+    }
+  }
+}
