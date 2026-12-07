@@ -57,11 +57,25 @@ function verifyCompanionReceipts(expected,lines,{requireAccelerated=true}={}){
   if(failed){assert.equal(r.strategy,'warm');assert.equal(r.binarySha256,null);assert.equal(r.referenceBinarySha256,null);}
   else{assert.ok(hex(r.binarySha256));assert.equal(r.referenceBinarySha256,r.strategy==='cold'?r.binarySha256:null);}
   const expectedStages=phases(r.strategy,failed);assert.equal(r.stageCount,expectedStages.length);assert.equal(r.stages.length,expectedStages.length);
-  let total=0n;for(const [i,s] of r.stages.entries()){
-   const [name,phase]=expectedStages[i];assert.equal(s.stage,name);assert.equal(s.phase??null,phase);total+=ns(s.elapsedNs);
+  // Recorded operation time excludes caller gaps. The successful runtime
+  // rechecks the absolute split/shadow Budget, so their measured sums must
+  // independently fit. For an individual subprocess recording only, allow
+  // the bounded 1s post-exit drain + 2s wait cleanup (never a phase allowance).
+  // A preprocess-companion record also includes dependency-byte hashing;
+  // its complete row is not the separately bounded 20s GCC subprocess.
+  const second=1000000000n,cleanup=3n*second;
+  let split=0n,shadow=0n;
+  for(const [i,s] of r.stages.entries()){
+   const [name,phase]=expectedStages[i];assert.equal(s.stage,name);assert.equal(s.phase??null,phase);const elapsed=ns(s.elapsedNs);
+   if(phase==='post-shadow'||name.startsWith('original-shadow-'))shadow+=elapsed;else split+=elapsed;
+   const cap=name==='toolchain-identity'?60n:name.startsWith('compile-')?45n:
+    name==='fresh-link'||name==='fresh-program'||name==='original-shadow-program'?30n:name==='original-shadow-compile'?360n:null;
+   if(cap!==null)assert.ok(elapsed<=cap*second+cleanup,'Measured companion operation exceeded its bounded limit: '+name);
    if(!phase){assert.equal(s.timedOut,false);assert.equal(s.cancelled,false);assert.ok(Number.isInteger(s.exit));if(failed&&name==='compile-selected')assert.notEqual(s.exit,0);else assert.equal(s.exit,0);}
   }
-  assert.ok(total<=finish-start);
+  assert.ok(split<=(r.strategy==='cold'?480n:360n)*second,'Measured companion split exceeded its bounded phase');
+  assert.ok(shadow<=(r.strategy==='cold'?360n:0n)*second,'Measured companion shadow exceeded its bounded phase');
+  assert.ok(split+shadow<=finish-start);
   const admission=ns(r.admittedNs);assert.ok(session<=admission&&admission<=finish&&finish<admission+1800n*1000000000n);
   if(r.strategy==='cold'){
    assert.equal(want.mode,'starter');assert.ok(start<=admission);

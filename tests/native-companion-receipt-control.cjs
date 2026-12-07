@@ -37,12 +37,38 @@ assert.throws(()=>oracle.verifyCompanionReceipts(expected,lines.slice(1)));
 // Controlled coherent timestamp mutations of actual host receipt shape only;
 // these are not measured guest timing or substitute for a real receipt.
 const coldOnly=actual.companion.find(x=>x.receipt.strategy==='cold'),coldWant=expected.find(x=>x.id===coldOnly.receipt.id);
-function coldDuration(seconds){
+function coldDuration(seconds,change=()=>{}){
  const r=structuredClone(coldOnly.receipt),ack=structuredClone(coldOnly.ack),end=BigInt(r.startedNs)+seconds*1000000000n;
- r.finishedNs=String(end);r.elapsedNs=String(seconds*1000000000n);ack.monotonicNs=String(end+1n);
+ r.finishedNs=String(end);r.elapsedNs=String(seconds*1000000000n);ack.monotonicNs=String(end+1n);change(r);
  return oracle.verifyCompanionReceipts([coldWant],[oracle.execution+JSON.stringify(r),oracle.ackPrefix+JSON.stringify(ack)]);
 }
 assert.equal(coldDuration(840n).companion.length,1);assert.throws(()=>coldDuration(841n));
+const second=1000000000n,isShadow=s=>s.phase==='post-shadow'||s.stage.startsWith('original-shadow-');
+function phaseDuration(r,shadow,seconds){
+ const rows=r.stages.filter(s=>isShadow(s)===shadow),preprocess=rows.filter(s=>s.stage.startsWith('preprocess-companion '));
+ const others=rows.filter(s=>!preprocess.includes(s)).reduce((sum,s)=>sum+BigInt(s.elapsedNs),0n);assert.ok(seconds*second>others);
+ const remaining=seconds*second-others,count=BigInt(preprocess.length);assert.ok(count>0n);
+ preprocess.forEach((s,i)=>s.elapsedNs=String(remaining/count+(BigInt(i)<remaining%count?1n:0n)));
+}
+// Coherent outer bound and exact ACK still hold. Each inner phase must be
+// independently bounded, not inferred from the total. Mutations are unit-only.
+assert.equal(coldDuration(840n,r=>{phaseDuration(r,false,480n);phaseDuration(r,true,360n);}).companion.length,1);
+assert.throws(()=>coldDuration(840n,r=>phaseDuration(r,false,481n)),/split exceeded/);
+assert.throws(()=>coldDuration(840n,r=>phaseDuration(r,true,361n)),/shadow exceeded/);
+for(const [stage,seconds] of [['toolchain-identity',64n],['compile-companion 1/16',49n],['compile-selected',49n],['fresh-link',34n],['fresh-program',34n],['original-shadow-program',34n]]){
+ assert.throws(()=>coldDuration(840n,r=>{r.stages.find(s=>s.stage===stage).elapsedNs=String(seconds*second);}),/operation exceeded/);
+}
+// The previously observed coherent 490s toolchain row fits outer840, but
+// must not be accepted as either a bounded identity or cold split phase.
+assert.throws(()=>coldDuration(840n,r=>{r.stages.find(s=>s.stage==='toolchain-identity').elapsedNs=String(490n*second);}),/operation exceeded/);
+const warmOnly=actual.companion.find(x=>x.receipt.strategy==='warm'&&x.receipt.example===coldOnly.receipt.example),warmWant=expected.find(x=>x.id===warmOnly.receipt.id);
+function warmDuration(seconds,phaseSeconds){
+ const c=coldOnly.receipt,w=structuredClone(warmOnly.receipt),ack=structuredClone(warmOnly.ack),end=BigInt(w.startedNs)+seconds*second;
+ w.finishedNs=String(end);w.elapsedNs=String(seconds*second);ack.monotonicNs=String(end+1n);phaseDuration(w,false,phaseSeconds);
+ return oracle.verifyCompanionReceipts([coldWant,warmWant],[oracle.execution+JSON.stringify(c),oracle.ackPrefix+JSON.stringify(coldOnly.ack),oracle.execution+JSON.stringify(w),oracle.ackPrefix+JSON.stringify(ack)]);
+}
+assert.equal(warmDuration(390n,360n).companion.length,2);assert.throws(()=>warmDuration(390n,361n),/split exceeded/);
+console.log('PASS independent cold split480/shadow360/warm360 aggregate and exact bounded operation controls, coherent outer/ACK retained (unit only)');
 // Exact equality/late admission and session boundary mutations on the
 // genuine final actual receipt (no following request can mask the defect).
 const final=actual.companion.at(-1).receipt;
