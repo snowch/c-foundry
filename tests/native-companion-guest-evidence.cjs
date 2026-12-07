@@ -285,7 +285,7 @@ function verifyOrigin(record,offline){
   assert.match(p.nonce,/^[0-9a-f]{32}$/);assert.equal(p.path,'/c-foundry/__offline-origin-proof-'+p.nonce);assert.equal(p.errorCode,'ECONNRESET');denied(p.request,false);
   assert.equal(p.request.url,p.path);assert.equal(p.request.probeHeader,p.nonce);
   for(const k of ['serviceWorker','fetchDest','fetchMode','fetchSite','userAgent'])assert.equal(p.request[k],null);
-  assert.ok(ns(p.request.atNs)>=confirmed);
+  assert.ok(ns(p.request.atNs)>=confirmed&&ns(p.request.atNs)-confirmed<=10000000000n,'Actual denial probe exceeded finite 5s deadline plus transport margin');
   assert.ok(uint(t.before)&&t.before>0&&uint(t.after)&&t.before<=t.after);assert.equal(t.after,record.offlineStart);
   assert.ok(Array.isArray(t.requests)&&t.requests.length<=256);assert.equal(t.requests.length,t.after-t.before);
   // A denied browser-internal service-worker script update is not an
