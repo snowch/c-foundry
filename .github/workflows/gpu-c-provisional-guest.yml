@@ -1,0 +1,66 @@
+name: Optional CUDA GPU-C provisional actual guest
+on:
+  push:
+    branches: ['ci/epoch-218-gpu-c-provisional-v3']
+    paths:
+      - '.github/workflows/gpu-c-provisional-guest.yml'
+      - 'epoch-218/gpu-c-provisional-guest/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gpu-c-provisional-guest-epoch-218-v3
+  cancel-in-progress: false
+jobs:
+  actual-mounted-gpu-c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact dedicated launcher only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: launcher
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout exact accepted production prior independently
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0b2326b73101fc212b8e712227f382c273fac711
+          path: prior-base
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Reconstruct exact provisional source and independently verify actual prior continuity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash launcher/epoch-218/gpu-c-provisional-guest/launch.sh prepare "$GITHUB_WORKSPACE/prior-base" "$RUNNER_TEMP/gpu-c-provisional"
+      - name: Build exact complete immutable site and real Browser Linux runtime
+        shell: bash
+        run: |
+          bash launcher/epoch-218/gpu-c-provisional-guest/launch.sh build "$GITHUB_WORKSPACE/prior-base" "$RUNNER_TEMP/gpu-c-provisional"
+      - name: Actual mounted guest learner-child actions and independent raw replay
+        shell: bash
+        run: |
+          bash launcher/epoch-218/gpu-c-provisional-guest/launch.sh run "$GITHUB_WORKSPACE/prior-base" "$RUNNER_TEMP/gpu-c-provisional"
+      - name: Retain provisional complete site for independent replay (not deployment)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gpu-c-provisional-site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gpu-c-provisional/site-evidence
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Retain actual raw guest/failed evidence, exact locks and inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gpu-c-provisional-real-guest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gpu-c-provisional/evidence
+          retention-days: 21
+          if-no-files-found: warn

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scope": "fresh provisional exact effbb CUDA-only actual Browser Linux full learner-child and offline restore; published public terminal observer + same-page documented CDP after reload; NOT final accepted-base or merge/deployment evidence",
+  "repository": "snowch/c-foundry",
+  "branch": "ci/epoch-218-gpu-c-provisional-v3",
+  "base": {
+    "commit": "0b2326b73101fc212b8e712227f382c273fac711",
+    "tree": "6c929ee808db5d9b1b14de1dfee0afb773839d3d"
+  },
+  "source": {
+    "commit": "effbb1d8a1174d2762130367ddba3d4374125d5b",
+    "tree": "1371653813203b64703f3034f5a2eb470e5007f2",
+    "bundleEvidenceCommit": "56e77af4282f6b06e8e096b1620a3faf132740c2",
+    "bundlePath": "epoch-218/cuda-only-integrated/source.bundle",
+    "bundleRef": "refs/heads/cuda-curriculum-final",
+    "bundleBytes": 1662099,
+    "bundleSha": "42f234fca5e0bdd2361fd17b63f05e1d5dcff2db37ee914f9d8330d18f439d3a"
+  },
+  "template": {
+    "evidenceCommit": "2eaba87a0d63644455aae0714fcce47d5d68bc8e",
+    "path": "epoch-218/cuda-only-guest-template/template.tar.gz",
+    "bytes": 35885,
+    "sha": "10d853816367ca90b5eb2adb4330ef8854d1dfece26f390d66994ba2619a65db",
+    "manifestSha": "17860bfbab182186e0fc34a5f69a71b7337179ad89ddfc8edda936228463be0b"
+  },
+  "prior": {
+    "runId": 47784520410,
+    "attempt": 1,
+    "prepareArtifact": {
+      "id": 16044320934,
+      "name": "required-learner-prepare-47784520410-1",
+      "bytes": 5303576,
+      "sha": "be4154961890192f1305beb2e5989073437d31da04b171a53e0de2c19fc7ba54"
+    },
+    "continuityArtifact": {
+      "id": 16048180274,
+      "name": "required-learner-continuity-47784520410-1",
+      "bytes": 2795065,
+      "sha": "860663b3730137bb8f8ea44163748cf1003e6ef2bac3f5fd808748e1c1f318b5"
+    },
+    "identitySha": "598befe85768b003fea99b52f150fbec251fb27bff8e8cb5d72efbbb5699d1f5",
+    "buildSha": "4be27acee759c8826d836961e878a1bb1a67f129a2e4fe9470fa39f6b3cf0b7d",
+    "receiptSha": "975a4992564f07bec8e1916d57c50083ce2bd92dee12e5013e985886d826fc72",
+    "archiveSha": "352687738fafdd0fdc6e4224f866686f627939f6cd7f3a10845b515c919c06c2",
+    "site": "524824119b0d2a9051cee81019838a321feb3c84d863228c734e1d5d2420d478",
+    "nonce": "3ada20d11e2aff9d7cc489cb5f8e4205",
+    "rawFrames": 59,
+    "editedModules": 16,
+    "selectedRecords": 17
+  },
+  "canonicalCoreBundleSha": "744037fd0a8f851695fa57d9ad3f55270a116c8c3807acc9c3160d6c797f13a9",
+  "publishedObserver": {
+    "mode": "published-public-terminal-v1",
+    "terminalSha": "528b738f3e344e6de79e1b5d4f8590a20deeca31c3aea0aaf265f7000f39ab9b",
+    "priorFailure": {
+      "runId": 47845887686,
+      "artifactId": 16071264742,
+      "artifactSha": "928e9340463864b733ee3cd32437c82a24785a7f1e311d93ef72ba6c439eaa56"
+    },
+    "patchSha": "1c0f83e3ebb5e9c20aea78f2c9de91ca623c0d3ee171ed37e1eb4a0602320449",
+    "adaptedFiles": {
+      "qualify.mjs": "c258cdcc63b40a771c3914f207f3a6c4d4492f9f9d25e3896c83ac3466330990",
+      "replay.mjs": "cdab00fedf659f65dba2521786f134499a553db21e3fc53c2ffdae13a167e907",
+      "published-boot.mjs": "d1327eef379bafe76338eca0b06566899d341bb9c7b23e1f4941fb1dfedb7257"
+    }
+  },
+  "offlineBoundary": {
+    "mode": "actual-same-page-CDP-after-reload-v1",
+    "priorActualFailure": {
+      "runId": 47848019598,
+      "artifactId": 16077425379,
+      "artifactSha": "b04cf8b54eb4769403c3d38c7e014255755d9ef26d15ef072e0dc45c31da9c55",
+      "onlineActions": 34,
+      "rawFrames": 71,
+      "backupSha": "7ccb15dd2304764e02651dec688cce21601f97cb9174421e1a1dc540a4cd10a3"
+    },
+    "priorActualDiagnostic": {
+      "runId": 47832730767,
+      "artifactId": 16065748404,
+      "artifactSha": "042cd9f92d74f97d0f23b7b4683bbe9a8a7374091fd183d43d3e67edef8323fe"
+    },
+    "patchSha": "a5b9cfcbc188004cd3fc0ef050bae15b13e58f4ed4a63067d205541e7a446679",
+    "commonFiles": {
+      "qualify.mjs": "6f8b3625b499ba09e954c73c1891e8ae646bc5824c94bd23bd186d20b950313f",
+      "replay.mjs": "b30de8ce8dfacab95fe90f1d16b6674f31ca53541cbf45af8d877216e4df667e",
+      "offline-boundary.mjs": "a7c33a52f32afcc81bc4dc6f5ece460357f4a37972261f8a7d482a5644211648"
+    }
+  }
+}

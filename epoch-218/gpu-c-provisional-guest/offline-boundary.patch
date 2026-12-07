@@ -1,0 +1,209 @@
+--- a/qualify.mjs
++++ b/qualify.mjs
+@@ -11,6 +11,7 @@
+ import {createRequire} from 'node:module';
+ import {fileURLToPath} from 'node:url';
+ import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline,verifyLifecycle} from './commands.mjs';
++import {offlineBoundary,verifyOfflineBoundary} from './offline-boundary.mjs';
+ const DIR=path.dirname(fileURLToPath(import.meta.url)),hex=/^[a-f0-9]{64}$/,sha=b=>createHash('sha256').update(b).digest('hex');
+ const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
+ const write=async(p,o)=>fs.writeFile(p,JSON.stringify(o,null,2)+'\n',{flag:'wx'});
+@@ -80,7 +81,7 @@
+ const offline={active:false,responses:[],rejected:[],probes:[]},blocked=[],failed=[],errors=[],journal=[],jobs=new Set(),frames=new Set();
+ const probePrefix='/c-foundry/__gpu-c-offline-probe/';
+ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
+-const server=http.createServer(async(req,res)=>{
++const serveOrigin=async(req,res)=>{
+  if(offline.active){offline.rejected.push(req.url);req.socket.destroy();return;}
+  if(req.url.startsWith(probePrefix)){res.setHeader('Cache-Control','no-store');res.end(req.url);return;}
+  try{
+@@ -91,10 +92,11 @@
+   res.on('finish',()=>{if(offline.active)offline.responses.push(req.url);});
+   res.writeHead(200,{'Content-Type':mime[path.extname(name)]||'application/octet-stream','Content-Length':info.size});await pipeline(fss.createReadStream(name),res);
+  }catch{if(!res.headersSent&&!res.destroyed)res.writeHead(404).end();else res.destroy();}
+-});
++};
++const server=http.createServer(serveOrigin);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port+'/c-foundry/';
+-let browser,context,page,frame,phase='online',serial=0,lastReceipt=null,workspace=null,backupFile=null,customFile=null,latestBoot=null;
++let browser,context,page,frame,offlinePageCDP=null,phase='online',serial=0,lastReceipt=null,workspace=null,backupFile=null,customFile=null,latestBoot=null;
+ const panel=()=>page.locator('.gpu-c-project-workflow');
+ const button=name=>panel().getByRole('button',{name,exact:true});
+ const status=()=>panel().getByRole('status');
+@@ -220,8 +222,8 @@
+ async function probe(label,expectOffline){
+  const endpoint=probePrefix+randomBytes(8).toString('hex')+'/release.json';
+  const result=await page.evaluate(async endpoint=>{try{const r=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(8000)});return {status:r.status,body:await r.text(),online:navigator.onLine};}catch(e){return {error:e.name,online:navigator.onLine};}},endpoint);
+- assert.equal(result.online,!expectOffline);if(expectOffline){assert.equal(result.error,'TypeError');assert.equal(offline.responses.length,0);}else{assert.equal(result.status,200);assert.equal(result.body,endpoint);}
+  offline.probes.push({label,endpoint,...result});
++ assert.equal(result.online,!expectOffline);if(expectOffline){assert.equal(result.error,'TypeError');assert.equal(offline.responses.length,0);}else{assert.equal(result.status,200);assert.equal(result.body,endpoint);}
+ }
+ try{
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+@@ -285,8 +287,9 @@
+  if(await page.locator('#restart-update').isVisible()){await page.locator('#restart-update').click();await page.waitForLoadState('domcontentloaded');}
+  else await page.locator('#app-status-close').click();
+  await waitText(page.locator('#offline-status'),/Downloaded and ready to use offline/,60000);const savedVersion=await page.locator('#offline-status').textContent();
+- await probe('before offline',false);await context.setOffline(true);offline.active=true;server.closeAllConnections();phase='offline';
+- await page.reload({waitUntil:'domcontentloaded'});await probe('after offline reload',true);await openPanel();
++ await probe('before offline',false);phase='offline';
++ const boundary=await offlineBoundary({page,context,server,serveOrigin,offline,base});offlinePageCDP=boundary.cdp;
++ await probe('after offline reload',true);await openPanel();
+  const freshCore=await coreState('fresh_core_before');const bootOffline=latestBoot;assert.deepEqual(freshCore,original,'fresh guest core not pristine');
+  await create('gpu-backup',saved,'prepared','restore_optional_child');assert.notEqual(workspace,firstWorkspace);
+  for(const [,name] of editPlan)await inspect(name,'restored_'+name.replaceAll('.','_'));
+@@ -298,6 +301,7 @@
+  assert.deepEqual(await coreState('fresh_core_after'),freshCore);
+  const lifecycle={bootOnline,stoppedFrames,savedVersion,bootOffline};verifyLifecycle(lifecycle);await write(path.join(out,'lifecycle.json'),lifecycle);await probe('after restored actual source checks',true);
+  assert.deepEqual(journal.map(x=>[x.phase,x.label,x.expected]),plannedActions.map(x=>[x.phase,x.label,x.expected]));assert.equal(frames.size,plannedActions.length*2+5);
++ verifyOfflineBoundary(offline.boundary,offline);await write(path.join(out,'offline-boundary.json'),offline.boundary);
+  assert.deepEqual(offline.responses,[]);assert.deepEqual(blocked,[]);assert.deepEqual(failed,[]);assert.deepEqual(errors,[]);
+  const files={};
+  async function inventory(dir){for(const entry of await fs.readdir(dir,{withFileTypes:true})){
+--- a/replay.mjs
++++ b/replay.mjs
+@@ -9,6 +9,7 @@
+ import {createRequire} from 'node:module';
+ import {fileURLToPath} from 'node:url';
+ import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline,verifyLifecycle} from './commands.mjs';
++import {verifyOfflineBoundary} from './offline-boundary.mjs';
+ const dir=path.dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+ assert.equal(process.argv.length,3);execFileSync(process.execPath,[path.join(dir,'qualify.mjs'),'--preflight',path.resolve(process.argv[2])],{stdio:'inherit'});
+ const cfg=read(process.argv[2]),out=path.resolve(cfg.output),core=path.join(cfg.continuity,'c-work.tar.gz'),optional=path.join(cfg.site,'releases',cfg.releaseId,'assets/optional-tinydb-gpu-source.tar.gz');
+@@ -31,7 +32,7 @@
+  assert.match(p.endpoint,/^\/c-foundry\/__gpu-c-offline-probe\/[a-f0-9]{16}\/release.json$/);
+  assert.equal(p.online,i===0);if(i===0){assert.equal(p.status,200);assert.equal(p.body,p.endpoint);}else assert.equal(p.error,'TypeError');
+ }
+-assert.equal(r.offline.active,true);
++assert.equal(r.offline.active,true);const rawBoundary=read(path.join(out,'offline-boundary.json'));assert.deepEqual(rawBoundary,r.offline.boundary);verifyOfflineBoundary(rawBoundary,r.offline);
+ const lifecycle=read(path.join(out,'lifecycle.json'));verifyLifecycle(lifecycle);
+ const require=createRequire(path.join(cfg.repo,'package.json')),{captureStage,framedCommand}=require(path.join(cfg.repo,'tests/cache-geometry-guest-evidence.cjs'));
+ const oracle=(...args)=>JSON.parse(execFileSync('python3',['-B',path.join(dir,'oracle.py'),...args],{encoding:'utf8',maxBuffer:4*1024*1024}));
+--- /dev/null
++++ b/offline-boundary.mjs
+@@ -0,0 +1,124 @@
++// Actual hosted Chromium reload boundary: one context offline command, one
++// documented same page CDP override AFTER the single reload, physical origin
++// denial throughout. No property patch, retry, simulated guest, or fallback.
++import assert from 'node:assert/strict';
++import http from 'node:http';
++import {randomBytes} from 'node:crypto';
++const clock=()=>process.hrtime.bigint().toString();
++const bounded=(action,ms,label)=>{
++ let timer;
++ return Promise.race([Promise.resolve().then(action),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' exceeded '+ms+'ms')),ms);})]).finally(()=>clearTimeout(timer));
++};
++const header=(req,n)=>req.headers[n]??null;
++const state=()=>({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length});
++const requestKeys=['atNs','bytesAfter','bytesBefore','destroyed','fetchDest','fetchMode','fetchSite','headersSent','method','probeHeader','serviceWorker','url','userAgent'];
++export async function offlineBoundary({page,context,server,serveOrigin,offline,base}){
++ const origin=new URL(base).origin,nonce=randomBytes(16).toString('hex'),probePath='/c-foundry/__gpu-c-origin-proof-'+nonce;
++ const record={schema:1,origin,contextOfflineCalls:0,denial:null,cdpReceipt:null,before:null,reload:null,after:null};
++ offline.boundary=record;
++ assert.deepEqual(server.listeners('request'),[serveOrigin]);
++ assert.equal(offline.active,false);
++ const denial={activatedNs:clock(),removedContentHandlers:1,probe:null,rows:[],overflow:false};
++ record.denial=denial;offline.active=true;
++ server.removeListener('request',serveOrigin);
++ const deny=(req,res)=>{
++  const socket=res.socket,row={method:req.method,url:req.url,atNs:clock(),serviceWorker:header(req,'service-worker'),
++   fetchDest:header(req,'sec-fetch-dest'),fetchMode:header(req,'sec-fetch-mode'),fetchSite:header(req,'sec-fetch-site'),
++   userAgent:header(req,'user-agent'),probeHeader:header(req,'x-foundry-offline-proof'),
++   headersSent:res.headersSent,bytesBefore:socket?.bytesWritten,bytesAfter:null,destroyed:false};
++  res.destroy();row.bytesAfter=socket?.bytesWritten;row.destroyed=res.destroyed;
++  if(row.url===probePath&&row.probeHeader===nonce&&denial.probe===null)denial.probe={nonce,path:probePath,request:row,errorCode:null};
++  else {if(denial.rows.length>=256)denial.overflow=true;else denial.rows.push(row);offline.rejected.push(row.url);}
++ };
++ server.on('request',deny);assert.deepEqual(server.listeners('request'),[deny]);server.closeAllConnections();server.closeIdleConnections();
++ record.contextOfflineCalls++;record.contextStartedNs=clock();await bounded(()=>context.setOffline(true),10000,'context offline');record.contextFinishedNs=clock();
++ const errorCode=await new Promise((resolve,reject)=>{
++  const req=http.get(new URL(probePath,origin),{headers:{'X-Foundry-Offline-Proof':nonce}},res=>{res.destroy();reject(Error('Offline origin unexpectedly served HTTP response'));});
++  req.on('error',e=>resolve(e.code));req.setTimeout(5000,()=>req.destroy(Error('Physical origin denial probe timeout')));
++ });
++ assert.equal(errorCode,'ECONNRESET');assert.ok(denial.probe);denial.probe.errorCode=errorCode;
++ const c={session:{startedNs:clock(),finishedNs:null},enable:null,targetBefore:null,targetAfter:null,immediateAfter:null,override:null};record.cdpReceipt=c;
++ const cdp=await bounded(()=>context.newCDPSession(page),10000,'create actual page CDP session');c.session.finishedNs=clock();
++ const command=async(key,method,parameters)=>{
++  const row={method,parameters,startedNs:clock(),finishedNs:null,result:null};c[key]=row;
++  row.result=await bounded(()=>cdp.send(method,parameters),10000,method);row.finishedNs=clock();return row.result;
++ };
++ const waitState=async()=>{
++  const waitStartedNs=clock(),h=await page.waitForFunction(()=>{
++   const s={online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length};
++   return s.online===false&&s.controller&&s.iframes===0?s:false;
++  },null,{timeout:30000,polling:100});
++  try{return {state:await h.jsonValue(),waitStartedNs,observedNs:clock()};}finally{await h.dispose();}
++ };
++ await command('enable','Network.enable',{});
++ await command('targetBefore','Target.getTargetInfo',{});
++ record.before=await waitState();
++ record.reload={startedNs:clock(),finishedNs:null,count:1};await page.reload({waitUntil:'domcontentloaded',timeout:30000});record.reload.finishedNs=clock();
++ c.immediateAfter={state:await bounded(()=>page.evaluate(state),5000,'actual immediate reloaded document'),observedNs:clock()};
++ await command('targetAfter','Target.getTargetInfo',{});
++ assert.equal(c.targetAfter.result.targetInfo.targetId,c.targetBefore.result.targetInfo.targetId,'Reload changed page target');
++ assert.equal(c.targetAfter.result.targetInfo.browserContextId,c.targetBefore.result.targetInfo.browserContextId);
++ await command('override','Network.overrideNetworkState',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
++ record.after=await waitState();
++ // Keep cdp attached to same page throughout actual fresh guest journey.
++ verifyOfflineBoundary(record,offline,false);
++ return {record,cdp};
++}
++export function verifyOfflineBoundary(record,offline,complete=true){
++ assert.deepEqual(Object.keys(record).sort(),['schema','origin','contextOfflineCalls','contextStartedNs','contextFinishedNs','denial','cdpReceipt','before','reload','after'].sort());
++ assert.equal(record.schema,1);assert.equal(record.contextOfflineCalls,1);
++ const u=new URL(record.origin);assert.equal(u.protocol,'http:');assert.equal(u.hostname,'127.0.0.1');assert.match(u.port,/^\d+$/);assert.equal(record.origin,u.origin);
++ assert.equal(offline.active,true);assert.deepEqual(offline.responses,[]);
++ const ns=x=>{assert.match(x,/^[0-9]+$/);return BigInt(x);};
++ const boundedNs=(a,b,ms)=>{a=ns(a);b=ns(b);assert.ok(a<=b&&b-a<=BigInt(ms)*1000000n,'Offline timing/order exceeded finite bound');};
++ const d=record.denial;
++ assert.deepEqual(Object.keys(d).sort(),['activatedNs','removedContentHandlers','probe','rows','overflow'].sort());
++ assert.equal(d.removedContentHandlers,1);assert.equal(d.overflow,false);assert.ok(d.rows.length<=256);
++ boundedNs(d.activatedNs,record.contextStartedNs,5000);boundedNs(record.contextStartedNs,record.contextFinishedNs,15000);
++ const deny=row=>{
++  assert.deepEqual(Object.keys(row).sort(),requestKeys);
++  assert.equal(row.method,'GET');assert.equal(row.headersSent,false);assert.equal(row.bytesBefore,0);assert.equal(row.bytesAfter,0);assert.equal(row.destroyed,true);
++  assert.match(row.url,/^\/c-foundry\//);assert.ok(row.url.length<=4096);assert.ok(ns(row.atNs)>=ns(d.activatedNs));
++ };
++ const p=d.probe;assert.deepEqual(Object.keys(p).sort(),['errorCode','nonce','path','request']);
++ assert.match(p.nonce,/^[a-f0-9]{32}$/);assert.equal(p.path,'/c-foundry/__gpu-c-origin-proof-'+p.nonce);assert.equal(p.errorCode,'ECONNRESET');deny(p.request);
++ assert.equal(p.request.url,p.path);assert.equal(p.request.probeHeader,p.nonce);
++ for(const k of ['serviceWorker','fetchDest','fetchMode','fetchSite','userAgent'])assert.equal(p.request[k],null);
++ boundedNs(record.contextFinishedNs,p.request.atNs,10000);
++ const allowedProbes=new Set(offline.probes.filter(x=>x.label!=='before offline').map(x=>x.endpoint));let previous=ns(d.activatedNs);
++ for(const row of d.rows){
++  deny(row);assert.ok(ns(row.atNs)>=previous,'Denied request chronology');previous=ns(row.atNs);assert.equal(row.probeHeader,null);
++  // Browser internal worker update is harmless but must never serve bytes.
++  // Actual user probes may reach the physically denied origin only.
++  if(row.url==='/c-foundry/sw.js'){
++   assert.ok(row.serviceWorker==='script'||row.fetchDest==='serviceworker');
++   assert.equal(row.fetchSite,'same-origin');
++  }else assert.ok(allowedProbes.has(row.url),'Unexpected denied content request: '+row.url);
++ }
++ assert.deepEqual(offline.rejected,d.rows.map(r=>r.url));
++ const exactState={online:false,controller:true,url:record.origin,iframes:0};
++ for(const v of [record.before,record.after]){
++  assert.deepEqual(Object.keys(v).sort(),['observedNs','state','waitStartedNs']);assert.deepEqual(v.state,exactState);boundedNs(v.waitStartedNs,v.observedNs,35000);
++ }
++ assert.deepEqual(Object.keys(record.reload).sort(),['count','finishedNs','startedNs']);assert.equal(record.reload.count,1);boundedNs(record.reload.startedNs,record.reload.finishedNs,35000);
++ const c=record.cdpReceipt;
++ assert.deepEqual(Object.keys(c).sort(),['enable','immediateAfter','override','session','targetAfter','targetBefore']);
++ assert.deepEqual(Object.keys(c.session).sort(),['finishedNs','startedNs']);boundedNs(c.session.startedNs,c.session.finishedNs,15000);
++ const command=(r,method,parameters)=>{
++  assert.deepEqual(Object.keys(r).sort(),['finishedNs','method','parameters','result','startedNs']);assert.equal(r.method,method);assert.deepEqual(r.parameters,parameters);boundedNs(r.startedNs,r.finishedNs,15000);
++ };
++ command(c.enable,'Network.enable',{});assert.deepEqual(c.enable.result,{});
++ command(c.targetBefore,'Target.getTargetInfo',{});command(c.targetAfter,'Target.getTargetInfo',{});
++ const target=r=>{
++  assert.deepEqual(Object.keys(r.result),['targetInfo']);const t=r.result.targetInfo;
++  assert.match(t.targetId,/^[A-F0-9]{32}$/);assert.match(t.browserContextId,/^[A-F0-9]{32}$/);assert.equal(t.type,'page');assert.equal(t.attached,true);assert.equal(new URL(t.url).origin,record.origin);return t;
++ };
++ const a=target(c.targetBefore),b=target(c.targetAfter);assert.equal(a.targetId,b.targetId);assert.equal(a.browserContextId,b.browserContextId);
++ assert.deepEqual(Object.keys(c.immediateAfter).sort(),['observedNs','state']);assert.deepEqual(Object.keys(c.immediateAfter.state).sort(),['controller','iframes','online','url']);
++ assert.equal(typeof c.immediateAfter.state.online,'boolean');assert.equal(typeof c.immediateAfter.state.controller,'boolean');assert.equal(c.immediateAfter.state.iframes,0);assert.equal(c.immediateAfter.state.url,record.origin);
++ command(c.override,'Network.overrideNetworkState',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});assert.deepEqual(c.override.result,{});
++ const handoff=(a,b,ms=5000)=>boundedNs(a,b,ms);
++ handoff(p.request.atNs,c.session.startedNs,10000);handoff(c.session.finishedNs,c.enable.startedNs);handoff(c.enable.finishedNs,c.targetBefore.startedNs);handoff(c.targetBefore.finishedNs,record.before.waitStartedNs);
++ handoff(record.before.observedNs,record.reload.startedNs);handoff(record.reload.finishedNs,c.immediateAfter.observedNs,10000);handoff(c.immediateAfter.observedNs,c.targetAfter.startedNs);handoff(c.targetAfter.finishedNs,c.override.startedNs);handoff(c.override.finishedNs,record.after.waitStartedNs);
++ if(complete)assert.equal(offline.probes.length,3);
++}
