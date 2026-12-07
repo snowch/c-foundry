@@ -1,0 +1,21 @@
+{
+  "run": 47734777043,
+  "artifact": 16023602219,
+  "source": "7c62ebb7035f8c93d0776570d18c24d72df27b8c",
+  "launcher": "9f737134de107af31f9e4766705b4120fc26019a",
+  "issueComment": 7469868658,
+  "inventory": [
+    {
+      "path": "epoch-216/gpu-154-actual161-simulator-actual/actual-evidence.zip",
+      "sha256": "c95eb8dfd74d775c6055c2c99109b98a5b1edfe9d81041a9003f8220d30efec8",
+      "bytes": 426671,
+      "blob": "b48b17658a6614eb45a01ac355a69a60e1d61abc"
+    },
+    {
+      "path": "epoch-216/gpu-154-actual161-simulator-actual/ACTUAL-TERMINAL-SCOPED-PASS.md",
+      "sha256": "9a20ac68fcd930ed4deeacf02e062677835bb6466d44e8f7babba408f4e2ace4",
+      "bytes": 1782,
+      "blob": "05b2bc96b74fc942980b1efb63349e56b5a0d5a0"
+    }
+  ]
+}
