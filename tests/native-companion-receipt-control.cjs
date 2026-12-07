@@ -84,7 +84,7 @@ try{
  const workerFrame=pty(frames.makeFrame('NATIVE_CAPACITY_LOG','WORKER','cat '+ledger)),toolchainFrame=pty(frames.makeFrame('NATIVE_COMPANION_TOOLCHAIN','ABCDEF1234567890',evidence.toolchainBody));
  const mutableFrames=[],names=evidence.mutablePaths(plan.cases);
  for(let offset=0;offset<names.length;offset+=24){const batch=names.slice(offset,offset+24),f=frames.checksumFrame(batch,offset,process.cwd()),frame=pty(f),rows=frames.verifyChecksums(frame.raw,f,batch.map(path=>({path,sha256:sha(fs.readFileSync(path))})));mutableFrames.push({offset,frame,rows});}
- const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},transition:{before:10,after:10,startedNs:'100',confirmedNs:'200',requests:[]},postBoundary:[],finalOriginRequests:10};
+ const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},transition:{before:10,after:10,startedNs:'100',confirmedNs:'200',requests:[]},postBoundary:[],denial:{activatedNs:'101',removedContentHandlers:1,userAgent:'controlled-host-UA',probe:{nonce:'a'.repeat(32),path:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),errorCode:'ECONNRESET',request:{method:'GET',url:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),atNs:'201',serviceWorker:null,fetchDest:null,fetchMode:null,fetchSite:null,userAgent:null,probeHeader:'a'.repeat(32),headersSent:false,bytesBefore:0,bytesAfter:0,destroyed:true}}},finalOriginRequests:10};
  const data={scope:'controlled host compiler and browser packets; not guest qualification',controlledScope:'host-only',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
  const scope={suite:'advanced',offline:true,group:7};
  assert.equal(evidence.verifyControlledHostReplay(data,scope).companion.length,8);
@@ -154,28 +154,37 @@ try{
  console.log('PASS 13 controlled default cancel/expiry tail negatives, actual host accepted clocks and harmless empty PTY frame; no actual guest cancellation/expiry asserted by this control');
 }finally{rmSync(tmp,{recursive:true,force:true});}
 
-// Controlled async transition only: the actual guest test still uses the
-// real server, Playwright context and actual navigator state. A true
-// post-confirmation request is never tolerated.
+// Controlled races/headers use an actual loopback HTTP server and real
+// socket-denial probe. Simulated browser packet source is explicitly not
+// a guest or Chromium qualification; actual hosted browser is separate.
 (async()=>{
- const {EventEmitter}=require('node:events'),rawEvidence=require('./native-companion-guest-evidence.cjs');
- for(const post of [false,true]){
-  const server=new EventEmitter(),url='http://127.0.0.1:1234';
-  const request=(path)=>server.emit('request',{method:'GET',url:path});
-  const context={storageState:async()=>({cookies:[],origins:[]}),serviceWorkers:()=>[],pages:()=>[],route:async()=>{},
-   setOffline:async value=>{assert.equal(value,true);await Promise.resolve();request('/in-flight-before-confirmation');}};
-  const page={reload:async()=>{if(post)request('/unexpected-post-confirmation');},evaluate:async()=>({online:false,controller:true,url,iframes:0})};
-  const observer=await rawEvidence.observeOrigin(server,context,url);request('/online');
-  await observer.offline(page,'Downloaded and ready');const rec=observer.evidence();
-  assert.equal(rec.transition.before,1);assert.equal(rec.transition.after,2);assert.equal(rec.transition.requests[0].url,'/in-flight-before-confirmation');
-  assert.equal(rec.postBoundary.length,post?1:0);
-  if(post){assert.equal(rec.postBoundary[0].url,'/unexpected-post-confirmation');assert.throws(()=>rawEvidence.verifyOrigin(rec,true));}
-  else{
-   rawEvidence.verifyOrigin(rec,true);
-   for(const corrupt of [x=>x.transition.requests=[],x=>x.transition.requests[0].atNs='1',x=>x.transition.after++,x=>x.finalOriginRequests++,x=>x.offlineState.online=true]){
-    const altered=structuredClone(rec);corrupt(altered);assert.throws(()=>rawEvidence.verifyOrigin(altered,true));
+ const http=require('node:http'),rawEvidence=require('./native-companion-guest-evidence.cjs');
+ const ua='controlled-host-UA',swHeaders={'Service-Worker':'script','Sec-Fetch-Dest':'serviceworker','Sec-Fetch-Mode':'same-origin','Sec-Fetch-Site':'same-origin','User-Agent':ua};
+ for(const post of ['none','lifecycle','runtime','wrong-header']){
+  const server=http.createServer((req,res)=>res.end('controlled online payload'));await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const url='http://127.0.0.1:'+server.address().port;
+  function request(path,headers={}){return new Promise(resolve=>{
+   const r=http.get(new URL(path,url),{headers},res=>{res.resume();res.on('end',()=>resolve(res.statusCode));});r.on('error',e=>resolve(e.code));r.setTimeout(5000,()=>r.destroy(new Error('timeout')));
+  });}
+  try{
+   const context={storageState:async()=>({cookies:[],origins:[]}),serviceWorkers:()=>[],pages:()=>[],route:async()=>{},
+    setOffline:async value=>{assert.equal(value,true);assert.equal(await request('/c-foundry/sw.js',swHeaders),'ECONNRESET');}};
+   const page={reload:async()=>{
+    if(post!=='none')assert.equal(await request(post==='runtime'?'/c-foundry/assets/runtime.bin':'/c-foundry/sw.js',post==='wrong-header'?{...swHeaders,'Sec-Fetch-Dest':'empty'}:swHeaders),'ECONNRESET');
+   },evaluate:async fn=>String(fn).includes('navigator.userAgent')?ua:({online:false,controller:true,url,iframes:0})};
+   const observer=await rawEvidence.observeOrigin(server,context,url);assert.equal(await request('/online'),200);
+   await observer.offline(page,'Downloaded and ready');const rec=observer.evidence();
+   assert.equal(rec.transition.before,1);assert.equal(rec.transition.after,2);assert.equal(rec.transition.requests[0].url,'/c-foundry/sw.js');
+   assert.equal(rec.denial.probe.errorCode,'ECONNRESET');assert.equal(rec.denial.probe.request.bytesBefore,rec.denial.probe.request.bytesAfter);
+   assert.equal(rec.postBoundary.length,post==='none'?0:1);
+   if(post==='runtime'||post==='wrong-header')assert.throws(()=>rawEvidence.verifyOrigin(rec,true));
+   else{
+    rawEvidence.verifyOrigin(rec,true);
+    for(const corrupt of [x=>x.transition.requests=[],x=>x.transition.requests[0].atNs='1',x=>x.transition.after++,x=>x.finalOriginRequests++,x=>x.offlineState.online=true,x=>x.denial.probe.errorCode='200',x=>x.denial.probe.request.headersSent=true,x=>x.transition.requests[0].bytesAfter++,x=>{x.transition.requests[0].bytesBefore=12345;x.transition.requests[0].bytesAfter=12345;},x=>{x.denial.probe.request.bytesBefore=12345;x.denial.probe.request.bytesAfter=12345;},x=>x.transition.requests[0].serviceWorker=null,x=>x.transition.requests[0].fetchMode='cors']){
+     const altered=structuredClone(rec);corrupt(altered);assert.throws(()=>rawEvidence.verifyOrigin(altered,true));
+    }
    }
-  }
+  }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
  }
- console.log('PASS controlled origin transition in-flight and strict post-confirmation/receipt negatives; no actual offline claim');
+ console.log('PASS actual loopback origin socket denial and controlled lifecycle-vs-runtime/metadata negatives; no actual browser offline claim');
 })().catch(error=>{console.error(error);process.exitCode=1;});
