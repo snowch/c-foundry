@@ -36,7 +36,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -89,7 +89,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -142,7 +142,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
@@ -199,7 +199,7 @@ jobs:
       - name: Check out only the isolated qualification launcher
         uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Fetch and verify exact current ordinary public source
         shell: bash
