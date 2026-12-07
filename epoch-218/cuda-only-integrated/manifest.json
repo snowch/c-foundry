@@ -1,0 +1,1235 @@
+{
+  "scope": "exact CUDA-only final integrated source with actual independently verified current vector and algorithm functional fixed-case evidence; final integrated review, accepted reanchor/guest/publication pending",
+  "candidate": "effbb1d8a1174d2762130367ddba3d4374125d5b",
+  "tree": "1371653813203b64703f3034f5a2eb470e5007f2",
+  "parent": "0b2326b73101fc212b8e712227f382c273fac711",
+  "bundle": {
+    "file": "cuda-only-final-proof-combined.bundle",
+    "bytes": 1662099,
+    "sha256": "42f234fca5e0bdd2361fd17b63f05e1d5dcff2db37ee914f9d8330d18f439d3a"
+  },
+  "changes": [
+    {
+      "status": "M",
+      "path": "dist/app.js",
+      "previous": {
+        "mode": "100644",
+        "blob": "957774581ea09a7ab44339698027df95c9aa5f23",
+        "bytes": 46010,
+        "sha256": "322177722acc601e137d6c07e8a67227d5bb41e78e7569986adcc1b56facb077"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "0599d95dbb002853a9d55929eb0da34fe650f220",
+        "bytes": 46175,
+        "sha256": "fba184011dc57f7e63c9fd9bbd40378e1cb16aeca6cca1bce4c0cd9f6fbe0058"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/course-presentation.js",
+      "previous": {
+        "mode": "100644",
+        "blob": "d51ddb35d3e65dceb2191f62d26a2c288e7960da",
+        "bytes": 53087,
+        "sha256": "ecb25dc60ad63482af8466e1e41b315187353ad66a2677a336fde358ff6e692f"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "52d45787faf170cd0890eef2631b4ab30320f2bf",
+        "bytes": 58711,
+        "sha256": "801fa7f0cc22d1555213d8d15ded09c5710dd9f0b9d5f51ac98b907413ec7a19"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/README.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "626c1e34f43384408e3604fab579514067ac43db",
+        "bytes": 2441,
+        "sha256": "f96f3c530e3cc3c5f78e501965ce933450f03b29b69bf6110b9aea707145c012"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/actual-algorithm-review.txt",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "3c842cb9a705cb1110bcb2ee92392423f1d7850b",
+        "bytes": 3151,
+        "sha256": "6df8eb1eddf39264827eb370be0fbd97847d667373cf8e2adce2662c5872792f"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/actual-algorithm-summary.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "2af5cde9495e0d61538ed1996974ea34369b3479",
+        "bytes": 33008,
+        "sha256": "aa86c4d1fbd2d4f499e051eb4c49df469e2e9b03f753687ab0685089b48803f3"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/actual-vector-review.txt",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "d7a8d493f0f09d4c5e8a1e2c8f463a5cf83b1b63",
+        "bytes": 1248,
+        "sha256": "4578d19b72cecb1f866024258a1fb691151eb141f8110df937aa001f266cac54"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/actual-vector-summary.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "da4e8ac72d8292e3d5d75d88b780b2daf9868958",
+        "bytes": 4572,
+        "sha256": "9c64e5ddb4baadfe43ed7f7b986203b6fb5813ae0ba5bb0aaf4a6e1129ba9ece"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/README.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "49ff219df0fe5ebb440f06fa96016374dc61e078",
+        "bytes": 6030,
+        "sha256": "3aa11b0711f026e152d0e6a571d8895b5e5c20a5f82d0809bc0d9ad38384f5ce"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/algorithms.cu",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "28adbcbdb4826132908b0898ec35ff16de03ff3a",
+        "bytes": 9272,
+        "sha256": "4e03c6cc73234e7e45c0db0aec58946d7a3bafee12635264ead8a40fbcf250f2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/in-container-algorithms.sh",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "94092e6c4b9f3c13f905d53edeaca8acaca58022",
+        "bytes": 4506,
+        "sha256": "aa8ff46b6a93415a917056a40ed3bbc4b4ad162c2aa54cfed88d823404b61575"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/lesson-fixtures.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "0adcd8d71f6f0c616af698cedd25878467f24dde",
+        "bytes": 1686,
+        "sha256": "d0cdc6beb9e6f4e55b65cdc5611f846f35c220c0a0d9452605dea64e72087930"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/lock.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "7ab91d2a383f9df9cadc5dcc2e7bd26038316a7e",
+        "bytes": 38283,
+        "sha256": "28de5f66b4c5efa420d6a0a23f9d4355057a282895d79d15288814696c3ebfa6"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/qualify-algorithms.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "e3ecc327059fb1702b347f1e4eea830d171ededc",
+        "bytes": 14193,
+        "sha256": "c9c0ddefbe3bfce3cdf79779c251eee9d1da2794d098fdc120b6e1bef64f783b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/run-algorithms.sh",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "6782892b05a1f6cfba82bcfc624edf6f2ba10de0",
+        "bytes": 7170,
+        "sha256": "a7a584be6325202ce03cfd8788001c221e0214ee1a162a4ae3f1c05c27aafb68"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/algorithm/verify-algorithms.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "290701bb8496d0f474a6c8e31cfcf3fe8bab240a",
+        "bytes": 18429,
+        "sha256": "42e28b8cc4a4bdab267c747bfee930a4fd13c19d7177b8d20430155ffa61f62f"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/cuda-simulator-kit.zip",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "1a8397c03717957b1f1c11d216edc619be895fc9",
+        "bytes": 54583,
+        "sha256": "67a7415b0e970d8d28157f05ea2c996579f9fcc9da530f8f9894ba62ae7bf7e2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/README.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c579b89c7120a350f1507ea308708af093a49bd9",
+        "bytes": 5589,
+        "sha256": "fd7e4c598729a76f2efe2e5c5a81e2c7b8ea9a40f21523a0630592e047b47db1"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/cuda-vector.cu",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "e43ee17099ed7744d0ec7ef0d51edf010dc5ba6b",
+        "bytes": 3097,
+        "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/in-container-vector.sh",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "eb4bb47df1adb7e48e24b51838bcce45ee8614c9",
+        "bytes": 4345,
+        "sha256": "0d986405239aacb6b81c58930183686d561b7fee48455fc1cd1ee594eea241b8"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/lock.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "88ba237dcc750c51291bc90c4eca353e63c7c8e8",
+        "bytes": 6474,
+        "sha256": "a3d69cb363132fed90c64d7a84010b1de763338768a9590e8d36c748ef954127"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/qualify-vector.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c61933d363780d42e3f2ee726e51e3441af0ec78",
+        "bytes": 10867,
+        "sha256": "67965d41d47e97618e7927b9b1d735685f67de8fc458021aec11a07f3238c6df"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/run-vector.sh",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "767d5259e1c44262d9b9674ee387d95eb032eb2a",
+        "bytes": 6880,
+        "sha256": "405dce704d43db2e7753070cb649af394afd9b931bc81da0c90abf10e93695c4"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/vector/verify-vector.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "3dffe4d5a8107b90c99960bed2118be1b9c61c64",
+        "bytes": 14609,
+        "sha256": "7ca3dfba4581d1a24f618492700fc87d7413fc6b1bd858f5f2c51b0a06822f08"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-sim/verify-case.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "58d1cc484b30ad66d4da8faba9552cea47dab045",
+        "bytes": 8670,
+        "sha256": "64271bcc4220a5088a99a95456dfd4fb5b9a8612a05a5f9634cc00c577ceaeae"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-simulator.html",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "38829fb1891e2cc587ece6a5150c842f410efe27",
+        "bytes": 7296,
+        "sha256": "4c8e363de2e4b560c6e7677a64a0ab6df504ee9f5e5a2310ba6ee165fd396733"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/cuda-support.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "0702d502aff506a1c4bba0076989c768fe8b2599",
+        "bytes": 815,
+        "sha256": "105250f7dd6abfd6a78222fd10b4ad326152031f3808b3c6447623e1f31ad96d"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a.html",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "3cf640303fa275d6df098393246bf7a76e7699c1",
+        "bytes": 1253,
+        "sha256": "7b20b04e1638446e54caa776c93d5dfdbb8fec326034541ab707602c456706d8"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/app.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c63cde3c6e3ffda57e8b09032cb94db7d2cf71ca",
+        "bytes": 24640,
+        "sha256": "c2bf5e06bc973265cdc47401b6081ed3d92a15112ec6542f307b0a691cbfb8e2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/course-route.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "79fabf4bc655ea568aed5f9918f4da81f6a24c47",
+        "bytes": 12546,
+        "sha256": "fd1f0eb02303fd89cab542827bde3f410f7462331e8bd5886b10fa3e52007dac"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/cuda-contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "7cae94e816a6be017cf29ef4a1db2842009e27eb",
+        "bytes": 8249,
+        "sha256": "8bccb783f48ce0926e3f0cdc8352f4768f7702180aea4bcfc3419f1a7ed0c286"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/cuda-vector.cu",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "e43ee17099ed7744d0ec7ef0d51edf010dc5ba6b",
+        "bytes": 3097,
+        "sha256": "d043aac676b6a14b0f11fcc5e45fca85cf2e9d7588b6ee12058105bcb5936bbd"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/curriculum.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "4d7a4b1517e4a6ecfb15d35ed253bb254ec61805",
+        "bytes": 11616,
+        "sha256": "cd314db8dc1e79bec0b96422f71a57cd0e0dfe11086f41cfced7fc9333c38461"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/external.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "5f39d90d2d6d9c21edacda3ffd49f2b6b53403b8",
+        "bytes": 9827,
+        "sha256": "0610339bc716f7758b6613de4220b56a5a5a001e916f17d76d7f06732607a74a"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/scalar.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "a1c4746588f4a85395f25ec0b326f67abf0deef7",
+        "bytes": 936,
+        "sha256": "78d769ea9b9fd9f4a0699e9635645d5364df01a0dbb60769bf2c98c144a3264b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/style.css",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "64a2dcc9131727756c4b27aa842fac22a877fc9d",
+        "bytes": 4585,
+        "sha256": "8c17969b89b0bac472cc8967cacadbf7b60e9cf854b899752db2ea066f28a152"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-a/work-store.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "d30ba24edaa6e0bd6807c38bc0ba34921dcac816",
+        "bytes": 13424,
+        "sha256": "d9b970e89665deddd0e43e350cce7d7f0f7d15388db7372fe71182c9a8787bc8"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/algorithms.cu",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "28adbcbdb4826132908b0898ec35ff16de03ff3a",
+        "bytes": 9272,
+        "sha256": "4e03c6cc73234e7e45c0db0aec58946d7a3bafee12635264ead8a40fbcf250f2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/catalogue.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "9a9e67c348ea07ac3e1bd761656e37e55180845a",
+        "bytes": 9975,
+        "sha256": "bce932794af8a5f0dc42a9beedb4ec016657b6bf1578d7796455a4efb069c5de"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/compiler-worker.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "73509f0137fb6844d7d19fa35672caa7a814a07c",
+        "bytes": 3362,
+        "sha256": "fd5ac84d357ce773019a31c475094b98c4cc7e165d643da1ce38b9e765650b62"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "8fbf12bd6803d3640adc37f0c9fda36392178c78",
+        "bytes": 2338,
+        "sha256": "a05a249c97e3b98492c55698d039ff1aea282121fabfc9c7e5d33750575df542"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/fixtures.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "0adcd8d71f6f0c616af698cedd25878467f24dde",
+        "bytes": 1686,
+        "sha256": "d0cdc6beb9e6f4e55b65cdc5611f846f35c220c0a0d9452605dea64e72087930"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/lessons.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "450900928975d667988a9f60b0fa813b859db8ae",
+        "bytes": 290,
+        "sha256": "519f87d21f6226e835aeb446e8de5ff88a3f84f821fa3191ebd140d8059f0667"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/measurement.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "761c1e58565e9eec67a263c308afa4258b3f8d6c",
+        "bytes": 1771,
+        "sha256": "0ec51d45cde77a7f45c4b9758b4149e8a7d3ce63b780e0e240c6fe88d921247b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-b/scalar.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "bdd3dd29fc8d7989e33dde2493a6cd359ff35e5d",
+        "bytes": 3310,
+        "sha256": "d773b56527a2a78ba81e5121e7849a23fd963b10a18c641910904ec9288da2a2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/catalogue.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "286f867752a8b9107f5997bfc1f6bd359f7c6328",
+        "bytes": 24058,
+        "sha256": "10b98b236ea2dd79dda0a08bcc96f6ab8232df5d62bae017c5ce9e8d0aa8702c"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "9d3cfbb9fe9b395ee86fe52f547e7fc5421c3891",
+        "bytes": 5168,
+        "sha256": "0233bc459db318e5e12c806d65bf56c79b2c7e89c5ede5bfe454f62b96d3c436"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/course-route.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "26fb7f9e309052c43aa9ecf7bf1677257c3ba68e",
+        "bytes": 16476,
+        "sha256": "3c05fddcb9bf628233e99f985479e6adf085f3f99e472ca1cad2c6074cee8b8e"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/cp16-contract.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "867cec1dc954e070e31147adf7b99b235919cd8e",
+        "bytes": 6766,
+        "sha256": "0ad6fd23bb70448b7c5b44269ff73d9eb03f4761c1aa5337253d99cdf720c611"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/external-cuda.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "b1e09535f3cb534027e8e22b440e69ea49a82486",
+        "bytes": 26602,
+        "sha256": "9acb91d158d6f4c13880a335145ba67630682d7d1990f5fac278796729fc667b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/fixtures.json",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "aab203f4fc021aa416ef4d215b9b446f3083b7f0",
+        "bytes": 1096,
+        "sha256": "acc9756f2907b6d146df4bb0b43c8b27c03d8023ea2a3364c23538afe0c77e1b"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/guest-project.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "1ca07c4ddc70edde58aa6c285e2f9344c388254f",
+        "bytes": 26893,
+        "sha256": "633d071d5e571eadd135ad62804a41fd637fd145e2d36a593639132999927e4d"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/integration-pins.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "4609e255c5039a46b32ba8369a179bd13893b694",
+        "bytes": 1726,
+        "sha256": "be7baeb24427defab00e765b99bad01f105f34e2462af59453e713d6e41783f0"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/learner-experiment.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "b6928a45802c1cf7629e560c1e8523253389a0d2",
+        "bytes": 7787,
+        "sha256": "fffea8fb3e140e1a78f69ba4cd8fbe3a6b09bed799451fd58ab89f358ef7df0f"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/lessons.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "5873eb5316714792e2c9d8d86b99d7653d9514d9",
+        "bytes": 10063,
+        "sha256": "22cc206fe0849cfa73a504d452605d70e216374b53d36ee4e1104b651d884f67"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/mount.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "47361d6572f35e04e3821275e533442d0afccf2f",
+        "bytes": 6002,
+        "sha256": "6449ceb6813c35714e17353f625a4f8ff54330d1434236de18db0c284dff65f9"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/project-caller.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "8503ba9c28ca97e2684d722ba3cc5b2f2533fff2",
+        "bytes": 11394,
+        "sha256": "3cafcc303917487689f948cbfe28254f8ecfe6fc5374d0fad43527e1df309f4e"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/project-panel.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "f871f04b252b2490824ae928559a4a9a2085df75",
+        "bytes": 22701,
+        "sha256": "62b7b8b232490b221a86d7ebfd175745ac229f0ae2d596ebd2db0ea37e83d699"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/project-workflow.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "ed83c8d550820c4ea445c662c3cdba2f2c21bae0",
+        "bytes": 24175,
+        "sha256": "66e7d85055ac7d3f223fc65e5588ec5439f7139d0f61dbe70a1840b5bb4797bb"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/snapshot-bridge.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "07d02c9a3dd5851f3d40211a6efc64bfad4ee7e1",
+        "bytes": 2575,
+        "sha256": "90cd8a249e5d334d9532b5afc027825f3dff79c8f84b119b13699563bfd2d701"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/snapshot-bridge.h",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "3e79298ea33f049628d80a6906068a5f0c05e91b",
+        "bytes": 929,
+        "sha256": "548ad9e45a31559944064e6c6135ea0fa8031a002db88c4b560c0f7ea24c107c"
+      }
+    },
+    {
+      "status": "A",
+      "path": "dist/gpu-c/study-store.js",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "289f636f86963ca6a4431ebc234c58fa85cca5ee",
+        "bytes": 5332,
+        "sha256": "3a77797918517c3a0df45e0608228d836be0d3d9d4f63f97e82e9bc302dfdb67"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/index.html",
+      "previous": {
+        "mode": "100644",
+        "blob": "8a580be068cd0f1d2846dbd26ccb3d82609907fe",
+        "bytes": 103173,
+        "sha256": "4fa8ad763430126fd782ba9b580a570a98d73c331b1e191849b90e5bb3fa4062"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "f22cad8f82c11d393001f17f80c51b86bae60336",
+        "bytes": 103885,
+        "sha256": "8aed11bd0d2819231e70baf9ff81d1c1c5c0c033e4e5305a6ccae876d9739015"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/lab-hub.js",
+      "previous": {
+        "mode": "100644",
+        "blob": "e9a145dc7c960b420970f334243ccf8c1cf4e371",
+        "bytes": 3823,
+        "sha256": "7fad107d4aff112736adf2d0179e0e4a906c7502b0f86bacd7ce74a18f65b047"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "993bd23bb370883c36a30170db23f5fc9ef6ef26",
+        "bytes": 3900,
+        "sha256": "686ef58bcd4bbb1e9f995a6d47ab566a4a5867e5190d9cbd23a0e3eab6788935"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/part12.html",
+      "previous": {
+        "mode": "100644",
+        "blob": "4725486ea8fbce46c192d8b0641261e3f2f45898",
+        "bytes": 44861,
+        "sha256": "9431d6380d12a3d5ef6993ead379829acb51333e8ee7c567fea5eb5105a3531f"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "73daf53b32c339b7b969e4597d19c1a2daf4db42",
+        "bytes": 44694,
+        "sha256": "750a3d0198ba0ae413242a6b243943e6cf9d75c9be9764c8f5b5de874eb9c93b"
+      }
+    },
+    {
+      "status": "M",
+      "path": "dist/reading-state.js",
+      "previous": {
+        "mode": "100644",
+        "blob": "128c9ece94cff4e50ea26943db7d4a216b4a67ca",
+        "bytes": 3503,
+        "sha256": "98e5f379360a292a77820d26da3240978f4a10ba8fe69e02af8b1acf858d6cc2"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "aeb1a566561f624405bf3bfafca5b888e197ba3f",
+        "bytes": 3611,
+        "sha256": "1e5abc75b12e28e1248f10421ec8e7305ce6c822adc67e36e2f441bd2ee5743f"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/coverage.md",
+      "previous": {
+        "mode": "100644",
+        "blob": "94cca5c70880c0f350fe49e123fbbccec56ee6d2",
+        "bytes": 13966,
+        "sha256": "1068ecadb3e9de6e6872bb884d2bddfd2dd0f25ded5e080d184b84d8b1bc600a"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "ff7f2a017168d6f5f6f0a620eb70ec5b097c6328",
+        "bytes": 13966,
+        "sha256": "fef2ebdf52d4624c59d3dbc6b20bda80f81c4b0f1b86903c8530d8d38a639e65"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/shared-course-hubs.json",
+      "previous": {
+        "mode": "100644",
+        "blob": "87bc5e6134f66c64dbf3b688a4337627dc00f380",
+        "bytes": 1443658,
+        "sha256": "b931898c14db002ef35a7c1176c0a1157d2bba99387b662d45cc5280066083b4"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "6f82d05e2b6ca134a3868d15353bb45680ff702d",
+        "bytes": 1461585,
+        "sha256": "4e0539dfcfe52874fa86f2b4b762f940113db1bf1d6451751581e76ac85d0d85"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/shared-navigation.json",
+      "previous": {
+        "mode": "100644",
+        "blob": "c22596ecd2f08511861dfb4246b4ebeafa528b4b",
+        "bytes": 12211902,
+        "sha256": "b4b232a76e9bc85c1a43c9054332e8dd9bf798341f8ec74f2e6b56efb4bbcb8f"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "d8b457b42f8e1c1a93cb933e31b31fb794327319",
+        "bytes": 12556703,
+        "sha256": "9d99a23f5ee1607849cdbaa4ed5c0e48cd5051dca1e4b1ef4067a7934786c902"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/course-audit/tinydb-capstone.json",
+      "previous": {
+        "mode": "100644",
+        "blob": "0e193fc68e43a5e49c195451cdea4d4158a32666",
+        "bytes": 4194435,
+        "sha256": "ed8800262786077b6291671357a4d6210bb4a8e7dc7a0d7a3654116ee3d80d11"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "b9ca525a0c1d67b10af0d057b4a7a8b73728addb",
+        "bytes": 4196316,
+        "sha256": "687ba2a4b0330f5d1cd74e3bb253154b41a19805c77faade957059ffed20ceef"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/gpu-a-foundations.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c65ad637915fd1c133d01f72c171ab9f56c3f405",
+        "bytes": 3409,
+        "sha256": "a9f29d57aca3264bcab2dafcf03466c46ae9fb798057debbaa4fe0df1f24f932"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/gpu-b-algorithms.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "d854e6c0c8a18b243c0bc97d2de3b8c190102cad",
+        "bytes": 2142,
+        "sha256": "354fb4ab2fac969ed7fe37983c45070275dfe23f5381dba7d0726d420b0e57f2"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/gpu-c-project-workflow.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "cb50c04e1335dea27a12aa8a1e6f896383f1b7ac",
+        "bytes": 16037,
+        "sha256": "9549572ee82afee990cab728a570972a335a064038e40a974b4c181a5ae63160"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/gpu-c-shared-mount.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "7f85da4ab50a47f037dffe824440ad3db778eca1",
+        "bytes": 1583,
+        "sha256": "2bbe96ed5e335bc67f85fa34743077f7a756e92853f2228ee6d3a834944dda97"
+      }
+    },
+    {
+      "status": "A",
+      "path": "docs/gpu/gpu-c-tinydb.md",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c9c4e620c23f263e022ad72ca74f53ec65e8e161",
+        "bytes": 9126,
+        "sha256": "0cd1347e878956de8dae789f7873401fc471a868e11d665b99cbfa7ae888904b"
+      }
+    },
+    {
+      "status": "M",
+      "path": "docs/gpu/part12-course-integration.md",
+      "previous": {
+        "mode": "100644",
+        "blob": "4c38b9ed68e879ab82293d970563fd93fd0d565f",
+        "bytes": 10530,
+        "sha256": "1692b190e5a7497922aa6470955206496d8b017cc5603309d821188a396b7515"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "ba67f2573c06cb74775a4babd7172debf5e02ee1",
+        "bytes": 683,
+        "sha256": "097c60aae3d2d5da97b08a414b134b0361fc91a86190a8a15d3caffc3c2defdb"
+      }
+    },
+    {
+      "status": "A",
+      "path": "optional/cuda-simulator-evidence/actual-algorithm-evidence.zip",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "2beb7d68f90d30f09dad59751d7e5eb6210c834b",
+        "bytes": 821841,
+        "sha256": "27527d0bc553c71fa45025a3fa956687a5e32e8069a947c64b7723c0e5054309"
+      }
+    },
+    {
+      "status": "A",
+      "path": "optional/cuda-simulator-evidence/actual-vector-current-evidence.zip",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "24cb88179d5d48e3685a48cfda5bd42d1ab87c17",
+        "bytes": 365979,
+        "sha256": "6ba8de791bb20b08658831c17383a3d2ec5a57291c0d72e3a66681b7aca41821"
+      }
+    },
+    {
+      "status": "A",
+      "path": "optional/cuda-simulator-evidence/actual-vector-evidence.zip",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "6cf410d1d6d928ef4bf523b0d90d14330cba2d00",
+        "bytes": 365883,
+        "sha256": "90344db95a978494b982360b2f251fd01510b7ce3da595abd684aff180fd296e"
+      }
+    },
+    {
+      "status": "A",
+      "path": "optional/cuda-simulator-evidence/historical-vector-qualifier-kit.zip",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "561927ea9bea99e9c4eb89d4f8c1cd718d57cfa6",
+        "bytes": 20593,
+        "sha256": "1aaa51c0f8a4eb70a0bfdd2f2c4f9632768ddd5e7c99bffa5602d6fe57e7a7fe"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/course-contents-default-browser.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "c45fefc973b188434301dd125b762a74a30efbdf",
+        "bytes": 9151,
+        "sha256": "8b6b535394e42299803957b35bb728b7345f3528bdff7dcaa3e4913495d0dd9b"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "e7f2af3e37bf24a5bbe55b34b86ae5f233eac8c0",
+        "bytes": 9151,
+        "sha256": "fae54e088c0a95e35d9feea2051584612ae430e72acbe3b4403ad4c2a56d4159"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/course-hubs-audit.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "34071aa37c30751f5c1e245661e959c46fe46a17",
+        "bytes": 14524,
+        "sha256": "35097f001421e87493eb05acdbba81485415648f70f4a33ab6228d514414b282"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "6654fd9be2f1cbe119d105026bf7a3427e717ae6",
+        "bytes": 15059,
+        "sha256": "5b2292da5dbbeafd416bf4159d9e209b793fcbf602846cc98d5dc246470cc225"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/course-hubs-browser.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "9f2090f9c87fddcb97a4694ae7f7c558f8a15dbd",
+        "bytes": 16778,
+        "sha256": "6f6c234ff1c4b84eab2ed9a294f5bac9794fd76a8dd9316e37105419c2503901"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "e4b98acb09c967ee2d04d24cf3ee7891023e9b00",
+        "bytes": 16887,
+        "sha256": "17b65831ca4853763a4cb7bdb7b2f0d953f00eeee5e48f8be66ae2fadce8abc7"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-b-native.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "906e89cfe3f1b1721ec76a1ef0312c499d8352e8",
+        "bytes": 6812,
+        "sha256": "fbec23d5fb0a20f744ba45c5d53f30720749cf4cf5845d1fce8f7fcb0d266ec9"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "a218762b04ac60d170de91d5d9169ce6f7000a89",
+        "bytes": 3720,
+        "sha256": "a638d8c094069e718c382019ad005d8f9b0e9d12be210b061595c217b26cb0ff"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-external-raw.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "bc8e24ed22f6557978811f47a801d28a47c8f668",
+        "bytes": 2290,
+        "sha256": "a1f010aeebc0e55f240fc6a07eaaa7c2135e5da7b5709bcccd2145d873959407"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-mount-contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "4deb4304f785d4ebacbd35be1c09a2ac773b9587",
+        "bytes": 2934,
+        "sha256": "46e46a505db0aeb3f1477c88cce83abe3ac3dbbb7be4796f5e57ba0821330ca9"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-mounted-browser.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "5b8f69ebb6b2ee9c17ce67495b1fc9fb320de296",
+        "bytes": 10949,
+        "sha256": "6b9787ac5d24cba28885fee1e6cfa5cb73bc10c1556b7b642742e370feabe537"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-native.c",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "8503ba9c28ca97e2684d722ba3cc5b2f2533fff2",
+        "bytes": 11394,
+        "sha256": "3cafcc303917487689f948cbfe28254f8ecfe6fc5374d0fad43527e1df309f4e"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-native.sh",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "a4818dd5d0cb8372951ba1a9a6bfbb10a9b465b6",
+        "bytes": 1706,
+        "sha256": "7181e7a820eb3906111ddc3ed56b8bddb6dc6ceacaf4a3c1e6aada99a3634224"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-project-browser.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "a726fea8fcf713ff969556ba631e32da3b43635a",
+        "bytes": 11311,
+        "sha256": "0d81a4119a176a84dcf77dfb7a07cd10e1e494bdaa00e8844401f7cf3ff4fd71"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-c-project-host.py",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "3646ec9fc6a19e9d098e644135cb2ca3261b4dd2",
+        "bytes": 20420,
+        "sha256": "3d1994a786690df5abca0542bd0f907171c7a8f8edaa194093229413e39987ef"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-cuda-browser.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "6a9bfe79dd5f0703ebcdc4be3551d9200d5347a9",
+        "bytes": 18963,
+        "sha256": "0f1f508ea4ef62ad58553360eef66563b8f84de053257cc0a505c30fddff96ce"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-cuda-canonical.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "8927bcfc0761b11146c3c4dba81a7ef68b8a58ec",
+        "bytes": 3472,
+        "sha256": "f234dca7e61c7e439588f31578110043b51d837ed9207fa1fd99a5c293bad7ec"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-cuda-contract.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "c5102e71d2b9fc33467d6c9014514b06f54c41f4",
+        "bytes": 5600,
+        "sha256": "6ce5e4ad5c1cca130aa1c0380195c5c1e29f5e274221e6eea4d80ae04fbac80d"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-cuda-external.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "53ea0551ddfac4f2cb42adab301fe61e80cdfce9",
+        "bytes": 4696,
+        "sha256": "50836e0c545c8799955ee6958d2cdb56282766c729a1297efddb64d383f1a358"
+      }
+    },
+    {
+      "status": "A",
+      "path": "tests/gpu-measurement.mjs",
+      "previous": null,
+      "current": {
+        "mode": "100644",
+        "blob": "d15727b18cbabf1b2a1ff8f0d0b5a1cacbbdf593",
+        "bytes": 1860,
+        "sha256": "65442b7ed516dd8829047d94ca3d2b96c6c4a32cc3197156b42eafed0f3be215"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/lab-hub.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "bc9dc2471c8376531982ca0c0c3aa19e975cc485",
+        "bytes": 4359,
+        "sha256": "0f8251a7c6c68335e775645c85d2523506d8f5ce6289803eaf72211da772d71b"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "4859241600b61f65eb1d7659371b7d81a75b0d6d",
+        "bytes": 4359,
+        "sha256": "9ac6568d4a437ef3f9431ddbcd24f48955ef92856c0854087303eb32d3679db5"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/navigation.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "cee08d26e73d6b033a744e7c85715a220f74e37c",
+        "bytes": 17874,
+        "sha256": "3cc159bb3c87650455c761f59f121b6ed9515a484378ed2026ae6105ce6f2937"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "69abcb05a63ae177841964dd41f67deba87ef66d",
+        "bytes": 17876,
+        "sha256": "9705b4dfa29d325fda11a3c50009d14c08c7cb4edee3f747a54217be64491589"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/optional-gpu-export-browser.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "ed0d922fad38124dd0855d8caeb05964226d408c",
+        "bytes": 6895,
+        "sha256": "280aad88b33c5a2e377714ffb0dcb7bca336b1ea8645b100df72dde4596293de"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "9caaffe2f778ae09c7a5140d69eddef528467c00",
+        "bytes": 6885,
+        "sha256": "4e607bfef360fe245ca3ea3cad2d31536d5b563dda9c2e28ac51bd88c0e1c48e"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/optional-part12-browser.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "03f3e501044655a2b2310b198c6705cb71fdb0f3",
+        "bytes": 15389,
+        "sha256": "b4fd862cccaa2ebb6c93b09f3ea9d5f46faccd0b74290b58e210a36c2dc1025c"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "ec154cfa0bd953963ee5eb6fbf65467021f6de81",
+        "bytes": 15450,
+        "sha256": "9c72ec3a4d091644f9bef471c9286ac8b713d28c5c3a079ccc4690ad5cf2e3e4"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/shared-navigation-audit.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "25ebe42a81dfe5c5d21177b11b6e4d7bbe442348",
+        "bytes": 20556,
+        "sha256": "090bfdeb1b842c88d98a55665e50c7055549029b0cfc2af1bf8ac8a683f1ab70"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "3ee1e70a27e117066f70f3cde387613aaca58c44",
+        "bytes": 21687,
+        "sha256": "f204b3219948364d9153424b44279a106ac76bc440b457a61544829559d02cf3"
+      }
+    },
+    {
+      "status": "M",
+      "path": "tests/shared-navigation-browser.cjs",
+      "previous": {
+        "mode": "100644",
+        "blob": "a3edc5489a283291646145f53e2d168ac1328fe6",
+        "bytes": 19476,
+        "sha256": "fc64050e274f6e2036e45bb0185f8af9ca6cd217f869769555451a5b96e11404"
+      },
+      "current": {
+        "mode": "100644",
+        "blob": "917f89706387266c98363d89d1ac6a910d3eef24",
+        "bytes": 19536,
+        "sha256": "ed97e8f7f7007d9e539409d7664bb0a918d8c090e3b2d3e4029bbc76d0c1694b"
+      }
+    }
+  ]
+}
