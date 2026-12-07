@@ -38,7 +38,7 @@ class LearnerCI(unittest.TestCase):
         original=ci.file_sha
         with patch.object(ci,"file_sha",side_effect=lambda p:"0"*64 if str(p).endswith("tests/self-hosted-linux.cjs") else original(p)):
             with self.assertRaises(ValueError):ci.lock(self.repo)
-        self.assertEqual(self.value["inventory"]["files"],1473)
+        self.assertEqual(self.value["inventory"]["files"],1531)
 
     def test_continuity_exact_current_whole_work_shape_and_raw_markers(self):
         bundle=self.repo/ci.SOURCE_ARCHIVE

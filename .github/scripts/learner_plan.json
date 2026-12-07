@@ -13,10 +13,10 @@
     "tools/project.py": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388",
     "tools/project_profile.py": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee",
     "tools/project_object_reuse.py": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c",
-    "Makefile": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733",
-    "tools/build_browser_linux.py": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
+    "Makefile": "d59a3858e8e639f1a96e5688d8eec66d8f0bd8654625154e8b350c6f59d6cbfc",
+    "tools/build_browser_linux.py": "157c5a8ad094ebf203badf04811d095241b97ca1e3928d7c9b88c831cbee1a77",
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
-    "dist/browser-linux.js": "faf6c9057cc1c6f92a67ca538c07d3a04bc8a74b3ee779abf3459bbc8599ad10",
+    "dist/browser-linux.js": "81b446ee6e7e65185e2c9189ebbf14185a6bfcc370b9e81f0057dde70da71ace",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
     ".github/scripts/learner/continuity-generate.py": "dd9e853a438695ff60e9f4b7e9eae2fa6857dc04ed20a072d20dc494f04a1ea7",
     ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",
@@ -29,8 +29,8 @@
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
   "inventory": {
-    "files": 1473,
-    "sha256": "b5beda0226bb36a282773f613720fa071aeeffbc573d2a653bc0433d5fa14a99"
+    "files": 1531,
+    "sha256": "2f2ec51a1b88c0f583d0c0839a19ca818df36536b648d180309d8986363a2188"
   },
   "roles": {
     "prepare": {

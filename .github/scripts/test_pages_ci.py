@@ -592,6 +592,11 @@ class PagesCI(unittest.TestCase):
         self.assertNotIn("continue-on-error:", native)
         self.assertEqual(native.count("docker build -f .github/native/Dockerfile -t c-foundry-native ."), 1)
         self.assertEqual(native.count("c-foundry-native sh -c '"), 1)
+        # The dedicated library contract is now mandatory in both real native compiler paths.
+        self.assertEqual(native.count("make check-libraries "), 2)
+        self.assertEqual(native.count("make check-libraries CC=gcc"), 1)
+        self.assertEqual(native.count("make check-libraries CC=clang"), 1)
+        self.assertIn("make sanitize && make check-libraries CC=gcc && make check-libraries CC=clang && make check-examples", native)
         self.assertIn("make check-projects && make check-projects CC=clang && make check-projects SANITIZE=1 && python3 tests/project-profile-diagnostics.py", native)
         self.assert_required_part_workflow(sections)
         self.assertEqual(GUEST_SHARDS["guest-checks"], ("node", "tests/self-hosted-linux.cjs", "c", "tinydb-learner"))
@@ -634,6 +639,12 @@ class PagesCI(unittest.TestCase):
             workflow.replace("  native:\n", "  native:\n    continue-on-error: true\n"),
             workflow.replace("      - name: Test native foundations with GCC, Clang, and sanitizers\n", "      - name: Test native foundations with GCC, Clang, and sanitizers\n        if: false\n"),
             workflow.replace("make check-projects CC=clang && ", ""),
+            workflow.replace("make check-libraries CC=gcc && ", ""),
+            workflow.replace("make check-libraries CC=clang && ", ""),
+            workflow.replace("make check-libraries CC=gcc && make check-libraries CC=clang", "true"),
+            workflow.replace("make check-libraries CC=gcc && make check-libraries CC=clang",
+                             "make check-libraries CC=clang && make check-libraries CC=gcc"),
+            workflow.replace("make check-libraries CC=clang", "make check-libraries CC=gcc"),
             workflow.replace(learner_cap, learner_cap.replace("30", "90")),
             workflow.replace(learner_cap, learner_cap.replace("30", "120")),
             workflow.replace(learner_cap, learner_cap.replace("30", "240")),
