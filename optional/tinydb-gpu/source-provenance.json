@@ -2,7 +2,7 @@
   "schema": 1,
   "message": "Historical exact simulator inputs; previous functional simulator runs qualify only original heads, not this exported package or a restored learner tree. Workflow recipes are inactive historical records. Required predecessor references/headers are exact to actual accepted F5; learner C code may be changed.",
   "actual_accepted_f5": "cda543055b36840c1630209bb026e9f912623132",
-  "prepared_course_predecessor": "9ac4c4419c74e92dbb3b907a9f9977ba77163987",
+  "prepared_course_predecessor": "c69a8ebd93513dd2cace5da5a276048cff41379a",
   "historical_phase0": {
     "commit": "3f2f45ccaa9c8c2eb7816f5bf78c52ee50db7f1a",
     "tree": "54844195a73c512d40acafef2772556b38ab2cfb",
@@ -811,9 +811,9 @@
   "canonical_core_source_archive": {
     "path": "dist/assets/c-foundry-browser.tar.gz",
     "root": "c-foundry",
-    "bytes": 1811522,
-    "sha256": "db5dab6b69d2b91fff4f0a6cad9d5d03af08a864b3aab7ab3b8ecde066d79c08",
+    "bytes": 1811518,
+    "sha256": "16fb27796c5d9f3694d69ceb27838afd82faedb1d80150e232839ca9afb64b9c",
     "tinydb_project_members": 98,
-    "git_blob": "25f15a1c6d4abe0b6d47fd60667c48b097f61f6d"
+    "git_blob": "34bb281ea9613d2b7c7fdfdf3a767a2ab0aa4108"
   }
 }
