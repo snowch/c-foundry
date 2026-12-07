@@ -25,7 +25,7 @@ class PlanTests(unittest.TestCase):
         stages = [s for g in LOCK["groups"].values() for s in g["stages"]]
         self.assertEqual(len({s["label"] for s in stages}), 34)
         self.assertEqual([s["label"] for s in stages if s["timeout"] == 360000],
-                         ["checkpoint13_reference_clang", "checkpoint15_reference_clang", "journal_owner_reference_gcc", "journal_owner_reference_clang", "checkpoint16_reference_gcc"])
+                         ["checkpoint13_reference_gcc", "checkpoint13_reference_clang", "checkpoint15_reference_clang", "journal_owner_reference_gcc", "journal_owner_reference_clang", "checkpoint16_reference_gcc"])
         self.assertEqual([s["label"] for s in stages if s["timeout"] == 480000], ["checkpoint16_reference_clang"])
         self.assertTrue(all(s["phase"] == "reference" for s in stages))
         self.assertEqual(len({r.coverage(LOCK, g) for g in r.GROUPS}), 4)
@@ -55,6 +55,16 @@ for(let i=0;i<stages.length;i++){const stage=stages[i];for(const mutant of [{tim
  const wrong=structuredClone(report);Object.assign(wrong.stages[i],mutant);a.throws(()=>ref.verifyFrames(lock,group,wrong,commands,captureStage));
 }}
 console.log('PASS exact reference raw named watchdogs and stale cap/label/project/phase/compiler negative controls (unit only)');
+const coordination='advanced-coordination-versions', coordinator=lock.groups[coordination].stages;
+a.deepEqual(coordinator.map(x=>[x.label,x.timeout]),[['checkpoint13_reference_gcc',360000],['checkpoint13_reference_clang',360000],['checkpoint14_reference_gcc',240000],['checkpoint14_reference_clang',240000]]);
+const coordinationFrames=coordinator.map((x,i)=>framedCommand('TINYDB_'+x.label,(i+7).toString(16).repeat(32),'true'));
+const coordinationStages=coordinator.map((x,i)=>{const f=coordinationFrames[i];return {...x,begin:f.begin,end:f.end,exitCode:0,elapsedMs:1,transcriptTail:'unit',capture:captureStage({begin:f.begin,end:f.end,limit:65536,transcript:f.begin+'\r\nEXPECTED\r\n'+f.end+'0\r\n'})};});
+const lastCoordination=coordinationStages.at(-1), coordinationReport={stages:coordinationStages,lastCompleted:{project:lastCoordination.project,phase:lastCoordination.phase,compiler:lastCoordination.compiler,label:lastCoordination.label,exitCode:0}},coordinationCommands=coordinationFrames.map(f=>({command:f.command}));
+a.equal(ref.verifyFrames(lock,coordination,coordinationReport,coordinationCommands,captureStage).length,4);
+for(const mutant of [{timeout:240000},{label:'checkpoint13_edited_gcc'},{project:'tinydb-versions'},{phase:'edited'},{compiler:'clang'},{exitCode:null},{capture:null},{capture:{...coordinationStages[0].capture,raw:coordinationStages[0].begin+'\r\nPASS TinyDB checkpoint 13: bounded copied queue, single writer, coherent snapshots and joined analytics\r\n'}}]){
+ const wrong=structuredClone(coordinationReport);Object.assign(wrong.stages[0],mutant);a.throws(()=>ref.verifyFrames(lock,coordination,wrong,coordinationCommands,captureStage));
+}
+console.log('PASS exact CP13 reference GCC raw frame cap and unrelated CP14 caps; missing complete exit/footer remains rejected (unit only)');
 ''',str(r.LOCK),r.LOCK_SHA256],check=True)
 
     def test_exact_lock_mutation_fails_closed(self):

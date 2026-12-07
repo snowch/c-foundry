@@ -6,7 +6,7 @@ assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tiny
 const extendedWaitLabels=new Set([
  'checkpoint7_edited','checkpoint11_edited_clang','checkpoint14_starter_clang','checkpoint14_edited_clang','checkpoint15_starter_clang','checkpoint15_edited_clang',
  'checkpoint16_starter_gcc','checkpoint16_edited_gcc',
- 'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang',
+ 'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang','checkpoint13_reference_gcc',
  'journal_owner_edited_clang','journal_owner_reference_clang',
  'checkpoint15_reference_clang','journal_owner_reference_gcc','checkpoint16_reference_gcc'
 ]);
@@ -116,6 +116,14 @@ const ownerLines=[
  'PASS TinyDB checkpoint 13: bounded copied queue, single writer, coherent snapshots and joined analytics'
 ];
 assertTransactionJourney(transactionLines);assertCoordinatorJourney(ownerLines);
+// The actual prior timeout ended after all named coordinator results, but
+// without the complete physical EXIT footer. A semantic PASS is not a stage
+// receipt. This controlled fixture exercises the same incomplete shape.
+const coordinatorFrame=framedCommand('TINYDB_checkpoint13_reference_gcc','abcdef0123456789abcdef0123456789','true');
+const coordinatorTail=[coordinatorFrame.begin,...ownerLines,''].join('\r\n');
+assert.equal(captureStage({...coordinatorFrame,transcript:coordinatorTail}),false);
+assert.equal(captureStage({...coordinatorFrame,transcript:coordinatorTail+coordinatorFrame.end+'0'}),false);
+assert.equal(captureStage({...coordinatorFrame,transcript:coordinatorTail+coordinatorFrame.end+'0\r\n'}).exitCode,0);
 assert.throws(()=>assertTransactionJourney(transactionLines.map(s=>s.replace('sum=179','sum=178'))));
 assert.throws(()=>assertCoordinatorJourney(ownerLines.slice(1)));assert.throws(()=>assertCoordinatorJourney(ownerLines.map(s=>s.replace('generations=1,1,2,2','generations=1,2,3,4'))));
 assertTransactionStarter(['FAIL line 32: db_versioned_init(&initial,&state)==DB_OK']);
@@ -522,6 +530,7 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
    ['checkpoint14_reference_clang',{project:'tinydb-versions',phase:'reference',compiler:'clang'},240000],
    ['checkpoint13_edited_clang',{project:'tinydb-coordinator',phase:'edited',compiler:'clang'},360000],
    ['checkpoint13_edited_gcc',{project:'tinydb-coordinator',phase:'edited',compiler:'gcc'},240000],
+   ['checkpoint13_reference_gcc',{project:'tinydb-coordinator',phase:'reference',compiler:'gcc'},360000],
    ['checkpoint15_reference_clang',{project:'tinydb-journal',phase:'reference',compiler:'clang'},360000]
   ])for(const variant of ['missing','nonzero','wrong-result','correct']){
    const report={stages:[],lastCompleted:null},file=path.join(tmp,label+'-'+variant+'.json');
@@ -565,7 +574,7 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
    }
    await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong near-cap original cap must not send')},{},{stages:[]},label,'true',240001,{project,phase,compiler},path.join(tmp,'bad-near-cap-wait.json')),/original bounded (Clang|GCC) frame timeout/);
   }
-  for(const [label,project,compiler] of [['checkpoint15_reference_clang','tinydb-journal','clang'],['journal_owner_reference_gcc','tinydb-journal-owner','gcc'],['checkpoint16_reference_gcc','tinydb-service','gcc'],['checkpoint16_reference_clang','tinydb-service','clang']]){
+  for(const [label,project,compiler] of [['checkpoint13_reference_gcc','tinydb-coordinator','gcc'],['checkpoint15_reference_clang','tinydb-journal','clang'],['journal_owner_reference_gcc','tinydb-journal-owner','gcc'],['checkpoint16_reference_gcc','tinydb-service','gcc'],['checkpoint16_reference_clang','tinydb-service','clang']]){
    for(const fields of [{project,phase:'reference',compiler:compiler==='gcc'?'clang':'gcc'},{project,phase:'starter',compiler},{project:'tinydb-versions',phase:'reference',compiler}]){
     await assert.rejects(runTinydbStage(async()=>{assert.fail('wrong reference identity must not send')},{},{stages:[]},label,'true',240000,fields,path.join(tmp,'bad-reference.json')),/extended (Clang|GCC) frame identity/);
    }
