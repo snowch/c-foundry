@@ -1,0 +1,213 @@
+--- a/qualify.mjs
++++ b/qualify.mjs
+@@ -10,7 +10,8 @@
+ import {execFileSync} from 'node:child_process';
+ import {createRequire} from 'node:module';
+ import {fileURLToPath} from 'node:url';
+-import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline,verifyLifecycle} from './commands.mjs';
++import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline} from './commands.mjs';
++import {publishedPin,verifyPublishedPin,publicReady,publicBoot,verifyBootRecord,verifyPublishedLifecycle} from './published-boot.mjs';
+ import {offlineBoundary,verifyOfflineBoundary} from './offline-boundary.mjs';
+ const DIR=path.dirname(fileURLToPath(import.meta.url)),hex=/^[a-f0-9]{64}$/,sha=b=>createHash('sha256').update(b).digest('hex');
+ const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
+@@ -45,6 +46,8 @@
+ const parts=await read(path.join(immutable,'linux/runtime/parts.json'));
+ assert.ok(Array.isArray(parts.parts)&&parts.parts.length&&parts.bytes>0);
+ for(const name of parts.parts)assert.ok(releasePaths.has('linux/runtime/'+name),'Missing actual guest image part');
++verifyPublishedPin(cfg,await fileSha(path.join(immutable,'linux/terminal.mjs')));
++assert.equal(await fileSha(path.join(repo,'dist/linux/terminal.mjs')),publishedPin.terminalSha);
+ const canonical=path.join(immutable,'assets/c-foundry-browser.tar.gz');
+ const core=path.join(continuity,'c-work.tar.gz'),optional=path.join(immutable,'assets/optional-tinydb-gpu-source.tar.gz');
+ assert.equal(await fileSha(path.join(repo,'dist/assets/c-foundry-browser.tar.gz')),cfg.coreBundleSha);
+@@ -78,7 +81,7 @@
+ const currentRequire=createRequire(path.join(repo,'package.json'));
+ const {chromium}=currentRequire('playwright');
+ const {framedCommand,captureStage}=currentRequire(path.join(repo,'tests/cache-geometry-guest-evidence.cjs'));
+-const offline={active:false,responses:[],rejected:[],probes:[]},blocked=[],failed=[],errors=[],journal=[],jobs=new Set(),frames=new Set();
++const offline={active:false,responses:[],rejected:[],probes:[]},blocked=[],failed=[],errors=[],consoleWarnings=[],journal=[],jobs=new Set(),frames=new Set();
+ const probePrefix='/c-foundry/__gpu-c-offline-probe/';
+ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
+ const serveOrigin=async(req,res)=>{
+@@ -96,7 +99,7 @@
+ const server=http.createServer(serveOrigin);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port+'/c-foundry/';
+-let browser,context,page,frame,offlinePageCDP=null,phase='online',serial=0,lastReceipt=null,workspace=null,backupFile=null,customFile=null,latestBoot=null;
++let browser,context,page,frame,offlinePageCDP=null,phase='online',serial=0,lastReceipt=null,workspace=null,backupFile=null,customFile=null,latestBoot=null;const bootRecords=new Map();
+ const panel=()=>page.locator('.gpu-c-project-workflow');
+ const button=name=>panel().getByRole('button',{name,exact:true});
+ const status=()=>panel().getByRole('status');
+@@ -108,10 +111,25 @@
+  if(await panel().getByRole('link',{name:'Open Browser Linux',exact:true}).isVisible())await panel().getByRole('link',{name:'Open Browser Linux',exact:true}).click();
+  else await page.goto(base+'index.html#/linux');
+  await page.locator('#linux-view').waitFor();
+- if(await page.locator('#linux-terminal iframe').count()===0)await page.locator('#linux-start').click();
++ const beforeFrames=await page.locator('#linux-terminal iframe').count(),startAt=Date.now();
++ if(!bootRecords.has(phase)){
++  assert.equal(beforeFrames,0,'Expected genuinely fresh guest frame');
++  await page.locator('#linux-start').click();
++ }else assert.equal(beforeFrames,1,'Unexpected guest restart within same phase');
+  const handle=await page.locator('#linux-terminal iframe').elementHandle({timeout:60000});frame=await handle.contentFrame();
+  await frame.locator('#send-command').waitFor({timeout:300000});
+- await frame.waitForFunction(()=>globalThis.foundryLinux?.getNativeDiagnostics().ready===true,null,{timeout:300000});
++ if(!bootRecords.has(phase)){
++  await frame.waitForFunction(publicReady,null,{timeout:300000});
++  await waitText(page.locator('#linux-session-status'),/^Linux is ready[.]$/,30000);
++  const record={observer:publishedPin.observer,terminalSha:publishedPin.terminalSha,phase,startAt,observedAt:Date.now(),beforeFrames,
++   frameCount:await page.locator('#linux-terminal iframe').count(),parentStatus:await page.locator('#linux-session-status').textContent(),...await frame.evaluate(publicBoot)};
++  verifyBootRecord(record,cfg,phase);bootRecords.set(phase,record);latestBoot=record;
++  await write(path.join(out,'boot-'+phase+'.json'),record);
++ }else{
++  latestBoot=bootRecords.get(phase);
++  assert.equal(await frame.evaluate(()=>performance.timeOrigin),latestBoot.timeOrigin,'Unexpected guest frame navigation');
++  assert.equal(frame.url(),latestBoot.url);
++ }
+  assert.equal(await frame.locator('#send-command').isEnabled(),true);
+ }
+ async function send(body){
+@@ -216,7 +234,6 @@
+  const inventory=oracle('core',canonical,file);assert.equal(lines.filter(x=>/^GPUC_CORE /.test(x)).length,1);
+  assert.ok(lines.includes('GPUC_CORE '+inventory.state+' '+inventory.files+' '+inventory.dirs));
+  await write(path.join(folder,'core-command.json'),{id,download:name,...inventory});
+- latestBoot=await frame.evaluate(()=>foundryLinux.getNativeDiagnostics());
+  await page.goto(base+'index.html'+route);await panel().waitFor();return inventory;
+ }
+ async function probe(label,expectOffline){
+@@ -230,7 +247,7 @@
+  context=await browser.newContext({acceptDownloads:true,viewport:{width:1024,height:900}});
+  await context.route('**/*',r=>{if(!r.request().url().startsWith(base)){blocked.push(r.request().url());return r.abort();}return r.continue();});
+  context.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});
+- page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
++ page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(['warning','error'].includes(m.type())&&consoleWarnings.length<100)consoleWarnings.push({type:m.type(),text:m.text().slice(0,1024)});});
+  await openPanel();
+  const original=await coreState('core_before');const bootOnline=latestBoot;
+  await create('live',null,'refused','pristine_core_refused');
+@@ -279,7 +296,13 @@
+  for(const token of [path.basename(saved),await fileSha(extContract),await fileSha(path.join(immutable,'gpu-c/guest-project.py')),await fileSha(path.join(immutable,'assets/optional-tinydb-gpu-source-manifest.json')),...['filter','group','join'].map(k=>'run --kind '+k)])assert.ok(externalCommands.includes(token));
+  await write(path.join(extdir,'external-handoff.json'),{commands:externalCommands,helperSha:await fileSha(extHelper),contractSha:await fileSha(extContract),scope:'source-only handoff, no simulator execution'});
+  page.once('dialog',d=>d.accept());await page.locator('#gpu-c-end-association').click();await waitText(panel(),/No optional workspace prepared/);
+- await page.goto(base+'index.html#/linux');page.once('dialog',d=>d.accept());await page.locator('#linux-stop').click();const stoppedFrames=await page.locator('#linux-terminal iframe').count();assert.equal(stoppedFrames,0);
++ await page.goto(base+'index.html#/linux');
++ const beforeStop=await page.locator('#linux-terminal iframe').count(),oldTime=await frame.evaluate(()=>performance.timeOrigin);
++ assert.equal(beforeStop,1);assert.equal(oldTime,bootOnline.timeOrigin);
++ page.once('dialog',d=>d.accept());await page.locator('#linux-stop').click();
++ const stoppedFrames=await page.locator('#linux-terminal iframe').count();assert.equal(stoppedFrames,0);
++ const stop={beforeFrames:beforeStop,timeOrigin:oldTime,hostAt:Date.now(),status:await page.locator('#linux-session-status').textContent(),startVisible:await page.locator('#linux-start').isVisible(),stopHidden:await page.locator('#linux-stop').isHidden()};
++ await write(path.join(out,'stop-online.json'),stop);
+  // Same accepted real saved-offline procedure; a new v86 guest, not old RAM.
+  await page.locator('#app-status-open').click();await page.locator('#download-update').waitFor();await page.locator('#download-update').click();
+  await page.waitForFunction(()=>document.querySelector('#version-status').textContent.includes('Downloaded and ready')||!document.querySelector('#restart-update').hidden||!!document.querySelector('#app-status-error').textContent.trim(),null,{timeout:360000});
+@@ -299,7 +322,7 @@
+  await action('restored_backup',()=>button('Prepare optional child backup').click(),'backup');assert.notEqual(backupFile,saved);
+  assert.equal(oracle('backup',core,optional,edited,backupFile).inventory,oracle('backup',core,optional,edited,saved).inventory);
+  assert.deepEqual(await coreState('fresh_core_after'),freshCore);
+- const lifecycle={bootOnline,stoppedFrames,savedVersion,bootOffline};verifyLifecycle(lifecycle);await write(path.join(out,'lifecycle.json'),lifecycle);await probe('after restored actual source checks',true);
++ const lifecycle={bootOnline,stoppedFrames,savedVersion,bootOffline,stop};verifyPublishedLifecycle(lifecycle,cfg);await write(path.join(out,'lifecycle.json'),lifecycle);await probe('after restored actual source checks',true);
+  assert.deepEqual(journal.map(x=>[x.phase,x.label,x.expected]),plannedActions.map(x=>[x.phase,x.label,x.expected]));assert.equal(frames.size,plannedActions.length*2+5);
+  verifyOfflineBoundary(offline.boundary,offline);await write(path.join(out,'offline-boundary.json'),offline.boundary);
+  assert.deepEqual(offline.responses,[]);assert.deepEqual(blocked,[]);assert.deepEqual(failed,[]);assert.deepEqual(errors,[]);
+@@ -313,5 +336,11 @@
+  await write(path.join(out,'receipt.json'),{files,status:'PASS',scope:'actual Browser Linux CPU learner-child qualification; no GPU/device claim',commit:cfg.commit,tree:cfg.tree,releaseId:cfg.releaseId,priorArchiveSha:await fileSha(core),firstWorkspace,restoredWorkspace:workspace,actions:journal,frameCount:frames.size,offline,blocked,failed,errors,coreOriginal:original,coreFresh:freshCore,startedFromActualContinuity:true});
+  console.log('PASS actual mounted GPU-C guest learner child, source receipts, backup fresh saved offline restore; CPU ONLY');
+ }catch(e){
+- await write(path.join(out,'failure.json'),{status:'HOLD',message:e.message,phase,journal,offline,blocked,failed,errors});throw e;
++ let actualPage=null;
++ if(page)try{actualPage=await page.evaluate(()=>({url:location.href,online:navigator.onLine,controller:!!navigator.serviceWorker.controller,bodyReady:document.readyState,
++  routeTitle:document.querySelector('.gpu-c-page h1')?.textContent??null,slot:document.querySelector('#gpu-c-project-slot')?.textContent?.slice(0,4096)??null,
++  association:document.querySelector('#gpu-c-association-status')?.textContent?.slice(0,1024)??null,panelCount:document.querySelectorAll('.gpu-c-project-workflow').length,
++  savedStatus:document.querySelector('#offline-status')?.textContent??null,guestFrames:document.querySelectorAll('#linux-terminal iframe').length}));}
++ catch(error){actualPage={unavailable:String(error.message).slice(0,1024)};}
++ await write(path.join(out,'failure.json'),{status:'HOLD',message:e.message,phase,journal,offline,blocked,failed,errors,consoleWarnings,actualPage});throw e;
+ }finally{await context?.close();await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
+--- a/replay.mjs
++++ b/replay.mjs
+@@ -8,7 +8,8 @@
+ import {execFileSync} from 'node:child_process';
+ import {createRequire} from 'node:module';
+ import {fileURLToPath} from 'node:url';
+-import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline,verifyLifecycle} from './commands.mjs';
++import {editPlan,plannedActions,verifyJob,actionTimeout,CORE_TIMEOUT,UPLOAD_TIMEOUT,STALE_TIMEOUT,coreBody,uploadBody,uploadLines,STALE_COMMENT,staleBody,timeline} from './commands.mjs';
++import {verifyPublishedLifecycle} from './published-boot.mjs';
+ import {verifyOfflineBoundary} from './offline-boundary.mjs';
+ const dir=path.dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+ assert.equal(process.argv.length,3);execFileSync(process.execPath,[path.join(dir,'qualify.mjs'),'--preflight',path.resolve(process.argv[2])],{stdio:'inherit'});
+@@ -33,7 +34,10 @@
+  assert.equal(p.online,i===0);if(i===0){assert.equal(p.status,200);assert.equal(p.body,p.endpoint);}else assert.equal(p.error,'TypeError');
+ }
+ assert.equal(r.offline.active,true);const rawBoundary=read(path.join(out,'offline-boundary.json'));assert.deepEqual(rawBoundary,r.offline.boundary);verifyOfflineBoundary(rawBoundary,r.offline);
+-const lifecycle=read(path.join(out,'lifecycle.json'));verifyLifecycle(lifecycle);
++const lifecycle=read(path.join(out,'lifecycle.json'));verifyPublishedLifecycle(lifecycle,cfg);
++assert.deepEqual(lifecycle.bootOnline,read(path.join(out,'boot-online.json')));
++assert.deepEqual(lifecycle.bootOffline,read(path.join(out,'boot-offline.json')));
++assert.deepEqual(lifecycle.stop,read(path.join(out,'stop-online.json')));assert.equal(new URL(lifecycle.bootOnline.url).origin,rawBoundary.origin);
+ const require=createRequire(path.join(cfg.repo,'package.json')),{captureStage,framedCommand}=require(path.join(cfg.repo,'tests/cache-geometry-guest-evidence.cjs'));
+ const oracle=(...args)=>JSON.parse(execFileSync('python3',['-B',path.join(dir,'oracle.py'),...args],{encoding:'utf8',maxBuffer:4*1024*1024}));
+ const required=plannedActions.map(x=>[x.phase,x.label,x.expected]);
+--- /dev/null
++++ b/published-boot.mjs
+@@ -0,0 +1,65 @@
++// Provisional observer for the exact published-base guest runtime only.
++// The reviewed final #165+ native-diagnostic template is not changed.
++import assert from 'node:assert/strict';
++export const publishedPin=Object.freeze({
++ commit:'6c99f2ca6a20ba28d412ef70b1418928b40e4474',
++ tree:'c591185de6069627fde251379b996c544c95cd0f',
++ terminalSha:'528b738f3e344e6de79e1b5d4f8590a20deeca31c3aea0aaf265f7000f39ab9b',
++ observer:'published-public-terminal-v1'
++});
++export const readyMarker='LAB_READY\r\nFoundry workspace prepared.\r\nfoundry:~# ';
++export const stoppedText='Terminal stopped. Start a new session and import your work backup to continue.';
++export function verifyPublishedPin(cfg,terminalSha){
++ assert.equal(cfg.commit,publishedPin.commit,'Provisional observer only supports exact offline-corrected published-base source');
++ assert.equal(cfg.tree,publishedPin.tree);
++ assert.equal(terminalSha,publishedPin.terminalSha,'Exact old public terminal asset must match');
++ assert.equal(cfg.bootObserver,publishedPin.observer);
++}
++// The actual old terminal sets ready and enables controls only after these
++// serial markers. Do not call the absent newer native diagnostics API.
++export function publicReady(){
++ const t=globalThis.foundryLinux;
++ return typeof t?.getTranscript==='function'&&typeof t.getNativeDiagnostics==='undefined'&&
++  document.querySelector('#status')?.textContent==='Linux is ready.'&&
++  document.querySelector('#send-command')?.disabled===false&&
++  document.querySelector('#terminal-command')?.disabled===false&&
++  document.querySelector('#upload')?.disabled===false&&
++  t.getTranscript().includes('LAB_READY\r\nFoundry workspace prepared.\r\nfoundry:~# ');
++}
++export function publicBoot(){
++ return {url:location.href,timeOrigin:performance.timeOrigin,
++  terminalStatus:document.querySelector('#status').textContent,
++  commandEnabled:!document.querySelector('#send-command').disabled,
++  inputEnabled:!document.querySelector('#terminal-command').disabled,
++  uploadEnabled:!document.querySelector('#upload').disabled,
++  nativeDiagnostics:typeof foundryLinux.getNativeDiagnostics,
++  rawTranscript:foundryLinux.getTranscript()};
++}
++export function verifyBootRecord(record,cfg,phase){
++ verifyPublishedPin(cfg,record.terminalSha);
++ assert.deepEqual(Object.keys(record).sort(),['observer','terminalSha','phase','startAt','observedAt','beforeFrames','frameCount','parentStatus','url','timeOrigin','terminalStatus','commandEnabled','inputEnabled','uploadEnabled','nativeDiagnostics','rawTranscript'].sort());
++ assert.equal(record.observer,publishedPin.observer);assert.equal(record.phase,phase);
++ assert.equal(record.beforeFrames,0);assert.equal(record.frameCount,1);
++ assert.equal(record.parentStatus,'Linux is ready.');assert.equal(record.terminalStatus,'Linux is ready.');
++ for(const k of ['commandEnabled','inputEnabled','uploadEnabled'])assert.equal(record[k],true);
++ assert.equal(record.nativeDiagnostics,'undefined');
++ assert.ok(Number.isInteger(record.startAt)&&Number.isInteger(record.observedAt)&&Number.isFinite(record.timeOrigin));
++ assert.ok(record.startAt<=record.timeOrigin+1&&record.timeOrigin<=record.observedAt&&record.observedAt-record.startAt<=360000,'Fresh shell navigation timing');
++ const u=new URL(record.url);assert.equal(u.protocol,'http:');assert.equal(u.hostname,'127.0.0.1');assert.match(u.port,/^\d+$/);assert.equal(u.search,'');assert.equal(u.hash,'');
++ assert.ok(['/c-foundry/linux/index.html','/c-foundry/releases/'+cfg.releaseId+'/linux/index.html'].includes(u.pathname),'Wrong exact verified terminal URL');
++ assert.ok(typeof record.rawTranscript==='string'&&record.rawTranscript.length<=200000);
++ assert.equal(record.rawTranscript.split(readyMarker).length,2,'Exactly one observed guest boot-ready marker sequence');
++ assert.ok(!record.rawTranscript.includes('LAB_EXCHANGE_FAILED'),'Actual file share startup failed');
++}
++export function verifyPublishedLifecycle(lifecycle,cfg){
++ assert.deepEqual(Object.keys(lifecycle).sort(),['bootOnline','bootOffline','stoppedFrames','savedVersion','stop'].sort());
++ verifyBootRecord(lifecycle.bootOnline,cfg,'online');verifyBootRecord(lifecycle.bootOffline,cfg,'offline');
++ const s=lifecycle.stop;
++ assert.deepEqual(Object.keys(s).sort(),['beforeFrames','timeOrigin','hostAt','status','startVisible','stopHidden'].sort());
++ assert.equal(s.beforeFrames,1);assert.equal(lifecycle.stoppedFrames,0);assert.equal(s.timeOrigin,lifecycle.bootOnline.timeOrigin);
++ assert.equal(s.status,stoppedText);assert.equal(s.startVisible,true);assert.equal(s.stopHidden,true);
++ assert.ok(Number.isInteger(s.hostAt)&&s.hostAt>=lifecycle.bootOnline.observedAt&&s.hostAt<lifecycle.bootOffline.startAt);
++ assert.ok(lifecycle.bootOffline.timeOrigin>lifecycle.bootOnline.timeOrigin);
++ assert.equal(lifecycle.bootOnline.url,lifecycle.bootOffline.url);
++ assert.equal(lifecycle.savedVersion,'Downloaded and ready to use offline.');
++}
