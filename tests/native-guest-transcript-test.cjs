@@ -17,6 +17,8 @@ try{
  assert.equal(pty.status,0,pty.stderr);
  const rows=evidence.verifyChecksums(pty.stdout,frame,expected);
  assert.equal(rows.length,24);assert.ok(pty.stdout.includes('sha256sum'));
+ const exact=evidence.frameEvidence(pty.stdout,frame);assert.deepEqual(evidence.replayFrame(exact,frame),rows);assert.ok(pty.stdout.includes(exact.raw));
+ for(const changed of [{...exact,raw:'foreign\n'+exact.raw},{...exact,raw:exact.raw+'foreign\n'},{...exact,raw:exact.raw+exact.raw},{...exact,raw:exact.raw.slice(0,-1)},{...exact,begin:'foreign'},{...exact,end:'foreign'}])assert.throws(()=>evidence.replayFrame(changed,frame));
  console.log('PASS actual host terminal PTY echoed command, non-echoable framed 24 real SHA-256 rows, exact digest/path order');
  // Previous matcher could accept a line-wrapped echoed end marker before a
  // single complete hash. This exact class is independently reproduced.
@@ -48,5 +50,5 @@ try{
  assert.equal(shell.status,0);assert.deepEqual(evidence.frameLines(shell.stdout,capacity),['actual harmless host line']);
  assert.ok(!capacity.command.includes(capacity.begin)&&!capacity.command.includes(capacity.end));
  assert.throws(()=>evidence.frameLines(capacity.command,capacity));
- console.log('PASS 22 independent partial echo/missing/duplicate/reordered/malformed/mismatched checksum frame controls and actual final-short/capacity PTY framing; no guest success simulated');
+ console.log('PASS 28 independent partial echo/missing/duplicate/reordered/malformed/mismatched checksum/raw frame controls and actual final-short/capacity PTY framing; no guest success simulated');
 }finally{fs.rmSync(root,{recursive:true,force:true});}

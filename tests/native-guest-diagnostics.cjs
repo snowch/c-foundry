@@ -80,6 +80,7 @@ async function readiness(page,phase){
    !actual.diagnostics.requests.some(record=>record.kind==='native-readiness'&&record.available&&record.reason==='matching-worker-receipt-observed'&&record.probeReceipt?.version==='4'&&record.probeReceipt?.marker==='4'&&record.probeReceipt?.startup?.moduleImports?.map(entry=>entry.module).join(',')==='json,base64,hashlib,sys,os,selectors,signal,stat,re,shutil,subprocess,tempfile,pathlib')||
    !actual.transcript.includes('LAB_READY')||!actual.transcript.includes('FOUNDRY_NATIVE_WORKER_LAUNCH_V4'))
   throw Error('Actual guest readiness receipt is incomplete; do not qualify this run without startup evidence.');
+ return actual;
 }
 async function completedOutput(card,expected){
  // The run button has become enabled: no further result must arrive for

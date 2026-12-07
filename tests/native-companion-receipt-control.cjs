@@ -32,3 +32,83 @@ const changed=structuredClone(lines),i=changed.findIndex(x=>x.startsWith(oracle.
 const ack=JSON.parse(changed[i].slice(oracle.ackPrefix.length));ack.monotonicNs=String(BigInt(later.ackBefore)+1n);changed[i]=oracle.ackPrefix+JSON.stringify(ack);
 assert.throws(()=>oracle.verifyCompanionReceipts(expected,changed));
 console.log('PASS actual host worker receipt oracle 12 qualified acquisitions/reuses and 23 independent malformed/identity/expiry/serial-stage/ack/duplicate controls; no guest claim');
+
+// New evidence replay includes actual local GCC execution/ACK lines from the
+// existing host worker test above, actual host PTY framing/checksums and
+// controlled (explicitly NOT actual guest) browser ownership/UI/online packets.
+// No actual Browser Linux guest success or extra learner program is produced.
+const evidence=require('./native-companion-guest-evidence.cjs'),frames=require('./native-guest-transcript.cjs'),{spawnSync}=require('node:child_process'),{createHash}=require('node:crypto'),{mkdtempSync,rmSync,writeFileSync}=fs,os=require('node:os'),path=require('node:path');
+const plan=evidence.advancedPlan(7,true),selected=expected.filter((_,i)=>i%3!==2),ids=new Set(selected.map(x=>x.id));
+assert.equal(selected.length,8);assert.equal(plan.requests.length,8);
+const allRaw=lines.filter(line=>ids.has(JSON.parse(line.slice(line.startsWith(oracle.execution)?oracle.execution.length:oracle.ackPrefix.length)).id));
+assert.equal(allRaw.length,16);
+const sha=x=>createHash('sha256').update(x).digest('hex'),firstAck=BigInt(selected[0].ackBefore);
+const stamp=n=>({monotonicNs:String(n),wallNs:String(n)});
+const imports='json,base64,hashlib,sys,os,selectors,signal,stat,re,shutil,subprocess,tempfile,pathlib'.split(',');
+const start=firstAck-1000n,guestStartup={scriptEntry:stamp(start),moduleImports:imports.map((module,i)=>({module,...stamp(start+BigInt(i+1))})),importsComplete:stamp(start+20n),started:stamp(start+21n),markerBefore:stamp(start+22n),markerPublished:stamp(start+23n)};
+const boot={startedAt:100,shellReadyAt:110,error:null},startup={kind:'native-startup',expectedVersion:'4',launched:true,available:true,reason:'worker-marker-observed',hostStartedAt:110,hostFinishedAt:120,deadline:60110,elapsedMs:10,attempts:1,missingReads:0,readErrors:0,markerWriteHints:1,markerWakeReads:1,markerWakeWaits:0,lastMarker:'4',observations:[{hostAt:115,hostAfter:119,marker:'expected'}]};
+const marker='foundry-native-example-v4.ready',share=[{kind:'9p-create',name:marker,detail:5,hostAt:116},{kind:'9p-write-end',name:marker,detail:1,hostAt:117}];
+function makeOwned(c,mode,id,ackBefore,i){
+ const t=130+i*10;const o={kind:'native-readiness',id,example:c.id,mode,expectedVersion:'4',available:true,reason:'matching-worker-receipt-observed',hostStartedAt:t,hostFinishedAt:t+4,elapsedMs:4,probeWriteHints:1,probeWakeReads:1,probeWakeWaits:0,attempts:1,missingReads:0,timeoutReads:0,otherReadErrors:0,wrongVersionReads:0,lastMarker:'4',lastError:null,probeCreated:true,probeReads:1,probeInvalidReads:0,probeReadErrors:0,observations:[{hostAt:t+1,hostAfter:t+3,marker:'expected',probe:'matching-receipt'}],probeReceipt:{kind:'probe-receipt',id,version:'4',example:c.id,file:c.file,mode,action:'run',compiler:'gcc',marker:'4',inode:{device:'1',number:String(i+1)},startup:guestStartup,ackBefore:stamp(ackBefore)}};
+ share.push({kind:'9p-write-end',name:'foundry-native-example-'+id+'.probe',detail:512,hostAt:t+2});return o;
+}
+const first=makeOwned(plan.cases[0],'starter','f'.repeat(32),firstAck-1n,0);
+const firstReady={transcript:'CONTROLLED LAB_READY\r\nFOUNDRY_NATIVE_WORKER_LAUNCH_V4\r\n',diagnostics:{boot,ready:true,startup,requests:[first],shareEvents:structuredClone(share)}};
+const requests=plan.requests.map((s,i)=>{
+ const a=selected[i];assert.equal(s.c.id,a.example);assert.equal(s.mode,a.mode);
+ const owned=makeOwned(s.c,s.mode,a.id,BigInt(a.ackBefore),i+1),expected=evidence.expectedFor(owned,s);
+ assert.equal(expected.sourceSha256,a.sourceSha256);const v=s.c.variants.find(v=>v.name===s.variant);
+ return {owned,boot,startup,shareEvents:structuredClone(share),variant:s.variant,width:s.width,expected,selected:evidence.selectedIdentity(s),card:{text:'Run '+a.id.slice(0,12)+' · main.c · source SHA-256 '+a.sourceSha256+' Program exit 0 Raw reference-linked worked example',pre:[v.stdout||'(empty)','(empty)']}};
+});
+const tmp=mkdtempSync(path.join(os.tmpdir(),'native-raw-host-control-'));
+try{
+ const pty=f=>{const p=spawnSync('script',['-q','-c','sh','/dev/null'],{input:f.command+'\nexit\n',encoding:'utf8',timeout:10000,maxBuffer:1048576});assert.equal(p.status,0,p.stderr);return frames.frameEvidence(p.stdout,f);};
+ const ledger=path.join(tmp,'worker.log');writeFileSync(ledger,allRaw.join('\n')+'\n');
+ const workerFrame=pty(frames.makeFrame('NATIVE_CAPACITY_LOG','WORKER','cat '+ledger)),toolchainFrame=pty(frames.makeFrame('NATIVE_COMPANION_TOOLCHAIN','ABCDEF1234567890',evidence.toolchainBody));
+ const mutableFrames=[],names=evidence.mutablePaths(plan.cases);
+ for(let offset=0;offset<names.length;offset+=24){const batch=names.slice(offset,offset+24),f=frames.checksumFrame(batch,offset,process.cwd()),frame=pty(f),rows=frames.verifyChecksums(frame.raw,f,batch.map(path=>({path,sha256:sha(fs.readFileSync(path))})));mutableFrames.push({offset,frame,rows});}
+ const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},finalOriginRequests:10};
+ const data={scope:'exact local-service guest companion acquisition and fresh selected/link/run',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
+ const scope={suite:'advanced',offline:true,group:7};
+ assert.equal(evidence.verifyRawCompanionEvidence(data,scope).companion.length,8);
+ const mutations=[
+  ['missing raw request',x=>x.requests.pop()],['duplicate raw request',x=>x.requests[1]=structuredClone(x.requests[0])],['reordered requests',x=>[x.requests[0],x.requests[1]]=[x.requests[1],x.requests[0]]],
+  ['wrong width',x=>x.requests[0].width=768],['wrong variant',x=>x.requests[0].variant='edited'],['wrong expected source',x=>x.requests[0].expected.sourceSha256='0'.repeat(64)],['wrong exact manifest input digest',x=>x.requests[0].selected.inputSha256='0'.repeat(64)],['wrong selected path',x=>x.requests[0].selected.path='foreign.c'],
+  ['coherent stale readiness ID',x=>{const r=x.requests[1];r.owned.id=r.owned.probeReceipt.id=r.expected.id=x.requests[0].owned.id;}],
+  ['coherent stale guest ack clock',x=>{const r=x.requests[1],a=x.requests[0].expected.ackBefore;r.owned.probeReceipt.ackBefore.monotonicNs=r.expected.ackBefore=String(BigInt(a)-1n);}],
+  ['coherent readiness duration',x=>{const r=x.requests[0].owned;r.hostFinishedAt=r.hostStartedAt+30000;r.elapsedMs=30000;}],
+  ['missing current raw share event',x=>{const r=x.requests[1];r.shareEvents=r.shareEvents.filter(e=>!e.name.includes(r.owned.id));}],
+  ['contradictory wake receipts',x=>{const r=x.requests[0].owned;r.probeWakeReads=0;r.probeWakeWaits=1;}],
+  ['wrong first actual route',x=>x.firstReady.diagnostics.requests[0].example='foreign'],['missing first boot transcript',x=>x.firstReady.transcript='LAB_READY'],
+  ['unbound card',x=>x.requests[0].card.text=x.requests[0].card.text.replace(x.requests[0].owned.id.slice(0,12),'f'.repeat(12))],['wrong actual stdout',x=>x.requests[0].card.pre[0]='unrelated output'],
+  ['missing raw worker frame',x=>delete x.workerFrame],['truncated raw worker frame',x=>x.workerFrame.raw=x.workerFrame.raw.slice(0,-4)],['duplicate raw worker frame',x=>x.workerFrame.raw+=x.workerFrame.raw],
+  ['coherent reordered underlying worker rows',x=>{const a=x.workerFrame.raw.split('\r\n');assert.ok(a.length>3);[a[1],a[2]]=[a[2],a[1]];x.workerFrame.raw=a.join('\r\n');}],
+  ['coherent summary ack mutation',x=>{const record=x.records.companion[0];record.ack.monotonicNs=String(BigInt(record.receipt.admittedNs)+1800n*1000000000n);}],
+  ['coherent raw and summary expired ack',x=>{const record=x.records.companion[0],old=record.ack.monotonicNs;record.ack.monotonicNs=String(BigInt(record.receipt.admittedNs)+1800n*1000000000n);x.workerFrame.raw=x.workerFrame.raw.replace('"monotonicNs": "'+old+'"','"monotonicNs": "'+record.ack.monotonicNs+'"');}],
+  ['missing mutable frame',x=>x.mutableFrames.pop()],['coherent changed mutable row',x=>{const r=x.mutableFrames[0],row=r.rows[0],other='0'.repeat(64)+row.slice(64);r.rows[0]=other;r.frame.raw=r.frame.raw.replace(row,other);}],
+  ['missing toolchain frame',x=>delete x.toolchainFrame],['offline origin contact',x=>x.origin.finalOriginRequests++],['nonfresh origin storage',x=>x.origin.initialWorkers=1],['wrong offline controller',x=>x.origin.offlineState.controller=false],
+ ];
+ for(const [label,fn] of mutations){const changed=structuredClone(data);fn(changed);assert.throws(()=>evidence.verifyRawCompanionEvidence(changed,scope),undefined,label);}
+ console.log('PASS raw replay actual host compiler/ACK lines + actual host PTY frames + '+mutations.length+' separate controlled ownership/frame/source/card/offline negatives; browser packet fixture controlled only, no actual guest assertion');
+ // Direct, explicitly controlled default stop/expiry tail packets. The
+ // prior actual host compile receipts supply cold admission/accepted clocks;
+ // no host sleep or fake Browser Linux expiry is asserted.
+ const route='local-db-service-1',prior=data.records.companion[1],ns=BigInt(prior.ack.monotonicNs),id='e'.repeat(32),shaLoop=sha(evidence.loop);
+ const result={companion:[data.records.companion[0],prior,prior,prior,prior],original:[{}, {start:{started:{monotonicNs:String(BigInt(data.records.companion[0].receipt.admittedNs)+1800n*1000000000n)}}}]};
+ const cancelled={id,example:route,mode:'current',strategy:'warm',stage:'fresh-program',meaningful:true,status:'cancelled',admissionRevoked:true,capture:{exit:null,timedOut:false,cancelled:true,stdoutTruncated:false,stderrTruncated:false},startedNs:String(ns+2n),finishedNs:String(ns+3n)},line='Native companion stopped '+JSON.stringify(cancelled),want={id,expectedStatus:'cancelled',sourceSha256:shaLoop,ackBefore:String(ns+1n)},tail=[want,{ackBefore:String(ns+4n)}];
+ const cancel={id,retainedGuest:true,draftSha256:shaLoop,card:'Cancelled and same draft kept'},packet={receipt:result,stopped:[line],requests:[{card:{text:cancel.card}},{}],cancel,expiryFrame:null},options={expiry:false,route,expectations:tail,result,lines:[line],stopped:[line]};
+ evidence.verifyDefaultTail(packet,options);
+ const cancelControls=[
+  ['wrong cancel owner', (p,o)=>p.cancel.id='f'.repeat(32)],['lost same guest',p=>p.cancel.retainedGuest=false],['stale draft',p=>p.cancel.draftSha256='0'.repeat(64)],['mismatched stop card',p=>p.requests[0].card.text='Other result'],
+  ['coherent wrong stopped identity',(p,o)=>{const bad={...cancelled,id:'f'.repeat(32)};p.stopped=o.stopped=o.lines=['Native companion stopped '+JSON.stringify(bad)];}],
+  ['unowned stale cancel clock',(p,o)=>o.expectations[0].ackBefore=String(ns-1n)],['stop after next owned request',(p,o)=>o.expectations[1].ackBefore=String(ns+2n)],
+  ['coherent revoked false',(p,o)=>{const bad={...cancelled,admissionRevoked:false};p.stopped=o.stopped=o.lines=['Native companion stopped '+JSON.stringify(bad)];}],
+  ['positive admission after cancel',(p,o)=>o.lines.push(oracle.ackPrefix+JSON.stringify({id,example:route,monotonicNs:String(ns+3n)}))],
+ ];
+ for(const [label,fn] of cancelControls){const p=structuredClone(packet),o=structuredClone(options);fn(p,o);assert.throws(()=>evidence.verifyDefaultTail(p,o),undefined,label);}
+ const expiryFrame=pty(frames.makeFrame('NATIVE_COMPANION_EXPIRY','ABCDEF1234567890',':'));
+ const ep={receipt:result,stopped:[],cancel:null,expiryFrame},eo={expiry:true,route,expectations:[],result,lines:[],stopped:[]};
+ evidence.verifyDefaultTail(ep,eo);
+ for(const [label,fn] of [['missing expiry frame',p=>delete p.expiryFrame],['partial expiry frame',p=>p.expiryFrame.raw=p.expiryFrame.raw.slice(0,-4)],['coherent unexpired original',(p,o)=>{o.result.original[1].start.started.monotonicNs=String(BigInt(o.result.companion[0].receipt.admittedNs)+1800n*1000000000n-1n);p.receipt=o.result;}],['foreign cancel in expiry',p=>p.cancel=cancel]]){const p=structuredClone(ep),o=structuredClone(eo);fn(p,o);assert.throws(()=>evidence.verifyDefaultTail(p,o),undefined,label);}
+ console.log('PASS 13 controlled default cancel/expiry tail negatives, actual host accepted clocks and harmless empty PTY frame; no actual guest cancellation/expiry asserted by this control');
+}finally{rmSync(tmp,{recursive:true,force:true});}
