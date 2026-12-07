@@ -23,6 +23,44 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def manifest_extension(raw, pinned_sha):
+    # The full reviewed #165 manifest had 312 recipes. #164 adds exactly
+    # eight library recipes; re-binding the full byte pin cannot conceal any
+    # lost, substituted, reordered or weakened existing recipe.
+    assert sha(raw)==pinned_sha,'exact current full manifest pin mismatch'
+    manifest=json.loads(raw)
+    library_ids=tuple(f'building-libraries-{i}' for i in range(1,9))
+    legacy={k:v for k,v in manifest.items() if k not in library_ids}
+    libraries={k:v for k,v in manifest.items() if k in library_ids}
+    compact=lambda value:json.dumps(value,separators=(',',':'),ensure_ascii=False).encode()
+    assert len(manifest)==320 and len(legacy)==312 and tuple(libraries)==library_ids
+    # Independently derived from exact accepted 16439c734ff9aee103813aca0c03eb5f20774796
+    # and its reviewed additive #164 chapter, not from the receipt or the pin.
+    assert sha(compact(legacy))=='3eb91239734cb998bdf51f1437389799faed7feebbc73a89c2e9f958a5869581'
+    assert sha(compact(libraries))=='ad64525874f6a1607e08314809f7074c1aea5080fbdd0ffac8e7c57eb0a3763a'
+    return manifest
+
+
+def manifest_extension_controls(raw):
+    pinned=DATA['manifestSha256']
+    other=json.loads((ROOT/'tests/native-ne6-cases.json').read_text())
+    assert other['manifestSha256']==pinned
+    manifest=manifest_extension(raw,pinned)
+    assert manifest==MANIFEST
+    def rejected(value,pin):
+        try:manifest_extension(value,pin)
+        except AssertionError:return
+        raise AssertionError('unexpected stale or altered manifest accepted')
+    # Current source must still reject the prior exact full-byte pin. A
+    # coherent synthetic repin of altered old/new recipes must also fail.
+    rejected(raw,'6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c')
+    for mutate in (lambda v:v['first-program-1'][0].update(expected='unreviewed old result'),
+                   lambda v:v['building-libraries-1'][0].update(expected='unreviewed new result'),
+                   lambda v:v.pop('building-libraries-8')):
+        value=json.loads(raw);mutate(value);altered=(json.dumps(value,indent=2)+'\n').encode()
+        rejected(altered,sha(altered))
+
+
 def file_hashes(root, directory):
     return {str(p.relative_to(root)):sha(p.read_bytes()) for p in sorted(directory.rglob('*')) if p.is_file()}
 
@@ -56,6 +94,7 @@ def audit():
     assert tuple(c['id'] for c in DATA['cases'])==IDS
     assert set(MANIFEST) >= set(IDS)
     assert sha(MANIFEST_PATH.read_bytes())==DATA['manifestSha256']
+    manifest_extension_controls(MANIFEST_PATH.read_bytes())
     assert file_hashes(ROOT,ROOT/'native/projects/tinydb')==DATA['projectFiles']
     for case in DATA['cases']:
         id=case['id']; entry,=MANIFEST[id]

@@ -1,6 +1,6 @@
 {
   "base": "02b8a2e3abe80237d40a171d1f5ef176114eb68b",
-  "manifestSha256": "6f1bf25d873e5cb773df2ad754ed85309b0e0a4b342904271e143a2e4ad5562c",
+  "manifestSha256": "4f77574aeea62e274063699314176290e54ffe52007993057b5893017732e5f7",
   "projectFiles": {
     "native/projects/tinydb/.reference/analytics.c": "353c19cbbe39da4baf3ea4fd057b7b2f228d09af3c8e83a2bf25799758d0c878",
     "native/projects/tinydb/.reference/app.c": "f9460c398c4613c2d235f4fb013799c39fda3715be16743796fcacd2572008e3",
