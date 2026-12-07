@@ -59,6 +59,16 @@
       "parent": "c2afb952ef38aceb6656852ce2fabc48428c9e6e",
       "sha": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
       "tree": "7e997ccdb2895a8c15e3ddc5f46a3fe60acf8640"
+    },
+    {
+      "parent": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+      "sha": "e6d16bb6154fae9f4f40489253e6c6dca503966c",
+      "tree": "81517c1ed96d9b441c4ed3df867850009eea5009"
+    },
+    {
+      "parent": "e6d16bb6154fae9f4f40489253e6c6dca503966c",
+      "sha": "738a49e07fe3019a214dbc558a40838fbae1cad6",
+      "tree": "727385aee779126aa0bf4a5f7115b1e164943348"
     }
   ],
   "core_bundle": {
@@ -164,6 +174,12 @@
       "path": "dist/native-ne7-routes.js",
       "sha256": "9103909202600a88ceaf376746622c5cfb991b8f2cf88a16567af88d768e97dd",
       "size": 9686
+    },
+    {
+      "blob": "9fc679603d79f367959ef6dff861469503fd794c",
+      "path": "dist/offline.mjs",
+      "sha256": "d2daf60e4f379677d59e4bacd4f00c39ab76049e7c0ba7f47c4a3ec23a3051b3",
+      "size": 41536
     },
     {
       "blob": "8ddcee5baff6c328a2696f261f9a07bc7c6636fb",
@@ -2422,6 +2438,12 @@
       "size": 6920
     },
     {
+      "blob": "fe3f78caced122eedf3b38f42633cbb7b10453c5",
+      "path": "tests/background-protocol.cjs",
+      "sha256": "c1e34988f69eb40f13ec13043aefb8aa5e82410893809d8a487e64f063d8c5a4",
+      "size": 14591
+    },
+    {
       "blob": "6aab0e864c3861ec5d012b9eb94deda2e777260c",
       "path": "tests/native-advanced-adapter-worker.cjs",
       "sha256": "f1d00fa0a7d12df69d2c81b330b2879292ce5a6e8224be77a49e864715e5ed5e",
@@ -2470,10 +2492,10 @@
       "size": 4400
     },
     {
-      "blob": "485aa0486d1e8e7adb0ec02db0a5e278a8367e85",
+      "blob": "f7d1c353f4ad0549d09cebafe6dc92a36303e3aa",
       "path": "tests/native-companion-guest-evidence.cjs",
-      "sha256": "c59bf005a85aef1094873ec2b7bc150610604a49e3b212cab93aa5b8f86d7a0f",
-      "size": 25653
+      "sha256": "07ec4f5cdb180c6459fbc75f1edca3d7afa9d42248fa788a8e45fd07deab0d4f",
+      "size": 29877
     },
     {
       "blob": "bd39a5d8f13a72fd588a8952f1de4ea688473bc9",
@@ -2482,10 +2504,10 @@
       "size": 14231
     },
     {
-      "blob": "ca36119005c88ee8b7cc60ac7e2f10be3bb67df2",
+      "blob": "1875e77592b4fffb7e385759105b0670b3719140",
       "path": "tests/native-companion-receipt-control.cjs",
-      "sha256": "0137aaf3075adcccfd13f0b0a2c29a3b60126a11c07e762099ec303b7c31593b",
-      "size": 23651
+      "sha256": "467e570c60008b2b7901ba760f5a6287dafe9250fb07594ed852ec2f168f5736",
+      "size": 25498
     },
     {
       "blob": "68ca74e0475648fad6ebe4db473a3c0a0376d4a4",
@@ -2986,20 +3008,20 @@
   },
   "schema": 1,
   "source_only": {
-    "bytes": 28292773,
-    "commit": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+    "bytes": 28294183,
+    "commit": "738a49e07fe3019a214dbc558a40838fbae1cad6",
     "date": "2026-12-07",
     "files": 235,
-    "id": "385081eebdecdae2efab98270bef296f076c2b0396f55ed2d9c15c831f458b25",
-    "receiptSha256": "55ea86e9596204f624c54d686318b76e54d0fad9f8de39a44fd7092883793f63",
-    "siteFingerprint": "442ed10b1b50bf278ff82b138172b8cec746a84126aedff339ab05d42453c738"
+    "id": "373ff5169aea0cf50aef15303876b5c72354c719c664ce9e125a4e57051332aa",
+    "receiptSha256": "cafd84b666991891434b9ec7b4c255934c3a621414fbbc5470240e5f1f550170",
+    "siteFingerprint": "1b519f0de915c6a9cd3b96066065f3c13ffb047f380f7650f7dc1490054ffe33"
   },
   "source_pr": 165,
   "source_ref": "refs/heads/feature/160-native-lesson-editors",
   "target": {
-    "parent": "c2afb952ef38aceb6656852ce2fabc48428c9e6e",
-    "sha": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
-    "tree": "7e997ccdb2895a8c15e3ddc5f46a3fe60acf8640"
+    "parent": "e6d16bb6154fae9f4f40489253e6c6dca503966c",
+    "sha": "738a49e07fe3019a214dbc558a40838fbae1cad6",
+    "tree": "727385aee779126aa0bf4a5f7115b1e164943348"
   },
   "trigger_ref": "refs/heads/experiment/native-exact-current"
 }
