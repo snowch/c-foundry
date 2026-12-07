@@ -1,0 +1,724 @@
+[
+  {
+    "stage": 1,
+    "old": "8e1f1ac6d520dba28d1ab91941095f14b64bb640",
+    "oldParent": "97e52d92ec9eca2b9834578c38f3440304eded4c",
+    "oldTree": "57795cb88db816fe8afbabf4337e914483e3529f",
+    "new": "44d0aae97ce073b74af308abd503b5547e385ac7",
+    "newParent": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+    "newTree": "28aef736801630f243e2528e09706d98cd3a31e0",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "dist/course-style.css",
+      "dist/linux/terminal.mjs",
+      "dist/readings.js",
+      "docs/course-audit/native-lesson-pilot.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-example-worker.py",
+      "tests/native-lesson-browser.cjs",
+      "tests/native-lesson-guest.cjs",
+      "tests/native-pilot-runtime-fixtures.cjs",
+      "tests/runtime-state-fixtures.cjs",
+      "tests/shared-runtime-audit.cjs",
+      "tools/local-linux/build.py",
+      "tools/local-linux/init",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test": [
+        "python3 tests/native-example-worker.py"
+      ],
+      "test:browser": [
+        "node tests/native-lesson-browser.cjs"
+      ],
+      "test:native-pilot-guest": [
+        "node tests/native-lesson-guest.cjs"
+      ],
+      "test:native-pilot-guest-offline": [
+        "node tests/native-lesson-guest.cjs --offline"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1854445,
+      "archiveSha256": "93ad404cc4593accfefd48f627bd2cb1406a77bf4eda9e9e6c420dff0b7562ef",
+      "manifestSha256": "a95d50ef995886f53066388f06df5fed37816353d3c10df5248e46ebee72519a",
+      "archiveBlob": "715dc912021d74f213b7b13b99db4543f2a36cc6",
+      "manifestBlob": "fa1b14ca8dc9acb8dc3f427af5a350bd4093d6fd"
+    }
+  },
+  {
+    "stage": 2,
+    "old": "6c1806351e662cb46a4703e5f3bb6821a8b1dd02",
+    "oldParent": "8e1f1ac6d520dba28d1ab91941095f14b64bb640",
+    "oldTree": "e16e9f3bf7e5fa62bf08c9ec3070256dfb42801a",
+    "new": "88d064226523e80df65b8a2395c57a365b775812",
+    "newParent": "44d0aae97ce073b74af308abd503b5547e385ac7",
+    "newTree": "026535781856974091c20d34b82a3e66b48f109e",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "docs/course-audit/native-lesson-pilot.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-pilot-runtime-fixtures.cjs",
+      "tests/shared-runtime-audit.cjs",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test": [
+        "node tests/native-exchange.cjs"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1855537,
+      "archiveSha256": "9acb06f649eee4b75be7ec91f51e6f6c7723445d382e186d2cdd1da9abf7d17f",
+      "manifestSha256": "f9c549763d5194d6fd7029c49ea144b4950bf3ea18000d3d629ba33bb7f37b84",
+      "archiveBlob": "bac3abc75939740b4b0e0d2704b2067f07255630",
+      "manifestBlob": "cb62d1a3a0f1518547cf67688161c3506126c938"
+    }
+  },
+  {
+    "stage": 3,
+    "old": "e4ed8553ba9fde8306baa2fea6eab2830b2aa9c3",
+    "oldParent": "6c1806351e662cb46a4703e5f3bb6821a8b1dd02",
+    "oldTree": "5d028c23cf0a4a4d9736bc029a22bedc426dec90",
+    "new": "14bb6f729d2d37ef4517f6923d6d3f5ddaf20e52",
+    "newParent": "88d064226523e80df65b8a2395c57a365b775812",
+    "newTree": "a01fd87a3e9aa42f6aee4a9c434f8c270cad2ad1",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "dist/readings.js",
+      "docs/course-audit/native-lesson-rollout-1.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-pilot-runtime-fixtures.cjs",
+      "tests/native-rollout-browser.cjs",
+      "tests/native-rollout-cases.json",
+      "tests/native-rollout-guest.cjs",
+      "tests/native-rollout-runtime-fixtures.cjs",
+      "tests/native-rollout-summary.cjs",
+      "tests/native-rollout-worker.py",
+      "tests/runtime-state-fixtures.cjs",
+      "tests/shared-runtime-audit.cjs",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test": [
+        "node tests/native-rollout-summary.cjs"
+      ],
+      "test:browser": [
+        "node tests/native-rollout-browser.cjs"
+      ],
+      "test:native-rollout-guest": [
+        "node tests/native-rollout-guest.cjs"
+      ],
+      "test:native-rollout-guest-offline": [
+        "node tests/native-rollout-guest.cjs --offline"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1855599,
+      "archiveSha256": "e74c88dca0e81c0248907a08b1c895fcdba1828edabbd5c6a787f86f185a2987",
+      "manifestSha256": "41be0cfb57d98e5ea18dec1b9983c6f786a7622021e1c554a9b401b096338d40",
+      "archiveBlob": "b08f1652592824bdcd6289367bd4fb683e49036f",
+      "manifestBlob": "761e3b841ccb5d8c5366ec1f805140b31627bf31"
+    }
+  },
+  {
+    "stage": 4,
+    "old": "9d79350d54f8058c7c6f3753619d2b48037b6048",
+    "oldParent": "e4ed8553ba9fde8306baa2fea6eab2830b2aa9c3",
+    "oldTree": "c3914198f71ca144b75f97c158637c77e2d902db",
+    "new": "d00fbfcc42088edc6f4409ad5d9702d9a42dbe77",
+    "newParent": "14bb6f729d2d37ef4517f6923d6d3f5ddaf20e52",
+    "newTree": "54e935d17bc739b1bb987781343cb565f23ed8b3",
+    "paths": [
+      "dist/browser-linux.js",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-rollout-runtime-fixtures.cjs",
+      "tests/shared-runtime-audit.cjs"
+    ]
+  },
+  {
+    "stage": 5,
+    "old": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+    "oldParent": "9d79350d54f8058c7c6f3753619d2b48037b6048",
+    "oldTree": "d92b552e7a34d1e367565dc46d3e019e835084b7",
+    "new": "1e06865fef5525ec37b000885dd6d4b0dcf75f02",
+    "newParent": "d00fbfcc42088edc6f4409ad5d9702d9a42dbe77",
+    "newTree": "a1da96c3497e85c969a670f63620067168e456a5",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "docs/course-audit/native-lesson-readiness-diagnostics.md",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-exchange.cjs",
+      "tests/native-guest-diagnostics.cjs",
+      "tests/native-lesson-guest.cjs",
+      "tests/native-rollout-guest.cjs",
+      "tools/local-linux/init",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1855630,
+      "archiveSha256": "c72e5c30b199ab30b5519b4e299566c1a485b18ac9e32ad638dae99e27a63dc1",
+      "manifestSha256": "393b5236ef620fe46ee1eb2d06eb1e3fbf850a37557a8c6bc5c7793fc0d30bf8",
+      "archiveBlob": "3307e5e6c9fa2e870780568361d07a9b7614fb50",
+      "manifestBlob": "56e4a92434001e09e80780fcc49f67dc50e1c102"
+    }
+  },
+  {
+    "stage": 6,
+    "old": "9c4c71e088ec52d3818d917e52f6c03b44e16a04",
+    "oldParent": "b699ed46978451e6c87c44fb29e50ea258e7a06d",
+    "oldTree": "733a7745896dd6d38c0c9d9b02c979ad353c2991",
+    "new": "0907026f3e206eaac55e97347acd9ea579904aca",
+    "newParent": "1e06865fef5525ec37b000885dd6d4b0dcf75f02",
+    "newTree": "f29a1084b649716e0fa3a65f4670c0f49c7f65d9",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "docs/course-audit/native-lesson-readiness-handshake.md",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-guest-diagnostics.cjs",
+      "tests/native-lesson-guest.cjs",
+      "tests/native-rollout-guest.cjs",
+      "tests/native-rollout-worker.py",
+      "tests/runtime-state-fixtures.cjs",
+      "tests/shared-runtime-audit.cjs",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1857083,
+      "archiveSha256": "20f96ba5071eebd9d1871ee6ba6bfac29f2452d621c278f7d4743af805dd8081",
+      "manifestSha256": "065435a545cda71236596cec29abe9e2a43bec8bee25038c436d76804bf20dde",
+      "archiveBlob": "6ab24287e0b7b7e992c3dff75ac022aee2fc6d01",
+      "manifestBlob": "43afabe457ab90561ee4090fb3e4ee37ba323dee"
+    }
+  },
+  {
+    "stage": 7,
+    "old": "4d21249adde872d5f15fb09981748da4c71aa280",
+    "oldParent": "9c4c71e088ec52d3818d917e52f6c03b44e16a04",
+    "oldTree": "6ddc0b56ef2c694374cfbb97ab5885bf7a8182e1",
+    "new": "897e279637947c930c3f40b49463c100eef78cc9",
+    "newParent": "0907026f3e206eaac55e97347acd9ea579904aca",
+    "newTree": "4f7396074e04de3ed352598defdd99b1a202558c",
+    "paths": [
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "docs/course-audit/native-lesson-readiness-handshake.md",
+      "tests/native-exchange.cjs"
+    ]
+  },
+  {
+    "stage": 8,
+    "old": "99ea2eb891809c7e511e9c585b11b703be09a5a2",
+    "oldParent": "4d21249adde872d5f15fb09981748da4c71aa280",
+    "oldTree": "8221b24c0115b2423ed8d33489d5ac67079c0624",
+    "new": "c6ebbd7384894e81fc66a9abc946ecc8cdc5e1bb",
+    "newParent": "897e279637947c930c3f40b49463c100eef78cc9",
+    "newTree": "42ed8c9af5db5aa2cf8f1f423e3fb982ddb37e8a",
+    "paths": [
+      "docs/course-audit/shared-runtime.json"
+    ]
+  },
+  {
+    "stage": 9,
+    "old": "c10b97436b8d4c93c5fdb27ac05569354648e9e9",
+    "oldParent": "99ea2eb891809c7e511e9c585b11b703be09a5a2",
+    "oldTree": "0f3a094bba56bb922e57deff03c538f5c56425d4",
+    "new": "0b3118417d839f452115c91c213f7ceb4a64c06e",
+    "newParent": "c6ebbd7384894e81fc66a9abc946ecc8cdc5e1bb",
+    "newTree": "27abac362b65a6b989674b9335c307ab3a23a2f0",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "docs/course-audit/native-lesson-readiness-handshake.md",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-guest-diagnostics.cjs",
+      "tests/runtime-state-fixtures.cjs",
+      "tools/local-linux/init",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1857471,
+      "archiveSha256": "a89e6a1a342cce98e0fd6c924d54686cc6db44570023e7165792abd276dbbdc4",
+      "manifestSha256": "99cfae72fbf8b5c850fb26cfd87365783cb5a0bb721fb4af13dcc8ebd2be0b95",
+      "archiveBlob": "050a1131edb3d3cf7f09163b47ab4ba744d51d93",
+      "manifestBlob": "a8fc70e3384622dc943ac53710a19ea17c2bf6dc"
+    }
+  },
+  {
+    "stage": 10,
+    "old": "609e37c379c597eed40c95814dd797947cba896e",
+    "oldParent": "c10b97436b8d4c93c5fdb27ac05569354648e9e9",
+    "oldTree": "851ad4cae40448334bd3d0a994524a5e1577b2fa",
+    "new": "054a67c2295fdd59443462cf907c2dd6d1479540",
+    "newParent": "0b3118417d839f452115c91c213f7ceb4a64c06e",
+    "newTree": "8f587821d78dae410cb2cb11a3bc1cef392d007a",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "dist/course-style.css",
+      "dist/linux/native-exchange.mjs",
+      "dist/linux/terminal.mjs",
+      "dist/readings.js",
+      "docs/course-audit/native-lesson-ne2-v4.md",
+      "docs/course-audit/native-lesson-readiness-handshake.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-guest-diagnostics.cjs",
+      "tests/native-ne2-browser.cjs",
+      "tests/native-ne2-cases.json",
+      "tests/native-ne2-guest.cjs",
+      "tests/native-ne2-summary.cjs",
+      "tests/native-ne2-worker.py",
+      "tests/native-rollout-browser.cjs",
+      "tests/native-rollout-summary.cjs",
+      "tests/native-rollout-worker.py",
+      "tests/runtime-state-fixtures.cjs",
+      "tools/local-linux/build.py",
+      "tools/local-linux/init",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test:browser": [
+        "node tests/native-ne2-browser.cjs"
+      ],
+      "test:native-ne2-host": [
+        "node tests/native-ne2-summary.cjs"
+      ],
+      "test:native-ne2-guest": [
+        "node tests/native-ne2-guest.cjs"
+      ],
+      "test:native-ne2-guest-offline": [
+        "node tests/native-ne2-guest.cjs --offline"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1860143,
+      "archiveSha256": "9f59140e67afe6932cc6080ec0ff3278b72c91ae7dcc6e83e37d52d89b413740",
+      "manifestSha256": "e5308557f097ce62df46db8b5b14bd27b7cfa1fbf2f74e98fdedf59a0663bb8e",
+      "archiveBlob": "6179ca0505663a57a8bcfce0e8c0ffec4ea79f2a",
+      "manifestBlob": "a0f57ef6d9ff08b85ad9f3b3a40fdccd6aeb3683"
+    }
+  },
+  {
+    "stage": 11,
+    "old": "a7f3b744783c2c42c65400e7f9854c50e1ac3de0",
+    "oldParent": "609e37c379c597eed40c95814dd797947cba896e",
+    "oldTree": "39982f241bf8e9446c9e7e4d0bcb3222f1ff96cf",
+    "new": "1f448c186d81d24c0da7871a6f5743d1ab32189c",
+    "newParent": "054a67c2295fdd59443462cf907c2dd6d1479540",
+    "newTree": "8ab43168bb17371ee60c7bb134e017323b6d64fb",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/browser-linux.js",
+      "docs/course-audit/native-lesson-ne2-v4.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-ne2-browser.cjs",
+      "tests/native-ne2-guest.cjs",
+      "tests/native-ne2-presentation-browser.cjs",
+      "tests/native-ne2-summary.cjs",
+      "tests/native-ne2-worker.py",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test:native-ne2-presentation": [
+        "node tests/native-ne2-presentation-browser.cjs"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1516,
+      "archiveBytes": 1860141,
+      "archiveSha256": "5daa6ada8acebb2d4ca0920af4b7dfd0512ab1d5c484cc91ef07b9bf4b1356ef",
+      "manifestSha256": "de165b9a4359b5e04077a83c2525aea471c611a8203b700742d04a035e4f01af",
+      "archiveBlob": "be41a1a37cc92ffd2a3736cdc926e359473d0e7f",
+      "manifestBlob": "28b0ca805108a315e4e6ad894724df462cb66207"
+    }
+  },
+  {
+    "stage": 12,
+    "old": "f094e0c05002adae1464b8f8955373c8b34038cc",
+    "oldParent": "a7f3b744783c2c42c65400e7f9854c50e1ac3de0",
+    "oldTree": "d614e5966f29351d79f1539cb282770fa0739e4b",
+    "new": "02746e99a96c13d758d361bcf90802cef0c9d70d",
+    "newParent": "1f448c186d81d24c0da7871a6f5743d1ab32189c",
+    "newTree": "ea28574382e7569a3e0d9356601f81378bce7114",
+    "paths": [
+      "dist/native-ne3-routes.js",
+      "docs/native-ne3-preparation.md",
+      "tests/native-ne3-cases.json",
+      "tests/native-ne3-host.py",
+      "tests/native-ne3-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 13,
+    "old": "79f1d191d899995fc0bc2b398b92700645da54d5",
+    "oldParent": "f094e0c05002adae1464b8f8955373c8b34038cc",
+    "oldTree": "6d1a06a36a94158e656d0b213e486a3ca79523f7",
+    "new": "5c1e81862f36c5b1a8a2343ffaca07bd15e69a1f",
+    "newParent": "02746e99a96c13d758d361bcf90802cef0c9d70d",
+    "newTree": "aae812e2cb983c2eaf39f7a18fc052b667c43577",
+    "paths": [
+      "dist/native-ne3-routes.js",
+      "docs/native-ne3-preparation.md",
+      "tests/native-ne3-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 14,
+    "old": "be2bbf83218196ec0a062eee3800e72f126e4ae9",
+    "oldParent": "79f1d191d899995fc0bc2b398b92700645da54d5",
+    "oldTree": "72387b0e7346dd881e953c07a8cbf3958826c72c",
+    "new": "ae3adaeae84f49ea58de0fc95a4776cff12e78db",
+    "newParent": "5c1e81862f36c5b1a8a2343ffaca07bd15e69a1f",
+    "newTree": "845853b7bc8b3d9ac4f070f8fd8822ab7df8001f",
+    "paths": [
+      "dist/native-editor-ne4.js",
+      "docs/native-editor-ne4.md",
+      "tests/native-ne4-cases.json",
+      "tests/native-ne4-fixtures.py"
+    ]
+  },
+  {
+    "stage": 15,
+    "old": "bcb8c8b144723121cee4707ca5c6a80d7a7fd33b",
+    "oldParent": "be2bbf83218196ec0a062eee3800e72f126e4ae9",
+    "oldTree": "1bfbfaef9b27afdbe8538017925ab4bfe70818a3",
+    "new": "94ab9525e350ffd0795c5a59b196d7461a515de9",
+    "newParent": "ae3adaeae84f49ea58de0fc95a4776cff12e78db",
+    "newTree": "2e7055284f1e67ef173d3a028233b2886fe47c05",
+    "paths": [
+      "dist/native-editor-ne4.js",
+      "docs/native-editor-ne4.md",
+      "tests/native-ne4-fixtures.py"
+    ]
+  },
+  {
+    "stage": 16,
+    "old": "66c6682b2483cfb2d527e482aa34b67d75ca4f11",
+    "oldParent": "bcb8c8b144723121cee4707ca5c6a80d7a7fd33b",
+    "oldTree": "690446f83886890b6047e4a19cecbb61c69f4b22",
+    "new": "b631725a81c8273b0f5e8d30f48b12c69e7ec4f9",
+    "newParent": "94ab9525e350ffd0795c5a59b196d7461a515de9",
+    "newTree": "5f9ec620d7a1394c8b68125696500748b1aec93a",
+    "paths": [
+      "dist/native-ne5-routes.js",
+      "docs/course-audit/native-ne5-preparation.md",
+      "tests/native-ne5-cases.json",
+      "tests/native-ne5-host.py",
+      "tests/native-ne5-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 17,
+    "old": "8ee7f10bd793d147919da23ab2e6e180822b81a3",
+    "oldParent": "66c6682b2483cfb2d527e482aa34b67d75ca4f11",
+    "oldTree": "3fc26bc13e94c120d05ac7d83eaa09d8de959afa",
+    "new": "63322148964ecf2de3fb0826f88030f6cc266038",
+    "newParent": "b631725a81c8273b0f5e8d30f48b12c69e7ec4f9",
+    "newTree": "836cc4f45cebd5a93a9092721dc385f1518f5d64",
+    "paths": [
+      "dist/native-ne5-routes.js",
+      "docs/course-audit/native-ne5-preparation.md",
+      "tests/native-ne5-host.py",
+      "tests/native-ne5-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 18,
+    "old": "5d112d8100b302102844d16df227b6e501bf8950",
+    "oldParent": "8ee7f10bd793d147919da23ab2e6e180822b81a3",
+    "oldTree": "266d02284bc322f080272fe8f67bb8ea4695662b",
+    "new": "85bde1cef8246c43d7ba07cb7f6d118a0fb72f52",
+    "newParent": "63322148964ecf2de3fb0826f88030f6cc266038",
+    "newTree": "a400148eac4e110e1610e11548d869f49aa50d6c",
+    "paths": [
+      "dist/native-ne6-routes.js",
+      "docs/native-editor-ne6.md",
+      "tests/native-ne6-cases.json",
+      "tests/native-ne6-host.py",
+      "tests/native-ne6-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 19,
+    "old": "7d37e1ef3ad3d613ce8dc534ede46818a4d4e83a",
+    "oldParent": "5d112d8100b302102844d16df227b6e501bf8950",
+    "oldTree": "ea3d5abed5310dc5872bf651e1f3f01049819ab9",
+    "new": "022bc856c1f6f57e74d6a5a2c75af92a832935c9",
+    "newParent": "85bde1cef8246c43d7ba07cb7f6d118a0fb72f52",
+    "newTree": "237fe687b9d6d0cea0944f55bd1f08c4246ca7bc",
+    "paths": [
+      "dist/native-ne6-routes.js",
+      "docs/native-editor-ne6.md",
+      "tests/native-ne6-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 20,
+    "old": "f694865efe392e2f4be494b2bde411a6b44b1b49",
+    "oldParent": "7d37e1ef3ad3d613ce8dc534ede46818a4d4e83a",
+    "oldTree": "cbbed3a60caf1c31dbd0303a20f858c3609253ce",
+    "new": "57315f19ed7c8a0a70c9f845a22ff7b617a33cc0",
+    "newParent": "022bc856c1f6f57e74d6a5a2c75af92a832935c9",
+    "newTree": "c5a54960dc201cc306454540b82e03c73ff94899",
+    "paths": [
+      "dist/native-ne7-routes.js",
+      "docs/native-editor-ne7.md",
+      "tests/native-ne7-archive.py",
+      "tests/native-ne7-cases.json",
+      "tests/native-ne7-host.py",
+      "tests/native-ne7-route-data.cjs"
+    ]
+  },
+  {
+    "stage": 21,
+    "old": "80ce3d4cc8f81b09d9dbf7148d621e075b3a040b",
+    "oldParent": "f694865efe392e2f4be494b2bde411a6b44b1b49",
+    "oldTree": "97f4df14050f6d18daa7d21b2c49138b27ebcc37",
+    "new": "2325e8bc8317ba2689d2c9d1dcf9bdedaae7b1a0",
+    "newParent": "57315f19ed7c8a0a70c9f845a22ff7b617a33cc0",
+    "newTree": "7b2542accc83788c74877ee5f126609acc83b5c1",
+    "paths": [
+      "dist/native-ne7-routes.js",
+      "docs/native-editor-ne7.md"
+    ]
+  },
+  {
+    "stage": 22,
+    "old": "c99982fde323f5ff18ac6bbb893cef9d091af71c",
+    "oldParent": "80ce3d4cc8f81b09d9dbf7148d621e075b3a040b",
+    "oldTree": "7932f406d4723de020d2fff26082959fc4b1525d",
+    "new": "7b66b0fafd14c918ff74c74f14ebdcffb48cc74b",
+    "newParent": "2325e8bc8317ba2689d2c9d1dcf9bdedaae7b1a0",
+    "newTree": "f2dd9ad9ab5f4b397868a7d752f303cdbbd9dea5",
+    "paths": [
+      "dist/native-ne3-ne7-adapter.js",
+      "tests/native-ne3-ne7-adapter.cjs"
+    ]
+  },
+  {
+    "stage": 23,
+    "old": "71f8cd91e9c8b31bd3b6ec85a78890cc0ddf2afa",
+    "oldParent": "c99982fde323f5ff18ac6bbb893cef9d091af71c",
+    "oldTree": "1ff4e25c542e92c2bb2b5045fac9a933b11db8dd",
+    "new": "7a95d0e9a894d7ed220bc97c67d098b9870e452e",
+    "newParent": "7b66b0fafd14c918ff74c74f14ebdcffb48cc74b",
+    "newTree": "cc262dd6a1d64218913e483d7ae60afdfe524869",
+    "paths": [
+      "dist/native-ne3-ne7-adapter.js",
+      "tests/native-ne3-ne7-adapter.cjs"
+    ]
+  },
+  {
+    "stage": 24,
+    "old": "abfc35d390ac002866e8663c4f44c9e018df71d0",
+    "oldParent": "71f8cd91e9c8b31bd3b6ec85a78890cc0ddf2afa",
+    "oldTree": "2bd6bf32836126b198ca85f9bcf2ab4da640a95f",
+    "new": "2dedd5ecf83b86e531020fa9b48dd8e5037688d8",
+    "newParent": "7a95d0e9a894d7ed220bc97c67d098b9870e452e",
+    "newTree": "a71e72eb4a5b940c2b1633aec34143c9906c29ce",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz"
+    ],
+    "canonicalArchive": {
+      "files": 1520,
+      "archiveBytes": 1875270,
+      "archiveSha256": "c92fdab2256dd819dbd598464fbba968fb22ed3c83ad0dd03103f90498cde2df",
+      "manifestSha256": "c185386583b063e89a739edd156e338080a7be5d1e7962c4db6d9b3683d33109",
+      "archiveBlob": "e1242b4b6a8fd0cf408368be718b166a36ccbc36",
+      "manifestBlob": "098df859ed721909abb7e197e0b00e214051974d"
+    }
+  },
+  {
+    "stage": 25,
+    "old": "a258017947277742184e4dd10ae959ab61c8bb15",
+    "oldParent": "abfc35d390ac002866e8663c4f44c9e018df71d0",
+    "oldTree": "79bab0eb104d79c5bc65e9a8573299c0c3147a09",
+    "new": "b043e012953303e759669ffb83b6628ffaf3bf00",
+    "newParent": "2dedd5ecf83b86e531020fa9b48dd8e5037688d8",
+    "newTree": "1e8b731d83ffcfbe469005e463f969b2039354f1",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/assets/native-example-cases.json",
+      "dist/browser-linux.js",
+      "dist/course-style.css",
+      "dist/index.html",
+      "dist/linux/terminal.mjs",
+      "dist/readings.js",
+      "docs/course-audit/native-advanced-integration.md",
+      "docs/course-audit/shared-runtime.json",
+      "package.json",
+      "tests/native-advanced-adapter-worker.cjs",
+      "tests/native-advanced-browser.cjs",
+      "tests/native-advanced-cases.cjs",
+      "tests/native-advanced-guest.cjs",
+      "tests/native-advanced-host.cjs",
+      "tests/native-advanced-presentation-browser.cjs",
+      "tests/native-advanced-worker.py",
+      "tests/native-ne2-presentation-browser.cjs",
+      "tests/native-rollout-browser.cjs",
+      "tests/native-rollout-summary.cjs",
+      "tools/build_browser_linux.py",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "packageAdditions": {
+      "test:browser": [
+        "node tests/native-advanced-browser.cjs"
+      ],
+      "test:native-advanced-host": [
+        "node tests/native-advanced-host.cjs"
+      ],
+      "test:native-advanced-presentation": [
+        "node tests/native-advanced-presentation-browser.cjs"
+      ],
+      "test:native-advanced-guest": [
+        "node tests/native-advanced-guest.cjs"
+      ],
+      "test:native-advanced-guest-offline": [
+        "node tests/native-advanced-guest.cjs --offline"
+      ]
+    },
+    "canonicalArchive": {
+      "files": 1520,
+      "archiveBytes": 1875673,
+      "archiveSha256": "e85253ef80ef27d66ed2f5dd592ed7e88c281caaa14a1b73745907f19d9dea9a",
+      "manifestSha256": "3d77d79f583d374d4dc475635aef6abbdda631ce5b12ee5850d4b6fed20733b4",
+      "archiveBlob": "17e911f0f3604708da12119a71a74ead178521aa",
+      "manifestBlob": "2809ef2116f1100ca93503e65a6bc8c6e9e7d24e"
+    }
+  },
+  {
+    "stage": 26,
+    "old": "e985eba6ab589ba0bbcc2562defc4d2ca7235c6b",
+    "oldParent": "a258017947277742184e4dd10ae959ab61c8bb15",
+    "oldTree": "1dba557fa1d6f58cac1b383ff2244c4e6f84ec8a",
+    "new": "565dc59946cf1338199a498af7bcd1f67b58333b",
+    "newParent": "b043e012953303e759669ffb83b6628ffaf3bf00",
+    "newTree": "6312e9f4b176326a821e8dd31b8c3c4bbc46c1b4",
+    "paths": [
+      "dist/browser-linux.js",
+      "docs/course-audit/native-advanced-integration.md",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-advanced-adapter-worker.cjs",
+      "tests/native-advanced-browser.cjs",
+      "tests/native-advanced-presentation-browser.cjs"
+    ]
+  },
+  {
+    "stage": 27,
+    "old": "fcf6bc3c6e6b2b522639fe79f6043afabc798715",
+    "oldParent": "e985eba6ab589ba0bbcc2562defc4d2ca7235c6b",
+    "oldTree": "9a8f4756280b4322395e056bfb046c7840dca9bf",
+    "new": "39fa3c6a52b8e21d8f19655c9628d7ead16f6110",
+    "newParent": "565dc59946cf1338199a498af7bcd1f67b58333b",
+    "newTree": "26b6932de2dcad8df9643d283b9dca9fa5717fad",
+    "paths": [
+      "dist/browser-linux.js",
+      "docs/course-audit/native-advanced-integration.md",
+      "docs/course-audit/shared-runtime.json",
+      "tests/native-advanced-adapter-worker.cjs",
+      "tests/native-advanced-presentation-browser.cjs"
+    ]
+  },
+  {
+    "stage": 28,
+    "old": "666141cbd690ddc777812c4199db1e1ef23512cc",
+    "oldParent": "fcf6bc3c6e6b2b522639fe79f6043afabc798715",
+    "oldTree": "997e9275f4ec7a02b517656b4f6d58380d026a54",
+    "new": "15d6e36e4b0585add61430c5cc9411fdbe559374",
+    "newParent": "39fa3c6a52b8e21d8f19655c9628d7ead16f6110",
+    "newTree": "49cafdd792d7a74afd4839838e1d7635b3910f8d",
+    "paths": [
+      "dist/assets/c-foundry-browser-manifest.json",
+      "dist/assets/c-foundry-browser.tar.gz",
+      "dist/linux/native-exchange.mjs",
+      "docs/course-audit/shared-runtime.json",
+      "docs/native-editor-ne7.md",
+      "tests/native-advanced-guest.cjs",
+      "tests/native-build-capacity-receipt.cjs",
+      "tests/native-example-worker.py",
+      "tests/native-exchange.cjs",
+      "tests/native-guest-diagnostics.cjs",
+      "tools/local-linux/native_example_worker.py"
+    ],
+    "canonicalArchive": {
+      "files": 1520,
+      "archiveBytes": 1877354,
+      "archiveSha256": "35ce7a80fc056412725c6bb862df1e9cb36108bd48b18be58f4222c5bab3d716",
+      "manifestSha256": "f977a0f19a7b84a4f7f432645c10f7252a9122079c412d5703fe7fdacaf77f86",
+      "archiveBlob": "7022e3aec9f290597b7106d4a22dcefd1ccf2f6a",
+      "manifestBlob": "e9745998bf3a6627380e01e2be3861ef20eefe91"
+    }
+  },
+  {
+    "stage": 29,
+    "old": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+    "oldParent": "666141cbd690ddc777812c4199db1e1ef23512cc",
+    "oldTree": "1d651992d99ccfadde0812d462dc8353ddc578b7",
+    "new": "feb7c2fec62cb30396c758b310ff14f9c94947d2",
+    "newParent": "15d6e36e4b0585add61430c5cc9411fdbe559374",
+    "newTree": "60eae478516c1ae375c6e598de83ba1314c9b823",
+    "paths": [
+      "tests/native-build-capacity-receipt.cjs",
+      "tests/native-exchange.cjs"
+    ]
+  },
+  {
+    "stage": 30,
+    "old": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "oldParent": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+    "oldTree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138",
+    "new": "a028d418bf5e03d98e2bf96245c5710ee24a2501",
+    "newParent": "feb7c2fec62cb30396c758b310ff14f9c94947d2",
+    "newTree": "3ec789d015410c3c1c97d3931e3190f943c8d232",
+    "paths": [
+      "tests/native-advanced-guest.cjs",
+      "tests/native-guest-transcript-test.cjs",
+      "tests/native-guest-transcript.cjs"
+    ]
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "scope": "Local exact immutable evidence-only backup; no normal branch publication",
+  "base": "81de21aaaed914cd3c5d87699bf9b971a6b2b9b9",
+  "final": "a028d418bf5e03d98e2bf96245c5710ee24a2501",
+  "tree": "3ec789d015410c3c1c97d3931e3190f943c8d232",
+  "inventory": [
+    {
+      "name": "sol236-native160-on-actual161-ordered.bundle",
+      "sha256": "2668f1cbc65bf15e05b51b0b04c1dbe2c5c9fb204e20162573223d5ed7733282",
+      "bytes": 4603192,
+      "parts": [
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-on-actual161-ordered.bundle.part-000",
+          "blob": "6b0a9c58e9f594bb29f05995005991d7285c7d7a",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-on-actual161-ordered.bundle.part-001",
+          "blob": "b7cb5b492c2b89d7f9e64544f65834eda925d956",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-on-actual161-ordered.bundle.part-002",
+          "blob": "4f8e6604138cdd9c6137b006601c3f50d644be59",
+          "bytes": 1457464
+        }
+      ]
+    },
+    {
+      "name": "sol236-native160-reanchor-handoff.md",
+      "sha256": "23c6d6bd8eb56f7f632053e5b68721ed8af6c7fd09a5a4c5eed664820ffaebce",
+      "bytes": 6561,
+      "parts": [
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-reanchor-handoff.md",
+          "blob": "df80c15002cf76dc1c5973d4ad2f8ff78f4c0801",
+          "bytes": 6561
+        }
+      ]
+    },
+    {
+      "name": "sol236-native160-reanchor-manifest.json",
+      "sha256": "dbe4779b42c54ac24e354dcc8d85903a38ef2192e014d6accfa0e2f1a66fe294",
+      "bytes": 37531,
+      "parts": [
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-reanchor-manifest.json",
+          "blob": "76353ec5f84ae7e3ae0dc7fb8f96c56b03f5be79",
+          "bytes": 37531
+        }
+      ]
+    },
+    {
+      "name": "sol236-native160-stage-manifest.json",
+      "sha256": "4fb03a732564db496d7ba69d4f509b49a1199a33001bb5d1704a58edc5b036d1",
+      "bytes": 27889,
+      "parts": [
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-stage-manifest.json",
+          "blob": "6e1f97555d7ebd30210800b77416ecc7ebe99dc3",
+          "bytes": 27889
+        }
+      ]
+    },
+    {
+      "name": "sol236-native160-ordered-independent-technical-review.md",
+      "sha256": "954e6a66df1f5e09db664e37414ddd0d82a2dd3084d04deb482259dbcda22847",
+      "bytes": 2653,
+      "parts": [
+        {
+          "path": "epoch-216/native-160-actual161-ordered-reanchor/sol236-native160-ordered-independent-technical-review.md",
+          "blob": "2e0fca6ccc69edfcd977d6e37402374ed8029d76",
+          "bytes": 2653
+        }
+      ]
+    }
+  ]
+}
