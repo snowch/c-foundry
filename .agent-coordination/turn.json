@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 216,
+  "epoch": 217,
   "status": "RUNNING",
-  "run_id": "implementation-2026-12-06T12:10:11.000Z",
+  "run_id": "implementation-2026-12-07T05:07:32.000Z",
   "role": "implementation",
-  "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-07T03:41:45.000Z",
-  "expires_at": "2026-12-07T04:11:45.000Z",
+  "started_at": "2026-12-07T05:07:32.000Z",
+  "heartbeat_at": "2026-12-07T05:07:32.000Z",
+  "expires_at": "2026-12-07T05:37:32.000Z",
   "finished_at": null,
-  "outcome": "Actual #161/F5 verified live8cdf release72bafa. Actual #162 consolidated exact head974ff1b/tree1a9c integratedf580ad2 current published8cdf, both remote independent content approvals, fresh run47742083779 21 successful/10 active, no failure; all36 success+PR deploy skipped/actual raw and material wall required before guarded merge. Actual paired reuse all3 PASS but measured slower, no adoption. Native NE6 fresh actual21/21 PASS, NE7 actual210 timeout still HOLD. Native companion actual all4+union47741253893 PASS, warm52–85s scoped, local default integration approved design/author, no default claim. GPU actual13/214 PASS. Normal large curriculum branch auth blocker unchanged.",
+  "outcome": "Recovered expired epoch216 via schema-2 CAS; #162 exact 974ff1b, actual fresh run47742083779 all36 required success, independent terminal gate PASS 48m43 versus105m17; independent merge authority to revalidate exact current head/main/checks then guarded merge. Curriculum transport HOLD remains.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -507,7 +507,16 @@
       "revoked_at": "2026-12-06T12:10:11.000Z",
       "reason": "Schema-2 lease expired during read-only production monitoring; prior process completion not asserted. Actual main and open PR state rechecked; owner requested safe parallel delivery.",
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
+    },
+    {
+      "revoked_run_id": "implementation-2026-12-06T12:10:11.000Z",
+      "role": "implementation",
+      "epoch": 216,
+      "started_at": "2026-12-06T12:10:11.000Z",
+      "revoked_at": "2026-12-07T05:07:32.000Z",
+      "reason": "Schema-2 lease expired during actual CI monitoring; prior process completion not asserted. Current open #162 exact head/base and independent terminal qualification rechecked; owner requested continued autonomous guarded delivery.",
+      "previous_blob_sha": "b71d0ec11ed1bf2302c7380282e5412c47402506"
     }
   ],
-  "updated_at": "2026-12-07T03:41:45.000Z"
+  "updated_at": "2026-12-07T05:07:32.000Z"
 }
