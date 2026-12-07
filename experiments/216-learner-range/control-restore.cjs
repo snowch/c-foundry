@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),api=require('./runtime.cjs');
+const dir=process.argv[2],read=x=>JSON.parse(fs.readFileSync(path.join(dir,x),'utf8')),clone=x=>JSON.parse(JSON.stringify(x));
+const frames=read('tinydb-restored-framed-guest.json'),profile=read('tinydb-project-profile-restored.json'),evidence=read('c-self-hosted.json'),boot=read('guest-input-libraries.json');
+function reject(name,f){assert.throws(f);console.log('REJECT '+name);}
+api.bootstrapEvidence(boot);api.restoredFrames(frames);
+const totals=api.restoredProfile(profile);api.offlineProof(evidence.offline,evidence.output,false);
+console.log('PASS historical actual fresh restore (diagnostic only)',totals.linkedInvocations,totals.translationUnits,totals.objectReuse.freshLinks);
+reject('old historical offline evidence is not new pilot host-denial proof',()=>api.offlineProof(evidence.offline,evidence.output));
+reject('missing actual restored frame',()=>api.restoredFrames({...frames,stages:frames.stages.slice(1)}));
+reject('duplicated actual restored frame',()=>api.restoredFrames({...frames,stages:[...frames.stages,frames.stages[0]]}));
+let bad=clone(frames);bad.stages[0].capture.lines=bad.stages[0].capture.lines.filter(x=>!x.endsWith(': OK'));bad.stages[0].capture.raw=bad.stages[0].capture.raw.replace(/^.*: OK\r?\n/m,'');
+reject('omitted exact restored source digest result',()=>api.restoredFrames(bad));
+bad=clone(profile);bad.records[0].input_sha256[bad.records[0].inputs[0]]='0'.repeat(64);
+reject('wrong actual restored learner input digest',()=>api.restoredProfile(bad));
+bad=clone(profile);bad.records[0].object_reuse.linked=false;
+reject('no fresh actual restore link',()=>api.restoredProfile(bad));
+bad=clone(profile);bad.records[0].object_reuse.scope='foundry-restored-objects-'+'a'.repeat(32);
+reject('wrong private restore scope',()=>api.restoredProfile(bad));
+bad=clone(evidence);bad.offline.responsesServed.push('/unexpected');reject('origin response during offline',()=>api.offlineProof(bad.offline,bad.output,false));
+bad=clone(evidence);bad.offline.checkpoints.pop();reject('missing offline phase',()=>api.offlineProof(bad.offline,bad.output,false));
+reject('omitted archive upload negative marker',()=>api.offlineProof(evidence.offline,evidence.output.replaceAll('__RENAMED_ARCHIVE_NOT_RESTORABLE__','missing'),false));
+bad=clone(boot);bad.stages[0].capture.lines=bad.stages[0].capture.lines.filter(x=>!x.startsWith('libffi '));bad.stages[0].capture.raw=bad.stages[0].capture.raw.replace(/^libffi .*\r?\n/m,'');
+reject('omitted actual bootstrap library oracle',()=>api.bootstrapEvidence(bad));
+console.log('PASS historical restore and negative controls only; no newly executed offline pilot');

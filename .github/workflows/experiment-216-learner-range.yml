@@ -1,0 +1,298 @@
+name: Optional TinyDB learner range experiment (not required)
+
+# Isolated branch push only. No PR, main, deployment, or protection change.
+on:
+  push:
+    branches: [experiment/216-learner-part-range]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_SHA: '1ddfd405ad73c67124773b62ab621124b25cd73f'
+  PILOT_PATH: .pilot-launcher/experiments/216-learner-range
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      site: ${{ steps.pack.outputs.site }}
+      tar_sha: ${{ steps.pack.outputs.tar_sha }}
+    steps:
+      - name: Check out immutable current course source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Check out exact optional launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .pilot-launcher
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies
+        run: npm ci
+      - name: Select locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Read exact cached immutable Linux inputs only
+        id: locked-input-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Read predecessor cache only when needed
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Discard any generated cache state and verify locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build exactly once from immutable source
+        run: npm run build
+      - name: Generate exact optional runner and pack common verified site
+        id: pack
+        run: |
+          set -euo pipefail
+          python3 "$PILOT_PATH/generate.py" .
+          python3 "$PILOT_PATH/site_bundle.py" pack "$RUNNER_TEMP/learner-range-site"
+      - name: Prepare genuine source-only predecessor exports in real fresh guest
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node tests/local-learner-range.generated.cjs prepare "$RUNNER_TEMP/learner-range-out" "$nonce" 2>&1 | tee "$RUNNER_TEMP/prepare.log"
+      - name: Verify exact site and source after predecessor export
+        env:
+          EXPECTED_SITE: ${{ steps.pack.outputs.site }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/pages_ci.py verify-site
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Upload common exact current-run site
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-site/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Upload fresh predecessor source archives and raw receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-out/prepare/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 3
+      - name: Upload raw preparation failures (never proof)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-diagnostic-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-range-out/prepare/
+            ${{ runner.temp }}/prepare.log
+          if-no-files-found: ignore
+          retention-days: 3
+
+  ranges:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [part5, part6, part11a, part11b]
+    steps:
+      - name: Check out immutable current course source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Check out exact optional launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .pilot-launcher
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Download one common current-run exact site
+        uses: actions/download-artifact@v4
+        with:
+          name: learner-range-site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-site
+      - name: Independently unpack and verify common site
+        env:
+          EXPECTED_SITE: ${{ needs.prepare.outputs.site }}
+          EXPECTED_TAR: ${{ needs.prepare.outputs.tar_sha }}
+        run: |
+          set -euo pipefail
+          python3 "$PILOT_PATH/generate.py" .
+          python3 "$PILOT_PATH/site_bundle.py" unpack "$RUNNER_TEMP/learner-range-site" "$EXPECTED_SITE" "$EXPECTED_TAR"
+      - name: Download genuine current-run predecessor source exports
+        if: matrix.lane != 'part5'
+        uses: actions/download-artifact@v4
+        with:
+          name: learner-range-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-out/prepare
+      - name: Run exact current learner checkpoint range in separate fresh guest
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node tests/local-learner-range.generated.cjs lane "$LANE" "$RUNNER_TEMP/learner-range-out" "$nonce" 2>&1 | tee "$RUNNER_TEMP/lane.log"
+      - name: Verify exact site and source after range
+        env:
+          EXPECTED_SITE: ${{ needs.prepare.outputs.site }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/pages_ci.py verify-site
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Upload actual raw range proof and terminal source-only archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-lane-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/learner-range-out/${{ matrix.lane }}/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 3
+      - name: Upload raw lane failure evidence (never proof)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-range-out/${{ matrix.lane }}/
+            ${{ runner.temp }}/lane.log
+          if-no-files-found: ignore
+          retention-days: 3
+
+  union-and-final-restore:
+    needs: [prepare, ranges]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Fail closed on any absent or failed preparation/range
+        env:
+          PREP_RESULT: ${{ needs.prepare.result }}
+          RANGE_RESULT: ${{ needs.ranges.result }}
+        run: |
+          test "$PREP_RESULT" = success
+          test "$RANGE_RESULT" = success
+      - name: Check out immutable current course source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Check out exact optional launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .pilot-launcher
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Download common current-run exact site
+        uses: actions/download-artifact@v4
+        with:
+          name: learner-range-site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-site
+      - name: Independently unpack and verify exact site
+        env:
+          EXPECTED_SITE: ${{ needs.prepare.outputs.site }}
+          EXPECTED_TAR: ${{ needs.prepare.outputs.tar_sha }}
+        run: |
+          set -euo pipefail
+          python3 "$PILOT_PATH/generate.py" .
+          python3 "$PILOT_PATH/site_bundle.py" unpack "$RUNNER_TEMP/learner-range-site" "$EXPECTED_SITE" "$EXPECTED_TAR"
+      - name: Download genuine current-run predecessor exports
+        uses: actions/download-artifact@v4
+        with:
+          name: learner-range-prepare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-range-out/prepare
+      - name: Download all four exact current-run range artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: learner-range-lane-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/learner-range-downloads
+          merge-multiple: false
+      - name: Verify exact archive lineage, all 60 learner links and 605 TUs
+        run: |
+          set -euo pipefail
+          export LANES="$RUNNER_TEMP/learner-range-downloads"
+          export DEST="$RUNNER_TEMP/learner-range-out"
+          python3 - <<'PY'
+          import os,pathlib
+          root=pathlib.Path(os.environ['LANES']); dest=pathlib.Path(os.environ['DEST'])
+          prefix='learner-range-lane-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'
+          names=['part5','part6','part11a','part11b']
+          assert set(p.name for p in root.iterdir())=={prefix+n for n in names}
+          assert set(p.name for p in dest.iterdir())=={'prepare'}
+          for n in names:(root/(prefix+n)).rename(dest/n)
+          PY
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node "$PILOT_PATH/runtime.cjs" union "$DEST" "$nonce" | tee "$RUNNER_TEMP/learner-union.json"
+      - name: Actual fresh offline recovery from genuine final source-only lane export (distinct pilot)
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node tests/local-learner-range-restore.generated.cjs "$RUNNER_TEMP/learner-range-out/part11b" "$RUNNER_TEMP/learner-union.json" "$RUNNER_TEMP/learner-range-final-restore" "$nonce" 2>&1 | tee "$RUNNER_TEMP/final-restore.log"
+      - name: Independently verify fresh offline restored 17 links, 166 TUs and current source bytes
+        env:
+          EXPECTED_SITE: ${{ needs.prepare.outputs.site }}
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node "$PILOT_PATH/runtime.cjs" verify-restore "$RUNNER_TEMP/learner-range-final-restore" "$nonce" "$RUNNER_TEMP/learner-union.json" | tee "$RUNNER_TEMP/learner-restore-verified.json"
+          python3 .github/scripts/pages_ci.py verify-site
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Upload independent union and distinct final source-only offline recovery evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-final-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/learner-union.json
+            ${{ runner.temp }}/learner-restore-verified.json
+            ${{ runner.temp }}/learner-range-final-restore/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Upload raw union/restore failure evidence (never proof)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-range-diagnostic-final-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-union.json
+            ${{ runner.temp }}/learner-range-final-restore/
+            ${{ runner.temp }}/final-restore.log
+          if-no-files-found: ignore
+          retention-days: 3
