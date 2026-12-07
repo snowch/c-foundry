@@ -1,0 +1,58 @@
+{
+  "status": "Corrected optional branch-only read-only reference-range pilot, exact current raw schema; independent review/resource authorization required; no remote author mutation",
+  "supersedes": "00daa520b7bb49177191041895d6042582b76615",
+  "branch": "experiment/216-reference-ranges",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "commit": "4cd31a1f7740e8a1d6a2d0532f08157b13ec7e1b",
+  "tree": "44abbc03c60ff5e1a6a3fb0af64898d105c328f7",
+  "soleParent": "cda543055b36840c1630209bb026e9f912623132",
+  "ref": "refs/heads/experiment/216-reference-ranges",
+  "source": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "sourceTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "files": [
+    {
+      "path": ".github/workflows/reference-ranges-experiment.yml",
+      "mode": "100644",
+      "bytes": 14377,
+      "sha256": "a7a744b54d051ef96d7f30aa33ac6f1f5f3ea02a21b911d0dbcdf46aec821e70",
+      "gitBlob": "2d8d1690b488ee47b1ecd40c3d7a31b924f881e1"
+    },
+    {
+      "path": "experiments/reference-ranges/README.md",
+      "mode": "100644",
+      "bytes": 8769,
+      "sha256": "a1c41d29faf77fed8bccbca1f0ce44c5fb436ec7f633ccaa89ae99a4ebce6a5b",
+      "gitBlob": "7cd80afb7ca8c3526a479bbc2c701c3390452fbf"
+    },
+    {
+      "path": "experiments/reference-ranges/adapter.cjs",
+      "mode": "100644",
+      "bytes": 20930,
+      "sha256": "bd3b52da30feef27a59d9f752c8996f31f0de8e1c65eabe0fd7a0ec78c649401",
+      "gitBlob": "e0b8a6914df324fbef7b9c7ae9f0135aedf8de1a"
+    },
+    {
+      "path": "experiments/reference-ranges/lock.json",
+      "mode": "100644",
+      "bytes": 9094,
+      "sha256": "456813e5cc2b67be2f53864071bd437d72e05f1ae03d2964b746e974d4764839",
+      "gitBlob": "cdae3c6998de38d792d618d115b9a89689a3eb1b"
+    },
+    {
+      "path": "experiments/reference-ranges/reference_pilot.py",
+      "mode": "100644",
+      "bytes": 17377,
+      "sha256": "c779d3fbc0a1c77de36e1c09867e57d75c4cb5071e98f42f3da9db2c8abbea2e",
+      "gitBlob": "1512d57691efd6601f0882b47482acc5a121908b"
+    }
+  ],
+  "reference-ranges.bundle": {
+    "bytes": 21293,
+    "sha256": "ab4c80c09b1bb12726a3b7e61d80837d9d3d7958791286072784e28358741a91"
+  },
+  "reference-ranges.patch": {
+    "bytes": 73049,
+    "sha256": "0582388b4219324d363fea64e55709c3f762a51a2474274535070ce92012ca22"
+  }
+}

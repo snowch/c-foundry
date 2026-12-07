@@ -1,0 +1,10 @@
+PASS actual raw reference range union, original full callback/profile/source/header oracle (replay only): {"compileLinkMs":3902955.6000000006,"testRunMs":5964.2999979999995,"translationUnits":332,"linkedInvocations":34,"projectHeaderSnapshots":816,"repeatedUnitCandidates":110}
+PASS actual retained corrected required reference artifact fixture 16019142196 exact original profile/callback union
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent learner_object_trial
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent unknown extension
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent original object_reuse
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent missing key
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent non-reference role
+REJECTED actual raw+report coherent mutation in lane AND full union: coherent invalid measurement type
+PASS actual raw reference range union, original full callback/profile/source/header oracle (replay only): {"compileLinkMs":3902955.6000000006,"testRunMs":5964.2999979999995,"translationUnits":332,"linkedInvocations":34,"projectHeaderSnapshots":816,"repeatedUnitCandidates":110}
+PASS restored exact actual retained partition evidence34/332/816 with 42 unique frame/profile nonces, original oracle intact
