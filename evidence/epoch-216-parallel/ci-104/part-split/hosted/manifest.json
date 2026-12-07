@@ -1,0 +1,56 @@
+{
+  "scope": "Corrected optional branch-only real hosted CI part split, original immutable cache paths preserved, not required gate; independent review before publication, no remote writes by author",
+  "supersedes": "5580e469f0a2df273e4bbd9f7df595780613e278",
+  "branch": "experiment/216-ci-part-split",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "commit": "ae806310140000766198b55ed3df292d4c138562",
+  "tree": "4e3b28d3a7c49784317f47dbdf6133a17d9176d6",
+  "soleParent": "cda543055b36840c1630209bb026e9f912623132",
+  "ref": "refs/heads/experiment/216-ci-part-split",
+  "files": [
+    {
+      "path": ".github/workflows/ci-part-split-experiment.yml",
+      "mode": "100644",
+      "bytes": 16486,
+      "sha256": "74f04d427cca282b25370cf00868352de9ecaab4fb737b438cb97eb678517b35",
+      "gitBlob": "6d70d634645a389722ddea6e375fc36cbf65621b"
+    },
+    {
+      "path": "experiments/ci-part-split/README.md",
+      "mode": "100644",
+      "bytes": 8902,
+      "sha256": "94096d881b8f2270c147451d8a21b78a88a1a11c52f48aa45dc8e82fefe36d97",
+      "gitBlob": "f79f6d5ea9eaaef08299f415fc5b90a18e6a55fe"
+    },
+    {
+      "path": "experiments/ci-part-split/manifest.json",
+      "mode": "100644",
+      "bytes": 17202,
+      "sha256": "4ae96f0ea27c51557178ead6c65cc405da3dd63e36a166311595a3c754c6bd1e",
+      "gitBlob": "76e8231cfb6944badf0feb9374d0da0e577bf950"
+    },
+    {
+      "path": "experiments/ci-part-split/part_pilot.py",
+      "mode": "100644",
+      "bytes": 16557,
+      "sha256": "8d8a6675ce5fa4db270da9fbb9744ac64f1bafee8e7240819b8b1d0cf91978f6",
+      "gitBlob": "ce5a6bdde893329bebf44aa1b280681e73a20e1e"
+    },
+    {
+      "path": "experiments/ci-part-split/timing_report.py",
+      "mode": "100644",
+      "bytes": 5578,
+      "sha256": "97c5125e73a10266a20f313387a6d96cd3f3658bff8a8f2bb4ff057950e49c6f",
+      "gitBlob": "86312e3a216024284d408e341f4eb8d52feec85a"
+    }
+  ],
+  "ci-part-split-experiment.bundle": {
+    "bytes": 18776,
+    "sha256": "bd27bf6c900fa54ccfa3c8f0df99f8b87afb2656d998522e643d109e573d4885"
+  },
+  "ci-part-split-experiment.patch": {
+    "bytes": 67455,
+    "sha256": "48e65d0fd5b06e1c08053af4748a3d062b3022472cb7182f7faec8ad052b1924"
+  }
+}

@@ -1,0 +1,15 @@
+PASS synthetic unit control union structural positive only; predecessor/terminal archive metadata may differ, exact source state must match
+REJECT wrong run nonce
+REJECT wrong common site
+REJECT wrong predecessor archive bytes
+REJECT wrong predecessor edit digest
+REJECT wrong lane terminal source state
+REJECT omitted stage receipt
+REJECT duplicated actual guest nonce
+REJECT omitted project range
+REJECT omitted separate actual download receipt
+REJECT wrong actual raw profile digest
+REJECT restore occurred before prep completed
+REJECT missing raw predecessor frame
+REJECT duplicated guest bootstrap frame
+PASS local union unit controls only (never actual guest evidence)

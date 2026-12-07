@@ -1,0 +1,87 @@
+{
+  "scope": "Local optional isolated branch-only learner checkpoint-range experiment; required workflows unchanged; no remote mutation; HOLD pending independent review and actual run",
+  "base": "cda543055b36840c1630209bb026e9f912623132",
+  "baseTree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "sourcePin": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "sourcePinTree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b",
+  "commit": "099857c54d2391ad08b7063b2682243981eef05e",
+  "tree": "6d621586f4eef81f8cc8bf5a7f2938a1947fc02b",
+  "ref": "refs/heads/local/epoch216-learner-part-range",
+  "optionalBranch": "experiment/216-learner-part-range",
+  "files": [
+    {
+      "path": ".github/workflows/experiment-216-learner-range.yml",
+      "bytes": 12836,
+      "sha256": "0a15dcd8ad9b880c5fae050b9fa5e3a96bbfe783f58aeda89bafa252c2bf67b1",
+      "gitBlob": "1024cabc868a445a1fe41f2ac91736b8e35dcdbd"
+    },
+    {
+      "path": "experiments/216-learner-range/README.md",
+      "bytes": 12806,
+      "sha256": "0933b0d0e06004b66a0e10d98eff703cf5bd04c4c4e5ff6f9b63fc23979fdbce",
+      "gitBlob": "b78b70df493fcfd3b32cb077511d4826e10dd9df"
+    },
+    {
+      "path": "experiments/216-learner-range/archive.py",
+      "bytes": 3418,
+      "sha256": "63fd6dd617c0d3280aed4bc24f81d9c2ba4fc1d3cd24cf72da91c1b7175fb487",
+      "gitBlob": "b612550cd2eb8e4364545ecf11766a653c7a1383"
+    },
+    {
+      "path": "experiments/216-learner-range/control-archives.py",
+      "bytes": 2766,
+      "sha256": "9b8393760478ccaf22a406385e979e744c933a0d7ba414e3c1c79c582922cbd4",
+      "gitBlob": "0652eccde4da69fb5cadbb4bf15c8a45ab18de2d"
+    },
+    {
+      "path": "experiments/216-learner-range/control-profile.cjs",
+      "bytes": 5414,
+      "sha256": "97edf42b19ca601e5b70cb4571a84c251be1ec49b5f3a8ab024182dbe47f1b69",
+      "gitBlob": "6dff0e1430e0fb47d77fe0ba6c917fc7fa09afab"
+    },
+    {
+      "path": "experiments/216-learner-range/control-restore.cjs",
+      "bytes": 2766,
+      "sha256": "2407712ab5af4788f341164d3d8a0aeda464ecf08d0de753f5525e2b0b828bc5",
+      "gitBlob": "ff68672b41a32ada04796c82d25d089d0522b009"
+    },
+    {
+      "path": "experiments/216-learner-range/control-site.py",
+      "bytes": 4222,
+      "sha256": "e6840062f118cdd948c1095f580ecc5726142b6bed87e44c88f6a4026f6783d2",
+      "gitBlob": "3a4ffa2d958c1c7801cf98fdab6f3071f3151654"
+    },
+    {
+      "path": "experiments/216-learner-range/control-union.cjs",
+      "bytes": 8511,
+      "sha256": "ea4efd307b502ed74ad7cfd0b4273d741be0bcf8f3b0b6727bb8c74cc6c69612",
+      "gitBlob": "a63d7289fa1129ebc91f8944fb6723c92aefa3da"
+    },
+    {
+      "path": "experiments/216-learner-range/generate.py",
+      "bytes": 7209,
+      "sha256": "2229f66e8511b274a3a3825d2c4cefc04ac23e7aecf988e1e0a63e4c697bc9fb",
+      "gitBlob": "d1bdec8d3da6706ee0e2d53b42b203a79e5e3f57"
+    },
+    {
+      "path": "experiments/216-learner-range/runtime.cjs",
+      "bytes": 34560,
+      "sha256": "fb1d3e6dd1e062ab88d05c8d00785170a878b4b36b1598d8caa2d6609cfc04d6",
+      "gitBlob": "cde276ef9c3437dad11a877035af0f659f343287"
+    },
+    {
+      "path": "experiments/216-learner-range/site_bundle.py",
+      "bytes": 4260,
+      "sha256": "5820a915cd9e1c5806f9a84b4d88c54b2f603249deaed91bd4b536f34d710460",
+      "gitBlob": "db63a39063aa8fb48067e2944a1651efd8d75866"
+    }
+  ],
+  "learner-part-range.patch": {
+    "bytes": 102773,
+    "sha256": "10941c9f328fdb174d9fbfa1d8acada0f67cd7f8f77e43df8220d0cc6a203a24"
+  },
+  "learner-part-range.bundle": {
+    "bytes": 34790,
+    "sha256": "b8012d14b0d58b4031b27f8f1930fda3d89ffaff02d5d22bfd3ccf96a7f2fdd8"
+  }
+}

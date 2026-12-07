@@ -1,0 +1,13 @@
+PASS historical actual fresh restore (diagnostic only) 17 166 17
+REJECT old historical offline evidence is not new pilot host-denial proof
+REJECT missing actual restored frame
+REJECT duplicated actual restored frame
+REJECT omitted exact restored source digest result
+REJECT wrong actual restored learner input digest
+REJECT no fresh actual restore link
+REJECT wrong private restore scope
+REJECT origin response during offline
+REJECT missing offline phase
+REJECT omitted archive upload negative marker
+REJECT omitted actual bootstrap library oracle
+PASS historical restore and negative controls only; no newly executed offline pilot

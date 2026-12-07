@@ -1,0 +1,30 @@
+test_existing_original_cache_relocated_to_exact_source (__main__.CacheShellTests.test_existing_original_cache_relocated_to_exact_source) ... ok
+test_linked_staging_directory_rejected (__main__.CacheShellTests.test_linked_staging_directory_rejected) ... ok
+test_preexisting_source_cache_rejected (__main__.CacheShellTests.test_preexisting_source_cache_rejected) ... ok
+test_completed_union_gives_final_actual_wall (__main__.TimingTests.test_completed_union_gives_final_actual_wall) ... ok
+test_duplicate_role_rejected (__main__.TimingTests.test_duplicate_role_rejected) ... ok
+test_missing_job_rejected (__main__.TimingTests.test_missing_job_rejected) ... ok
+test_observed_queue_runner_step_and_partial_wall (__main__.TimingTests.test_observed_queue_runner_step_and_partial_wall) ... ok
+test_reused_old_created_at_raises (__main__.TimingTests.test_reused_old_created_at_raises) ... ok
+test_skipped_never_synthesizes_runner_time (__main__.TimingTests.test_skipped_never_synthesizes_runner_time) ... ok
+test_success_without_steps_rejected (__main__.TimingTests.test_success_without_steps_rejected) ... ok
+test_wrong_attempt_rejected (__main__.TimingTests.test_wrong_attempt_rejected) ... ok
+test_builder_failure_cannot_be_masked_by_valid_receipts (__main__.UnionShellTests.test_builder_failure_cannot_be_masked_by_valid_receipts) ... ok
+test_extra_lane_directory (__main__.UnionShellTests.test_extra_lane_directory) ... ok
+test_happy_path_reaches_report (__main__.UnionShellTests.test_happy_path_reaches_report) ... ok
+test_matrix_failure_cannot_be_masked (__main__.UnionShellTests.test_matrix_failure_cannot_be_masked) ... ok
+test_missing_lane_receipt (__main__.UnionShellTests.test_missing_lane_receipt) ... ok
+test_wrong_artifact_digest_metadata (__main__.UnionShellTests.test_wrong_artifact_digest_metadata) ... ok
+test_wrong_attempt_builder_metadata (__main__.UnionShellTests.test_wrong_attempt_builder_metadata) ... ok
+test_wrong_lane_attempt_metadata (__main__.UnionShellTests.test_wrong_lane_attempt_metadata) ... ok
+test_all_shell_blocks_parse (__main__.WorkflowTests.test_all_shell_blocks_parse) ... ok
+test_cache_uses_original_root_relative_paths (__main__.WorkflowTests.test_cache_uses_original_root_relative_paths) ... ok
+test_dependency_and_artifact_map (__main__.WorkflowTests.test_dependency_and_artifact_map) ... ok
+test_exact_pins_and_one_source (__main__.WorkflowTests.test_exact_pins_and_one_source) ... ok
+test_exact_triggers_and_permissions (__main__.WorkflowTests.test_exact_triggers_and_permissions) ... ok
+test_no_deploy_no_new_cache_no_full_worker_build (__main__.WorkflowTests.test_no_deploy_no_new_cache_no_full_worker_build) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.187s
+
+OK

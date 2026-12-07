@@ -1,0 +1,48 @@
+test_added_asset (__main__.ArtifactTests.test_added_asset) ... ok
+test_bad_artifact_path_and_duplicate (__main__.ArtifactTests.test_bad_artifact_path_and_duplicate) ... ok
+test_bad_asset (__main__.ArtifactTests.test_bad_asset) ... ok
+test_build_receipt_mismatch (__main__.ArtifactTests.test_build_receipt_mismatch) ... ok
+test_builder_runs_once_and_nonce_differs (__main__.ArtifactTests.test_builder_runs_once_and_nonce_differs) ... Pilot build timing: {"status": "success", "elapsed_seconds": 0.0}
+Pilot initial site verification seconds: 0.0
+Pilot artifact packing seconds: 0.0
+Pilot final source/site/artifact verification seconds: 0.0
+Pilot site tar bytes: 10240
+build_receipt_sha256=178217a44a6476d7095e26f74060b217d24aabae11c22d6f7f614d51142ed29e
+site=9dbcc97a13465f6a6591bfe69cb08f6015a0369f8d1a6bedd2e6da9940b137a0
+ok
+test_corrupt_artifact_rejected_before_unpack (__main__.ArtifactTests.test_corrupt_artifact_rejected_before_unpack) ... ok
+test_deterministic_roundtrip (__main__.ArtifactTests.test_deterministic_roundtrip) ... ok
+test_failure_cannot_be_success_receipt (__main__.ArtifactTests.test_failure_cannot_be_success_receipt) ... ok
+test_incomplete_lane_result_rejected (__main__.ArtifactTests.test_incomplete_lane_result_rejected) ... ok
+test_lane_mutated_site_no_success_receipt (__main__.ArtifactTests.test_lane_mutated_site_no_success_receipt) ... Pilot artifact restore and verification seconds: 0.001
+ok
+test_lane_runner_fails_and_clears_optional_site_override (__main__.ArtifactTests.test_lane_runner_fails_and_clears_optional_site_override) ... ok
+test_lane_runner_postchecks_before_receipt (__main__.ArtifactTests.test_lane_runner_postchecks_before_receipt) ... Pilot artifact restore and verification seconds: 0.001
+Pilot final source/site verification seconds: 0.0
+ok
+test_same_head_previous_execution_rejected (__main__.ArtifactTests.test_same_head_previous_execution_rejected) ... ok
+test_union_receipts (__main__.ArtifactTests.test_union_receipts) ... ok
+test_worker_digest_changes (__main__.ArtifactTests.test_worker_digest_changes) ... ok
+test_wrong_commit (__main__.ArtifactTests.test_wrong_commit) ... ok
+test_wrong_lane_artifact_fails (__main__.ArtifactTests.test_wrong_lane_artifact_fails) ... ok
+test_build_or_package_lifecycle_changed (__main__.PlanTests.test_build_or_package_lifecycle_changed) ... ok
+test_duplicate_same_lane (__main__.PlanTests.test_duplicate_same_lane) ... ok
+test_duplicated_between_lanes (__main__.PlanTests.test_duplicated_between_lanes) ... ok
+test_exact_actual_raw_plans (__main__.PlanTests.test_exact_actual_raw_plans) ... ok
+test_guest_role_cannot_change (__main__.PlanTests.test_guest_role_cannot_change) ... ok
+test_hub_child_repeated (__main__.PlanTests.test_hub_child_repeated) ... ok
+test_missing_flag (__main__.PlanTests.test_missing_flag) ... ok
+test_no_new_commit_reuse (__main__.PlanTests.test_no_new_commit_reuse) ... ok
+test_omitted_command (__main__.PlanTests.test_omitted_command) ... ok
+test_unknown_browser_command (__main__.PlanTests.test_unknown_browser_command) ... ok
+test_exact_source_then_untracked (__main__.SourceTests.test_exact_source_then_untracked) ... ok
+test_ignored_dist_extra_rejected (__main__.SourceTests.test_ignored_dist_extra_rejected) ... ok
+test_linked_source (__main__.SourceTests.test_linked_source) ... ok
+test_staged_wrong_bytes (__main__.SourceTests.test_staged_wrong_bytes) ... ok
+test_track_dirty_even_assume_unchanged (__main__.SourceTests.test_track_dirty_even_assume_unchanged) ... ok
+test_wrong_tree_and_commit (__main__.SourceTests.test_wrong_tree_and_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.146s
+
+OK
