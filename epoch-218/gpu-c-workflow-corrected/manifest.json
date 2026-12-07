@@ -1,0 +1,59 @@
+{
+  "base": "d7bdd7f30811b06d50a7677401c32187356c5311",
+  "commit": "2d40a0ecad79d764f9b163e6724627b8e943a830",
+  "tree": "4835b5edd373c8909fad5d272f1e812de11f8b05",
+  "read_only_native_runtime_contract": "5ac23687d55bd7a5abb23e7e0b88cedf6d0ee91b",
+  "bundle": "gpu-c-project-corrected.bundle",
+  "bundle_bytes": 20519,
+  "bundle_sha256": "92b7e834413034e8b2db07a97c0440018b039e4796923710a55821f669496b43",
+  "paths": [
+    {
+      "status": "A",
+      "path": "dist/gpu-c/cp16-contract.json",
+      "bytes": 6766,
+      "sha256": "0ad6fd23bb70448b7c5b44269ff73d9eb03f4761c1aa5337253d99cdf720c611"
+    },
+    {
+      "status": "M",
+      "path": "dist/gpu-c/guest-project.py",
+      "bytes": 25596,
+      "sha256": "e3e138ad7a4deb6ffbfa2a06729d35da386d4779ed05e9a6f290eccb3d298e6f"
+    },
+    {
+      "status": "M",
+      "path": "dist/gpu-c/project-panel.mjs",
+      "bytes": 14835,
+      "sha256": "731488f11b19c642bf5f49a72c30f8a3606183ff2db615f7e9aafab913dc3503"
+    },
+    {
+      "status": "M",
+      "path": "dist/gpu-c/project-workflow.mjs",
+      "bytes": 21826,
+      "sha256": "73ba8f8f5bb766b47d1377d59cda913e0df6e9e6936c6d7ddb168b3196e34a3c"
+    },
+    {
+      "status": "M",
+      "path": "docs/gpu/gpu-c-project-workflow.md",
+      "bytes": 13118,
+      "sha256": "da04c6f20fd48f7776eede5010aadc0f4f228c9cbd88395a565ff0e440598c96"
+    },
+    {
+      "status": "M",
+      "path": "tests/gpu-c-project-browser.mjs",
+      "bytes": 9408,
+      "sha256": "5197786872c217cdd6f333e64dc42b22e5383575d72656d25cc4ec9c71162b26"
+    },
+    {
+      "status": "M",
+      "path": "tests/gpu-c-project-host.py",
+      "bytes": 10975,
+      "sha256": "9cba1d3b1de076c70a79d7993954e4e29f4c1fc38b60d841ecf59beef91a5c4f"
+    }
+  ],
+  "evidence_sha256": {
+    "host-corrected.log": "f03fbd0639117b54ca50cc892951a7465f5ccf8a5f50bbb1aa8cd3a76c211fe6",
+    "browser-corrected.log": "013f08365cb2856296d7bcb81dd68a403beb9761a6546f40ea6921e272d3b1f3",
+    "actual-host-receipts-corrected.json": "9ab4c9f0351f0eaf376932bd40b596c90fc46db09798dda2653b922bf634d5ef"
+  },
+  "scope": "Local actual selected copied CP16 fixture + actual host C and Chromium leaf; no real guest/actual user CP16/shared mount/remote"
+}
