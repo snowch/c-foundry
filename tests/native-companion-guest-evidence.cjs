@@ -203,15 +203,51 @@ function verifyGuestToolchain(record){return verifyToolchain(record,true);}
 // No origin requests after the fresh saved site goes offline are accepted.
 async function observeOrigin(server,context,url){
  const initialStorage=await context.storageState(),initialWorkers=context.serviceWorkers().length,initialPages=context.pages().length;
- let count=0,offlineStart=null,download=null,offlineState=null;
- server.prependListener('request',()=>{count++;});
+ let count=0,offlineStart=null,download=null,offlineState=null,transition=null,postBoundary=[];
+ const clock=()=>process.hrtime.bigint().toString();
+ server.prependListener('request',req=>{
+  count++;
+  if(transition!==null){
+   const row={index:count,method:req.method,url:req.url,atNs:clock()};
+   const rows=offlineStart===null?transition.requests:postBoundary;
+   if(rows.length<256)rows.push(row); // excess still increments count and fails strict verification
+  }
+ });
  await context.route('**/*',q=>q.request().url().startsWith(url)?q.continue():q.abort());
- return {async offline(page,status){download=status;offlineStart=count;await context.setOffline(true);await page.reload();offlineState=await page.evaluate(()=>({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length}));},
-  evidence(){return {initialStorage,initialWorkers,initialPages,origin:new URL(url).origin,download,offlineStart,offlineState,finalOriginRequests:count};}};
+ return {async offline(page,status){
+  assert.equal(transition,null,'offline boundary already established');download=status;
+  transition={before:count,startedNs:clock(),after:null,confirmedNs:null,requests:[]};
+  // A request during the asynchronous online -> offline transition is not
+  // evidence of network access after confirmed offline mode. Preserve both
+  // counts and the raw transition rows; zero requests after this boundary.
+  await context.setOffline(true);
+  offlineStart=count;transition.after=count;transition.confirmedNs=clock();
+  await page.reload();
+  offlineState=await page.evaluate(()=>({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length}));
+ },
+ evidence(){return structuredClone({initialStorage,initialWorkers,initialPages,origin:new URL(url).origin,download,offlineStart,offlineState,transition,postBoundary,finalOriginRequests:count});}};
 }
 function verifyOrigin(record,offline){
+ assert.deepEqual(Object.keys(record).sort(),['download','finalOriginRequests','initialPages','initialStorage','initialWorkers','offlineStart','offlineState','origin','postBoundary','transition']);
  assert.deepEqual(record.initialStorage,{cookies:[],origins:[]});assert.equal(record.initialWorkers,0);assert.equal(record.initialPages,0);assert.match(record.origin,/^http:\/\/127\.0\.0\.1:\d+$/);assert.ok(uint(record.finalOriginRequests)&&record.finalOriginRequests>0);
- if(offline){assert.ok(typeof record.download==='string'&&record.download.includes('Downloaded and ready'));assert.ok(uint(record.offlineStart)&&record.offlineStart>0);assert.equal(record.finalOriginRequests,record.offlineStart);assert.deepEqual(record.offlineState,{online:false,controller:true,url:record.origin,iframes:0});}
- else{assert.equal(record.download,null);assert.equal(record.offlineStart,null);assert.equal(record.offlineState,null);}
+ assert.deepEqual(record.postBoundary,[],'Actual origin request after confirmed offline boundary');
+ if(offline){
+  assert.ok(typeof record.download==='string'&&record.download.includes('Downloaded and ready'));assert.ok(uint(record.offlineStart)&&record.offlineStart>0);
+  const t=record.transition;assert.deepEqual(Object.keys(t).sort(),['after','before','confirmedNs','requests','startedNs']);
+  const ns=x=>{assert.ok(typeof x==='string'&&/^[1-9][0-9]{0,23}$/.test(x));return BigInt(x);};
+  const start=ns(t.startedNs),confirmed=ns(t.confirmedNs);assert.ok(start<=confirmed);
+  assert.ok(uint(t.before)&&t.before>0&&uint(t.after)&&t.before<=t.after);assert.equal(t.after,record.offlineStart);
+  assert.ok(Array.isArray(t.requests)&&t.requests.length<=256);assert.equal(t.requests.length,t.after-t.before);
+  let previous=start;
+  for(const [i,r] of t.requests.entries()){
+   assert.deepEqual(Object.keys(r).sort(),['atNs','index','method','url']);assert.equal(r.index,t.before+i+1);
+   assert.ok(typeof r.method==='string'&&/^[A-Z]+$/.test(r.method));
+   assert.ok(typeof r.url==='string'&&r.url.startsWith('/')&&r.url.length<=4096);
+   const at=ns(r.atNs);assert.ok(previous<=at&&at<=confirmed);previous=at;
+  }
+  assert.equal(record.finalOriginRequests,record.offlineStart,'Actual origin request after confirmed offline boundary');
+  assert.deepEqual(record.offlineState,{online:false,controller:true,url:record.origin,iframes:0});
+ }
+ else{assert.equal(record.download,null);assert.equal(record.offlineStart,null);assert.equal(record.offlineState,null);assert.equal(record.transition,null);}
 }
 module.exports={badSuffix,loop,sourcePath,defaultPlan,advancedPlan,expectedFor,selectedIdentity,captureRequest,observeCard,verifyReadiness,verifyOwnership,verifyCard,verifyFirstGuest,verifyDefaultTail,verifyWorkerOrder,verifyRawCompanionEvidence,verifyControlledHostReplay,verifyGuestToolchain,verifyMutableFrames,mutablePaths,workerBody,advancedWorkerBody,toolchainBody,observeOrigin,verifyOrigin};

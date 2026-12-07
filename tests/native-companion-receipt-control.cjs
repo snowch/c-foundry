@@ -84,7 +84,7 @@ try{
  const workerFrame=pty(frames.makeFrame('NATIVE_CAPACITY_LOG','WORKER','cat '+ledger)),toolchainFrame=pty(frames.makeFrame('NATIVE_COMPANION_TOOLCHAIN','ABCDEF1234567890',evidence.toolchainBody));
  const mutableFrames=[],names=evidence.mutablePaths(plan.cases);
  for(let offset=0;offset<names.length;offset+=24){const batch=names.slice(offset,offset+24),f=frames.checksumFrame(batch,offset,process.cwd()),frame=pty(f),rows=frames.verifyChecksums(frame.raw,f,batch.map(path=>({path,sha256:sha(fs.readFileSync(path))})));mutableFrames.push({offset,frame,rows});}
- const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},finalOriginRequests:10};
+ const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},transition:{before:10,after:10,startedNs:'100',confirmedNs:'200',requests:[]},postBoundary:[],finalOriginRequests:10};
  const data={scope:'controlled host compiler and browser packets; not guest qualification',controlledScope:'host-only',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
  const scope={suite:'advanced',offline:true,group:7};
  assert.equal(evidence.verifyControlledHostReplay(data,scope).companion.length,8);
@@ -153,3 +153,29 @@ try{
  for(const [label,fn] of [['missing expiry frame',p=>delete p.expiryFrame],['partial expiry frame',p=>p.expiryFrame.raw=p.expiryFrame.raw.slice(0,-4)],['coherent unexpired original',(p,o)=>{o.result.original[1].start.started.monotonicNs=String(BigInt(o.result.companion[0].receipt.admittedNs)+1800n*1000000000n-1n);p.receipt=o.result;}],['foreign cancel in expiry',p=>p.cancel=cancel]]){const p=structuredClone(ep),o=structuredClone(eo);fn(p,o);assert.throws(()=>evidence.verifyDefaultTail(p,o),undefined,label);}
  console.log('PASS 13 controlled default cancel/expiry tail negatives, actual host accepted clocks and harmless empty PTY frame; no actual guest cancellation/expiry asserted by this control');
 }finally{rmSync(tmp,{recursive:true,force:true});}
+
+// Controlled async transition only: the actual guest test still uses the
+// real server, Playwright context and actual navigator state. A true
+// post-confirmation request is never tolerated.
+(async()=>{
+ const {EventEmitter}=require('node:events'),rawEvidence=require('./native-companion-guest-evidence.cjs');
+ for(const post of [false,true]){
+  const server=new EventEmitter(),url='http://127.0.0.1:1234';
+  const request=(path)=>server.emit('request',{method:'GET',url:path});
+  const context={storageState:async()=>({cookies:[],origins:[]}),serviceWorkers:()=>[],pages:()=>[],route:async()=>{},
+   setOffline:async value=>{assert.equal(value,true);await Promise.resolve();request('/in-flight-before-confirmation');}};
+  const page={reload:async()=>{if(post)request('/unexpected-post-confirmation');},evaluate:async()=>({online:false,controller:true,url,iframes:0})};
+  const observer=await rawEvidence.observeOrigin(server,context,url);request('/online');
+  await observer.offline(page,'Downloaded and ready');const rec=observer.evidence();
+  assert.equal(rec.transition.before,1);assert.equal(rec.transition.after,2);assert.equal(rec.transition.requests[0].url,'/in-flight-before-confirmation');
+  assert.equal(rec.postBoundary.length,post?1:0);
+  if(post){assert.equal(rec.postBoundary[0].url,'/unexpected-post-confirmation');assert.throws(()=>rawEvidence.verifyOrigin(rec,true));}
+  else{
+   rawEvidence.verifyOrigin(rec,true);
+   for(const corrupt of [x=>x.transition.requests=[],x=>x.transition.requests[0].atNs='1',x=>x.transition.after++,x=>x.finalOriginRequests++,x=>x.offlineState.online=true]){
+    const altered=structuredClone(rec);corrupt(altered);assert.throws(()=>rawEvidence.verifyOrigin(altered,true));
+   }
+  }
+ }
+ console.log('PASS controlled origin transition in-flight and strict post-confirmation/receipt negatives; no actual offline claim');
+})().catch(error=>{console.error(error);process.exitCode=1;});
