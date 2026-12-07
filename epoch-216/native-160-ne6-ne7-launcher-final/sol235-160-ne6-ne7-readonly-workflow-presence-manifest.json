@@ -1,0 +1,38 @@
+{
+  "scope": "Final narrow targeted NE6/NE7 read-only launcher presence correction: exact source-only path subset and pinned generated runtime/notice/contiguous chunk inventory. No source/chain/remote change; independent final review required.",
+  "branch": "experiment/216-native-ne6-ne7",
+  "launcherParent": {
+    "sha": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+    "tree": "e87bc5cfbdd2d758c4094f0ec1a20d21491ccb7b"
+  },
+  "sourceBase": "cda543055b36840c1630209bb026e9f912623132",
+  "target": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+  "targetTree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138",
+  "files": [
+    {
+      "path": ".github/workflows/native-ne6-ne7-experiment.yml",
+      "bytes": 4752,
+      "sha256": "9c73e613c246ef5ba6357c48969c5fc73454f1a5d888e05ac2c5557e28641260",
+      "gitBlob": "82e18047e8913bc24af6e6c33b65f26f4ede8b3a"
+    },
+    {
+      "path": "experiments/native-ne6-ne7/README.md",
+      "bytes": 8627,
+      "sha256": "be6327366ad2ac4524e631395c82fc5a18c0ef7c2b35695ebbfd5a21fdb15d03",
+      "gitBlob": "36a960ef1b26d3b3bfbba18286f1df9d62b59368"
+    },
+    {
+      "path": "experiments/native-ne6-ne7/lock.json",
+      "bytes": 171134,
+      "sha256": "fe5bebbe9a4a79ecfd3e3e0962b200355d68b9382300a43cb210450fbf2d8619",
+      "gitBlob": "c7ab67af16a35a05473c73cd0e0567f480e3dc92"
+    },
+    {
+      "path": "experiments/native-ne6-ne7/run.py",
+      "bytes": 63508,
+      "sha256": "7f46351dcb5c326a0ca99dee3e62ffb9ddb79d6ffaa5d836e107eb461197e921",
+      "gitBlob": "c9150c2989e11973490cb466c1292b480ee2174d"
+    }
+  ],
+  "previousProposalSha256": "6376548a1a24ad758851f6b828059b515476ee9a8eb7b913fbc840d6d9edf06b"
+}
