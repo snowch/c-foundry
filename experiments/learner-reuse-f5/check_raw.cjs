@@ -1,0 +1,20 @@
+// Independent host-side reread of the actual current exported profile JSON.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=process.cwd(),load=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const {verifyLane}=require(path.join(root,'tests/learner-104-verify-profile.cjs'));
+const {verifyProfile}=require(path.join(root,'tests/guest-project-profile.cjs'));
+const {restoredModules}=require(path.join(root,'tests/tinydb-guest-evidence.cjs'));
+const history=load(process.env.LEARNER_104_HISTORICAL);
+const proof=load('test-results/learner-104/profile-verified.json');
+assert.equal(proof.lane,process.env.LEARNER_104_LANE);
+assert.equal(proof.site,process.env.LEARNER_104_SITE);
+const learner=load('test-results/tinydb-project-profile-learner.json');
+const actual=verifyLane(learner,history,proof.lane,proof.scope);
+assert.deepEqual(actual,{signature:proof.signature,totals:proof.totals});
+const restored=load('test-results/tinydb-project-profile-restored.json');
+const replay=verifyProfile(restored.records.map(JSON.stringify).join('\n')+'\n',restoredModules,'restored',{expectedScope:restored.totals.objectReuse.scope});
+assert.deepEqual(replay,restored);
+assert.equal(restored.records.length,17);assert.equal(restored.totals.translationUnits,166);
+assert.equal(restored.totals.objectReuse.fallbackUnits,47);assert.equal(restored.totals.objectReuse.freshLinks,17);
+fs.writeFileSync('test-results/learner-104/raw-profile-verified.json',JSON.stringify({signature:actual.signature,totals:actual.totals,restoredScope:restored.totals.objectReuse.scope},null,2));
+console.log('PASS host reread of actual current learner and original restored profiles');

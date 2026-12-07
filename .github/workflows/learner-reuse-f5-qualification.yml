@@ -1,0 +1,151 @@
+name: '#104 current F5 learner object qualification (optional, not a required gate)'
+on:
+  push:
+    branches: ['experiment/104-f5-current-learner-reuse']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-guest:
+    name: optional current F5 learner (${{ matrix.lane }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [uncached, reuse]
+    steps:
+      - name: Exact current accepted F5 source (not experiment branch)
+        uses: actions/checkout@v4
+        with:
+          ref: cda543055b36840c1630209bb026e9f912623132
+          persist-credentials: false
+      - name: Read exact isolated current pilot harness
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .learner-reuse-f5
+          persist-credentials: false
+      - name: Verify historical exact input/source provenance; never stage old objects or archives for guest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/learner-reuse-f5"
+          mkdir -p "$out"
+          repo='repos/snowch/c-foundry'
+          trial=.learner-reuse-f5/experiments/learner-reuse-f5
+          gh api "$repo/actions/runs/47682539720" > "$out/run.json"
+          gh api "$repo/actions/jobs/146186866844" > "$out/job.json"
+          gh api "$repo/actions/artifacts/16006851370" > "$out/artifact.json"
+          gh api "$repo/actions/artifacts/16006851370/zip" > "$out/original.zip"
+          gh api "$repo/actions/runs/47666365212" > "$out/prior-shadow-run.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'learner-reuse-f5'/'prior-shadow-run.json'
+          r=json.loads(p.read_text())
+          assert r['id']==47666365212 and r['run_attempt']==1 and r['head_sha']=='4a8e5e906a4ff47a2bb9ae074bb04e4e3d64f75a' and r['conclusion']=='success'
+          PY
+          python3 "$trial/prepare.py" . "$out/original.zip" "$out" --metadata "$out"
+          rm "$out/original.zip"
+          test ! -e "$out/c-work.tar.gz"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Select exact locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Restore only immutable Linux inputs; never save learner objects
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Validate locked inputs, discard generated state
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact current source with unchanged canonical archive
+        run: |
+          python3 tools/build_browser_linux.py --check
+          npm run build
+      - name: Fingerprint exact current site and release
+        id: before
+        run: |
+          python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path('.build/site/release.json').read_text())['commit']=='cda543055b36840c1630209bb026e9f912623132'
+          PY
+      - name: Generate isolated pilot from exact current tracked harness
+        run: |
+          set -euo pipefail
+          trial=.learner-reuse-f5/experiments/learner-reuse-f5
+          python3 "$trial/generate.py" .
+          for script in tests/learner-104-*.cjs; do node --check "$script"; done
+      - name: Actual current full learner and fresh offline restore (every link/test)
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+          LEARNER_104_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          set -euo pipefail
+          export LEARNER_104_HISTORICAL="$RUNNER_TEMP/learner-reuse-f5/historical-profile.json"
+          export LEARNER_104_HELPERS="$GITHUB_WORKSPACE/.learner-reuse-f5/experiments/learner-reuse-f5/helpers"
+          mkdir -p test-results/learner-104
+          cp .build/site/release.json test-results/learner-104/release.json
+          python3 .github/scripts/pages_ci.py fingerprint > test-results/learner-104/site-before.txt
+          python3 .learner-reuse-f5/experiments/learner-reuse-f5/measure.py
+          node .learner-reuse-f5/experiments/learner-reuse-f5/check_raw.cjs
+      - name: Verify identical site after current contracts and no tracked source change
+        env:
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          python3 .github/scripts/pages_ci.py verify-site > test-results/learner-104/site-after.txt
+          git diff --exit-code HEAD
+          rm tests/learner-104-{run,evidence,transport,verify-profile}.cjs
+      - name: Verify actual source, current private receipts and full fresh restoration
+        env:
+          LEARNER_104_LANE: ${{ matrix.lane }}
+          EXPECTED_SITE: ${{ steps.before.outputs.site }}
+        run: |
+          trial=.learner-reuse-f5/experiments/learner-reuse-f5
+          out="$RUNNER_TEMP/learner-reuse-f5"
+          python3 "$trial/analyze.py" lane test-results "$out/exact-source.json" "$trial/helpers"
+      - name: Save passed current proof only after full actual success
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-f5-pass-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/learner-104/passed.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save current actual diagnostic profiles and raw frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-104-f5-evidence-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+  trial-union:
+    if: ${{ always() }}
+    needs: [actual-guest]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require both complete actual lanes
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: test "$MATRIX_RESULT" = success
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: learner-104-f5-pass-*-${{ github.run_attempt }}
+          path: "${{ runner.temp }}/learner-reuse-f5-proof"
+      - name: Verify exact current proof and descriptive actual measurements
+        env:
+          MATRIX_RESULT: ${{ needs.actual-guest.result }}
+        run: python3 experiments/learner-reuse-f5/analyze.py union "$RUNNER_TEMP/learner-reuse-f5-proof"

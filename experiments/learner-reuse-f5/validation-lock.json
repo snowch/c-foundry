@@ -1,0 +1,8 @@
+{
+  "run": 47666365212,
+  "prior_actual_shadow_sha": "4a8e5e906a4ff47a2bb9ae074bb04e4e3d64f75a",
+  "approved_count": 43,
+  "approved_sha256": "82ae2c61b7f2d7e212f612f57226cda78aad8f81131dffc06599d95db0a1be7c",
+  "profile_signature": "6be2b7157f582f3c3b43b2d0c369f9c8c42bd6a10ce8b49ceef5ac458fb3ed9a",
+  "guest_lock_sha256": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e"
+}

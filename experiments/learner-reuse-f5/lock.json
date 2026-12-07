@@ -1,0 +1,16 @@
+{
+  "run": 47682539720,
+  "attempt": 1,
+  "head": "72d990e25b895fd1375aa1295631adff31db0245",
+  "tree": "4f363c7f7638aa261f6a720cbe11b42e52d1a96e",
+  "repository_id": 1449892187,
+  "job": 146186866844,
+  "artifact": 16006851370,
+  "artifact_name": "guest-checks-evidence",
+  "zip_bytes": 2755432,
+  "zip_sha256": "8104ecb3a629791ebbeb16c59cedbcda34a92ca4ff96de22422d77cd079c6e7a",
+  "archive_bytes": 2657984,
+  "archive_sha256": "d5cf739d28cdaa6de26b8eba903a1d95dedc1ec3a164b0112d524fb982943578",
+  "canonical_source_files": 1465,
+  "checkout": "cda543055b36840c1630209bb026e9f912623132"
+}
