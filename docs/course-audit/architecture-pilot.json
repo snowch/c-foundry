@@ -40610,7 +40610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 46: Atomics and the C memory model ·",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -327850,7 +327850,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 44: Threads, lifetimes, and shared state ·",
+      "replacement": "Related C lesson: Chapter 45: Threads, lifetimes, and shared state ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -328580,7 +328580,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 45: Locks and coordination ·",
+      "replacement": "Related C lesson: Chapter 46: Locks and coordination ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -329330,7 +329330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 46: Atomics and the C memory model ·",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -330130,7 +330130,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 44: Threads, lifetimes, and shared state ·",
+      "replacement": "Related C lesson: Chapter 45: Threads, lifetimes, and shared state ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -330900,7 +330900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 45: Locks and coordination ·",
+      "replacement": "Related C lesson: Chapter 46: Locks and coordination ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -331690,7 +331690,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Related C lesson: Chapter 46: Atomics and the C memory model ·",
+      "replacement": "Related C lesson: Chapter 47: Atomics and the C memory model ·",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

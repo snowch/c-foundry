@@ -45,8 +45,13 @@ const { chromium, expect } = require("playwright/test"),
     // Independent post-reorder oracle, not a second view derived from COURSE.
     const simd=['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch'];
     const advanced=['columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability','service-frames','local-db-service'];
+    const systems=['os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination','atomics','concurrent-storage'];
     assert.deepEqual(parts.slice(8),['SIMD programming in C','Performance engineering','Advanced TinyDB']);
-    assert.deepEqual(chapters.slice(47).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,48+i,i<7?8:i<13?9:10]));
+    assert.deepEqual(chapters.slice(36,38).map(c=>[c.id,c.number,c.part]),[['advanced-interfaces',37,6],['building-libraries',38,6]]);
+    assert.deepEqual(chapters[37].topics.map(t=>t.id),['1','2','3','4','5','6','7','8']);
+    assert.deepEqual(chapters[37].practices.map(p=>[p.id,p.href]),[['project-building-libraries','#/chapter/building-libraries/practice']]);
+    assert.deepEqual(chapters.slice(38,48).map(c=>[c.id,c.number,c.part]),systems.map((id,i)=>[id,39+i,7]));
+    assert.deepEqual(chapters.slice(48).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,49+i,i<7?8:i<13?9:10]));
     assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,320);
     assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,88);
     await go('#/part/11');

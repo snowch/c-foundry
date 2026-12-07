@@ -665,6 +665,21 @@ rather than reusing a generic architecture animation.
 | [37.1 Generic selection and macro tokens](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/1) | Use exact single-evaluation output and preprocessing token text; no speculative instruction sequence. |
 | [37.2 Variadic promotions and typed contracts](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/2) | Keep the typed wrapper, actual accepted and rejected result and linker probe; no diagram that implies missing arguments can be inspected safely. |
 
+## Building and distributing C libraries — Part 7, Chapter 38 (#164)
+
+This block uses the current Chapter 38 numbering. Earlier review tables retain their historical snapshot ordinals; their stable lesson route URLs are authoritative.
+
+| Reading | Contextual decision |
+|---|---|
+| [38.1 Public headers, private objects, and separate compilation](https://snowch.github.io/c-foundry/#/chapter/building-libraries/1) | Retain the concrete header/implementation/caller source list, separately compiled objects and actual accepted/rejected ownership output. A memory picture of the private Sample fields would undermine the opaque interface; inspect real symbols instead. |
+| [38.2 Static archives, symbols, and link order](https://snowch.github.io/c-foundry/#/chapter/building-libraries/2) | Use the actual archive member list, defined and unresolved symbols, wrong-order link failure and repaired caller result. An arrow-only dependency picture would conceal the ordered archive search and actual linker evidence. |
+| [38.3 Shared objects, position-independent code, and exports](https://snowch.github.io/c-foundry/#/chapter/building-libraries/3) | Keep the explicit public export names, PIC/shared build commands, recorded ELF NEEDED/SONAME and real loader result. A generic memory-address figure would imply a fixed placement or universal binary format that the supported Linux ELF experiment does not establish. |
+| [38.4 API, ABI, and compatible private changes](https://snowch.github.io/c-foundry/#/chapter/building-libraries/4) | Contrast the same previously compiled public caller and actual two private implementations with their same ABI-major response and equal observed result. Retain the literal version test; do not picture private layout equivalence or infer cross-platform binary compatibility. |
+| [38.5 Loading a known local library and refusing errors](https://snowch.github.io/c-foundry/#/chapter/building-libraries/5) | Use the exact known-local load, checked symbol and version results plus separate missing-library/missing-symbol/wrong-major refusals. A generic loader sequence cannot establish success; the real negative controls and explicit ownership are the evidence. |
+| [38.6 Incremental Make builds and staged pkg-config consumption](https://snowch.github.io/c-foundry/#/chapter/building-libraries/6) | Preserve the concrete touch of the copied header, dependency/rebuild and no-op observations, staged file paths, actual pkg-config flags and consumer result rather than a dependency graph implying unobserved rebuilds. |
+| [38.7 Versioned distribution and installed consumers](https://snowch.github.io/c-foundry/#/chapter/building-libraries/7) | Retain the staged private install paths, independent copied consumer, actual ELF NEEDED, SONAME and emitted runtime search-path metadata (RPATH or RUNPATH as observed). A system-wide install picture would misrepresent the local non-root staging and supported runtime boundary. |
+| [38.8 Package your TinyDB table and query modules](https://snowch.github.io/c-foundry/#/chapter/building-libraries/8) | Use the public opaque wrapper, actual copied selected row, independent caller and preserving-output error/ownership observations. Keep learner CP1/CP2 modules separate from comparison reference code; a picture of internal tables could imply exposing their private representation or completing the learner's implementation for them. |
+
 ## POSIX process lifecycle — E2.1
 
 | Lesson | Decision |
