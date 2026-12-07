@@ -1,0 +1,53 @@
+{
+  "scope": "Narrow local trial-only correctness correction: revoke failed current shadow, exact selected source readback, finite live entry/session and absolute GCC identity. No default worker/runtime/guest claim.",
+  "base": {
+    "sha": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "tree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138"
+  },
+  "parent": {
+    "sha": "9c7d7485667d06c3be64fc3b4dede00dcf0dd313",
+    "tree": "dc09dfd3b1853aab39462d169f81e3224a2a513d"
+  },
+  "target": {
+    "sha": "00a883d255236fb26eaef8cae13d38e923d9b683",
+    "tree": "9ee2f49fb0378464469739f3e5e148372fb6a6ba"
+  },
+  "bundle": {
+    "path": "/dev/shm/sol237-native-companion-trial-corrected.bundle",
+    "bytes": 5552,
+    "sha256": "20e59239952690d54ea45f0e0e7fedc1e53e09fd842adb5e2ca66746a1f1dc60",
+    "header": "# v2 git bundle\n-9c7d7485667d06c3be64fc3b4dede00dcf0dd313 Prepare isolated native companion-object host shadow trial without default runtime activation\n00a883d255236fb26eaef8cae13d38e923d9b683 refs/heads/prepared/160-native-companion-trial-corrected"
+  },
+  "files": [
+    {
+      "path": "experiments/native-companion-trial/README.md",
+      "bytes": 8309,
+      "sha256": "e93ff74f9da3d85a1665b4944a5b74a0623f0e64a2625a0d181a604ae370b097",
+      "gitBlob": "75d5aecc66a684e6e5b1753bc1298326dcea89fd"
+    },
+    {
+      "path": "experiments/native-companion-trial/helper.py",
+      "bytes": 27069,
+      "sha256": "037dd287e74382bd95d1220b318b9f81503fc171295976381e68dda32520898f",
+      "gitBlob": "e46770fec0296cab3ba81a03ee10dc53d2a9a74a"
+    },
+    {
+      "path": "experiments/native-companion-trial/test_host.py",
+      "bytes": 22089,
+      "sha256": "8e16c1053bf2666fd8b366f0b6df0f11d1289bab2cac54e524ea1738cb861c05",
+      "gitBlob": "08b0f9448e0e25ff1a0ae57fed4bbdbe8fba974b"
+    }
+  ],
+  "logs": {
+    "sol237-native-companion-corrected-host.log": {
+      "path": "/dev/shm/sol237-native-companion-corrected-host.log",
+      "bytes": 1916,
+      "sha256": "69ae13c470a55803fe448ddf2df564a515bcee312b32d1861f935f41318bef74"
+    },
+    "sol237-native-companion-corrected-host-proof.json.gz": {
+      "path": "/dev/shm/sol237-native-companion-corrected-host-proof.json.gz",
+      "bytes": 17181,
+      "sha256": "05fd7f5b110453ab870c95745beb9206c8fbfdf4a4b1f209e52ec05a17e87c0c"
+    }
+  }
+}
