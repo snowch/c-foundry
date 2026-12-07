@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T16:41:10.000Z",
-  "expires_at": "2026-12-07T17:11:10.000Z",
+  "heartbeat_at": "2026-12-07T17:00:45.000Z",
+  "expires_at": "2026-12-07T17:30:45.000Z",
   "finished_at": null,
-  "outcome": "Owner order #165→#164→#154. Current #165 actual26a7 exact technical+curriculum approvals, required47865854429/native47866520510/GPU47866810671 fresh ongoing no failures yet. CUDA-only effbb24 reviewed/backed; provisional actual v3 all34 online+physical offline boundary PASS, real offline panel mount defect release.json network-only reproduced locally, narrow verified saved RELEASE STATUS fallback product fix local actual Chromium passes, under review. No premature merge.",
+  "outcome": "Owner order #165→#164→#154. Current #165 actual26a7 fresh GPU13/214 PASS, required22 pass/one macOS no-run cancellation+dependent skip/7 active, native builder+preflight+pilot pass/25 active. CUDA-only effbb24 final scoped reviewed, offline mount corrected6c99 independently reviewed/actual local browser & backed, fresh provisional v4 actual mounted guest running. #164 strict guest launcher corrected local and under review; source reanchor pending accepted native.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -524,7 +524,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47859216700",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7488571296",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7488658111",
-    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7488996564"
+    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7488996564",
+    "https://github.com/snowch/c-foundry/pull/165#issuecomment-7489218882",
+    "https://github.com/snowch/c-foundry/actions/runs/47870899672",
+    "https://github.com/snowch/c-foundry/tree/be1792d6a4f10faa310a4980161fe839bca4be8d/epoch-218/cuda-only-offline-mount"
   ],
   "recovery_history": [
     {
@@ -582,5 +585,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T16:41:10.000Z"
+  "updated_at": "2026-12-07T17:00:45.000Z"
 }
