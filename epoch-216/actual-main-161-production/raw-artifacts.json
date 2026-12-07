@@ -1,0 +1,37 @@
+{
+  "run": 47729601898,
+  "actualMain": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "site": "aca10528dff6dd740a9beb90f8ef496c0fb543892b8e66665646728fcc8e6943",
+  "all21": "success",
+  "inventory": [
+    {
+      "name": "learner-16025722085.zip",
+      "sha256": "de406c0e91eb0323329b68f45889363f6d49a76651ebf5536864b133d78d1470",
+      "bytes": 2755255,
+      "parts": [
+        {
+          "path": "epoch-216/actual-main-161-production/learner-16025722085.zip.part-000",
+          "blob": "8053f69fa9d3ec6d639fbb71e1b20fee056ff0a0",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/actual-main-161-production/learner-16025722085.zip.part-001",
+          "blob": "302e31c701a2cc89910cdbba5bec0f81a954fbf0",
+          "bytes": 1182391
+        }
+      ]
+    },
+    {
+      "name": "reference-16024427448.zip",
+      "sha256": "d0c24813dc9997c1446ca225249ed0fa38bed5a5a63a1f0aba2888ba2fd9bba6",
+      "bytes": 21421,
+      "parts": [
+        {
+          "path": "epoch-216/actual-main-161-production/reference-16024427448.zip",
+          "blob": "80c2803e885530db452ac17d497aefad40c9454d",
+          "bytes": 21421
+        }
+      ]
+    }
+  ]
+}
