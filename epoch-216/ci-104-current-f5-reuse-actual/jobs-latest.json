@@ -1,0 +1,497 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 146322665795,
+      "run_id": 47725479699,
+      "workflow_name": "#104 current F5 learner object qualification (optional, not a required gate)",
+      "head_branch": "experiment/104-f5-current-learner-reuse",
+      "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47725479699",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVmuZW88AAAAiEYKxQw",
+      "head_sha": "43962622591caedab2376d8ba3d2e314f8a39053",
+      "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146322665795",
+      "html_url": "https://github.com/snowch/c-foundry/actions/runs/47725479699/job/146322665795",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:54:28Z",
+      "started_at": "2026-12-07T00:54:30Z",
+      "completed_at": "2026-12-07T03:29:41Z",
+      "name": "optional current F5 learner (reuse)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T00:54:31Z",
+          "completed_at": "2026-12-07T00:54:32Z"
+        },
+        {
+          "name": "Exact current accepted F5 source (not experiment branch)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T00:54:32Z",
+          "completed_at": "2026-12-07T00:54:37Z"
+        },
+        {
+          "name": "Read exact isolated current pilot harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T00:54:37Z",
+          "completed_at": "2026-12-07T00:54:42Z"
+        },
+        {
+          "name": "Verify historical exact input/source provenance; never stage old objects or archives for guest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T00:54:42Z",
+          "completed_at": "2026-12-07T00:54:47Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T00:54:47Z",
+          "completed_at": "2026-12-07T00:54:50Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T00:54:50Z",
+          "completed_at": "2026-12-07T00:54:52Z"
+        },
+        {
+          "name": "Select exact locked Linux inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T00:54:52Z",
+          "completed_at": "2026-12-07T00:54:53Z"
+        },
+        {
+          "name": "Restore only immutable Linux inputs; never save learner objects",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T00:54:53Z",
+          "completed_at": "2026-12-07T00:54:55Z"
+        },
+        {
+          "name": "Validate locked inputs, discard generated state",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T00:54:55Z",
+          "completed_at": "2026-12-07T00:54:56Z"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-07T00:54:56Z",
+          "completed_at": "2026-12-07T00:55:24Z"
+        },
+        {
+          "name": "Build exact current source with unchanged canonical archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-07T00:55:24Z",
+          "completed_at": "2026-12-07T00:55:49Z"
+        },
+        {
+          "name": "Fingerprint exact current site and release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-07T00:55:49Z",
+          "completed_at": "2026-12-07T00:55:50Z"
+        },
+        {
+          "name": "Generate isolated pilot from exact current tracked harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-07T00:55:50Z",
+          "completed_at": "2026-12-07T00:55:50Z"
+        },
+        {
+          "name": "Actual current full learner and fresh offline restore (every link/test)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T00:55:50Z",
+          "completed_at": "2026-12-07T03:29:30Z"
+        },
+        {
+          "name": "Verify identical site after current contracts and no tracked source change",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T03:29:30Z",
+          "completed_at": "2026-12-07T03:29:31Z"
+        },
+        {
+          "name": "Verify actual source, current private receipts and full fresh restoration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-07T03:29:31Z",
+          "completed_at": "2026-12-07T03:29:31Z"
+        },
+        {
+          "name": "Save passed current proof only after full actual success",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T03:29:31Z",
+          "completed_at": "2026-12-07T03:29:32Z"
+        },
+        {
+          "name": "Save current actual diagnostic profiles and raw frames",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-07T03:29:32Z",
+          "completed_at": "2026-12-07T03:29:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-07T03:29:34Z",
+          "completed_at": "2026-12-07T03:29:34Z"
+        },
+        {
+          "name": "Post Read exact isolated current pilot harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-07T03:29:34Z",
+          "completed_at": "2026-12-07T03:29:34Z"
+        },
+        {
+          "name": "Post Exact current accepted F5 source (not experiment branch)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-07T03:29:34Z",
+          "completed_at": "2026-12-07T03:29:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-07T03:29:34Z",
+          "completed_at": "2026-12-07T03:29:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146322665795",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027587,
+      "runner_name": "GitHub Actions 1000027587",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 146322666129,
+      "run_id": 47725479699,
+      "workflow_name": "#104 current F5 learner object qualification (optional, not a required gate)",
+      "head_branch": "experiment/104-f5-current-learner-reuse",
+      "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47725479699",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVmuZW88AAAAiEYKykQ",
+      "head_sha": "43962622591caedab2376d8ba3d2e314f8a39053",
+      "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146322666129",
+      "html_url": "https://github.com/snowch/c-foundry/actions/runs/47725479699/job/146322666129",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T00:54:28Z",
+      "started_at": "2026-12-07T00:54:30Z",
+      "completed_at": "2026-12-07T02:50:12Z",
+      "name": "optional current F5 learner (uncached)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T00:54:31Z",
+          "completed_at": "2026-12-07T00:54:32Z"
+        },
+        {
+          "name": "Exact current accepted F5 source (not experiment branch)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T00:54:32Z",
+          "completed_at": "2026-12-07T00:54:37Z"
+        },
+        {
+          "name": "Read exact isolated current pilot harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T00:54:37Z",
+          "completed_at": "2026-12-07T00:54:42Z"
+        },
+        {
+          "name": "Verify historical exact input/source provenance; never stage old objects or archives for guest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T00:54:42Z",
+          "completed_at": "2026-12-07T00:54:44Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T00:54:44Z",
+          "completed_at": "2026-12-07T00:54:48Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T00:54:48Z",
+          "completed_at": "2026-12-07T00:54:50Z"
+        },
+        {
+          "name": "Select exact locked Linux inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T00:54:50Z",
+          "completed_at": "2026-12-07T00:54:50Z"
+        },
+        {
+          "name": "Restore only immutable Linux inputs; never save learner objects",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T00:54:50Z",
+          "completed_at": "2026-12-07T00:54:52Z"
+        },
+        {
+          "name": "Validate locked inputs, discard generated state",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T00:54:52Z",
+          "completed_at": "2026-12-07T00:54:52Z"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-07T00:54:52Z",
+          "completed_at": "2026-12-07T00:55:29Z"
+        },
+        {
+          "name": "Build exact current source with unchanged canonical archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-07T00:55:29Z",
+          "completed_at": "2026-12-07T00:55:51Z"
+        },
+        {
+          "name": "Fingerprint exact current site and release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-07T00:55:51Z",
+          "completed_at": "2026-12-07T00:55:51Z"
+        },
+        {
+          "name": "Generate isolated pilot from exact current tracked harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-07T00:55:51Z",
+          "completed_at": "2026-12-07T00:55:51Z"
+        },
+        {
+          "name": "Actual current full learner and fresh offline restore (every link/test)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T00:55:51Z",
+          "completed_at": "2026-12-07T02:50:07Z"
+        },
+        {
+          "name": "Verify identical site after current contracts and no tracked source change",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T02:50:07Z",
+          "completed_at": "2026-12-07T02:50:09Z"
+        },
+        {
+          "name": "Verify actual source, current private receipts and full fresh restoration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-07T02:50:09Z",
+          "completed_at": "2026-12-07T02:50:09Z"
+        },
+        {
+          "name": "Save passed current proof only after full actual success",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T02:50:09Z",
+          "completed_at": "2026-12-07T02:50:09Z"
+        },
+        {
+          "name": "Save current actual diagnostic profiles and raw frames",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-07T02:50:09Z",
+          "completed_at": "2026-12-07T02:50:10Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-07T02:50:10Z",
+          "completed_at": "2026-12-07T02:50:11Z"
+        },
+        {
+          "name": "Post Read exact isolated current pilot harness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-07T02:50:11Z",
+          "completed_at": "2026-12-07T02:50:11Z"
+        },
+        {
+          "name": "Post Exact current accepted F5 source (not experiment branch)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-07T02:50:11Z",
+          "completed_at": "2026-12-07T02:50:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-07T02:50:11Z",
+          "completed_at": "2026-12-07T02:50:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146322666129",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027588,
+      "runner_name": "GitHub Actions 1000027588",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 146377542944,
+      "run_id": 47725479699,
+      "workflow_name": "#104 current F5 learner object qualification (optional, not a required gate)",
+      "head_branch": "experiment/104-f5-current-learner-reuse",
+      "run_url": "https://api.github.com/repos/snowch/c-foundry/actions/runs/47725479699",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVmuZW88AAAAiFMgNIA",
+      "head_sha": "43962622591caedab2376d8ba3d2e314f8a39053",
+      "url": "https://api.github.com/repos/snowch/c-foundry/actions/jobs/146377542944",
+      "html_url": "https://github.com/snowch/c-foundry/actions/runs/47725479699/job/146377542944",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T03:29:41Z",
+      "started_at": "2026-12-07T03:30:40Z",
+      "completed_at": "2026-12-07T03:30:53Z",
+      "name": "trial-union",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T03:30:41Z",
+          "completed_at": "2026-12-07T03:30:42Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T03:30:42Z",
+          "completed_at": "2026-12-07T03:30:49Z"
+        },
+        {
+          "name": "Require both complete actual lanes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T03:30:49Z",
+          "completed_at": "2026-12-07T03:30:49Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T03:30:49Z",
+          "completed_at": "2026-12-07T03:30:50Z"
+        },
+        {
+          "name": "Verify exact current proof and descriptive actual measurements",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T03:30:50Z",
+          "completed_at": "2026-12-07T03:30:50Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-07T03:30:50Z",
+          "completed_at": "2026-12-07T03:30:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-07T03:30:51Z",
+          "completed_at": "2026-12-07T03:30:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/c-foundry/check-runs/146377542944",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027656,
+      "runner_name": "GitHub Actions 1000027656",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

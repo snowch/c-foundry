@@ -1,0 +1,188 @@
+﻿2026-12-07T03:30:41.6934977Z Current runner version: '2.338.2'
+2026-12-07T03:30:41.6955512Z ##[group]Runner Image Provisioner
+2026-12-07T03:30:41.6956323Z Hosted Compute Agent
+2026-12-07T03:30:41.6956842Z Version: 20261111.635
+2026-12-07T03:30:41.6957387Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T03:30:41.6958020Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T03:30:41.6958558Z Worker ID: {7d602f2f-b254-467e-a919-098d11beb283}
+2026-12-07T03:30:41.6959213Z Region: westus2
+2026-12-07T03:30:41.6959709Z Cloud: Azure
+2026-12-07T03:30:41.6960179Z ##[endgroup]
+2026-12-07T03:30:41.6961470Z ##[group]Operating System
+2026-12-07T03:30:41.6962148Z Ubuntu
+2026-12-07T03:30:41.6962640Z 26.04.1
+2026-12-07T03:30:41.6963094Z LTS
+2026-12-07T03:30:41.6963506Z ##[endgroup]
+2026-12-07T03:30:41.6964009Z ##[group]Runner Image
+2026-12-07T03:30:41.6964540Z Image: ubuntu-26.04
+2026-12-07T03:30:41.6965084Z Version: 20261129.15.1
+2026-12-07T03:30:41.6966106Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T03:30:41.6967637Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T03:30:41.6968425Z ##[endgroup]
+2026-12-07T03:30:41.6969464Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T03:30:41.6971155Z Actions: read
+2026-12-07T03:30:41.6971708Z Contents: read
+2026-12-07T03:30:41.6972344Z Metadata: read
+2026-12-07T03:30:41.6972894Z ##[endgroup]
+2026-12-07T03:30:41.6974615Z Secret source: Actions
+2026-12-07T03:30:41.6975325Z Cache mode: write
+2026-12-07T03:30:41.6975960Z Prepare workflow directory
+2026-12-07T03:30:41.7232148Z Prepare all required actions
+2026-12-07T03:30:41.7286930Z Getting action download info
+2026-12-07T03:30:42.0588830Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T03:30:42.1280813Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-07T03:30:42.4514460Z Complete job name: trial-union
+2026-12-07T03:30:42.5188929Z ##[group]Run actions/checkout@v4
+2026-12-07T03:30:42.5189588Z with:
+2026-12-07T03:30:42.5190330Z   ref: 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T03:30:42.5190834Z   persist-credentials: false
+2026-12-07T03:30:42.5191257Z   repository: snowch/c-foundry
+2026-12-07T03:30:42.5194361Z   token: ***
+2026-12-07T03:30:42.5194720Z   ssh-strict: true
+2026-12-07T03:30:42.5195083Z   ssh-user: git
+2026-12-07T03:30:42.5195444Z   clean: true
+2026-12-07T03:30:42.5195809Z   sparse-checkout-cone-mode: true
+2026-12-07T03:30:42.5196231Z   fetch-depth: 1
+2026-12-07T03:30:42.5196586Z   fetch-tags: false
+2026-12-07T03:30:42.5196948Z   show-progress: true
+2026-12-07T03:30:42.5197311Z   lfs: false
+2026-12-07T03:30:42.5197647Z   submodules: false
+2026-12-07T03:30:42.5198012Z   set-safe-directory: true
+2026-12-07T03:30:42.5198419Z   allow-unsafe-pr-checkout: false
+2026-12-07T03:30:42.5198998Z ##[endgroup]
+2026-12-07T03:30:43.3575627Z Syncing repository: snowch/c-foundry
+2026-12-07T03:30:43.3577292Z ##[group]Getting Git version info
+2026-12-07T03:30:43.3577977Z Working directory is '/home/runner/work/c-foundry/c-foundry'
+2026-12-07T03:30:43.4474237Z [command]/usr/bin/git version
+2026-12-07T03:30:43.4517040Z git version 2.56.1
+2026-12-07T03:30:43.4535442Z ##[endgroup]
+2026-12-07T03:30:43.4548576Z Temporarily overriding HOME='/home/runner/work/_temp/34110ad9-b543-4933-bf76-511109d31f7f' before making global git config changes
+2026-12-07T03:30:43.4550450Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:30:43.4552825Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry
+2026-12-07T03:30:43.4609285Z Deleting the contents of '/home/runner/work/c-foundry/c-foundry'
+2026-12-07T03:30:43.4612020Z ##[group]Initializing the repository
+2026-12-07T03:30:43.4615970Z [command]/usr/bin/git init /home/runner/work/c-foundry/c-foundry
+2026-12-07T03:30:43.5484154Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T03:30:43.5486137Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T03:30:43.5487424Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T03:30:43.5488486Z hint: call:
+2026-12-07T03:30:43.5489044Z hint:
+2026-12-07T03:30:43.5489776Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T03:30:43.5490673Z hint:
+2026-12-07T03:30:43.5491586Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T03:30:43.5492687Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T03:30:43.5493480Z hint:
+2026-12-07T03:30:43.5494056Z hint: 	git branch -m <name>
+2026-12-07T03:30:43.5494693Z hint:
+2026-12-07T03:30:43.5495643Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T03:30:43.5497317Z Initialized empty Git repository in /home/runner/work/c-foundry/c-foundry/.git/
+2026-12-07T03:30:43.5519625Z [command]/usr/bin/git remote add origin https://github.com/snowch/c-foundry
+2026-12-07T03:30:43.5581134Z ##[endgroup]
+2026-12-07T03:30:43.5582498Z ##[group]Disabling automatic garbage collection
+2026-12-07T03:30:43.5584467Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T03:30:43.5617770Z ##[endgroup]
+2026-12-07T03:30:43.5618711Z ##[group]Setting up auth
+2026-12-07T03:30:43.5623551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:30:43.5651946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:30:43.6856607Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:30:43.6886535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:30:43.7126204Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:30:43.7157129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:30:43.7394134Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T03:30:43.7795363Z ##[endgroup]
+2026-12-07T03:30:43.7796652Z ##[group]Fetching the repository
+2026-12-07T03:30:43.7803452Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T03:30:48.9842029Z From https://github.com/snowch/c-foundry
+2026-12-07T03:30:48.9843483Z  * branch            43962622591caedab2376d8ba3d2e314f8a39053 -> FETCH_HEAD
+2026-12-07T03:30:48.9846659Z ##[endgroup]
+2026-12-07T03:30:48.9847407Z ##[group]Determining the checkout info
+2026-12-07T03:30:48.9849356Z ##[endgroup]
+2026-12-07T03:30:48.9855462Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T03:30:49.0656656Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T03:30:49.1123216Z ##[group]Checking out the ref
+2026-12-07T03:30:49.1128412Z [command]/usr/bin/git checkout --progress --force 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T03:30:49.4431569Z Note: switching to '43962622591caedab2376d8ba3d2e314f8a39053'.
+2026-12-07T03:30:49.4432204Z 
+2026-12-07T03:30:49.4432492Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T03:30:49.4433686Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T03:30:49.4434323Z state without impacting any branches by switching back to a branch.
+2026-12-07T03:30:49.4434810Z 
+2026-12-07T03:30:49.4435116Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T03:30:49.4435744Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T03:30:49.4436620Z 
+2026-12-07T03:30:49.4436780Z   git switch -c <new-branch-name>
+2026-12-07T03:30:49.4437030Z 
+2026-12-07T03:30:49.4437182Z Or undo this operation with:
+2026-12-07T03:30:49.4437409Z 
+2026-12-07T03:30:49.4437539Z   git switch -
+2026-12-07T03:30:49.4437724Z 
+2026-12-07T03:30:49.4438033Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T03:30:49.4438504Z 
+2026-12-07T03:30:49.4438917Z HEAD is now at 4396262 Qualify optional exact F5 same-guest private learner compiler-object reuse (#104)
+2026-12-07T03:30:49.4475934Z ##[endgroup]
+2026-12-07T03:30:49.4520782Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T03:30:49.4542956Z 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T03:30:49.4551069Z ##[group]Removing auth
+2026-12-07T03:30:49.4554446Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:30:49.4580732Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:30:49.4823485Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:30:49.4844368Z http.https://github.com/.extraheader
+2026-12-07T03:30:49.4849841Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T03:30:49.4876873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:30:49.5104647Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:30:49.5130319Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:30:49.5385228Z ##[endgroup]
+2026-12-07T03:30:49.5573894Z ##[group]Run test "$MATRIX_RESULT" = success
+2026-12-07T03:30:49.5574307Z [36;1mtest "$MATRIX_RESULT" = success[0m
+2026-12-07T03:30:49.5607415Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:30:49.5607686Z env:
+2026-12-07T03:30:49.5607893Z   MATRIX_RESULT: success
+2026-12-07T03:30:49.5608119Z ##[endgroup]
+2026-12-07T03:30:49.5740556Z ##[group]Run actions/download-artifact@v4
+2026-12-07T03:30:49.5740861Z with:
+2026-12-07T03:30:49.5741088Z   pattern: learner-104-f5-pass-*-1
+2026-12-07T03:30:49.5741398Z   path: /home/runner/work/_temp/learner-reuse-f5-proof
+2026-12-07T03:30:49.5741706Z   merge-multiple: false
+2026-12-07T03:30:49.5742161Z   repository: snowch/c-foundry
+2026-12-07T03:30:49.5742400Z   run-id: 47725479699
+2026-12-07T03:30:49.5742620Z ##[endgroup]
+2026-12-07T03:30:49.7452708Z (node:2275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T03:30:49.7453704Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T03:30:50.1178860Z Found 4 artifact(s)
+2026-12-07T03:30:50.1179430Z Filtering artifacts by pattern 'learner-104-f5-pass-*-1'
+2026-12-07T03:30:50.1195534Z Preparing to download the following artifacts:
+2026-12-07T03:30:50.1196461Z - learner-104-f5-pass-reuse-1 (ID: 16026527206, Size: 1182, Expected Digest: sha256:d905e1528242a3dbfb65f7a79a6e57ac140b5b508293689a2a83cda5b7bdf51c)
+2026-12-07T03:30:50.1197784Z - learner-104-f5-pass-uncached-1 (ID: 16024881368, Size: 1134, Expected Digest: sha256:3f9cffff1cf4a741ac90c35901c1e58436e13efb460f5d7128cfda38a655f116)
+2026-12-07T03:30:50.4164210Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/b4d34332-efc1-87c3-ab4e-5006e5ed954b/workflow-job-run-0d2e8462-45b2-5910-8abf-bbd9772b0dd9/artifacts/dcac4d3440b378148742b318fac0c4aaab6210ae272513c9a821fc5168aa101b.zip
+2026-12-07T03:30:50.4165333Z Starting download of artifact to: /home/runner/work/_temp/learner-reuse-f5-proof/learner-104-f5-pass-reuse-1
+2026-12-07T03:30:50.5693859Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/b4d34332-efc1-87c3-ab4e-5006e5ed954b/workflow-job-run-f4ead6ff-c1fd-5b47-9da5-be58fc7963ce/artifacts/96f63752c886f5849285b2860236e48bccef32987ccbb2c2ee28029753b86898.zip
+2026-12-07T03:30:50.5696035Z Starting download of artifact to: /home/runner/work/_temp/learner-reuse-f5-proof/learner-104-f5-pass-uncached-1
+2026-12-07T03:30:50.7152466Z (node:2275) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-07T03:30:50.7183919Z SHA256 digest of downloaded artifact is d905e1528242a3dbfb65f7a79a6e57ac140b5b508293689a2a83cda5b7bdf51c
+2026-12-07T03:30:50.7184568Z Artifact download completed successfully.
+2026-12-07T03:30:50.8519502Z SHA256 digest of downloaded artifact is 3f9cffff1cf4a741ac90c35901c1e58436e13efb460f5d7128cfda38a655f116
+2026-12-07T03:30:50.8520207Z Artifact download completed successfully.
+2026-12-07T03:30:50.8520618Z Total of 2 artifact(s) downloaded
+2026-12-07T03:30:50.8526576Z Download artifact has finished successfully
+2026-12-07T03:30:50.8647887Z ##[group]Run python3 experiments/learner-reuse-f5/analyze.py union "$RUNNER_TEMP/learner-reuse-f5-proof"
+2026-12-07T03:30:50.8648526Z [36;1mpython3 experiments/learner-reuse-f5/analyze.py union "$RUNNER_TEMP/learner-reuse-f5-proof"[0m
+2026-12-07T03:30:50.8679539Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:30:50.8679758Z env:
+2026-12-07T03:30:50.8679940Z   MATRIX_RESULT: success
+2026-12-07T03:30:50.8680150Z ##[endgroup]
+2026-12-07T03:30:50.9073830Z ACTUAL separate runner measurements (descriptive, not causal): {"reuse": {"host_wall_ms": 9218978, "journey_ms": 9216119, "learner_compile_link_ms": 7081632.000004001, "learner_test_ms": 6283.9200009999995, "physical_learner_tus": 514, "preprocess_attempts": 238, "stage_ms": {"archive": 1565080, "bootstrap": 72511, "tinydb": 7578528}}, "uncached": {"host_wall_ms": 6855881, "journey_ms": 6854639, "learner_compile_link_ms": 5272970.900004, "learner_test_ms": 4998.049995000001, "physical_learner_tus": 605, "preprocess_attempts": 0, "stage_ms": {"archive": 1156468, "bootstrap": 51963, "tinydb": 5646208}}}
+2026-12-07T03:30:50.9075927Z PASS optional actual reuse trial equivalence and complete original fresh restores; one separate-runner sample is not causal or adoption evidence.
+2026-12-07T03:30:50.9225471Z Post job cleanup.
+2026-12-07T03:30:50.9913624Z [command]/usr/bin/git version
+2026-12-07T03:30:50.9950639Z git version 2.56.1
+2026-12-07T03:30:50.9981230Z Temporarily overriding HOME='/home/runner/work/_temp/8102cc95-07e0-48c4-9dd8-c59d2f197187' before making global git config changes
+2026-12-07T03:30:50.9982425Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:30:50.9985470Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry
+2026-12-07T03:30:51.0019881Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:30:51.0048921Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:30:51.0307981Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:30:51.0345524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:30:51.0630758Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:30:51.0664909Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:30:51.1033864Z Cleaning up orphan processes
+2026-12-07T03:30:51.1350205Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

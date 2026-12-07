@@ -1,0 +1,886 @@
+﻿2026-12-07T00:54:31.5534297Z Current runner version: '2.338.2'
+2026-12-07T00:54:31.5576270Z ##[group]Runner Image Provisioner
+2026-12-07T00:54:31.5577691Z Hosted Compute Agent
+2026-12-07T00:54:31.5578742Z Version: 20261111.635
+2026-12-07T00:54:31.5579992Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:54:31.5581308Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:54:31.5582734Z Worker ID: {addc7f70-8c3e-423a-93f7-e2669e10aa57}
+2026-12-07T00:54:31.5584102Z Region: centralus
+2026-12-07T00:54:31.5585329Z Cloud: Azure
+2026-12-07T00:54:31.5586441Z ##[endgroup]
+2026-12-07T00:54:31.5588550Z ##[group]Operating System
+2026-12-07T00:54:31.5589196Z Ubuntu
+2026-12-07T00:54:31.5589827Z 26.04.1
+2026-12-07T00:54:31.5590337Z LTS
+2026-12-07T00:54:31.5590883Z ##[endgroup]
+2026-12-07T00:54:31.5591483Z ##[group]Runner Image
+2026-12-07T00:54:31.5592095Z Image: ubuntu-26.04
+2026-12-07T00:54:31.5592717Z Version: 20261129.15.1
+2026-12-07T00:54:31.5594077Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T00:54:31.5596162Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T00:54:31.5597124Z ##[endgroup]
+2026-12-07T00:54:31.5598424Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:54:31.5600375Z Actions: read
+2026-12-07T00:54:31.5601126Z Contents: read
+2026-12-07T00:54:31.5601686Z Metadata: read
+2026-12-07T00:54:31.5602279Z ##[endgroup]
+2026-12-07T00:54:31.5604388Z Secret source: Actions
+2026-12-07T00:54:31.5605714Z Cache mode: write
+2026-12-07T00:54:31.5606535Z Prepare workflow directory
+2026-12-07T00:54:31.5997357Z Prepare all required actions
+2026-12-07T00:54:31.6103910Z Getting action download info
+2026-12-07T00:54:31.8539665Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T00:54:31.9692060Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T00:54:32.0937109Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-07T00:54:32.1990008Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T00:54:32.4071750Z Complete job name: optional current F5 learner (reuse)
+2026-12-07T00:54:32.5019637Z ##[group]Run actions/checkout@v4
+2026-12-07T00:54:32.5020536Z with:
+2026-12-07T00:54:32.5021001Z   ref: cda543055b36840c1630209bb026e9f912623132
+2026-12-07T00:54:32.5021610Z   persist-credentials: false
+2026-12-07T00:54:32.5022128Z   repository: snowch/c-foundry
+2026-12-07T00:54:32.5026158Z   token: ***
+2026-12-07T00:54:32.5026590Z   ssh-strict: true
+2026-12-07T00:54:32.5027023Z   ssh-user: git
+2026-12-07T00:54:32.5027432Z   clean: true
+2026-12-07T00:54:32.5027870Z   sparse-checkout-cone-mode: true
+2026-12-07T00:54:32.5028405Z   fetch-depth: 1
+2026-12-07T00:54:32.5028830Z   fetch-tags: false
+2026-12-07T00:54:32.5029272Z   show-progress: true
+2026-12-07T00:54:32.5029707Z   lfs: false
+2026-12-07T00:54:32.5030107Z   submodules: false
+2026-12-07T00:54:32.5030577Z   set-safe-directory: true
+2026-12-07T00:54:32.5031079Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:54:32.5031843Z ##[endgroup]
+2026-12-07T00:54:32.8317585Z Syncing repository: snowch/c-foundry
+2026-12-07T00:54:32.8320205Z ##[group]Getting Git version info
+2026-12-07T00:54:32.8321373Z Working directory is '/home/runner/work/c-foundry/c-foundry'
+2026-12-07T00:54:32.8323027Z [command]/usr/bin/git version
+2026-12-07T00:54:32.8353960Z git version 2.56.1
+2026-12-07T00:54:32.8378903Z ##[endgroup]
+2026-12-07T00:54:32.8396914Z Temporarily overriding HOME='/home/runner/work/_temp/5506b57f-9922-45c6-a691-46b063766807' before making global git config changes
+2026-12-07T00:54:32.8399814Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:54:32.8403197Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry
+2026-12-07T00:54:32.8486414Z Deleting the contents of '/home/runner/work/c-foundry/c-foundry'
+2026-12-07T00:54:32.8490275Z ##[group]Initializing the repository
+2026-12-07T00:54:32.8497089Z [command]/usr/bin/git init /home/runner/work/c-foundry/c-foundry
+2026-12-07T00:54:32.8633105Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:54:32.8635123Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:54:32.8636762Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:54:32.8638022Z hint: call:
+2026-12-07T00:54:32.8638682Z hint:
+2026-12-07T00:54:32.8639505Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:54:32.8640575Z hint:
+2026-12-07T00:54:32.8641596Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:54:32.8643184Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:54:32.8644407Z hint:
+2026-12-07T00:54:32.8645275Z hint: 	git branch -m <name>
+2026-12-07T00:54:32.8646100Z hint:
+2026-12-07T00:54:32.8647190Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:54:32.8665686Z Initialized empty Git repository in /home/runner/work/c-foundry/c-foundry/.git/
+2026-12-07T00:54:32.8687733Z [command]/usr/bin/git remote add origin https://github.com/snowch/c-foundry
+2026-12-07T00:54:32.8766587Z ##[endgroup]
+2026-12-07T00:54:32.8767879Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:54:32.8770759Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:54:32.8824913Z ##[endgroup]
+2026-12-07T00:54:32.8826209Z ##[group]Setting up auth
+2026-12-07T00:54:32.8833222Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:54:32.8878148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:54:32.9445368Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:54:32.9486636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:54:32.9779051Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:54:32.9817004Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:54:33.0104228Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:54:33.0148983Z ##[endgroup]
+2026-12-07T00:54:33.0149864Z ##[group]Fetching the repository
+2026-12-07T00:54:33.0161196Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin cda543055b36840c1630209bb026e9f912623132
+2026-12-07T00:54:37.3806523Z From https://github.com/snowch/c-foundry
+2026-12-07T00:54:37.3808882Z  * branch            cda543055b36840c1630209bb026e9f912623132 -> FETCH_HEAD
+2026-12-07T00:54:37.3813194Z ##[endgroup]
+2026-12-07T00:54:37.3813960Z ##[group]Determining the checkout info
+2026-12-07T00:54:37.3815620Z ##[endgroup]
+2026-12-07T00:54:37.3821059Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:54:37.3882481Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:54:37.3916289Z ##[group]Checking out the ref
+2026-12-07T00:54:37.3921042Z [command]/usr/bin/git checkout --progress --force cda543055b36840c1630209bb026e9f912623132
+2026-12-07T00:54:37.7718404Z Note: switching to 'cda543055b36840c1630209bb026e9f912623132'.
+2026-12-07T00:54:37.7719432Z 
+2026-12-07T00:54:37.7720131Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:54:37.7721648Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:54:37.7723153Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:54:37.7724311Z 
+2026-12-07T00:54:37.7725305Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:54:37.7726715Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:54:37.7727572Z 
+2026-12-07T00:54:37.7728026Z   git switch -c <new-branch-name>
+2026-12-07T00:54:37.7728611Z 
+2026-12-07T00:54:37.7729053Z Or undo this operation with:
+2026-12-07T00:54:37.7729592Z 
+2026-12-07T00:54:37.7729988Z   git switch -
+2026-12-07T00:54:37.7730426Z 
+2026-12-07T00:54:37.7731189Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:54:37.7732251Z 
+2026-12-07T00:54:37.7733174Z HEAD is now at cda5430 F5: bounded networked learner-owned TinyDB service (#13) (#159)
+2026-12-07T00:54:37.7771003Z ##[endgroup]
+2026-12-07T00:54:37.7829033Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:54:37.7855916Z cda543055b36840c1630209bb026e9f912623132
+2026-12-07T00:54:37.7866791Z ##[group]Removing auth
+2026-12-07T00:54:37.7871001Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:54:37.7905739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:54:37.8196482Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:54:37.8220723Z http.https://github.com/.extraheader
+2026-12-07T00:54:37.8229794Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T00:54:37.8266575Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:54:37.8545542Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:54:37.8581319Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:54:37.8862611Z ##[endgroup]
+2026-12-07T00:54:37.9293327Z ##[group]Run actions/checkout@v4
+2026-12-07T00:54:37.9294434Z with:
+2026-12-07T00:54:37.9295474Z   ref: 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T00:54:37.9296714Z   path: .learner-reuse-f5
+2026-12-07T00:54:37.9297715Z   persist-credentials: false
+2026-12-07T00:54:37.9298771Z   repository: snowch/c-foundry
+2026-12-07T00:54:37.9309199Z   token: ***
+2026-12-07T00:54:37.9310036Z   ssh-strict: true
+2026-12-07T00:54:37.9310900Z   ssh-user: git
+2026-12-07T00:54:37.9311730Z   clean: true
+2026-12-07T00:54:37.9312598Z   sparse-checkout-cone-mode: true
+2026-12-07T00:54:37.9313668Z   fetch-depth: 1
+2026-12-07T00:54:37.9314611Z   fetch-tags: false
+2026-12-07T00:54:37.9315492Z   show-progress: true
+2026-12-07T00:54:37.9316383Z   lfs: false
+2026-12-07T00:54:37.9317185Z   submodules: false
+2026-12-07T00:54:37.9318098Z   set-safe-directory: true
+2026-12-07T00:54:37.9319132Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:54:37.9320187Z ##[endgroup]
+2026-12-07T00:54:38.0252718Z Syncing repository: snowch/c-foundry
+2026-12-07T00:54:38.0255656Z ##[group]Getting Git version info
+2026-12-07T00:54:38.0258064Z Working directory is '/home/runner/work/c-foundry/c-foundry/.learner-reuse-f5'
+2026-12-07T00:54:38.0282434Z [command]/usr/bin/git version
+2026-12-07T00:54:38.0338072Z git version 2.56.1
+2026-12-07T00:54:38.0353764Z ##[endgroup]
+2026-12-07T00:54:38.0369236Z Temporarily overriding HOME='/home/runner/work/_temp/64448702-9428-435a-8de3-9cfd21107fac' before making global git config changes
+2026-12-07T00:54:38.0374920Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:54:38.0379885Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry/.learner-reuse-f5
+2026-12-07T00:54:38.0419749Z ##[group]Initializing the repository
+2026-12-07T00:54:38.0425876Z [command]/usr/bin/git init /home/runner/work/c-foundry/c-foundry/.learner-reuse-f5
+2026-12-07T00:54:38.0474321Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:54:38.0478409Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:54:38.0483470Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:54:38.0486596Z hint: call:
+2026-12-07T00:54:38.0488089Z hint:
+2026-12-07T00:54:38.0489803Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:54:38.0491340Z hint:
+2026-12-07T00:54:38.0492790Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:54:38.0496919Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:54:38.0499816Z hint:
+2026-12-07T00:54:38.0501363Z hint: 	git branch -m <name>
+2026-12-07T00:54:38.0503237Z hint:
+2026-12-07T00:54:38.0506007Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:54:38.0510935Z Initialized empty Git repository in /home/runner/work/c-foundry/c-foundry/.learner-reuse-f5/.git/
+2026-12-07T00:54:38.0518204Z [command]/usr/bin/git remote add origin https://github.com/snowch/c-foundry
+2026-12-07T00:54:38.0529551Z ##[endgroup]
+2026-12-07T00:54:38.0532233Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:54:38.0535222Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:54:38.0577248Z ##[endgroup]
+2026-12-07T00:54:38.0579778Z ##[group]Setting up auth
+2026-12-07T00:54:38.0585208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:54:38.0628004Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:54:38.1065530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:54:38.1141840Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:54:38.1505720Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:54:38.1551703Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:54:38.1848676Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:54:38.1894913Z ##[endgroup]
+2026-12-07T00:54:38.1895672Z ##[group]Fetching the repository
+2026-12-07T00:54:38.1905079Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T00:54:42.2123823Z From https://github.com/snowch/c-foundry
+2026-12-07T00:54:42.2135834Z  * branch            43962622591caedab2376d8ba3d2e314f8a39053 -> FETCH_HEAD
+2026-12-07T00:54:42.2138932Z ##[endgroup]
+2026-12-07T00:54:42.2139988Z ##[group]Determining the checkout info
+2026-12-07T00:54:42.2141121Z ##[endgroup]
+2026-12-07T00:54:42.2141798Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:54:42.2187570Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:54:42.2222851Z ##[group]Checking out the ref
+2026-12-07T00:54:42.2228604Z [command]/usr/bin/git checkout --progress --force 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T00:54:42.5974225Z Note: switching to '43962622591caedab2376d8ba3d2e314f8a39053'.
+2026-12-07T00:54:42.5975184Z 
+2026-12-07T00:54:42.5975519Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:54:42.5976343Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:54:42.5977123Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:54:42.5978071Z 
+2026-12-07T00:54:42.5978390Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:54:42.5979140Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:54:42.5979575Z 
+2026-12-07T00:54:42.5979748Z   git switch -c <new-branch-name>
+2026-12-07T00:54:42.5979991Z 
+2026-12-07T00:54:42.5980132Z Or undo this operation with:
+2026-12-07T00:54:42.5980361Z 
+2026-12-07T00:54:42.5980470Z   git switch -
+2026-12-07T00:54:42.5980628Z 
+2026-12-07T00:54:42.5980904Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:54:42.5981337Z 
+2026-12-07T00:54:42.5981728Z HEAD is now at 4396262 Qualify optional exact F5 same-guest private learner compiler-object reuse (#104)
+2026-12-07T00:54:42.6018745Z ##[endgroup]
+2026-12-07T00:54:42.6062494Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:54:42.6088758Z 43962622591caedab2376d8ba3d2e314f8a39053
+2026-12-07T00:54:42.6098785Z ##[group]Removing auth
+2026-12-07T00:54:42.6102394Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:54:42.6134383Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:54:42.6417838Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:54:42.6443343Z http.https://github.com/.extraheader
+2026-12-07T00:54:42.6451950Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T00:54:42.6485926Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:54:42.6767937Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:54:42.6802139Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:54:42.7084891Z ##[endgroup]
+2026-12-07T00:54:42.7245885Z ##[group]Run set -euo pipefail
+2026-12-07T00:54:42.7246308Z [36;1mset -euo pipefail[0m
+2026-12-07T00:54:42.7246610Z [36;1mout="$RUNNER_TEMP/learner-reuse-f5"[0m
+2026-12-07T00:54:42.7246924Z [36;1mmkdir -p "$out"[0m
+2026-12-07T00:54:42.7247174Z [36;1mrepo='repos/snowch/c-foundry'[0m
+2026-12-07T00:54:42.7247530Z [36;1mtrial=.learner-reuse-f5/experiments/learner-reuse-f5[0m
+2026-12-07T00:54:42.7247956Z [36;1mgh api "$repo/actions/runs/47682539720" > "$out/run.json"[0m
+2026-12-07T00:54:42.7248374Z [36;1mgh api "$repo/actions/jobs/146186866844" > "$out/job.json"[0m
+2026-12-07T00:54:42.7248823Z [36;1mgh api "$repo/actions/artifacts/16006851370" > "$out/artifact.json"[0m
+2026-12-07T00:54:42.7249317Z [36;1mgh api "$repo/actions/artifacts/16006851370/zip" > "$out/original.zip"[0m
+2026-12-07T00:54:42.7249824Z [36;1mgh api "$repo/actions/runs/47666365212" > "$out/prior-shadow-run.json"[0m
+2026-12-07T00:54:42.7250256Z [36;1mpython3 - <<'PY'[0m
+2026-12-07T00:54:42.7250533Z [36;1mimport json,os[0m
+2026-12-07T00:54:42.7250769Z [36;1mfrom pathlib import Path[0m
+2026-12-07T00:54:42.7251171Z [36;1mp=Path(os.environ['RUNNER_TEMP'])/'learner-reuse-f5'/'prior-shadow-run.json'[0m
+2026-12-07T00:54:42.7251602Z [36;1mr=json.loads(p.read_text())[0m
+2026-12-07T00:54:42.7252233Z [36;1massert r['id']==47666365212 and r['run_attempt']==1 and r['head_sha']=='4a8e5e906a4ff47a2bb9ae074bb04e4e3d64f75a' and r['conclusion']=='success'[0m
+2026-12-07T00:54:42.7252842Z [36;1mPY[0m
+2026-12-07T00:54:42.7253175Z [36;1mpython3 "$trial/prepare.py" . "$out/original.zip" "$out" --metadata "$out"[0m
+2026-12-07T00:54:42.7253584Z [36;1mrm "$out/original.zip"[0m
+2026-12-07T00:54:42.7253852Z [36;1mtest ! -e "$out/c-work.tar.gz"[0m
+2026-12-07T00:54:42.7294919Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:54:42.7295202Z env:
+2026-12-07T00:54:42.7298167Z   GH_TOKEN: ***
+2026-12-07T00:54:42.7298392Z ##[endgroup]
+2026-12-07T00:54:47.2238539Z PASS original artifact ZIP / UI archive and all 1465 exact source file identities; 17 edits; historical provenance only, no old archive staged for guest upload
+2026-12-07T00:54:47.2493317Z ##[group]Run actions/setup-node@v4
+2026-12-07T00:54:47.2493618Z with:
+2026-12-07T00:54:47.2493814Z   node-version: 24
+2026-12-07T00:54:47.2494021Z   always-auth: false
+2026-12-07T00:54:47.2494238Z   check-latest: false
+2026-12-07T00:54:47.2497101Z   token: ***
+2026-12-07T00:54:47.2497316Z ##[endgroup]
+2026-12-07T00:54:47.4286248Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-07T00:54:47.4290917Z (node:2725) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T00:54:47.4291851Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T00:54:47.4294760Z ##[group]Environment details
+2026-12-07T00:54:50.2022936Z node: v24.22.3
+2026-12-07T00:54:50.2023392Z npm: 11.19.1
+2026-12-07T00:54:50.2023758Z yarn: 1.22.22
+2026-12-07T00:54:50.2024452Z ##[endgroup]
+2026-12-07T00:54:50.2171011Z ##[group]Run npm ci
+2026-12-07T00:54:50.2171284Z [36;1mnpm ci[0m
+2026-12-07T00:54:50.2267195Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:54:50.2267488Z ##[endgroup]
+2026-12-07T00:54:52.9315345Z 
+2026-12-07T00:54:52.9325850Z added 31 packages, and audited 32 packages in 3s
+2026-12-07T00:54:52.9326343Z 
+2026-12-07T00:54:52.9326689Z 8 packages are looking for funding
+2026-12-07T00:54:52.9327259Z   run `npm fund` for details
+2026-12-07T00:54:52.9330548Z 
+2026-12-07T00:54:52.9330891Z found 0 vulnerabilities
+2026-12-07T00:54:52.9788303Z ##[group]Run python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+2026-12-07T00:54:52.9788918Z [36;1mpython3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"[0m
+2026-12-07T00:54:52.9823018Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:54:52.9823298Z ##[endgroup]
+2026-12-07T00:54:53.1233037Z ##[group]Run actions/cache/restore@v4
+2026-12-07T00:54:53.1233369Z with:
+2026-12-07T00:54:53.1239133Z   path: .cache/local-linux/parts.json
+.cache/local-linux/libv86.mjs
+.cache/local-linux/v86.wasm
+.cache/local-linux/v86-LICENSE.txt
+.cache/local-linux/seabios.bin
+.cache/local-linux/vgabios.bin
+.cache/local-linux/vmlinuz-virt
+.cache/local-linux/guest-00.bin
+.cache/local-linux/guest-01.bin
+.cache/local-linux/guest-02.bin
+.cache/local-linux/guest-03.bin
+.cache/local-linux/guest-04.bin
+.cache/local-linux/guest-05.bin
+.cache/local-linux/guest-06.bin
+.cache/local-linux/guest-07.bin
+.cache/local-linux/COPYING.LESSER
+.cache/local-linux/fetch-and-build-seabios.sh
+.cache/local-linux/seabios.config
+.cache/local-linux/seabios-debug.config
+.cache/local-linux/clang21-headers-21.1.2-r2.apk
+.cache/local-linux/libffi-3.8.2-r0.apk
+.cache/local-linux/libxml2-2.13.9-r1.apk
+.cache/local-linux/llvm21-libs-21.1.2-r1.apk
+.cache/local-linux/clang21-libs-21.1.2-r2.apk
+.cache/local-linux/fortify-headers-1.1-r5.apk
+.cache/local-linux/libstdc++-dev-15.2.0-r2.apk
+.cache/local-linux/llvm21-linker-tools-21.1.2-r1.apk
+.cache/local-linux/clang21-21.1.2-r2.apk
+.cache/local-linux/musl-dbg-1.2.5-r24.apk
+.cache/local-linux/libexpat-2.11.0-r0.apk
+.cache/local-linux/gdbm-1.26-r0.apk
+.cache/local-linux/mpdecimal-4.0.1-r0.apk
+.cache/local-linux/libpanelw-6.5_p20251123-r0.apk
+.cache/local-linux/sqlite-libs-3.53.4-r0.apk
+.cache/local-linux/python3-3.12.16-r0.apk
+.cache/local-linux/python3-pycache-pyc0-3.12.16-r0.apk
+.cache/local-linux/pyc-3.12.16-r0.apk
+.cache/local-linux/python3-pyc-3.12.16-r0.apk
+.cache/local-linux/gdb-16.3-r2.apk
+.cache/local-linux/gcc-gdb-15.2.0-r2.apk
+.cache/local-linux/nano-8.7-r0.apk
+2026-12-07T00:54:53.1245397Z   key: c-linux-input-v2-Linux-X64-b1925c25ddc8e109bd4b6decbf1df69c5183ce5fdb9f5fc6993d286c0886d75e
+2026-12-07T00:54:53.1245941Z   enableCrossOsArchive: false
+2026-12-07T00:54:53.1246194Z   fail-on-cache-miss: false
+2026-12-07T00:54:53.1246426Z   lookup-only: false
+2026-12-07T00:54:53.1246643Z ##[endgroup]
+2026-12-07T00:54:53.2370093Z (node:2821) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T00:54:53.2371830Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T00:54:53.3862870Z Cache hit for: c-linux-input-v2-Linux-X64-b1925c25ddc8e109bd4b6decbf1df69c5183ce5fdb9f5fc6993d286c0886d75e
+2026-12-07T00:54:53.4020904Z (node:2821) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T00:54:54.5326428Z Received 117440512 of 254992057 (46.1%), 111.9 MBs/sec
+2026-12-07T00:54:55.3342453Z Received 254992057 of 254992057 (100.0%), 134.8 MBs/sec
+2026-12-07T00:54:55.3346792Z Cache Size: ~243 MB (254992057 B)
+2026-12-07T00:54:55.3460087Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6612739b-fcb8-4fd4-9066-69c36de944c9/cache.tzst -P -C /home/runner/work/c-foundry/c-foundry --use-compress-program unzstd
+2026-12-07T00:54:55.7400883Z Cache restored successfully
+2026-12-07T00:54:55.8718193Z Cache restored from key: c-linux-input-v2-Linux-X64-b1925c25ddc8e109bd4b6decbf1df69c5183ce5fdb9f5fc6993d286c0886d75e
+2026-12-07T00:54:55.9021634Z ##[group]Run python3 .github/scripts/pages_ci.py seed-cache
+2026-12-07T00:54:55.9022107Z [36;1mpython3 .github/scripts/pages_ci.py seed-cache[0m
+2026-12-07T00:54:55.9055900Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:54:55.9056163Z ##[endgroup]
+2026-12-07T00:54:56.3032956Z Recovered 41/41 validated immutable Linux inputs.
+2026-12-07T00:54:56.3154445Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-07T00:54:56.3155212Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-07T00:54:56.3187506Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:54:56.3187779Z ##[endgroup]
+2026-12-07T00:54:57.1711497Z Installing dependencies...
+2026-12-07T00:54:57.1804215Z Switching to root user to install dependencies...
+2026-12-07T00:54:57.2746677Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:54:57.3036782Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-07T00:54:57.3066568Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-07T00:54:57.3077343Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-07T00:54:57.3118117Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-07T00:54:57.3156850Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-07T00:54:57.3391204Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-07T00:54:57.3636597Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [977 kB]
+2026-12-07T00:54:57.3670125Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-07T00:54:57.3796302Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [215 kB]
+2026-12-07T00:54:57.3797707Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-07T00:54:57.3842919Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-07T00:54:57.3848550Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [700 kB]
+2026-12-07T00:54:57.3906126Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-07T00:54:57.3915308Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-07T00:54:57.3937425Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-07T00:54:57.3945235Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-07T00:54:57.3991227Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-07T00:54:57.4434406Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-07T00:54:57.4454189Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-07T00:54:57.4471319Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-07T00:54:57.4507477Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-07T00:54:57.4521537Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-07T00:54:57.4531710Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-07T00:55:01.1106957Z Fetched 5547 kB in 0s (12.0 MB/s)
+2026-12-07T00:55:01.8475851Z Reading package lists...
+2026-12-07T00:55:01.8768773Z Reading package lists...
+2026-12-07T00:55:02.0739921Z Building dependency tree...
+2026-12-07T00:55:02.0748684Z Reading state information...
+2026-12-07T00:55:02.1161127Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:55:02.1161957Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-07T00:55:02.1162672Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:55:02.1163322Z libatk1.0-0t64 set to manually installed.
+2026-12-07T00:55:02.1163992Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:55:02.1165500Z libatspi2.0-0t64 set to manually installed.
+2026-12-07T00:55:02.1166144Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-07T00:55:02.1166712Z libcairo2 set to manually installed.
+2026-12-07T00:55:02.1167345Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-12-07T00:55:02.1168133Z libcups2t64 set to manually installed.
+2026-12-07T00:55:02.1168771Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-12-07T00:55:02.1169390Z libdbus-1-3 set to manually installed.
+2026-12-07T00:55:02.1170049Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-07T00:55:02.1170682Z libglib2.0-0t64 set to manually installed.
+2026-12-07T00:55:02.1171327Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-07T00:55:02.1171920Z libnspr4 set to manually installed.
+2026-12-07T00:55:02.1172515Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-07T00:55:02.1173172Z libnss3 set to manually installed.
+2026-12-07T00:55:02.1173968Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-07T00:55:02.1174893Z libpango-1.0-0 set to manually installed.
+2026-12-07T00:55:02.1175949Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-07T00:55:02.1176674Z libx11-6 set to manually installed.
+2026-12-07T00:55:02.1177388Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-07T00:55:02.1178239Z libxcb1 set to manually installed.
+2026-12-07T00:55:02.1179030Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-07T00:55:02.1179866Z libxcomposite1 set to manually installed.
+2026-12-07T00:55:02.1180621Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-07T00:55:02.1181351Z libxdamage1 set to manually installed.
+2026-12-07T00:55:02.1182087Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-07T00:55:02.1182839Z libxext6 set to manually installed.
+2026-12-07T00:55:02.1183630Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-07T00:55:02.1184330Z libxfixes3 set to manually installed.
+2026-12-07T00:55:02.1185328Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-07T00:55:02.1202807Z libxkbcommon0 set to manually installed.
+2026-12-07T00:55:02.1203538Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-07T00:55:02.1204160Z libxrandr2 set to manually installed.
+2026-12-07T00:55:02.1204953Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-07T00:55:02.1205858Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-07T00:55:02.1207058Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-07T00:55:02.1207705Z libfontconfig1 set to manually installed.
+2026-12-07T00:55:02.1208387Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-07T00:55:02.1209036Z libfreetype6 set to manually installed.
+2026-12-07T00:55:02.1209711Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-07T00:55:02.1210377Z fonts-liberation set to manually installed.
+2026-12-07T00:55:02.1815789Z Solving dependencies...
+2026-12-07T00:55:02.2718174Z The following additional packages will be installed:
+2026-12-07T00:55:02.2719274Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+2026-12-07T00:55:02.2726542Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-07T00:55:02.2734304Z Recommended packages:
+2026-12-07T00:55:02.2735007Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-07T00:55:02.3032540Z The following NEW packages will be installed:
+2026-12-07T00:55:02.3033296Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-07T00:55:02.3041832Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-07T00:55:02.3042403Z   xfonts-utils
+2026-12-07T00:55:02.3048429Z The following packages will be upgraded:
+2026-12-07T00:55:02.3049270Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-12-07T00:55:02.3055053Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+2026-12-07T00:55:02.3288482Z 10 upgraded, 9 newly installed, 0 to remove and 58 not upgraded.
+2026-12-07T00:55:02.3289103Z Need to get 35.1 MB of archives.
+2026-12-07T00:55:02.3289691Z After this operation, 84.5 MB of additional disk space will be used.
+2026-12-07T00:55:02.3290344Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:55:02.3472608Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-07T00:55:02.4019160Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-07T00:55:02.4030163Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-07T00:55:02.4048017Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-07T00:55:02.5017170Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-07T00:55:02.5049661Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-07T00:55:02.5673166Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-07T00:55:02.6911087Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-07T00:55:02.6985239Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-07T00:55:02.6998765Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-07T00:55:02.7009432Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-07T00:55:02.7027993Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-07T00:55:02.7042868Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-07T00:55:02.7068605Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-07T00:55:02.7091837Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-07T00:55:02.8143703Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-07T00:55:02.8187087Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-07T00:55:02.8208368Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-07T00:55:02.8692652Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-07T00:55:03.2264446Z Fetched 35.1 MB in 1s (62.6 MB/s)
+2026-12-07T00:55:03.2522569Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-07T00:55:03.2869317Z (Reading database ... 
+2026-12-07T00:55:03.2869781Z (Reading database ... 5%
+2026-12-07T00:55:03.2870070Z (Reading database ... 10%
+2026-12-07T00:55:03.2870378Z (Reading database ... 15%
+2026-12-07T00:55:03.2874313Z (Reading database ... 20%
+2026-12-07T00:55:03.2874962Z (Reading database ... 25%
+2026-12-07T00:55:03.2875270Z (Reading database ... 30%
+2026-12-07T00:55:03.2875539Z (Reading database ... 35%
+2026-12-07T00:55:03.2875806Z (Reading database ... 40%
+2026-12-07T00:55:03.2876308Z (Reading database ... 45%
+2026-12-07T00:55:03.2876758Z (Reading database ... 50%
+2026-12-07T00:55:03.3247955Z (Reading database ... 55%
+2026-12-07T00:55:03.3762852Z (Reading database ... 60%
+2026-12-07T00:55:03.4227325Z (Reading database ... 65%
+2026-12-07T00:55:03.4728580Z (Reading database ... 70%
+2026-12-07T00:55:03.5328708Z (Reading database ... 75%
+2026-12-07T00:55:03.7085195Z (Reading database ... 80%
+2026-12-07T00:55:03.9117596Z (Reading database ... 85%
+2026-12-07T00:55:04.1033698Z (Reading database ... 90%
+2026-12-07T00:55:04.2752544Z (Reading database ... 95%
+2026-12-07T00:55:04.2753280Z (Reading database ... 100%
+2026-12-07T00:55:04.2754395Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-07T00:55:04.2796307Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-07T00:55:04.2897886Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:55:04.3844323Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-07T00:55:04.3867480Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:55:04.4349648Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:55:04.4480353Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:55:04.4736433Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-07T00:55:04.4878700Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-07T00:55:04.4889072Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:55:04.5783982Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-07T00:55:04.5925393Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-07T00:55:04.5936951Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:55:04.6181224Z Selecting previously unselected package fonts-unifont.
+2026-12-07T00:55:04.6319188Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-07T00:55:04.6327413Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:55:04.7418084Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-07T00:55:04.7556195Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-07T00:55:04.7747589Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:55:04.8857824Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-07T00:55:04.8993377Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:55:04.9670735Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-07T00:55:04.9725109Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:55:05.0326892Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.0409436Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:55:05.0851249Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.0970922Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:55:05.1461095Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.1661978Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:55:05.2399444Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.2427151Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:55:05.2852827Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.2879127Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:55:05.3300427Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:55:05.3328654Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:55:05.5294813Z Selecting previously unselected package xfonts-encodings.
+2026-12-07T00:55:05.5436147Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-07T00:55:05.5445431Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:55:05.5764742Z Selecting previously unselected package xfonts-utils.
+2026-12-07T00:55:05.5906366Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-07T00:55:05.5927235Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:55:05.6407059Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-07T00:55:05.6544834Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-07T00:55:05.6554743Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:55:05.6909733Z Selecting previously unselected package xfonts-scalable.
+2026-12-07T00:55:05.7047309Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-07T00:55:05.7056387Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:55:05.7569774Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:55:05.7738747Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:55:05.7759634Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:55:05.7780198Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:55:05.7799672Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:55:05.7818396Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:55:05.7838446Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:55:05.7905571Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-07T00:55:05.7922599Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:55:05.7944845Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:55:05.7966734Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:55:05.8026573Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:55:05.8048541Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:55:05.8873902Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:55:05.9291401Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:55:05.9315910Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:55:05.9336911Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:55:05.9358357Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:55:05.9380146Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:55:05.9476791Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:55:05.9503564Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-07T00:55:05.9532333Z Not building database; man-db/auto-update is not 'true'.
+2026-12-07T00:55:05.9548149Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-07T00:55:06.1351076Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-07T00:55:06.8705611Z 
+2026-12-07T00:55:06.8706354Z Running kernel seems to be up-to-date.
+2026-12-07T00:55:06.8706760Z 
+2026-12-07T00:55:06.8706953Z Restarting services...
+2026-12-07T00:55:06.8839174Z 
+2026-12-07T00:55:06.8840051Z Service restarts being deferred:
+2026-12-07T00:55:06.8843993Z  systemctl restart hosted-compute-agent.service
+2026-12-07T00:55:06.8844417Z 
+2026-12-07T00:55:06.8845561Z No containers need to be restarted.
+2026-12-07T00:55:06.8845907Z 
+2026-12-07T00:55:06.8846218Z No user sessions are running outdated binaries.
+2026-12-07T00:55:06.8846598Z 
+2026-12-07T00:55:06.8847101Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-07T00:55:07.9660878Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-07T00:55:14.3359423Z Error: socket hang up
+2026-12-07T00:55:14.3360436Z     at TLSSocket.socketOnEnd (node:_http_client:798:25)
+2026-12-07T00:55:14.3361031Z     at TLSSocket.emit (node:events:526:24)
+2026-12-07T00:55:14.3361630Z     at endReadableNT (node:internal/streams/readable:1783:12)
+2026-12-07T00:55:14.3362548Z     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+2026-12-07T00:55:14.3363194Z   code: 'ECONNRESET'
+2026-12-07T00:55:14.3363503Z }
+2026-12-07T00:55:14.3474328Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-07T00:55:15.4006335Z |                                                                                |   0% of 184.3 MiB
+2026-12-07T00:55:15.6300320Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-07T00:55:15.7243732Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-07T00:55:15.8144175Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-07T00:55:15.9003432Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-07T00:55:15.9854342Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-07T00:55:16.0591629Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-07T00:55:16.1400995Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-07T00:55:16.2286115Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-07T00:55:16.3314351Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-07T00:55:16.4156578Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-07T00:55:19.3020068Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-07T00:55:19.3024739Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-07T00:55:20.3296521Z |                                                                                |   0% of 2.3 MiB
+2026-12-07T00:55:20.3594337Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-07T00:55:20.3716845Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-07T00:55:20.3808000Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-07T00:55:20.3862125Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-07T00:55:20.3948156Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-07T00:55:20.4000088Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-07T00:55:20.4084008Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-07T00:55:20.4143689Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-07T00:55:20.4213568Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-07T00:55:20.4302093Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-07T00:55:20.4912793Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-07T00:55:20.4916257Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-07T00:55:21.5359728Z |                                                                                |   0% of 114.7 MiB
+2026-12-07T00:55:21.6952021Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-07T00:55:21.7740181Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-07T00:55:21.8189126Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-07T00:55:21.8743490Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-07T00:55:21.9419935Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-07T00:55:21.9785442Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-07T00:55:22.0176959Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-07T00:55:22.0723839Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-07T00:55:22.1110799Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-07T00:55:22.1450375Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-07T00:55:24.5066264Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-07T00:55:24.5422416Z ##[group]Run python3 tools/build_browser_linux.py --check
+2026-12-07T00:55:24.5422888Z [36;1mpython3 tools/build_browser_linux.py --check[0m
+2026-12-07T00:55:24.5423212Z [36;1mnpm run build[0m
+2026-12-07T00:55:24.5457670Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:55:24.5457937Z ##[endgroup]
+2026-12-07T00:55:25.1796118Z PASS browser Linux bundle: 1465 files, 1728866 bytes, reproducible and source-only
+2026-12-07T00:55:25.2919721Z 
+2026-12-07T00:55:25.2920246Z > c-foundry@0.1.0 build
+2026-12-07T00:55:25.2920731Z > node tools/build.mjs
+2026-12-07T00:55:25.2920913Z 
+2026-12-07T00:55:33.2579208Z Built browser Linux bundle: 1465 files, 1728866 bytes
+2026-12-07T00:55:48.9282387Z Built self-hosted c Linux 82bea72cc1909104a6a22a0c5c783a93560a5bcd89c2cc4794bac0b9938c513e
+2026-12-07T00:55:49.9168829Z Built C Foundry: 259 verified files, 250.0 MB.
+2026-12-07T00:55:49.9390632Z ##[group]Run python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+2026-12-07T00:55:49.9391257Z [36;1mpython3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"[0m
+2026-12-07T00:55:49.9391683Z [36;1mpython3 - <<'PY'[0m
+2026-12-07T00:55:49.9391922Z [36;1mimport json[0m
+2026-12-07T00:55:49.9392158Z [36;1mfrom pathlib import Path[0m
+2026-12-07T00:55:49.9392717Z [36;1massert json.loads(Path('.build/site/release.json').read_text())['commit']=='cda543055b36840c1630209bb026e9f912623132'[0m
+2026-12-07T00:55:49.9393262Z [36;1mPY[0m
+2026-12-07T00:55:49.9426305Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:55:49.9426565Z ##[endgroup]
+2026-12-07T00:55:50.4229114Z ##[group]Run set -euo pipefail
+2026-12-07T00:55:50.4229457Z [36;1mset -euo pipefail[0m
+2026-12-07T00:55:50.4229794Z [36;1mtrial=.learner-reuse-f5/experiments/learner-reuse-f5[0m
+2026-12-07T00:55:50.4230170Z [36;1mpython3 "$trial/generate.py" .[0m
+2026-12-07T00:55:50.4230577Z [36;1mfor script in tests/learner-104-*.cjs; do node --check "$script"; done[0m
+2026-12-07T00:55:50.4262990Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:55:50.4263267Z ##[endgroup]
+2026-12-07T00:55:50.5937616Z ##[group]Run set -euo pipefail
+2026-12-07T00:55:50.5937957Z [36;1mset -euo pipefail[0m
+2026-12-07T00:55:50.5938407Z [36;1mexport LEARNER_104_HISTORICAL="$RUNNER_TEMP/learner-reuse-f5/historical-profile.json"[0m
+2026-12-07T00:55:50.5939123Z [36;1mexport LEARNER_104_HELPERS="$GITHUB_WORKSPACE/.learner-reuse-f5/experiments/learner-reuse-f5/helpers"[0m
+2026-12-07T00:55:50.5939724Z [36;1mmkdir -p test-results/learner-104[0m
+2026-12-07T00:55:50.5940158Z [36;1mcp .build/site/release.json test-results/learner-104/release.json[0m
+2026-12-07T00:55:50.5940769Z [36;1mpython3 .github/scripts/pages_ci.py fingerprint > test-results/learner-104/site-before.txt[0m
+2026-12-07T00:55:50.5941367Z [36;1mpython3 .learner-reuse-f5/experiments/learner-reuse-f5/measure.py[0m
+2026-12-07T00:55:50.5941876Z [36;1mnode .learner-reuse-f5/experiments/learner-reuse-f5/check_raw.cjs[0m
+2026-12-07T00:55:50.5974475Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:55:50.5974945Z env:
+2026-12-07T00:55:50.5975174Z   LEARNER_104_LANE: reuse
+2026-12-07T00:55:50.5975565Z   LEARNER_104_SITE: 71155b8d911d2efe209ff720e4e5d7c18728873b849cd96cde2c6c81a2b036a8
+2026-12-07T00:55:50.5975986Z ##[endgroup]
+2026-12-07T00:56:29.7423916Z PASS c actual edited source transferred and executed without manual paste
+2026-12-07T00:57:01.6607938Z PASS c real compiler/runtime checks; shell metacharacters in editor text did not execute
+2026-12-07T00:57:03.9299737Z TinyDB input_libraries: exit=0 elapsed=2268 ms
+2026-12-07T00:57:03.9315498Z PASS actual guest libffi callback and libexpat XML parsing
+2026-12-07T00:57:03.9316718Z Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":72511}
+2026-12-07T00:57:04.4568969Z TinyDB original_helpers: exit=0 elapsed=509 ms
+2026-12-07T00:57:06.1853925Z TinyDB install_experimental_helpers: exit=0 elapsed=1263 ms
+2026-12-07T00:57:06.8303612Z TinyDB private_learner_scope: exit=0 elapsed=508 ms
+2026-12-07T00:57:07.9113920Z TinyDB private_admission_profile: exit=0 elapsed=1007 ms
+2026-12-07T00:59:12.7879691Z PASS actual guest GCC/Clang checkpoint starter, isolated edited module build and separate source download
+2026-12-07T01:01:26.5467160Z PASS actual guest checkpoint 2 starter, edited student using existing table and separate query download
+2026-12-07T01:04:38.5540724Z PASS actual guest checkpoint 3 starter, independent bytes, edited student with both prior modules and separate persistence download
+2026-12-07T01:08:10.1097320Z PASS actual guest checkpoint 4 starter, exact-fit and page-slot offsets, edited student with all prior modules and separate pager download
+2026-12-07T01:12:26.0651241Z PASS actual guest checkpoint 5 starter, independent separators and locators, edited student with all prior modules and separate index download
+2026-12-07T01:17:25.7566780Z PASS actual guest checkpoint 6 starter, independent estimates and ordered results, edited student with all prior modules and separate planner download
+2026-12-07T01:18:38.2890635Z TinyDB checkpoint7_gcc: exit=0 elapsed=72531 ms
+2026-12-07T01:20:19.7681580Z TinyDB checkpoint7_clang: exit=0 elapsed=101465 ms
+2026-12-07T01:23:24.2525876Z TinyDB checkpoint7_edited: exit=0 elapsed=184482 ms
+2026-12-07T01:23:24.4328585Z PASS guest checkpoint 7 GCC/Clang starter rejection, edited student, and exact module download
+2026-12-07T01:24:46.1700603Z TinyDB checkpoint8_starter_gcc: exit=0 elapsed=81738 ms
+2026-12-07T01:26:41.9216366Z TinyDB checkpoint8_starter_clang: exit=0 elapsed=115745 ms
+2026-12-07T01:26:42.1927880Z TinyDB checkpoint8_edit_source: exit=0 elapsed=268 ms
+2026-12-07T01:27:51.7115093Z TinyDB checkpoint8_edited_gcc: exit=0 elapsed=69516 ms
+2026-12-07T01:29:47.5214719Z TinyDB checkpoint8_edited_clang: exit=0 elapsed=115807 ms
+2026-12-07T01:29:47.6825973Z PASS guest checkpoint 8 GCC/Clang starter rejection, edited app journey and exact module download
+2026-12-07T01:30:58.4116203Z TinyDB checkpoint9_starter_gcc: exit=0 elapsed=70729 ms
+2026-12-07T01:33:08.3908397Z TinyDB checkpoint9_starter_clang: exit=0 elapsed=129977 ms
+2026-12-07T01:33:08.6540632Z TinyDB checkpoint9_edit_source: exit=0 elapsed=260 ms
+2026-12-07T01:34:26.8130352Z TinyDB checkpoint9_edited_gcc: exit=0 elapsed=78154 ms
+2026-12-07T01:36:41.9503930Z TinyDB checkpoint9_edited_clang: exit=0 elapsed=135124 ms
+2026-12-07T01:36:42.1726453Z PASS guest checkpoint 9 GCC/Clang starter rejection, portable-only edited column journey and exact module download
+2026-12-07T01:39:11.7018639Z TinyDB checkpoint10_starter_gcc: exit=0 elapsed=149531 ms
+2026-12-07T01:41:31.4123541Z TinyDB checkpoint10_starter_clang: exit=0 elapsed=139704 ms
+2026-12-07T01:41:32.1828242Z TinyDB checkpoint10_edit_source: exit=0 elapsed=766 ms
+2026-12-07T01:44:07.1261766Z TinyDB checkpoint10_edited_gcc: exit=0 elapsed=154942 ms
+2026-12-07T01:46:39.5007033Z TinyDB checkpoint10_edited_clang: exit=0 elapsed=152372 ms
+2026-12-07T01:46:39.6366985Z PASS guest checkpoint 10 actual composed range, row oracle, and exact module download
+2026-12-07T01:49:09.1459223Z TinyDB checkpoint11_starter_gcc: exit=0 elapsed=149509 ms
+2026-12-07T01:52:01.2849052Z TinyDB checkpoint11_starter_clang: exit=0 elapsed=172137 ms
+2026-12-07T01:52:01.7960488Z TinyDB checkpoint11_edit_source: exit=0 elapsed=508 ms
+2026-12-07T01:54:28.1914171Z TinyDB checkpoint11_edited_gcc: exit=0 elapsed=146394 ms
+2026-12-07T01:57:40.5498831Z TinyDB checkpoint11_edited_clang: exit=0 elapsed=192356 ms
+2026-12-07T01:57:40.7280364Z PASS guest checkpoint 11 actual typed selection and three joins, independent oracle, and exact module download
+2026-12-07T01:59:33.7852399Z TinyDB checkpoint12_starter_gcc: exit=0 elapsed=113056 ms
+2026-12-07T02:02:19.6853611Z TinyDB checkpoint12_starter_clang: exit=0 elapsed=165896 ms
+2026-12-07T02:02:20.2222895Z TinyDB checkpoint12_edit_source: exit=0 elapsed=516 ms
+2026-12-07T02:04:10.8160413Z TinyDB checkpoint12_edited_gcc: exit=0 elapsed=110591 ms
+2026-12-07T02:06:48.8287306Z TinyDB checkpoint12_edited_clang: exit=0 elapsed=158010 ms
+2026-12-07T02:09:34.1079046Z TinyDB checkpoint13_starter_gcc: exit=0 elapsed=165105 ms
+2026-12-07T02:13:00.1768940Z TinyDB checkpoint13_starter_clang: exit=0 elapsed=206067 ms
+2026-12-07T02:13:00.6892187Z TinyDB checkpoint13_edit_source: exit=0 elapsed=510 ms
+2026-12-07T02:16:05.1952757Z TinyDB checkpoint13_edited_gcc: exit=0 elapsed=184505 ms
+2026-12-07T02:19:56.2234401Z TinyDB checkpoint13_edited_clang: exit=0 elapsed=231024 ms
+2026-12-07T02:21:37.2562352Z TinyDB checkpoint14_starter_gcc: exit=0 elapsed=100840 ms
+2026-12-07T02:24:16.0170160Z TinyDB checkpoint14_starter_clang: exit=0 elapsed=158756 ms
+2026-12-07T02:24:16.2855995Z TinyDB checkpoint14_edit_source: exit=0 elapsed=264 ms
+2026-12-07T02:25:49.0790042Z TinyDB checkpoint14_edited_gcc: exit=0 elapsed=92789 ms
+2026-12-07T02:28:29.2293787Z TinyDB checkpoint14_edited_clang: exit=0 elapsed=160148 ms
+2026-12-07T02:30:33.5819796Z TinyDB checkpoint15_starter_gcc: exit=0 elapsed=124096 ms
+2026-12-07T02:33:38.9048148Z TinyDB checkpoint15_starter_clang: exit=0 elapsed=185321 ms
+2026-12-07T02:33:39.1619057Z TinyDB checkpoint15_edit_source: exit=0 elapsed=255 ms
+2026-12-07T02:36:05.2221919Z TinyDB checkpoint15_edited_gcc: exit=0 elapsed=146058 ms
+2026-12-07T02:39:26.5629122Z TinyDB checkpoint15_edited_clang: exit=0 elapsed=201338 ms
+2026-12-07T02:39:26.6875781Z PASS guest transaction and POSIX owner learner journeys and byte-exact source downloads
+2026-12-07T02:42:34.9901674Z TinyDB journal_owner_edited_gcc: exit=0 elapsed=188302 ms
+2026-12-07T02:46:36.9172396Z TinyDB journal_owner_edited_clang: exit=0 elapsed=241926 ms
+2026-12-07T02:46:36.9197628Z PASS guest retained versions, journal and same POSIX owner learner journeys and exact source downloads
+2026-12-07T02:50:02.0053936Z TinyDB checkpoint16_starter_gcc: exit=0 elapsed=205086 ms
+2026-12-07T02:54:43.3344001Z TinyDB checkpoint16_starter_clang: exit=0 elapsed=281327 ms
+2026-12-07T02:54:43.5939319Z TinyDB checkpoint16_edit_source: exit=0 elapsed=257 ms
+2026-12-07T02:58:21.8971799Z TinyDB checkpoint16_edited_gcc: exit=0 elapsed=218301 ms
+2026-12-07T03:03:22.3631213Z TinyDB checkpoint16_edited_clang: exit=0 elapsed=300463 ms
+2026-12-07T03:03:22.4596714Z PASS guest actual bounded local service learner, wire bytes, restart and exact module download
+2026-12-07T03:03:22.4598520Z Guest journey stage: {"name":"tinydb","status":"success","elapsedMs":7578528}
+2026-12-07T03:03:22.6754794Z TinyDB actual project profile {"phase":"learner","invocations":60,"compileLinkMs":7081632.000004001,"testRunMs":6283.9200009999995,"translationUnits":605,"linkedInvocations":60,"projectHeaderSnapshots":1440,"repeatedUnitCandidates":391}
+2026-12-07T03:03:24.2640586Z TinyDB restore_original_helpers: exit=0 elapsed=1546 ms
+2026-12-07T03:03:24.8712672Z TinyDB original_archive_helpers: exit=0 elapsed=517 ms
+2026-12-07T03:03:24.8735313Z Optional learner reuse trial completed all actual fresh learner links/tests {"links":60,"logical":605,"misses":104,"hits":91,"shadows":43,"fallback":367,"starterHits":41,"editedHits":50,"strictClang":289,"strictPthread":78,"physicalCompilations":514,"preprocessAttempts":238,"profileCompileLinkMs":7081632.000004001,"profileTestRunMs":6283.9200009999995}
+2026-12-07T03:04:20.8633422Z Offline recovery connectivity: {"phase":"Before offline transition","probe":"/__offline-probe/1/release.json","online":true,"status":200,"body":"/__offline-probe/1/release.json"}
+2026-12-07T03:04:20.8741455Z Offline recovery connectivity: {"phase":"Browser offline emulation before origin disconnect","probe":"/__offline-probe/2/release.json","online":false,"error":"TypeError"}
+2026-12-07T03:04:21.6763245Z Offline recovery connectivity: {"phase":"After offline reload","probe":"/__offline-probe/3/release.json","online":true,"error":"TypeError"}
+2026-12-07T03:04:40.3828784Z Offline recovery connectivity: {"phase":"Fresh guest ready","probe":"/__offline-probe/4/release.json","online":true,"error":"TypeError"}
+2026-12-07T03:05:11.3809994Z PASS actual guest upload limit rejects >32 MiB; renamed archive uploads but fixed-name restore fails
+2026-12-07T03:05:12.9861730Z TinyDB learner_104_uploaded_archive_sha: exit=0 elapsed=764 ms
+2026-12-07T03:05:19.3642802Z TinyDB learner_104_fresh_restored_helpers: exit=0 elapsed=6313 ms
+2026-12-07T03:05:24.4345692Z Offline recovery connectivity: {"phase":"Before restored contracts","probe":"/__offline-probe/5/release.json","online":true,"error":"TypeError"}
+2026-12-07T03:05:24.8282568Z TinyDB restored_edit_tinydb: exit=0 elapsed=262 ms
+2026-12-07T03:05:25.0865902Z TinyDB restored_edit_tinydb-query: exit=0 elapsed=257 ms
+2026-12-07T03:05:25.3476043Z TinyDB restored_edit_tinydb-persistence: exit=0 elapsed=257 ms
+2026-12-07T03:05:25.6024097Z TinyDB restored_edit_tinydb-pager: exit=0 elapsed=255 ms
+2026-12-07T03:05:25.8588162Z TinyDB restored_edit_tinydb-index: exit=0 elapsed=255 ms
+2026-12-07T03:05:26.1170082Z TinyDB restored_edit_tinydb-planner: exit=0 elapsed=256 ms
+2026-12-07T03:05:26.3743922Z TinyDB restored_edit_tinydb-recovery: exit=0 elapsed=256 ms
+2026-12-07T03:05:26.6320979Z TinyDB restored_edit_tinydb-app: exit=0 elapsed=255 ms
+2026-12-07T03:05:26.8905999Z TinyDB restored_edit_tinydb-column: exit=0 elapsed=256 ms
+2026-12-07T03:05:27.1476615Z TinyDB restored_edit_tinydb-analytics: exit=0 elapsed=255 ms
+2026-12-07T03:05:27.4196089Z TinyDB restored_edit_tinydb-operators: exit=0 elapsed=268 ms
+2026-12-07T03:05:27.6823935Z TinyDB restored_edit_tinydb-transaction: exit=0 elapsed=258 ms
+2026-12-07T03:05:27.9405745Z TinyDB restored_edit_tinydb-coordinator: exit=0 elapsed=256 ms
+2026-12-07T03:05:28.1981336Z TinyDB restored_edit_tinydb-versions: exit=0 elapsed=255 ms
+2026-12-07T03:05:28.4565467Z TinyDB restored_edit_tinydb-journal: exit=0 elapsed=256 ms
+2026-12-07T03:05:28.7242671Z TinyDB restored_edit_tinydb-service: exit=0 elapsed=266 ms
+2026-12-07T03:06:11.9254301Z TinyDB restored_contract_tinydb: exit=0 elapsed=43061 ms
+2026-12-07T03:06:44.4516002Z TinyDB restored_contract_tinydb-query: exit=0 elapsed=32521 ms
+2026-12-07T03:07:40.3501168Z TinyDB restored_contract_tinydb-persistence: exit=0 elapsed=55892 ms
+2026-12-07T03:08:32.1983555Z TinyDB restored_contract_tinydb-pager: exit=0 elapsed=51844 ms
+2026-12-07T03:09:27.9118147Z TinyDB restored_contract_tinydb-index: exit=0 elapsed=55707 ms
+2026-12-07T03:10:54.1350494Z TinyDB restored_contract_tinydb-planner: exit=0 elapsed=86219 ms
+2026-12-07T03:11:57.1247772Z TinyDB restored_contract_tinydb-recovery: exit=0 elapsed=62987 ms
+2026-12-07T03:12:36.5928694Z TinyDB restored_contract_tinydb-app: exit=0 elapsed=39465 ms
+2026-12-07T03:13:29.2755867Z TinyDB restored_contract_tinydb-column: exit=0 elapsed=52679 ms
+2026-12-07T03:14:51.5581661Z TinyDB restored_contract_tinydb-analytics: exit=0 elapsed=82278 ms
+2026-12-07T03:16:40.2428375Z TinyDB restored_contract_tinydb-operators: exit=0 elapsed=108682 ms
+2026-12-07T03:18:04.0543575Z TinyDB restored_contract_tinydb-transaction: exit=0 elapsed=83809 ms
+2026-12-07T03:20:40.2755155Z TinyDB restored_contract_tinydb-coordinator: exit=0 elapsed=156217 ms
+2026-12-07T03:21:43.5350873Z TinyDB restored_contract_tinydb-versions: exit=0 elapsed=63254 ms
+2026-12-07T03:23:13.4831556Z TinyDB restored_contract_tinydb-journal: exit=0 elapsed=89944 ms
+2026-12-07T03:26:02.4205063Z TinyDB restored_contract_tinydb-journal-owner: exit=0 elapsed=168934 ms
+2026-12-07T03:29:29.7103386Z TinyDB restored_contract_tinydb-service: exit=0 elapsed=207286 ms
+2026-12-07T03:29:29.9400109Z TinyDB actual project profile {"phase":"restored","invocations":17,"compileLinkMs":1324688.700001,"testRunMs":3067.4,"translationUnits":166,"linkedInvocations":17,"projectHeaderSnapshots":408,"repeatedUnitCandidates":73,"objectReuse":{"scope":"foundry-restored-objects-32eb731b42a5ecee92b7651b69e1331e","hits":73,"misses":46,"fallbackUnits":47,"logicalUnits":166,"physicalCompiledUnits":93,"preprocessAttempts":119,"preprocessMs":100535.831998,"identityMs":92221.000002,"objectCompileMs":582510.411106,"linkMs":23590.100003,"fallbackCompileLinkMs":507989.90000100003,"freshLinks":17}}
+2026-12-07T03:29:29.9539255Z Offline recovery connectivity: {"phase":"After restored contracts","probe":"/__offline-probe/6/release.json","online":true,"error":"TypeError"}
+2026-12-07T03:29:29.9551204Z PASS fresh offline guest restored the exported archive and passed all 16 edited TinyDB module contracts and same-owner extension with no origin responses
+2026-12-07T03:29:29.9553862Z Guest journey stage: {"name":"archive","status":"success","elapsedMs":1565080}
+2026-12-07T03:29:30.1584105Z PASS host reread of actual current learner and original restored profiles
+2026-12-07T03:29:30.1745791Z ##[group]Run python3 .github/scripts/pages_ci.py verify-site > test-results/learner-104/site-after.txt
+2026-12-07T03:29:30.1747141Z [36;1mpython3 .github/scripts/pages_ci.py verify-site > test-results/learner-104/site-after.txt[0m
+2026-12-07T03:29:30.1748052Z [36;1mgit diff --exit-code HEAD[0m
+2026-12-07T03:29:30.1748769Z [36;1mrm tests/learner-104-{run,evidence,transport,verify-profile}.cjs[0m
+2026-12-07T03:29:30.1797013Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:29:30.1797468Z env:
+2026-12-07T03:29:30.1798100Z   EXPECTED_SITE: 71155b8d911d2efe209ff720e4e5d7c18728873b849cd96cde2c6c81a2b036a8
+2026-12-07T03:29:30.1798940Z ##[endgroup]
+2026-12-07T03:29:31.5590168Z ##[group]Run trial=.learner-reuse-f5/experiments/learner-reuse-f5
+2026-12-07T03:29:31.5590754Z [36;1mtrial=.learner-reuse-f5/experiments/learner-reuse-f5[0m
+2026-12-07T03:29:31.5591210Z [36;1mout="$RUNNER_TEMP/learner-reuse-f5"[0m
+2026-12-07T03:29:31.5591783Z [36;1mpython3 "$trial/analyze.py" lane test-results "$out/exact-source.json" "$trial/helpers"[0m
+2026-12-07T03:29:31.5625958Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:29:31.5626216Z env:
+2026-12-07T03:29:31.5626411Z   LEARNER_104_LANE: reuse
+2026-12-07T03:29:31.5626805Z   EXPECTED_SITE: 71155b8d911d2efe209ff720e4e5d7c18728873b849cd96cde2c6c81a2b036a8
+2026-12-07T03:29:31.5627231Z ##[endgroup]
+2026-12-07T03:29:31.7786861Z PASS actual complete learner + original complete fresh offline restore, validation lane reuse
+2026-12-07T03:29:31.7910859Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T03:29:31.7911259Z with:
+2026-12-07T03:29:31.7911476Z   name: learner-104-f5-pass-reuse-1
+2026-12-07T03:29:31.7911789Z   path: test-results/learner-104/passed.json
+2026-12-07T03:29:31.7912090Z   if-no-files-found: error
+2026-12-07T03:29:31.7912334Z   retention-days: 7
+2026-12-07T03:29:31.7912550Z   compression-level: 6
+2026-12-07T03:29:31.7912788Z   overwrite: false
+2026-12-07T03:29:31.7913007Z   include-hidden-files: false
+2026-12-07T03:29:31.7913247Z ##[endgroup]
+2026-12-07T03:29:31.9714345Z (node:5739) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T03:29:31.9715405Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T03:29:31.9761603Z With the provided path, there will be 1 file uploaded
+2026-12-07T03:29:31.9773555Z Artifact name is valid!
+2026-12-07T03:29:31.9786711Z Root directory input is valid!
+2026-12-07T03:29:32.2481432Z Beginning upload of artifact content to blob storage
+2026-12-07T03:29:32.2662307Z (node:5739) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T03:29:32.3953436Z Uploaded bytes 1182
+2026-12-07T03:29:32.4363899Z Finished uploading artifact content to blob storage!
+2026-12-07T03:29:32.4365545Z SHA256 digest of uploaded artifact zip is d905e1528242a3dbfb65f7a79a6e57ac140b5b508293689a2a83cda5b7bdf51c
+2026-12-07T03:29:32.4367416Z Finalizing artifact upload
+2026-12-07T03:29:32.8024258Z Artifact learner-104-f5-pass-reuse-1.zip successfully finalized. Artifact ID 16026527206
+2026-12-07T03:29:32.8026354Z Artifact learner-104-f5-pass-reuse-1 has been successfully uploaded! Final size is 1182 bytes. Artifact ID is 16026527206
+2026-12-07T03:29:32.8030154Z Artifact download URL: https://github.com/snowch/c-foundry/actions/runs/47725479699/artifacts/16026527206
+2026-12-07T03:29:32.8200664Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T03:29:32.8200999Z with:
+2026-12-07T03:29:32.8201230Z   name: learner-104-f5-evidence-reuse-1
+2026-12-07T03:29:32.8201517Z   path: test-results/
+2026-12-07T03:29:32.8201757Z   if-no-files-found: ignore
+2026-12-07T03:29:32.8202006Z   retention-days: 7
+2026-12-07T03:29:32.8202222Z   compression-level: 6
+2026-12-07T03:29:32.8202448Z   overwrite: false
+2026-12-07T03:29:32.8202677Z   include-hidden-files: false
+2026-12-07T03:29:32.8202927Z ##[endgroup]
+2026-12-07T03:29:32.9916496Z (node:5751) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T03:29:32.9917466Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T03:29:33.0042851Z With the provided path, there will be 28 files uploaded
+2026-12-07T03:29:33.0049082Z Artifact name is valid!
+2026-12-07T03:29:33.0049716Z Root directory input is valid!
+2026-12-07T03:29:33.2791451Z Beginning upload of artifact content to blob storage
+2026-12-07T03:29:33.4316267Z (node:5751) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T03:29:33.8912110Z Uploaded bytes 2823708
+2026-12-07T03:29:33.9394425Z Finished uploading artifact content to blob storage!
+2026-12-07T03:29:33.9395906Z SHA256 digest of uploaded artifact zip is 74f441068f694ded32bc9928e5cdf6b32cbdf063e26578b1a665ba04d83853f1
+2026-12-07T03:29:33.9397476Z Finalizing artifact upload
+2026-12-07T03:29:34.2832832Z Artifact learner-104-f5-evidence-reuse-1.zip successfully finalized. Artifact ID 16026955908
+2026-12-07T03:29:34.2834846Z Artifact learner-104-f5-evidence-reuse-1 has been successfully uploaded! Final size is 2823708 bytes. Artifact ID is 16026955908
+2026-12-07T03:29:34.2840406Z Artifact download URL: https://github.com/snowch/c-foundry/actions/runs/47725479699/artifacts/16026955908
+2026-12-07T03:29:34.3198634Z Post job cleanup.
+2026-12-07T03:29:34.4413204Z (node:5763) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T03:29:34.4414304Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T03:29:34.4666730Z Post job cleanup.
+2026-12-07T03:29:34.5751628Z [command]/usr/bin/git version
+2026-12-07T03:29:34.5799927Z git version 2.56.1
+2026-12-07T03:29:34.5845889Z Temporarily overriding HOME='/home/runner/work/_temp/8086d86b-3864-42f5-a304-49231c441945' before making global git config changes
+2026-12-07T03:29:34.5847087Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:29:34.5852041Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry/.learner-reuse-f5
+2026-12-07T03:29:34.5893881Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:29:34.5930840Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:29:34.6254017Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:29:34.6309436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:29:34.6645156Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:29:34.6695876Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:29:34.7170653Z Post job cleanup.
+2026-12-07T03:29:34.8020166Z [command]/usr/bin/git version
+2026-12-07T03:29:34.8069071Z git version 2.56.1
+2026-12-07T03:29:34.8113796Z Temporarily overriding HOME='/home/runner/work/_temp/3bc4535d-fdb7-44b8-adf7-622563695192' before making global git config changes
+2026-12-07T03:29:34.8115857Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:29:34.8119732Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/c-foundry/c-foundry
+2026-12-07T03:29:34.8161449Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:29:34.8204087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:29:34.8534418Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:29:34.8588995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:29:34.8932177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:29:34.8960327Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:29:34.9401460Z Cleaning up orphan processes
+2026-12-07T03:29:34.9894060Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
