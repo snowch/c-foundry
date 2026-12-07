@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-07T03:03:47.000Z",
-  "expires_at": "2026-12-07T03:33:47.000Z",
+  "heartbeat_at": "2026-12-07T03:22:32.000Z",
+  "expires_at": "2026-12-07T03:52:32.000Z",
   "finished_at": null,
-  "outcome": "Actual main8cdf94ae production47729601898 exact18 successful, sole learner active ~91m, merge authority independent raw reference/browser/OS etc verified, no live deployment claim. Consolidated exact59845f part/ref/learner scoped PASS backed23d790e and final25-file publish manifest verified, HOLD ordinary required adoption until publication. Paired reuse47725479699 uncached actual PASS114m16/60+605/17+166, reuse lane active; no speed claim. Native NE7 210 measured timeout, NE6 still active, trial-only exact741aa host independent PASS backed1754280, separate actual guest launcher local under independent review. GPU actual current13/214 PASS backedbf01. External normal branch auth blocker unchanged.",
+  "outcome": "PUBLICATION_VERIFIED actual8cdf94ae #161/F5 successor, all21 actual production47729601898 complete and live release72bafa88 independently verified. Old cda543 F5 failure preserved. Normal small consolidated #104 required adoption tree1a9c3326 exact reviewed candidate approved to open fresh actual PR on current published main, all exact integrated required checks/new head independent review/guarded merge mandatory. Paired reuse still slower pending; native trial guest run47741253893 active; normal large curriculum target auth blocker unchanged.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -461,7 +461,10 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7469929617",
     "https://github.com/snowch/c-foundry/issues/154#issuecomment-7469868658",
     "https://github.com/snowch/c-foundry/issues/160#issuecomment-7469516783",
-    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7470177495"
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7470177495",
+    "https://github.com/snowch/c-foundry/pull/161#issuecomment-7470709542",
+    "https://github.com/snowch/c-foundry/pull/159#issuecomment-7470712119",
+    "https://github.com/snowch/c-foundry/issues/160#issuecomment-7470637228"
   ],
   "recovery_history": [
     {
@@ -501,5 +504,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-07T03:03:47.000Z"
+  "updated_at": "2026-12-07T03:22:32.000Z"
 }
