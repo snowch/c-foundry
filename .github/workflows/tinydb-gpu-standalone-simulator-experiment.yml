@@ -1,0 +1,56 @@
+name: Read-only standalone TinyDB functional simulator requalification
+
+# Isolated exact current source requalification on actual accepted main; review required.
+# No ordinary main, PR, required CI or Pages/deploy trigger.
+on:
+  push:
+    branches: [experiment/218-tinydb-gpu-native160-165-a935]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: tinydb-gpu-standalone-functional-evidence
+  cancel-in-progress: false
+
+jobs:
+  optional-tinydb-gpu-standalone:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/218-tinydb-gpu-native160-165-a935'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LOCK_SHA256: d1d57fb9f075a6f7d9069a95142b61523c1b57ef6c64db20a8851f620de76331
+      RUN_SHA256: 80317ee0a799fff18c93c214b91040aa37772882a810e10b6022f15c1c16e637
+    steps:
+      - name: Check out only the isolated experiment launcher
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact isolated lock and driver without API credential
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$LOCK_SHA256" experiments/tinydb-gpu-standalone/lock.json | sha256sum -c -
+          printf '%s  %s\n' "$RUN_SHA256" experiments/tinydb-gpu-standalone/run.py | sha256sum -c -
+      - name: Fetch exact current ordinary public PR head and run current isolated functional gate
+        shell: bash
+        env:
+          GPU_PR_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          exec python3 experiments/tinydb-gpu-standalone/run.py --execute-hosted \
+            --lock experiments/tinydb-gpu-standalone/lock.json --lock-sha256 "$LOCK_SHA256" \
+            --launcher-checkout "$GITHUB_WORKSPACE" \
+            --work "$RUNNER_TEMP/tinydb-gpu-standalone-work" \
+            --upload "$RUNNER_TEMP/tinydb-gpu-standalone-upload"
+      - name: Upload only bounded current evidence or failure summary, never any site or image
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tinydb-gpu-standalone-functional-evidence
+          path: ${{ runner.temp }}/tinydb-gpu-standalone-upload/
+          if-no-files-found: warn
+          retention-days: 14
