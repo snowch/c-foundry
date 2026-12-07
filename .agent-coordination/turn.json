@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T07:34:02.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T07:34:02.000Z",
-  "heartbeat_at": "2026-12-07T11:34:48.000Z",
-  "expires_at": "2026-12-07T12:04:48.000Z",
+  "heartbeat_at": "2026-12-07T11:54:09.000Z",
+  "expires_at": "2026-12-07T12:24:09.000Z",
   "finished_at": null,
-  "outcome": "PR165 exact5ac content approved; fresh GPU actual13/214 independently PASS; required current25 pass/6 active/1 queued, native current2 pass/14 active/12 queued. #154 GPU-A 8 actual editor lessons integrated locally, independent learner found safe C negative/durable archive corrections underway; GPU-B 9 algorithm source/oracle lessons local backed; CUDA vector qualifier corrected under review. #164 library backed pending accepted native base.",
+  "outcome": "PR165 exact5ac ordinary31 pass/3 active, fresh GPU independently PASS, fresh native some online passes but genuine automatic SW GET after context offline under diagnosis. #154 owner dedicated editor GPU: GPU-A8 integrated/durable corrected; GPU-B9 and GPU-C7 source scoped independent PASS, combined editor A+B underway and actual C/WASI execution; GPU-C real project adapter underway; actual CUDA vector 12 cases/9 functional launches/586 independent rows PASS; actual WebGPU adapter unavailable. #164 reviewed local backed pending accepted base.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -494,7 +494,9 @@
     "https://github.com/snowch/c-foundry/issues/154#issuecomment-7480096386",
     "https://github.com/snowch/c-foundry/actions/runs/47807860950",
     "https://github.com/snowch/c-foundry/pull/165#issuecomment-7480406365",
-    "https://github.com/snowch/c-foundry/tree/38d13686ca05543b1fb98f2c79f09c87dce7743a/epoch-218"
+    "https://github.com/snowch/c-foundry/tree/38d13686ca05543b1fb98f2c79f09c87dce7743a/epoch-218",
+    "https://github.com/snowch/c-foundry/issues/154#issuecomment-7481169596",
+    "https://github.com/snowch/c-foundry/tree/37a74a7e54c23ab3303a3b4ec8062706d2c12283/epoch-218"
   ],
   "recovery_history": [
     {
@@ -552,5 +554,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T11:34:48.000Z"
+  "updated_at": "2026-12-07T11:54:09.000Z"
 }
