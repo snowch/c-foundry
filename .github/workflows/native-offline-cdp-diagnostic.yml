@@ -1,0 +1,60 @@
+name: Scoped actual Chromium offline network-state diagnostic
+on:
+  push:
+    branches: [experiment/native-offline-cdp-diagnostic]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-offline-cdp-diagnostic
+  cancel-in-progress: false
+jobs:
+  actual-browser:
+    if: github.repository == 'snowch/c-foundry' && github.ref == 'refs/heads/experiment/native-offline-cdp-diagnostic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check out exact current ordinary source for pinned Playwright
+        uses: actions/checkout@v4
+        with:
+          repository: snowch/c-foundry
+          ref: d308e30f7bfa2714afe974a10b1c6eb34b0aa128
+          path: exact-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact source/tree and package lock inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C exact-source rev-parse HEAD)" = d308e30f7bfa2714afe974a10b1c6eb34b0aa128
+          test "$(git -C exact-source rev-parse HEAD^{tree})" = 2fe8902ce0b881b99b8227a881e336fbe1ef4f5b
+          test "$(git ls-remote https://github.com/snowch/c-foundry.git refs/heads/feature/160-native-lesson-editors | cut -f1)" = d308e30f7bfa2714afe974a10b1c6eb34b0aa128
+          test "$(git ls-remote https://github.com/snowch/c-foundry.git refs/heads/main | cut -f1)" = 0b2326b73101fc212b8e712227f382c273fac711
+          (cd exact-source && printf '%s\n' '0fe6896842351eb8cba4892abd1222c2b7243adad26a24fdf5297850b5ce24d9  package-lock.json' 'a3366762c233d9d79ebd43dcf7eb159c456ba6df30cf717a469bd49c64bf7cd9  package.json' | sha256sum -c -)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact current pinned browser dependency
+        working-directory: exact-source
+        run: npm ci
+      - name: Install exact current Chromium as native qualification does
+        working-directory: exact-source
+        run: npx playwright install --with-deps chromium
+      - name: Actual tiny saved-cache and physical-origin diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-offline-cdp-evidence"
+          node experiments/native-offline-cdp/diagnostic.cjs "$PWD/exact-source" "$RUNNER_TEMP/native-offline-cdp-evidence"
+      - name: Preserve all raw scoped diagnostic observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-offline-cdp-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-offline-cdp-evidence/
+          if-no-files-found: error
+          retention-days: 14
