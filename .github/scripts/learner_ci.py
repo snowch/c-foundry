@@ -22,7 +22,7 @@ JOBS={"prepare":"learner-prefix-prepare","part5":"learner-range-part5","part6":"
 LATER={"part6","part11a","part11b"}
 CAPS={"prepare":45,"part5":90,"part6":120,"part11a":120,"part11b":120,"continuity":160}
 PLAN=Path(__file__).resolve().with_name("learner_plan.json")
-LOCK_SHA256="03e1de3f030eb28b3d2df5a258afb0afdf3f1e5c1d8fffb89e7d08a7030cbfdc"
+LOCK_SHA256="744d8c1dec7ddf26367baaf8b8279357a631d556d1aeaa85ee8f81ae2396417d"
 HELPERS=Path(__file__).resolve().with_name("learner")
 GENERATED=("local-learner-range.generated.cjs","local-learner-range-profile.generated.cjs",
            "local-continuity.generated.cjs","local-continuity-evidence.generated.cjs","local-continuity-profile.generated.cjs")

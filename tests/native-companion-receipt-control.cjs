@@ -34,6 +34,15 @@ for(const [label,fn] of [
 ])mutate(label,fn);
 assert.throws(()=>oracle.verifyCompanionReceipts(expected,[...lines,lines[0]]));
 assert.throws(()=>oracle.verifyCompanionReceipts(expected,lines.slice(1)));
+// Controlled coherent timestamp mutations of actual host receipt shape only;
+// these are not measured guest timing or substitute for a real receipt.
+const coldOnly=actual.companion.find(x=>x.receipt.strategy==='cold'),coldWant=expected.find(x=>x.id===coldOnly.receipt.id);
+function coldDuration(seconds){
+ const r=structuredClone(coldOnly.receipt),ack=structuredClone(coldOnly.ack),end=BigInt(r.startedNs)+seconds*1000000000n;
+ r.finishedNs=String(end);r.elapsedNs=String(seconds*1000000000n);ack.monotonicNs=String(end+1n);
+ return oracle.verifyCompanionReceipts([coldWant],[oracle.execution+JSON.stringify(r),oracle.ackPrefix+JSON.stringify(ack)]);
+}
+assert.equal(coldDuration(840n).companion.length,1);assert.throws(()=>coldDuration(841n));
 // Exact equality/late admission and session boundary mutations on the
 // genuine final actual receipt (no following request can mask the defect).
 const final=actual.companion.at(-1).receipt;

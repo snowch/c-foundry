@@ -21,9 +21,10 @@ private path. Require exact current toolchain/dependency identity, actual
 literal starter output, complete raw stream/exit and executable byte
 equivalence before admitting companion object bytes. This first starter can
 take several minutes and deliberately does more work, not a speed promise.
-The finite main and reference envelopes are each 360s, clamped to the
-shared absolute 720s private request, session/entry deadline and individual
-actual stage bounds. No unqualified split program is a claimed original
+The finite first trusted starter split envelope is 480s (measured cold
+resource headroom); warm trial and independent original shadow envelopes
+remain 360s each. The cold request is clamped to 840s, current to 390s,
+and all session/entry deadlines and individual stage bounds stay unchanged. No unqualified split program is a claimed original
 result. The live worker retains at most 16MiB exact route-private immutable
 companion bytes in memory, ≤2MiB/object, 30-minute entry expiry, one-hour
 session expiry. No selected-source object, executable, output, exit status,
@@ -70,7 +71,7 @@ draft or mutable guest project. Unconfirmed cancellation is honestly reported
 and abandoned by exact request ID; stale progress/results cannot certify a
 later request. Ordinary Stop Linux remains destructive to unsaved guest
 files. Existing startup60s, nonce30s, other routes' result240s/parent420s
-unchanged; trusted starter hard result780s/parent930s, trusted current hard
+unchanged; trusted starter hard result900s/parent1050s, trusted current hard
 result420s/parent540s. No deadline reset by progress or user timeout field.
 
 Prior explicit non-default disposable guest trial independently measured

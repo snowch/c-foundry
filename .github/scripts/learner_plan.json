@@ -16,7 +16,7 @@
     "Makefile": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733",
     "tools/build_browser_linux.py": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
-    "dist/browser-linux.js": "84cec2909747a275f56f92f2d023d1ca55675d9b054b3b19ecab2c59983bea32",
+    "dist/browser-linux.js": "faf6c9057cc1c6f92a67ca538c07d3a04bc8a74b3ee779abf3459bbc8599ad10",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
     ".github/scripts/learner/continuity-generate.py": "dd9e853a438695ff60e9f4b7e9eae2fa6857dc04ed20a072d20dc494f04a1ea7",
     ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",

@@ -13,7 +13,7 @@ export function companionNativeRequest(request){
   (request.compiler===undefined?'gcc':request.compiler)==='gcc';
 }
 export function nativeResultLimit(request){
- return companionNativeRequest(request)?(request.mode==='starter'?780000:420000):defaults.result;
+ return companionNativeRequest(request)?(request.mode==='starter'?900000:420000):defaults.result;
 }
 
 // Polling remains the fallback. A request-owned write event can cancel only

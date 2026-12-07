@@ -63,6 +63,54 @@ def actual_fallback(result,stages,receipts,lines):
     ends=[json.loads(x.split(" finish ",1)[1]) for x in lines if x.startswith("Native worked-example build capacity finish ")]
     assert len(starts)==len(ends)==1 and 0<starts[0]["budgetSeconds"]<=360 and starts[0]["translationUnits"]==17
     assert ends[0]["exit"]==0
+# Deterministic boundary checks on the actual helper's _run Budget selection.
+# Stop before any compiler invocation; the actual host integration below
+# independently exercises real GCC output, cancellation and expiry.
+def verify_trial_deadlines():
+    from unittest.mock import patch
+    spec=importlib.util.spec_from_file_location('cold_budget_control',repo/'tools/local-linux/native_companion.py')
+    helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+    assert (helper.COLD_TRIAL_SECONDS,helper.TRIAL_SECONDS,helper.SHADOW_SECONDS)==(480,360,360)
+    assert (worker.COMPANION_STARTER_SECONDS,worker.COMPANION_CURRENT_SECONDS)==(840,390)
+    assert (helper.PREPROCESS_SECONDS,helper.COMPILE_SECONDS,helper.IDENTITY_SECONDS,helper.LINK_SECONDS,helper.RUN_SECONDS)==(20,45,60,30,30)
+    assert (helper.SESSION_SECONDS,helper.ENTRY_SECONDS)==(3600,1800)
+    unit=10**9;t0=4000*unit;clock=[t0];cancelled=[False];route=cases[0]['id']
+    class StopProbe(Exception):pass
+    with patch.object(helper,'now',side_effect=lambda:clock[0]),helper.CompanionTrial(repo/'native','a'*64,cancelled=lambda:cancelled[0]) as trial:
+        found=[]
+        @contextlib.contextmanager
+        def capture(route,source,mode,budget):
+            found.append(budget);raise StopProbe()
+            yield
+        trial._workspace=capture
+        def probe(mode,shadow,outer):
+            try:trial._run(route,mode,shadow=shadow,request_deadline_ns=t0+outer*unit)
+            except StopProbe:return found[-1]
+            raise AssertionError('Expected actual chosen budget')
+        def rejects(fn):
+            try:fn()
+            except helper.TrialFailure:return
+            raise AssertionError('Expired/cancelled/invalid trial not refused')
+        cold=probe('starter',True,840);assert cold.deadline==t0+480*unit
+        clock[0]=t0+361*unit;assert cold.seconds(20)==20
+        clock[0]=t0+479*unit;assert cold.seconds(20)==1
+        clock[0]=t0+480*unit;rejects(lambda:cold.seconds(20));clock[0]=t0
+        assert probe('starter',True,370).deadline==t0+370*unit
+        rejects(lambda:probe('current',True,840))
+        trial.cache[route]=object();trial.admissions[route]=(t0-unit,None,None,None)
+        for mode,outer in [('current',390),('starter',840)]:
+            warm=probe(mode,False,outer);assert warm.deadline==t0+360*unit
+            clock[0]=t0+360*unit;rejects(lambda:warm.seconds(20));clock[0]=t0
+        trial.admissions[route]=(t0-1500*unit,None,None,None)
+        assert probe('current',False,390).deadline==t0+300*unit
+        trial.admissions[route]=(t0-1800*unit,None,None,None);rejects(lambda:probe('current',False,390))
+        assert probe('starter',True,840).deadline==t0+480*unit
+        cancelled[0]=True;rejects(lambda:cold.seconds(20));rejects(lambda:probe('starter',True,840));cancelled[0]=False
+        trial.created=t0-3500*unit;assert probe('starter',True,840).deadline==t0+100*unit
+        trial.created=t0-3600*unit;rejects(lambda:probe('starter',True,840))
+    print('PASS controlled actual cold split480/warm360/private840/current390, unchanged per-command/session/entry clamp and cancellation (no compiler/guest claim)')
+verify_trial_deadlines()
+
 with tempfile.TemporaryDirectory(prefix="foundry-native-companion-host-") as temp:
     starter=Path(temp)/"native";shutil.copytree(repo/"native",starter)
     manager=worker.CompanionManager(starter)

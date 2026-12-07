@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
  // and cancel/reconciliation budgets remain unchanged.
  const heavy={...request,example:'local-db-service-4',compiler:'gcc',action:'run'};
  for(let i=1;i<=4;i++)for(const mode of ['starter','current'])
-  assert.equal(nativeResultLimit({...heavy,example:'local-db-service-'+i,mode,source:mode==='starter'?null:'arbitrary draft',timeout:999999,budgetSeconds:999999}),mode==='starter'?780000:420000);
+  assert.equal(nativeResultLimit({...heavy,example:'local-db-service-'+i,mode,source:mode==='starter'?null:'arbitrary draft',timeout:999999,budgetSeconds:999999}),mode==='starter'?900000:420000);
  for(const changed of [
   {example:'typed-transactions-2'},{example:'snapshot-workers-1'},{example:'service-frames-1'},
   {example:'local-db-service-5'},{example:'local-db-service-4-extra'},{file:'queue.h'},
@@ -58,7 +58,7 @@ const assert=require('node:assert/strict');
  await capacityExchange(heavy);
  await capacityExchange({...request,timeout:999999,compiler:'gcc',action:'run'});
  await capacityExchange(heavy,true);
- console.log('PASS exact four heavy GCC mode result windows (780/420s), ordinary240s, unchanged30s wrong ownership, single cancel/no retry');
+ console.log('PASS exact four heavy GCC mode result windows (900/420s), ordinary240s, unchanged30s wrong ownership, single cancel/no retry');
  // Separate stage-receipt shape negatives, not actual compile/guest output.
  const capacityOracle=require('./native-build-capacity-receipt.cjs');
  const expected=[{id,example:'local-db-service-4',file:'main.c',mode:'current',compiler:'gcc',

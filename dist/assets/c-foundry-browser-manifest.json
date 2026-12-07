@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1770481,
-  "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6",
+  "bytes": 1770534,
+  "sha256": "16839cf7a0b27253d6949631cac0c0757a3d37d2b3c05d938ceb8bf9be4cf0ba",
   "files": [
     {
       "path": "LICENSE",
@@ -681,8 +681,8 @@
     },
     {
       "path": "docs/native-companion-runtime.md",
-      "bytes": 5751,
-      "sha256": "f9e7f72c5cd271cfef188afe5c50e4944f0926ff77bd2a541bb1c3ba8aa19682"
+      "bytes": 5877,
+      "sha256": "f5aa865183bbd6da818535ae570e1e25859582d0d5fc7bd4ebc9f06e2e227e85"
     },
     {
       "path": "docs/native-editor-ne4.md",
@@ -7291,13 +7291,13 @@
     },
     {
       "path": "tools/local-linux/native_companion.py",
-      "bytes": 30274,
-      "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600"
+      "bytes": 30331,
+      "sha256": "5d86e5e3f1aac553b2b99f36e670964490dfb359888640dbc93be02127c49635"
     },
     {
       "path": "tools/local-linux/native_example_worker.py",
       "bytes": 50684,
-      "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0"
+      "sha256": "75be12074a03ba82c7889fe3eb22b4f764746770c8cbf03ae501111a43b8f574"
     },
     {
       "path": "tools/local-linux/newc.py",

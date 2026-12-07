@@ -241,7 +241,7 @@
       if(nativePending?.id!==id)return;
       frame?.contentWindow.postMessage({channel:'foundry-linux',type:'native-abandon',id},location.origin);
       finishNative(Error('Linux did not confirm the private request. Your draft and mutable workspace are kept. Retry Run.'));
-    },companionRequest(nativePending.packet)?(nativePending.packet.mode==='starter'?930000:540000):420000);
+    },companionRequest(nativePending.packet)?(nativePending.packet.mode==='starter'?1050000:540000):420000);
     frame.contentWindow.postMessage({channel:'foundry-linux',type:'native-run',id:nativePending.id,...nativePending.packet},location.origin);
   }
   function runPilot(packet,progress,plannedId,acceptPlan){

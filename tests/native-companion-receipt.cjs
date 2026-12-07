@@ -48,7 +48,7 @@ function verifyCompanionReceipts(expected,lines,{requireAccelerated=true}={}){
   assert.equal(r.status,status);assert.ok(['cold','warm'].includes(r.strategy));if(want.strategy&&want.strategy!=='eligible')assert.equal(r.strategy,want.strategy);
   const start=ns(r.startedNs),finish=ns(r.finishedNs),session=ns(r.sessionCreatedNs);
   assert.ok(previous<=ns(want.ackBefore)&&ns(want.ackBefore)<=start&&start<finish&&finish-start===ns(r.elapsedNs));
-  assert.ok(finish-start<=(r.strategy==='cold'?720n:390n)*1000000000n);previous=finish;
+  assert.ok(finish-start<=(r.strategy==='cold'?840n:390n)*1000000000n);previous=finish;
   assert.ok(hex(r.sessionId)&&session<=finish&&finish<session+3600n*1000000000n);if(r.strategy==='warm')assert.ok(session<=start);
   const failed=status==='build-failed';
   assert.equal(r.selectedFresh,true);assert.equal(r.selectedErrorVerified,failed);assert.equal(r.referenceVerified,r.strategy==='cold');

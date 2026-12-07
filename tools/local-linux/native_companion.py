@@ -23,6 +23,7 @@ ENTRY_SECONDS=1800
 # measured guest timing guarantee. Cold proof additionally compares actual
 # original invocation in a separate bounded qualification stage.
 TRIAL_SECONDS=360
+COLD_TRIAL_SECONDS=480
 SHADOW_SECONDS=360
 PREPROCESS_SECONDS=20
 COMPILE_SECONDS=45
@@ -383,7 +384,7 @@ class CompanionTrial:
         'stale companion identity; fresh shadow admission required')
    live_deadline=min(live_deadline,admitted_at+ENTRY_SECONDS*1_000_000_000)
   self._live(live_deadline)
-  budget=Budget(TRIAL_SECONDS,self.cancelled,deadline_ns=live_deadline)
+  budget=Budget(COLD_TRIAL_SECONDS if shadow else TRIAL_SECONDS,self.cancelled,deadline_ns=live_deadline)
   with self._workspace(route,source,mode,budget) as (root,test,paths,identity,selected_bytes):
    selected_sha=sha(selected_bytes)
    def verify_selected():self._live(live_deadline);self._selected(root,paths[0],selected_bytes,budget)

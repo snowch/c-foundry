@@ -50,7 +50,7 @@
         "path": "dist/browser-linux.js",
         "start": "  // Shared browser draft ownership.",
         "end": "  const sourceTools",
-        "sha256": "2a792c86ef4accf036d8344cbb3d33f346fc0c96c6759833fef67977e7427b6a"
+        "sha256": "e46f6d2fe6b16b1ca3fc96126305761a4bd31074a03912a73abe77e77ac102c9"
       },
       {
         "scope": "native-pilot",
@@ -85,21 +85,21 @@
         "path": "dist/linux/native-exchange.mjs",
         "start": null,
         "end": null,
-        "sha256": "7777ca577541f6c71d1742e57d837b385702d2bfec555d9c7ad200cc3f77f3a4"
+        "sha256": "80bd8305cb204ceb26b0b8fb0f53fe33055c8c5f0c18f72f1fca18842ca7ca4a"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_example_worker.py",
         "start": null,
         "end": null,
-        "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0"
+        "sha256": "75be12074a03ba82c7889fe3eb22b4f764746770c8cbf03ae501111a43b8f574"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
         "start": null,
         "end": null,
-        "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600"
+        "sha256": "5d86e5e3f1aac553b2b99f36e670964490dfb359888640dbc93be02127c49635"
       },
       {
         "scope": "native-pilot",
@@ -672,7 +672,7 @@
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 244",
-        "value": "},companionRequest(nativePending.packet)?(nativePending.packet.mode==='starter'?930000:540000):420000);"
+        "value": "},companionRequest(nativePending.packet)?(nativePending.packet.mode==='starter'?1050000:540000):420000);"
       },
       {
         "scope": "native-pilot",
@@ -2832,7 +2832,7 @@
         "scope": "native-pilot",
         "path": "dist/linux/native-exchange.mjs",
         "field": "line 16",
-        "value": "return companionNativeRequest(request)?(request.mode==='starter'?780000:420000):defaults.result;"
+        "value": "return companionNativeRequest(request)?(request.mode==='starter'?900000:420000):defaults.result;"
       },
       {
         "scope": "native-pilot",
@@ -5813,1153 +5813,1153 @@
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 32",
+        "field": "line 33",
         "value": "FLAGS=('-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-O1','-g',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 33",
+        "field": "line 34",
         "value": "'-Inative/projects/tinydb','-pthread','-DDB_SERVICE_POSIX','-DDB_COORDINATOR_JOURNAL')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 35",
+        "field": "line 36",
         "value": "'local-db-service-1':'b738708c64d833d4833e5876754b84194319cb3e02f1b36c9cb73f3a13e1e302',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 36",
+        "field": "line 37",
         "value": "'local-db-service-2':'ce0e0583a013331313683d60699d76a6a1fdb083dfbbe6d32093d38cbedf94f0',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 37",
+        "field": "line 38",
         "value": "'local-db-service-3':'9007e31b9994bfde875204d1487dc60111b6af54f9e821cc4e2f2fc477f08ba2',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 38",
+        "field": "line 39",
         "value": "'local-db-service-4':'9791a276fe9c14e9fbfd9aad7072d2cb9534e537fc9839599ce3263db8c69ac9',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 40",
+        "field": "line 41",
         "value": "INPUT_PINS = {'local-db-service-1': '46185af57f6d7b7916349099e215baa9fc0f2b0fc3194d7b12c6deda17f6cd0d', 'local-db-service-2': 'a0ce762876ab7ea5f1b094ab6df0dec442b9f608bd56f9e8c82bf72502bd6db8', 'local-db-service-3': 'fda44c54b49f16f945f33b5a7cdf8ac2de6c29d04205b0569b77526734a940b5', 'local-db-service-4': '9764b64868d3c37f2f2946ed7042eb0b51d2eebaa68134f685b5fa9b31123ce6'} # exact current standalone 98 project +18 route members"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 41",
+        "field": "line 42",
         "value": "HEX=re.compile(r'[0-9a-f]{64}')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 42",
+        "field": "line 43",
         "value": "TOKEN=re.compile(r'[A-Za-z0-9_./+@-]+')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 43",
+        "field": "line 44",
         "value": "VOLATILE=re.compile(rb'\\b__(?:DATE|TIME|TIMESTAMP)__\\b')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 50",
+        "field": "line 51",
         "value": "if not value:raise TrialFailure(message)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 52",
+        "field": "line 53",
         "value": "def digest(value):return sha(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode())"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 58",
+        "field": "line 59",
         "value": "with resolved.open('rb') as f:"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 60",
+        "field": "line 61",
         "value": "need(stat.S_ISREG(info.st_mode),'nonregular dependency/input')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 61",
+        "field": "line 62",
         "value": "need(info.st_size<=(MAX_TOOL_FILE if limit is None else limit),'input bound exceeded')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 64",
+        "field": "line 65",
         "value": "for block in iter(lambda:f.read(65536),b''):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 66",
+        "field": "line 67",
         "value": "count+=len(block);need(count<=MAX_TOOL_FILE,'tool file hash bound exceeded');h.update(block)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 70",
+        "field": "line 71",
         "value": "value=f.read(limit+1);need(len(value)==info.st_size and len(value)<=limit,'input changed or exceeds bound')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 73",
+        "field": "line 74",
         "value": "(final.st_dev,final.st_ino,final.st_size,final.st_mtime_ns,final.st_ctime_ns),'input changed while reading')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 75",
+        "field": "line 76",
         "value": "except OSError as e:raise TrialFailure('dependency/input unavailable') from e"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 82",
+        "field": "line 83",
         "value": "need(not self.cancelled(),'private trial cancelled')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 84",
+        "field": "line 85",
         "value": "need(left>0,'private trial global deadline exhausted')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 87",
+        "field": "line 88",
         "value": "def raw_capture(argv,cwd,env,budget,cap,limit=MAX_STREAM,input_data=b'',executable=None):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 88",
+        "field": "line 89",
         "value": "\"\"\"Bounded raw-byte capture, no arbitrary shell, owned process-group cleanup.\"\"\""
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 90",
+        "field": "line 91",
         "value": "bufs={k:bytearray() for k in ('stdout','stderr')};trunc={k:False for k in bufs}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 100",
+        "field": "line 101",
         "value": "for k,pipe in (('stdout',p.stdout),('stderr',p.stderr)):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 112",
+        "field": "line 113",
         "value": "k=key.data;bound=limit if k=='stdout' else MAX_STREAM"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 117",
+        "field": "line 118",
         "value": "return {'exit':exitcode,'timedOut':timeout,'cancelled':cancel,'stdout':bytes(bufs['stdout']),'stderr':bytes(bufs['stderr']),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 118",
+        "field": "line 119",
         "value": "'stdoutTruncated':trunc['stdout'],'stderrTruncated':trunc['stderr']}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 120",
+        "field": "line 121",
         "value": "def complete(r):return (type(r['exit']) is int and all(r[k] is False for k in ('timedOut','cancelled','stdoutTruncated','stderrTruncated')))"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 122",
+        "field": "line 123",
         "value": "if not (complete(r) and r['exit']==0 and not r['stderr']):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 123",
+        "field": "line 124",
         "value": "raise TrialFailure('identity/preprocess did not complete silently',r)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 124",
+        "field": "line 125",
         "value": "return r['stdout']"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 127",
+        "field": "line 128",
         "value": "\"\"\"Exact shipped 98 project and18 route files; no mutable learner project.\"\"\""
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 129",
+        "field": "line 130",
         "value": "for prefix in ('projects/tinydb','examples/'+route):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 131",
+        "field": "line 132",
         "value": "need(directory.is_dir() and not directory.is_symlink(),'immutable starter directory missing')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 132",
+        "field": "line 133",
         "value": "for p in sorted(directory.rglob('*')):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 133",
+        "field": "line 134",
         "value": "need(not p.is_symlink(),'immutable starter contains symlink')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 136",
+        "field": "line 137",
         "value": "need(Path(resolved)==p.resolve(),'starter path resolution changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 139",
+        "field": "line 140",
         "value": "need(len(records)==116 and digest(records)==INPUT_PINS[route],'immutable full route/project input map mismatch')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 143",
+        "field": "line 144",
         "value": "\"\"\"Fresh resolved GCC driver/components/spec/search and dynamic-library bytes.\"\"\""
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 144",
+        "field": "line 145",
         "value": "need(env==dict(os.environ),'trial environment changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 145",
+        "field": "line 146",
         "value": "progress('toolchain-identity')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 148",
+        "field": "line 149",
         "value": "r=raw_capture(args,root,env,sub,IDENTITY_SECONDS,MAX_PREPROCESS,executable=gcc_path if args[0]=='gcc' else None)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 151",
+        "field": "line 152",
         "value": "found=shutil.which(name,path=env.get('PATH'))"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 152",
+        "field": "line 153",
         "value": "need(bool(found),'compiler component missing')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 154",
+        "field": "line 155",
         "value": "with Path(resolved).open('rb') as f:need(f.read(4)==b'\\x7fELF','compiler wrapper/non-ELF unsupported')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 156",
+        "field": "line 157",
         "value": "tools=[executable('gcc')]"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 157",
+        "field": "line 158",
         "value": "need(tools[0][1]==gcc_path,'resolved actual GCC path identity changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 158",
+        "field": "line 159",
         "value": "for component in ('cc1','as','collect2','ld'):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 159",
+        "field": "line 160",
         "value": "name=query(['gcc','-print-prog-name='+component]).decode('utf8').strip()"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 160",
+        "field": "line 161",
         "value": "need(TOKEN.fullmatch(name),'ambiguous compiler component')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 162",
+        "field": "line 163",
         "value": "loader=shutil.which('ldd',path=env.get('PATH'));need(bool(loader),'loader identity unavailable')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 167",
+        "field": "line 168",
         "value": "for line in query([loader,path]).decode('utf8').splitlines():"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 169",
+        "field": "line 170",
         "value": "if not line or re.fullmatch(r'linux-(?:gate|vdso)\\.so\\.1\\s+\\(0x[0-9a-fA-F]+\\)',line):continue"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 170",
+        "field": "line 171",
         "value": "match=re.fullmatch(r'(?:(?:[A-Za-z0-9_+.-]+)\\s+=>\\s+)?(/[A-Za-z0-9_./+@-]+) \\(0x[0-9a-fA-F]+\\)',line)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 171",
+        "field": "line 172",
         "value": "need(match is not None,'ambiguous compiler dynamic library identity')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 173",
+        "field": "line 174",
         "value": "need(rows,'no verified dynamic compiler libraries')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 175",
+        "field": "line 176",
         "value": "target=query(['gcc','-dumpmachine']).decode('utf8').strip();need(TOKEN.fullmatch(target),'unknown GCC target')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 176",
+        "field": "line 177",
         "value": "identity={'tools':tools,'libraries':deps,'loader':[loader,loader_path,loader_sha],'target':target,"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 177",
+        "field": "line 178",
         "value": "'version':sha(query(['gcc','--version'])),'specs':sha(query(['gcc','-dumpspecs'])),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 178",
+        "field": "line 179",
         "value": "'search':sha(query(['gcc','-print-search-dirs'])),'environment':digest(env),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 179",
+        "field": "line 180",
         "value": "'cwd':str(root.resolve()),'guestContext':guest_context,"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 180",
+        "field": "line 181",
         "value": "'platform':list(os.uname()),'osRelease':regular('/etc/os-release',budget=sub)[1],'kernel':regular('/proc/version',budget=sub)[1]}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 181",
+        "field": "line 182",
         "value": "need(env==dict(os.environ),'trial environment changed during identity')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 185",
+        "field": "line 186",
         "value": "\"\"\"Fresh actual GCC preprocessing and complete system-header dependency bytes.\"\"\""
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 186",
+        "field": "line 187",
         "value": "need(TOKEN.fullmatch(source),'unsupported companion path')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 187",
+        "field": "line 188",
         "value": "progress('preprocess-companion '+source)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 188",
+        "field": "line 189",
         "value": "dep=root/'identity.d'"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 190",
+        "field": "line 191",
         "value": "raw=silence(raw_capture(['gcc',*flags,'-Wdate-time','-E','-MD','-MF',str(dep),'-MT','foundry-deps',source],"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 193",
+        "field": "line 194",
         "value": "text=data.decode('utf8').replace('\\\\\\n',' ')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 194",
+        "field": "line 195",
         "value": "need(text.startswith('foundry-deps:'),'ambiguous dependency rule')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 195",
+        "field": "line 196",
         "value": "names=text[len('foundry-deps:'):].split()"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 199",
+        "field": "line 200",
         "value": "need(names and names[0]==source and all(TOKEN.fullmatch(n) for n in names),'invalid complete dependencies')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 204",
+        "field": "line 205",
         "value": "need(not VOLATILE.search(content),'volatile dependency macro; no object reuse')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 206",
+        "field": "line 207",
         "value": "detail={'routeIdentity':route_identity,'toolchain':tool,'cwd':str(root.resolve()),'source':source,"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 207",
+        "field": "line 208",
         "value": "'flags':list(flags),'preprocessedSha256':sha(raw),'dependencies':records}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 208",
+        "field": "line 209",
         "value": "return {'key':digest(detail),'source':source,'dependencySha256':digest(records),'dependencyCount':len(records),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 209",
+        "field": "line 210",
         "value": "'preprocessedSha256':detail['preprocessedSha256'],'toolchainSha256':tool}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 213",
+        "field": "line 214",
         "value": "\"\"\"Trial-only private session; no default worker integration or persistent objects.\"\"\""
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 215",
+        "field": "line 216",
         "value": "self.starter=Path(starter).resolve();need(isinstance(guest_context,str) and HEX.fullmatch(guest_context),'exact trial context digest required')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 220",
+        "field": "line 221",
         "value": "need(not any(self.env.get(k) for k in ('CPATH','C_INCLUDE_PATH','CPLUS_INCLUDE_PATH','GCC_EXEC_PREFIX',"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 221",
+        "field": "line 222",
         "value": "'COMPILER_PATH','LIBRARY_PATH','GCC_SPECS')) and"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 222",
+        "field": "line 223",
         "value": "not any(k.startswith('LD_') and value for k,value in self.env.items()),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 223",
+        "field": "line 224",
         "value": "'unsupported compiler/loader environment override')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 224",
+        "field": "line 225",
         "value": "entries=self.env.get('PATH','').split(os.pathsep)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 225",
+        "field": "line 226",
         "value": "need(entries and all(entry and Path(entry).is_absolute() for entry in entries),'unsupported relative/empty compiler PATH entry')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 226",
+        "field": "line 227",
         "value": "located=shutil.which('gcc',path=self.env['PATH'])"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 227",
+        "field": "line 228",
         "value": "need(located is not None and Path(located).is_absolute(),'actual GCC path unavailable')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 229",
+        "field": "line 230",
         "value": "self.temporary=tempfile.TemporaryDirectory(prefix='native-companion-trial-')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 230",
+        "field": "line 231",
         "value": "self.session=Path(self.temporary.name).resolve();need(stat.S_IMODE(self.session.stat().st_mode)==0o700,'private session mode')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 236",
+        "field": "line 237",
         "value": "need(t<self.created+SESSION_SECONDS*1_000_000_000 and not self.cancelled(),'private trial session expired/cancelled')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 237",
+        "field": "line 238",
         "value": "if deadline_ns is not None:need(t<deadline_ns,'private trial entry/session expiry')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 238",
+        "field": "line 239",
         "value": "need(self.env==dict(os.environ),'private trial environment changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 241",
+        "field": "line 242",
         "value": "self._live();need(route in MANIFESTS and mode in ('starter','current'),'unsupported trial route/mode')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 242",
+        "field": "line 243",
         "value": "self.progress(\"prepare-private-source\")"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 244",
+        "field": "line 245",
         "value": "manifest=json.loads((self.starter/'examples/tests.json').read_bytes())"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 245",
+        "field": "line 246",
         "value": "tests=manifest[route];need(isinstance(tests,list) and len(tests)==1,'invalid pinned manifest')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 246",
+        "field": "line 247",
         "value": "test=tests[0];need(digest(test)==MANIFESTS[route] and tuple(FLAGS[7:])==tuple(test.get('flags',[])) and len(test['sources'])==17,'immutable trial manifest mismatch')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 247",
+        "field": "line 248",
         "value": "paths=['native/examples/'+p for p in test['sources']]"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 248",
+        "field": "line 249",
         "value": "need(paths[0]=='native/examples/'+route+'/main.c' and all(p.startswith('native/examples/'+route+'/') for p in paths),'unexpected trial source selection')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 250",
+        "field": "line 251",
         "value": "need(not root.exists(),'private route workspace is not fresh')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 255",
+        "field": "line 256",
         "value": "for p in self.starter.rglob('*'):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 256",
+        "field": "line 257",
         "value": "budget.seconds(IDENTITY_SECONDS);need(not p.is_symlink(),'private starter symlink unsupported')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 257",
+        "field": "line 258",
         "value": "rel=p.relative_to(self.starter);dest=root/'native'/rel"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 260",
+        "field": "line 261",
         "value": "need(count<=10000 and total<=MAX_PRIVATE_TREE,'private starter copy bound exceeded')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 262",
+        "field": "line 263",
         "value": "need(input_tree(root/'native',route,budget)==immutable,'private immutable copy mismatch')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 264",
+        "field": "line 265",
         "value": "if mode=='starter':"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 265",
+        "field": "line 266",
         "value": "need(source is None,'starter cannot contain a draft')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 268",
+        "field": "line 269",
         "value": "need(isinstance(source,str) and len(source.encode())<=MAX_SOURCE,'invalid selected source')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 271",
+        "field": "line 272",
         "value": "(root/'objects').mkdir(mode=0o700)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 272",
+        "field": "line 273",
         "value": "identity=digest({'route':route,'manifest':MANIFESTS[route],'immutableInputs':immutable,'cwd':str(root.resolve())})"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 278",
+        "field": "line 279",
         "value": "need(not selected.is_symlink(),'selected source path changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 280",
+        "field": "line 281",
         "value": "need(Path(resolved)==selected.absolute() and data==expected,'selected source bytes/path changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 285",
+        "field": "line 286",
         "value": "path=root/'example'"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 288",
+        "field": "line 289",
         "value": "need(not path.is_symlink(),'private executable path changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 290",
+        "field": "line 291",
         "value": "need(Path(resolved)==path.absolute() and data.startswith(b'\\x7fELF'),'private executable path/format changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 291",
+        "field": "line 292",
         "value": "if expected is not None:need(data==expected,'private executable bytes changed')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 294",
+        "field": "line 295",
         "value": "raise BinaryIntegrityFailure(str(failure),failure.capture) from failure"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 300",
+        "field": "line 301",
         "value": "path=root/'example'"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 304",
+        "field": "line 305",
         "value": "raise BinaryIntegrityFailure('private executable/work cleanup failed') from error"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 307",
+        "field": "line 308",
         "value": "evidence.append({'stage':'toolchain-identity','phase':phase,'elapsedNs':str(now()-start),'toolchainSha256':tool})"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 311",
+        "field": "line 312",
         "value": "evidence.append({'stage':'preprocess-companion '+str(index)+'/16','phase':phase,'elapsedNs':str(now()-start),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 312",
+        "field": "line 313",
         "value": "'source':p,'dependencyCount':key['dependencyCount'],'preprocessedSha256':key['preprocessedSha256']})"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 314",
+        "field": "line 315",
         "value": "def _command(self,args,root,budget,cap,stage,input_data=b'',before=None):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 318",
+        "field": "line 319",
         "value": "r=raw_capture(args,root,self.env,budget,cap,MAX_STREAM,input_data,executable=self.gcc_path if args[0]=='gcc' else None)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 319",
+        "field": "line 320",
         "value": "return r,{'stage':stage,'elapsedNs':str(now()-start),'exit':r['exit'],'timedOut':r['timedOut'],'cancelled':r['cancelled']}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 323",
+        "field": "line 324",
         "value": "r,row=self._command(['gcc',*FLAGS,'-c',paths[0],'-o','objects/0.o'],root,budget,COMPILE_SECONDS,'compile-selected',before=verify_selected)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 327",
-        "value": "if not complete(r) or r['exit']!=0:return {'status':'build-failed','build':r,'stages':evidence}"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
         "field": "line 328",
-        "value": "if r['stdout'] or r['stderr']:return {'status':'trial-unqualified-build-output','build':r,'stages':evidence}"
+        "value": "if not complete(r) or r['exit']!=0:return {'status':'build-failed','build':r,'stages':evidence}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
         "field": "line 329",
-        "value": "_,selected_object=regular(root/'objects/0.o',MAX_OBJECT,budget)"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 330",
-        "value": "need(selected_object.startswith(b'\\x7fELF'),'fresh selected object not ELF')"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 335",
-        "value": "need(sha(regular(root/'objects/0.o',MAX_OBJECT,budget)[1])==selected_object_sha,'fresh selected object changed before link')"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 337",
-        "value": "r,row=self._command(['gcc',*FLAGS,'objects/0.o',*objects,'-o','example'],root,budget,LINK_SECONDS,'fresh-link',before=link_readback)"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 339",
-        "value": "if not complete(r) or r['exit']!=0:return {'status':'build-failed','build':r,'stages':evidence}"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 340",
         "value": "if r['stdout'] or r['stderr']:return {'status':'trial-unqualified-build-output','build':r,'stages':evidence}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 347",
+        "field": "line 330",
+        "value": "_,selected_object=regular(root/'objects/0.o',MAX_OBJECT,budget)"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 331",
+        "value": "need(selected_object.startswith(b'\\x7fELF'),'fresh selected object not ELF')"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 336",
+        "value": "need(sha(regular(root/'objects/0.o',MAX_OBJECT,budget)[1])==selected_object_sha,'fresh selected object changed before link')"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 338",
+        "value": "r,row=self._command(['gcc',*FLAGS,'objects/0.o',*objects,'-o','example'],root,budget,LINK_SECONDS,'fresh-link',before=link_readback)"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 340",
+        "value": "if not complete(r) or r['exit']!=0:return {'status':'build-failed','build':r,'stages':evidence}"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 341",
+        "value": "if r['stdout'] or r['stderr']:return {'status':'trial-unqualified-build-output','build':r,'stages':evidence}"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 348",
         "value": "work=root/'run';work.mkdir()"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 349",
+        "field": "line 350",
         "value": "r,row=self._command([str(root/'example')],work,budget,RUN_SECONDS,'fresh-program',test['input'].encode(),before=verify_binary)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 356",
+        "field": "line 357",
         "value": "return {'status':'ran' if complete(r) else 'run-incomplete','build':actual_build,'run':r,'binarySha256':sha(binary),'_transientBinary':binary,'stages':evidence}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 367",
+        "field": "line 368",
         "value": "if (shadow or verify_reference) and not (result.get('status')=='ran' and result.get('currentReferenceVerified') is True):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 371",
+        "field": "line 372",
         "value": "self._live();need(route in MANIFESTS and mode in ('starter','current'),'unsupported trial route/mode')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 372",
+        "field": "line 373",
         "value": "need(not shadow or mode=='starter','only exact starter may seed shadow admission')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 375",
+        "field": "line 376",
         "value": "need(type(request_deadline_ns) is int and request_deadline_ns>now(),\"private request deadline exhausted\")"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 380",
+        "field": "line 381",
         "value": "need(entry is not None and isinstance(receipt,tuple) and len(receipt)==4,'no independently shadow-admitted companion identity in current session')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 383",
+        "field": "line 384",
         "value": "'stale companion identity; fresh shadow admission required')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 391",
+        "field": "line 392",
         "value": "keys=self._identities(root,paths,identity,budget,stages,'initial')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 397",
+        "field": "line 398",
         "value": "obj=f'objects/{i}.o'"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 398",
+        "field": "line 399",
         "value": "r,row=self._command(['gcc',*FLAGS,'-c',path,'-o',obj],root,budget,COMPILE_SECONDS,'compile-companion '+str(i)+'/16')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 400",
+        "field": "line 401",
         "value": "if not complete(r) or r['exit']!=0:return {'status':'build-failed','build':r,'stages':stages,'cacheHits':0}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 401",
+        "field": "line 402",
         "value": "if r['stdout'] or r['stderr']:return {'status':'trial-unqualified-build-output','build':r,'stages':stages,'cacheHits':0}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 402",
+        "field": "line 403",
         "value": "_,data=regular(root/obj,MAX_OBJECT,budget);need(data.startswith(b'\\x7fELF'),'companion object not ELF')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 404",
+        "field": "line 405",
         "value": "need(self._identities(root,paths,identity,budget,stages,'post-companions')==keys,'companion inputs changed during fresh compilation')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 406",
+        "field": "line 407",
         "value": "need(entry is not None and self.admissions.get(route)==receipt,'private admission changed before reuse')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 408",
+        "field": "line 409",
         "value": "need(now()-admitted_at<ENTRY_SECONDS*1_000_000_000 and admitted_keys==digest(keys) and entry['keys']==keys,"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 409",
+        "field": "line 410",
         "value": "'stale companion identity; fresh shadow admission required')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 410",
+        "field": "line 411",
         "value": "need(len(entry['objects'])==len(admitted_shas)==16 and HEX.fullmatch(shadow_binary),'incomplete private companion admission')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 411",
+        "field": "line 412",
         "value": "for i,(data,expected) in enumerate(entry['objects'],1):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 412",
+        "field": "line 413",
         "value": "need(expected==admitted_shas[i-1],'contradictory independent earlier shadow object admission')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 413",
+        "field": "line 414",
         "value": "need(isinstance(data,bytes) and len(data)<=MAX_OBJECT and data.startswith(b'\\x7fELF') and sha(data)==expected,'contradictory admitted object bytes')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 414",
+        "field": "line 415",
         "value": "obj=f'objects/{i}.o';(root/obj).write_bytes(data);need(regular(root/obj,MAX_OBJECT,budget)[1]==data,'private object readback mismatch')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 418",
+        "field": "line 419",
         "value": "if not shadow:need(self.admissions.get(route)==receipt,'private admission changed before link')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 419",
+        "field": "line 420",
         "value": "for path,data,h in objects:need(sha(regular(root/path,MAX_OBJECT,budget)[1])==h,'private materialized object changed before link')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 422",
+        "field": "line 423",
         "value": "need(self._identities(root,paths,identity,budget,stages,'pre-link')==keys,'companion identity changed before fresh link')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 427",
+        "field": "line 428",
         "value": "split_binary=result.pop('_transientBinary',None)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 428",
+        "field": "line 429",
         "value": "if result['status']!='ran':"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 433",
+        "field": "line 434",
         "value": "if not shadow and result['status']=='build-failed' and stages and stages[-1]['stage']=='compile-selected' and complete(result['build']) and result['build']['exit']!=0:"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 436",
+        "field": "line 437",
         "value": "need(self._identities(root,paths,identity,budget,stages,'post-selected-error')==keys,'companion identity changed after selected error')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 439",
+        "field": "line 440",
         "value": "failure.capture=result['build'];raise"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 440",
+        "field": "line 441",
         "value": "result['selectedErrorVerified']=True;result['companionKeys']=keys"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 449",
+        "field": "line 450",
         "value": "r,row=self._command(['gcc',*FLAGS,*paths,'-o','example'],root,proof,SHADOW_SECONDS,'original-shadow-compile',before=verify_shadow_selected)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 450",
+        "field": "line 451",
         "value": "result['stages'].append(row)"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "tools/local-linux/native_companion.py",
-        "field": "line 453",
-        "value": "if not (complete(r) and r['exit']==0 and not r['stdout'] and not r['stderr']):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
         "field": "line 454",
+        "value": "if not (complete(r) and r['exit']==0 and not r['stdout'] and not r['stderr']):"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "tools/local-linux/native_companion.py",
+        "field": "line 455",
         "value": "return {**result,'status':'shadow-build-unqualified','referenceBuild':r,'shadowVerified':False,'currentReferenceVerified':False}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 458",
+        "field": "line 459",
         "value": "work=root/'run';work.mkdir()"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 460",
+        "field": "line 461",
         "value": "ref,row=self._command([str(root/'example')],work,proof,RUN_SECONDS,'original-shadow-program',test['input'].encode(),before=verify_reference_binary)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 464",
+        "field": "line 465",
         "value": "result['stages'].append(row)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 468",
+        "field": "line 469",
         "value": "return {**result,'status':'shadow-run-unqualified','referenceBuild':reference_build,'referenceRun':ref,'shadowVerified':False,'currentReferenceVerified':False}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 469",
+        "field": "line 470",
         "value": "if shadow and not (ref['exit']==0 and ref['stdout'].decode('utf8').strip()==test['expected'] and not ref['stderr']):"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 470",
+        "field": "line 471",
         "value": "return {**result,'status':'shadow-starter-literal-mismatch','referenceBuild':reference_build,'referenceRun':ref,'shadowVerified':False,'currentReferenceVerified':False}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 471",
+        "field": "line 472",
         "value": "if result['run']!=ref or split_binary!=reference:"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 472",
+        "field": "line 473",
         "value": "return {**result,'status':'shadow-byte-output-mismatch','referenceBuild':reference_build,'referenceRun':ref,'referenceBinarySha256':sha(reference),"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 473",
+        "field": "line 474",
         "value": "'shadowVerified':False,'currentReferenceVerified':False}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 476",
+        "field": "line 477",
         "value": "need(self._identities(root,paths,identity,proof,stages,'post-shadow')==keys,'companion inputs changed during original shadow')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 478",
+        "field": "line 479",
         "value": "if not shadow:need(self.admissions.get(route)==receipt,'private admission changed during original shadow')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 481",
+        "field": "line 482",
         "value": "need(size>0 and size+sum(sum(len(data) for data,h in e['objects']) for e in self.cache.values())<=MAX_CACHE,'bounded in-memory companion quota')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 483",
+        "field": "line 484",
         "value": "need(admitted_at<min(live_deadline,proof.deadline),'private trial admission deadline exhausted')"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 485",
+        "field": "line 486",
         "value": "self.cache[route]={'keys':keys,'objects':stored}"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 487",
+        "field": "line 488",
         "value": "result['currentReferenceVerified']=True"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 488",
+        "field": "line 489",
         "value": "result['referenceBuild']=reference_build;result['referenceRun']=ref;result['referenceBinarySha256']=sha(reference)"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 491",
+        "field": "line 492",
         "value": "result['currentReferenceVerified']=False"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 492",
+        "field": "line 493",
         "value": "result['shadowVerified']=shadow"
       },
       {
         "scope": "native-pilot",
         "path": "tools/local-linux/native_companion.py",
-        "field": "line 493",
+        "field": "line 494",
         "value": "result['companionKeys']=keys"
       },
       {

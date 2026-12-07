@@ -8,7 +8,7 @@ module.exports=async(read,add=()=>{})=>{
  Object.defineProperty(w.crypto,'subtle',{value:webcrypto.subtle});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
  w.fetch=async url=>({ok:true,json:async()=>String(url).includes('native-example-cases')?manifest:sourceIndex});
  w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};
- const timers=[];const real=w.setTimeout.bind(w);w.setTimeout=(fn,delay,...args)=>{if([930000,540000,420000].includes(delay)){timers.push(delay);return 12345+timers.length;}return real(fn,delay,...args);};
+ const timers=[];const real=w.setTimeout.bind(w);w.setTimeout=(fn,delay,...args)=>{if([1050000,540000,420000].includes(delay)){timers.push(delay);return 12345+timers.length;}return real(fn,delay,...args);};
  for(const f of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','native-ne3-routes','native-editor-ne4','native-ne5-routes','native-ne6-routes','native-ne7-routes','native-ne3-ne7-adapter','readings','execution','browser-linux'])w.eval(read('dist/'+f+'.js'));
  const chapter=w.COURSE.chapters.find(c=>c.id==='local-db-service');d.querySelector('#preview-content').innerHTML=w.authoredLessons.render(chapter,chapter.topics[0]);d.querySelector('#preview-view').hidden=false;
  const el=s=>d.querySelector(s),run=el('[data-native-run="current"]'),starter=el('[data-native-run="starter"]'),cancel=el('[data-native-cancel]'),editor=el('textarea#native-pilot-source'),status=el('[data-native-status]');
@@ -31,7 +31,7 @@ module.exports=async(read,add=()=>{})=>{
   send(f.contentWindow,'native-result',{id:'wrong',result:{status:'cancelled',message:'stale controlled only'}});assert.equal(run.disabled,true);
   send(f.contentWindow,'native-result',{id:current.id,result:{id:current.id,status:'cancelled',message:'controlled private cancellation acknowledgement; no program result'}});await tick();
   assert.equal(run.disabled,false);assert.equal(cancel.hidden,true);assert.equal(editor.value,changed);assert.equal(f,el('#linux-terminal iframe'));observe('companion-cancel-kept');
-  starter.click();for(let i=0;i<50&&sent.at(-1).type!=='native-run';i++)await tick();const cold=sent.at(-1);assert.equal(cold.mode,'starter');assert.equal(cold.source,null);assert.equal(timers.at(-1),930000);
+  starter.click();for(let i=0;i<50&&sent.at(-1).type!=='native-run';i++)await tick();const cold=sent.at(-1);assert.equal(cold.mode,'starter');assert.equal(cold.source,null);assert.equal(timers.at(-1),1050000);
   send(f.contentWindow,'native-progress',{id:cold.id,stage:'companion-cold'});assert.match(status.textContent,/several minutes/);observe('companion-cold');
   send(f.contentWindow,'native-progress',{id:cold.id,stage:'companion-part-16'});assert.match(status.textContent,/16 of 16/);observe('companion-progress');
   send(f.contentWindow,'native-progress',{id:cold.id,stage:'companion-reference'});assert.match(status.textContent,/original GCC/);observe('companion-reference');
