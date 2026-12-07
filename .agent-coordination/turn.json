@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-06T12:10:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-06T12:10:11.000Z",
-  "heartbeat_at": "2026-12-07T00:10:44.000Z",
-  "expires_at": "2026-12-07T00:40:44.000Z",
+  "heartbeat_at": "2026-12-07T00:31:28.000Z",
+  "expires_at": "2026-12-07T01:01:28.000Z",
   "finished_at": null,
-  "outcome": "F5 actual main cda543 prior publication blocked twice; #161 corrective successor exact1ddfd405, both independent new approvals, new actual exact CI47717962396 14 success/5 active. User explicitly approved CI part splits: actual part pilot47719907968 shared deterministic producer PASS warm cache build27s/upload5s, four lanes active; actual heavier current-head checkpoint ranges47720500767 prep active, original required unchanged. Current private object reuse corrected213457 local scoped PASS, costly paired launch deferred priority. #160 c10b11 actual online/offline verified, all63 actual six-lane47717196649 three scoped lanes29 routes/87 pairs PASS, other lanes+union pending. #154 current external functional simulator actual PASS. Large ordinary Git transport external block.",
+  "outcome": "Actual #161 direct F5 corrective successor1ddfd405 exact both approvals, current CI47717962396 16 success/3 active; F5 old production blocked twice, no third retry. User-approved #104 part split actual47719907968 producer27s/upload5s and foundations/TinyDB/systems lanes success, shared active; heavy learner range47720500767 actual prep145s genuine prefixes3/8/13, Part5 actual9/27 PASS6m10, other ranges + offline pending, separate continuity local prototype to prove generated whole-work equivalence before adoption. Private reuse corrected scoped PASS local, no required adoption. #160 all63 actual four lanes49 routes/147 pairs scoped PASS, NE6/7+union pending. #154 actual external GPGPU-Sim PASS. Large normal transport external block.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -439,7 +439,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/47719907968",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7467652394",
     "https://github.com/snowch/c-foundry/actions/runs/47720500767",
-    "https://github.com/snowch/c-foundry/tree/ee8363a5d67676a3aeb67df6ed4ff98f4e222779/evidence/epoch-216-parallel/ci-104"
+    "https://github.com/snowch/c-foundry/tree/ee8363a5d67676a3aeb67df6ed4ff98f4e222779/evidence/epoch-216-parallel/ci-104",
+    "https://github.com/snowch/c-foundry/tree/ee8363a5d67676a3aeb67df6ed4ff98f4e222779/evidence/epoch-216-parallel/ci-104/learner-part-range"
   ],
   "recovery_history": [
     {
@@ -479,5 +480,5 @@
       "previous_blob_sha": "e78f204d4c59209198457ae93c9b8b1fb10cf8f4"
     }
   ],
-  "updated_at": "2026-12-07T00:10:44.000Z"
+  "updated_at": "2026-12-07T00:31:28.000Z"
 }
