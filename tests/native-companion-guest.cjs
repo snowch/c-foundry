@@ -10,6 +10,38 @@ const c=require('./native-ne7-cases.json').cases.find(x=>x.id===route),manifest=
 const original=fs.readFileSync(sourcePath,'utf8'),sha=x=>createHash('sha256').update(x).digest('hex');
 let edited=original;for(const e of c.variants[1].edits){assert.equal(edited.split(e.from).length,2);edited=edited.replace(e.from,e.to);}
 const bad=edited+evidence.badSuffix,loop=evidence.loop;
+// Failure-only evidence. Never recreate a guest, retry a learner action or
+// change the verdict. Capture bounded last worker lines from the already
+// retained terminal, using the same nonce-framed read-only UI path.
+async function failedGuestEvidence(page,frame,phase){
+ if(!page||!frame||frame.isDetached())return;
+ try{
+  const same=async()=>{
+   const iframe=await page.locator('#linux-terminal iframe').elementHandle({timeout:3000});
+   assert.ok(iframe,'Failed guest iframe unavailable');
+   assert.equal(await iframe.contentFrame(),frame,'Refuse diagnostic from a different guest');
+   return iframe;
+  };
+  const retained=await same();
+  if(!await page.locator('#linux-view').isVisible()){
+   await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click({timeout:5000});
+   await expect(page.locator('#linux-view')).toBeVisible({timeout:5000});
+  }
+  await same();assert.ok(await retained.evaluate(node=>node.isConnected),'Failed guest was not retained');
+  const token=randomBytes(8).toString('hex').toUpperCase();
+  const body="grep -E '^Native (worked-example build capacity |companion (execution |ownership |unavailable |stopped ))' /tmp/native-example-worker.log | tail -n 12 | tail -c 65536";
+  const f=frames.makeFrame('NATIVE_COMPANION_FAILURE',token,body);
+  await frame.locator('#terminal-command').fill(f.command,{timeout:5000});
+  await frame.locator('#send-command').click({timeout:5000});
+  await frame.waitForFunction(marker=>foundryLinux.getTranscript().replaceAll('\r\n','\n').includes('\n'+marker+'\n'),f.end,{timeout:45000});
+  await same();assert.ok(await retained.evaluate(node=>node.isConnected));
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  const raw=frames.frameEvidence(transcript,f);const lines=frames.replayFrame(raw,f);
+  assert.ok(Buffer.byteLength(raw.raw,'utf8')<=70000,'Failure diagnostic exceeds raw bound');
+  console.error('NATIVE_COMPANION_FAILURE_DIAGNOSTIC '+JSON.stringify({phase,frame:raw,lines}));
+ }catch(error){console.error('Native companion failure diagnostic unavailable: '+String(error).slice(0,1000));}
+}
+
 (async()=>{
  const {server,url}=await start({root:path.resolve('.build/site')});let browser,context,page,frame,phase='initial';const expected=[],requests=[],errors=[];let firstReady=null;
  try{
@@ -130,6 +162,7 @@ const bad=edited+evidence.badSuffix,loop=evidence.loop;
   console.log('PASS actual scoped default Browser Linux companion guest',route,offline?'fresh saved offline':'online',expiry?'real entry expiry':'cancel and retained guest');
  }catch(e){
   console.error('Actual native companion phase',phase);if(frame)try{console.error(JSON.stringify(await frame.evaluate(()=>({diagnostics:foundryLinux.getNativeDiagnostics(),transcript:foundryLinux.getTranscript().slice(-12000)}))));}catch{}
+  await failedGuestEvidence(page,frame,phase);
   throw e;
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
