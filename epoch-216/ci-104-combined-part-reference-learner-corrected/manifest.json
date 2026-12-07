@@ -1,0 +1,126 @@
+{
+  "scope": "Corrected prospective LOCAL learner graph atop exact reviewed combined part/reference; HOLD independent review/full combined actual qualification/owner decision; no remote mutation",
+  "actualMainBase": "8cdf94ae43813f8f3b47092409cac3baf832cdc6",
+  "parent": "3457b0eb312e24c4409865c40176ae41c551442f",
+  "parentTree": "2de9b197a5c42f930cf447e1937df2ab9317658a",
+  "supersedes": "bd49f6bd7d4dafac0876ebb9274e8755d825c7bf",
+  "priorTree": "2c9193e365a53420b93c85e4ead9b2953aee9362",
+  "commit": "59845f28e3b7fc10f5b03c1306ef23b0d275438c",
+  "tree": "1a9c332638c143b60ba035eb01c8c53c476a175c",
+  "ref": "refs/heads/local/combined-required-learner-adoption-corrected",
+  "learnerPlan": "247d0c62716a842e3c77bfe2ad1a773faa3b294536cea5c9e6b040d9da5f927e",
+  "files": [
+    {
+      "path": ".github/scripts/learner/archive.py",
+      "bytes": 3315,
+      "sha256": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
+      "gitBlob": "f4e376c012c56adfe5716580b58fb174f85f9b96"
+    },
+    {
+      "path": ".github/scripts/learner/continuity-generate.py",
+      "bytes": 8407,
+      "sha256": "517e32318beefa3073804010e96e8b4f67f0a91e02a1b8cc3ab7f28849bed333",
+      "gitBlob": "44506c28258abcb51481f32033f08fe2dc2a0aed"
+    },
+    {
+      "path": ".github/scripts/learner/continuity-runtime.cjs",
+      "bytes": 15457,
+      "sha256": "8c688619cd390629fb4e1f89fcc1081160d460127b7c46c5cc90127d51510866",
+      "gitBlob": "2e8df9d52feb4364f185bab8970eaf23125a5a4b"
+    },
+    {
+      "path": ".github/scripts/learner/full_archive.py",
+      "bytes": 3126,
+      "sha256": "b6067da8b26be9bd48ce3544fe12f2da24d0c84dea1cbace4dbad74ab2d3c536",
+      "gitBlob": "90277c81363f44d89d2bcf167b51a9108bd3dbd3"
+    },
+    {
+      "path": ".github/scripts/learner/profile-schema-test.cjs",
+      "bytes": 1862,
+      "sha256": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb",
+      "gitBlob": "6ff14b01181186e8ca94aa8ec8cd716c1597765a"
+    },
+    {
+      "path": ".github/scripts/learner/profile-schema.cjs",
+      "bytes": 3790,
+      "sha256": "28527c0ce671404b0ee4d03a10a9b7e34dbbe1eb85a646e34f55d37cfcfdb3b1",
+      "gitBlob": "b09e33bdff1edc350f394d466d50a1c1a6996bb9"
+    },
+    {
+      "path": ".github/scripts/learner/range-generate.py",
+      "bytes": 4775,
+      "sha256": "8a68c6de66978188cf3461df2066aed04f6ad47cd117956c4ab6b6f53d7c23ec",
+      "gitBlob": "e6d1630921a127914337e73a1adcb737ac867f90"
+    },
+    {
+      "path": ".github/scripts/learner/range-runtime.cjs",
+      "bytes": 27969,
+      "sha256": "74c446f23cf3557835a66892abbdcf05a13791c32bab9f35e7e269e306a74eec",
+      "gitBlob": "f7ac1e15c65f4546edeeae9ec41a5ae5b35d263e"
+    },
+    {
+      "path": ".github/scripts/learner/raw-integrity.cjs",
+      "bytes": 6292,
+      "sha256": "bc29eaa66a926b6cfafd3b97897a85b1d8a34b3c5e86f4a94344ab0400eab0bf",
+      "gitBlob": "f526de4c2a05c1c2877bab4c5e0ced4db9626270"
+    },
+    {
+      "path": ".github/scripts/learner/verify.cjs",
+      "bytes": 2722,
+      "sha256": "0d5a3fabe99ec0df2244041f0c7bae940158ed0ee3d9886a3a4ee223bdf64025",
+      "gitBlob": "e61bf8e825ab71f56ff6c2ff55bdb483e3399402"
+    },
+    {
+      "path": ".github/scripts/learner_ci.py",
+      "bytes": 17221,
+      "sha256": "c97d225188aa734c5dc9a3da3d4d47483f758c05ba9f116bfc099739c7bdf11a",
+      "gitBlob": "de9b5b6f9c48b860c48cda7ce71ca601547b635d"
+    },
+    {
+      "path": ".github/scripts/learner_plan.json",
+      "bytes": 4134,
+      "sha256": "247d0c62716a842e3c77bfe2ad1a773faa3b294536cea5c9e6b040d9da5f927e",
+      "gitBlob": "0f0214d30824d44471eddeed9652bf8d4c0a00c1"
+    },
+    {
+      "path": ".github/scripts/test_learner_ci.py",
+      "bytes": 9903,
+      "sha256": "209b34d5f5888d7086addd941a4be03135022642a3fa65329cb8589069f0b2bb",
+      "gitBlob": "6ca72a159fead803e71b2f3c4f100023e6add6f7"
+    },
+    {
+      "path": ".github/scripts/test_pages_ci.py",
+      "bytes": 64330,
+      "sha256": "087e12ca0bd0f217cda00e66a87e7d109bc85692d04bab7c86ce5aa475f16186",
+      "gitBlob": "672e9e93045e740370ca5fa06f8d5e7959d98147"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 65560,
+      "sha256": "aa4f47bea62de3e20011a07319080a9337361268d84f50876b896a020c6230c2",
+      "gitBlob": "e0901eacc3103414f128e9b92f5a8d965875ab65"
+    },
+    {
+      "path": "docs/ci/learner-range-adoption.md",
+      "bytes": 12620,
+      "sha256": "3167ab1d4e9d3f7d712dac29e52f92feed7b2b2398b249119127ec2acb51bf72",
+      "gitBlob": "e28d9ae85cdb06d35fdf90438ef43a504fee07d8"
+    }
+  ],
+  "learner-successor-corrected.patch": {
+    "bytes": 172548,
+    "sha256": "7c1bdf5ce213d78fbbaadbd88b32563c93d1ed085c2d9f3766a1716742bbb594"
+  },
+  "schema-policy-correction-only.patch": {
+    "bytes": 24477,
+    "sha256": "430d77e9ae619daa4aa84210495708ad0469f038c94229e0bddae1b225cc25f0"
+  },
+  "learner-successor-corrected.bundle": {
+    "bytes": 48007,
+    "sha256": "7773f25636851d1e3fc02d4d09a2cfb4960850dccea824d227fd9d4373bac55b"
+  },
+  "combined-part-reference-learner-corrected.bundle": {
+    "bytes": 97989,
+    "sha256": "a5651692de1b58dd61cc5d4b77d3ee2e2191138cca5b0d8e5efb652eacd2e638"
+  }
+}
