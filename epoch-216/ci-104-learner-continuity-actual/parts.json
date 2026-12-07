@@ -1,0 +1,38 @@
+{
+  "run": 47729971970,
+  "artifact": 16023350865,
+  "source": "1ddfd405ad73c67124773b62ab621124b25cd73f",
+  "launcher": "c8582b614e65f0158295ea2b07dd2814d625db48",
+  "priorRun": 47720500767,
+  "inventory": [
+    {
+      "name": "actual-continuity-16023350865.zip",
+      "sha256": "a29fc492983e8520184860841c6ff3bb98499c2b59bfcb61565adc13fee2f02b",
+      "bytes": 2793716,
+      "parts": [
+        {
+          "path": "epoch-216/ci-104-learner-continuity-actual/actual-continuity-16023350865.zip.part-000",
+          "blob": "c636eeac31509df916d483f2789fd0b745cdd37f",
+          "bytes": 1572864
+        },
+        {
+          "path": "epoch-216/ci-104-learner-continuity-actual/actual-continuity-16023350865.zip.part-001",
+          "blob": "5d483900d3ef77281113b9f124f6ed90943e7571",
+          "bytes": 1220852
+        }
+      ]
+    },
+    {
+      "name": "ACTUAL-TERMINAL-SCOPED-PASS.md",
+      "sha256": "8688a6233ff13ea2da19661d2b72b88aa6478e0eee246bcac4ab5a7daa4ef259",
+      "bytes": 2298,
+      "parts": [
+        {
+          "path": "epoch-216/ci-104-learner-continuity-actual/ACTUAL-TERMINAL-SCOPED-PASS.md",
+          "blob": "2ff221b09e4761a170cf2d9be923ecbf15d0bccd",
+          "bytes": 2298
+        }
+      ]
+    }
+  ]
+}
