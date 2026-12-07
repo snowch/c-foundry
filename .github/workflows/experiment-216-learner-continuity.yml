@@ -1,0 +1,145 @@
+name: Optional TinyDB whole-work continuity feasibility (not required)
+
+on:
+  push:
+    branches: [experiment/216-learner-continuity]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_SHA: '1ddfd405ad73c67124773b62ab621124b25cd73f'
+  RANGE_RUN_ID: '47720500767'
+  RANGE_ATTEMPT: '1'
+  RANGE_LAUNCHER_SHA: '94d2387aa5e3f929d53f0d1be94bd2c319010367'
+  PILOT_PATH: .pilot-launcher/experiments/216-learner-continuity
+
+jobs:
+  continuity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Require exact prior actual independently reviewed range run terminal success
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RANGE_RUN_ID/attempts/$RANGE_ATTEMPT" > "$RUNNER_TEMP/range-run.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          x=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'range-run.json').read_text())
+          assert x['id']==int(os.environ['RANGE_RUN_ID']) and x['run_attempt']==int(os.environ['RANGE_ATTEMPT'])
+          assert x['head_sha']==os.environ['RANGE_LAUNCHER_SHA']
+          assert x['head_branch']=='experiment/216-learner-part-range'
+          assert x['path']=='.github/workflows/experiment-216-learner-range.yml'
+          assert x['event']=='push' and x['status']=='completed' and x['conclusion']=='success'
+          PY
+      - name: Check out exact current immutable course source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Check out exact optional launcher
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .pilot-launcher
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Download exact prior actual range union receipt (not a result cache)
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RANGE_RUN_ID }}
+          name: learner-range-final-${{ env.RANGE_RUN_ID }}-${{ env.RANGE_ATTEMPT }}
+          path: ${{ runner.temp }}/range-final
+      - name: Download exact prior actual range-preparation proof
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RANGE_RUN_ID }}
+          name: learner-range-prepare-${{ env.RANGE_RUN_ID }}-${{ env.RANGE_ATTEMPT }}
+          path: ${{ runner.temp }}/range-out/prepare
+      - name: Download all four raw actual prior range receipts
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RANGE_RUN_ID }}
+          pattern: learner-range-lane-${{ env.RANGE_RUN_ID }}-${{ env.RANGE_ATTEMPT }}-*
+          path: ${{ runner.temp }}/range-downloads
+          merge-multiple: false
+      - name: Download exact previously verified immutable site bytes (not generated learner state)
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RANGE_RUN_ID }}
+          name: learner-range-site-${{ env.RANGE_RUN_ID }}-${{ env.RANGE_ATTEMPT }}
+          path: ${{ runner.temp }}/range-site
+      - name: Independently verify exact course site and original actual 60/605 range union
+        run: |
+          set -euo pipefail
+          python3 "$PILOT_PATH/generate.py" .
+          range_nonce=$(GITHUB_RUN_ID="$RANGE_RUN_ID" GITHUB_RUN_ATTEMPT="$RANGE_ATTEMPT" GITHUB_SHA="$RANGE_LAUNCHER_SHA" python3 "$PILOT_PATH/site_bundle.py" nonce)
+          union="$RUNNER_TEMP/range-final/learner-union.json"
+          test -s "$union"
+          expected_site=$(jq -er '.site' "$union")
+          expected_tar=$(jq -er '.tar_sha' "$RUNNER_TEMP/range-site/site-bundle.json")
+          GITHUB_RUN_ID="$RANGE_RUN_ID" GITHUB_RUN_ATTEMPT="$RANGE_ATTEMPT" GITHUB_SHA="$RANGE_LAUNCHER_SHA" python3 "$PILOT_PATH/site_bundle.py" unpack "$RUNNER_TEMP/range-site" "$expected_site" "$expected_tar"
+          python3 - <<'PY'
+          import os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          src=root/'range-downloads';dest=root/'range-out'
+          prefix='learner-range-lane-'+os.environ['RANGE_RUN_ID']+'-'+os.environ['RANGE_ATTEMPT']+'-'
+          names=['part5','part6','part11a','part11b']
+          assert set(p.name for p in src.iterdir())=={prefix+n for n in names}
+          assert set(p.name for p in dest.iterdir())=={'prepare'}
+          for n in names:(src/(prefix+n)).rename(dest/n)
+          PY
+          node "$PILOT_PATH/runtime.cjs" verify-range "$RUNNER_TEMP/range-out" "$union" "$range_nonce" > "$RUNNER_TEMP/range-reverified.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          assert json.loads((root/'range-final/learner-union.json').read_text())==json.loads((root/'range-reverified.json').read_text())
+          PY
+      - name: Actual separate fresh continuity guest all16 edits plus owner and genuine whole-work offline restore
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node tests/local-continuity.generated.cjs "$RUNNER_TEMP/continuity-out" "$nonce" 2>&1 | tee "$RUNNER_TEMP/continuity.log"
+      - name: Independently verify and bind current full-work continuity to actual range union
+        run: |
+          set -euo pipefail
+          nonce=$(python3 "$PILOT_PATH/site_bundle.py" nonce)
+          range_nonce=$(GITHUB_RUN_ID="$RANGE_RUN_ID" GITHUB_RUN_ATTEMPT="$RANGE_ATTEMPT" GITHUB_SHA="$RANGE_LAUNCHER_SHA" python3 "$PILOT_PATH/site_bundle.py" nonce)
+          node "$PILOT_PATH/runtime.cjs" bind "$RUNNER_TEMP/continuity-out" "$nonce" "$RUNNER_TEMP/range-out" "$RUNNER_TEMP/range-final/learner-union.json" "$range_nonce" | tee "$RUNNER_TEMP/continuity-bound.json"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Upload actual separate continuity and full-work restore evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/continuity-out/
+            ${{ runner.temp }}/continuity-bound.json
+            ${{ runner.temp }}/range-run.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Upload raw failures (never proof)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-continuity-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/continuity-out/
+            ${{ runner.temp }}/continuity.log
+            ${{ runner.temp }}/range-run.json
+          if-no-files-found: ignore
+          retention-days: 3
