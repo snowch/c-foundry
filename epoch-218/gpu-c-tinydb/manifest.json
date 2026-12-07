@@ -1,0 +1,101 @@
+{
+  "base": "0b2326b73101fc212b8e712227f382c273fac711",
+  "commit": "9e1a7cacae565f86902334275366371ef3c786fc",
+  "tree": "83460bcac953e3cd9958980caadbc2d4955cd5da",
+  "bundle": "gpu-c-tinydb.bundle",
+  "bundle_bytes": 21520,
+  "bundle_sha256": "caca2a005d4fa68632da8490bf016eb027729182497b8b7cef825b02d9db9894",
+  "added_paths": [
+    {
+      "path": "dist/gpu-c/analytics.wgsl",
+      "bytes": 1681,
+      "sha256": "839c99f0e93dccd5f2edcc6fe6171e90b2b24deead0c5da42906b927a6dfcf79"
+    },
+    {
+      "path": "dist/gpu-c/contract.mjs",
+      "bytes": 7150,
+      "sha256": "a62a55f9bb196049f70d230ab2edf9f3705809a8e1b07ff00c45b9aa5a0b8e1f"
+    },
+    {
+      "path": "dist/gpu-c/fixtures.json",
+      "bytes": 1096,
+      "sha256": "acc9756f2907b6d146df4bb0b43c8b27c03d8023ea2a3364c23538afe0c77e1b"
+    },
+    {
+      "path": "dist/gpu-c/group.wgsl",
+      "bytes": 1609,
+      "sha256": "eacf81dfdcdf22f3681a744ef035fdb3b777a4eda629b2de28be9c1db945a091"
+    },
+    {
+      "path": "dist/gpu-c/join.wgsl",
+      "bytes": 740,
+      "sha256": "0b8c52456bc244745d4dee193ed81af64a3b3797fcf0253b365bcbb56debb97a"
+    },
+    {
+      "path": "dist/gpu-c/lessons.mjs",
+      "bytes": 8101,
+      "sha256": "732ef738858698738ddffed71799c3ce89152f88cd55d96318d5eab4730e8079"
+    },
+    {
+      "path": "dist/gpu-c/snapshot-bridge.c",
+      "bytes": 2575,
+      "sha256": "90cd8a249e5d334d9532b5afc027825f3dff79c8f84b119b13699563bfd2d701"
+    },
+    {
+      "path": "dist/gpu-c/snapshot-bridge.h",
+      "bytes": 929,
+      "sha256": "548ad9e45a31559944064e6c6135ea0fa8031a002db88c4b560c0f7ea24c107c"
+    },
+    {
+      "path": "docs/gpu/gpu-c-tinydb.md",
+      "bytes": 11084,
+      "sha256": "8c6c864ea136c1e1debed0b9f38e511da552af99d3325dbb9883873abbb8d166"
+    },
+    {
+      "path": "tests/gpu-c-contract.mjs",
+      "bytes": 4078,
+      "sha256": "09ae5c00d6d258270a537edb90879094b272d79574670f10dfdf7109bd5238da"
+    },
+    {
+      "path": "tests/gpu-c-native.c",
+      "bytes": 11394,
+      "sha256": "3cafcc303917487689f948cbfe28254f8ecfe6fc5374d0fad43527e1df309f4e"
+    },
+    {
+      "path": "tests/gpu-c-native.sh",
+      "bytes": 1706,
+      "sha256": "7181e7a820eb3906111ddc3ed56b8bddb6dc6ceacaf4a3c1e6aada99a3634224"
+    }
+  ],
+  "evidence": [
+    "upstream-reference.log",
+    "mutant-join.log",
+    "mutant-group.log",
+    "mutant-analytics.log",
+    "edited-native.log",
+    "starter-join.log",
+    "starter-group.log",
+    "starter-analytics.log",
+    "contract.log",
+    "native-portable.log",
+    "native-auto.log",
+    "actual-snapshot.json"
+  ],
+  "scope": "Local native reference predecessor + optional reference/edited starter; source-only WGSL/CUDA, not shared editor or learner CP16 qualification",
+  "actual_dependency_paths": 130,
+  "dependency_manifest": "exact-dependency-manifest.json",
+  "evidence_sha256": {
+    "upstream-reference.log": "de792066041e8fea6501c26c4cb838be6fa532cbed43873f8a444575f4d4e429",
+    "mutant-join.log": "7bdee49bcf6699dbc6fecc7ae576c16d8796d8fa2e7da8c208cc048d13743ebc",
+    "mutant-group.log": "12f19676882c0730307427a76aa80ae31c59e74d99bdf33a5a1fcfd4522ef484",
+    "mutant-analytics.log": "ca90fee2a5f361abeb8098322cc4bc560c41faee4ed4969b46639a3bab8c2cb7",
+    "edited-native.log": "a5369361ba007f2172c9fa88048b91f0d7614605383bdd80f5f3bf6733365241",
+    "starter-join.log": "7bdee49bcf6699dbc6fecc7ae576c16d8796d8fa2e7da8c208cc048d13743ebc",
+    "starter-group.log": "12f19676882c0730307427a76aa80ae31c59e74d99bdf33a5a1fcfd4522ef484",
+    "starter-analytics.log": "ca90fee2a5f361abeb8098322cc4bc560c41faee4ed4969b46639a3bab8c2cb7",
+    "contract.log": "c3880c761edb8bc1df9f6c9e3c28527a6bc3c41f5cf0b9f8a23b0dbe56a9abea",
+    "native-portable.log": "10378f114c1435b0eec55e4ea94f9154b986f299dec70f322c998ad0b27ca0f0",
+    "native-auto.log": "a5369361ba007f2172c9fa88048b91f0d7614605383bdd80f5f3bf6733365241",
+    "actual-snapshot.json": "79919e72f96d947ee7ccffdc66c1761eb234017187ffad3916efa49520767a80"
+  }
+}
