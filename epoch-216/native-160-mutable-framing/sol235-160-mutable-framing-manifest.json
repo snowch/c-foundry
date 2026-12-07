@@ -1,0 +1,60 @@
+{
+  "scope": "Test-only non-echoable actual mutable checksum and capacity transcript frame; no current guest success",
+  "commit": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+  "tree": "a634159aa35bf3b6c7c02afd7bb5ba3450a4d138",
+  "parent": "39a288ba887d5dc8159e4d810e1d709644ddda54",
+  "bundle": {
+    "file": "sol235-160-mutable-framing.bundle",
+    "bytes": 4173,
+    "sha256": "9ed14025ed65f6a5e29ef25ffabeb204dbc51f035d8a08d67ae7eac8f0604688",
+    "header": "# v2 git bundle\n-39a288ba887d5dc8159e4d810e1d709644ddda54 Bind serial native capacity stages to exact ownership chronology\nd3ebfde968c98a54d26310692eb038c8e46d7f00 refs/heads/sol235-native-mutable-framing-local"
+  },
+  "files": [
+    {
+      "path": "tests/native-advanced-guest.cjs",
+      "bytes": 9829,
+      "sha256": "85351d5c009c25354aa374ff5c5a53af90407add128030f73caa59e2db14ff36",
+      "gitBlob": "5db6232dc3c758320f8ec25451bec8c7efa73474"
+    },
+    {
+      "path": "tests/native-guest-transcript-test.cjs",
+      "bytes": 4361,
+      "sha256": "fc8a9afa062468bd3d89e1557169988ae1c9f81905b8e1e2e0fc873f87bb058f",
+      "gitBlob": "24d7a3ade4b7515b410701c6cdc2304fffdb8b4f"
+    },
+    {
+      "path": "tests/native-guest-transcript.cjs",
+      "bytes": 2692,
+      "sha256": "cb9bbef203c7ca1e94b05388de8f18a320d2fdab3b2c78770f1d86b5fb1a3f13",
+      "gitBlob": "44786f99f5892ad1e34250589f8920cd32c662ae"
+    }
+  ],
+  "sourceOnly": {
+    "id": "e4fca81404e99e729608e7a1406c61b881343d0fd83383760571cb9d50359c1c",
+    "files": 258,
+    "bytes": 56769502,
+    "receiptSha256": "cdf4919698b8ddb0d89023aa366873e244e31ae87f486b438d31b3714fc1cffd",
+    "siteFingerprint": "2e62406b51459b69233405372ce0006516b22c9178b4121ffe9a7647f00bfbbb",
+    "commit": "d3ebfde968c98a54d26310692eb038c8e46d7f00",
+    "date": "2026-12-07"
+  },
+  "rawPriorActualFailure": {
+    "name": "sol234-all63-ne6-16021366664.zip",
+    "bytes": 60482,
+    "sha256": "7d26ad9e5ef35c762e03ac9683011351c8905283e74cc43347722147842384a1"
+  },
+  "logs": {
+    "sol235-160-mutable-framing-host.log": {
+      "bytes": 290,
+      "sha256": "391c90457140da403b9d700d4bf4076015fa5b80704bfc0012153608075ce532"
+    },
+    "sol235-160-mutable-framing-actual-replay.log": {
+      "bytes": 226,
+      "sha256": "d8cfd86671f28b512dc1686268a9053e7758f2e66b76a0052586754c86ce1deb"
+    },
+    "sol235-160-mutable-framing-source-only-receipt.json": {
+      "bytes": 372,
+      "sha256": "86498f42607e626b89d1b4c5fb1b3c31fc298085a5ba9d2006f4f86743a6f4ef"
+    }
+  }
+}
