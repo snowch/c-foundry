@@ -14,6 +14,7 @@ let version = navigator.onLine ? 'Checking for updates' : 'Cannot check for upda
 const supported = 'serviceWorker' in navigator && isSecureContext && 'caches' in self;
 let unavailable = !supported;
 let remembered = false, remembering, connected = false;
+let registrationDeferred = false;
 let backgroundDownload,backgroundProgress,resumeWork,resumeTimer,downloadCancelled=false,localDownloadId,downloadWork,preparingRestart;
 const progressSize = n => `${(n / 1000000).toFixed(1)} MB`;
 const currentCourseDownloaded = () => Boolean(snapshot.offlineReady && (!snapshot.active || snapshot.active === running));
@@ -253,19 +254,47 @@ function connect() {
   if(connecting)return connecting;
   connecting=(async()=>{
   if (!supported) { render(); return; }
+  const offline=navigator.onLine===false;
   try {
-    registration = await navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.href, updateViaCache: 'none' });
-    // Never activate a waiting worker over an unprepared legacy tab.
-    if (registration.active && !registration.active.scriptURL.endsWith('/sw.js')) throw new Error('A previous installation must be closed before App status can connect.');
-    worker = registration.active;
-    if (!worker) {
-      await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error('Offline access unavailable. Retry when browser storage is enabled.')), 8000))]);
+    if(offline){
+      // Re-registering an installed worker can fetch sw.js even for a pinned,
+      // fully saved release. An explicitly offline page only uses local state.
+      registrationDeferred=true;
+      const installed=await navigator.serviceWorker.getRegistration(base.href);
+      const active=installed?.active,controller=navigator.serviceWorker.controller;
+      const script=new URL('sw.js',base).href;
+      if(installed?.scope!==base.href||active?.scriptURL!==script||
+          !['activating','activated'].includes(active.state)||(controller&&controller.scriptURL!==script))
+        throw new Error('Offline access unavailable. Connect to the internet to prepare or repair offline access.');
+      registration=installed;worker=active;
+    }else{
+      registration = await navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.href, updateViaCache: 'none' });
+      registrationDeferred=false;
+      // Never activate a waiting worker over an unprepared legacy tab.
+      if (registration.active && !registration.active.scriptURL.endsWith('/sw.js')) throw new Error('A previous installation must be closed before App status can connect.');
       worker = registration.active;
+      if (!worker) {
+        await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error('Offline access unavailable. Retry when browser storage is enabled.')), 8000))]);
+        worker = registration.active;
+      }
     }
     removed = false; await refresh(); connected = true; await remember();resumeDownloads();
-  } catch (failure) { unavailable = true; error(failure.message); render(); }
+  } catch (failure) {
+    if(offline){registration=worker=undefined;connected=false;snapshot={...snapshot,offlineReady:false,pendingReady:false};}
+    unavailable = true; error(failure.message); render();
+  }
   })().finally(()=>{connecting=null;});
   return connecting;
+}
+async function resumeOnlineConnection(){
+  // A local-only connect (including a failed lookup) must not suppress the
+  // normal registration/update path once a connection really returns.
+  if(registrationDeferred){
+    if(connecting)await connecting;
+    if(navigator.onLine===false)return;
+    if(registrationDeferred){await connect();return;}
+  }
+  resumeDownloads();
 }
 async function remember() {
   if (window!==window.top || remembering || downloading || restarting || snapshot.busy || !connected || !worker || !runningRelease || removed || document.readyState !== 'complete') return remembering;
@@ -542,7 +571,7 @@ navigator.serviceWorker?.addEventListener('message', ({ data }) => {
   if (data?.type === 'OPEN_APP_STATUS'){if(!dialog.open)dialog.showModal();check(true);refresh(true);}
   if (data?.type === 'OFFLINE_REMOVED') { snapshot = {}; removed = true; render(); }
 });
-addEventListener('online', () => { lastCheck = 0; check(true).finally(()=>refresh(true));resumeDownloads(); });
+addEventListener('online', () => { lastCheck = 0; check(true).finally(()=>refresh(true));resumeOnlineConnection(); });
 addEventListener('offline', () => { checkingAbort?.abort('offline'); latest=null; version = 'Cannot check for updates'; render(); });
 addEventListener('focus', () => { check();refresh();resumeDownloads(); });
 document.addEventListener('visibilitychange', () => {
