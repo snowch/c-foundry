@@ -6,10 +6,10 @@
   "run_id": "implementation-2026-12-07T19:32:16.000Z",
   "role": "implementation",
   "started_at": "2026-12-07T19:32:16.000Z",
-  "heartbeat_at": "2026-12-07T21:45:06.000Z",
-  "expires_at": "2026-12-07T22:15:06.000Z",
+  "heartbeat_at": "2026-12-07T22:07:41.000Z",
+  "expires_at": "2026-12-07T22:37:41.000Z",
   "finished_at": null,
-  "outcome": "Current #167 exact159145/tree17b63ad9, ordinary47916178371 30 success and final4 substantive running, independent current full 81 source/53 browser and four reference raw union PASS, all8 portability. Native47916404636 actual builder/preflight and11/26 guest role independent raw PASS, 15 allocated active, zero failures; 111 route-width-mode pairs +6 default verified. Original GPU47916403458 independently verified13/214. Strict actual library47917736522 full site and guest still active without failure. No merge before all exact actual gates. #165 published/#166/#142 closed; #160 open GDB, #154 next after #164 publication. No current source drift.",
+  "outcome": "Current exact #167159145/tree17b63ad9 ordinary47916178371 32 success/2 active/no fail, native47916404636 builder+preflight+18/26 roles success/eight active/no fail; original GPU47916403458 independently current raw13/214 PASS. Actual strict library v2 47917736522 failed later learner-negative assert at21:57 after54min, expected exact contract line21 INSERT receipt count0; previous transport repaired and stage ran far beyond. Launcher/independent merge authority diagnosing exact raw before source/launcher correction; no blind retry/merge. All actual current scopes remain mandatory. #154 next after actual #164 publication. #165 published/#166/#142 closed; #160 GDB open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -622,5 +622,5 @@
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
     }
   ],
-  "updated_at": "2026-12-07T21:45:06.000Z"
+  "updated_at": "2026-12-07T22:07:41.000Z"
 }
