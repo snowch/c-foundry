@@ -1,0 +1,2238 @@
+{
+  "groups": {
+    "prior20": [
+      {
+        "key": "pilot",
+        "script": "tests/native-lesson-guest.cjs",
+        "family": "pilot",
+        "routes": [
+          {
+            "id": "files-bytes-1",
+            "file": "main.c"
+          },
+          {
+            "id": "typed-transactions-2",
+            "file": "main.c"
+          },
+          {
+            "id": "reliability-1",
+            "file": "main.c"
+          }
+        ],
+        "args": []
+      },
+      {
+        "key": "rollout",
+        "script": "tests/native-rollout-guest.cjs",
+        "family": "rollout",
+        "routes": [
+          {
+            "id": "os-mapping-1",
+            "file": "main.c"
+          },
+          {
+            "id": "os-mapping-2",
+            "file": "main.c"
+          },
+          {
+            "id": "threads-1",
+            "file": "main.c"
+          },
+          {
+            "id": "threads-2",
+            "file": "main.c"
+          },
+          {
+            "id": "threads-3",
+            "file": "main.c"
+          },
+          {
+            "id": "coordination-1",
+            "file": "main.c"
+          },
+          {
+            "id": "coordination-2",
+            "file": "queue.h"
+          },
+          {
+            "id": "coordination-3",
+            "file": "main.c"
+          }
+        ],
+        "args": []
+      },
+      {
+        "key": "ne2",
+        "script": "tests/native-ne2-guest.cjs",
+        "family": "ne2",
+        "routes": [
+          {
+            "id": "persistence-3",
+            "file": "main.c"
+          },
+          {
+            "id": "persistence-4",
+            "file": "main.c"
+          },
+          {
+            "id": "persistence-6",
+            "file": "main.c"
+          },
+          {
+            "id": "recovery-4",
+            "file": "main.c"
+          },
+          {
+            "id": "concurrent-storage-1",
+            "file": "main.c"
+          },
+          {
+            "id": "concurrent-storage-2",
+            "file": "main.c"
+          },
+          {
+            "id": "concurrent-storage-3",
+            "file": "main.c"
+          },
+          {
+            "id": "concurrent-storage-4",
+            "file": "main.c"
+          },
+          {
+            "id": "maintenance-2",
+            "file": "main.c"
+          }
+        ],
+        "args": []
+      }
+    ],
+    "ne3": [
+      {
+        "key": "ne3",
+        "script": "tests/native-advanced-guest.cjs",
+        "family": "advanced",
+        "routes": [
+          {
+            "id": "ship-5",
+            "file": "main.c"
+          },
+          {
+            "id": "ship-6",
+            "file": "main.c"
+          },
+          {
+            "id": "ship-7",
+            "file": "main.c"
+          },
+          {
+            "id": "c-guarantees-8",
+            "file": "main.c"
+          },
+          {
+            "id": "c-guarantees-9",
+            "file": "main.c"
+          },
+          {
+            "id": "c-guarantees-10",
+            "file": "main.c"
+          },
+          {
+            "id": "portable-c-1",
+            "file": "main.c"
+          },
+          {
+            "id": "portable-c-4",
+            "file": "main.c"
+          },
+          {
+            "id": "portable-c-9",
+            "file": "main.c"
+          },
+          {
+            "id": "hardening-tinydb-2",
+            "file": "main.c"
+          }
+        ],
+        "args": [
+          "--package=3"
+        ],
+        "package": 3,
+        "mutablePaths": 15
+      }
+    ],
+    "ne4": [
+      {
+        "key": "ne4",
+        "script": "tests/native-advanced-guest.cjs",
+        "family": "advanced",
+        "routes": [
+          {
+            "id": "os-processes-1",
+            "file": "main.c"
+          },
+          {
+            "id": "os-processes-2",
+            "file": "main.c"
+          },
+          {
+            "id": "os-fd-io-1",
+            "file": "main.c"
+          },
+          {
+            "id": "os-fd-io-2",
+            "file": "main.c"
+          },
+          {
+            "id": "os-readiness-1",
+            "file": "main.c"
+          },
+          {
+            "id": "os-readiness-2",
+            "file": "main.c"
+          },
+          {
+            "id": "os-readiness-3",
+            "file": "main.c"
+          },
+          {
+            "id": "os-ipc-2",
+            "file": "main.c"
+          },
+          {
+            "id": "os-ipc-3",
+            "file": "main.c"
+          },
+          {
+            "id": "os-loopback-1",
+            "file": "main.c"
+          },
+          {
+            "id": "os-loopback-2",
+            "file": "main.c"
+          },
+          {
+            "id": "os-loopback-3",
+            "file": "main.c"
+          }
+        ],
+        "args": [
+          "--package=4"
+        ],
+        "package": 4,
+        "mutablePaths": 22
+      }
+    ],
+    "ne5": [
+      {
+        "key": "ne5",
+        "script": "tests/native-advanced-guest.cjs",
+        "family": "advanced",
+        "routes": [
+          {
+            "id": "atomics-1",
+            "file": "main.c"
+          },
+          {
+            "id": "atomics-2",
+            "file": "main.c"
+          },
+          {
+            "id": "atomics-3",
+            "file": "main.c"
+          },
+          {
+            "id": "atomics-4",
+            "file": "main.c"
+          },
+          {
+            "id": "multi-client-1",
+            "file": "main.c"
+          },
+          {
+            "id": "multi-client-3",
+            "file": "queue.h"
+          },
+          {
+            "id": "isolation-1",
+            "file": "main.c"
+          }
+        ],
+        "args": [
+          "--package=5"
+        ],
+        "package": 5,
+        "mutablePaths": 13
+      }
+    ],
+    "ne6": [
+      {
+        "key": "ne6",
+        "script": "tests/native-advanced-guest.cjs",
+        "family": "advanced",
+        "routes": [
+          {
+            "id": "typed-transactions-1",
+            "file": "main.c"
+          },
+          {
+            "id": "typed-transactions-3",
+            "file": "main.c"
+          },
+          {
+            "id": "bounded-coordinator-1",
+            "file": "main.c"
+          },
+          {
+            "id": "bounded-coordinator-2",
+            "file": "main.c"
+          },
+          {
+            "id": "bounded-coordinator-3",
+            "file": "main.c"
+          },
+          {
+            "id": "snapshot-workers-1",
+            "file": "main.c"
+          },
+          {
+            "id": "snapshot-workers-2",
+            "file": "main.c"
+          }
+        ],
+        "args": [
+          "--package=6"
+        ],
+        "package": 6,
+        "mutablePaths": 194
+      }
+    ],
+    "ne7": [
+      {
+        "key": "ne7",
+        "script": "tests/native-advanced-guest.cjs",
+        "family": "advanced",
+        "routes": [
+          {
+            "id": "service-frames-1",
+            "file": "main.c"
+          },
+          {
+            "id": "service-frames-2",
+            "file": "main.c"
+          },
+          {
+            "id": "service-frames-3",
+            "file": "main.c"
+          },
+          {
+            "id": "local-db-service-1",
+            "file": "main.c"
+          },
+          {
+            "id": "local-db-service-2",
+            "file": "main.c"
+          },
+          {
+            "id": "local-db-service-3",
+            "file": "main.c"
+          },
+          {
+            "id": "local-db-service-4",
+            "file": "main.c"
+          }
+        ],
+        "args": [
+          "--package=7"
+        ],
+        "package": 7,
+        "mutablePaths": 172
+      }
+    ]
+  },
+  "prior_cards": [
+    {
+      "example": "files-bytes-1",
+      "slot": "starter",
+      "stdout": "Ada\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Read from stream: Ada"
+    },
+    {
+      "example": "files-bytes-1",
+      "slot": "current",
+      "stdout": "",
+      "stderr": "fseek: Invalid argument\n",
+      "exit": 1,
+      "presentation": "fseek reported: fseek: Invalid argument",
+      "exitLabel": "observed seek-error path"
+    },
+    {
+      "example": "typed-transactions-2",
+      "slot": "starter",
+      "stdout": "duplicate=1 success=0 generation=0 score30=90 count=3 output=77\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Duplicate: 1 \u00b7 committed: 0 \u00b7 Ada: 90 \u00b7 rows: 3"
+    },
+    {
+      "example": "typed-transactions-2",
+      "slot": "current",
+      "stdout": "duplicate=0 success=1 generation=1 score30=91 count=4 output=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Duplicate: 0 \u00b7 committed: 1 \u00b7 Ada: 91 \u00b7 rows: 4"
+    },
+    {
+      "example": "reliability-1",
+      "slot": "starter",
+      "stdout": "controlled_requests=1 controlled_busy=1\nrequests=4000 busy_bounded=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "schedule-bounded",
+      "busyMax": 4000
+    },
+    {
+      "example": "reliability-1",
+      "slot": "current",
+      "stdout": "controlled_requests=1 controlled_busy=1\nrequests=2000 busy_bounded=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "schedule-bounded",
+      "busyMax": 2000
+    },
+    {
+      "example": "os-mapping-1",
+      "slot": "starter",
+      "stdout": "bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "File bytes: AXCD \u00b7 zero-length rejected: 1 \u00b7 end rejected: 1 \u00b7 oversize rejected: 1 \u00b7 sync flag: 1"
+    },
+    {
+      "example": "os-mapping-1",
+      "slot": "current",
+      "stdout": "bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "File bytes: AYCD \u00b7 zero-length rejected: 1 \u00b7 end rejected: 1 \u00b7 oversize rejected: 1 \u00b7 sync flag: 1"
+    },
+    {
+      "example": "os-mapping-2",
+      "slot": "starter",
+      "stdout": "private=AXCD file=ABCD\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Mapped bytes: AXCD \u00b7 file bytes: ABCD"
+    },
+    {
+      "example": "os-mapping-2",
+      "slot": "current",
+      "stdout": "private=AYCD file=ABCD\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Mapped bytes: AYCD \u00b7 file bytes: ABCD"
+    },
+    {
+      "example": "threads-1",
+      "slot": "starter",
+      "stdout": "job=0 input=1 result=2\njob=1 input=2 result=4\njob=2 input=3 result=6\njob=3 input=4 result=8\njoined=4 sum=20\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Inputs: 1, 2, 3, 4 \u00b7 results: 2, 4, 6, 8 \u00b7 joined: 4 \u00b7 sum: 20"
+    },
+    {
+      "example": "threads-1",
+      "slot": "current",
+      "stdout": "job=0 input=2 result=4\njob=1 input=3 result=6\njob=2 input=4 result=8\njob=3 input=5 result=10\njoined=4 sum=28\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Inputs: 2, 3, 4, 5 \u00b7 results: 4, 6, 8, 10 \u00b7 joined: 4 \u00b7 sum: 28"
+    },
+    {
+      "example": "threads-2",
+      "slot": "starter",
+      "stdout": "input=21 result=42\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Input: 21 \u00b7 result: 42"
+    },
+    {
+      "example": "threads-2",
+      "slot": "current",
+      "stdout": "input=12 result=24\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Input: 12 \u00b7 result: 24"
+    },
+    {
+      "example": "threads-3",
+      "slot": "starter",
+      "stdout": "separate=1 whole=2 expected=2\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Separate read/write: 1 \u00b7 whole-operation lock: 2 \u00b7 expected: 2"
+    },
+    {
+      "example": "threads-3",
+      "slot": "current",
+      "stdout": "separate=2 whole=4 expected=4\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Separate read/write: 2 \u00b7 whole-operation lock: 4 \u00b7 expected: 4"
+    },
+    {
+      "example": "coordination-1",
+      "slot": "starter",
+      "stdout": "wait_entered=1 result=42\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Wait entered: 1 \u00b7 result: 42"
+    },
+    {
+      "example": "coordination-1",
+      "slot": "current",
+      "stdout": "wait_entered=1 result=24\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Wait entered: 1 \u00b7 result: 24"
+    },
+    {
+      "example": "coordination-2",
+      "slot": "starter",
+      "stdout": "ids=1,2,3,4,5,6,7,8\ncapacity=4 received=8 fifo=1 sum=36\nclosed_offer_rejected=1 drained=1 empty_preserved=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Capacity: 4 \u00b7 received: 8 \u00b7 FIFO flag: 1 \u00b7 sum: 36 \u00b7 IDs: 1,2,3,4,5,6,7,8 \u00b7 closed offer rejected: 1 \u00b7 drained: 1 \u00b7 empty preserved: 1"
+    },
+    {
+      "example": "coordination-2",
+      "slot": "current",
+      "stdout": "ids=1,2,3,4,5,6,7,8\ncapacity=3 received=8 fifo=1 sum=36\nclosed_offer_rejected=1 drained=1 empty_preserved=1\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Capacity: 3 \u00b7 received: 8 \u00b7 FIFO flag: 1 \u00b7 sum: 36 \u00b7 IDs: 1,2,3,4,5,6,7,8 \u00b7 closed offer rejected: 1 \u00b7 drained: 1 \u00b7 empty preserved: 1"
+    },
+    {
+      "example": "coordination-3",
+      "slot": "starter",
+      "stdout": "completed=2\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Completed workers: 2"
+    },
+    {
+      "example": "coordination-3",
+      "slot": "current",
+      "stdout": "completed=3\n",
+      "stderr": "",
+      "exit": 0,
+      "presentation": "Completed workers: 3"
+    },
+    {
+      "example": "persistence-3",
+      "slot": "starter",
+      "stdout": "pages=1 byte7=42 missing=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "8d708636d0672ada2d38da2e8e2a8edb8fd76eda05a3f0b056b605ff12c59300",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Pages: 1 \u00b7 byte 7: 42 \u00b7 missing flag: 1"
+    },
+    {
+      "example": "persistence-3",
+      "slot": "current",
+      "stdout": "pages=1 byte7=17 missing=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "3a5227f4ae8a468db0e7293a7aa87750912900226f8e1f511c1855ec7d0bf03d",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Pages: 1 \u00b7 byte 7: 17 \u00b7 missing flag: 1"
+    },
+    {
+      "example": "persistence-4",
+      "slot": "starter",
+      "stdout": "gap_rejected=1 after_gap=0 valid=1 pages=1 marker=9\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "50698d0c9cbd1749d5736d96c6ff3cf6b97d3c5084d716e2064f95fb6159724d",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Gap rejected: 1 \u00b7 pages after gap: 0 \u00b7 valid: 1 \u00b7 pages: 1 \u00b7 marker: 9"
+    },
+    {
+      "example": "persistence-4",
+      "slot": "current",
+      "stdout": "gap_rejected=1 after_gap=0 valid=1 pages=1 marker=17\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "c8ffa3a6c483f754403d769c61941c97d308eb35e3cc73ffc9e0206e8f1f5daf",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Gap rejected: 1 \u00b7 pages after gap: 0 \u00b7 valid: 1 \u00b7 pages: 1 \u00b7 marker: 17"
+    },
+    {
+      "example": "persistence-6",
+      "slot": "starter",
+      "stdout": "rejected=1 reason=short row retained=1 count=1\n9 | Keep | 1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "fab126d72ad1c9a92a4bef0bef0511c35e9154cc8763f171a2739212a58e28ed",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Rejected: 1 \u00b7 reason: short row \u00b7 retained: 1 \u00b7 rows: 1"
+    },
+    {
+      "example": "persistence-6",
+      "slot": "current",
+      "stdout": "rejected=1 reason=bad header retained=1 count=1\n9 | Keep | 1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "3f0056fc254e5949575fd1a447b545524a41dcc8dc3ccfb639115074b3d32f49",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Rejected: 1 \u00b7 reason: bad header \u00b7 retained: 1 \u00b7 rows: 1"
+    },
+    {
+      "example": "recovery-4",
+      "slot": "starter",
+      "stdout": "sync_calls_succeeded readback=1 value=42\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "3e582d09ac16501e93e3b8da0b982890f6cec94b3217b5811d6439748486f914",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Sync calls reported success \u00b7 readback: 1 \u00b7 value: 42"
+    },
+    {
+      "example": "recovery-4",
+      "slot": "current",
+      "stdout": "sync_calls_succeeded readback=1 value=17\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "96ec01bb77f1c26e0ba8d2549b48b05d9c48ad352e64bd795ee26807768bf63f",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Sync calls reported success \u00b7 readback: 1 \u00b7 value: 17"
+    },
+    {
+      "example": "concurrent-storage-1",
+      "slot": "starter",
+      "stdout": "joined_result=42\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "d409ab1989731fe3c3f061b7a84b3095b5bed79f853611cb8d72ac44c83b6e35",
+      "file": "main.c",
+      "compiler": "gcc",
+      "presentation": "Joined result: 42"
+    },
+    {
+      "example": "concurrent-storage-1",
+      "slot": "current",
+      "stdout": "joined_result=17\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "786237470e027cf64a82cd7fb4575fdfeb8d4d3a8d3ca9527370554871098570",
+      "file": "main.c",
+      "compiler": "gcc",
+      "presentation": "Joined result: 17"
+    },
+    {
+      "example": "concurrent-storage-2",
+      "slot": "starter",
+      "stdout": "capacity=4 caller=9 closed_rejected=1\ncopied=7 original_admitted=1\nremaining_ids=1,2,3\ndrained=4 closed_empty_preserved=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "d0a9713fc4e4c74eea3eb4ea30259d86570e498b2a52218c1b890b767073178f",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Capacity: 4 \u00b7 caller: 9 \u00b7 copied: 7 \u00b7 remaining IDs: 1,2,3 \u00b7 drained: 4 \u00b7 closed rejection: 1 \u00b7 original admitted: 1 \u00b7 empty preserved: 1"
+    },
+    {
+      "example": "concurrent-storage-2",
+      "slot": "current",
+      "stdout": "capacity=1 caller=12 closed_rejected=1\ncopied=7 original_admitted=1\nremaining_ids=\ndrained=1 closed_empty_preserved=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "86f18336d8618c2242b55256ea3d82f85540f4b7e38da1f5cdfbf4e7b918586d",
+      "file": "queue.h",
+      "compiler": null,
+      "presentation": "Capacity: 1 \u00b7 caller: 12 \u00b7 copied: 7 \u00b7 remaining IDs: (none) \u00b7 drained: 1 \u00b7 closed rejection: 1 \u00b7 original admitted: 1 \u00b7 empty preserved: 1"
+    },
+    {
+      "example": "concurrent-storage-3",
+      "slot": "starter",
+      "stdout": "acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36\nreject_id=0 writer_state=36 processed=8 applied=8 ack_ok=1\nacks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18,7:ok:25,8:ok:33\nreject_id=3 writer_state=33 processed=8 applied=7 ack_ok=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "e12284e1acebcb045e314f7740b6713040baac3fdac4192e75342f5e56bbd905",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Reject ID 0: writer 36, processed 8, applied 8, ack flag 1 \u00b7 Reject ID 3: writer 33, processed 8, applied 7, ack flag 1"
+    },
+    {
+      "example": "concurrent-storage-3",
+      "slot": "current",
+      "stdout": "acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21\nreject_id=0 writer_state=21 processed=6 applied=6 ack_ok=1\nacks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18\nreject_id=3 writer_state=18 processed=6 applied=5 ack_ok=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "9d59c9dadf757f62a36e1b3ebc679475c09453663f330bdcd38b674c7e7adb91",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Reject ID 0: writer 21, processed 6, applied 6, ack flag 1 \u00b7 Reject ID 3: writer 18, processed 6, applied 5, ack flag 1"
+    },
+    {
+      "example": "concurrent-storage-4",
+      "slot": "starter",
+      "stdout": "20 start-drain-join cycles passed\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "b287e17b92f8b003ff2930521779031b33d512123b1275f6ac741d7ed556f624",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Completed start-drain-join cycles: 20"
+    },
+    {
+      "example": "concurrent-storage-4",
+      "slot": "current",
+      "stdout": "25 start-drain-join cycles passed\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "48ff5d44f4acf48d5afc051b41adcae1b529ffd1024cc4a7ec50761bc64db2eb",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Completed start-drain-join cycles: 25"
+    },
+    {
+      "example": "maintenance-2",
+      "slot": "starter",
+      "stdout": "checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "23989b8865e02206383a6179298b67afb8c1cdfb08a6e2d712e04666a29ef997",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Checkpoint: 10 \u00b7 LSN: 3 \u00b7 WAL bytes: 0 \u00b7 truncated flag: 1"
+    },
+    {
+      "example": "maintenance-2",
+      "slot": "current",
+      "stdout": "checkpoint=17 applied_lsn=3 wal_bytes=7 wal_truncated=0\n",
+      "stderr": "",
+      "exit": 0,
+      "sourceSha256": "6d439fcd5252cfe7d98dac42c9b1e54c086793bca63fc7d635d02f205c669641",
+      "file": "main.c",
+      "compiler": null,
+      "presentation": "Checkpoint: 17 \u00b7 LSN: 3 \u00b7 WAL bytes: 7 \u00b7 truncated flag: 0"
+    }
+  ],
+  "host_variants": [
+    {
+      "example": "ship-5",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "e8792aec56abb014c054584f6544a034f7bcf20fd21cef7ba6fff6dd24c61086",
+      "build": true,
+      "exit": 0,
+      "stdout": "stream_closed=1 rows=1 equal=1\n",
+      "presentation": "Stream closed: 1 \u00b7 Rows: 1 \u00b7 Equal: 1"
+    },
+    {
+      "example": "ship-5",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c5159bcc3f42586407351030e7cfb22f3cc018a5d1b501dc81c92afbc4e96403",
+      "build": true,
+      "exit": 0,
+      "stdout": "stream_closed=1 rows=2 equal=1\n",
+      "presentation": "Stream closed: 1 \u00b7 Rows: 2 \u00b7 Equal: 1"
+    },
+    {
+      "example": "ship-5",
+      "file": "main.c",
+      "package": 3,
+      "variant": "duplicate-rejected",
+      "mode": "current",
+      "sourceSha256": "0bb1323f89d4d0b7aed172277360afa52eee84be48fe30d1c18894bdd48d9b6f",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "ship-6",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "ca9c5e9983ba7fe37fa8ea38bf31370a829b542a8bc2ad5be49673ab1c1ce3cb",
+      "build": true,
+      "exit": 0,
+      "stdout": "version=2 rejected=1 status=bad header retained=1 rows=1\n",
+      "presentation": "Version: 2 \u00b7 Rejected: 1 \u00b7 Status: bad header \u00b7 Retained: 1 \u00b7 Rows: 1"
+    },
+    {
+      "example": "ship-6",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "e585bf8765d5399503eaf3191993b753cf5053038eef73b9178a404b9da3348c",
+      "build": true,
+      "exit": 0,
+      "stdout": "version=3 rejected=1 status=bad header retained=1 rows=1\n",
+      "presentation": "Version: 3 \u00b7 Rejected: 1 \u00b7 Status: bad header \u00b7 Retained: 1 \u00b7 Rows: 1"
+    },
+    {
+      "example": "ship-6",
+      "file": "main.c",
+      "package": 3,
+      "variant": "supported-empty",
+      "mode": "current",
+      "sourceSha256": "d30dc80164ec72d30c78f41cf92cae077e7fdc2fe884c79f0edd0fbd77f976e4",
+      "build": true,
+      "exit": 0,
+      "stdout": "version=1 rejected=0 status=ok retained=0 rows=0\n"
+    },
+    {
+      "example": "ship-7",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "22e5f812223e9b0668597ec2b726804a40af9eee1f0801c73462a1696e68c334",
+      "build": true,
+      "exit": 0,
+      "stdout": "release fixture rows=2 bytes=88 equal=1 exact=1\n",
+      "presentation": "Rows: 2 \u00b7 Bytes: 88 \u00b7 Equal: 1 \u00b7 Exact: 1"
+    },
+    {
+      "example": "ship-7",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "b9e29166de49f08f859eebc96a0bee59ff4665c797515c6a99391f112bf1bde9",
+      "build": true,
+      "exit": 0,
+      "stdout": "release fixture rows=3 bytes=128 equal=1 exact=1\n",
+      "presentation": "Rows: 3 \u00b7 Bytes: 128 \u00b7 Equal: 1 \u00b7 Exact: 1"
+    },
+    {
+      "example": "ship-7",
+      "file": "main.c",
+      "package": 3,
+      "variant": "insert-only-old-oracle",
+      "mode": "current",
+      "sourceSha256": "c6fa7553fffcf61af4baa5a8c6e4ea802947de732268258fadbe39104e39cff8",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "ship-7",
+      "file": "main.c",
+      "package": 3,
+      "variant": "wrong-independent-byte",
+      "mode": "current",
+      "sourceSha256": "3984307229bc987f9785d003e1dabc4730708d2eb62a535f395b63feff7a3044",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "c-guarantees-8",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "1d5488d5b0e39057ff73e608cbfdb42d13f977e0c722fed106bba67088c0de59",
+      "build": true,
+      "exit": 0,
+      "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2\n",
+      "presentation": "Sum: 0.30000000000000004 \u00b7 Exact: 0 \u00b7 Close: 1 \u00b7 Rounded big: 9007199254740992 \u00b7 Increment lost: 1 \u00b7 Difference: 0 \u00b7 Spacing: 2"
+    },
+    {
+      "example": "c-guarantees-8",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "828d7aac9e7d3ff5792bf06cb31ddeed5a321350bc7da4c244df9b06fcfc2c44",
+      "build": true,
+      "exit": 0,
+      "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740994 small_increment_lost=0 lost=2 spacing=2\n",
+      "presentation": "Sum: 0.30000000000000004 \u00b7 Exact: 0 \u00b7 Close: 1 \u00b7 Rounded big: 9007199254740994 \u00b7 Increment lost: 0 \u00b7 Difference: 2 \u00b7 Spacing: 2"
+    },
+    {
+      "example": "c-guarantees-8",
+      "file": "main.c",
+      "package": 3,
+      "variant": "four-increment",
+      "mode": "current",
+      "sourceSha256": "3db90781341fd5b16ffdc18e141e56fd6508ca21502bf8afadcc761be9b883c3",
+      "build": true,
+      "exit": 0,
+      "stdout": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740996 small_increment_lost=0 lost=4 spacing=2\n"
+    },
+    {
+      "example": "c-guarantees-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "5e258f72adf0f560c6d1859fb8aecefeace490d7c1ab35c5502644b2f3acad20",
+      "build": true,
+      "exit": 0,
+      "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nnan_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+      "presentation": "NaN self-equal: 0 \u00b7 NaN classified: 1 \u00b7 Infinity classified: 1 \u00b7 Probe: nan \u00b7 Rejected: 1 \u00b7 Preserved: 1 \u00b7 Finite accepted: 1 \u00b7 Value: -1.25"
+    },
+    {
+      "example": "c-guarantees-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "6b1edee4ccc1b87cc59db332ed67aeaf767dd66460add81d6fc97dbe0571a1e2",
+      "build": true,
+      "exit": 0,
+      "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\ninf_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n",
+      "presentation": "NaN self-equal: 0 \u00b7 NaN classified: 1 \u00b7 Infinity classified: 1 \u00b7 Probe: inf \u00b7 Rejected: 1 \u00b7 Preserved: 1 \u00b7 Finite accepted: 1 \u00b7 Value: -1.25"
+    },
+    {
+      "example": "c-guarantees-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "malformed",
+      "mode": "current",
+      "sourceSha256": "d52b57d360c46c758cb4c86ca17f1cad5e83535dfb7a7482ce191f56eb43faec",
+      "build": true,
+      "exit": 0,
+      "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nmalformed_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25\n"
+    },
+    {
+      "example": "c-guarantees-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "separate-finite-probe",
+      "mode": "current",
+      "sourceSha256": "0477fc9e32dd1be8a97b0259900d8bddcb54d62d9b940eafa9555d8e3f3d8470",
+      "build": true,
+      "exit": 0,
+      "stdout": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nprobe_accepted=1 value=0.50\nfinite_accepted=1 value=-1.25\n"
+    },
+    {
+      "example": "c-guarantees-10",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "289cb27706936e4b43ddea725af5e758ce5a63bbf76fea3c9398e0723a609783",
+      "build": true,
+      "exit": 0,
+      "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0\n",
+      "presentation": "Below minimum subnormal: 1 \u00b7 Smallest positive: 1 \u00b7 Scaled to zero: 1 \u00b7 Finite subnormal: 1 \u00b7 Lost is subnormal: 0"
+    },
+    {
+      "example": "c-guarantees-10",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "141548b1c22ed44efce48588e31dbb0c957bf720babddffe571950993dd46db4",
+      "build": true,
+      "exit": 0,
+      "stdout": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=0 finite_subnormal=1 lost_is_subnormal=1\n",
+      "presentation": "Below minimum subnormal: 1 \u00b7 Smallest positive: 1 \u00b7 Scaled to zero: 0 \u00b7 Finite subnormal: 1 \u00b7 Lost is subnormal: 1"
+    },
+    {
+      "example": "c-guarantees-10",
+      "file": "main.c",
+      "package": 3,
+      "variant": "wrong-capability-guard",
+      "mode": "current",
+      "sourceSha256": "45e1adc7957a74671eb31ee4c1c042ccab9366fbcc54bd2680413cfabffb8bb9",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "portable-c-1",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "d9f2f6f1479ac1a6c09901a1744740db636f7e64b1e433908a5f91644c922581",
+      "build": true,
+      "exit": 0,
+      "stdout": "portable\n",
+      "presentation": "Output line: portable"
+    },
+    {
+      "example": "portable-c-1",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "4ee733870a677fa050496be8fb45375d1be50c29a393586cc752e51efba36ae0",
+      "build": true,
+      "exit": 0,
+      "stdout": "still portable\n",
+      "presentation": "Output line: still portable"
+    },
+    {
+      "example": "portable-c-1",
+      "file": "main.c",
+      "package": 3,
+      "variant": "compile-failed",
+      "mode": "current",
+      "sourceSha256": "a0cd82db0b48f51d79f4b38b829b3624f89d2f57d23e654393fd6e92cd078616",
+      "build": false,
+      "exit": null,
+      "stdout": ""
+    },
+    {
+      "example": "portable-c-4",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f",
+      "build": true,
+      "exit": 0,
+      "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1\n",
+      "presentation": "Portable bytes: 4 \u00b7 Denied: 1 \u00b7 Denied bytes: 0 \u00b7 Short rejected: 1 \u00b7 Short bytes: 2 \u00b7 Prefix OK: 1"
+    },
+    {
+      "example": "portable-c-4",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "a439098ddd37fe04fda259a9f6451e72eb3402ce64d84bf5ad273c37dc203115",
+      "build": true,
+      "exit": 0,
+      "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=0 short_bytes=4 prefix_ok=1\n",
+      "presentation": "Portable bytes: 4 \u00b7 Denied: 1 \u00b7 Denied bytes: 0 \u00b7 Short rejected: 0 \u00b7 Short bytes: 4 \u00b7 Prefix OK: 1"
+    },
+    {
+      "example": "portable-c-4",
+      "file": "main.c",
+      "package": 3,
+      "variant": "three-bytes-still-partial",
+      "mode": "current",
+      "sourceSha256": "a1fcab6fe29f7bfcec6416be678dcfa40583827e1ee8d923604a5cd402efc203",
+      "build": true,
+      "exit": 0,
+      "stdout": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=3 prefix_ok=1\n"
+    },
+    {
+      "example": "portable-c-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955",
+      "build": true,
+      "exit": 0,
+      "stdout": "revisited=1 clean_eof=1\n",
+      "presentation": "Revisited: 1 \u00b7 Clean EOF: 1"
+    },
+    {
+      "example": "portable-c-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "246c45a3ed94b5cf41a957b055b4df31524a4fdb919b39b6d11b28848dba6bf1",
+      "build": true,
+      "exit": 0,
+      "stdout": "revisited=1 clean_eof=1\n",
+      "presentation": "Revisited: 1 \u00b7 Clean EOF: 1"
+    },
+    {
+      "example": "portable-c-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "missing-second-record",
+      "mode": "current",
+      "sourceSha256": "921dc7d9753a40a6ca513fadc9a142554cacdef51f437851fde1b937d7faecba",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "portable-c-9",
+      "file": "main.c",
+      "package": 3,
+      "variant": "observe-record",
+      "mode": "current",
+      "sourceSha256": "a2f0074a7eb5b97ea401402c83fee8f76e5edfd15fbf698f3b2e332254c3d0b5",
+      "build": true,
+      "exit": 0,
+      "stdout": "revisited=1 clean_eof=1\nsecond=Linus again=Linus\n"
+    },
+    {
+      "example": "hardening-tinydb-2",
+      "file": "main.c",
+      "package": 3,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "cb6551d45b9d143cb00e44b5cca7d35e48a5bbb3c5febc477fee08224dce4f73",
+      "build": true,
+      "exit": 0,
+      "stdout": "accepted=0 preserved=1 count=1\n",
+      "presentation": "Accepted: 0 \u00b7 Preserved: 1 \u00b7 Count: 1"
+    },
+    {
+      "example": "hardening-tinydb-2",
+      "file": "main.c",
+      "package": 3,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "be19c4143979637ab061b93b82e5e7478195ee21c48094f9b9d56e16c13f28ea",
+      "build": true,
+      "exit": 0,
+      "stdout": "accepted=1 preserved=0 count=0\n",
+      "presentation": "Accepted: 1 \u00b7 Preserved: 0 \u00b7 Count: 0"
+    },
+    {
+      "example": "hardening-tinydb-2",
+      "file": "main.c",
+      "package": 3,
+      "variant": "unsupported-two",
+      "mode": "current",
+      "sourceSha256": "ca742b61ac792d7f59592b86f2f0ae9769174c825f6bfc2a7db775e96c9ac699",
+      "build": true,
+      "exit": 0,
+      "stdout": "accepted=0 preserved=1 count=1\n"
+    },
+    {
+      "example": "os-processes-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "20d8b07f0c4564ae177f6dbc3df203bff25b06f8959884ff802f84908739d31a",
+      "build": true,
+      "exit": 0,
+      "stdout": "parent=3 bytes=4 message=C17! child_status=7\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-processes-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "923feb3295babb192cb3ff414d3121f216e79be1736ffe918504952f373c225c",
+      "build": true,
+      "exit": 0,
+      "stdout": "parent=3 bytes=4 message=C23? child_status=9\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-processes-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "truncated-pipe",
+      "mode": "current",
+      "sourceSha256": "cd2441c22c6e6bed684bb20fafa91642b93a36f7bdfe91bdd8a2076481f9e96d",
+      "build": true,
+      "exit": 4,
+      "stdout": ""
+    },
+    {
+      "example": "os-processes-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "d4b8955ad2213f799ed5e39a9621f41a8f4740c21ee9c524db9a271b183024b1",
+      "build": true,
+      "exit": 0,
+      "stdout": "child_status=9 exec_demo_ok=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-processes-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "60c79f3dd98375f7076a75737649af715dd8d96ff5bf099895996320559c0a39",
+      "build": true,
+      "exit": 0,
+      "stdout": "child_status=6 exec_demo_ok=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-processes-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "child-only-status-change",
+      "mode": "current",
+      "sourceSha256": "298e8d89b7e04d6245604724756393ef25ffc7b78c62d7dedf3ecedb79cfc8d5",
+      "build": true,
+      "exit": 5,
+      "stdout": "child_status=6 exec_demo_ok=0\n"
+    },
+    {
+      "example": "os-fd-io-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "ec5301e5b2eeae66593f560c1abf80fae3e578e8966e7757f3745568b0aca053",
+      "build": true,
+      "exit": 0,
+      "stdout": "bytes=4 message=C17! at_least_two_reads=1 eof=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-fd-io-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "fb18da321264b1eef41e7daeda083c051b425bab19952ff97c72f8ab37380700",
+      "build": true,
+      "exit": 0,
+      "stdout": "bytes=4 message=C23? at_least_two_reads=1 eof=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-fd-io-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "bf1ba66b3352d1c11a18d2dad6e6708ed6ee709ab27f320a53e5dc4b22f5e92a",
+      "build": true,
+      "exit": 0,
+      "stdout": "interrupted done=4 bytes=C17! failed=0 calls=4\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-fd-io-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "3c4f805c25b0f24ff49bbb62bc9f2c62e0c6d5847870d27456e3191ab8ffbb73",
+      "build": true,
+      "exit": 0,
+      "stdout": "interrupted done=4 bytes=C23? failed=0 calls=4\npartial done=2 bytes=C2 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-fd-io-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "scripted-second-write-error",
+      "mode": "current",
+      "sourceSha256": "48c08de6caeca00b6a76a7c3642fa0eed1ca1439423ee45ca205e7a72958f182",
+      "build": true,
+      "exit": 0,
+      "stdout": "interrupted done=1 bytes=C failed=1 calls=2\npartial done=2 bytes=C1 failed=1 calls=2\nzero done=0 bytes= failed=1 calls=1\n"
+    },
+    {
+      "example": "os-readiness-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "0bc573ab38a3f2e8c24e0795c4a8042d5a62ae74977e6dadedd016858caf0fe9",
+      "build": true,
+      "exit": 0,
+      "stdout": "empty_timeout=1 ready=1 drained=C17! eof=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-readiness-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "bab4e9fbc9f7bfc33ee7bec63a08ce4ce6f5d52eccb0565f0b46066a83b2e38e",
+      "build": true,
+      "exit": 0,
+      "stdout": "empty_timeout=1 ready=1 drained=C23? eof=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-readiness-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "c39feb060b14de281049d0f0b210533f7e86a37334fb18aef3d365bbf7ac81ab",
+      "build": true,
+      "exit": 0,
+      "stdout": "would_block=1 bytes=OK eof=1 scripted=OK timeout_error_budget=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-readiness-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c99871a5ee20d6e1741ec8d03173132ee8980a4c14f692986628c2b60779ba82",
+      "build": true,
+      "exit": 0,
+      "stdout": "would_block=1 bytes=NO eof=1 scripted=OK timeout_error_budget=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-readiness-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "changed-script-does-not-meet-contract",
+      "mode": "current",
+      "sourceSha256": "8aeb29401b703bb11bc533a3f731eaf9b6662254c2aec7d71783b8ade7c02f95",
+      "build": true,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "example": "os-readiness-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "8ac6f31987d8935efc8a5680ea1c1a03f2e00e3840768928cc9fd8c1340f8a19",
+      "build": true,
+      "exit": 0,
+      "stdout": "before=1 flag_set=1 restart_requested=0\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-readiness-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c6ced8066f4738b17957d0fff0bc7560b22cb5e53faed1671f6cd9096d773c73",
+      "build": true,
+      "exit": 0,
+      "stdout": "before=1 flag_set=1 restart_requested=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-ipc-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "ddfe0c0b3f31059eece880dd2993be166cebdbb61523325504595d754756f7e1",
+      "build": true,
+      "exit": 0,
+      "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 epipe=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-ipc-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "1522ae8df7ab2dedc9d2a38265e49d8c51ea1355370044f0178aa540e037b67b",
+      "build": true,
+      "exit": 0,
+      "stdout": "frames=C23?,NO request_eof=1 reply=Y reply_eof=1 epipe=1\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-ipc-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "incomplete-local-pair-frame",
+      "mode": "current",
+      "sourceSha256": "e3136fb2937d9f282e023814e3a69b39dfec94b62f16297f1de9f00b202934a2",
+      "build": true,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "example": "os-ipc-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "250cf27627a518207a344ae37821526f63a688c204be2b82667c47e66c6ea332",
+      "build": true,
+      "exit": 0,
+      "stdout": "actual=OK timeout=1 error=1 short_eof=1 budget=1 closed=10\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-ipc-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "4ac27e3d8e31a0c19942748ca1927757b10b6476b834d8194265c6cb26def312",
+      "build": true,
+      "exit": 0,
+      "stdout": "actual=NO timeout=1 error=1 short_eof=1 budget=1 closed=10\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "153584fc4a104aa312084a7c9d0e22495512221eb20e0eaa250f3b64e9559de9",
+      "build": true,
+      "exit": 0,
+      "stdout": "loopback=1 assigned_port=1 accepted=1 byte=Y closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-1",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "4404dfd53a44b428db551f8c93b0a7b00aa6fdc18b96abcf9b1b2b9e32c9ed73",
+      "build": true,
+      "exit": 0,
+      "stdout": "loopback=1 assigned_port=1 accepted=1 byte=Z closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "95189ce1097e04c80027ff0c96b96ed63cee7c974e8da2066ed24f81b130002d",
+      "build": true,
+      "exit": 0,
+      "stdout": "frames=C17!,OK request_eof=1 reply=Y reply_eof=1 closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-2",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "b297510bb92ddab7e0a9cc3c09d8a9a3a01f95fa73a9818daee7fbf4312025cd",
+      "build": true,
+      "exit": 0,
+      "stdout": "frames=C23?,NO request_eof=1 reply=Y reply_eof=1 closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "53db673246a483d84965c6ee60288279686b7cf9160cfda2c6d75e5dbd9c0f5a",
+      "build": true,
+      "exit": 0,
+      "stdout": "complete=C17! frames=1 incomplete=1 reply=N closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "55c77787b29bbd189872ad4e095e4d6458e88955d0213e06894a141313cdef15",
+      "build": true,
+      "exit": 0,
+      "stdout": "complete=C23? frames=1 incomplete=1 reply=N closed=3\n",
+      "presentation": "Raw actual native output. Compare the streams with your prediction and the lesson fields."
+    },
+    {
+      "example": "os-loopback-3",
+      "file": "main.c",
+      "package": 4,
+      "variant": "complete-local-loopback-frame-in-incomplete-lesson",
+      "mode": "current",
+      "sourceSha256": "cb697cacf1197ad8d4a6a1a5999d866fbcc0c82c7551cf511081d5a5e1fc8ffa",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "atomics-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b",
+      "build": true,
+      "exit": 0,
+      "stdout": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+      "presentation": "Relaxed total: 4000 \u00b7 Sequential total: 4000 \u00b7 Expected: 4000 \u00b7 Separate total: 1 \u00b7 Loaded values (sorted): 0,0 \u00b7 RMW total: 2 \u00b7 RMW previous (sorted): 0,1"
+    },
+    {
+      "example": "atomics-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "5b49a820410852d9c0212ff5081085e2ad31257ba41118fdc4e4c549172f1635",
+      "build": true,
+      "exit": 0,
+      "stdout": "relaxed_total=1000 seq_cst_total=1000 expected=1000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1\n",
+      "presentation": "Relaxed total: 1000 \u00b7 Sequential total: 1000 \u00b7 Expected: 1000 \u00b7 Separate total: 1 \u00b7 Loaded values (sorted): 0,0 \u00b7 RMW total: 2 \u00b7 RMW previous (sorted): 0,1"
+    },
+    {
+      "example": "atomics-2",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3",
+      "build": true,
+      "exit": 0,
+      "stdout": "previous=0 current=7\nsc_trials=40 both_zero=0\n",
+      "presentation": "Previous: 0 \u00b7 Current: 7 \u00b7 SC trials: 40 \u00b7 Both zero: 0"
+    },
+    {
+      "example": "atomics-2",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "247015d200d1df281f7596750d8606f6f8a9e2411ecfcd242bfa5c98ae8f5222",
+      "build": true,
+      "exit": 0,
+      "stdout": "previous=2 current=9\nsc_trials=40 both_zero=0\n",
+      "presentation": "Previous: 2 \u00b7 Current: 9 \u00b7 SC trials: 40 \u00b7 Both zero: 0"
+    },
+    {
+      "example": "atomics-2",
+      "file": "main.c",
+      "package": 5,
+      "variant": "ten-trials-separate",
+      "mode": "current",
+      "sourceSha256": "ee23a651385451caaee4a667f6040c70691f3d8830edfff366881c6648140dd9",
+      "build": true,
+      "exit": 0,
+      "stdout": "previous=0 current=7\nsc_trials=10 both_zero=0\n"
+    },
+    {
+      "example": "atomics-3",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23",
+      "build": true,
+      "exit": 0,
+      "stdout": "published=42 twice=84\n",
+      "presentation": "Published: 42 \u00b7 Twice: 84"
+    },
+    {
+      "example": "atomics-3",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "08cb6f455a8ad5baa661225904d7b0c4d4014c3bfceb93196eb37078217ad5b9",
+      "build": true,
+      "exit": 0,
+      "stdout": "published=17 twice=34\n",
+      "presentation": "Published: 17 \u00b7 Twice: 34"
+    },
+    {
+      "example": "atomics-3",
+      "file": "main.c",
+      "package": 5,
+      "variant": "join-before-read-separate",
+      "mode": "current",
+      "sourceSha256": "e9144413afe8fd1c18c07f27aa6ffd481ba991d29f1f3c8077bef08e24e3ad13",
+      "build": true,
+      "exit": 0,
+      "stdout": "published=42 twice=84\n"
+    },
+    {
+      "example": "atomics-3",
+      "file": "main.c",
+      "package": 5,
+      "variant": "wrong-arithmetic-control",
+      "mode": "current",
+      "sourceSha256": "2cd9dfc103bdcdb1746c1bb4d6a9db1c04222514bb0a98b1209add4ac56a2cc9",
+      "build": true,
+      "exit": 0,
+      "stdout": "published=17 twice=51\n"
+    },
+    {
+      "example": "atomics-4",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0",
+      "build": true,
+      "exit": 0,
+      "stdout": "local_volatile=3 atomic_total=4000\n",
+      "presentation": "Local volatile: 3 \u00b7 Atomic total: 4000"
+    },
+    {
+      "example": "atomics-4",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "090945a1a4b97acdb8625414ce60bc507c633d7934ef9001c6b432bae5180ace",
+      "build": true,
+      "exit": 0,
+      "stdout": "local_volatile=5 atomic_total=4000\n",
+      "presentation": "Local volatile: 5 \u00b7 Atomic total: 4000"
+    },
+    {
+      "example": "atomics-4",
+      "file": "main.c",
+      "package": 5,
+      "variant": "nonzero-exit-control",
+      "mode": "current",
+      "sourceSha256": "2b0172962f6d4cbaa4a4b95f4119c530eea99bf493ec46e8d44fb7321887c447",
+      "build": true,
+      "exit": 1,
+      "stdout": "local_volatile=3 atomic_total=4000\n"
+    },
+    {
+      "example": "multi-client-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "98b1bac3d90d1b0bb03a55a57d36e88a84a226548b01bb3576c50afdb8cdf0e2",
+      "build": true,
+      "exit": 0,
+      "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8\nclients=2 scheduled=8 unique=1 session_order=1 replies_match=1 owner_total=36\n",
+      "presentation": "Replies by ID (sorted): 1:1,2:2,1:3,2:4,1:5,2:6,1:7,2:8 \u00b7 Clients: 2 \u00b7 Scheduled: 8 \u00b7 Unique: 1 \u00b7 Session order: 1 \u00b7 Replies match: 1 \u00b7 Owner total: 36"
+    },
+    {
+      "example": "multi-client-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c4a51b9c53801ff0d099699a49dadd692888c71658a3c3c5d8e58d055d71b85b",
+      "build": true,
+      "exit": 0,
+      "stdout": "replies_by_id=1:1,2:2,1:3,2:4,1:5,2:6\nclients=2 scheduled=6 unique=1 session_order=1 replies_match=1 owner_total=21\n",
+      "presentation": "Replies by ID (sorted): 1:1,2:2,1:3,2:4,1:5,2:6 \u00b7 Clients: 2 \u00b7 Scheduled: 6 \u00b7 Unique: 1 \u00b7 Session order: 1 \u00b7 Replies match: 1 \u00b7 Owner total: 21"
+    },
+    {
+      "example": "multi-client-3",
+      "file": "queue.h",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "7bd3ae4044f1c953120d8d1db1dca1ecdd3297dde765ea96b4554bb8d346f6e7",
+      "build": true,
+      "exit": 0,
+      "stdout": "queue_bound=4 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+      "presentation": "Queue bound: 4 \u00b7 Full: 1 \u00b7 Timed out: 1 \u00b7 Closed: 1 \u00b7 FIFO: 1 \u00b7 Drained: 1 \u00b7 Open try: 1 \u00b7 Open expired: 1 \u00b7 First: 1 \u00b7 Next: 1 \u00b7 Replay old reply: 1 \u00b7 Conflict preserved: 1 \u00b7 Invalid preserved: 1 \u00b7 State: 8"
+    },
+    {
+      "example": "multi-client-3",
+      "file": "queue.h",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "3223e0976148d9ac8bd122e70f09ea861ddae9e329818d23100ec1ec2275f9f7",
+      "build": true,
+      "exit": 0,
+      "stdout": "queue_bound=2 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n",
+      "presentation": "Queue bound: 2 \u00b7 Full: 1 \u00b7 Timed out: 1 \u00b7 Closed: 1 \u00b7 FIFO: 1 \u00b7 Drained: 1 \u00b7 Open try: 1 \u00b7 Open expired: 1 \u00b7 First: 1 \u00b7 Next: 1 \u00b7 Replay old reply: 1 \u00b7 Conflict preserved: 1 \u00b7 Invalid preserved: 1 \u00b7 State: 8"
+    },
+    {
+      "example": "multi-client-3",
+      "file": "queue.h",
+      "package": 5,
+      "variant": "one-slot-separate",
+      "mode": "current",
+      "sourceSha256": "86f18336d8618c2242b55256ea3d82f85540f4b7e38da1f5cdfbf4e7b918586d",
+      "build": true,
+      "exit": 0,
+      "stdout": "queue_bound=1 full=1 timed_out=1 closed=1 fifo=1 drained=1\nopen_try=1 open_expired=1\nfirst=1 next=1 replay_old_reply=1 conflict_preserved=1 invalid_preserved=1 state=8\n"
+    },
+    {
+      "example": "multi-client-3",
+      "file": "queue.h",
+      "package": 5,
+      "variant": "zero-capacity-build-control",
+      "mode": "current",
+      "sourceSha256": "bda41ee825e8c88dedc1977420766161a09d09021f4214cd3b64a7b88186cb4c",
+      "build": false,
+      "exit": null,
+      "stdout": null
+    },
+    {
+      "example": "isolation-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "ef013600bcf8fc6bc469774f84cc35671b1a84c59b667b3a1f9d6b10fd70b3be",
+      "build": true,
+      "exit": 0,
+      "stdout": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100\n",
+      "presentation": "Observations: 2000 \u00b7 Consistent: 1 \u00b7 Final a: 100 \u00b7 Final b: 0 \u00b7 Final total: 100 \u00b7 Separate reads (controlled): 100,1 \u00b7 Mixed total: 101 \u00b7 Paired after (controlled): 99,1 \u00b7 Paired total: 100"
+    },
+    {
+      "example": "isolation-1",
+      "file": "main.c",
+      "package": 5,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "e484f8b784e5364d2620706659f6b5593548ba3c2fbf44a0433a3bcf81107013",
+      "build": true,
+      "exit": 0,
+      "stdout": "observations=2000 consistent=1 final_a=90 final_b=10 final_total=100\nseparate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100\n",
+      "presentation": "Observations: 2000 \u00b7 Consistent: 1 \u00b7 Final a: 90 \u00b7 Final b: 10 \u00b7 Final total: 100 \u00b7 Separate reads (controlled): 90,11 \u00b7 Mixed total: 101 \u00b7 Paired after (controlled): 89,11 \u00b7 Paired total: 100"
+    },
+    {
+      "example": "typed-transactions-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "a1da8ead0cb1754623233533bb078fd1461983858becb7b7c5e6cc738242be23",
+      "build": true,
+      "exit": 0,
+      "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=88\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "typed-transactions-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "9c00aef89d08d58d660a0578b2fe22027d2a3262d27b7cdedbcacfb075636e71",
+      "build": true,
+      "exit": 0,
+      "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=89\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "typed-transactions-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "e47607ed07694df20382d35b2e2383ba6e16f48b5f75aec460b6209a487cd70c",
+      "build": true,
+      "exit": 0,
+      "stdout": "old generation=0 ids=30,10,50\nfresh generation=1 ids=30,50,42 last_score=87\n"
+    },
+    {
+      "example": "typed-transactions-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "program-rejection",
+      "mode": "current",
+      "sourceSha256": "0a4235b331f83e04c9fa41f741cb7069fbf8646098c9455f32667d52345b1539",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "typed-transactions-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "compiler-error",
+      "mode": "current",
+      "sourceSha256": "7e7b68c0fde2378dd8da5cd921db45978bc6475776620ab5203e75acfc6dc9d2",
+      "build": false,
+      "exit": null,
+      "stdout": null
+    },
+    {
+      "example": "typed-transactions-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "3d06069886153be82df6419c950c63a07245ffb1ebc046f2b29315e12d270636",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 sum=170 sorted=10,30\ngeneration=1 sum=179 sorted=30,42\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "typed-transactions-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "7c7ed75f2eac1d86f807fa83fdd1ad97ba610b1c2b22f6f537716dc5ad8d998f",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 sum=90 sorted=30\ngeneration=1 sum=179 sorted=30,42\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "typed-transactions-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "5ad07019b1b29df79255c3783a44ae2b0d3f5215148a2a1ce3ab96ec570d7127",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 sum=171 sorted=10,30\ngeneration=1 sum=179 sorted=30,42\n"
+    },
+    {
+      "example": "bounded-coordinator-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "d91383e2a88a59ec30799af5f3c0816efef458d664b1365242b12746b8c05de2",
+      "build": true,
+      "exit": 0,
+      "stdout": "ticket=1 success=1 old=0/170 fresh=1/179\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c503bbb1634447c5de339ae65c0d958078a13571e82ee3f364fb162e70bef489",
+      "build": true,
+      "exit": 0,
+      "stdout": "ticket=1 success=1 old=0/170 fresh=1/180\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "072fea55269ae83c75462135866e1cf2fe48b0a7f15970324f629fdb3d2d2f59",
+      "build": true,
+      "exit": 0,
+      "stdout": "ticket=1 success=1 old=0/170 fresh=1/178\n"
+    },
+    {
+      "example": "bounded-coordinator-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "557f3f06b18e041d2bd946123fdfb940a3f87c1a9ed49974ccce093269766384",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=4 full=1 final_generation=4\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "65bfd039a27dae585fe8d0ee045e05b5eaea1b50738df9141df4b6619f700571",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=3 full=0 final_generation=3\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "be9d7060b7d72c1825196a791a3c92c75bcabb90f2bc008fd4e2cc4f4c9032ab",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=4 full=0 final_generation=4\n"
+    },
+    {
+      "example": "bounded-coordinator-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "29804947a6a09b491b1166b6a463aea7ced52995ffdbf98c5c5ab97d9463d95e",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=2 exhausted=1 stale_rejected=1 generation=2\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "88dd8f101b95b6a21e6ed76048f4a7fbdc8ca24bdfac80f8725c7c50efde4ce9",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=3 exhausted=0 stale_rejected=1 generation=3\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "bounded-coordinator-3",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "66d067a6315c7e4cedbda049cdcb70ac9ba1b90cbf8a1cfffba5bfd7e955033a",
+      "build": true,
+      "exit": 0,
+      "stdout": "admitted=1 exhausted=2 stale_rejected=1 generation=1\n"
+    },
+    {
+      "example": "snapshot-workers-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "5b17afb0ed898f755df27b0022f7eb9c4a122c94025bd876e335d2f151b68c37",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 cut=4 two_jobs=1 masks=5,10,1 ids=30,50,60,80,90 count=5 sum=425 min=80 max=90\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "snapshot-workers-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "ad6e5a59eea3c4ddeecf74df3bc121253dff8b18c4eadab7cd002b0fb99ec971",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 cut=4 two_jobs=1 masks=5,11,1 ids=30,50,40,60,80,90 count=6 sum=525 min=80 max=100\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "snapshot-workers-1",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "3cde747623fbfacccbd7951db7c908292a731e36dc9b0b0dc4376316542ae3d8",
+      "build": true,
+      "exit": 0,
+      "stdout": "generation=0 cut=4 two_jobs=1 masks=0,10,1 ids=60,80,90 count=3 sum=245 min=80 max=85\n"
+    },
+    {
+      "example": "snapshot-workers-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "c9e6145519990ea35e93a2804be89025c3bc22828536ce0bc15b7d0ffc6db708",
+      "build": true,
+      "exit": 0,
+      "stdout": "rows=7 cut=0 two_jobs=0 selected=3 sum=260 oracle=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "snapshot-workers-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "6e34a2c4bd3f09f8a4dd23af673bf06171459b56863fbb86ed8003ed951f69b6",
+      "build": true,
+      "exit": 0,
+      "stdout": "rows=8 cut=4 two_jobs=1 selected=4 sum=345 oracle=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "snapshot-workers-2",
+      "file": "main.c",
+      "package": 6,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "64a4c652b0f9336faf7571d58192e8aab42d54502582833e3d9e7ba2dda0168e",
+      "build": true,
+      "exit": 0,
+      "stdout": "rows=9 cut=4 two_jobs=1 selected=5 sum=425 oracle=1\n"
+    },
+    {
+      "example": "service-frames-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "716ab8118c8ed50153f04581d45c6f5a490068ce50fd8b263d93dd19775e7e09",
+      "build": true,
+      "exit": 0,
+      "stdout": "first_more=1 first_used=1 published=0\nready=1 next_used=35 payload=34 eof=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "c2796bc2a878b0a2fe10d6b9c826cbe7beb3fcd226f565471f9ea14ee0e715a3",
+      "build": true,
+      "exit": 0,
+      "stdout": "first_more=1 first_used=3 published=0\nready=1 next_used=33 payload=34 eof=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "aac7669e0b520afe530fe23e262e30823554227bd40659f3beaf86352de21158",
+      "build": true,
+      "exit": 0,
+      "stdout": "first_more=1 first_used=2 published=0\nready=1 next_used=34 payload=34 eof=1\n"
+    },
+    {
+      "example": "service-frames-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "compile-failure",
+      "mode": "current",
+      "sourceSha256": "75057cdc8715af169a5b5d9572b365b734ce2cb56c679c99cb7a022b813fb77f",
+      "build": false,
+      "exit": null,
+      "stdout": null
+    },
+    {
+      "example": "service-frames-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "7b8061334218bb2df6d1961e2725484318e6e6cce39085187cfd315c2424b9ba",
+      "build": true,
+      "exit": 0,
+      "stdout": "frame1 consumed=3 value=X\nframe2 consumed=3 value=Y\ninvalid=1 consumed=2 preserved=Y\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "6ad17d9c8e9345a9db52d7d699d2da6fa3eefa81aac3fa46141304c2c0b9f7b6",
+      "build": true,
+      "exit": 0,
+      "stdout": "frame1 consumed=3 value=X\nframe2 consumed=3 value=Z\ninvalid=1 consumed=2 preserved=Z\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "759822ea67a2e3e5541c288e5869478078c46da511dfd62fb2067e65bce3f14f",
+      "build": true,
+      "exit": 0,
+      "stdout": "frame1 consumed=3 value=X\nframe2 consumed=3 value=W\ninvalid=1 consumed=2 preserved=W\n"
+    },
+    {
+      "example": "service-frames-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "b67998980789ba15b9003ab1f3e303c14dfb2a265779d8d5eefe221be77747f3",
+      "build": true,
+      "exit": 0,
+      "stdout": "00 0a 01 00 00 00 08 0a 03 4c 69 6e\nrow=8,Lin,10\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "d8a1a6f4092a7d36ac00f0a0b01307347f341b39a3f3081753266d8a55195f2d",
+      "build": true,
+      "exit": 0,
+      "stdout": "00 0a 01 00 00 00 08 0b 03 4c 69 6e\nrow=8,Lin,11\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "service-frames-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "5758d9d49d688765b4adbdb7480f93c5e97ad08d0a87359bfefd408f70ccdb76",
+      "build": true,
+      "exit": 0,
+      "stdout": "00 0a 01 00 00 00 08 0c 03 4c 69 6e\nrow=8,Lin,12\n"
+    },
+    {
+      "example": "service-frames-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "program-rejection",
+      "mode": "current",
+      "sourceSha256": "e8082fbd8b4d7e0c74222941154194ca1b291e704f89b83f47d71e0f97fca028",
+      "build": true,
+      "exit": 1,
+      "stdout": ""
+    },
+    {
+      "example": "local-db-service-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "8e0eaa888e971a5007de6e47f7bd93de2409f86d1b1b0751ded80c93e31fe0dc",
+      "build": true,
+      "exit": 0,
+      "stdout": "code=0\ncode=1 row=8,Lin,10\ngeneration=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "fdc85bfe45227bec81e88e14395d351071b9ea44c76e6008b9b92d7af857def3",
+      "build": true,
+      "exit": 0,
+      "stdout": "code=0\ncode=1 row=8,Lin,11\ngeneration=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-1",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "83ea155165b4417e0dd188bd5cd2f10a27b33917b545d78a8251208cb4013f0b",
+      "build": true,
+      "exit": 0,
+      "stdout": "code=0\ncode=1 row=8,Lin,12\ngeneration=1\n"
+    },
+    {
+      "example": "local-db-service-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "4c894ef548a006bfccf656ece088676801ebad02f64006bbc719672caacf75f9",
+      "build": true,
+      "exit": 0,
+      "stdout": "sent_parts=1,42 reply=00 01 00 frames=1 eof=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "f0e17cdd4b8bb9649352dbf901ad1f157d4e36918663d2f6a91a78c9c13f8627",
+      "build": true,
+      "exit": 0,
+      "stdout": "sent_parts=8,35 reply=00 01 00 frames=1 eof=1\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-2",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "0cb54106b9f4a3c3e35e0ed48ea0483bb99ac587cccda6d1fb0a6625566ffdce",
+      "build": true,
+      "exit": 0,
+      "stdout": "sent_parts=7,36 reply=00 01 00 frames=1 eof=1\n"
+    },
+    {
+      "example": "local-db-service-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "e1bae3e20266bced851bd5c2db923981b0170770ecc51730ff607c3934af2253",
+      "build": true,
+      "exit": 0,
+      "stdout": "clients=2 replies=1,1 same=1 score=10\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "b678b9ddcd65c437ffbb2f40fbf97a2ebf01705709cae3e8d709388a4a6b17a7",
+      "build": true,
+      "exit": 0,
+      "stdout": "clients=2 replies=1,1 same=1 score=11\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-3",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "1959eb57c60d8b8734372938ed0170cc5de51d632ca85acc817d19a5b6b5218a",
+      "build": true,
+      "exit": 0,
+      "stdout": "clients=2 replies=1,1 same=1 score=12\n"
+    },
+    {
+      "example": "local-db-service-4",
+      "file": "main.c",
+      "package": 7,
+      "variant": "starter",
+      "mode": "starter",
+      "sourceSha256": "cbbc29780581f6bce971a5ce72c61d765880016247e01952d6615198c0f4a86c",
+      "build": true,
+      "exit": 0,
+      "stdout": "requests=1 complete_replies=0 generation=1 row=8,Lin,10\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-4",
+      "file": "main.c",
+      "package": 7,
+      "variant": "edited",
+      "mode": "current",
+      "sourceSha256": "af4ee378422e1b7710dedc3a383515d018f35df93868976c161fc321181ff288",
+      "build": true,
+      "exit": 0,
+      "stdout": "requests=1 complete_replies=0 generation=1 row=8,Lin,11\n",
+      "presentation": "Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint."
+    },
+    {
+      "example": "local-db-service-4",
+      "file": "main.c",
+      "package": 7,
+      "variant": "wrong-result",
+      "mode": "current",
+      "sourceSha256": "8d6c577e10628445c1fba0ba019975147f0d295b1ad1fecb194cfa6d9b4f0284",
+      "build": true,
+      "exit": 0,
+      "stdout": "requests=1 complete_replies=0 generation=1 row=8,Lin,12\n"
+    }
+  ]
+}
