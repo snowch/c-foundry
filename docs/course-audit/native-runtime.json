@@ -29,7 +29,7 @@
         "path": "dist/readings.js",
         "start": "  const pilotEdits=",
         "end": "  function helpLab",
-        "sha256": "f63f28b212caf2e8dbcdd3b736835ba21a421cd0f7fa1612db46da3d90024c3e"
+        "sha256": "b7916f7b8f88c44c97e51868499ef8c5004ae9feff301b0713ac23dea3a44ef0"
       },
       {
         "scope": "native-rollout",
@@ -113,295 +113,295 @@
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 102",
+        "field": "line 103",
         "value": "'files-bytes-1':'In fseek(file, 0, SEEK_SET), change the offset from 0 to -1.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 103",
+        "field": "line 104",
         "value": "'typed-transactions-2':'In the proposed DB_TXN_INSERT, change the ID from 10 to 42.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 104",
+        "field": "line 105",
         "value": "'reliability-1':'In the enum, change WORKERS from 4 to 2.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 105",
+        "field": "line 106",
         "value": "\"os-mapping-1\":\"In edit(fd, length, 1, 'X'), change X to Y. Keep the mapping flags and all rejection checks unchanged.\","
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 106",
+        "field": "line 107",
         "value": "'os-mapping-2':'Change the byte assigned to view[1] from X to Y. Compare the mapped bytes and the separately read file bytes.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 107",
+        "field": "line 108",
         "value": "'threads-1':'In the jobs[i] initializer, change i + 1 to i + 2. Keep the four threads and joins.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 108",
+        "field": "line 109",
         "value": "'threads-2':'Change Job job = {21, 0} to {12, 0}. Preserve the join.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 109",
+        "field": "line 110",
         "value": "'threads-3':'Change increment from 1 to 2. Keep all locks and the barrier; compare both strategies.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 110",
+        "field": "line 111",
         "value": "'coordination-1':'Change payload = 21 to payload = 12. Keep the loops and synchronization.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 111",
+        "field": "line 112",
         "value": "'coordination-2':'In queue.h, change WORK_CAP from 4 to 3. Try 1 separately; do not use zero capacity.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 112",
+        "field": "line 113",
         "value": "'coordination-3':'Change WORKERS = 2 to 3. Keep the same acquisition and release order.'"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 115",
+        "field": "line 116",
         "value": "const pilotFiles={'coordination-2':'queue.h',...Object.fromEntries(Object.entries(advanced).map(([id,r])=>[id,r.file]))};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 117",
+        "field": "line 118",
         "value": "'os-mapping-1':'Predict AYCD and unchanged rejection/sync flags. Run the starter, edit the selected character and run current source. Compare the actual bytes read from the file.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 118",
+        "field": "line 119",
         "value": "'os-mapping-2':'Predict mapped bytes AYCD and file bytes ABCD. Run the starter, edit the selected character and run current source. Why does the mapped change not change the separately read file?',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 119",
+        "field": "line 120",
         "value": "'threads-1':'Predict inputs 2,3,4,5, results 4,6,8,10 and sum 28 with four joins. Compare the actual output and explain why print order is fixed despite differing schedules.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 120",
+        "field": "line 121",
         "value": "'threads-2':'Predict input 12 and result 24. Run the starter and current source. Point to the statement that establishes completed worker access before main reads result.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 121",
+        "field": "line 122",
         "value": "'threads-3':'Predict separate=2, whole=4 and expected=4. Run both synchronized strategies together by changing only the increment. Explain why only the whole-operation lock reaches the expected sum; neither run is a C data race.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 122",
+        "field": "line 123",
         "value": "'coordination-1':'Predict wait_entered=1 and result=24. Run the starter and current source. Explain why the ready flag, not merely waiting, permits consumption.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 123",
+        "field": "line 124",
         "value": "'coordination-2':'Predict capacity 3, the same ordered IDs, FIFO flag 1, sum 36 and all shutdown flags 1. Run the starter, change queue.h, and run current source. Try capacity 1 separately. Explain why a full open queue waits and a closed full queue rejects.',"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 124",
+        "field": "line 125",
         "value": "'coordination-3':'Predict completed=3. Run the starter and current source. The opposite-order cycle is a model only; do not execute it.'"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 128",
+        "field": "line 129",
         "value": "const config=ne2[id],extra=advanced[id],file=pilotFiles[id]||'main.c';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 129",
+        "field": "line 130",
         "value": "const compiler=config?.compiler?'<p><label for=\"native-compiler\">Compiler</label><select id=\"native-compiler\" data-native-compiler><option value=\"gcc\">GCC</option><option value=\"clang\">Clang</option></select> Compare separate starter/current records for each selected compiler.</p>':'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 130",
+        "field": "line 131",
         "value": "const picker=config?.files?'<p><label for=\"native-file-picker\">Source file</label><select id=\"native-file-picker\" data-native-file><option value=\"main.c\">main.c</option><option value=\"queue.h\">queue.h</option></select></p>':'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 131",
+        "field": "line 132",
         "value": "const steps=extra?`<details class=\"native-edit-guide\" open><summary>Manual edit steps and explanation</summary><ol>${extra.steps.map(step=>`<li>${step.variant==='separate'?'Separate variant: ':''}${escape(step.instruction)}</li>`).join('')}</ol><p>${escape(extra.explain)}</p><p class=\"supporting\">${escape(extra.ownership)} ${escape(extra.workspaceNote)}${extra.checkpointHref?` <a href=\"${escape(extra.checkpointHref)}\">Actual learner checkpoint</a> · ${escape(extra.learnerFile)}`:''}${extra.workspaceCheck?` Separate workspace check: <code>${escape(extra.workspaceCheck)}</code>`:''}</p></details>`:'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 132",
+        "field": "line 133",
         "value": "const stepPicker=extra?`<label for=\"native-edit-step\">Find an edit step</label><select id=\"native-edit-step\" data-native-step disabled>${extra.steps.map(step=>`<option value=\"${step.variant}:${step.index}\">${step.variant==='separate'?'Separate variant':'Primary edit'} ${step.index+1}</option>`).join('')}</select>`:'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 133",
+        "field": "line 134",
         "value": "return `<section class=\"native-pilot\" data-native-pilot=\"${id}\" aria-label=\"Native lesson editor\">"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 134",
+        "field": "line 135",
         "value": "<p><strong data-native-file-title>${file}</strong> · Browser Linux${config?.compiler?'':' · GCC'}</p>${compiler}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 135",
+        "field": "line 136",
         "value": "<p class=\"native-edit-target\">${escape(pilotEdits[id])}</p>${steps}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 136",
+        "field": "line 137",
         "value": "<div class=\"native-run-controls\" role=\"group\" aria-label=\"Run native example\">"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 137",
+        "field": "line 138",
         "value": "<button type=\"button\" data-native-run=\"current\" class=\"primary\" disabled>Run current source</button>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 138",
+        "field": "line 139",
         "value": "<button type=\"button\" data-native-run=\"starter\" disabled>Run starter</button>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 139",
+        "field": "line 140",
         "value": "${/^local-db-service-[1-4]$/.test(id)?'<button type=\"button\" data-native-cancel hidden disabled>Cancel private run</button>':''}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 141",
+        "field": "line 142",
         "value": "<p data-native-status role=\"status\">Loading the course source…</p>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 142",
+        "field": "line 143",
         "value": "${picker}${stepPicker}<label for=\"native-pilot-source\">Editable ${file}</label>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 143",
+        "field": "line 144",
         "value": "<p data-native-line class=\"supporting\"></p>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 144",
+        "field": "line 145",
         "value": "<textarea id=\"native-pilot-source\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" wrap=\"off\" rows=\"6\" disabled></textarea>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 146",
+        "field": "line 147",
         "value": "<p data-native-draft role=\"status\"></p>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 147",
+        "field": "line 148",
         "value": "<div class=\"native-source-controls\"><button type=\"button\" data-native-locate disabled>Find the edit</button><button type=\"button\" data-native-download disabled>Download source</button><button type=\"button\" data-native-source-retry hidden>Retry source loading</button></div>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 148",
+        "field": "line 149",
         "value": "<p class=\"supporting\">Runs use a private copy of the full shipped example, not your mutable Linux project. The browser draft is shared with Browser Linux’s source editor. Use the project workspace to develop or save multiple files.${id==='coordination-2'?' This lesson applies only the queue.h draft and rebuilds both shipped C files with that header; other files remain original.':config?.files?' Both main.c and queue.h saved drafts are included in a current run. All other files remain original.':''}</p>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 149",
+        "field": "line 150",
         "value": "<section class=\"native-comparison\" aria-label=\"Actual native run comparison\"><h3>Compare actual runs</h3>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 150",
+        "field": "line 151",
         "value": "<div class=\"native-result-grid\"><section data-native-result=\"starter\"><h4>Starter</h4><p>Not run yet.</p></section><section data-native-result=\"current\"><h4>Edited / current source</h4><p>Not run yet.</p></section></div>"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 152",
+        "field": "line 153",
         "value": "${config?.artifacts?'<section data-native-artifact-history aria-label=\"Retained run files\"><h3>Retained run files</h3><p>No retained run yet.</p></section>':''}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 153",
+        "field": "line 154",
         "value": "</section>`;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 156",
+        "field": "line 157",
         "value": "const files=t.files||{'main.c':t.code};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 157",
+        "field": "line 158",
         "value": "const listing=Object.entries(files).sort(([a],[b])=>a==='main.c'?-1:b==='main.c'?1:a.localeCompare(b)).map(([name,code])=>name==='main.c'?`<h3>${escape(name)}</h3><pre><code>${escape(code)}</code></pre>`:`<details><summary>${escape(name)}</summary><pre><code>${escape(code)}</code></pre></details>`).join('');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 158",
+        "field": "line 159",
         "value": "const id=chapter.id+'-'+topic.id;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 159",
+        "field": "line 160",
         "value": "const command=t.command||`make example EXAMPLE=${id}`;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/readings.js",
-        "field": "line 160",
-        "value": "return `<div class=\"native-example\" data-native-example=\"${id}\">${pilotEdits[id]?pilotEditor(id):''}${courseExecution.panel({...chapter,status:'ready',nativeDemo:null,command:`${command} RUN_ONLY=1`,workspace:`native/examples/${id}`,execution:{mode:'linux',kind:'example',reason:pilotEdits[id]?'Optional project workspace: use Browser Linux for multi-file development, independent checks and work backups. These files are separate from the isolated lesson run.':'Browser Linux prepares the course files at ~/work/c-foundry automatically. Run the selected lab there to build these files and print their output.'}})}<details class=\"native-source\"><summary>Read the original source files</summary>${listing}</details><details><summary>Check the original program</summary><p>At ~/work/c-foundry in the Linux terminal, run <code>${escape(command)}</code> with the starter files. This checks their output against the original example; use RUN_ONLY=1 when exploring changed output.</p></details></div>`;"
+        "field": "line 161",
+        "value": "return `<div class=\"native-example\" data-native-example=\"${id}\">${pilotEdits[id]?pilotEditor(id):''}${courseExecution.panel({...chapter,status:'ready',nativeDemo:null,command:`${command} RUN_ONLY=1`,workspace:`native/examples/${id}`,execution:{mode:'linux',kind:'example',reason:pilotEdits[id]?'Optional project workspace: use Browser Linux for multi-file development, independent checks and work backups. These files are separate from the isolated lesson run.':chapter.id==='building-libraries'?'This multi-file library uses the mutable Browser Linux workspace rather than a single-file private run. Edit any lesson source in the source picker or nano; run the full separate compile/archive/shared/staged command and export your work.':'Browser Linux prepares the course files at ~/work/c-foundry automatically. Run the selected lab there to build these files and print their output.'}})}<details class=\"native-source\"><summary>Read the original source files</summary>${listing}</details><details><summary>Check the original program</summary><p>At ~/work/c-foundry in the Linux terminal, run <code>${escape(command)}</code> with the starter files. This checks their output against the original example; use RUN_ONLY=1 when exploring changed output.</p></details></div>`;"
       },
       {
         "scope": "native-rollout",
         "path": "dist/readings.js",
-        "field": "line 275",
+        "field": "line 276",
         "value": "const tryChange = `<h3>Try a change</h3><p${tryAfterRun ? ' data-code-task' : ''}>${escape(rolloutPrompts[chapter.id+'-'+topic.id]||t.tryit)}</p>`;"
       },
       {
@@ -491,2053 +491,2053 @@
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 162",
+        "field": "line 163",
         "value": "if(!hasSource(path))throw Error('Course source could not be loaded. Retry source loading.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 169",
+        "field": "line 170",
         "value": "if(currentSource===path){$('linux-source-code').value=text;status(saved?'Draft saved here. Choose Run edited source in Linux to apply it and run the displayed command.':'Storage unavailable. This draft stays in this session only; download it to keep it.');}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 178",
+        "field": "line 179",
         "value": "return /^local-db-service-[1-4]$/.test(packet?.example)&&packet.file==='main.c'&&['starter','current'].includes(packet.mode)&&"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 179",
+        "field": "line 180",
         "value": "(packet.action===undefined?'run':packet.action)==='run'&&(packet.compiler===undefined?'gcc':packet.compiler)==='gcc';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 183",
+        "field": "line 184",
         "value": "const request=nativePending;request.cancelling=true;request.progress('user-cancelling');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 185",
+        "field": "line 186",
         "value": "finishNative(null,{id:request.id,status:'cancelled',message:'Private run cancelled before source submission. Your guest and draft are kept.'});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 186",
+        "field": "line 187",
         "value": "}else frame?.contentWindow.postMessage({channel:'foundry-linux',type:'native-cancel',id:request.id},location.origin);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 189",
+        "field": "line 190",
         "value": "const raw={};for(const name of ['build','run'])if(rawCapture(result?.[name]))raw[name]=result[name];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 190",
+        "field": "line 191",
         "value": "return {id:request.id,status:'failed',message,...raw};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 194",
+        "field": "line 195",
         "value": "if(Object.hasOwn(result,'companion')){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 196",
+        "field": "line 197",
         "value": "if(!c||Object.keys(c).sort().join(',')!=='cacheHits,physicalCompanionCompiles,referenceVerified,selectedFresh,strategy'||c.selectedFresh!==true)return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 197",
+        "field": "line 198",
         "value": "if(c.strategy==='cold'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 198",
+        "field": "line 199",
         "value": "if(request.packet.mode!=='starter'||result.status!=='ran'||c.cacheHits!==0||c.physicalCompanionCompiles!==16||c.referenceVerified!==true)return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 199",
+        "field": "line 200",
         "value": "}else if(c.strategy!=='warm'||c.cacheHits!==16||c.physicalCompanionCompiles!==0||c.referenceVerified!==false)return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 201",
+        "field": "line 202",
         "value": "return result.status==='ran'?completeCapture(result.build)&&captureState(result.run)==='complete':"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 202",
+        "field": "line 203",
         "value": "result.status==='build-failed'&&!result.run&&captureState(result.build)==='complete'&&result.build.exit!==0;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 209",
+        "field": "line 210",
         "value": "let decision='reject';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 211",
+        "field": "line 212",
         "value": "decision=validCompanionCandidate(request,result)?'accept':'observe';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 213",
+        "field": "line 214",
         "value": "if(decision==='accept'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 214",
+        "field": "line 215",
         "value": "request.accepting=true;request.progress('companion-accepting');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 217",
+        "field": "line 218",
         "value": "if(nativePending===request)frame?.contentWindow.postMessage({channel:'foundry-linux',type:'native-decision',id:request.id,decision},location.origin);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 221",
+        "field": "line 222",
         "value": "if(!companionRequest(request.packet)){finishNative(validPilotResult(result,request.packet,request.id)?null:Error('Linux returned an invalid result. Retry the run.'),result);return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 222",
+        "field": "line 223",
         "value": "if(!validPilotResult(result,request.packet,request.id)){finishNative(Error('Linux returned an invalid result. Retry the run.'));return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 226",
+        "field": "line 227",
         "value": "if(request.cancelling&&result.status!=='cancelled'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 227",
+        "field": "line 228",
         "value": "result=unacceptedNativeResult(request,result,'Cancellation was requested before result acceptance. Any completed raw capture is unaccepted; cancellation was not confirmed. Your guest and draft are kept.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 228",
+        "field": "line 229",
         "value": "}else if(!['failed','cancelled'].includes(result.status)&&"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 229",
+        "field": "line 230",
         "value": "(!['accept','observe'].includes(request.decision)||request.candidate!==JSON.stringify(result))){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 230",
+        "field": "line 231",
         "value": "result=unacceptedNativeResult(request,result,'Linux returned a result without the owning lesson acceptance decision. Its raw capture is unassociated; your guest and draft are kept.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 242",
+        "field": "line 243",
         "value": "frame?.contentWindow.postMessage({channel:'foundry-linux',type:'native-abandon',id},location.origin);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 243",
+        "field": "line 244",
         "value": "finishNative(Error('Linux did not confirm the private request. Your draft and mutable workspace are kept. Retry Run.'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 244",
+        "field": "line 245",
         "value": "},companionRequest(nativePending.packet)?(nativePending.packet.mode==='starter'?1050000:540000):420000);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 245",
+        "field": "line 246",
         "value": "frame.contentWindow.postMessage({channel:'foundry-linux',type:'native-run',id:nativePending.id,...nativePending.packet},location.origin);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 248",
+        "field": "line 249",
         "value": "if(nativePending||pending)return Promise.reject(Error('Another Linux request is in progress. Wait for its result.'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 249",
+        "field": "line 250",
         "value": "if(bootFailed&&!ready&&frame){$('linux-terminal').replaceChildren();frame=null;$('linux-stop').hidden=true;$('linux-fullscreen').hidden=true;$('linux-start').hidden=false;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 250",
+        "field": "line 251",
         "value": "const id=plannedId===undefined?crypto.randomUUID().replaceAll('-',''):plannedId;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 251",
+        "field": "line 252",
         "value": "if(typeof id!=='string'||!/^([0-9a-f]{32})$/.test(id))return Promise.reject(Error('Invalid private request identity.'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 254",
+        "field": "line 255",
         "value": "nativePending.bootTimer=setTimeout(()=>{if(nativePending?.id===id&&!ready){bootFailed=true;finishNative(Error('Linux did not become ready. Retry Run; your draft is kept.'));}},300000);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 255",
+        "field": "line 256",
         "value": "progress(ready?'preparing':'Preparing Browser Linux on your device…');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 323",
+        "field": "line 324",
         "value": "'files-bytes-1':{line:/fseek\\(file,\\s*[^,]+,\\s*SEEK_SET\\)/,edit:/fseek\\(file,\\s*([^,]+),/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 324",
+        "field": "line 325",
         "value": "'typed-transactions-2':{line:/DB_TXN_INSERT,[^,]+,/,edit:/DB_TXN_INSERT,([^,]+),/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 325",
+        "field": "line 326",
         "value": "'reliability-1':{line:/WORKERS\\s*=\\s*[^,]+,/,edit:/WORKERS\\s*=\\s*([^,]+),/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 326",
+        "field": "line 327",
         "value": "'os-mapping-1':{edit:/edit\\(fd,\\s*length,\\s*1,\\s*'([^']+)'\\)/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 327",
+        "field": "line 328",
         "value": "'os-mapping-2':{edit:/view\\[1\\]\\s*=\\s*'([^']+)'/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 328",
+        "field": "line 329",
         "value": "'threads-1':{edit:/jobs\\[i\\]\\s*=\\s*\\(Job\\)\\{i\\s*\\+\\s*([^,]+),/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 329",
+        "field": "line 330",
         "value": "'threads-2':{edit:/Job\\s+job\\s*=\\s*\\{([^,]+),/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 330",
+        "field": "line 331",
         "value": "'threads-3':{edit:/int\\s+increment\\s*=\\s*([^;]+);/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 331",
+        "field": "line 332",
         "value": "'coordination-1':{edit:/payload\\s*=\\s*([^;]+);/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 332",
+        "field": "line 333",
         "value": "'coordination-2':{file:'queue.h',edit:/WORK_CAP\\s*=\\s*([^}]+?)\\s*}/},"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 333",
+        "field": "line 334",
         "value": "'coordination-3':{edit:/WORKERS\\s*=\\s*([^}]+?)\\s*}/}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 346",
+        "field": "line 347",
         "value": "if(!sourceIndex||!window.nativeNE3NE7Adapter)throw Error('Native lesson registry inputs unavailable.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 347",
+        "field": "line 348",
         "value": "const path=document.querySelector('meta[name=\"gpu-release\"]')?new URL('assets/native-example-cases.json',localBase):'assets/native-example-cases.json';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 349",
+        "field": "line 350",
         "value": "if(!response.ok)throw Error('Native lesson manifest unavailable.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 353",
+        "field": "line 354",
         "value": "Object.keys(advanced).some(id=>registry.routes[id]?.file!==advanced[id].file))throw Error('Native lesson route inventory mismatch.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 355",
+        "field": "line 356",
         "value": "}catch(error){throw Error('Could not verify the native lesson source and manifest. Retry source loading. '+error.message);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 361",
+        "field": "line 362",
         "value": "Object.assign(targets,Object.fromEntries(Object.entries(ne2).map(([id,r])=>[id,{edit:r.anchors['main.c'],files:r.files}])));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 362",
+        "field": "line 363",
         "value": "const pilotProgress={'initializing-worker':'Linux shell is ready. Waiting for the worked-example runner to initialize…',compiler:'Identifying the selected compiler…',checking:'Checking the retained checkpoint bytes…',preparing:'Preparing the private course files…',building:'Building the full example with GCC…',running:'Running the native program…',waiting:'Linux is still confirming this private run…',cancelling:'Linux did not confirm the private run. Requesting cancellation without stopping your guest…','user-cancelling':'Cancelling this private run without stopping your Linux guest…','companion-cold':'First starter run verifies the course components and original compiler result. This can take several minutes…','companion-warm':'Checking reusable course components against the current compiler and files…','companion-check':'Checking course component inputs and compiler identity…','companion-selected':'Compiling the selected source afresh with GCC…','companion-link':'Linking a fresh native executable…','companion-starter-run':'Running the private starter before verification…','companion-reference':'Verifying the starter against the full original GCC build. This can take several minutes…','companion-reference-run':'Running the original compiler reference for comparison…','companion-original':'Building the full example from source with GCC. No prior compiled components used…','companion-accepting':'Accepting the verified private result…'};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 364",
+        "field": "line 365",
         "value": "const editor=panel.querySelector('textarea'),text=editor.value,file=pilotSessions.get(id)?.file||'main.c';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 366",
+        "field": "line 367",
         "value": "const state=pilotSessions.get(id),step=(panel.querySelector('[data-native-step]')?.value||'primary:0').split(':');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 367",
+        "field": "line 368",
         "value": "const loc=advancedRegistry?.locate(id,state.path,text,Number(step[1]),step[0]),note=panel.querySelector('[data-native-line]');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 368",
+        "field": "line 369",
         "value": "if(!loc){note.textContent='The original edit anchor was changed or is unavailable. Your draft is kept; find the relevant expression in your source.';return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 369",
+        "field": "line 370",
         "value": "note.textContent='Edit on line '+loc.line+'. Focus the source editor to make the change. Find the edit keeps the keyboard closed.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 371",
+        "field": "line 372",
         "value": "const style=getComputedStyle(editor),lineHeight=parseFloat(style.lineHeight)||23,column=loc.start-text.lastIndexOf('\\n',loc.start-1)-1;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 376",
+        "field": "line 377",
         "value": "const note=panel.querySelector('[data-native-line]');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 377",
+        "field": "line 378",
         "value": "if(!match){note.textContent='The original edit pattern was changed. Your draft is kept; find the relevant expression in your source.';return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 378",
+        "field": "line 379",
         "value": "const start=match.index+match[0].indexOf(match[1]),end=start+match[1].length,line=text.slice(0,start).split('\\n').length,column=start-text.lastIndexOf('\\n',start-1)-1;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 379",
+        "field": "line 380",
         "value": "note.textContent='Edit on line '+line+'.'+(ne2[id]?' Focus the source editor to make the change. Find the edit keeps the keyboard closed.':'');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 386",
+        "field": "line 387",
         "value": "function knownSeekSource(source,original){return typeof original==='string'&&(source===original||source===original.replace('fseek(file, 0, SEEK_SET)','fseek(file, -1, SEEK_SET)'));}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 388",
+        "field": "line 389",
         "value": "if(id==='files-bytes-1'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 389",
+        "field": "line 390",
         "value": "const actual=run.stderr.split('\\n').find(line=>line.startsWith('fseek:')||line.startsWith('fseek failed'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 390",
+        "field": "line 391",
         "value": "const line=run.stdout.split('\\n').find(value=>value.trim());"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 391",
+        "field": "line 392",
         "value": "const preview=value=>value.length>140?value.slice(0,140)+'…':value;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 392",
+        "field": "line 393",
         "value": "return actual?(known?'fseek reported: ':'stderr reports: ')+preview(actual):line?'Read from stream: '+preview(line):'No text read from the stream.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 394",
+        "field": "line 395",
         "value": "if(id==='typed-transactions-2'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 396",
+        "field": "line 397",
         "value": "if(m)return 'Duplicate: '+m[1]+' · committed: '+m[2]+' · Ada: '+m[4]+' · rows: '+m[5];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 398",
+        "field": "line 399",
         "value": "if(id==='reliability-1'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 402",
+        "field": "line 403",
         "value": "if(controlled&&workload&&measured)return 'Completed updates: '+workload[1]+' · forced busy attempts: '+controlled[2]+' · observed busy attempts (this schedule): '+measured[1];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 404",
+        "field": "line 405",
         "value": "if(id==='os-mapping-1'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 406",
+        "field": "line 407",
         "value": "if(m)return 'File bytes: '+m[1]+' · zero-length rejected: '+m[2]+' · end rejected: '+m[3]+' · oversize rejected: '+m[4]+' · sync flag: '+m[5];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 408",
+        "field": "line 409",
         "value": "if(id==='os-mapping-2'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 410",
+        "field": "line 411",
         "value": "if(m)return 'Mapped bytes: '+m[1]+' · file bytes: '+m[2];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 412",
+        "field": "line 413",
         "value": "if(id==='threads-1'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 415",
+        "field": "line 416",
         "value": "if(rows.length===4&&total)return 'Inputs: '+rows.map(row=>row[2]).join(', ')+' · results: '+rows.map(row=>row[3]).join(', ')+' · joined: '+total[1]+' · sum: '+total[2];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 417",
+        "field": "line 418",
         "value": "if(id==='threads-2'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 419",
+        "field": "line 420",
         "value": "if(m)return 'Input: '+m[1]+' · result: '+m[2];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 421",
+        "field": "line 422",
         "value": "if(id==='threads-3'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 423",
+        "field": "line 424",
         "value": "if(m)return 'Separate read/write: '+m[1]+' · whole-operation lock: '+m[2]+' · expected: '+m[3];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 425",
+        "field": "line 426",
         "value": "if(id==='coordination-1'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 427",
+        "field": "line 428",
         "value": "if(m)return 'Wait entered: '+m[1]+' · result: '+m[2];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 429",
+        "field": "line 430",
         "value": "if(id==='coordination-2'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 433",
+        "field": "line 434",
         "value": "if(ids&&m&&shutdown)return 'Capacity: '+m[1]+' · received: '+m[2]+' · FIFO flag: '+m[3]+' · sum: '+m[4]+' · IDs: '+ids[1]+' · closed offer rejected: '+shutdown[1]+' · drained: '+shutdown[2]+' · empty preserved: '+shutdown[3];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 435",
+        "field": "line 436",
         "value": "if(id==='coordination-3'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 437",
+        "field": "line 438",
         "value": "if(m)return 'Completed workers: '+m[1];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 444",
+        "field": "line 445",
         "value": "return !!x&&typeof x==='object'&&['stdout','stderr'].every(key=>Object.hasOwn(x,key)&&typeof x[key]==='string'&&x[key].length<=65536);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 447",
+        "field": "line 448",
         "value": "if(!rawCapture(x)||!Object.hasOwn(x,'exit')||!['timedOut','cancelled','stdoutTruncated','stderrTruncated'].every(key=>Object.hasOwn(x,key)&&typeof x[key]==='boolean'))return 'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 449",
+        "field": "line 450",
         "value": "if(x.exit!==null||x.timedOut&&x.cancelled)return 'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 450",
+        "field": "line 451",
         "value": "return x.cancelled?'cancelled':'timeout';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 452",
+        "field": "line 453",
         "value": "if(!Number.isInteger(x.exit))return 'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 453",
+        "field": "line 454",
         "value": "return x.stdoutTruncated||x.stderrTruncated?'truncated':'complete';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 455",
+        "field": "line 456",
         "value": "function completeCapture(x){return captureState(x)==='complete'&&x.exit===0;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 463",
+        "field": "line 464",
         "value": "const raw='No lesson-specific summary can be derived from this output. Inspect the streams below.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 464",
+        "field": "line 465",
         "value": "if(result?.status!=='ran'||!completeCapture(result.build)||!completeCapture(result.run)||result.run.stderr!=='')return raw;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 466",
+        "field": "line 467",
         "value": "if(id==='persistence-3'){const m=exactOutput(/^pages=(\\d+) byte7=(\\d+) missing=([01])\\n?$/,out);if(m)return 'Pages: '+m[1]+' · byte 7: '+m[2]+' · missing flag: '+m[3];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 467",
+        "field": "line 468",
         "value": "if(id==='persistence-4'){const m=exactOutput(/^gap_rejected=([01]) after_gap=(\\d+) valid=([01]) pages=(\\d+) marker=(\\d+)\\n?$/,out);if(m)return 'Gap rejected: '+m[1]+' · pages after gap: '+m[2]+' · valid: '+m[3]+' · pages: '+m[4]+' · marker: '+m[5];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 468",
+        "field": "line 469",
         "value": "if(id==='persistence-6'){const m=exactOutput(/^rejected=([01]) reason=(ok|short header|bad header|short row|bad row|duplicate row|trailing byte|I\\/O error) retained=([01]) count=1\\n(-?\\d+) \\| ([^|\\n]+) \\| (-?\\d+)\\n?$/,out);if(m)return 'Rejected: '+m[1]+' · reason: '+m[2]+' · retained: '+m[3]+' · rows: 1';}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 469",
+        "field": "line 470",
         "value": "if(id==='recovery-4'){const m=exactOutput(/^sync_calls_succeeded readback=([01]) value=(\\d+)\\n?$/,out);if(m)return 'Sync calls reported success · readback: '+m[1]+' · value: '+m[2];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 470",
+        "field": "line 471",
         "value": "if(id==='concurrent-storage-1'){const m=exactOutput(/^joined_result=(-?\\d+)\\n?$/,out);if(m)return 'Joined result: '+m[1];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 471",
+        "field": "line 472",
         "value": "if(id==='concurrent-storage-2'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 473",
+        "field": "line 474",
         "value": "if(m)return 'Capacity: '+m[1]+' · caller: '+m[2]+' · copied: '+m[4]+' · remaining IDs: '+(m[6]||'(none)')+' · drained: '+m[7]+' · closed rejection: '+m[3]+' · original admitted: '+m[5]+' · empty preserved: '+m[8];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 475",
+        "field": "line 476",
         "value": "if(id==='concurrent-storage-3'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 481",
+        "field": "line 482",
         "value": "if(rows.every(row=>{const a=row[0]?row[0].split(','):[];return a.length===Number(row[3])&&a.filter(item=>item.split(':')[1]==='ok').length===Number(row[4]);}))"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 482",
+        "field": "line 483",
         "value": "return rows.map(row=>'Reject ID '+row[1]+': writer '+row[2]+', processed '+row[3]+', applied '+row[4]+', ack flag '+row[5]).join(' · ');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 485",
+        "field": "line 486",
         "value": "if(id==='concurrent-storage-4'){const m=exactOutput(/^(\\d+) start-drain-join cycles passed\\n?$/,out);if(m)return 'Completed start-drain-join cycles: '+m[1];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 486",
+        "field": "line 487",
         "value": "if(id==='maintenance-2'){const m=exactOutput(/^checkpoint=(\\d+) applied_lsn=(\\d+) wal_bytes=(\\d+) wal_truncated=([01])\\n?$/,out);if(m)return 'Checkpoint: '+m[1]+' · LSN: '+m[2]+' · WAL bytes: '+m[3]+' · truncated flag: '+m[4];}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 491",
-        "value": "if(result.status==='build-failed'){"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
         "field": "line 492",
-        "value": "if(!['complete','timeout','truncated'].includes(build)||result.run||['complete','truncated'].includes(build)&&result.build.exit===0)return 'malformed';"
+        "value": "if(result.status==='build-failed'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 493",
+        "value": "if(!['complete','timeout','truncated'].includes(build)||result.run||['complete','truncated'].includes(build)&&result.build.exit===0)return 'malformed';"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 494",
         "value": "return build==='complete'?'build-failed':build;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 495",
+        "field": "line 496",
         "value": "if(result.status==='run-timeout'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 496",
+        "field": "line 497",
         "value": "return ['complete','truncated'].includes(build)&&result.build.exit===0&&run==='timeout'?'timeout':'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 498",
+        "field": "line 499",
         "value": "if(result.status==='ran'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 499",
+        "field": "line 500",
         "value": "if(build==='malformed'||run==='malformed'||build==='cancelled'||run==='cancelled'||build==='timeout'||run==='timeout'||result.build.exit!==0)return 'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 500",
+        "field": "line 501",
         "value": "return build==='truncated'||run==='truncated'?'truncated':'complete';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 502",
+        "field": "line 503",
         "value": "return result.status==='failed'||result.status==='cancelled'?result.status:'malformed';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 505",
+        "field": "line 506",
         "value": "const card=panel.querySelector('[data-native-result=\"'+slot+'\"]');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 507",
+        "field": "line 508",
         "value": "const add=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;card.append(node);return node;};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 508",
+        "field": "line 509",
         "value": "const unassociated=!!(advanced[id]&&record?.inspection&&record.inspection.identityBound!==true&&record.inspection.reason!=='worker-failure');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 509",
+        "field": "line 510",
         "value": "const requestFailure=!!(advanced[id]&&record&&!unassociated&&['failed','cancelled'].includes(record.result?.status));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 510",
+        "field": "line 511",
         "value": "add('h4',unassociated?'Unassociated raw response':requestFailure?'Private request failure':slot==='starter'?'Starter':'Edited / current source');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 511",
+        "field": "line 512",
         "value": "if(!record){add('p','Not run yet.');return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 512",
+        "field": "line 513",
         "value": "if(!unassociated&&!requestFailure&&slot==='current'&&(record.drafts?Object.entries(record.drafts).some(([name,value])=>state.fileSources?.[name]?.draft!==value):record.source!==source))add('p','Earlier draft result — run the current source again to compare.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 514",
+        "field": "line 515",
         "value": "if(id==='concurrent-storage-1'&&result.compiler)add('p','Compiler: '+result.compiler.name+' — '+result.compiler.version);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 515",
+        "field": "line 516",
         "value": "if((ne2[id]||advanced[id]&&record.inspection?.identityBound===true)&&result.id&&result.executedSourceSha256)add('p','Run '+result.id.slice(0,12)+' · '+result.file+' · source SHA-256 '+result.executedSourceSha256);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 517",
+        "field": "line 518",
         "value": "const details=document.createElement('details');details.open=true;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 518",
+        "field": "line 519",
         "value": "const summary=document.createElement('summary');summary.textContent=label;details.append(summary);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 519",
-        "value": "for(const key of ['stdout','stderr']){"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
         "field": "line 520",
-        "value": "const title=document.createElement('h5');title.textContent=key+(data[key+'Truncated']===true?' (first 64 KiB)':(ne2[id]||advanced[id])&&typeof data[key+'Truncated']!=='boolean'?' (capture completeness unknown)':'');details.append(title);"
+        "value": "for(const key of ['stdout','stderr']){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 521",
+        "value": "const title=document.createElement('h5');title.textContent=key+(data[key+'Truncated']===true?' (first 64 KiB)':(ne2[id]||advanced[id])&&typeof data[key+'Truncated']!=='boolean'?' (capture completeness unknown)':'');details.append(title);"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 522",
         "value": "const pre=document.createElement('pre');pre.textContent=data[key]||'(empty)';details.append(pre);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 528",
+        "field": "line 529",
         "value": "add('p','The native response did not match the submitted source identity. No lesson-specific association can be made.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 529",
+        "field": "line 530",
         "value": "if(rawCapture(result.build)){add('p','Unassociated compiler exit: '+(Number.isInteger(result.build.exit)?result.build.exit:'unavailable'));streams('Raw compiler output',result.build);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 530",
+        "field": "line 531",
         "value": "if(rawCapture(result.run)){add('p','Unassociated program exit: '+(Number.isInteger(result.run.exit)?result.run.exit:'unavailable'));streams('Raw program output',result.run);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 533",
+        "field": "line 534",
         "value": "if(kind==='failed'||kind==='cancelled'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 534",
+        "field": "line 535",
         "value": "add('p',(kind==='cancelled'?'Cancelled: ':'Run could not complete: ')+result.message);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 536",
+        "field": "line 537",
         "value": "if(requestFailure)add('p','Raw compiler exit: '+(Number.isInteger(result.build.exit)?result.build.exit:'unavailable'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 537",
+        "field": "line 538",
         "value": "streams('Raw compiler output',result.build);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 540",
+        "field": "line 541",
         "value": "if(requestFailure)add('p','Raw program exit: '+(Number.isInteger(result.run.exit)?result.run.exit:'unavailable'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 541",
+        "field": "line 542",
         "value": "streams('Raw program output',result.run);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 545",
+        "field": "line 546",
         "value": "if(kind==='build-failed'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 546",
+        "field": "line 547",
         "value": "add('p','Build failed (compiler exit '+result.build.exit+'). Program did not run.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 547",
+        "field": "line 548",
         "value": "streams('Compiler diagnostics',result.build);return;"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
-        "field": "line 549",
-        "value": "if(kind!=='complete'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 550",
-        "value": "const reason=kind==='truncated'?'Captured output was truncated; no complete lesson summary.':kind==='timeout'?'Build or program timed out; no completed lesson summary.':'Malformed or contradictory run receipt; no lesson summary.';"
+        "value": "if(kind!=='complete'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 551",
-        "value": "add('p',reason);"
+        "value": "const reason=kind==='truncated'?'Captured output was truncated; no complete lesson summary.':kind==='timeout'?'Build or program timed out; no completed lesson summary.':'Malformed or contradictory run receipt; no lesson summary.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 552",
-        "value": "if(id==='maintenance-2')add('p','Retained history not updated from this incomplete capture.');"
+        "value": "add('p',reason);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 553",
-        "value": "if(rawCapture(result.build)){add('p','Compiler exit: '+(Number.isInteger(result.build.exit)?result.build.exit:'unavailable'));streams('Raw compiler output',result.build);}"
+        "value": "if(id==='maintenance-2')add('p','Retained history not updated from this incomplete capture.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 554",
+        "value": "if(rawCapture(result.build)){add('p','Compiler exit: '+(Number.isInteger(result.build.exit)?result.build.exit:'unavailable'));streams('Raw compiler output',result.build);}"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 555",
         "value": "if(rawCapture(result.run)){add('p','Program exit: '+(Number.isInteger(result.run.exit)?result.run.exit:'unavailable'));streams('Raw program output',result.run);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 558",
+        "field": "line 559",
         "value": "const inspection=record.inspection,stale=slot==='current'&&record.source!==source;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 559",
+        "field": "line 560",
         "value": "const reason=stale?'stale-source':inspection?.reason;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 560",
+        "field": "line 561",
         "value": "if(!stale&&reason==='summary'&&typeof inspection.summary==='string')add('p',inspection.summary);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 562",
+        "field": "line 563",
         "value": "const context=reason==='guest-project-provenance-unavailable'?'Raw reference-linked worked example. The actual private project/companion provenance is not independently qualified; this is not a learner checkpoint.':"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 563",
+        "field": "line 564",
         "value": "reason==='raw-only-route'?'Raw actual native output. Compare the streams with your prediction and the lesson fields.':"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 564",
+        "field": "line 565",
         "value": "stale?'Earlier draft output; run the current source again.':'No lesson-specific summary can be derived from this actual output. Inspect the streams below.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 565",
+        "field": "line 566",
         "value": "add('p',context);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 567",
+        "field": "line 568",
         "value": "}else add('p',pilotSummary(id,result.run,false,result));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 568",
+        "field": "line 569",
         "value": "add('p','Program exit '+result.run.exit+(result.run.exit===0?' · completed':' · nonzero program exit'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 569",
+        "field": "line 570",
         "value": "streams('Actual program output',result.run);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 570",
+        "field": "line 571",
         "value": "if(result.build.stdout||result.build.stderr)streams('Compiler output',result.build);"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
-        "field": "line 573",
-        "value": "if(result.status==='failed'||result.status==='cancelled'){add('p',(result.status==='cancelled'?'Cancelled: ':'Run could not complete: ')+result.message);return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 574",
-        "value": "if(result.status==='build-failed'){"
+        "value": "if(result.status==='failed'||result.status==='cancelled'){add('p',(result.status==='cancelled'?'Cancelled: ':'Run could not complete: ')+result.message);return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 575",
-        "value": "add('p',result.build.timedOut?'Build timed out. Program did not run.':'Build failed (compiler exit '+result.build.exit+'). Program did not run.');"
+        "value": "if(result.status==='build-failed'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 576",
+        "value": "add('p',result.build.timedOut?'Build timed out. Program did not run.':'Build failed (compiler exit '+result.build.exit+'). Program did not run.');"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 577",
         "value": "streams('Compiler diagnostics',result.build);return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 578",
+        "field": "line 579",
         "value": "if(result.status==='run-timeout'){add('p','Program timed out; no completed exit status.');streams('Partial program output',result.run);return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 579",
+        "field": "line 580",
         "value": "if(result.status!=='ran'){add('p','Unrecognized run response. Retry the run.');return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 580",
+        "field": "line 581",
         "value": "const run=result.run,known=id==='files-bytes-1'&&knownSeekSource(record.source,original),expected=known&&record.source!==original&&run.exit===1&&/(?:^|\\n)fseek(?::| failed)/.test(run.stderr);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 581",
+        "field": "line 582",
         "value": "add('p',pilotSummary(id,run,known));add('p','Program exit '+run.exit+(expected?' · observed seek-error path':run.exit===0?' · completed':' · nonzero program exit'));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 582",
+        "field": "line 583",
         "value": "streams('Actual program output',run);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 583",
+        "field": "line 584",
         "value": "if(result.build.stdout||result.build.stderr)streams('Compiler output',result.build);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 586",
+        "field": "line 587",
         "value": "if(!r||typeof r!=='object')return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 587",
+        "field": "line 588",
         "value": "const capture=x=>x&&typeof x.stdout==='string'&&typeof x.stderr==='string'&&typeof x.timedOut==='boolean'&&typeof x.stdoutTruncated==='boolean'&&typeof x.stderrTruncated==='boolean'&&((x.timedOut&&x.exit===null)||(!x.timedOut&&Number.isInteger(x.exit)))&&!x.cancelled;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 588",
+        "field": "line 589",
         "value": "if(packet.action==='verify-checkpoint'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 589",
+        "field": "line 590",
         "value": "if(r.status==='failed'||r.status==='cancelled')return r.id===id&&typeof r.message==='string';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 597",
+        "field": "line 598",
         "value": "if(r.status==='failed'||r.status==='cancelled')return typeof r.message==='string'&&(!r.build||rawCapture(r.build))&&(!r.run||rawCapture(r.run));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 599",
+        "field": "line 600",
         "value": "return r.status==='build-failed'&&!r.run||['ran','run-timeout'].includes(r.status)&&rawCapture(r.run);"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
-        "field": "line 603",
-        "value": "if(r.status==='failed'||r.status==='cancelled')return typeof r.message==='string'&&(!r.build||rawCapture(r.build))&&(!r.run||rawCapture(r.run));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 604",
-        "value": "if(r.example!==packet.example||r.file!==packet.file||r.mode!==packet.mode||r.compilerName!==(packet.compiler===undefined?'gcc':packet.compiler)||!Array.isArray(r.sourceFiles)||!rawCapture(r.build))return false;"
+        "value": "if(r.status==='failed'||r.status==='cancelled')return typeof r.message==='string'&&(!r.build||rawCapture(r.build))&&(!r.run||rawCapture(r.run));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 605",
+        "value": "if(r.example!==packet.example||r.file!==packet.file||r.mode!==packet.mode||r.compilerName!==(packet.compiler===undefined?'gcc':packet.compiler)||!Array.isArray(r.sourceFiles)||!rawCapture(r.build))return false;"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 606",
         "value": "return r.status==='build-failed'&&!r.run||['ran','run-timeout'].includes(r.status)&&rawCapture(r.run);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 607",
+        "field": "line 608",
         "value": "if(r.status==='failed'||r.status==='cancelled')return typeof r.message==='string';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 608",
+        "field": "line 609",
         "value": "if(r.status==='build-failed')return capture(r.build)&&(r.build.timedOut||r.build.exit!==0)&&!r.run;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 610",
+        "field": "line 611",
         "value": "return r.status==='ran'&&!r.run.timedOut||r.status==='run-timeout'&&r.run.timedOut;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 613",
+        "field": "line 614",
         "value": "if(!r||typeof r!=='object'||typeof id!=='string'||!/^([0-9a-f]{32})$/.test(id)||r.id!==id||!['check-completed','check-timeout','check-cancelled'].includes(r.status)||"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 614",
+        "field": "line 615",
         "value": "typeof packet.receiptId!=='string'||!/^([0-9a-f]{32})$/.test(packet.receiptId)||r.receiptId!==packet.receiptId||r.id===r.receiptId||"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 617",
+        "field": "line 618",
         "value": "!Array.isArray(packet.files)||packet.files.length!==2||!r.fileDigests||typeof r.fileDigests!=='object'||Object.keys(r.fileDigests).sort().join(',')!=='checkpoint.db,wal.log')return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 618",
+        "field": "line 619",
         "value": "return new Set(packet.files.map(f=>f?.name)).size===2&&packet.files.every(f=>f&&['checkpoint.db','wal.log'].includes(f.name)&&typeof f.sha256==='string'&&/^([0-9a-f]{64})$/.test(f.sha256)&&Object.hasOwn(r.fileDigests,f.name)&&r.fileDigests[f.name]===f.sha256);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 624",
+        "field": "line 625",
         "value": "!Array.isArray(record.files)||record.files.filter(f=>f?.name==='checkpoint.db'||f?.name==='wal.log').length!==2||"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 626",
+        "field": "line 627",
         "value": "return {label:'Malformed checker ownership receipt; no verified prediction.',binding:null,stale:true};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 627",
+        "field": "line 628",
         "value": "const stale=record.value!==String(binding.expectedValue)||record.wal!==String(binding.expectedWalBytes);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 628",
+        "field": "line 629",
         "value": "const c=result.check,kind=captureState(c),exit=Number.isInteger(c.exit)?'Checker exit '+c.exit:'Checker exit unavailable';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 630",
+        "field": "line 631",
         "value": "if(kind==='malformed'||result.status==='check-timeout'&&kind!=='timeout'||result.status==='check-cancelled'&&kind!=='cancelled'||result.status==='check-completed'&&['timeout','cancelled'].includes(kind))label='Malformed or contradictory checker receipt; no verified prediction.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 631",
+        "field": "line 632",
         "value": "else if(kind==='cancelled')label='Checker cancelled; no verified prediction.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 632",
+        "field": "line 633",
         "value": "else if(kind==='timeout')label='Checker timed out; no completed exit status.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 633",
+        "field": "line 634",
         "value": "else if(kind==='truncated')label=exit+' · incomplete truncated checker output; no verified prediction.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 634",
+        "field": "line 635",
         "value": "else if(c.exit!==0)label=exit+' · mismatch or checker failure';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 636",
+        "field": "line 637",
         "value": "const expected='PASS independent checkpoint bytes and WAL length: value='+binding.expectedValue+' LSN=3 WAL='+binding.expectedWalBytes+'\\n';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 637",
+        "field": "line 638",
         "value": "label=completeCapture(c)&&result.status==='check-completed'&&c.stdout===expected&&c.stderr===''?"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 638",
+        "field": "line 639",
         "value": "(stale?'Prior checker exit 0 · current predictions not verified':'Checker exit 0 · passed for submitted predictions'):"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 639",
+        "field": "line 640",
         "value": "exit+' · unrecognized checker output; no verified prediction.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 641",
+        "field": "line 642",
         "value": "if(stale&&!label.startsWith('Prior '))label='Prior prediction result — '+label+' Current predictions not verified.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 644",
+        "field": "line 645",
         "value": "const artifactNames=['checkpoint.db','wal.log','checkpoint.tmp'];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 645",
+        "field": "line 646",
         "value": "const sha256=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 648",
+        "field": "line 649",
         "value": "if(!file||!artifactNames.includes(file.name)||!Number.isInteger(file.bytes)||file.bytes<0||file.bytes>65536||typeof file.base64!=='string'||file.base64.length>87384||!/^([0-9a-f]{64})$/.test(file.sha256))throw Error('Invalid retained file receipt.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 650",
+        "field": "line 651",
         "value": "if(data.length!==file.bytes)throw Error('Retained file length mismatch.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 655",
+        "field": "line 656",
         "value": "!Object.hasOwn(result,'sourceFiles')||!Array.isArray(result.sourceFiles)||result.sourceFiles.length!==1||!Object.hasOwn(result.sourceFiles,0))return false;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 656",
+        "field": "line 657",
         "value": "const file=result.sourceFiles[0],keys=['file','sourcePath','submittedSourceSha256','executedSourceSha256'];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 657",
+        "field": "line 658",
         "value": "return !!file&&typeof file==='object'&&!Array.isArray(file)&&Object.keys(file).length===keys.length&&"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 664",
+        "field": "line 665",
         "value": "if(result?.status==='failed'||result?.status==='cancelled'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 665",
+        "field": "line 666",
         "value": "const claimsSource=Object.hasOwn(result,'sourceFiles')||!!plan&&Object.keys(plan).some(key=>key!=='id'&&Object.hasOwn(result,key));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 671",
+        "field": "line 672",
         "value": "return Object.freeze({reason:contradiction?'identity-mismatch':'worker-failure',summary:null,identityBound:false});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 673",
+        "field": "line 674",
         "value": "if(!advancedSourceReceipt(plan,result))return Object.freeze({reason:'identity-mismatch',summary:null,identityBound:false});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 675",
+        "field": "line 676",
         "value": "return Object.freeze({...inspected,identityBound:!['identity-mismatch','unmatched-plan'].includes(inspected.reason)});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 682",
+        "field": "line 683",
         "value": "if(!routeActive)return Object.freeze({...inspection,reason:'stale-route',summary:null});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 683",
+        "field": "line 684",
         "value": "if(sourceChanged)return Object.freeze({...inspection,reason:'stale-source',summary:null});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 687",
+        "field": "line 688",
         "value": "if(!ne2[id]||['failed','cancelled'].includes(result.status))return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 688",
+        "field": "line 689",
         "value": "const names=ne2[id].files||['main.c'];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 689",
+        "field": "line 690",
         "value": "if(result.sourceFiles.length!==names.length||new Set(result.sourceFiles.map(f=>f.file)).size!==names.length)throw Error('Linux returned different source-file ownership.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 691",
+        "field": "line 692",
         "value": "const file=result.sourceFiles.find(f=>f.file===name),text=mode==='starter'?originals[name]:drafts[name];"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 693",
+        "field": "line 694",
         "value": "if(!file||file.sourcePath!=='native/examples/'+id+'/'+name||file.executedSourceSha256!==digest||file.submittedSourceSha256!==(mode==='starter'?null:digest))throw Error('Linux returned a different source revision.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 694",
+        "field": "line 695",
         "value": "if(name===selected&&['sourcePath','executedSourceSha256','submittedSourceSha256'].some(key=>file[key]!==result[key]))throw Error('Linux returned a different selected source revision.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 696",
+        "field": "line 697",
         "value": "if(id==='concurrent-storage-1'&&(!result.compiler||result.compiler.name!==compiler||typeof result.compiler.version!=='string'||!result.compiler.version.trim()||result.compiler.version.length>240))throw Error('Linux did not identify the actual selected compiler.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 697",
+        "field": "line 698",
         "value": "if(id==='maintenance-2'&&result.status==='ran'&&ne2ResultState(result)==='complete'){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 699",
+        "field": "line 700",
         "value": "if(!a||!Array.isArray(a.files)||!Array.isArray(a.absent)||!Array.isArray(a.unavailable)||a.files.length>3)throw Error('Linux returned an invalid retained file set.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 701",
+        "field": "line 702",
         "value": "if(all.length!==artifactNames.length||new Set(all).size!==artifactNames.length||all.some(name=>!artifactNames.includes(name)))throw Error('Linux returned a contradictory retained file set.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 702",
+        "field": "line 703",
         "value": "for(const file of a.files)if(await sha256(artifactData(file))!==file.sha256)throw Error('Retained file digest mismatch.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 706",
+        "field": "line 707",
         "value": "if(result.status!=='ran'||ne2ResultState(result)!=='complete'||!result.artifacts)return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 709",
+        "field": "line 710",
         "value": "if(state.history.some(r=>r.id===result.id))throw Error('Retained run ID was repeated.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 710",
+        "field": "line 711",
         "value": "state.history.unshift({id:result.id,mode:result.mode,sha:result.executedSourceSha256,files:Object.freeze(a.files.map(f=>Object.freeze({...f}))),absent:Object.freeze([...a.absent]),unavailable:Object.freeze([...a.unavailable]),value:'',wal:'',view:false,check:null});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 716",
+        "field": "line 717",
         "value": "const host=panel.querySelector('[data-native-artifact-history]');if(!host)return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 718",
+        "field": "line 719",
         "value": "const add=(root,tag,text)=>{const node=document.createElement(tag);node.textContent=text;root.append(node);return node;};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 719",
+        "field": "line 720",
         "value": "add(host,'h3','Retained run files');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 720",
+        "field": "line 721",
         "value": "add(host,'p','Up to four completed runs in this page session; each fixed file is limited to 64 KiB. Download a copy before reload. Verify uses the same live guest’s matching run identity; after a guest restart, previous copies remain viewable/downloadable in this page session but are not owned by the new guest. These private snapshots are not your Linux project or its archive.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 721",
+        "field": "line 722",
         "value": "if(state.evicted)add(host,'p',state.evicted+' earlier run(s) evicted from this bounded history.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 722",
+        "field": "line 723",
         "value": "if(!state.history?.length){add(host,'p','No retained run yet.');return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 724",
+        "field": "line 725",
         "value": "const card=add(host,'section','');card.className='native-retained';card.dataset.nativeReceipt=record.id;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 725",
+        "field": "line 726",
         "value": "add(card,'h4',(record.mode==='starter'?'Starter':'Current')+' run '+record.id.slice(0,12));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 726",
+        "field": "line 727",
         "value": "add(card,'p','Source SHA-256 '+record.sha);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 727",
+        "field": "line 728",
         "value": "const details=add(card,'details','');details.open=record.view;details.ontoggle=()=>{record.view=details.open;};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 728",
+        "field": "line 729",
         "value": "const title=add(details,'summary','View files');title.dataset.nativeView='';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 730",
+        "field": "line 731",
         "value": "add(details,'h5',file.name+' · '+file.bytes+' bytes');add(details,'p','SHA-256 '+file.sha256);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 731",
+        "field": "line 732",
         "value": "const bytes=artifactData(file),preview=Array.from(bytes.slice(0,256),b=>b.toString(16).padStart(2,'0')).join(' ');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 732",
+        "field": "line 733",
         "value": "add(details,'pre',preview||'(empty file)');if(bytes.length>256)add(details,'p','First 256 bytes shown; download the complete file.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 733",
+        "field": "line 734",
         "value": "const download=add(details,'button','Download '+file.name);download.type='button';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 734",
+        "field": "line 735",
         "value": "download.onclick=()=>{const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'})),link=document.createElement('a');link.href=url;link.download=record.id+'-'+file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 736",
+        "field": "line 737",
         "value": "for(const name of record.absent)add(details,'p',name+': absent after this actual run.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 737",
+        "field": "line 738",
         "value": "for(const name of record.unavailable)add(details,'p',name+': not retained (unsupported, changed or over quota).');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 738",
+        "field": "line 739",
         "value": "const valueLabel=add(card,'label','Your predicted checkpoint value');valueLabel.htmlFor='predict-value-'+record.id;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 739",
+        "field": "line 740",
         "value": "const value=add(card,'input','');value.id=valueLabel.htmlFor;value.type='number';value.min='0';value.max='4294967295';value.step='1';value.value=record.value;value.disabled=state.busy;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 740",
+        "field": "line 741",
         "value": "const walLabel=add(card,'label','Your predicted WAL byte length');walLabel.htmlFor='predict-wal-'+record.id;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 741",
+        "field": "line 742",
         "value": "const wal=add(card,'select','');wal.id=walLabel.htmlFor;for(const [key,label] of [['','Choose length'],['0','0 bytes'],['7','7 bytes']]){const o=add(wal,'option',label);o.value=key;}wal.value=record.wal;wal.disabled=state.busy;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 742",
+        "field": "line 743",
         "value": "const files=record.files.filter(f=>f.name==='checkpoint.db'||f.name==='wal.log');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 743",
+        "field": "line 744",
         "value": "const verify=add(card,'button','Verify checkpoint');verify.type='button';verify.dataset.nativeVerify='';verify.disabled=state.busy||files.length!==2;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 744",
+        "field": "line 745",
         "value": "if(files.length!==2)add(card,'p','Both actual retained checkpoint files are required for verification.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 745",
+        "field": "line 746",
         "value": "const status=add(card,'p','');status.setAttribute('role','status');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 746",
+        "field": "line 747",
         "value": "const checkOutput=add(card,'section','');checkOutput.dataset.nativeCheckerOutput='';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 750",
+        "field": "line 751",
         "value": "status.textContent=record.inputError||record.check?.message||'Enter your own predictions before checking.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 752",
+        "field": "line 753",
         "value": "if(presentation.stale)status.textContent=(record.inputError?record.inputError+' ':'')+'Predictions changed or ownership invalid. Current predictions are not verified; run Verify checkpoint again.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 753",
+        "field": "line 754",
         "value": "if(presentation.binding)add(checkOutput,'p','Submitted prediction for run '+record.id.slice(0,12)+': value '+presentation.binding.expectedValue+', WAL '+presentation.binding.expectedWalBytes+' bytes.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 754",
+        "field": "line 755",
         "value": "add(checkOutput,'p',presentation.label);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 757",
+        "field": "line 758",
         "value": "for(const key of ['stdout','stderr']){"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 758",
+        "field": "line 759",
         "value": "add(checkOutput,'h5','Checker '+key+(c[key+'Truncated']===true?' (first 64 KiB; truncated)':typeof c[key+'Truncated']!=='boolean'?' (capture completeness unknown)':''));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 759",
+        "field": "line 760",
         "value": "add(checkOutput,'pre',c[key]||'(empty '+key+')');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 763",
+        "field": "line 764",
         "value": "value.oninput=()=>{record.value=value.value;record.inputError='';updateCheckPresentation();};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 764",
+        "field": "line 765",
         "value": "wal.onchange=()=>{record.wal=wal.value;record.inputError='';updateCheckPresentation();};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 768",
+        "field": "line 769",
         "value": "const n=Number(record.value),w=Number(record.wal);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 769",
+        "field": "line 770",
         "value": "if(!/^\\d+$/.test(record.value)||!Number.isInteger(n)||n<0||n>0xffffffff||!['0','7'].includes(record.wal)){record.inputError='Enter a uint32 prediction and choose 0 or 7 WAL bytes.';updateCheckPresentation();return;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 770",
+        "field": "line 771",
         "value": "record.inputError='';value.blur();wal.blur();verify.focus({preventScroll:true});state.busy=true;record.check={message:'Preparing independent checker…'};renderPilot('maintenance-2',state);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 772",
+        "field": "line 773",
         "value": "const packet={action:'verify-checkpoint',example:'maintenance-2',file:'main.c',mode:'verify',source:null,receiptId:record.id,expectedValue:n,expectedWalBytes:w,files};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 773",
+        "field": "line 774",
         "value": "const result=await runPilot(packet,stage=>{record.check={message:pilotProgress[stage]||stage};renderPilot('maintenance-2',state);});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 776",
+        "field": "line 777",
         "value": "record.check=['check-completed','check-timeout','check-cancelled'].includes(result.status)?{message:'Actual independent checker on this retained copy.',result,binding:{requestId:result.id,receiptId:packet.receiptId,expectedValue:n,expectedWalBytes:w,files:files.map(f=>({name:f.name,sha256:f.sha256}))}}:{message:result.message};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 777",
+        "field": "line 778",
         "value": "}catch(error){record.check={message:'Verification could not complete: '+error.message};}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 778",
+        "field": "line 779",
         "value": "finally{state.busy=false;renderPilot('maintenance-2',state);if(document.activeElement===document.body)pilotPanel('maintenance-2')?.querySelector('[data-native-receipt=\"'+record.id+'\"] [data-native-verify]')?.focus({preventScroll:true});}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 782",
+        "field": "line 783",
         "value": "function pilotPanel(id){return document.querySelector('[data-native-pilot=\"'+id+'\"]');}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 784",
+        "field": "line 785",
         "value": "const panel=pilotPanel(id);if(!panel)return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 785",
+        "field": "line 786",
         "value": "panel.querySelector('[data-native-status]').textContent=state.status;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 786",
+        "field": "line 787",
         "value": "panel.querySelectorAll('[data-native-run]').forEach(button=>button.disabled=state.busy||!state.loaded);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 787",
+        "field": "line 788",
         "value": "const cancel=panel.querySelector('[data-native-cancel]');if(cancel){const owned=state.busy&&nativePending?.packet.example===id&&companionRequest(nativePending.packet);cancel.hidden=!owned;cancel.disabled=!owned||!!nativePending?.cancelling||!!nativePending?.accepting;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 788",
+        "field": "line 789",
         "value": "const filePicker=panel.querySelector('[data-native-file]');if(filePicker){filePicker.value=state.file;filePicker.disabled=state.busy||state.loading;panel.querySelector('label[for=\"native-pilot-source\"]').textContent='Editable '+state.file;panel.querySelector('[data-native-file-title]').textContent=state.file;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 789",
+        "field": "line 790",
         "value": "const compilerPicker=panel.querySelector('[data-native-compiler]');if(compilerPicker){compilerPicker.value=state.compiler;compilerPicker.disabled=state.busy;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 790",
+        "field": "line 791",
         "value": "const stepPicker=panel.querySelector('[data-native-step]');if(stepPicker){stepPicker.value=state.step||'primary:0';stepPicker.disabled=!state.loaded||state.busy;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 792",
-        "value": "const editor=panel.querySelector('textarea');"
-      },
-      {
-        "scope": "native-pilot",
-        "path": "dist/browser-linux.js",
         "field": "line 793",
-        "value": "editor.disabled=!state.loaded;editor.readOnly=state.busy;"
+        "value": "const editor=panel.querySelector('textarea');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 794",
-        "value": "panel.querySelector('[data-native-locate]').disabled=!state.loaded;"
+        "value": "editor.disabled=!state.loaded;editor.readOnly=state.busy;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 795",
-        "value": "panel.querySelector('[data-native-download]').disabled=!state.loaded;"
+        "value": "panel.querySelector('[data-native-locate]').disabled=!state.loaded;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 796",
-        "value": "panel.querySelector('[data-native-source-retry]').hidden=state.loaded||state.loading;"
+        "value": "panel.querySelector('[data-native-download]').disabled=!state.loaded;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 797",
-        "value": "panel.querySelector('[data-native-draft]').textContent=state.draftStatus||'';"
+        "value": "panel.querySelector('[data-native-source-retry]').hidden=state.loaded||state.loading;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 798",
-        "value": "pilotResult(panel,id,'starter',records.starter,state.source,state.original,state);"
+        "value": "panel.querySelector('[data-native-draft]').textContent=state.draftStatus||'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
         "field": "line 799",
+        "value": "pilotResult(panel,id,'starter',records.starter,state.source,state.original,state);"
+      },
+      {
+        "scope": "native-pilot",
+        "path": "dist/browser-linux.js",
+        "field": "line 800",
         "value": "pilotResult(panel,id,'current',records.current,state.source,state.original,state);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 801",
+        "field": "line 802",
         "value": "const note=panel.querySelector('[data-native-call-diagnostic]'),record=state.current?.source===state.source?state.current:state.source===state.original?state.starter:null;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 802",
+        "field": "line 803",
         "value": "const actual=id==='files-bytes-1'&&record?.result?.status==='ran'&&record.result.run.stderr.split('\\n').find(line=>/^fseek(?::| failed)/.test(line));"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 803",
+        "field": "line 804",
         "value": "const match=targets[id].line?.exec(state.source||'');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 805",
+        "field": "line 806",
         "value": "note.hidden=!actual||!match;note.textContent=actual&&match?(known?'Line ':'Related expression (not a traced call), line ')+(state.source.slice(0,match.index).split('\\n').length)+', '+match[0]+': '+actual:'';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 810",
+        "field": "line 811",
         "value": "state.draftStatus=source.readFailed?'Saved draft could not be read. Showing original source.':source.sessionOnly?'Storage unavailable. Download this session-only draft before leaving.':source.draft===source.original?'Original source. Draft edits save in this browser.':'Saved browser draft restored.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 812",
+        "field": "line 813",
         "value": "if(live){const editor=live.querySelector('textarea');if(changed||editor.value!==state.source){editor.value=state.source;locatePilot(live,id);}}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 815",
+        "field": "line 816",
         "value": "state.loading=true;state.status='Loading the course source…';renderPilot(id,state);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 820",
+        "field": "line 821",
         "value": "if(registry.routes[id]?.sourcePath!==state.path)throw Error('Selected source does not match the verified lesson registry.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 822",
+        "field": "line 823",
         "value": "if(state.fileSources)for(const name of ne2[id].files){if(name!==state.file)state.fileSources[name]=await pilotSource('native/examples/'+id+'/'+name);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 824",
+        "field": "line 825",
         "value": "if(!state.busy)state.status='Ready to run. The first run prepares Browser Linux.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 825",
+        "field": "line 826",
         "value": "}catch(error){state.loaded=false;state.status=error.message;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 829",
+        "field": "line 830",
         "value": "const panel=document.querySelector('[data-native-pilot]');if(!panel)return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 830",
+        "field": "line 831",
         "value": "const id=panel.dataset.nativePilot;if(!Object.hasOwn(targets,id))return;"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 832",
+        "field": "line 833",
         "value": "if(!state){state={path:'native/examples/'+id+'/'+(targets[id].file||'main.c'),file:targets[id].file||'main.c',status:'Loading the course source…',loading:false,loaded:false,busy:false,...(ne2[id]?.compiler?{compiler:'gcc',compilerResults:{}}:{}),...(ne2[id]?.files?{fileSources:{}}:{}),...(advanced[id]?{step:'primary:0'}:{})};pilotSessions.set(id,state);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 833",
+        "field": "line 834",
         "value": "const editor=panel.querySelector('textarea');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 834",
+        "field": "line 835",
         "value": "if(state.loaded){editor.value=state.source;const step=panel.querySelector('[data-native-step]');if(step)step.value=state.step;locatePilot(panel,id);}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 836",
+        "field": "line 837",
         "value": "state.source=editor.value;if(state.fileSources?.[state.file])state.fileSources[state.file]={...state.fileSources[state.file],draft:state.source};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 837",
+        "field": "line 838",
         "value": "state.draftStatus=pilotSave(state.path,state.source)?'Draft saved in this browser.':'Storage unavailable. Download this session-only draft before leaving.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 840",
+        "field": "line 841",
         "value": "const filePicker=panel.querySelector('[data-native-file]');if(filePicker)filePicker.onchange=()=>{if(state.busy||state.loading)return;state.file=filePicker.value;state.path='native/examples/'+id+'/'+state.file;state.loaded=false;loadPilot(id,state,panel);};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 841",
+        "field": "line 842",
         "value": "const compilerPicker=panel.querySelector('[data-native-compiler]');if(compilerPicker)compilerPicker.onchange=()=>{if(state.busy)return;state.compiler=compilerPicker.value;renderPilot(id,state);};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 842",
+        "field": "line 843",
         "value": "const stepPicker=panel.querySelector('[data-native-step]');if(stepPicker)stepPicker.onchange=()=>{if(!state.loaded||state.busy)return;state.step=stepPicker.value;locatePilot(panel,id);};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 843",
+        "field": "line 844",
         "value": "panel.querySelector('[data-native-locate]').onclick=()=>locatePilot(panel,id);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 844",
+        "field": "line 845",
         "value": "panel.querySelector('[data-native-download]').onclick=()=>{"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 845",
+        "field": "line 846",
         "value": "const url=URL.createObjectURL(new Blob([state.source],{type:'text/x-c'})),a=document.createElement('a');a.href=url;a.download=state.path.replaceAll('/','__');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 847",
+        "field": "line 848",
         "value": "panel.querySelector('[data-native-source-retry]').onclick=()=>loadPilot(id,state,panel);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 848",
+        "field": "line 849",
         "value": "const cancel=panel.querySelector('[data-native-cancel]');if(cancel)cancel.onclick=()=>cancelPrivateRun(id);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 849",
+        "field": "line 850",
         "value": "panel.querySelectorAll('[data-native-run]').forEach(button=>button.onclick=async()=>{"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 851",
+        "field": "line 852",
         "value": "editor.blur();button.focus({preventScroll:true});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 852",
+        "field": "line 853",
         "value": "const mode=button.dataset.nativeRun,source=mode==='starter'?state.original:state.source,selected=state.file,compiler=state.compiler||'gcc';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 853",
+        "field": "line 854",
         "value": "const slot=(ne2[id]||advanced[id])?(mode==='starter'?'starter':'current'):(mode==='starter'||source===state.original?'starter':'current');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 856",
+        "field": "line 857",
         "value": "state.busy=true;state.status='Preparing Browser Linux…';renderPilot(id,state);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 858",
+        "field": "line 859",
         "value": "if(state.fileSources)for(const name of ne2[id].files){const saved=name===selected?{original:state.original,draft:state.source}:await pilotSource('native/examples/'+id+'/'+name);state.fileSources[name]=saved;originals[name]=saved.original;drafts[name]=mode==='starter'?saved.original:saved.draft;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 861",
+        "field": "line 862",
         "value": "requestId=crypto.randomUUID().replaceAll('-','');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 862",
+        "field": "line 863",
         "value": "plan=await advancedRegistry.plan({id:requestId,example:id,sourcePath:state.path,mode,source:mode==='starter'?null:source,compilerName:'gcc'});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 863",
+        "field": "line 864",
         "value": "if(!plan)throw Error('Could not bind the verified lesson request.');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 865",
+        "field": "line 866",
         "value": "const result=await runPilot({example:id,file:selected,mode,source:mode==='starter'?null:source,...(ne2[id]||advanced[id]?{compiler}:{}),...(state.fileSources&&mode==='current'?{drafts}:{} )},stage=>{const component=/^companion-part-([1-9]|1[0-6])$/.exec(stage);state.status=component?'Preparing original course component '+component[1]+' of 16…':stage==='building'&&(ne2[id]||advanced[id])?'Building the full example with '+compiler.toUpperCase()+'…':pilotProgress[stage]||stage;renderPilot(id,state);},requestId,plan);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 875",
+        "field": "line 876",
         "value": "inspection=reconcileAdvancedInspection(inspection,!!pilotPanel(id),mode==='current'&&latest.draft!==refreshed.draft);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 878",
+        "field": "line 879",
         "value": "records[slot]={source,result,inspection,...(state.fileSources&&mode==='current'?{drafts}:{} )};"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 879",
+        "field": "line 880",
         "value": "state.status=advanced[id]&&inspection&&inspection.identityBound!==true&&inspection.reason!=='worker-failure'?'Linux response could not be associated with the submitted lesson. Inspect bounded raw output.':(ne2[id]||advanced[id])&&['malformed','truncated'].includes(ne2ResultState(result))?'Native run returned incomplete or unrecognized capture. Inspect the raw output below.':result.status==='ran'?'Native run finished. Inspect the actual result below.':result.status==='build-failed'?'Build did not complete. Repair the source and run again.':result.status==='run-timeout'?'Program timed out. Change the source and retry.':result.status==='cancelled'?'The private run was cancelled. Your guest and draft are kept; retry Run.':'Run failed. Inspect the result and retry.';"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 880",
+        "field": "line 881",
         "value": "}catch(error){state.status='Run could not complete: '+error.message;records[slot]={source,result:{status:'failed',message:error.message}};}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 885",
+        "field": "line 886",
         "value": "try{const updated=await pilotSource(state.path);if(updated.draft!==state.source)adoptPilotSource(id,state,updated);if(state.fileSources)for(const name of ne2[id].files)if(name!==state.file)state.fileSources[name]=await pilotSource('native/examples/'+id+'/'+name);}catch(error){state.draftStatus='Could not refresh the shared draft: '+error.message;}"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 889",
+        "field": "line 890",
         "value": "if(panel.isConnected&&document.activeElement===document.body)button.focus({preventScroll:true});"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 896",
+        "field": "line 897",
         "value": "const panel=document.querySelector('[data-native-pilot]');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 898",
+        "field": "line 899",
         "value": "const editing=document.activeElement===panel.querySelector('textarea');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 899",
+        "field": "line 900",
         "value": "panel.style.setProperty('--native-viewport-top',editing?Math.max(0,window.visualViewport?.offsetTop||0)+'px':'0px');"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 901",
+        "field": "line 902",
         "value": "window.visualViewport?.addEventListener('scroll',fitPilotRunControls);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 902",
+        "field": "line 903",
         "value": "window.visualViewport?.addEventListener('resize',fitPilotRunControls);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 903",
+        "field": "line 904",
         "value": "addEventListener('focusin',fitPilotRunControls);"
       },
       {
         "scope": "native-pilot",
         "path": "dist/browser-linux.js",
-        "field": "line 904",
+        "field": "line 905",
         "value": "addEventListener('c-foundry:route',mountPilot);"
       },
       {

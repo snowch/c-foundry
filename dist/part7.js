@@ -1409,15 +1409,15 @@ window.PART_SEVEN = {
         "answer": 1,
         "why": "The shared link embeds the SONAME, not a promise about the exact patch-release filename.",
         "prediction": "Predict the NEEDED entry and explain why 1.0.1 could have the same SONAME.",
-        "tryit": "Run the example and inspect the scratch install from lesson 6 with ls -l and readelf -d. Explain which file is needed at link time and which name is requested at runtime.",
+        "tryit": "Run the persistent scratch commands below. Inspect the separate copied public consumer source, the actual SONAME in the staged DSO, and the consumer executable’s NEEDED entry. Explain which file is used at link time and which ABI-major name is requested at runtime.",
         "extension": "Create a release note describing supported Linux ELF only, source/header requirements, tested compiler versions, a compatible private change and a breaking public change. Use independent installed-caller checks; do not claim universal portability.",
         "input": "",
         "runtime": "native",
         "guide": [
           {
-            "title": "Inspect a distribution layout",
-            "body": "From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The lesson installs into a disposable root and checks the actual executable’s dynamic dependency.",
-            "command": "make example EXAMPLE=building-libraries-7\nls -l .build/library-6/stage/usr/lib\nreadelf -d .build/library-6/stage/usr/lib/libsample.so.1.0.0"
+            "title": "Stage and independently link a persistent consumer",
+            "body": "The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21.",
+            "command": "mkdir -p .build/library-7/source .build/library-7/consumer\ncp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/\ncp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c\nmake -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install\n(\n  export PKG_CONFIG_PATH=\"$PWD/.build/library-7/stage/usr/lib/pkgconfig\"\n  export PKG_CONFIG_LIBDIR=\"$PKG_CONFIG_PATH\"\n  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,\"$PWD/.build/library-7/stage/usr/lib\" -o .build/library-7/consumer/client\n)\n.build/library-7/consumer/client\nls -l .build/library-7/stage/usr/lib\nreadelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0\nreadelf -d .build/library-7/consumer/client"
           }
         ]
       },

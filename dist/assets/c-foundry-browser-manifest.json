@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1809262,
-  "sha256": "96d2231ee143eea78826fa0e8266f2aa404a968a20fb270e01c86fb9d14fcf31",
+  "bytes": 1810283,
+  "sha256": "fb4fc73b16979c7cf7f7e4f7790df0877f6d6548f4026c8a37177fa4f0b2ef21",
   "files": [
     {
       "path": "LICENSE",
@@ -1041,8 +1041,8 @@
     },
     {
       "path": "native/chapters/building-libraries/README.md",
-      "bytes": 59635,
-      "sha256": "fe43cc11345d83c416dc6037896d36d766cc8770a083d922a4dd65bf73145b98"
+      "bytes": 60858,
+      "sha256": "d0007905a913fb91ceb838e9095e7c57d0cfed0040626ea507cc9a694f194927"
     },
     {
       "path": "native/chapters/c-guarantees/README.md",
@@ -2366,8 +2366,8 @@
     },
     {
       "path": "native/examples/building-libraries-7/README.md",
-      "bytes": 6330,
-      "sha256": "b991b10f7bf4d4e98d3ad8d4cac2b198aacb23cee359e4cedd9fe37ddcf1104d"
+      "bytes": 7553,
+      "sha256": "de1ae2ebe2b74d22be8f1905f0511d222ed50ec4adb04688db077258c5005816"
     },
     {
       "path": "native/examples/building-libraries-7/main.c",
@@ -5936,8 +5936,8 @@
     },
     {
       "path": "native/libraries/sample/README.md",
-      "bytes": 2312,
-      "sha256": "bbbb983fd7dac85856ab126f32bb6d0e3816cd495a92cb057ec2174fa9c4d009"
+      "bytes": 3871,
+      "sha256": "677a21c84de225e538a365125699e199d0a9db5d478e0f3656f41fbe757dfb5a"
     },
     {
       "path": "native/libraries/sample/ownership_contract.c",

@@ -27,6 +27,31 @@ to its own metadata path. Use a separate runtime search configuration.
 The runner copies a public-only consumer into scratch and links using the
 staged metadata, checks the actual NEEDED name and executes it.
 
+To inspect a persistent, separate consumer rather than the temporary checker
+artifact, run these Lesson 7 commands at the course root. The staged pkg-config
+metadata supplies flags; the explicitly local runpath locates the DSO at
+runtime. The independent consumer source sits outside the library source tree.
+
+```sh
+mkdir -p .build/library-7/source .build/library-7/consumer
+cp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/
+cp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c
+make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install
+(
+  export PKG_CONFIG_PATH="$PWD/.build/library-7/stage/usr/lib/pkgconfig"
+  export PKG_CONFIG_LIBDIR="$PKG_CONFIG_PATH"
+  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,"$PWD/.build/library-7/stage/usr/lib" -o .build/library-7/consumer/client
+)
+.build/library-7/consumer/client
+ls -l .build/library-7/stage/usr/lib
+readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0
+readelf -d .build/library-7/consumer/client
+```
+
+Expected consumer output: abi=1 value=21. Inspect the staged library SONAME
+and the actual consumer NEEDED entry for libsample.so.1; other system
+dependencies vary by target. No root/system install is performed.
+
 Run the independent check with each available Linux native compiler:
 
 ```sh

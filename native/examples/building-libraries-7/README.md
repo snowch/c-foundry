@@ -8,14 +8,24 @@ A release contains headers, artifacts, metadata and a declared target/compatibil
 
 The staged Linux ELF distribution uses libsample.so.1.0.0 as its release file, libsample.so.1 as its ABI-major/runtime link, and libsample.so as the development link used by -lsample. The ELF SONAME controls the NEEDED name in a linked consumer, independently checked with readelf -d. The package version 1.0.0 can change for compatible releases without changing the ABI major. An incompatible ABI requires a distinct SONAME/major and compatible headers; do not overwrite an incompatible major under the old name. Keep source licenses, build instructions, target architecture/OS/compiler assumptions and version policy with a release. Native macOS uses Mach-O/dylib and its own install-name and search rules; Windows typically uses DLL and import libraries or explicit loading; inline WebAssembly in this course is not a native ELF loader. Those environments are distinctions, not verified alternate commands.
 
-### Inspect a distribution layout
+### Stage and independently link a persistent consumer
 
-From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The lesson installs into a disposable root and checks the actual executable’s dynamic dependency.
+The normal example checks the same contract in a disposable root. The commands below create a persistent local stage and a separately copied consumer that has no source-tree header beside it. The pkg-config flags select only the staged package; the literal local runpath is separate. Inspect the actual consumer NEEDED entry for libsample.so.1 and the library SONAME; other system dependencies may differ by Linux target. The consumer should print abi=1 value=21.
 
 ```text
-make example EXAMPLE=building-libraries-7
-ls -l .build/library-6/stage/usr/lib
-readelf -d .build/library-6/stage/usr/lib/libsample.so.1.0.0
+mkdir -p .build/library-7/source .build/library-7/consumer
+cp native/examples/building-libraries-7/sample.c native/examples/building-libraries-7/sample.h native/examples/building-libraries-7/version.c native/examples/building-libraries-7/version.h .build/library-7/source/
+cp native/examples/building-libraries-7/main.c .build/library-7/consumer/main.c
+make -f native/libraries/sample/Makefile SRC=.build/library-7/source BUILD=.build/library-7/objects DESTDIR=.build/library-7/stage PREFIX=/usr install
+(
+  export PKG_CONFIG_PATH="$PWD/.build/library-7/stage/usr/lib/pkgconfig"
+  export PKG_CONFIG_LIBDIR="$PKG_CONFIG_PATH"
+  cc -std=c17 -Wall -Wextra -Wpedantic -Werror $(pkg-config --cflags sample) .build/library-7/consumer/main.c $(pkg-config --libs sample) -Wl,-rpath,"$PWD/.build/library-7/stage/usr/lib" -o .build/library-7/consumer/client
+)
+.build/library-7/consumer/client
+ls -l .build/library-7/stage/usr/lib
+readelf -d .build/library-7/stage/usr/lib/libsample.so.1.0.0
+readelf -d .build/library-7/consumer/client
 ```
 
 ### main.c
@@ -137,7 +147,7 @@ The ABI-major SONAME libsample.so.1. The shared link embeds the SONAME, not a pr
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Run the example and inspect the scratch install from lesson 6 with ls -l and readelf -d. Explain which file is needed at link time and which name is requested at runtime.
+**Try:** Edit the example in Browser Linux.  Run the persistent scratch commands below. Inspect the separate copied public consumer source, the actual SONAME in the staged DSO, and the consumer executable’s NEEDED entry. Explain which file is used at link time and which ABI-major name is requested at runtime.
 
 **Extend the example:** Create a release note describing supported Linux ELF only, source/header requirements, tested compiler versions, a compatible private change and a breaking public change. Use independent installed-caller checks; do not claim universal portability.
 

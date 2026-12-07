@@ -53,3 +53,8 @@ implementation/layout ownership controls (seven ordinary copies and one v2),
 the distinct TinyDB worked mirror/learner fixed and custom paths, and safe
 wrong-owner/wrong-query negative controls. New current-head independent and
 guest qualification remains pending.
+
+The final Lesson 7 guide leaves a separately copied installed-header/pkg-config
+consumer in a persistent scratch path, executes it and inspects both the
+actual consumer NEEDED entry and library SONAME. The expected ABI-major name
+is libsample.so.1; other system dependencies depend on the Linux target.
