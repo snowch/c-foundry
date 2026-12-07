@@ -1,7 +1,7 @@
 {
   "issue": 13,
   "baseline": "b98af1d5b2c249cb4b7fef1e92f26cdf245b1f19",
-  "scope": "Landing and eleven part hubs plus eleven current aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.",
+  "scope": "Landing and eleven core part hubs plus eleven current aliases; optional Part 12 workbook discovery. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.",
   "items": [
     {
       "route": "#/course",
@@ -21611,6 +21611,69 @@
       "replacement": "Checkpoint 16: bounded local framed service",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]@aria-label",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "Optional Part 12",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/h3[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Part 12 (optional): CPU/GPU computing and TinyDB",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "After Parts 9–11 and your TinyDB checkpoint 16, compare portable C with bounded CUDA functional simulation. No physical GPU or WebGPU execution is claimed; the simulator needs a separate Linux host. This optional track does not change course progress.",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/p[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "part12.html",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/p[2]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/p[2]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/section[3]/p[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Open optional Part 12 (new tab)",
+      "disposition": "add",
+      "rationale": "Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination."
     },
     {
       "route": "#/course",

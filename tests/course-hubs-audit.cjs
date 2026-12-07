@@ -21,7 +21,7 @@ function inventory({baseline=false,mutation=null,full=true}={}){
   if(node.nodeType===w.Node.TEXT_NODE){add(route,path,node.textContent);return;}
   if(node.nodeType!==w.Node.ELEMENT_NODE)return;
   for(const attr of ['aria-label','aria-labelledby','aria-describedby','alt','title','href','data-completed'])if(node.hasAttribute(attr))add(route,path+'@'+attr,node.getAttribute(attr),'label/link/state');
-  if(node.classList.contains('companion-link'))for(const attr of ['target','rel'])if(node.hasAttribute(attr))add(route,path+'@'+attr,node.getAttribute(attr),'label/link/state');
+  if(node.classList.contains('companion-link')||node.hasAttribute('data-part12-link'))for(const attr of ['target','rel'])if(node.hasAttribute(attr))add(route,path+'@'+attr,node.getAttribute(attr),'label/link/state');
   [...node.childNodes].forEach((child,i)=>walk(route,child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
  }
  function go(hash){w.history.replaceState(null,'',hash);w.dispatchEvent(new w.Event('c-foundry:route'));}
@@ -93,6 +93,7 @@ function rationale(row){
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('reading-mark')||row.field.includes('practice/'))return 'Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status.';
  if(row.route==='#/part/11'&&row.field.startsWith('resume/fresh'))return 'Expose the prerequisite copied-column checkpoint for a fresh Advanced TinyDB learner, without changing ordinary reading resume or review.';
  if(row.field.includes('resume'))return 'Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks.';
+ if(row.route==='#/course'&&row.field.startsWith('outline/section[3]/section[3]'))return 'Optional same-origin Part 12 workbook link stays outside required reading progress; check the exact external simulator limitation, prerequisites and new-tab destination.';
  if(row.route==='#/course'&&row.field.startsWith('outline/section[3]'))return 'Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels.';
  if(row.route==='#/course'&&row.field.startsWith('outline'))return 'Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page.';
  if(row.route==='#/course'&&row.field.startsWith('cover'))return 'Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations.';
@@ -119,7 +120,7 @@ if(process.argv.includes('--write')){
   const row=current[key]||previous[key],original=previous[key]?.value??null,replacement=current[key]?.value??null;
   items.push({...row,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(row)});
  }
- fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Landing and eleven part hubs plus eleven current aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.',items},null,2)+'\n');
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Landing and eleven core part hubs plus eleven current aliases; optional Part 12 workbook discovery. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.',items},null,2)+'\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validateLedger(ledger,current);
  // Ledger-only mutations must fail even when the rendered text is unchanged.
@@ -139,6 +140,7 @@ if(process.argv.includes('--write')){
   ['dist/index.html','Going offline?','Unreviewed offline statement'],
   ['dist/course-presentation.js','https://snowch.github.io/computer-systems/','https://example.test/unreviewed-companion/'],
   ['dist/course-presentation.js','Online · new tab','Unreviewed link destination'],
+  ['dist/course-presentation.js','Open optional Part 12 (new tab)','Unreviewed optional track'],
   ['dist/course-presentation.js','Use Browser Linux to observe real POSIX processes','Unreviewed Part 8 scope'],
   ['dist/course-presentation.js','Pointers, allocation, structs and files.','Unreviewed compact summary'],
   ['dist/course-presentation.js','Related computer architecture explorations','Unreviewed architecture label'],

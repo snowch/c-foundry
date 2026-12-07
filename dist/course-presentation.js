@@ -158,6 +158,17 @@
   const checkpoints=[...document.querySelectorAll("#capstone-view .capstone-checkpoint h2[id]")].map(heading=>({
     title:heading.textContent,href:"#/capstone/"+heading.id
   }));
+  function part12Href(anchor = "") {
+    const id = document.querySelector('meta[name="gpu-release"]')?.content;
+    if (!id) return "part12.html" + (anchor ? "#" + anchor : "");
+    // Pin the initial navigation at the app root (not a nested immutable
+    // asset URL, which would misresolve the document's own pinned assets).
+    const base = new URL(document.querySelector('meta[name="gpu-base"]').content, location.href);
+    const url = new URL("part12.html", base);
+    url.searchParams.set("gpu-release", id);
+    if (anchor) url.hash = anchor;
+    return url.href;
+  }
   function learningPathHtml(){
     const architecture=window.cMachine;
     const groups=machineGroups.filter(g=>g.entries.length||g.id==="multicore"&&multicoreEntries.length);
@@ -171,7 +182,8 @@
         (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
       '<p><a href="#/part/9">SIMD in C: foundations and applications (Part 9)</a></p></details>':"";
     const project=checkpoints.length?'<details class="learning-path" data-learning-path="tinydb"><summary>Your learner-owned TinyDB project</summary><p>Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.</p><a data-path-destination href="#/capstone">TinyDB project overview</a><ol>'+checkpoints.map(c=>'<li><a data-path-destination href="'+escape(c.href)+'">'+escape(c.title)+'</a></li>').join("")+'</ol></details>':"";
-    return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+'</section>';
+    return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+
+      '<section class="optional-part12" aria-label="Optional Part 12"><h3>Part 12 (optional): CPU/GPU computing and TinyDB</h3><p>After Parts 9–11 and your TinyDB checkpoint 16, compare portable C with bounded CUDA functional simulation. No physical GPU or WebGPU execution is claimed; the simulator needs a separate Linux host. This optional track does not change course progress.</p><p><a data-part12-link href="'+escape(part12Href())+'" target="_blank" rel="noopener noreferrer">Open optional Part 12 (new tab)</a></p></section></section>';
   }
   function chapterModels(chapter){
     const entries=modelEntries.filter(e=>e.anchor.split("/")[0]===chapter.id);
@@ -367,6 +379,34 @@
     $("contents-results").hidden = true;
     contents.querySelector(".course-part-list").hidden = false;
   }
+  // Separate optional subjects: never add them to allReadings, core counts,
+  // reading marks, lesson search matches, route ownership or resume.
+  const optionalGpuSubjects = [
+    ["","Optional Part 12: CPU/GPU computing and TinyDB","Scalar C and external Linux functional simulation","gpu cpu gpgpu-sim cuda functional simulation compute tinydb optional part 12"],
+    ["execution","CPU scalar, SIMD and GPU","Scalar C; conceptual GPU workers","gpu cpu scalar simd heterogeneous computing vector arithmetic"],
+    ["transfer","Data transfer, fixed-width buffers and bounds","Conceptual host/device layout and bounds","gpu transfer layout buffers host device fixed width payload bounds"],
+    ["filter","Filter and reduction on owned columns","Scalar C; prior external CUDA functional simulation","gpu filter reduction stable selection sum mask tinydb"],
+    ["group","Grouped aggregation","Scalar C; prior external CUDA functional simulation","gpu grouped aggregation groups band membership tinydb"],
+    ["join","Match all equal pairs","Scalar C; prior external CUDA functional simulation","gpu join equijoin ordered duplicate pairs tinydb"],
+    ["evidence","External simulator evidence and WebGPU/WGSL limits","Prior external CUDA simulation; WebGPU/WGSL not verified","gpu gpgpu-sim cuda functional simulation webgpu wgsl adapter device qualification evidence unavailable"],
+  ];
+  function optionalGpuMatches(query) {
+    if (query.length > 120) return [];
+    const terms = query.split(/[^a-z0-9-]+/).filter(Boolean);
+    if (!terms.length || terms.length > 12) return [];
+    // A learner can paste any displayed optional title, even if that
+    // title does not contain GPU. Only full normalized title matches receive
+    // this narrow exception; ordinary title fragments still search core only.
+    const normalized = terms.join(" ");
+    const titleMatches = optionalGpuSubjects.filter(([, title]) =>
+      title.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean).join(" ") === normalized);
+    if (titleMatches.length) return titleMatches;
+    // Avoid turning every short C lesson query into optional GPU discovery.
+    if (!terms.some(term => ["gpu","cuda","gpgpu-sim","webgpu","wgsl"].includes(term)) &&
+        !["heterogeneous computing","part 12","optional part 12"].includes(query)) return [];
+    return optionalGpuSubjects.filter(([, , , aliases]) =>
+      terms.every(term => aliases.split(" ").includes(term)));
+  }
   function searchLessons() {
     const query = $("contents-search").value.trim().toLowerCase();
     if (!query) { clearSearch(); return; }
@@ -376,6 +416,10 @@
     results.hidden = false;
     results.innerHTML = '<p role="status">' + matches.length + ' matching lessons</p>' +
       matches.map(lesson => `<a href="${lesson.href}"><span>${escape(lesson.title)}</span><small>Part ${lesson.chapter.part + 1} · Ch ${lesson.chapter.number} · ${escape(lesson.chapter.title)}</small></a>`).join("");
+    const optional = optionalGpuMatches(query);
+    if (optional.length) results.insertAdjacentHTML("beforeend",
+      '<section aria-label="Optional GPU search results"><h3>Optional GPU subjects</h3><p role="status">'+optional.length+' matching optional GPU subjects</p>'+
+      optional.map(([anchor,title,context])=>'<a data-part12-link href="'+escape(part12Href(anchor))+'" target="_blank" rel="noopener noreferrer"><span>'+escape(title)+'</span><small>'+escape(context)+' · new tab</small></a>').join("")+'</section>');
   }
   function close() {
     button.setAttribute("aria-expanded", "false");
@@ -389,7 +433,7 @@
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
       `<header class="contents-cover"><div><h2 class="contents-title" tabindex="-1">Course contents</h2><p>${courseParts.length} parts · ${courseParts.reduce((n,p)=>n+p.chapters.length,0)} chapters · ${allReadings.length} lessons</p></div><a class="contents-resume" href="#/chapter/first-program/1">Start first lesson</a><a class="contents-full-link" id="contents-full-link" href="#/course/contents">Open full course contents</a></header>
-      <div class="contents-search-row"><label class="contents-search"><span class="sr-only">Search lesson titles</span><input type="search" id="contents-search" placeholder="Search lesson titles"></label></div><section id="contents-results" aria-label="Lesson search results" hidden></section>
+      <div class="contents-search-row"><label class="contents-search"><span class="sr-only">Search lesson titles or optional GPU subjects</span><input type="search" id="contents-search" placeholder="Search lesson titles or optional GPU subjects"></label></div><section id="contents-results" aria-label="Lesson search results" hidden></section>
       <div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list" style="--part-count:${courseParts.length}">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}" style="--part-row:${p.number}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small><span class="outline-part-location" hidden>Open page</span></span>${materialSymbol('expand_more')}</summary>
@@ -520,7 +564,7 @@
       return;
     }
     const link = event.target.closest("a[href]");
-    if (!link) return;
+    if (!link || link.hasAttribute("data-part12-link")) return;
     if (!catalogueRoute()) close();
     if (link.hash === location.hash) {
       const heading = [
