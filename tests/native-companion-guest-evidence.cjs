@@ -204,7 +204,7 @@ function verifyGuestToolchain(record){return verifyToolchain(record,true);}
 async function observeOrigin(server,context,url){
  const initialStorage=await context.storageState(),initialWorkers=context.serviceWorkers().length,initialPages=context.pages().length;
  const serving=server.listeners('request');assert.equal(serving.length,1,'Expected one actual course origin content handler');
- let count=0,offlineStart=null,download=null,offlineState=null,transition=null,postBoundary=[],denial=null;
+ let count=0,offlineStart=null,download=null,offlineState=null,offlineBeforeReload=null,reloadStartedNs=null,offlineObservedNs=null,transition=null,postBoundary=[],denial=null;
  const clock=()=>process.hrtime.bigint().toString();
  const onlineRequest=()=>{count++;};server.prependListener('request',onlineRequest);
  await context.route('**/*',q=>q.request().url().startsWith(url)?q.continue():q.abort());
@@ -248,13 +248,24 @@ async function observeOrigin(server,context,url){
    request.setTimeout(5000,()=>request.destroy(new Error('Offline origin denial probe timed out')));
   });
   assert.equal(errorCode,'ECONNRESET');assert.ok(denial.probe);denial.probe.errorCode=errorCode;
+  // A resolved context network-emulation command does not guarantee that
+  // navigator.onLine has propagated to this specific document yet. Wait for
+  // actual browser state (once, finitely) both before and after reload.
+  async function actualOfflineState(){
+   const handle=await page.waitForFunction(()=>{
+    const state={online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length};
+    return state.online===false&&state.controller&&state.iframes===0?state:false;
+   },null,{timeout:30000,polling:100});
+   try{return {state:await handle.jsonValue(),observedNs:clock()};}finally{await handle.dispose();}
+  }
+  offlineBeforeReload=await actualOfflineState();reloadStartedNs=clock();
   await page.reload();
-  offlineState=await page.evaluate(()=>({online:navigator.onLine,controller:!!navigator.serviceWorker.controller,url:location.origin,iframes:document.querySelectorAll('#linux-terminal iframe').length}));
+  const after=await actualOfflineState();offlineState=after.state;offlineObservedNs=after.observedNs;
  },
- evidence(){return structuredClone({initialStorage,initialWorkers,initialPages,origin:new URL(url).origin,download,offlineStart,offlineState,transition,postBoundary,denial,finalOriginRequests:count});}};
+ evidence(){return structuredClone({initialStorage,initialWorkers,initialPages,origin:new URL(url).origin,download,offlineStart,offlineState,offlineBeforeReload,reloadStartedNs,offlineObservedNs,transition,postBoundary,denial,finalOriginRequests:count});}};
 }
 function verifyOrigin(record,offline){
- assert.deepEqual(Object.keys(record).sort(),['denial','download','finalOriginRequests','initialPages','initialStorage','initialWorkers','offlineStart','offlineState','origin','postBoundary','transition']);
+ assert.deepEqual(Object.keys(record).sort(),['denial','download','finalOriginRequests','initialPages','initialStorage','initialWorkers','offlineBeforeReload','offlineObservedNs','offlineStart','offlineState','origin','postBoundary','reloadStartedNs','transition']);
  assert.deepEqual(record.initialStorage,{cookies:[],origins:[]});assert.equal(record.initialWorkers,0);assert.equal(record.initialPages,0);assert.match(record.origin,/^http:\/\/127\.0\.0\.1:\d+$/);assert.ok(uint(record.finalOriginRequests)&&record.finalOriginRequests>0);
  if(offline){
   assert.ok(typeof record.download==='string'&&record.download.includes('Downloaded and ready'));assert.ok(uint(record.offlineStart)&&record.offlineStart>0);
@@ -290,8 +301,12 @@ function verifyOrigin(record,offline){
   previous=confirmed;
   for(const [i,r] of record.postBoundary.entries())previous=browserLifecycle(r,t.after+i+1,previous,null);
   assert.equal(record.finalOriginRequests,record.offlineStart+record.postBoundary.length,'Unrecorded browser origin request after confirmed offline boundary');
-  assert.deepEqual(record.offlineState,{online:false,controller:true,url:record.origin,iframes:0});
+  const before=record.offlineBeforeReload;assert.deepEqual(Object.keys(before).sort(),['observedNs','state']);
+  const exactState={online:false,controller:true,url:record.origin,iframes:0};
+  assert.deepEqual(before.state,exactState);assert.deepEqual(record.offlineState,exactState);
+  assert.ok(ns(p.request.atNs)<=ns(before.observedNs)&&ns(before.observedNs)<=ns(record.reloadStartedNs)&&ns(record.reloadStartedNs)<=ns(record.offlineObservedNs));
+
  }
- else{assert.deepEqual(record.postBoundary,[]);assert.equal(record.download,null);assert.equal(record.offlineStart,null);assert.equal(record.offlineState,null);assert.equal(record.transition,null);assert.equal(record.denial,null);}
+ else{assert.deepEqual(record.postBoundary,[]);assert.equal(record.download,null);assert.equal(record.offlineStart,null);assert.equal(record.offlineState,null);assert.equal(record.offlineBeforeReload,null);assert.equal(record.reloadStartedNs,null);assert.equal(record.offlineObservedNs,null);assert.equal(record.transition,null);assert.equal(record.denial,null);}
 }
 module.exports={badSuffix,loop,sourcePath,defaultPlan,advancedPlan,expectedFor,selectedIdentity,captureRequest,observeCard,verifyReadiness,verifyOwnership,verifyCard,verifyFirstGuest,verifyDefaultTail,verifyWorkerOrder,verifyRawCompanionEvidence,verifyControlledHostReplay,verifyGuestToolchain,verifyMutableFrames,mutablePaths,workerBody,advancedWorkerBody,toolchainBody,observeOrigin,verifyOrigin};

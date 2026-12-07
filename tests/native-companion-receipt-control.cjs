@@ -84,7 +84,7 @@ try{
  const workerFrame=pty(frames.makeFrame('NATIVE_CAPACITY_LOG','WORKER','cat '+ledger)),toolchainFrame=pty(frames.makeFrame('NATIVE_COMPANION_TOOLCHAIN','ABCDEF1234567890',evidence.toolchainBody));
  const mutableFrames=[],names=evidence.mutablePaths(plan.cases);
  for(let offset=0;offset<names.length;offset+=24){const batch=names.slice(offset,offset+24),f=frames.checksumFrame(batch,offset,process.cwd()),frame=pty(f),rows=frames.verifyChecksums(frame.raw,f,batch.map(path=>({path,sha256:sha(fs.readFileSync(path))})));mutableFrames.push({offset,frame,rows});}
- const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},transition:{before:10,after:10,startedNs:'100',confirmedNs:'200',requests:[]},postBoundary:[],denial:{activatedNs:'101',removedContentHandlers:1,userAgent:'controlled-host-UA',probe:{nonce:'a'.repeat(32),path:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),errorCode:'ECONNRESET',request:{method:'GET',url:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),atNs:'201',serviceWorker:null,fetchDest:null,fetchMode:null,fetchSite:null,userAgent:null,probeHeader:'a'.repeat(32),headersSent:false,bytesBefore:0,bytesAfter:0,destroyed:true}}},finalOriginRequests:10};
+ const origin={initialStorage:{cookies:[],origins:[]},initialWorkers:0,initialPages:0,origin:'http://127.0.0.1:1234',download:'Downloaded and ready to use offline',offlineStart:10,offlineState:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},offlineBeforeReload:{state:{online:false,controller:true,url:'http://127.0.0.1:1234',iframes:0},observedNs:'202'},reloadStartedNs:'203',offlineObservedNs:'204',transition:{before:10,after:10,startedNs:'100',confirmedNs:'200',requests:[]},postBoundary:[],denial:{activatedNs:'101',removedContentHandlers:1,userAgent:'controlled-host-UA',probe:{nonce:'a'.repeat(32),path:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),errorCode:'ECONNRESET',request:{method:'GET',url:'/c-foundry/__offline-origin-proof-'+'a'.repeat(32),atNs:'201',serviceWorker:null,fetchDest:null,fetchMode:null,fetchSite:null,userAgent:null,probeHeader:'a'.repeat(32),headersSent:false,bytesBefore:0,bytesAfter:0,destroyed:true}}},finalOriginRequests:10};
  const data={scope:'controlled host compiler and browser packets; not guest qualification',controlledScope:'host-only',offline:true,group:7,requests,firstReady,workerFrame,mutableFrames,toolchainFrame,origin,records:oracle.verifyCompanionReceipts(requests.map(x=>x.expected),allRaw)};
  const scope={suite:'advanced',offline:true,group:7};
  assert.equal(evidence.verifyControlledHostReplay(data,scope).companion.length,8);
@@ -160,31 +160,48 @@ try{
 (async()=>{
  const http=require('node:http'),rawEvidence=require('./native-companion-guest-evidence.cjs');
  const ua='controlled-host-UA',swHeaders={'Service-Worker':'script','Sec-Fetch-Dest':'serviceworker','Sec-Fetch-Mode':'same-origin','Sec-Fetch-Site':'same-origin','User-Agent':ua};
- for(const post of ['none','lifecycle','runtime','wrong-header']){
+ for(const post of ['none','lifecycle','runtime','wrong-header','never-before','never-after']){
   const server=http.createServer((req,res)=>res.end('controlled online payload'));await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const url='http://127.0.0.1:'+server.address().port;
   function request(path,headers={}){return new Promise(resolve=>{
    const r=http.get(new URL(path,url),{headers},res=>{res.resume();res.on('end',()=>resolve(res.statusCode));});r.on('error',e=>resolve(e.code));r.setTimeout(5000,()=>r.destroy(new Error('timeout')));
   });}
   try{
+   let offlineCalls=0,reloads=0,waits=0;
    const context={storageState:async()=>({cookies:[],origins:[]}),serviceWorkers:()=>[],pages:()=>[],route:async()=>{},
-    setOffline:async value=>{assert.equal(value,true);assert.equal(await request('/c-foundry/sw.js',swHeaders),'ECONNRESET');}};
+    setOffline:async value=>{offlineCalls++;assert.equal(value,true);assert.equal(await request('/c-foundry/sw.js',swHeaders),'ECONNRESET');}};
+   const vm=require('node:vm');
    const page={reload:async()=>{
-    if(post!=='none')assert.equal(await request(post==='runtime'?'/c-foundry/assets/runtime.bin':'/c-foundry/sw.js',post==='wrong-header'?{...swHeaders,'Sec-Fetch-Dest':'empty'}:swHeaders),'ECONNRESET');
-   },evaluate:async fn=>String(fn).includes('navigator.userAgent')?ua:({online:false,controller:true,url,iframes:0})};
+    reloads++;
+    if(['lifecycle','runtime','wrong-header'].includes(post))assert.equal(await request(post==='runtime'?'/c-foundry/assets/runtime.bin':'/c-foundry/sw.js',post==='wrong-header'?{...swHeaders,'Sec-Fetch-Dest':'empty'}:swHeaders),'ECONNRESET');
+   },evaluate:async fn=>{assert.ok(String(fn).includes('navigator.userAgent'));return ua;},
+   waitForFunction:async(fn,arg,options)=>{
+    waits++;assert.equal(arg,null);assert.deepEqual(options,{timeout:30000,polling:100});
+    for(let poll=0;poll<3;poll++){
+     const stuck=post==='never-before'&&reloads===0||post==='never-after'&&reloads===1;
+     const state=vm.runInNewContext('('+String(fn)+')()',{navigator:{onLine:stuck||poll<2,serviceWorker:{controller:{}}},location:{origin:url},document:{querySelectorAll:()=>[]}});
+     if(state){assert.equal(poll,2,'must wait through true navigator states');return {jsonValue:async()=>JSON.parse(JSON.stringify(state)),dispose:async()=>{}};}
+    }
+    throw new Error('controlled navigator never confirmed offline');
+   }};
    const observer=await rawEvidence.observeOrigin(server,context,url);assert.equal(await request('/online'),200);
-   await observer.offline(page,'Downloaded and ready');const rec=observer.evidence();
+   if(post.startsWith('never-')){
+    await assert.rejects(()=>observer.offline(page,'Downloaded and ready'),/never confirmed offline/);
+    assert.equal(offlineCalls,1);assert.equal(reloads,post==='never-before'?0:1);assert.equal(waits,post==='never-before'?1:2);continue;
+   }
+   await observer.offline(page,'Downloaded and ready');assert.equal(offlineCalls,1);assert.equal(reloads,1);assert.equal(waits,2);const rec=observer.evidence();
    assert.equal(rec.transition.before,1);assert.equal(rec.transition.after,2);assert.equal(rec.transition.requests[0].url,'/c-foundry/sw.js');
    assert.equal(rec.denial.probe.errorCode,'ECONNRESET');assert.equal(rec.denial.probe.request.bytesBefore,rec.denial.probe.request.bytesAfter);
    assert.equal(rec.postBoundary.length,post==='none'?0:1);
    if(post==='runtime'||post==='wrong-header')assert.throws(()=>rawEvidence.verifyOrigin(rec,true));
    else{
     rawEvidence.verifyOrigin(rec,true);
-    for(const corrupt of [x=>x.transition.requests=[],x=>x.transition.requests[0].atNs='1',x=>x.transition.after++,x=>x.finalOriginRequests++,x=>x.offlineState.online=true,x=>x.denial.probe.errorCode='200',x=>x.denial.probe.request.headersSent=true,x=>x.transition.requests[0].bytesAfter++,x=>{x.transition.requests[0].bytesBefore=12345;x.transition.requests[0].bytesAfter=12345;},x=>{x.denial.probe.request.bytesBefore=12345;x.denial.probe.request.bytesAfter=12345;},x=>x.transition.requests[0].serviceWorker=null,x=>x.transition.requests[0].fetchMode='cors']){
+    for(const corrupt of [x=>x.transition.requests=[],x=>x.transition.requests[0].atNs='1',x=>x.transition.after++,x=>x.finalOriginRequests++,x=>x.offlineState.online=true,x=>x.offlineBeforeReload.state.online=true,x=>x.offlineBeforeReload.observedNs='1',x=>x.reloadStartedNs='1',x=>x.offlineObservedNs='1',x=>x.denial.probe.errorCode='200',x=>x.denial.probe.request.headersSent=true,x=>x.transition.requests[0].bytesAfter++,x=>{x.transition.requests[0].bytesBefore=12345;x.transition.requests[0].bytesAfter=12345;},x=>{x.denial.probe.request.bytesBefore=12345;x.denial.probe.request.bytesAfter=12345;},x=>x.transition.requests[0].serviceWorker=null,x=>x.transition.requests[0].fetchMode='cors']){
      const altered=structuredClone(rec);corrupt(altered);assert.throws(()=>rawEvidence.verifyOrigin(altered,true));
     }
    }
   }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
  }
  console.log('PASS actual loopback origin socket denial and controlled lifecycle-vs-runtime/metadata negatives; no actual browser offline claim');
+ console.log('PASS controlled delayed actual-state predicate ordering before/after reload and never-offline refusal; no actual browser claim');
 })().catch(error=>{console.error(error);process.exitCode=1;});
