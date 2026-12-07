@@ -394,6 +394,13 @@
     if (query.length > 120) return [];
     const terms = query.split(/[^a-z0-9-]+/).filter(Boolean);
     if (!terms.length || terms.length > 12) return [];
+    // A learner can paste any displayed optional title, even if that
+    // title does not contain GPU. Only full normalized title matches receive
+    // this narrow exception; ordinary title fragments still search core only.
+    const normalized = terms.join(" ");
+    const titleMatches = optionalGpuSubjects.filter(([, title]) =>
+      title.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean).join(" ") === normalized);
+    if (titleMatches.length) return titleMatches;
     // Avoid turning every short C lesson query into optional GPU discovery.
     if (!terms.some(term => ["gpu","cuda","gpgpu-sim","webgpu","wgsl"].includes(term)) &&
         !["heterogeneous computing","part 12","optional part 12"].includes(query)) return [];

@@ -76,6 +76,27 @@ const {start}=require('./server.cjs');
  }
  await verifyCoreSearch('pointer',0);await verifyCoreSearch('join',0);await verifyCoreSearch('c',0);
  await verifyCoreSearch('GPU',7);await verifyCoreSearch('no-such-topic-zzzz',0);
+ // All seven actual displayed names must be discoverable as pasted titles,
+ // including plain "Grouped aggregation" and an unprefixed equijoin title.
+ for(const [anchor,title] of [
+   ['','Optional Part 12: CPU/GPU computing and TinyDB'],
+   ['execution','CPU scalar, SIMD and GPU'],
+   ['transfer','Data transfer, fixed-width buffers and bounds'],
+   ['filter','Filter and reduction on owned columns'],
+   ['group','Grouped aggregation'],
+   ['join','Match all equal pairs'],
+   ['evidence','External simulator evidence and WebGPU/WGSL limits'],
+ ]){
+   await verifyCoreSearch(title,1);
+   const subject=home.locator('#contents-results a[data-part12-link]');
+   await expect(subject.locator('span')).toHaveText(title);
+   const destination=new URL(await subject.getAttribute('href'));
+   assert.equal(destination.hash,anchor?'#'+anchor:'');
+   assert.equal(destination.pathname,new URL('part12.html',url).pathname);
+   assert.equal(destination.searchParams.get('gpu-release'),await home.locator('meta[name="gpu-release"]').getAttribute('content'));
+ }
+ await verifyCoreSearch('aggregation',0);await verifyCoreSearch('equal pairs',0);
+ console.log('PASS all seven exact displayed optional titles, core independently unchanged and ordinary title fragments not broadened');
  await verifyCoreSearch('gpu'+' '.repeat(125)+'join',0);
  await verifyCoreSearch('gpu '.repeat(13).trim(),0);
  await verifyCoreSearch('gpgpu-sim cuda',2);
@@ -136,6 +157,7 @@ const {start}=require('./server.cjs');
  for(const [query,anchor,title] of subjects.filter(x=>x[1]!=='filter')){
    const chapter=await openSubject(q,query,anchor,title);await chapter.close();
  }
+ const offlineTitle=await openSubject(q,'Grouped aggregation','group','Grouped aggregation');await offlineTitle.close();
  const offline=await openSubject(q,'GPU filter reduction','filter','Filter and reduction on owned columns');await expect(offline.getByRole('heading',{name:'CPU/GPU computing and TinyDB',exact:true})).toBeVisible();await expect(offline.locator('.part12-editor')).toHaveCount(4);
  await expect(offline.locator('#theme')).toBeEnabled();
  const offEdit=offline.locator('#gpu-filter-code');await expect(offEdit).toContainText('#include');

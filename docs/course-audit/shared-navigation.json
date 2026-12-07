@@ -171733,6 +171733,1140 @@
       "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
     },
     {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional Part 12: CPU/GPU computing and TinyDB",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Scalar C and external Linux functional simulation · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=Optional+Part+12%3A+CPU%2FGPU+computing+and+TinyDB",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Optional Part 12: CPU/GPU computing and TinyDB",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#execution",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "CPU scalar, SIMD and GPU",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Scalar C; conceptual GPU workers · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=CPU+scalar%2C+SIMD+and+GPU",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search CPU scalar, SIMD and GPU",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#transfer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Data transfer, fixed-width buffers and bounds",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Conceptual host/device layout and bounds · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=Data+transfer%2C+fixed-width+buffers+and+bounds",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Data transfer, fixed-width buffers and bounds",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#filter",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Filter and reduction on owned columns",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Scalar C; prior external CUDA functional simulation · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=Filter+and+reduction+on+owned+columns",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Filter and reduction on owned columns",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#group",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Grouped aggregation",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Scalar C; prior external CUDA functional simulation · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=Grouped+aggregation",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Grouped aggregation",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#join",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Match all equal pairs",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Scalar C; prior external CUDA functional simulation · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=Match+all+equal+pairs",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search Match all equal pairs",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Lesson search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/p[0]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/p[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "0 matching lessons",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Optional GPU search results",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/p[1]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 matching optional GPU subjects",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "part12.html#evidence",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/a[2]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "External simulator evidence and WebGPU/WGSL limits",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "results/section[1]/a[2]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Prior external CUDA simulation; WebGPU/WGSL not verified · new tab",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "core result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "0",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "optional result count",
+      "kind": "count",
+      "original": null,
+      "replacement": "1",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "owner location",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "full contents href",
+      "kind": "state",
+      "original": null,
+      "replacement": "#/course/contents?q=External+simulator+evidence+and+WebGPU%2FWGSL+limits",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "input focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "contents-search",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
+      "route": "contents search External simulator evidence and WebGPU/WGSL limits",
+      "field": "part list hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Preserve actual lesson-title matches and owner location/focus with separate optional GPU subject counts, bounded aliases and exact new-tab destinations; never count optional subjects as course readings."
+    },
+    {
       "route": "contents search no-such-concept-zzzz",
       "field": "results@aria-label",
       "kind": "attribute",
