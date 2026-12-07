@@ -99,13 +99,38 @@
       "parent": "aaba94a95761d77ffa49753a65cd5e9452e754fc",
       "sha": "d308e30f7bfa2714afe974a10b1c6eb34b0aa128",
       "tree": "2fe8902ce0b881b99b8227a881e336fbe1ef4f5b"
+    },
+    {
+      "parent": "d308e30f7bfa2714afe974a10b1c6eb34b0aa128",
+      "sha": "fcebc043e20f1448e39e853001dcd176bf732ab4",
+      "tree": "5daf27984b523e16fdcc12586dbfd86aeb4b7996"
+    },
+    {
+      "parent": "fcebc043e20f1448e39e853001dcd176bf732ab4",
+      "sha": "5b3b1dbaf07c99e2f6179231259e14d054eb3ae6",
+      "tree": "b17ee7c28db7fdaf53b290c88bc4842806ed6d17"
+    },
+    {
+      "parent": "5b3b1dbaf07c99e2f6179231259e14d054eb3ae6",
+      "sha": "42abc2f92f05cc6d6da35b63831761a26ab1571c",
+      "tree": "e5a1bc0cdcaea3aa549010933d380962ffc003ea"
+    },
+    {
+      "parent": "42abc2f92f05cc6d6da35b63831761a26ab1571c",
+      "sha": "4bd95d23f05e21aae81ba57415f5cf66ba3c0ceb",
+      "tree": "cb390b5f98ff279eb1fc6f14d2833e64ac04094b"
+    },
+    {
+      "parent": "4bd95d23f05e21aae81ba57415f5cf66ba3c0ceb",
+      "sha": "a935d3971e03c0040465e8eb3a38bc417a365c04",
+      "tree": "8a0749a9a368c32689f7d3feef674589c8ce89ee"
     }
   ],
   "core_bundle": {
-    "blob": "f1258fc4514ddde0939b3488dfab6087952c903d",
-    "bytes": 1770481,
+    "blob": "555589e514532c3888c0441460ec06177911f62b",
+    "bytes": 1770534,
     "files": 1473,
-    "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6"
+    "sha256": "16839cf7a0b27253d6949631cac0c0757a3d37d2b3c05d938ceb8bf9be4cf0ba"
   },
   "fixtures_sha256": "5f4b8d377413961bce65e695068a52622a17b8d287c20079e9d51b2057148277",
   "inputs": [
@@ -128,16 +153,16 @@
       "size": 1102505
     },
     {
-      "blob": "376a063c15ae9601df45f0fab664c6e43afe59a1",
+      "blob": "70286492dd98356bd6fb2a25f92437ec3f8649d3",
       "path": "dist/assets/c-foundry-browser-manifest.json",
-      "sha256": "a7386be6f8e4dbfe36c18a7799fc0c9702b711633743e35e5f1d7069af9bb6d3",
+      "sha256": "bcd47af4b9cd98d9aad062c21c97f5c23588c6fe0a0968fca411e90b8d1f683e",
       "size": 251779
     },
     {
-      "blob": "f1258fc4514ddde0939b3488dfab6087952c903d",
+      "blob": "555589e514532c3888c0441460ec06177911f62b",
       "path": "dist/assets/c-foundry-browser.tar.gz",
-      "sha256": "ecaf14eccd667ac25ee6fb2c87530454a0071ee29edfc06820b7c322d7f57ec6",
-      "size": 1770481
+      "sha256": "16839cf7a0b27253d6949631cac0c0757a3d37d2b3c05d938ceb8bf9be4cf0ba",
+      "size": 1770534
     },
     {
       "blob": "0d210a768d0616a8a0f00b3b98812f0def4a93b5",
@@ -146,22 +171,22 @@
       "size": 80760
     },
     {
-      "blob": "40917a53a6ac9ab275f0d47ed543a17901ecc9ae",
+      "blob": "64227bdb5013a040c4038c3caacc754724799656",
       "path": "dist/assets/optional-tinydb-gpu-source-manifest.json",
-      "sha256": "81f9488ea02300af38eada7ab052621396505238dd5bfcc3728c6a17bb849668",
+      "sha256": "12ae2e4d631fc192856d5b084c7ada182b63cb664c813455c25572b66304fb30",
       "size": 13770
     },
     {
-      "blob": "d62a8ed5c7b5fc201589efb756b5c14b2da2bc72",
+      "blob": "8d605c961b67d657ff6971bc8b581c01f54c66ad",
       "path": "dist/assets/optional-tinydb-gpu-source.tar.gz",
-      "sha256": "48e951a713fa5daee4ec1efb05620e3a2f064c701ee0fe6ba4476f87ecc85ae5",
-      "size": 99075
+      "sha256": "3f5bd507a5e59b628f401bac8fc131f06bda9d316eda1a5d59c372a767a50f07",
+      "size": 99074
     },
     {
-      "blob": "c1df2eb78a3a487bcb94edac2b1c8205e0c5bd0c",
+      "blob": "bede629aa54a13e04bc7c7212f2bc35cfbdddbbc",
       "path": "dist/browser-linux.js",
-      "sha256": "84cec2909747a275f56f92f2d023d1ca55675d9b054b3b19ecab2c59983bea32",
-      "size": 86096
+      "sha256": "faf6c9057cc1c6f92a67ca538c07d3a04bc8a74b3ee779abf3459bbc8599ad10",
+      "size": 86097
     },
     {
       "blob": "4d49bdf8232d34a948bec01bdba6e5575c9f30c3",
@@ -2450,9 +2475,9 @@
       "size": 5589
     },
     {
-      "blob": "830abdc1958c686131822e0a53ed739d669e6162",
+      "blob": "72193831541036874115106d2167269d8e4b9b3f",
       "path": "optional/tinydb-gpu/source-provenance.json",
-      "sha256": "b1229ee9199038f7404fa185cbd3363a71a5a5e4ea2b73f24bf46a45bba1c9b2",
+      "sha256": "470726bfbc80693f7115eecf0fa04637acb09d5811dc157369849fafccd58b73",
       "size": 32529
     },
     {
@@ -2522,10 +2547,10 @@
       "size": 4400
     },
     {
-      "blob": "3342160ef33ba1636c5e0c25bf903a76d43ae858",
+      "blob": "d77c9a23fd96c2a728fad4f145eb4841cb331095",
       "path": "tests/native-companion-guest-evidence.cjs",
-      "sha256": "a8b64204c04faf637318281d908e4b3941a7b88c405e2cbcc8e5b42c9ddf53eb",
-      "size": 32271
+      "sha256": "3de7c5f150d3b9d3883811e984ae6c2ac4c5b292c5a2f779c7d41eb60a985dac",
+      "size": 37665
     },
     {
       "blob": "bd39a5d8f13a72fd588a8952f1de4ea688473bc9",
@@ -2534,28 +2559,28 @@
       "size": 14231
     },
     {
-      "blob": "a4c91f19fae014777535242cbec5a4b914d17aa5",
+      "blob": "15b50c70c22cd078c8c96e74c19d2394f5a4e4f6",
       "path": "tests/native-companion-receipt-control.cjs",
-      "sha256": "ca32b94d78b13a1ff55c5ea144a05c0c625b612459468dd882887a4c1a4416ae",
-      "size": 28417
+      "sha256": "08dcdb19bde9a165097194e3a82a4c70ede933f0925ecce062befe455d00c3d8",
+      "size": 34654
     },
     {
-      "blob": "68ca74e0475648fad6ebe4db473a3c0a0376d4a4",
+      "blob": "d67080bedf068c10af36680964a0de2cd9a2d3a1",
       "path": "tests/native-companion-receipt.cjs",
-      "sha256": "11521ffefcef7a7e9e6ef1619251e55f998423ca576b948232c00d03cb3d0887",
-      "size": 7753
+      "sha256": "8acddf52063296e4279bf3e45e924dcc053ed9e59606d16ae6e2c3c8924bd8f8",
+      "size": 8938
     },
     {
-      "blob": "4c2ae584290795d0aa0c386e3eb268f42057e147",
+      "blob": "e8543e6e32886a50f89a5a9fb3a8305f13480d1f",
       "path": "tests/native-companion-runtime-fixtures.cjs",
-      "sha256": "cae136486b5be57efc760f1b2e4417fd4fa05ed3c05f38ab20d0d910a692572f",
-      "size": 10607
+      "sha256": "d41efca7b2540fdb786360f80808f0e4487595fcf93d8b1eb38f8c62d66b11e3",
+      "size": 10609
     },
     {
-      "blob": "1717df62cad08eb292c6053874fe7bbbde462259",
+      "blob": "136400a37ac555a2034a04f82d2d8fc00e8f68ae",
       "path": "tests/native-companion-worker.py",
-      "sha256": "0c28e22316ba507ffd0bc685f41c4330d1a2fd70e05f1da0d72a2bbc6bad217f",
-      "size": 17733
+      "sha256": "885f34745744edc0194172f611e550f2178ba36e7db6de9329757f8bbee47c6a",
+      "size": 20932
     },
     {
       "blob": "33eadfa5481d2c0ac9ddea9bbb56542e3a3a455b",
@@ -2564,9 +2589,9 @@
       "size": 21655
     },
     {
-      "blob": "80f49a81b9ae0687c8943b22bfd5deea61276823",
+      "blob": "ce4dd2cf5620a8cc79cbd61987027fd9d5651738",
       "path": "tests/native-exchange.cjs",
-      "sha256": "33bce5435bd5d396ee1584cfaf9675efb40dbdf43b809191e184477ad6d7cff2",
+      "sha256": "9b945a0f6f171673b6b9a1fe480709468ed8287853789d4f9749391370461247",
       "size": 36498
     },
     {
@@ -2834,15 +2859,15 @@
       "size": 762
     },
     {
-      "blob": "f9373f18705acf539008203f55cc600f6945373f",
+      "blob": "8be13ce3dcbb686fa3b6be850a0c1245d1bdd848",
       "path": "tools/local-linux/native_companion.py",
-      "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600",
-      "size": 30274
+      "sha256": "5d86e5e3f1aac553b2b99f36e670964490dfb359888640dbc93be02127c49635",
+      "size": 30331
     },
     {
-      "blob": "e1862b444e45a8094ab97dc12628f1bfda4533ac",
+      "blob": "1f0575ad8ae3f87f0f4fa894ee829b89d70f984d",
       "path": "tools/local-linux/native_example_worker.py",
-      "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0",
+      "sha256": "75be12074a03ba82c7889fe3eb22b4f764746770c8cbf03ae501111a43b8f574",
       "size": 50684
     },
     {
@@ -2947,12 +2972,12 @@
         "sha256": "44da758ff02b67ebcd725da214bb15cd7a635b4da736db9b23867d58a98ba8f5"
       },
       "linux/notices/native_companion.py": {
-        "bytes": 30274,
-        "sha256": "6ca7cecac5aa573e9666c2e2a888b4f986f9c4fbf4d1f3942c356e21cea48600"
+        "bytes": 30331,
+        "sha256": "5d86e5e3f1aac553b2b99f36e670964490dfb359888640dbc93be02127c49635"
       },
       "linux/notices/native_example_worker.py": {
         "bytes": 50684,
-        "sha256": "180a616893ba4d2913821897ea0ae36220ecb78cba3df9ecdd7c06ccd23022a0"
+        "sha256": "75be12074a03ba82c7889fe3eb22b4f764746770c8cbf03ae501111a43b8f574"
       },
       "linux/notices/newc.py": {
         "bytes": 1364,
@@ -3038,20 +3063,20 @@
   },
   "schema": 1,
   "source_only": {
-    "bytes": 28294183,
-    "commit": "d308e30f7bfa2714afe974a10b1c6eb34b0aa128",
+    "bytes": 28294236,
+    "commit": "a935d3971e03c0040465e8eb3a38bc417a365c04",
     "date": "2026-12-07",
     "files": 235,
-    "id": "373ff5169aea0cf50aef15303876b5c72354c719c664ce9e125a4e57051332aa",
-    "receiptSha256": "210b552f6675460805f59e4379d85d39214dca965e34b5d33f7fa311a9be9bed",
-    "siteFingerprint": "6c22ada1e49b45d0b1cb0f5a6ff15a5cfa230db65b2173a8c7e0975aafd8ccb9"
+    "id": "d4454360dccae5cfb076ed4a34beb4817f748e75eaa266c7fc81b2440f06af20",
+    "receiptSha256": "b72f23d5f7602e842a7ba1363f81859d9683b3d6973a79d3014cdcdb8aed4b4e",
+    "siteFingerprint": "5504bd6c79861859917a74f81e65d7df03be380f83fa56c15c1d7ab434a31247"
   },
   "source_pr": 165,
   "source_ref": "refs/heads/feature/160-native-lesson-editors",
   "target": {
-    "parent": "aaba94a95761d77ffa49753a65cd5e9452e754fc",
-    "sha": "d308e30f7bfa2714afe974a10b1c6eb34b0aa128",
-    "tree": "2fe8902ce0b881b99b8227a881e336fbe1ef4f5b"
+    "parent": "4bd95d23f05e21aae81ba57415f5cf66ba3c0ceb",
+    "sha": "a935d3971e03c0040465e8eb3a38bc417a365c04",
+    "tree": "8a0749a9a368c32689f7d3feef674589c8ce89ee"
   },
   "trigger_ref": "refs/heads/experiment/native-exact-current"
 }
