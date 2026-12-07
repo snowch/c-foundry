@@ -27,6 +27,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 2;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 3;
@@ -44,9 +50,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -59,7 +72,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -107,7 +120,7 @@ unsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }
 #include <stdlib.h>
 struct Sample { size_t n; unsigned private_tag; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -173,4 +186,3 @@ make example EXAMPLE=building-libraries-4 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

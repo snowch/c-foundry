@@ -3,7 +3,7 @@
 #include <stdlib.h>
 struct Sample { size_t n; unsigned private_tag; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;

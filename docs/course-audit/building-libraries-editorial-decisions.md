@@ -26,3 +26,30 @@ copy ownership, capacity and failure preservation. This local authored
 inventory and host result does not assert an independent review, fresh
 Browser Linux execution, non-Linux binary compatibility, deployed result or
 completion of a learner's own project.
+
+## Independent review corrections
+
+The independent curriculum and technical source review clarified two ownership
+contracts and the executable independent learner transfer path. The corrected
+Sample mirrors retain the prior signatures but document and enforce initialized
+empty output slots; an occupied slot is rejected before allocation. The public
+TinyDB wrapper does the same, including a precise NOMEM result. Controlled
+allocation adapters compile only the actual library implementations with
+renamed allocation functions; independent caller code uses real allocators,
+tracks exact attempts, successful allocations and releases, and safely rejects
+a controlled wrong-owner implementation. The original Chapter 37 source remains
+unchanged. The fixed TinyDB acceptance command checks both installed public
+caller and allocation control; the optional custom caller is separately labelled
+and cannot replace that gate. Learner/reference/example modes are mutually
+exclusive, and both generic native entrypoints now validate the exact shipped
+manifest expected value against the independent literal oracle.
+
+Lesson 6 copies the editable files to a named scratch path before touching a
+header or comparing incremental builds. Learners can run and change the
+separate public transfer caller in Lesson 8 using the explicit --learner
+--caller command. GCC/Clang host checks include seven edited outputs, actual
+manifest-drift rejection through both command entrypoints, all eight Sample
+implementation/layout ownership controls (seven ordinary copies and one v2),
+the distinct TinyDB worked mirror/learner fixed and custom paths, and safe
+wrong-owner/wrong-query negative controls. New current-head independent and
+guest qualification remains pending.

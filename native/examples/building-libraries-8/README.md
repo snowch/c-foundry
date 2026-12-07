@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Apply the library boundary to the actual TinyDB checkpoint 1 owned table and checkpoint 2 parser/executor that you already built.
 
-This worked comparison builds the separate reference table.c and query.c plus the complete wrapper shown below; it does not test your learner checkpoints. The wrapper owns an initialized DbTable behind TinyDbKit, parses each supported statement via db_parse, delegates INSERT and SELECT via db_execute, maps private statuses to stable public constants and copies a selected row only when all output pointers and capacity meet the contract. A missing/invalid/short-buffer result leaves every caller output unchanged. The client includes only tinydbkit.h; neither DbTable nor DbQuery escapes. The ELF export map restricts dynamic symbols to the four kit entry points. This is a bounded in-memory library, not full SQL, a persistence format, or a later database service. Now implement the separate learner wrapper in native/libraries/tinydb/tinydbkit.c and actually link your own unchanged CP1 and CP2 learner modules. No later checkpoint is required.
+This worked comparison builds the separate reference table.c and query.c plus the complete wrapper shown below; it does not test your learner checkpoints. Open requires an initialized empty handle slot; a NULL or occupied slot is rejected before allocation without replacing its live owner. The wrapper owns an initialized DbTable behind TinyDbKit, parses each supported statement via db_parse, delegates INSERT and SELECT via db_execute, maps private statuses to stable public constants and copies a selected row only when all output pointers and capacity meet the contract. A missing/invalid/short-buffer result leaves every caller output unchanged. The client includes only tinydbkit.h; neither DbTable nor DbQuery escapes. The ELF export map restricts dynamic symbols to the four kit entry points. This is a bounded in-memory library, not full SQL, a persistence format, or a later database service. Now implement the separate learner wrapper in native/libraries/tinydb/tinydbkit.c and actually link your own unchanged CP1 and CP2 learner modules. No later checkpoint is required.
 
 ### Reference comparison
 
@@ -25,6 +25,17 @@ make project PROJECT=tinydb
 make project PROJECT=tinydb-query
 python3 tools/library_lab.py --learner --compiler gcc
 python3 tools/library_lab.py --learner --compiler gcc --static
+```
+
+### Run a different public-only caller
+
+Copy the separate transfer example, edit its row and expected values, and execute your caller against your own installed-in-scratch learner library. This experiment never replaces contract.c or its mandatory check. Use the Browser Linux terminal for these scratch commands.
+
+```text
+mkdir -p .build
+cp native/libraries/tinydb/transfer.c .build/library-custom.c
+python3 tools/library_lab.py --learner --caller .build/library-custom.c --compiler gcc
+python3 tools/library_lab.py --learner --compiler gcc
 ```
 
 ### main.c
@@ -73,7 +84,10 @@ enum {
     TINYDBKIT_FULL = 3, TINYDBKIT_MISSING = 4, TINYDBKIT_NOMEM = 5
 };
 unsigned tinydbkit_abi(void);
-/* On failure, leave *out unchanged. On success, caller owns the handle. */
+/* out must point to an initialized handle slot. A NULL out or an
+ * occupied slot is rejected with TINYDBKIT_INVALID, before allocation.
+ * On any failure, preserve *out. On success into an empty (NULL) slot,
+ * caller owns the handle; release it exactly once with tinydbkit_close. */
 int tinydbkit_open(TinyDbKit **out);
 /* INSERT leaves all output pointers/objects untouched (NULL allowed).
  * SELECT requires separate nonoverlapping caller-owned id, name, score;
@@ -81,7 +95,8 @@ int tinydbkit_open(TinyDbKit **out);
  * Every failed operation preserves table and outputs. */
 int tinydbkit_statement(TinyDbKit *db, const char *statement,
                         int *id, char *name, size_t name_capacity, int *score);
-/* Accepts NULL; release exactly once per successful open. */
+/* Accepts NULL; release exactly once per successful open. Reset your
+ * caller handle slot to NULL before using it for another open. */
 void tinydbkit_close(TinyDbKit *db);
 #ifdef __cplusplus
 }
@@ -111,7 +126,7 @@ static int public_status(DbStatus status) {
 }
 unsigned tinydbkit_abi(void) { return TINYDBKIT_ABI; }
 int tinydbkit_open(TinyDbKit **out) {
-    if (!out) return TINYDBKIT_INVALID;
+    if (!out || *out) return TINYDBKIT_INVALID;
     TinyDbKit *db = malloc(sizeof *db);
     if (!db) return TINYDBKIT_NOMEM;
     db_init(&db->table);
@@ -167,7 +182,7 @@ The table and all caller-owned output objects. Stage a private row, validate the
 
 **Try:** Edit the example in Browser Linux.  Run make example EXAMPLE=building-libraries-8 for the reference comparison. Edit main.c to select ID 9 instead of 99 only in the missing lookup, predict unchanged output, and run with RUN_ONLY=1.
 
-**Extend the example:** Complete the actual learner practice below. Run the independent caller with both shared and static builds; document a short-buffer, duplicate, full and missing case. Compare the separate reference only after attempting your own wrapper.
+**Extend the example:** Complete the actual learner practice below, then create a separate public-only caller from the transfer.c template, choose a different row and predict its output. Run it with --learner --caller .build/library-custom.c after the mandatory fixed caller passes. The custom run is a separate transfer experiment, never the independent acceptance check.
 
 ### References and help
 
@@ -196,4 +211,3 @@ make example EXAMPLE=building-libraries-8 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

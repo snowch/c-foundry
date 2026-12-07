@@ -9,9 +9,29 @@ int main(void) {
     CHECK(tinydbkit_abi() == 1u);
     CHECK(tinydbkit_open(NULL) == TINYDBKIT_INVALID);
     CHECK(tinydbkit_open(&a) == TINYDBKIT_OK && a != NULL);
+    TinyDbKit *original = a;
+    int again = tinydbkit_open(&a);
+    if (a != original) { /* A faulty replacement must not leak the original. */
+        tinydbkit_close(a); a = original;
+        fprintf(stderr, "occupied open replaced its owner\n");
+        goto done;
+    }
+    CHECK(again == TINYDBKIT_INVALID);
     CHECK(tinydbkit_open(&b) == TINYDBKIT_OK && b != NULL && a != b);
     CHECK(tinydbkit_statement(a, "INSERT INTO people VALUES (8, 'Lin', 10);",
                                &id, name, sizeof name, &score) == TINYDBKIT_OK);
+    CHECK(id == -1 && score == -1 && strcmp(name, "sentinel") == 0);
+    CHECK(tinydbkit_statement(NULL, "SELECT * FROM people WHERE id = 8;",
+                               &id,name,sizeof name,&score) == TINYDBKIT_INVALID);
+    CHECK(tinydbkit_statement(a,NULL,&id,name,sizeof name,&score) == TINYDBKIT_INVALID);
+    CHECK(tinydbkit_statement(a,"SELECT * FROM people WHERE id = 8;",
+                               NULL,name,sizeof name,&score) == TINYDBKIT_INVALID);
+    CHECK(tinydbkit_statement(a,"SELECT * FROM people WHERE id = 8;",
+                               &id,NULL,sizeof name,&score) == TINYDBKIT_INVALID);
+    CHECK(tinydbkit_statement(a,"SELECT * FROM people WHERE id = 8;",
+                               &id,name,sizeof name,NULL) == TINYDBKIT_INVALID);
+    CHECK(tinydbkit_statement(a,"SELECT * FROM people WHERE id = 8;",
+                               &id,name,0,&score) == TINYDBKIT_INVALID);
     CHECK(id == -1 && score == -1 && strcmp(name, "sentinel") == 0);
     CHECK(tinydbkit_statement(a, "INSERT INTO people VALUES (8, 'No', 99);",
                                NULL, NULL, 0, NULL) == TINYDBKIT_DUPLICATE);

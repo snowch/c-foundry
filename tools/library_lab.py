@@ -112,6 +112,27 @@ def kit(cc, flags, src, d, reference, caller, shared=True):
         run(cc+flags+[caller_obj,lib,"-o",d/"client"])
     return run([d/"client"])
 
+def check_kit_ownership(cc, flags, src, d, reference):
+    module_dir = PROJECT/".reference" if reference else PROJECT
+    wrapper = src/".reference/tinydbkit.c" if reference and src == KIT else src/"tinydbkit.c"
+    wrapper_obj = d/"wrapper.o"
+    compile_obj(cc,flags+["-Dmalloc=kit_probe_malloc","-Dcalloc=kit_probe_calloc",
+                          "-Dfree=kit_probe_free"],wrapper,wrapper_obj,(src,PROJECT))
+    objects=[wrapper_obj]
+    for module in ("table","query"):
+        obj=d/(module+".o")
+        compile_obj(cc,flags,module_dir/(module+".c"),obj,(PROJECT,))
+        objects.append(obj)
+    probe_obj=d/"probe.o"
+    probe=d/"probe.c"; shutil.copyfile(KIT/"ownership_contract.c",probe)
+    compile_obj(cc,flags,probe,probe_obj,(src,))
+    exe=d/"ownership"
+    run(cc+flags+[probe_obj]+objects+["-o",exe])
+    result=run([exe])
+    require(result.stdout=="PASS TinyDB ownership: occupied/NULL refusal before allocation; NOMEM preserves output; allocations=2 releases=2\n",
+            "TinyDB ownership probe output")
+    return result.stdout
+
 def example(cc, flags, number, d, pkg):
     src=EXAMPLES/f"building-libraries-{number}"
     exe=d/"client"; caller=d/"caller.o"
@@ -158,22 +179,41 @@ def example(cc, flags, number, d, pkg):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--compiler",default="gcc")
-    p.add_argument("--example",type=int,choices=range(1,9))
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument("--example",type=int,choices=range(1,9))
+    modes.add_argument("--learner",action="store_true")
+    modes.add_argument("--reference",action="store_true")
     p.add_argument("--run-only",action="store_true")
     p.add_argument("--sanitize",action="store_true")
-    p.add_argument("--learner",action="store_true")
-    p.add_argument("--reference",action="store_true")
     p.add_argument("--static",action="store_true")
+    p.add_argument("--caller",type=Path,help="an extra public-only learner C caller, not the mandatory gate")
+    p.add_argument("--manifest-expected",help="exact expected value from the shipped example manifest")
     args=p.parse_args()
+    if args.caller and not args.learner: p.error("--caller requires --learner")
+    if args.caller and (not args.caller.is_file() or args.caller.suffix!=".c"):
+        p.error("--caller requires an existing C source file")
+    if args.static and not (args.learner or args.reference): p.error("--static requires a project mode")
+    if args.run_only and (args.learner or args.reference): p.error("--run-only is for worked examples")
+    if args.manifest_expected is not None and (not args.example or args.run_only):
+        p.error("--manifest-expected requires a checked worked example")
+    if args.manifest_expected is not None:
+        require(args.manifest_expected==EXPECTED[args.example],
+                "example manifest expected output disagrees with independent library oracle")
     cc=shlex.split(args.compiler); flags=STRICT.copy()
     if args.sanitize: flags += ["-fsanitize=address,undefined","-fno-omit-frame-pointer"]
-    if not cc or not shutil.which(cc[0]): raise RuntimeError('Requested compiler unavailable: '+args.compiler)
+    if not cc or not shutil.which(cc[0]): raise RuntimeError("Requested compiler unavailable: "+args.compiler)
     pkg=tools_needed()
     if args.learner or args.reference:
+        caller=args.caller or KIT/"contract.c"
         with tempfile.TemporaryDirectory(prefix="library-kit-") as d:
-            result=kit(cc,flags,KIT,Path(d),args.reference,KIT/"contract.c",not args.static)
+            result=kit(cc,flags,KIT,Path(d),args.reference,caller,not args.static)
+            if args.caller: print("Learner custom caller (not the independent acceptance gate):")
             print(result.stdout,end="")
+        if not args.caller:
+            with tempfile.TemporaryDirectory(prefix="library-kit-ownership-") as d:
+                print(check_kit_ownership(cc,flags,KIT,Path(d),args.reference),end="")
         return
+
     for number in ([args.example] if args.example else range(1,9)):
         with tempfile.TemporaryDirectory(prefix="library-lab-") as d:
             actual=example(cc,flags,number,Path(d),pkg)

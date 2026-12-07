@@ -1,18 +1,26 @@
 # Sample: actual staged distribution
 
-The same opaque Sample from native/advanced-c is used in the chapter mirrors.
+The chapter mirrors reuse the public Sample signatures from native/advanced-c,
+with an explicit initialized-empty output-slot contract and enforced
+occupied-slot rejection. The previous chapter fixture is unchanged.
 Use the generated editable examples; do not edit the earlier chapter's
 canonical illustration unless you intend to revisit it.
 
 The Makefile accepts SRC and BUILD. For example, from the course root:
 
 ```sh
-make -f native/libraries/sample/Makefile SRC=native/examples/building-libraries-6 BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+mkdir -p .build/library-6/source
+cp native/examples/building-libraries-6/sample.c native/examples/building-libraries-6/sample.h native/examples/building-libraries-6/version.c native/examples/building-libraries-6/version.h native/examples/building-libraries-6/main.c .build/library-6/source/
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
+sleep 1
+touch .build/library-6/source/sample.h
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --modversion sample
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --cflags --libs sample
 ```
 
-This is a local stage, not a system install. The development symlink is
+Only the copied scratch header is touched. The second unchanged make does not rebuild objects; the copied header timestamp triggers its dependent recipe. This is a local stage, not a system install. The development symlink is
 libsample.so; the ELF SONAME and runtime symlink are libsample.so.1; the
 actual release file is libsample.so.1.0.0. The sample.pc prefix is relative
 to its own metadata path. Use a separate runtime search configuration.

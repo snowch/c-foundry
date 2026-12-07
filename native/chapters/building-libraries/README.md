@@ -2,7 +2,7 @@
 
 Part 7: Writing portable C. Teaching baseline: C17.
 
-Build a reusable C library rather than a second program. Reuse the opaque Sample from Typed interfaces and composition to inspect separate translation units, archives, shared ELF libraries, ABI and explicit loading. Then distribute a staged package and apply the same public/private boundary to your actual TinyDB table/query modules. These commands require the supported Linux ELF compiler/linker and POSIX loader in Browser Linux or a native Linux host; no inline WebAssembly or non-Linux binary compatibility is claimed.
+Build a reusable C library rather than a second program. Reuse and explicitly strengthen the ownership contract of the opaque Sample from Typed interfaces and composition to inspect separate translation units, archives, shared ELF libraries, ABI and explicit loading. Then distribute a staged package and apply the same public/private boundary to your actual TinyDB table/query modules. These commands require the supported Linux ELF compiler/linker and POSIX loader in Browser Linux or a native Linux host; no inline WebAssembly or non-Linux binary compatibility is claimed.
 
 ## Outcomes
 
@@ -14,9 +14,9 @@ Build a reusable C library rather than a second program. Reuse the opaque Sample
 
 ## 38.1 Public headers, private objects, and separate compilation
 
-A library is reusable compiled code with a public contract, not a second main function. Revisit the opaque Sample from Chapter 37 as the same library, now built separately from its caller.
+A library is reusable compiled code with a public contract, not a second main function. Revisit the opaque Sample from Chapter 37 as a strengthened library boundary, now built separately from its caller.
 
-The public sample.h declares an incomplete Sample type, ownership and typed calls; sample.c privately defines its flexible-array representation. The caller can hold Sample * but cannot compute sizeof(Sample), allocate its own representation, or reach data. A translation unit is each C source after preprocessing and its included headers. Compile the caller and implementation separately using -c; undefined references in the caller object are normal until linking. The compiler checks only declarations visible in that unit; both sides must include the same public header. The linker resolves compatible symbol names but cannot establish the whole C contract. A successful link is not proof that ownership or behavior is correct.
+The original Chapter 37 interface is reused. In this chapter, sample.h additionally documents an initialized empty owner slot and explicit occupied-slot rejection; sample_create checks it before allocating. The public header declares an incomplete Sample type and typed calls; sample.c privately defines its flexible-array representation. The caller can hold Sample * but cannot compute sizeof(Sample), allocate its own representation, or reach data. A translation unit is each C source after preprocessing and its included headers. Compile the caller and implementation separately using -c; undefined references in the caller object are normal until linking. The compiler checks only declarations visible in that unit; both sides must include the same public header. The linker resolves compatible symbol names but cannot establish the whole C contract. A successful link is not proof that ownership or behavior is correct.
 
 ### Make separate objects
 
@@ -39,6 +39,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 1;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 2;
@@ -58,9 +64,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -73,7 +86,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -93,7 +106,7 @@ int sample_get(const Sample *s,size_t i,unsigned char *out){
 void sample_free(Sample *s){free(s);}
 ```
 
-**Predict before running:** Predict value, rejected and retained before linking. Would sizeof(Sample) compile in the caller?
+**Predict before running:** Predict value, rejected and retained before linking. Would sizeof(Sample) compile in the caller? Will create into the occupied slot allocate or replace the handle?
 
 Output:
 
@@ -101,9 +114,9 @@ Output:
 value=9 rejected=1 retained=1
 ```
 
-The caller creates two zero-initialized bytes, assigns index 1, and reads it. Index 2 is out of range, so sample_get returns false and does not change value. Both paths release the single handle.
+The caller initializes its handle slot to NULL, creates two zero-initialized bytes, and proves that a second create into the occupied slot is rejected without replacing its owner. It then assigns index 1 and reads it. Index 2 is out of range, so sample_get returns false and does not change value. The caller releases the one handle exactly once.
 
-**Watch for:** Do not include sample.c in main.c, duplicate the struct in the client, or use a value after sample_free. The diagnostic for an incomplete type is compile-only.
+**Watch for:** Do not include sample.c in main.c, duplicate the struct in the client, or use a value after sample_free. The diagnostic for an incomplete type is compile-only. Do not pass an uninitialized slot or overwrite a live owner; reject an occupied slot rather than leak the allocation.
 
 **Check:** Which object knows the layout of Sample?
 
@@ -118,7 +131,7 @@ Only the private implementation translation unit. The header declares an incompl
 
 **Try:** Edit the example in Browser Linux.  Change the two occurrences of 9 in main.c to 7. Run make example EXAMPLE=building-libraries-1 RUN_ONLY=1 and predict value=7 rejected=1 retained=1.
 
-**Extend the example:** Create a separate scratch caller including sample.h and containing sizeof(Sample). Compile it with -c only; retain the diagnostic rather than attempting execution.
+**Extend the example:** Create a separate scratch caller including sample.h and containing sizeof(Sample). Compile it with -c only; retain the diagnostic rather than attempting execution. The independent allocation probe checks rejection before allocation and exact releases for the new chapter copies.
 
 ### References and help
 
@@ -170,6 +183,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 1;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 12) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 2;
@@ -189,9 +208,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -204,7 +230,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -301,6 +327,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 1;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 15) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 2;
@@ -320,9 +352,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -335,7 +374,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -447,6 +486,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 2;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 3;
@@ -464,9 +509,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -479,7 +531,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -527,7 +579,7 @@ unsigned sample_abi_version(void) { return IMPLEMENTED_ABI; }
 #include <stdlib.h>
 struct Sample { size_t n; unsigned private_tag; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -656,9 +708,16 @@ done:
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -671,7 +730,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -766,11 +825,16 @@ Inspect native/libraries/sample/Makefile in the prepared source tree. It declare
 
 ### Stage and query metadata
 
-From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The normal example runs the complete stage/consumer build in a disposable path. To inspect persistent scratch metadata, use the following commands.
+The normal example runs a full temporary stage/consumer build. The commands below create a separate editable source copy and persistent scratch metadata. On ordinary filesystems, the one-second sleep makes the copied header newer than its object.
 
 ```text
-mkdir -p .build/library-6
-make -f native/libraries/sample/Makefile SRC=native/examples/building-libraries-6 BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+mkdir -p .build/library-6/source
+cp native/examples/building-libraries-6/sample.c native/examples/building-libraries-6/sample.h native/examples/building-libraries-6/version.c native/examples/building-libraries-6/version.h native/examples/building-libraries-6/main.c .build/library-6/source/
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
+sleep 1
+touch .build/library-6/source/sample.h
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --modversion sample
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --cflags --libs sample
 make example EXAMPLE=building-libraries-6
@@ -787,6 +851,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 2;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 18) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 3;
@@ -804,9 +874,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -819,7 +896,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -882,7 +959,7 @@ Linker flags, not a promise about runtime loader paths. The metadata supplies bu
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Inspect native/libraries/sample/Makefile; in the scratch commands run make twice and compare whether the object recipes rerun. Touch a copied header in your scratch source, rerun and inspect the changed object output. Do not touch the prior learner project.
+**Try:** Edit the example in Browser Linux.  Inspect native/libraries/sample/Makefile. The scratch commands below copy the complete source before any edits. Run make twice and compare whether the object recipes rerun. Touch only the copied sample.h, rerun, and inspect which object is rebuilt; keep all original and learner project files unchanged.
 
 **Extend the example:** Change the sample_set argument 18 to 19 and run the stage/consumer example again; confirm the installed package version stays 1.0.0.
 
@@ -933,6 +1010,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 2;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 21) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 3;
@@ -950,9 +1033,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -965,7 +1055,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -1056,7 +1146,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Apply the library boundary to the actual TinyDB checkpoint 1 owned table and checkpoint 2 parser/executor that you already built.
 
-This worked comparison builds the separate reference table.c and query.c plus the complete wrapper shown below; it does not test your learner checkpoints. The wrapper owns an initialized DbTable behind TinyDbKit, parses each supported statement via db_parse, delegates INSERT and SELECT via db_execute, maps private statuses to stable public constants and copies a selected row only when all output pointers and capacity meet the contract. A missing/invalid/short-buffer result leaves every caller output unchanged. The client includes only tinydbkit.h; neither DbTable nor DbQuery escapes. The ELF export map restricts dynamic symbols to the four kit entry points. This is a bounded in-memory library, not full SQL, a persistence format, or a later database service. Now implement the separate learner wrapper in native/libraries/tinydb/tinydbkit.c and actually link your own unchanged CP1 and CP2 learner modules. No later checkpoint is required.
+This worked comparison builds the separate reference table.c and query.c plus the complete wrapper shown below; it does not test your learner checkpoints. Open requires an initialized empty handle slot; a NULL or occupied slot is rejected before allocation without replacing its live owner. The wrapper owns an initialized DbTable behind TinyDbKit, parses each supported statement via db_parse, delegates INSERT and SELECT via db_execute, maps private statuses to stable public constants and copies a selected row only when all output pointers and capacity meet the contract. A missing/invalid/short-buffer result leaves every caller output unchanged. The client includes only tinydbkit.h; neither DbTable nor DbQuery escapes. The ELF export map restricts dynamic symbols to the four kit entry points. This is a bounded in-memory library, not full SQL, a persistence format, or a later database service. Now implement the separate learner wrapper in native/libraries/tinydb/tinydbkit.c and actually link your own unchanged CP1 and CP2 learner modules. No later checkpoint is required.
 
 ### Reference comparison
 
@@ -1075,6 +1165,17 @@ make project PROJECT=tinydb
 make project PROJECT=tinydb-query
 python3 tools/library_lab.py --learner --compiler gcc
 python3 tools/library_lab.py --learner --compiler gcc --static
+```
+
+### Run a different public-only caller
+
+Copy the separate transfer example, edit its row and expected values, and execute your caller against your own installed-in-scratch learner library. This experiment never replaces contract.c or its mandatory check. Use the Browser Linux terminal for these scratch commands.
+
+```text
+mkdir -p .build
+cp native/libraries/tinydb/transfer.c .build/library-custom.c
+python3 tools/library_lab.py --learner --caller .build/library-custom.c --compiler gcc
+python3 tools/library_lab.py --learner --compiler gcc
 ```
 
 ### main.c
@@ -1123,7 +1224,10 @@ enum {
     TINYDBKIT_FULL = 3, TINYDBKIT_MISSING = 4, TINYDBKIT_NOMEM = 5
 };
 unsigned tinydbkit_abi(void);
-/* On failure, leave *out unchanged. On success, caller owns the handle. */
+/* out must point to an initialized handle slot. A NULL out or an
+ * occupied slot is rejected with TINYDBKIT_INVALID, before allocation.
+ * On any failure, preserve *out. On success into an empty (NULL) slot,
+ * caller owns the handle; release it exactly once with tinydbkit_close. */
 int tinydbkit_open(TinyDbKit **out);
 /* INSERT leaves all output pointers/objects untouched (NULL allowed).
  * SELECT requires separate nonoverlapping caller-owned id, name, score;
@@ -1131,7 +1235,8 @@ int tinydbkit_open(TinyDbKit **out);
  * Every failed operation preserves table and outputs. */
 int tinydbkit_statement(TinyDbKit *db, const char *statement,
                         int *id, char *name, size_t name_capacity, int *score);
-/* Accepts NULL; release exactly once per successful open. */
+/* Accepts NULL; release exactly once per successful open. Reset your
+ * caller handle slot to NULL before using it for another open. */
 void tinydbkit_close(TinyDbKit *db);
 #ifdef __cplusplus
 }
@@ -1161,7 +1266,7 @@ static int public_status(DbStatus status) {
 }
 unsigned tinydbkit_abi(void) { return TINYDBKIT_ABI; }
 int tinydbkit_open(TinyDbKit **out) {
-    if (!out) return TINYDBKIT_INVALID;
+    if (!out || *out) return TINYDBKIT_INVALID;
     TinyDbKit *db = malloc(sizeof *db);
     if (!db) return TINYDBKIT_NOMEM;
     db_init(&db->table);
@@ -1217,7 +1322,7 @@ The table and all caller-owned output objects. Stage a private row, validate the
 
 **Try:** Edit the example in Browser Linux.  Run make example EXAMPLE=building-libraries-8 for the reference comparison. Edit main.c to select ID 9 instead of 99 only in the missing lookup, predict unchanged output, and run with RUN_ONLY=1.
 
-**Extend the example:** Complete the actual learner practice below. Run the independent caller with both shared and static builds; document a short-buffer, duplicate, full and missing case. Compare the separate reference only after attempting your own wrapper.
+**Extend the example:** Complete the actual learner practice below, then create a separate public-only caller from the transfer.c template, choose a different row and predict its output. Run it with --learner --caller .build/library-custom.c after the mandatory fixed caller passes. The custom run is a separate transfer experiment, never the independent acceptance check.
 
 ### References and help
 
@@ -1252,16 +1357,16 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 Build and distribute your own TinyDB reusable library using your already-owned checkpoint 1 and 2 modules.
 
 1. Run make project PROJECT=tinydb and make project PROJECT=tinydb-query with your actual learner modules under native/projects/tinydb. Keep table.c and query.c unchanged; resolve prerequisite failures before proceeding.
-2. Edit native/libraries/tinydb/tinydbkit.c (not its .reference copy). Implement open, statement and close with the public ownership and output contract in tinydbkit.h. Map every private status, stage SELECT through a private DbRow, validate output capacity, and publish only after success. INSERT must preserve outputs, even if they are non-null.
+2. Edit native/libraries/tinydb/tinydbkit.c (not its .reference copy). Implement open (reject NULL or occupied initialized slot before allocation), statement and close with the public ownership and output contract in tinydbkit.h. Map every private status, stage SELECT through a private DbRow, validate output capacity, and publish only after success. INSERT must preserve outputs, even if they are non-null. The fixed allocation adapter checks malloc or calloc and free in your actual wrapper; use those standard allocation functions.
 3. Run python3 tools/library_lab.py --learner --compiler gcc and repeat with --static. The checker independently compiles the public client from a scratch include directory and builds your actual CP1/CP2 modules and wrapper; no reference file replaces them.
-4. Repeat using --compiler clang if it is present. Add your own scratch public caller (do not edit contract.c) to check two independent handles and a copied result after its original handle closes.
+4. Repeat using --compiler clang if present. Copy native/libraries/tinydb/transfer.c to .build/library-custom.c, change Ada/42 to Lin/17 and update the separate predicted result. Run python3 tools/library_lab.py --learner --caller .build/library-custom.c --compiler gcc. The custom caller tests two independent handles and copied output after close; it does not replace contract.c or its fixed acceptance command.
 5. Inspect the Sample staged install in lessons 6–7 and write a release note for your kit: public header, ABI major and statuses, bounded in-memory grammar, output ownership, toolchain and actual results. Export your edited wrapper with export_file and your complete work archive.
 
 ### Check your work
 
-- The original learner wrapper is intentionally incomplete. --learner must pass only after your implementation and prior modules meet the independent caller; --reference is a separate comparison.
+- The original learner wrapper is intentionally incomplete. --learner must pass only after your implementation and prior modules meet the independent caller; --reference is a separate comparison. The independent controlled allocator also verifies NOMEM preserves an empty output slot and exactly two successful allocations are released.
 - The shared build exports exactly tinydbkit_abi, tinydbkit_open, tinydbkit_statement and tinydbkit_close; no DbTable or query internals appear in the dynamic export list.
-- Independent callers check two handles, copied row ownership, rejected short buffer, duplicate and full precedence, missing/error output retention and exact status. Both archive and shared links must work.
+- Independent callers check two handles, occupied-slot rejection without replacing the owner, explicit null arguments, copied row ownership, rejected short buffer, duplicate and full precedence, missing/error output retention and exact status. Both archive and shared links must work.
 - Explain why ABI and package versions are related but not interchangeable; identify the Linux ELF target and report actual compiler observations rather than claiming other systems.
 
 Audit command (checks the documented portable target, not every extension):

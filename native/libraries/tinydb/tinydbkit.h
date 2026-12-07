@@ -13,7 +13,10 @@ enum {
     TINYDBKIT_FULL = 3, TINYDBKIT_MISSING = 4, TINYDBKIT_NOMEM = 5
 };
 unsigned tinydbkit_abi(void);
-/* On failure, leave *out unchanged. On success, caller owns the handle. */
+/* out must point to an initialized handle slot. A NULL out or an
+ * occupied slot is rejected with TINYDBKIT_INVALID, before allocation.
+ * On any failure, preserve *out. On success into an empty (NULL) slot,
+ * caller owns the handle; release it exactly once with tinydbkit_close. */
 int tinydbkit_open(TinyDbKit **out);
 /* INSERT leaves all output pointers/objects untouched (NULL allowed).
  * SELECT requires separate nonoverlapping caller-owned id, name, score;
@@ -21,7 +24,8 @@ int tinydbkit_open(TinyDbKit **out);
  * Every failed operation preserves table and outputs. */
 int tinydbkit_statement(TinyDbKit *db, const char *statement,
                         int *id, char *name, size_t name_capacity, int *score);
-/* Accepts NULL; release exactly once per successful open. */
+/* Accepts NULL; release exactly once per successful open. Reset your
+ * caller handle slot to NULL before using it for another open. */
 void tinydbkit_close(TinyDbKit *db);
 #ifdef __cplusplus
 }

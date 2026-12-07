@@ -4,9 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 38.1 Public headers, private objects, and separate compilation
 
-A library is reusable compiled code with a public contract, not a second main function. Revisit the opaque Sample from Chapter 37 as the same library, now built separately from its caller.
+A library is reusable compiled code with a public contract, not a second main function. Revisit the opaque Sample from Chapter 37 as a strengthened library boundary, now built separately from its caller.
 
-The public sample.h declares an incomplete Sample type, ownership and typed calls; sample.c privately defines its flexible-array representation. The caller can hold Sample * but cannot compute sizeof(Sample), allocate its own representation, or reach data. A translation unit is each C source after preprocessing and its included headers. Compile the caller and implementation separately using -c; undefined references in the caller object are normal until linking. The compiler checks only declarations visible in that unit; both sides must include the same public header. The linker resolves compatible symbol names but cannot establish the whole C contract. A successful link is not proof that ownership or behavior is correct.
+The original Chapter 37 interface is reused. In this chapter, sample.h additionally documents an initialized empty owner slot and explicit occupied-slot rejection; sample_create checks it before allocating. The public header declares an incomplete Sample type and typed calls; sample.c privately defines its flexible-array representation. The caller can hold Sample * but cannot compute sizeof(Sample), allocate its own representation, or reach data. A translation unit is each C source after preprocessing and its included headers. Compile the caller and implementation separately using -c; undefined references in the caller object are normal until linking. The compiler checks only declarations visible in that unit; both sides must include the same public header. The linker resolves compatible symbol names but cannot establish the whole C contract. A successful link is not proof that ownership or behavior is correct.
 
 ### Make separate objects
 
@@ -29,6 +29,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 1;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 9) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 2;
@@ -48,9 +54,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -63,7 +76,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -83,7 +96,7 @@ int sample_get(const Sample *s,size_t i,unsigned char *out){
 void sample_free(Sample *s){free(s);}
 ```
 
-**Predict before running:** Predict value, rejected and retained before linking. Would sizeof(Sample) compile in the caller?
+**Predict before running:** Predict value, rejected and retained before linking. Would sizeof(Sample) compile in the caller? Will create into the occupied slot allocate or replace the handle?
 
 Output:
 
@@ -91,9 +104,9 @@ Output:
 value=9 rejected=1 retained=1
 ```
 
-The caller creates two zero-initialized bytes, assigns index 1, and reads it. Index 2 is out of range, so sample_get returns false and does not change value. Both paths release the single handle.
+The caller initializes its handle slot to NULL, creates two zero-initialized bytes, and proves that a second create into the occupied slot is rejected without replacing its owner. It then assigns index 1 and reads it. Index 2 is out of range, so sample_get returns false and does not change value. The caller releases the one handle exactly once.
 
-**Watch for:** Do not include sample.c in main.c, duplicate the struct in the client, or use a value after sample_free. The diagnostic for an incomplete type is compile-only.
+**Watch for:** Do not include sample.c in main.c, duplicate the struct in the client, or use a value after sample_free. The diagnostic for an incomplete type is compile-only. Do not pass an uninitialized slot or overwrite a live owner; reject an occupied slot rather than leak the allocation.
 
 **Check:** Which object knows the layout of Sample?
 
@@ -108,7 +121,7 @@ Only the private implementation translation unit. The header declares an incompl
 
 **Try:** Edit the example in Browser Linux.  Change the two occurrences of 9 in main.c to 7. Run make example EXAMPLE=building-libraries-1 RUN_ONLY=1 and predict value=7 rejected=1 retained=1.
 
-**Extend the example:** Create a separate scratch caller including sample.h and containing sizeof(Sample). Compile it with -c only; retain the diagnostic rather than attempting execution.
+**Extend the example:** Create a separate scratch caller including sample.h and containing sizeof(Sample). Compile it with -c only; retain the diagnostic rather than attempting execution. The independent allocation probe checks rejection before allocation and exact releases for the new chapter copies.
 
 ### References and help
 
@@ -129,4 +142,3 @@ make example EXAMPLE=building-libraries-1 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

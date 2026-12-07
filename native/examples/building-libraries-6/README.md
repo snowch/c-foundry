@@ -10,11 +10,16 @@ Inspect native/libraries/sample/Makefile in the prepared source tree. It declare
 
 ### Stage and query metadata
 
-From the prepared course repository root, choose Open Browser Linux and wait for Linux is ready, or use a supported native Linux ELF toolchain. The normal example runs the complete stage/consumer build in a disposable path. To inspect persistent scratch metadata, use the following commands.
+The normal example runs a full temporary stage/consumer build. The commands below create a separate editable source copy and persistent scratch metadata. On ordinary filesystems, the one-second sleep makes the copied header newer than its object.
 
 ```text
-mkdir -p .build/library-6
-make -f native/libraries/sample/Makefile SRC=native/examples/building-libraries-6 BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+mkdir -p .build/library-6/source
+cp native/examples/building-libraries-6/sample.c native/examples/building-libraries-6/sample.h native/examples/building-libraries-6/version.c native/examples/building-libraries-6/version.h native/examples/building-libraries-6/main.c .build/library-6/source/
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects DESTDIR=.build/library-6/stage PREFIX=/usr install
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
+sleep 1
+touch .build/library-6/source/sample.h
+make -f native/libraries/sample/Makefile SRC=.build/library-6/source BUILD=.build/library-6/objects all
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --modversion sample
 PKG_CONFIG_PATH="$PWD/.build/library-6/stage/usr/lib/pkgconfig" pkg-config --cflags --libs sample
 make example EXAMPLE=building-libraries-6
@@ -31,6 +36,12 @@ int main(void) {
     Sample *s = NULL;
     unsigned char value = 0;
     if (!sample_create(2, &s)) return 2;
+    Sample *held = s;
+    if (sample_create(1, &s) || s != held) {
+        if (s != held) sample_free(s);
+        sample_free(held);
+        return 4;
+    }
     if (!sample_set(s, 1, 18) || !sample_get(s, 1, &value)) {
         sample_free(s);
         return 3;
@@ -48,9 +59,16 @@ int main(void) {
 #define SAMPLE_H
 #include <stddef.h>
 typedef struct Sample Sample;
+/* out points to an initialized Sample * slot. Reject NULL or an occupied
+ * slot before allocation; leave it unchanged on failure. Success transfers
+ * ownership of the new Sample into an empty (NULL) slot. */
 int sample_create(size_t n,Sample **out);
+/* A live handle is required. Reject NULL/out-of-range; preserve state. */
 int sample_set(Sample *s,size_t i,unsigned char v);
+/* On failure, preserve the separately supplied output byte. */
 int sample_get(const Sample *s,size_t i,unsigned char *out);
+/* Release each owned live Sample exactly once; NULL is allowed. Reset
+ * your caller slot to NULL before another create. */
 void sample_free(Sample *s);
 #endif
 ```
@@ -63,7 +81,7 @@ void sample_free(Sample *s);
 #include <stdlib.h>
 struct Sample { size_t n; unsigned char data[]; };
 int sample_create(size_t n,Sample **out){
-    if(!out || n>SIZE_MAX-sizeof(Sample))return 0;
+    if(!out || *out || n>SIZE_MAX-sizeof(Sample))return 0;
     Sample *s=calloc(1,sizeof *s+n);
     if(!s)return 0;
     s->n=n;
@@ -126,7 +144,7 @@ Linker flags, not a promise about runtime loader paths. The metadata supplies bu
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Inspect native/libraries/sample/Makefile; in the scratch commands run make twice and compare whether the object recipes rerun. Touch a copied header in your scratch source, rerun and inspect the changed object output. Do not touch the prior learner project.
+**Try:** Edit the example in Browser Linux.  Inspect native/libraries/sample/Makefile. The scratch commands below copy the complete source before any edits. Run make twice and compare whether the object recipes rerun. Touch only the copied sample.h, rerun, and inspect which object is rebuilt; keep all original and learner project files unchanged.
 
 **Extend the example:** Change the sample_set argument 18 to 19 and run the stage/consumer example again; confirm the installed package version stays 1.0.0.
 
@@ -149,4 +167,3 @@ make example EXAMPLE=building-libraries-6 RUN_ONLY=1
 ```
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
-

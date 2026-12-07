@@ -38,6 +38,11 @@ elif args.exercise or args.example:
         command = ['python3', str(ROOT / 'tools/library_lab.py'), '--example',
                    selected.rsplit('-', 1)[1], '--compiler', args.compiler]
         if args.run_only: command.append('--run-only')
+        else:
+            cases = exercises[selected]
+            if len(cases) != 1 or cases[0]['input'] != '':
+                raise SystemExit('Library example manifest must contain exactly one empty-input case.')
+            command += ['--manifest-expected', cases[0]['expected']]
         if args.sanitize: command.append('--sanitize')
         raise SystemExit(subprocess.run(command).returncode)
     build = ROOT / '.build' / folder

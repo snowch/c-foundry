@@ -10,12 +10,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
-| 7. Writing portable C | 8 | 41 | 58 | 4271 |
+| 7. Writing portable C | 8 | 41 | 58 | 4595 |
 | 8. Concurrency in C | 10 | 29 | 49 | 4254 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 18 | 54 | 90 | 5065 |
-| **Total** | **79** | **320** | **488** | **30214** |
+| 11. Advanced TinyDB | 18 | 54 | 90 | 5070 |
+| **Total** | **79** | **320** | **488** | **30543** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -58,7 +58,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [35. Advanced declarations and qualifiers](chapter-35.json) | 4 | 147 |
 | [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 115 |
 | [37. Typed interfaces and composition](chapter-37.json) | 4 | 257 |
-| [38. Building and distributing C libraries](chapter-38.json) | 10 | 824 |
+| [38. Building and distributing C libraries](chapter-38.json) | 10 | 1148 |
 | [39. Processes, pipes, and child status](chapter-39.json) | 4 | 230 |
 | [40. File descriptors and partial I/O](chapter-40.json) | 4 | 288 |
 | [41. Mapped files, visibility and synchronization](chapter-41.json) | 4 | 330 |
@@ -93,7 +93,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [70. Bounded copied request coordinator](chapter-70.json) | 5 | 240 |
 | [71. Joined analytics on immutable snapshots](chapter-71.json) | 4 | 209 |
 | [72. Snapshots and versioned records](chapter-72.json) | 5 | 335 |
-| [73. Recovery and maintenance](chapter-73.json) | 5 | 668 |
+| [73. Recovery and maintenance](chapter-73.json) | 5 | 673 |
 | [74. Retained versions and pin ownership](chapter-74.json) | 5 | 200 |
 | [75. Journal bytes and independent recovery](chapter-75.json) | 5 | 212 |
 | [76. Verified checkpoint and continued replay](chapter-76.json) | 4 | 157 |

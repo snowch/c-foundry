@@ -17,7 +17,7 @@ static int public_status(DbStatus status) {
 }
 unsigned tinydbkit_abi(void) { return TINYDBKIT_ABI; }
 int tinydbkit_open(TinyDbKit **out) {
-    if (!out) return TINYDBKIT_INVALID;
+    if (!out || *out) return TINYDBKIT_INVALID;
     TinyDbKit *db = malloc(sizeof *db);
     if (!db) return TINYDBKIT_NOMEM;
     db_init(&db->table);

@@ -6,7 +6,7 @@ struct TinyDbKit { DbTable table; };
 
 unsigned tinydbkit_abi(void) { return TINYDBKIT_ABI; }
 int tinydbkit_open(TinyDbKit **out) {
-    /* TODO: allocate, initialize, publish only on success. */
+    /* TODO: reject NULL/occupied slot, allocate, initialize, publish only on success. */
     (void)out;
     return TINYDBKIT_INVALID;
 }
