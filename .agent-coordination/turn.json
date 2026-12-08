@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 221,
+  "epoch": 222,
   "status": "RUNNING",
-  "run_id": "implementation-2026-12-08T01:26:42.000Z",
+  "run_id": "implementation-2026-12-08T02:35:12.000Z",
   "role": "implementation",
-  "started_at": "2026-12-08T01:26:42.000Z",
-  "heartbeat_at": "2026-12-08T01:26:42.000Z",
-  "expires_at": "2026-12-08T01:56:42.000Z",
+  "started_at": "2026-12-08T02:35:12.000Z",
+  "heartbeat_at": "2026-12-08T02:35:12.000Z",
+  "expires_at": "2026-12-08T03:05:12.000Z",
   "finished_at": null,
-  "outcome": "Current exact #167 source159145/tree17b63ad9/base16439c actual published. All four actual exact runs terminal SUCCESS: ordinary47916178371 36 success + PR deploy skip, independent full ordinary scope comment7498244065; native47916404636 all29 successful, final independent full26 raw pending; GPU47916403458 independent 13/214 PASS; strict library v3 47932369258 terminal success, independent full140 raw pending. No merge until final exact independent evidence and current checks; then actual main publication. Owner order #164→#154.",
+  "outcome": "Owner asks scoped review and issue for editor-first library lesson UX, exact library merged main e9bc6d0 and actual published root current. Create focused issue with explicit rule (Browser Linux backend; no mandatory navigation for worked lessons, terminal only justified learning objective; future CUDA scope). No product edits or competing implementation. #154 provisional local16-stage prepared93071df, final actual qualification pending.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -631,7 +631,16 @@
       "revoked_at": "2026-12-08T01:26:42.000Z",
       "reason": "Expired schema-2 lease after session interruption. Owner requests current status; all four exact #167 qualification runs now terminal success, independent final native/library raw gates and expected-head merge remaining.",
       "previous_blob_sha": "06f738a0ee73cf0d71720b3e223e19eb6e717591"
+    },
+    {
+      "revoked_run_id": "implementation-2026-12-08T01:26:42.000Z",
+      "role": "implementation",
+      "epoch": 221,
+      "started_at": "2026-12-08T01:26:42.000Z",
+      "revoked_at": "2026-12-08T02:35:12.000Z",
+      "reason": "Prior schema-2 lease expired after user interrupted ongoing work; #167 independently merged actual main e9bc6d0, publication workflow terminal SUCCESS and live root current. Owner asks review separate Browser Linux lesson UX and create issue with explicit editor-first rule. No active conflicting ownership.",
+      "previous_blob_sha": "f1b1d4d2e4885e2cb49cafe22d52986394c2a1e5"
     }
   ],
-  "updated_at": "2026-12-08T01:26:42.000Z"
+  "updated_at": "2026-12-08T02:35:12.000Z"
 }
