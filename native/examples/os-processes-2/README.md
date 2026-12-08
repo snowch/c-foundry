@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 38.2 Replacing a child program and collecting status
+## 39.2 Replacing a child program and collecting status
 
 exec replaces the calling process image on success; waitpid observes termination, not successful replacement by itself.
 

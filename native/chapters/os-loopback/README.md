@@ -1,4 +1,4 @@
-# Chapter 43: IPv4 loopback TCP connections and framing
+# Chapter 44: IPv4 loopback TCP connections and framing
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Bridge local IPC to actual IPv4 loopback TCP before a later local database servi
 - Reuse the earlier bounded binary decoder with explicit readiness/positive byte counts and half-close in each direction.
 - Reject truncated EOF without losing earlier complete frames and release exactly acquired sockets under bounded success or failure.
 
-## 43.1 A loopback listener and connected sockets
+## 44.1 A loopback listener and connected sockets
 
 Create one connected IPv4 loopback pair, discover the assigned port and stop admission.
 
@@ -309,7 +309,7 @@ make example EXAMPLE=os-loopback-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.2 Framed bytes over loopback TCP
+## 44.2 Framed bytes over loopback TCP
 
 Apply the same bounded binary frame decoder to a real loopback TCP byte stream.
 
@@ -678,7 +678,7 @@ make example EXAMPLE=os-loopback-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.3 Incomplete EOF and bounded connection teardown
+## 44.3 Incomplete EOF and bounded connection teardown
 
 Reject incomplete EOF without losing an earlier complete frame; tear down every acquired socket.
 

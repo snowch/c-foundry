@@ -1,4 +1,4 @@
-# Chapter 69: Bounded copied request coordinator
+# Chapter 70: Bounded copied request coordinator
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Protect the actual versioned app behind an opaque POSIX owner. Admit copied valu
 - Distinguish capacity of outstanding responses from queued work.
 - Collect one reply by unique ticket; reserve, release and shut down safely.
 
-## 69.1 Publish with one POSIX writer
+## 70.1 Publish with one POSIX writer
 
 The owner publishes under the same mutex that protects copying.
 
@@ -187,7 +187,7 @@ make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 69.2 Reserve request and response slots
+## 70.2 Reserve request and response slots
 
 Bound outstanding requests plus uncollected replies, not merely queued work.
 
@@ -365,7 +365,7 @@ make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 69.3 Collect unique tickets and close safely
+## 70.3 Collect unique tickets and close safely
 
 A collected response frees storage, not its ticket identity.
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "sources": {
     "tests/self-hosted-linux.cjs": "50d5aa82b63790230ef2f710b473437898642d39fb1bae82b9977a9f23fdcb7a",
-    "tests/tinydb-guest-evidence.cjs": "dc6de7a73d9f99b39f25b87d9904da4f30750361d752c190b63093a6fddd55e3",
+    "tests/tinydb-guest-evidence.cjs": "ae69e3080db563f3732905c18f6f0514d43f5339d872eaa3f9291aaa93e4ade5",
     "tests/guest-project-profile.cjs": "61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3",
     "tests/guest-journey-plan.cjs": "835c890575ed0cd804d5028dba9a482d03ce114332f09ad6a79f5020e600e2b2",
     "tests/cache-geometry-guest-evidence.cjs": "108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275",
@@ -13,24 +13,24 @@
     "tools/project.py": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388",
     "tools/project_profile.py": "b4367b30190b410fa37e7121bdcebe1080c94300d1e062227ab0402a6f638dee",
     "tools/project_object_reuse.py": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c",
-    "Makefile": "fc197cf7eb615b0e9295eaf394314811e225a05950ec927fda91d1be1b044733",
-    "tools/build_browser_linux.py": "ef4f24f5e8c575329ec57f83a9a5b6a36bb751b3cace0cd1ad42e3309287d934",
+    "Makefile": "d59a3858e8e639f1a96e5688d8eec66d8f0bd8654625154e8b350c6f59d6cbfc",
+    "tools/build_browser_linux.py": "157c5a8ad094ebf203badf04811d095241b97ca1e3928d7c9b88c831cbee1a77",
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
-    "dist/browser-linux.js": "faf6c9057cc1c6f92a67ca538c07d3a04bc8a74b3ee779abf3459bbc8599ad10",
+    "dist/browser-linux.js": "81b446ee6e7e65185e2c9189ebbf14185a6bfcc370b9e81f0057dde70da71ace",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
-    ".github/scripts/learner/continuity-generate.py": "dd9e853a438695ff60e9f4b7e9eae2fa6857dc04ed20a072d20dc494f04a1ea7",
+    ".github/scripts/learner/continuity-generate.py": "661beee8a62081436510a0243bed42955aa502cf1c85cbeeb7139e0330bd9c46",
     ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",
     ".github/scripts/learner/full_archive.py": "387b313aeefd7362ac5e5c2deb567e5bd2889fd229ad1a4a727383bdda5adc23",
-    ".github/scripts/learner/range-generate.py": "489045ae42d29860999eb1529353bbceb13c43e1e7b5cc7fb6e402f86385dd27",
-    ".github/scripts/learner/range-runtime.cjs": "1f320709e59266c2be10cbe4bab8819ecba89ec8cf61b4e083014269cc22c62d",
+    ".github/scripts/learner/range-generate.py": "1977d7127ad2671aa4bae5d284372e7722392128dbce65671684a3f37a55cebf",
+    ".github/scripts/learner/range-runtime.cjs": "3930c5e913065f7cb392514a0e6faa992e77167cf426b3a3b3d9bd893aacc457",
     ".github/scripts/learner/raw-integrity.cjs": "bc29eaa66a926b6cfafd3b97897a85b1d8a34b3c5e86f4a94344ab0400eab0bf",
     ".github/scripts/learner/verify.cjs": "0d5a3fabe99ec0df2244041f0c7bae940158ed0ee3d9886a3a4ee223bdf64025",
     ".github/scripts/learner/profile-schema.cjs": "28527c0ce671404b0ee4d03a10a9b7e34dbbe1eb85a646e34f55d37cfcfdb3b1",
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
   "inventory": {
-    "files": 1473,
-    "sha256": "b5beda0226bb36a282773f613720fa071aeeffbc573d2a653bc0433d5fa14a99"
+    "files": 1532,
+    "sha256": "381da1fa6939ab06ec85186a1df1eb47b919476967161b57b4d43151eb95261c"
   },
   "roles": {
     "prepare": {

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 70.2 Verify ordinary fallback and joined results
+## 71.2 Verify ordinary fallback and joined results
 
 A small-input ordinary path is a correct alternative, not a fake worker.
 

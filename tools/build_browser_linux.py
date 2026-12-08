@@ -15,7 +15,7 @@ args=parser.parse_args()
 paths=[root/'LICENSE',root/'README.md',root/'Makefile']
 for folder in ['native','tools']:
     allowed={'.c','.h','.md','.json','.gdb','.txt'} if folder=='native' else {'.py','.cjs','.sh'}
-    paths.extend(p for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in allowed)
+    paths.extend(p for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and (p.suffix in allowed or (folder=='native' and p.name=='Makefile' and 'libraries' in p.parts)))
 paths.extend([root/'dist/lessons.js',root/'dist/assets/tinydb-sample.tdb'])
 paths.append(root/'dist/programs/tinydb.c')
 paths.extend(p for p in (root/'dist/manuals').rglob('*') if p.is_file())

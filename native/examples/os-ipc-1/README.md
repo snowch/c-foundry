@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 42.1 Bounded byte frame decoding
+## 43.1 Bounded byte frame decoding
 
 Define frames above a byte stream; publish a frame only when its declared bytes are complete.
 

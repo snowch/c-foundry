@@ -1,4 +1,4 @@
-# Chapter 42: Local streams, framing and bounded exchanges
+# Chapter 43: Local streams, framing and bounded exchanges
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Build a bounded frame protocol above ordered bytes, then use actual local socket
 - Observe actual full-duplex local stream and directional shutdown without assuming message boundaries.
 - Track partial progress, bounded attempts and cleanup; publish complete validated output only.
 
-## 42.1 Bounded byte frame decoding
+## 43.1 Bounded byte frame decoding
 
 Define frames above a byte stream; publish a frame only when its declared bytes are complete.
 
@@ -148,7 +148,7 @@ make example EXAMPLE=os-ipc-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.2 Local socketpair and directional shutdown
+## 43.2 Local socketpair and directional shutdown
 
 Use the same framing rule on a real connected local stream and distinguish the two directions.
 
@@ -305,7 +305,7 @@ make example EXAMPLE=os-ipc-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.3 A bounded exchange and cleanup
+## 43.3 A bounded exchange and cleanup
 
 Compose readiness, bounded progress, completion and resource ownership in one local lifecycle.
 

@@ -1,4 +1,4 @@
-# Chapter 39: File descriptors and partial I/O
+# Chapter 40: File descriptors and partial I/O
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ POSIX descriptors are integer handles for open resources; C stdio streams are li
 - Use actual bounded reads and count bytes before interpreting the result.
 - Retry interruption without losing progress; report partial transfer and stop on zero write.
 
-## 39.1 Descriptor ownership, short reads and EOF
+## 40.1 Descriptor ownership, short reads and EOF
 
 A descriptor identifies an open resource; a short positive read is not EOF.
 
@@ -123,7 +123,7 @@ make example EXAMPLE=os-fd-io-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 39.2 Recoverable interruption and partial writes
+## 40.2 Recoverable interruption and partial writes
 
 A partial write accepts some bytes even if a later call fails.
 

@@ -1,4 +1,4 @@
-# Chapter 44: Threads, lifetimes, and shared state
+# Chapter 45: Threads, lifetimes, and shared state
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Start POSIX workers using live argument objects, join before reading results, an
 - Use synchronization for shared mutable state.
 - Reproduce an interleaving without deliberately executing a C data race.
 
-## 44.1 Concurrency versus parallelism
+## 45.1 Concurrency versus parallelism
 
 Concurrency means multiple activities may be in progress. Parallelism means work actually executes simultaneously; a concurrent program may run on one CPU.
 
@@ -112,7 +112,7 @@ make example EXAMPLE=threads-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.2 Thread lifetimes and shared memory
+## 45.2 Thread lifetimes and shared memory
 
 Worker arguments and result storage must outlive every access. Returning from a scope can invalidate pointers even when the thread still runs.
 
@@ -208,7 +208,7 @@ make example EXAMPLE=threads-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 44.3 Data races and reproducible interleavings
+## 45.3 Data races and reproducible interleavings
 
 Conflicting accesses target the same memory location and at least one modifies it. A C data race occurs when conflicting accesses are in different threads, at least one is non-atomic, and neither happens before the other. A logical lost update can occur even when every access is synchronized.
 

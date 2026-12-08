@@ -2,11 +2,11 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 41.1 Poll and buffered EOF
+## 42.1 Poll and buffered EOF
 
 Readiness indicates possible progress on a descriptor, not a whole message.
 
-After [descriptor byte streams](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/1) and [mapped file visibility](https://snowch.github.io/c-foundry/#/chapter/os-mapping/2), return to pipe bytes that arrive asynchronously. POSIX poll takes an array of pollfd records, the count of records, and a timeout in milliseconds; zero asks for an immediate observation, positive values bound the requested wait, and -1 waits indefinitely. A positive return counts descriptors with reported events, zero means timeout, and -1 means error (possibly EINTR). POLLIN means input can be read without blocking in the observed state; POLLHUP reports hangup, not proof that every buffered byte has been consumed. Read the revents bits individually because event combinations vary. In this single-threaded fixture the only writer is ours. Four known bytes fit in the newly created empty pipe; we deliberately reject any unexpected short transfer. Unlike the general partial-I/O loop in chapter 39, this is a tightly controlled readiness fixture.
+After [descriptor byte streams](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/1) and [mapped file visibility](https://snowch.github.io/c-foundry/#/chapter/os-mapping/2), return to pipe bytes that arrive asynchronously. POSIX poll takes an array of pollfd records, the count of records, and a timeout in milliseconds; zero asks for an immediate observation, positive values bound the requested wait, and -1 waits indefinitely. A positive return counts descriptors with reported events, zero means timeout, and -1 means error (possibly EINTR). POLLIN means input can be read without blocking in the observed state; POLLHUP reports hangup, not proof that every buffered byte has been consumed. Read the revents bits individually because event combinations vary. In this single-threaded fixture the only writer is ours. Four known bytes fit in the newly created empty pipe; we deliberately reject any unexpected short transfer. Unlike the general partial-I/O loop in the File descriptors and partial I/O chapter, this is a tightly controlled readiness fixture.
 
 ### main.c
 

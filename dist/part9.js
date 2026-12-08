@@ -2432,7 +2432,7 @@ window.PART_NINE = {
         "browser": {
           "note": "The inline C17 runner executes independent test modules and expected data; it does not implement a continuous integrated database."
         },
-        "extension": "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 56 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.",
+        "extension": "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Maintenance chapter controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.",
         "files": {
           "main.c": "#include \"checks.h\"\nint main(void) {\n    if (!test_recovery() || !test_codec() || !test_parser()) return 1;\n    return 0;\n}\n",
           "checks.h": "#ifndef CHECKS_H\n#define CHECKS_H\n#include <stdbool.h>\nbool test_recovery(void);\nbool test_codec(void);\nbool test_parser(void);\n#endif\n",
@@ -2474,7 +2474,7 @@ window.PART_NINE = {
       "tasks": [
         "Run make example EXAMPLE=reliability-1 RUN_ONLY=1 with GCC and Clang; record both deterministic lines and observed busy attempts, compiler and target. Change WORKERS=2 in a separate draft. On a native Linux host with the supported linker, run python3 tools/check_contention.py --compiler gcc and repeat with clang to verify ordinary zero-success and controlled non-EBUSY failure; the ordinary guest example above does not require this wrapper.",
         "Run reliability-2 and compare every initialized row, nine controlled allocation failures, retained sum, and modeled read/write results. Change last=3 and explain logical vs hardware metrics.",
-        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Chapter 56 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.",
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Maintenance chapter host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.",
         "Choose Open Browser Linux and run make check-examples PART=11 with GCC and CC=clang. For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes. Report actual measurements only when executed on the specified native hardware."
       ],
       "checks": [

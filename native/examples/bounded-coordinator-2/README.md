@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 69.2 Reserve request and response slots
+## 70.2 Reserve request and response slots
 
 Bound outstanding requests plus uncollected replies, not merely queued work.
 

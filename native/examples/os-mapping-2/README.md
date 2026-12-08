@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 40.2 Private mappings and the durability boundary
+## 41.2 Private mappings and the durability boundary
 
 A private mapping can change its local bytes without changing the backing file.
 

@@ -1,4 +1,4 @@
-# Chapter 73: Retained versions and pin ownership
+# Chapter 74: Retained versions and pin ownership
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Retain complete versions of the same actual TinyDB, using the earlier typed tran
 - Compute conservative horizon and reject full retention or stale pins.
 - Stage history and journal together under one owner without publishing partial state.
 
-## 73.1 Retain complete generation copies
+## 74.1 Retain complete generation copies
 
 An earlier owned copy does not refresh after a committed edit.
 
@@ -82,7 +82,7 @@ make example EXAMPLE=retained-versions-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 73.2 Compute conservative reclamation horizon
+## 74.2 Compute conservative reclamation horizon
 
 Reclaim only generations strictly older than every active pin.
 
@@ -168,7 +168,7 @@ make example EXAMPLE=retained-versions-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 73.3 Publish whole owner state only on success
+## 74.3 Publish whole owner state only on success
 
 A single owner stages all publication, not separate success records.
 

@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 42.3 A bounded exchange and cleanup
+## 43.3 A bounded exchange and cleanup
 
 Compose readiness, bounded progress, completion and resource ownership in one local lifecycle.
 

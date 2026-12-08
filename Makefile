@@ -3,7 +3,7 @@ CFLAGS ?= -std=c17 -Wall -Wextra -Wpedantic -Werror -g -O1
 NATIVE_BUILD ?= .build/native
 NATIVE_DEMOS = hello standards counter queue tinydb
 
-.PHONY: help check-native check-native-clang sanitize tsan standards-matrix chapter exercise example check-part1 check-part2 check-examples check-structures check-numeric project check-projects serve test clean $(NATIVE_DEMOS)
+.PHONY: help check-native check-native-clang sanitize tsan standards-matrix chapter exercise example check-part1 check-part2 check-libraries check-examples check-structures check-numeric project check-projects serve test clean $(NATIVE_DEMOS)
 help:
 	@python3 tools/lab.py
 
@@ -85,6 +85,9 @@ check-projects:
 
 check-part2:
 	python3 tools/check_examples.py --part 2 --compiler '$(CC)'
+
+check-libraries:
+	python3 tools/check_building_libraries.py --compiler "$(CC)"
 
 check-examples:
 	python3 tools/check_examples.py --compiler '$(CC)' $(if $(PART),--part '$(PART)',) $(if $(filter 1,$(SANITIZE)),--sanitize,)

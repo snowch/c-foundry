@@ -2,7 +2,7 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **eleven parts, 78 chapters, and 312 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 65 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
+A browser-only C, algorithms, and database course with **eleven parts, 79 chapters, and 320 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **247 examples run inline; the remaining 73 run in Browser Linux.** Seventeen separate practice exercises provide 97 output cases.
 
 Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
@@ -77,6 +77,10 @@ The persistence lesson demonstrates creating and importing `people.tdb`. Its mat
 76 original concept diagrams support 126 selected lessons across the original nine parts. They reflow at small widths, retain readable text, and include **Diagram in words** descriptions. No external artwork or copied reference-site diagrams are included. The fgets lesson includes a fixed-size byte model with short/long input examples and manual stepping. See [the figure inventory and provenance](docs/concept-diagrams.md) and [the complete lesson review](docs/concept-diagram-review.md).
 
 Every topic has a collapsed **References and help** section with one to three curated references and a purpose for each link. Forty-four topics include an optional documentation question with a locally available answer comparison. [Finding and reading C documentation](https://snowch.github.io/c-foundry/#/chapter/first-program/6) teaches signatures, argument types, returns, errors, and standards labels using online references and a runnable printf example. Optional `man` commands illustrate an equivalent lookup on systems with manual pages; the hosted image does not include them.
+
+## Building and distributing libraries
+
+The dedicated [Chapter 38](https://snowch.github.io/c-foundry/#/chapter/building-libraries) uses actual Linux ELF tools: separate objects, static archives, PIC/shared libraries, a checked local loader, ABI-major versioning, Make/pkg-config staged distribution, and a separate TinyDB library caller. Use Browser Linux or a supported native Linux host; the inline C runner does not load ELF shared libraries. Run `make check-libraries CC=gcc` and repeat with Clang when available. Complete your already-owned TinyDB checkpoints 1 and 2 before the learner library practice.
 
 ## Portable C and numeric boundaries
 

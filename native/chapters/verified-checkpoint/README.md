@@ -1,4 +1,4 @@
-# Chapter 75: Verified checkpoint and continued replay
+# Chapter 76: Verified checkpoint and continued replay
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -9,7 +9,7 @@ Verify a fresh actual candidate before selecting base metadata and resetting onl
 - Distinguish candidate failure from selected state publication.
 - Check exact reset and subsequent transaction generation without claiming physical truncation.
 
-## 75.1 Validate fresh candidate before selection
+## 76.1 Validate fresh candidate before selection
 
 A successful save acknowledgement is not the verified candidate.
 
@@ -86,7 +86,7 @@ make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 75.2 Reset only in-memory log and continue generation
+## 76.2 Reset only in-memory log and continue generation
 
 Reset in-memory log IDs only after verified base selection; owner generation never resets.
 

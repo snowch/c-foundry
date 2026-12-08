@@ -45,10 +45,15 @@ const { chromium, expect } = require("playwright/test"),
     // Independent post-reorder oracle, not a second view derived from COURSE.
     const simd=['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch'];
     const advanced=['columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability','service-frames','local-db-service'];
+    const systems=['os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination','atomics','concurrent-storage'];
     assert.deepEqual(parts.slice(8),['SIMD programming in C','Performance engineering','Advanced TinyDB']);
-    assert.deepEqual(chapters.slice(47).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,48+i,i<7?8:i<13?9:10]));
-    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,312);
-    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,87);
+    assert.deepEqual(chapters.slice(36,38).map(c=>[c.id,c.number,c.part]),[['advanced-interfaces',37,6],['building-libraries',38,6]]);
+    assert.deepEqual(chapters[37].topics.map(t=>t.id),['1','2','3','4','5','6','7','8']);
+    assert.deepEqual(chapters[37].practices.map(p=>[p.id,p.href]),[['project-building-libraries','#/chapter/building-libraries/practice']]);
+    assert.deepEqual(chapters.slice(38,48).map(c=>[c.id,c.number,c.part]),systems.map((id,i)=>[id,39+i,7]));
+    assert.deepEqual(chapters.slice(48).map(c=>[c.id,c.number,c.part]),[...simd,'perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity',...advanced].map((id,i)=>[id,49+i,i<7?8:i<13?9:10]));
+    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,320);
+    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,88);
     await go('#/part/11');
     const checkpoint=page.locator('#foundry-lab-page .foundry-lab-intro .lab-primary');
     await expect(checkpoint).toHaveAttribute('href','#/capstone/tinydb-checkpoint-nine');
@@ -174,7 +179,7 @@ const { chromium, expect } = require("playwright/test"),
         visited++;
       }
     }
-    assert.equal(visited, 312);
+    assert.equal(visited, 320);
     // A learner-created second for loop must not change which loop the quiz asks about.
     await go('#/chapter/control-flow/3');
     const loopStarter=await page.locator('#editor').inputValue();
@@ -283,12 +288,13 @@ const { chromium, expect } = require("playwright/test"),
       'larger-programs','files-bytes','big-o','searching','sorting','recursion','strategies',
       'lists','queues','hash-tables','trees-heaps','graphs','database-foundations','tables',
       'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
-      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
+      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','advanced-declarations','advanced-objects','advanced-interfaces','building-libraries','os-processes','os-fd-io','os-mapping','os-readiness','os-ipc','os-loopback','threads','coordination',
       'atomics','concurrent-storage','simd-lanes','simd-compiler','simd-memory','simd-reductions',
       'simd-layout','simd-selection','simd-dispatch','perf-method','perf-compiler','perf-locality','perf-counters','perf-scaling','perf-intensity','columnar-pipeline','columnar-aggregates','richer-queries','typed-selection','typed-joins','multi-client','isolation','typed-transactions','bounded-coordinator','snapshot-workers','snapshots','maintenance','retained-versions','journal-replay','verified-checkpoint','reliability','service-frames','local-db-service'
     ].map(id=>'#/chapter/'+id+'/practice');
     assert.deepEqual(visitedProjects,expectedProjects);
-    assert.equal(visitedProjects.length,70);
+    assert.equal(visitedProjects.length,71);
+    assert.equal(visitedProjects.filter(href=>href!=='#/chapter/building-libraries/practice').length,70);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {
@@ -331,7 +337,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(workers, 0, "Navigation must not start the code runner");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS all 11 part overviews and legacy URLs, 78 chapters/312 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
+      "PASS all 11 part overviews and legacy URLs, 79 chapters/320 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
     );
   } finally {
     await context.close();

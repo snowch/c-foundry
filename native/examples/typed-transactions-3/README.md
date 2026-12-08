@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 68.3 Query retained and fresh owned snapshots
+## 69.3 Query retained and fresh owned snapshots
 
 A retained snapshot owns values; it is not a live view.
 

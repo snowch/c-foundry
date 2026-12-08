@@ -1,4 +1,4 @@
-# Chapter 70: Joined analytics on immutable snapshots
+# Chapter 71: Joined analytics on immutable snapshots
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -9,7 +9,7 @@ Read an immutable owned snapshot with two joined POSIX jobs by reusing the actua
 - Compose complete ordered results from independent slices and aggregate presence.
 - Check small-input ordinary fallback and exact equality before interpreting costs.
 
-## 70.1 Split aligned column slices and reassemble
+## 71.1 Split aligned column slices and reassemble
 
 Split at a logical batch boundary before launching disjoint copied jobs.
 
@@ -186,7 +186,7 @@ make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 70.2 Verify ordinary fallback and joined results
+## 71.2 Verify ordinary fallback and joined results
 
 A small-input ordinary path is a correct alternative, not a fake worker.
 

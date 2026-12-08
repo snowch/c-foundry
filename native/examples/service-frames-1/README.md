@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 77.1 Split a validated request frame
+## 78.1 Split a validated request frame
 
 An arbitrary stream read need not contain a complete frame.
 

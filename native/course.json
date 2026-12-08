@@ -1700,10 +1700,68 @@
       "status": "ready"
     },
     {
+      "id": "building-libraries",
+      "title": "Building and distributing C libraries",
+      "part": 6,
+      "number": 38,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Public headers, private objects, and separate compilation",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Static archives, symbols, and link order",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Shared objects, position-independent code, and exports",
+          "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "API, ABI, and compatible private changes",
+          "status": "ready"
+        },
+        {
+          "id": "5",
+          "title": "Loading a known local library and refusing errors",
+          "status": "ready"
+        },
+        {
+          "id": "6",
+          "title": "Incremental Make builds and staged pkg-config consumption",
+          "status": "ready"
+        },
+        {
+          "id": "7",
+          "title": "Versioned distribution and installed consumers",
+          "status": "ready"
+        },
+        {
+          "id": "8",
+          "title": "Package your TinyDB table and query modules",
+          "status": "ready"
+        }
+      ],
+      "project": "Build and distribute a reusable TinyDB table/query library with an independent caller.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "linux",
+        "reason": "Use the actual Linux ELF/POSIX compiler, linker, archiver, dynamic loader and package tools in Browser Linux or a supported native Linux host. These examples do not run in the inline ISO C runner."
+      },
+      "workspace": "native/chapters/building-libraries",
+      "command": "make chapter CHAPTER=building-libraries",
+      "status": "ready"
+    },
+    {
       "id": "os-processes",
       "title": "Processes, pipes, and child status",
       "part": 7,
-      "number": 38,
+      "number": 39,
       "topics": [
         {
           "id": "1",
@@ -1731,7 +1789,7 @@
       "id": "os-fd-io",
       "title": "File descriptors and partial I/O",
       "part": 7,
-      "number": 39,
+      "number": 40,
       "topics": [
         {
           "id": "1",
@@ -1759,7 +1817,7 @@
       "id": "os-mapping",
       "title": "Mapped files, visibility and synchronization",
       "part": 7,
-      "number": 40,
+      "number": 41,
       "topics": [
         {
           "id": "1",
@@ -1787,7 +1845,7 @@
       "id": "os-readiness",
       "title": "Readiness, nonblocking I/O and signals",
       "part": 7,
-      "number": 41,
+      "number": 42,
       "topics": [
         {
           "id": "1",
@@ -1820,7 +1878,7 @@
       "id": "os-ipc",
       "title": "Local streams, framing and bounded exchanges",
       "part": 7,
-      "number": 42,
+      "number": 43,
       "topics": [
         {
           "id": "1",
@@ -1853,7 +1911,7 @@
       "id": "os-loopback",
       "title": "IPv4 loopback TCP connections and framing",
       "part": 7,
-      "number": 43,
+      "number": 44,
       "topics": [
         {
           "id": "1",
@@ -1886,7 +1944,7 @@
       "id": "threads",
       "title": "Threads, lifetimes, and shared state",
       "part": 7,
-      "number": 44,
+      "number": 45,
       "topics": [
         {
           "id": "1",
@@ -1919,7 +1977,7 @@
       "id": "coordination",
       "title": "Locks and coordination",
       "part": 7,
-      "number": 45,
+      "number": 46,
       "topics": [
         {
           "id": "1",
@@ -1952,7 +2010,7 @@
       "id": "atomics",
       "title": "Atomics and the C memory model",
       "part": 7,
-      "number": 46,
+      "number": 47,
       "topics": [
         {
           "id": "1",
@@ -1990,7 +2048,7 @@
       "id": "concurrent-storage",
       "title": "Build a concurrent storage service",
       "part": 7,
-      "number": 47,
+      "number": 48,
       "topics": [
         {
           "id": "1",
@@ -2028,7 +2086,7 @@
       "id": "simd-lanes",
       "title": "SIMD lanes and arithmetic",
       "part": 8,
-      "number": 48,
+      "number": 49,
       "topics": [
         {
           "id": "1",
@@ -2056,7 +2114,7 @@
       "id": "simd-compiler",
       "title": "Compiler vectorization evidence",
       "part": 8,
-      "number": 49,
+      "number": 50,
       "topics": [
         {
           "id": "1",
@@ -2084,7 +2142,7 @@
       "id": "simd-memory",
       "title": "Memory bounds, alignment and masks",
       "part": 8,
-      "number": 50,
+      "number": 51,
       "topics": [
         {
           "id": "1",
@@ -2112,7 +2170,7 @@
       "id": "simd-reductions",
       "title": "Reductions and numeric order",
       "part": 8,
-      "number": 51,
+      "number": 52,
       "topics": [
         {
           "id": "1",
@@ -2140,7 +2198,7 @@
       "id": "simd-layout",
       "title": "Data layout and blocks",
       "part": 8,
-      "number": 52,
+      "number": 53,
       "topics": [
         {
           "id": "1",
@@ -2168,7 +2226,7 @@
       "id": "simd-selection",
       "title": "Selection, gather and reduction",
       "part": 8,
-      "number": 53,
+      "number": 54,
       "topics": [
         {
           "id": "1",
@@ -2196,7 +2254,7 @@
       "id": "simd-dispatch",
       "title": "Target-specific SIMD and dispatch",
       "part": 8,
-      "number": 54,
+      "number": 55,
       "topics": [
         {
           "id": "1",
@@ -2229,7 +2287,7 @@
       "id": "perf-method",
       "title": "Performance experiments and correctness",
       "part": 9,
-      "number": 55,
+      "number": 56,
       "topics": [
         {
           "id": "1",
@@ -2262,7 +2320,7 @@
       "id": "perf-compiler",
       "title": "Compiler effects and measurement",
       "part": 9,
-      "number": 56,
+      "number": 57,
       "topics": [
         {
           "id": "1",
@@ -2290,7 +2348,7 @@
       "id": "perf-locality",
       "title": "Locality and bounded traversals",
       "part": 9,
-      "number": 57,
+      "number": 58,
       "topics": [
         {
           "id": "1",
@@ -2318,7 +2376,7 @@
       "id": "perf-counters",
       "title": "Counters and profiling evidence",
       "part": 9,
-      "number": 58,
+      "number": 59,
       "topics": [
         {
           "id": "1",
@@ -2346,7 +2404,7 @@
       "id": "perf-scaling",
       "title": "Parallel scaling and work partitioning",
       "part": 9,
-      "number": 59,
+      "number": 60,
       "topics": [
         {
           "id": "1",
@@ -2374,7 +2432,7 @@
       "id": "perf-intensity",
       "title": "Arithmetic intensity and resource bounds",
       "part": 9,
-      "number": 60,
+      "number": 61,
       "topics": [
         {
           "id": "1",
@@ -2402,7 +2460,7 @@
       "id": "columnar-pipeline",
       "title": "Composing columnar operators",
       "part": 10,
-      "number": 61,
+      "number": 62,
       "topics": [
         {
           "id": "1",
@@ -2435,7 +2493,7 @@
       "id": "columnar-aggregates",
       "title": "Filtered column aggregates",
       "part": 10,
-      "number": 62,
+      "number": 63,
       "topics": [
         {
           "id": "1",
@@ -2468,7 +2526,7 @@
       "id": "richer-queries",
       "title": "Richer queries",
       "part": 10,
-      "number": 63,
+      "number": 64,
       "topics": [
         {
           "id": "1",
@@ -2501,7 +2559,7 @@
       "id": "typed-selection",
       "title": "Typed selection and access order",
       "part": 10,
-      "number": 64,
+      "number": 65,
       "topics": [
         {
           "id": "1",
@@ -2534,7 +2592,7 @@
       "id": "typed-joins",
       "title": "Typed joins and bounded work",
       "part": 10,
-      "number": 65,
+      "number": 66,
       "topics": [
         {
           "id": "1",
@@ -2572,7 +2630,7 @@
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 66,
+      "number": 67,
       "topics": [
         {
           "id": "1",
@@ -2605,7 +2663,7 @@
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 67,
+      "number": 68,
       "topics": [
         {
           "id": "1",
@@ -2638,7 +2696,7 @@
       "id": "typed-transactions",
       "title": "Typed staged transactions",
       "part": 10,
-      "number": 68,
+      "number": 69,
       "topics": [
         {
           "id": "1",
@@ -2671,7 +2729,7 @@
       "id": "bounded-coordinator",
       "title": "Bounded copied request coordinator",
       "part": 10,
-      "number": 69,
+      "number": 70,
       "topics": [
         {
           "id": "1",
@@ -2704,7 +2762,7 @@
       "id": "snapshot-workers",
       "title": "Joined analytics on immutable snapshots",
       "part": 10,
-      "number": 70,
+      "number": 71,
       "topics": [
         {
           "id": "1",
@@ -2732,7 +2790,7 @@
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 71,
+      "number": 72,
       "topics": [
         {
           "id": "1",
@@ -2765,7 +2823,7 @@
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 72,
+      "number": 73,
       "topics": [
         {
           "id": "1",
@@ -2798,7 +2856,7 @@
       "id": "retained-versions",
       "title": "Retained versions and pin ownership",
       "part": 10,
-      "number": 73,
+      "number": 74,
       "topics": [
         {
           "id": "1",
@@ -2831,7 +2889,7 @@
       "id": "journal-replay",
       "title": "Journal bytes and independent recovery",
       "part": 10,
-      "number": 74,
+      "number": 75,
       "topics": [
         {
           "id": "1",
@@ -2864,7 +2922,7 @@
       "id": "verified-checkpoint",
       "title": "Verified checkpoint and continued replay",
       "part": 10,
-      "number": 75,
+      "number": 76,
       "topics": [
         {
           "id": "1",
@@ -2892,7 +2950,7 @@
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 76,
+      "number": 77,
       "topics": [
         {
           "id": "1",
@@ -2925,7 +2983,7 @@
       "id": "service-frames",
       "title": "Bounded TinyDB wire frames",
       "part": 10,
-      "number": 77,
+      "number": 78,
       "topics": [
         {
           "id": "1",
@@ -2958,7 +3016,7 @@
       "id": "local-db-service",
       "title": "Bounded local TinyDB service",
       "part": 10,
-      "number": 78,
+      "number": 79,
       "topics": [
         {
           "id": "1",

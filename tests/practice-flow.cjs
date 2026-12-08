@@ -1,4 +1,4 @@
-const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 function setup({saved={},fail=''}={}){
  const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test/#/chapter/first-program/6',runScripts:'outside-only'}),w=dom.window;let worker,starts=0;
  w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.confirm=()=>true;w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
@@ -25,13 +25,14 @@ go('/chapter/values/5');$('#preview-content a[href="#/lesson/numbers"]').click()
 $('#check-button').click();assert.equal($('#next-button').disabled,true);t.worker().emit({type:'done',diagnostics:'',results:[{name:'case',actual:'ok',expected:'ok',pass:true}]});assert.equal(w.practiceCompletion.isDone('numbers'),false);assert.equal(w.lessonCompletion.isDone('values/5'),false);
 $('#practice-reading-complete').click();$('#practice-complete').click();assert.equal(w.lessonCompletion.isDone('values/5'),true);assert.equal(w.practiceCompletion.isDone('numbers'),true);
 const saved=Object.fromEntries(Object.keys(w.localStorage).map(key=>[key,w.localStorage.getItem(key)]));const restored=setup({saved});restored.go('/lesson/numbers');assert.equal(restored.$('#practice-complete').checked,true);assert.equal(restored.$('#practice-reading-complete').checked,true);restored.dom.window.close();
-w.localStorage.setItem('c-foundry:practice-done:v1:numbers','false');w.dispatchEvent(new w.StorageEvent('storage',{key:'c-foundry:practice-done:v1:numbers',storageArea:w.localStorage}));assert.equal($('#practice-complete').checked,false);assert.equal(w.lessonCompletion.isDone('values/5'),true);assert.equal(w.practiceCompletion.total().available,87);assert.equal(w.lessonCompletion.total().available,312);
-let projects=0;
+w.localStorage.setItem('c-foundry:practice-done:v1:numbers','false');w.dispatchEvent(new w.StorageEvent('storage',{key:'c-foundry:practice-done:v1:numbers',storageArea:w.localStorage}));assert.equal($('#practice-complete').checked,false);assert.equal(w.lessonCompletion.isDone('values/5'),true);assert.equal(w.practiceCompletion.total().available,88);assert.equal(w.lessonCompletion.total().available,320);
+let projects=0;const projectRoutes=[];
 for(const chapter of w.COURSE.chapters){
  const steps=w.authoredLessons.practices(chapter),project=steps.find(p=>p.project);if(!project)continue;
  go('/chapter/'+chapter.id+'/'+chapter.topics.at(-1).id);assert.equal($('#preview-content .chapter-practice'),null);
  assert.equal($('#preview-content .page-navigation a:last-child').getAttribute('href'),steps[0].href);
  go(project.href.slice(1));assert.equal($('#preview-content h1').textContent,project.title);assert.ok($('.practice-content'));assert.equal($('[data-lesson-complete]'),null);
+ projectRoutes.push([chapter.id,project.id,project.href,project.title]);
  const source=w.authoredLessons.projectExample(chapter),browser=!!w.authoredLessons.content[chapter.id].practicePlan&&w.authoredLessons.canRun(w.authoredLessons.content[chapter.id].topics[source.id]);
  assert.equal(!!$('#inline-editor-host .coding-panel'),browser);
  const previous=steps.at(-2)?.href||'#/chapter/'+chapter.id+'/'+chapter.topics.at(-1).id;
@@ -40,7 +41,19 @@ for(const chapter of w.COURSE.chapters){
  assert.equal($('#preview-content .page-navigation a:last-child').getAttribute('href'),next);
  assert.equal($('[data-project-complete]').checked,false);$('[data-project-complete]').click();go('/course');go(project.href.slice(1));assert.equal($('[data-project-complete]').checked,true);projects++;
 }
-assert.equal(projects,70);
+assert.equal(projects,71);
+function verifyProjectRoutes(rows){
+ assert.equal(rows.length,71);assert.equal(new Set(rows.map(row=>row[1])).size,71);
+ // Reviewed accepted #165 has exactly 70 project identities, routes and
+ // titles in this order. The extra project must not replace any old project.
+ const previous=rows.filter(row=>row[0]!=='building-libraries');assert.equal(previous.length,70);
+ assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'),'428d6d81e590a3dec23a0e25efd293dca0481159ef521f3c403e53522e1c8ac7');
+ const current=rows.filter(row=>row[0]==='building-libraries');assert.deepEqual(current,[['building-libraries','project-building-libraries','#/chapter/building-libraries/practice','Build and distribute a reusable TinyDB table/query library with an independent caller']]);
+ assert.equal(rows[rows.findIndex(row=>row[0]==='advanced-interfaces')+1][0],'building-libraries');
+}
+verifyProjectRoutes(projectRoutes);
+assert.throws(()=>verifyProjectRoutes(projectRoutes.filter(row=>row[0]!=='advanced-interfaces')));
+assert.throws(()=>verifyProjectRoutes(projectRoutes.filter(row=>row[0]!=='building-libraries')));
 // Browser Linux keeps a stable return to the project, including after a direct reload.
 go('/chapter/larger-programs/practice');const launch=$('[data-linux-command]');assert.ok(launch.getAttribute('href').endsWith('/practice'));launch.click();assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');$('#linux-return').click();assert.ok($('[data-project-complete]'));
 go('/linux/larger-programs/'+encodeURIComponent('make project PROJECT=record-store')+'/practice');assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');
@@ -101,4 +114,4 @@ verifyChangedWorkshop('queues','5','2');
 t.dom.window.close();
 const failed=setup({fail:'c-foundry:practice-done:'});failed.go('/lesson/hello');failed.$('#practice-complete').click();assert.match(failed.$('#practice-completion-note').textContent,/session only/);assert.throws(()=>failed.w.cFoundryApp.saveForRestart(),/completion/);failed.dom.window.close();
 const readingFailed=setup({fail:'c-foundry:lesson-done:'});readingFailed.$('[data-lesson-complete]').click();readingFailed.$('#preview-content .page-navigation a:last-child').click();assert.equal(readingFailed.w.location.hash,'#/lesson/hello');assert.match(readingFailed.$('#practice-reading-note').textContent,/session only/);readingFailed.dom.window.close();
-console.log('PASS reading→practice→next lesson across all 17 exercises and 70 projects, return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback');
+console.log('PASS reading→practice→next lesson across all 17 exercises, exact original 70 projects plus new library project (71), return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback');

@@ -45,6 +45,7 @@ const extendedClangFrames=Object.freeze({
  checkpoint16_reference_clang:['tinydb-service','reference',480000]
 });
 const extendedGccFrames=Object.freeze({
+ checkpoint13_reference_gcc:['tinydb-coordinator','reference'],
  checkpoint16_starter_gcc:['tinydb-service','starter'],
  checkpoint16_edited_gcc:['tinydb-service','edited'],
  journal_owner_reference_gcc:['tinydb-journal-owner','reference'],

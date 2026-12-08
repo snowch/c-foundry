@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 40.1 Mapping bounded file bytes
+## 41.1 Mapping bounded file bytes
 
 A file-backed mapping gives access to real file bytes within a checked range.
 

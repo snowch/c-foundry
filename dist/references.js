@@ -862,6 +862,7 @@
   "advanced-declarations": {"refs":["arrays","pointers","behavior"],"exerciseAt":"1","exercise":{"reference":"arrays","question":"What type does the outer array parameter adjust to?","answer":"A pointer to its first row, not a pointer to a pointer."}},
   "advanced-objects": {"refs":["malloc","memcpy","behavior"],"exerciseAt":"1","exercise":{"reference":"memcpy","question":"Which copy operation permits overlap?","answer":"memmove permits overlap; memcpy requires disjoint regions."}},
   "advanced-interfaces": {"refs":["behavior","operators"],"exerciseAt":"2","exercise":{"reference":"behavior","question":"May a variadic function read an absent argument to reject it?","answer":"No. Validate the caller contract before the variadic call."}},
+  "building-libraries": {"refs":["behavior","memory"],"exerciseAt":"8","exercise":{"reference":"memory","question":"Who owns the returned TinyDbKit handle and selected name copy?","answer":"The caller releases the successfully allocated handle through tinydbkit_close; the selected name is copied into separate caller-owned storage."}},
   "portable-c": {
     "refs": [
       "io",

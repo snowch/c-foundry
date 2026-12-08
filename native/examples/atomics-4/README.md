@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 46.4 Why volatile does not provide thread synchronization
+## 47.4 Why volatile does not provide thread synchronization
 
 volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.
 

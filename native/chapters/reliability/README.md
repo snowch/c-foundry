@@ -1,4 +1,4 @@
-# Chapter 76: Performance and reliability
+# Chapter 77: Performance and reliability
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Evaluate bounded C components with actual protected increments and schedule-depe
 - Compare equivalent initialized row layouts, controlled allocation failures, slot reuse and modeled page reads/writeback.
 - Retain independent byte, grammar and controlled failure-boundary regressions with explicit coverage and limits.
 
-## 76.1 Concurrent workloads and contention measurements
+## 77.1 Concurrent workloads and contention measurements
 
 A contention workload should preserve correctness while collecting schedule-dependent metrics. Do not require one exact interleaving to pass.
 
@@ -139,7 +139,7 @@ make example EXAMPLE=reliability-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 76.2 Cache behavior and allocation costs
+## 77.2 Cache behavior and allocation costs
 
 Allocation count, object locality, and cache behavior are different measurements. A pool can reduce allocation calls while introducing its own lifetime constraints.
 
@@ -362,7 +362,7 @@ make example EXAMPLE=reliability-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 76.3 Fault injection, fuzzing, and recovery testing
+## 77.3 Fault injection, fuzzing, and recovery testing
 
 A release suite should combine targeted regressions, generated input, and failure-boundary tests while stating what remains untested.
 
@@ -724,7 +724,7 @@ Minimize it and retain it as a deterministic regression. A preserved fixture pre
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/reliability/3). Keep both original recovery fixtures. In test_parser.c change i<=128 to i<=64 to run a smaller independently checked SELECT/incomplete pair family; expect parser_accepted=64 parser_rejected=64 with the other outputs unchanged. Inspect test_recovery.c: predict the first complete prefix for the 42 and 17 fixtures, and explain why a matching COMMIT matters. Add an independently specified fixture rather than replacing existing regressions.
 
-**Extend the example:** In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 56 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.
+**Extend the example:** In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Maintenance chapter controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.
 
 ### References and help
 
@@ -760,7 +760,7 @@ Produce a reproducible bounded release-evidence record before assembling an inte
 
 1. Run make example EXAMPLE=reliability-1 RUN_ONLY=1 with GCC and Clang; record both deterministic lines and observed busy attempts, compiler and target. Change WORKERS=2 in a separate draft. On a native Linux host with the supported linker, run python3 tools/check_contention.py --compiler gcc and repeat with clang to verify ordinary zero-success and controlled non-EBUSY failure; the ordinary guest example above does not require this wrapper.
 2. Run reliability-2 and compare every initialized row, nine controlled allocation failures, retained sum, and modeled read/write results. Change last=3 and explain logical vs hardware metrics.
-3. Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Chapter 56 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.
+3. Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Maintenance chapter host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.
 4. Choose Open Browser Linux and run make check-examples PART=11 with GCC and CC=clang. For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes. Report actual measurements only when executed on the specified native hardware.
 
 ### Check your work

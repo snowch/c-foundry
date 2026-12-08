@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 41.3 Signal dispositions and interruption policy
+## 42.3 Signal dispositions and interruption policy
 
 A signal is a notification; a handler is not a general-purpose callback.
 
