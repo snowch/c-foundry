@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 220,
+  "epoch": 221,
   "status": "RUNNING",
-  "run_id": "implementation-2026-12-07T19:32:16.000Z",
+  "run_id": "implementation-2026-12-08T01:26:42.000Z",
   "role": "implementation",
-  "started_at": "2026-12-07T19:32:16.000Z",
-  "heartbeat_at": "2026-12-07T22:29:11.000Z",
-  "expires_at": "2026-12-07T22:59:11.000Z",
+  "started_at": "2026-12-08T01:26:42.000Z",
+  "heartbeat_at": "2026-12-08T01:26:42.000Z",
+  "expires_at": "2026-12-08T01:56:42.000Z",
   "finished_at": null,
-  "outcome": "Current exact #167 source159145/tree17b63ad9. Ordinary47916178371 35 success/1 queued, all substantive including Part11a and continuity successful; independent current reference union/continuity raw PASS, complete learner union pending central final role. Native47916404636 actual builder/preflight+21/26 roles success,19 independently raw reconciled,5 active. Original GPU47916403458 independently current13/214 PASS. Actual strict library v2 failed later compiler diagnostic oracle after87 complete/88 attempted, independent raw verified same genuine exit1 bad-query GCC line21/Clang22; actual native macro behavior confirmed. Narrow compiler-specific launcher-only v3 isolated458d70f2/tree04f83af5 actual47932369258 current exact159 full build success, 140-stage guest active; no prior promotion. Scoped dual approvals current, no merge until all exact gates. #154 next after #164 actual publication.",
+  "outcome": "Current exact #167 source159145/tree17b63ad9/base16439c actual published. All four actual exact runs terminal SUCCESS: ordinary47916178371 36 success + PR deploy skip, independent full ordinary scope comment7498244065; native47916404636 all29 successful, final independent full26 raw pending; GPU47916403458 independent 13/214 PASS; strict library v3 47932369258 terminal success, independent full140 raw pending. No merge until final exact independent evidence and current checks; then actual main publication. Owner order #164→#154.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -622,7 +622,16 @@
       "revoked_at": "2026-12-07T07:34:02.000Z",
       "reason": "Schema-2 lease expired during production monitoring; prior completion not asserted. #162 independently guarded merged c8eb26a, actual main push run47754062520 terminal success; owner now explicitly prioritized verification, GPU #154, native #160, remaining curriculum.",
       "previous_blob_sha": "9ea8dfe01c4ab7676bec0c010cedeff9dcfb2314"
+    },
+    {
+      "revoked_run_id": "implementation-2026-12-07T19:32:16.000Z",
+      "role": "implementation",
+      "epoch": 220,
+      "started_at": "2026-12-07T19:32:16.000Z",
+      "revoked_at": "2026-12-08T01:26:42.000Z",
+      "reason": "Expired schema-2 lease after session interruption. Owner requests current status; all four exact #167 qualification runs now terminal success, independent final native/library raw gates and expected-head merge remaining.",
+      "previous_blob_sha": "06f738a0ee73cf0d71720b3e223e19eb6e717591"
     }
   ],
-  "updated_at": "2026-12-07T22:29:11.000Z"
+  "updated_at": "2026-12-08T01:26:42.000Z"
 }
