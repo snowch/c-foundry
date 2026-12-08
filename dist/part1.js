@@ -381,7 +381,8 @@ window.PART_ONE = {
         "extension": "In main.c, add int a = 3; and int b = 4; before printf. Set fractional = ((double)a + b) / 2; immediately before printf. Predict the first field and run. Explain how changing an operand before division preserves the fraction."
       },
       "5": {
-        "intro": "C integer types represent finite ranges. Arithmetic on unsigned int wraps modulo one more than UINT_MAX. If an ordinary int calculation produces a value outside its range, C leaves the behavior undefined.",
+        "intro": "C integer types represent finite ranges. Unsigned addition, subtraction, and multiplication can never overflow. A result outside the range 0 through UINT_MAX is reduced modulo UINT_MAX + 1, the number of values the type can hold. So counting up past UINT_MAX restarts at 0, and counting down below 0 restarts at UINT_MAX. If an ordinary int calculation produces a value outside its range, C leaves the behavior undefined.",
+        "orientation": "The C standard expresses this as reduction modulo “the number that is one greater than the largest value that can be represented”. Modulo means remainder: the stored value is the true result with whole multiples of UINT_MAX + 1 removed, so it lands back in the range 0 through UINT_MAX.",
         "explanation": "<code>&lt;limits.h&gt;</code> supplies <code>INT_MIN</code>, <code>INT_MAX</code> and <code>UINT_MAX</code>. Those limits describe values. Check signed arithmetic before evaluating an expression whose result might overflow. Defined unsigned wrap can still give an unintended array index or allocation size. <a href=\"#/chapter/c-guarantees/6\">Part 7 develops checked integer arithmetic</a>.",
         "code": "#include <stdio.h>\n#include <limits.h>\n\nint main(void) {\n    unsigned int value = 0;\n    value -= 1;\n    printf(\"%d\\n\", value == UINT_MAX);\n    return 0;\n}\n",
         "expected": "1",
