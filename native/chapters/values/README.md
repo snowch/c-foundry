@@ -321,11 +321,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 2.5 Integer ranges, signed overflow, and unsigned arithmetic
 
-C integer types represent finite ranges. Unsigned addition, subtraction, and multiplication can never overflow. A result outside the range 0 through UINT_MAX is reduced modulo UINT_MAX + 1, the number of values the type can hold. So counting up past UINT_MAX restarts at 0, and counting down below 0 restarts at UINT_MAX.
+C integer types represent finite ranges. Unsigned addition, subtraction, and multiplication can never overflow. A result outside the range 0 through UINT_MAX is reduced modulo UINT_MAX + 1, the number of values the type can hold. So counting up past UINT_MAX restarts at 0, and counting down below 0 restarts at UINT_MAX. If an ordinary int calculation produces a value outside its range, C leaves the behavior undefined.
 
 The C standard expresses this as reduction modulo “the number that is one greater than the largest value that can be represented”. Modulo means remainder: the stored value is the true result with whole multiples of UINT_MAX + 1 removed, so it lands back in the range 0 through UINT_MAX.
-
-If an ordinary int calculation produces a value outside its range, C leaves the behavior undefined.
 
 `<limits.h>` supplies `INT_MIN`, `INT_MAX` and `UINT_MAX`. Those limits describe values. Check signed arithmetic before evaluating an expression whose result might overflow. Defined unsigned wrap can still give an unintended array index or allocation size. [Part 7 develops checked integer arithmetic](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/6).
 
