@@ -22,12 +22,20 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
  const holder=d.createElement('div');d.body.append(holder);
  const intro=()=>machine.render();
  holder.innerHTML=intro();walk('/architecture','dist/architecture.js',holder);
- const routes=[];
+ const routes=[],optionalLinks=[];
  for(const id of Object.keys(machine.slices)){
   const s=machine.slices[id],[chapter,topic]=s.anchor.split('/');
   const c=w.COURSE.chapters.find(c=>c.id===chapter),t=c.topics.find(t=>t.id===topic);
   routes.push({id,route:'/architecture/'+id,source:'dist/architecture.js',render:()=>machine.render(id),embedded:false});
-  routes.push({id,route:'/chapter/'+s.anchor,source:id==='tlb'?'dist/architecture.js (embedded TLB)':id==='cache-geometry'?'dist/architecture.js (embedded cache geometry)':'dist/architecture.js (embedded)',render:()=>w.authoredLessons.render(c,t),embedded:true});
+  // Parts 1 and 2 link to the machine model as optional exploration; later parts embed it.
+  if(c.part<2)optionalLinks.push({id,route:'/chapter/'+s.anchor,c,t});
+  else routes.push({id,route:'/chapter/'+s.anchor,source:id==='tlb'?'dist/architecture.js (embedded TLB)':id==='cache-geometry'?'dist/architecture.js (embedded cache geometry)':'dist/architecture.js (embedded)',render:()=>w.authoredLessons.render(c,t),embedded:true});
+ }
+ for(const link of optionalLinks){
+  holder.innerHTML=w.authoredLessons.render(link.c,link.t);
+  assert.equal(holder.querySelector('[data-machine-model]'),null,link.route+' must not embed a machine model');
+  const optional=holder.querySelector('.machine-optional-link a[href="#/architecture/'+link.id+'"]');assert.ok(optional,link.route+' optional machine link');
+  walk(link.route,'dist/architecture.js (optional link: '+link.id+')',optional.parentElement);
  }
  // Initial states on all routes are captured before any transfer is checked.
  for(const spec of routes){
@@ -223,7 +231,6 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
    const other=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),ow=other.window,area=ow.document.querySelector('main');for(const n of ['multicore-model','multicore-evidence','multicore-ui'])ow.eval(fs.readFileSync('dist/'+n+'.js','utf8'));area.innerHTML=ow.cMulticore.render(id);const key='c-foundry:multicore-transfer:v1:'+id;ow.localStorage.setItem(key,'true');ow.dispatchEvent(new ow.StorageEvent('storage',{key,newValue:'true',storageArea:ow.localStorage}));add(route,source,id+'/transfer/storage event',area.querySelector('[data-mc-feedback]').textContent);other.window.close();
   }
  }
- const first=w.COURSE.chapters.find(c=>c.id==='first-program');holder.innerHTML=w.authoredLessons.render(first,first.topics[0]);walk('/chapter/first-program/1','dist/architecture.js (embedded)',holder.querySelector('[data-build-intro]'));
  holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after all checks',holder.querySelector('[data-machine-progress]').textContent);
  // Count wording is also exposed before transfer, after each slice, and after both.
  for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
@@ -242,11 +249,12 @@ else {
  const recorded=JSON.parse(fs.readFileSync(path,'utf8'));
  assert.deepEqual(data,recorded,'Machine audit inventory changed: review each changed item before updating ledger');
  // Re-render and execute the actual interactive paths with mutated source.
- for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales'],['Sign extension copies bit 7','Unreviewed sign extension'],['Correct. The signed value is −1','Unreviewed signed feedback'],['The header declaration did not provide a function body.','Unreviewed missing-provider explanation.'],['Correct. rows.o defines the function','Unreviewed linking feedback'],['The call pushes its continuation','Unreviewed call explanation'],['Correct. Entry 12296','Unreviewed call feedback'],['Count differs from the index; repeat the body.','Unreviewed loop movement.'],['Correct. Case A compares','Unreviewed loop feedback'],['leaq is arithmetic here, not a memory load.','Unreviewed field address explanation.'],['Correct. Each record is 12 bytes','Unreviewed layout transfer feedback'],['Base + index × record stride + member offset → predicted address','Base + record stride + member offset → predicted address'],['Choose a row and member in Model input.','Unreviewed layout input instructions.'],['A hit finds that line already in its slot','Unreviewed cache mapping rule'],['The model replaces it with line','Unreviewed cache replacement'],['The fourth is a[1][1] at offset 16','Unreviewed locality transfer'],['The next in-order addition is waiting','Unreviewed pipeline stall'],['Their last results are ready at 5 and 6','Unreviewed pipeline transfer'],['No entry maps this virtual page.','Unreviewed absent mapping.'],['The read-only mapping denies the write','Unreviewed permission transfer'],['The selected set misses, but the equal-capacity fully associative LRU shadow hits.','Unreviewed cache classification.'],['The root entry is absent; no leaf can be consulted.','Unreviewed absent root.'],['The write hits the TLB but fails permission','Unreviewed denied TLB hit'],['Correct. Offset 15 remains in block 0','Unreviewed transfer. Offset 15 remains in block 0']]){
+ for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales'],['Sign extension copies bit 7','Unreviewed sign extension'],['Correct. The signed value is −1','Unreviewed signed feedback'],['The header declaration did not provide a function body.','Unreviewed missing-provider explanation.'],['Correct. rows.o defines the function','Unreviewed linking feedback'],['The call pushes its continuation','Unreviewed call explanation'],['Correct. Entry 12296','Unreviewed call feedback'],['Count differs from the index; repeat the body.','Unreviewed loop movement.'],['Correct. Case A compares','Unreviewed loop feedback'],['leaq is arithmetic here, not a memory load.','Unreviewed field address explanation.'],['Correct. Each record is 12 bytes','Unreviewed layout transfer feedback'],['Base + index × record stride + member offset → predicted address','Base + record stride + member offset → predicted address'],['Choose a row and member in Model input.','Unreviewed layout input instructions.'],['A hit finds that line already in its slot','Unreviewed cache mapping rule'],['The model replaces it with line','Unreviewed cache replacement'],['The fourth is a[1][1] at offset 16','Unreviewed locality transfer'],['The next in-order addition is waiting','Unreviewed pipeline stall'],['Their last results are ready at 5 and 6','Unreviewed pipeline transfer'],['No entry maps this virtual page.','Unreviewed absent mapping.'],['The read-only mapping denies the write','Unreviewed permission transfer'],['The selected set misses, but the equal-capacity fully associative LRU shadow hits.','Unreviewed cache classification.'],['The root entry is absent; no leaf can be consulted.','Unreviewed absent root.'],['The write hits the TLB but fails permission','Unreviewed denied TLB hit'],['Correct. Offset 15 remains in block 0','Unreviewed transfer. Offset 15 remains in block 0']]){
   assert.ok(architectureSource.includes(before));
   const changed=inventory(architectureSource.replaceAll(before,after));
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);
-  assert.ok(changed.items.some(r=>r.route.startsWith('/chapter/')&&r.replacement.includes(after)),'embedded dynamic state not collected');
+  // Parts 1-2 models render only on their standalone route; later parts also embed them.
+  assert.ok(changed.items.some(r=>(r.route.startsWith('/chapter/')||r.route.startsWith('/architecture/'))&&r.replacement.includes(after)),'dynamic state not collected');
  }
  const contextChanged=inventory(architectureSource.replace('Return to chapter contents','Unreviewed return'));
  assert.throws(()=>assert.deepEqual(contextChanged,recorded));

@@ -16,7 +16,7 @@ The reading exporter mirrors the captions, descriptions, and model notes into th
 
 | Original figure | Lesson placements |
 | --- | --- |
-| Source becomes a runnable program | `first-program/1`, `first-program/5`, `larger-programs/1` |
+| Source becomes a runnable program | `first-program/5`, `larger-programs/1` |
 | A parameter is a separate object | `functions/2` |
 | Length is different from storage size | `arrays-strings/2` |
 | A half-open range includes lo and excludes hi | `pointers/3`, `searching/3` |

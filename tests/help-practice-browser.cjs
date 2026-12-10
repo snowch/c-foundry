@@ -20,28 +20,16 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  console.log('PASS actual Part 2 status, failure prediction, manual links and responsive layout');
  await page.goto(url+'#/chapter/first-program/6');await page.locator('.help-practice').waitFor();
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');assert.match(await page.locator('#help-manual-content').innerText(),/negative/);assert.equal(await page.locator('#help-manual-content').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await page.locator('#help-close-manual').tap();assert.equal(await page.locator('#help-manual').isVisible(),false);
- await page.locator('#help-prediction').fill('5');await page.locator('#help-failure').selectOption('negative');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/null byte/);await page.locator('#help-prediction').fill('4');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/Correct/);assert.equal(requests.some(u=>u.includes('/linux/runtime/')),false);
+ await page.locator('#help-prediction').fill('5');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/null byte/);await page.locator('#help-prediction').fill('4');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/Correct/);assert.equal(requests.some(u=>u.includes('/linux/runtime/')),false);
  await page.locator('#code-runner-open').tap();await page.locator('[data-start]').tap();await page.waitForFunction(()=>document.querySelector('#runner-summary').textContent==='Ready',null,{timeout:120000});await page.locator('[data-close]').tap();
  const run=async()=>{await page.locator('#run-button').tap();await page.waitForFunction(()=>!document.querySelector('#editor').readOnly,null,{timeout:120000});};
  await run();assert.match(await page.locator('#help-run-evidence').textContent(),/matches Console: count=4/);
  await page.locator('#help-transfer').fill('3');await page.locator('#editor').fill((await page.locator('#editor').inputValue()).replace('Hi!','C%%'));await run();assert.match(await page.locator('#help-transfer-feedback').textContent(),/matches Console: count=3/);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
- // Read the actual ERRORS section and test the separate result-first choices.
+ // ERRORS remains readable in the included manual; the exercise itself moved to the Part 2 error lessons.
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('ERRORS');assert.match(await page.locator('#help-manual-content').innerText(),/EOVERFLOW[\s\S]+EBADF/);await page.locator('#help-close-manual').tap();
- // Isolate each wrong answer and the empty-answer guard with the other fields correct.
- for(const [descriptor,overflow,success,feedback] of [
-  ['', 'overflow','success',/Choose all three/],['overflow','overflow','success',/invalid file descriptor/],
-  ['bad','bad','success',/mathematical return count/],['bad','overflow','failure',/cannot infer where the errno value came from/],
-  ['bad','overflow','success',/Correct.*origin cannot be inferred/]
- ]){
-  for(const [id,value] of [['help-error-descriptor',descriptor],['help-error-overflow',overflow],['help-error-stale',success]])await page.locator('#'+id).selectOption(value);
-  await page.locator('#help-check-errors').tap();assert.match(await page.locator('#help-errors-feedback').textContent(),feedback);
- }
- const errorsDraft=await page.locator('#editor').inputValue();
- await page.locator('.help-errors a[href="#/manual/write.2"]').tap();assert.match(await page.locator('.manual-reader h1').textContent(),/write\(2\)/);await page.goBack();
- assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#editor').inputValue(),errorsDraft);
- await page.locator('.help-posix-demo>summary').tap();assert.equal(await page.locator('#help-errors-source').textContent(),fs.readFileSync('native/demos/manual-errors.c','utf8'));
- for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);const fits=await page.locator('.help-errors select').evaluateAll(selects=>selects.every(select=>{const style=getComputedStyle(select),ctx=document.createElement('canvas').getContext('2d');ctx.font=style.font;return [...select.options].every(option=>ctx.measureText(option.textContent).width<=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-18)}));assert.equal(fits,true,'all native select labels fit at '+width);await page.locator('.help-errors').screenshot({path:`test-results/manual-errors-${width}.png`});}
- await page.reload();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');
+ assert.equal(await page.locator('.help-errors, .help-attributes, #help-failure').count(),0);
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.locator('.help-practice').screenshot({path:`test-results/manual-practice-${width}.png`});}
+ await page.reload();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');await page.screenshot({path:'test-results/help-practice-tablet.png',fullPage:true});await page.locator('#help-close-manual').tap();
 
  // Follow the actual manual section reader and the included related entry.
@@ -235,7 +223,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
 
 
 
- await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+ await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
 
  // Reuse the live guest for the File I/O lesson's source-editor journey.

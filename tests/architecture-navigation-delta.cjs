@@ -27,7 +27,26 @@ const ordinalRows=[
 const libraryDelta=JSON.parse(fs.readFileSync(libraryPath));
 assert.equal(libraryDelta.baseline,libraryBaseline);
 assert.equal(libraryDelta.scope,'Changed-only #164 ordinal labels on the exact accepted #165 machine inventory; no route, model, evidence or historic audit changes.');
+// The Parts 1-2 learner-tax change replaces embedded machine models with
+// optional links. Reverse exactly its recorded rows before the ordinal chain.
+const learnerTaxPath='docs/course-audit/architecture-learner-tax-delta.json';
+const learnerTaxRationale='Parts 1-2 teach C before machine models: replace each embedded model in those lessons with one optional link to its standalone route, and remove the lesson 1.1 build aside. Standalone models, later-part embeds, evidence and progress are unchanged.';
+function beforeLearnerTax(current){
+ const delta=JSON.parse(fs.readFileSync(learnerTaxPath));
+ assert.equal(delta.baseline,'e9bc6d0780c97c45dbb146e152603d7af53d95cc');
+ const seen=new Set();
+ for(const r of delta.items){
+  const id=key(r);assert.ok(!seen.has(id),id);seen.add(id);
+  assert.notEqual(r.original,r.replacement);assert.equal(r.disposition,disposition(r));assert.equal(r.rationale,learnerTaxRationale);
+  // Only Part 1-2 lesson routes change; standalone and later routes are untouched.
+  assert.match(r.route,/^\/chapter\/(first-program|values|control-flow|functions|arrays-strings|pointers|allocation|structured-data|larger-programs|files-bytes)\//,id);
+  assert.equal(current.get(id)??null,r.replacement,id);
+  if(r.original===null)current.delete(id);else current.set(id,r.original);
+ }
+ return current;
+}
 function beforeLibraryOrdinals(current,items=libraryDelta.items){
+ current=beforeLearnerTax(current);
  assert.deepEqual(items,ordinalRows,'Unexpected missing, extra, reordered or altered library ordinal decision');
  assert.equal(current.size,38039);
  for(const row of items){const id=key(row);assert.equal(current.get(id),row.replacement,id);current.set(id,row.original);}

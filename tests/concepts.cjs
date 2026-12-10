@@ -26,7 +26,7 @@ for(const [id,diagram] of Object.entries(w.conceptDiagrams.diagrams)){
   if(diagram.placement==='after-example'){assert.equal(reading.querySelector('.worked-example').contains(placed),true);assert.ok(reading.querySelector('.example-walkthrough').compareDocumentPosition(placed)&w.Node.DOCUMENT_POSITION_FOLLOWING);}else assert.ok(placed.compareDocumentPosition(reading.querySelector('.worked-example'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
  }
 }
-assert.equal(placements,92);assert.equal(parts.size,9);
+assert.equal(placements,91);assert.equal(parts.size,9);
 for(const input of ['','Ada\n','ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789\n','A\nB\n','é'.repeat(18),'a\0b\n']){
  const bytes=Buffer.from(input),newline=bytes.indexOf(10),count=Math.min(31,newline<0?bytes.length:newline+1),m=w.conceptDiagrams.fgetsModel(input);assert.deepEqual(Array.from(m.copied),Array.from(bytes.subarray(0,count)));assert.deepEqual(Array.from(m.remaining),Array.from(bytes.subarray(count)));assert.equal(m.total,count?count+1:0);
 }

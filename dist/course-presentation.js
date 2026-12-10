@@ -790,7 +790,7 @@
     const prompt = window.authoredLessons.content[chapter]?.topics[topic]?.prediction;
     host.insertAdjacentHTML(
       "beforebegin",
-      `<label class="prediction-label" for="course-prediction">${project ? "Your next test prediction" : "Your prediction for Try a change"} (optional)</label><textarea id="course-prediction" rows="2" placeholder="${project ? "Name a test case and its expected result." : "Name the change above and the output you expect."}"></textarea>`,
+      `<label class="prediction-label" for="course-prediction">${project ? "Your next test prediction" : "What will Console show when you run this program?"} (optional)</label><textarea id="course-prediction" rows="2" placeholder="${project ? "Name a test case and its expected result." : ""}"></textarea>`,
     );
     const field = $("course-prediction");
     if (prompt) {

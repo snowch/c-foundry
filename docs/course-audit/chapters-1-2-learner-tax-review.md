@@ -221,3 +221,107 @@ repeated text.
 3. Content edits in `dist/part1.js` for the other lessons (S4–S6 and the lesson notes).
 4. Decide on 1.5 (merge or slim). This is the only change that affects the
    course structure, the lesson counts and the README totals.
+
+## Implementation — 2026-12-10
+
+Implemented on top of `e9bc6d0`. Lesson 1.5 used **Proposal B** (slim, keep
+the lesson), so lesson counts, routes and saved progress keys are unchanged.
+
+### Shared changes (all parts)
+
+- **S1** `dist/readings.js`: the worked-example instruction is now "Choose
+  **Run code** and read the output in **Console**." Restore starter and Undo
+  replacement are explained once, in 1.1. The multi-file sentence stays for
+  multi-file lessons.
+- **S2** `dist/readings.js`: **Try a change** always follows the run and
+  "How the original example works", followed by **Jump to code**. The default
+  prediction label (`dist/course-presentation.js`) now asks about the run
+  ("What will Console show when you run this program?") instead of referring
+  to a section that is no longer above it.
+- **S3** `dist/readings.js`: line breaks in an authored `tryit` render as a
+  numbered `<ol class="try-steps">`. Existing single-paragraph tasks in other
+  chapters render as before.
+- **S7** `dist/architecture.js`: in Parts 1–2, machine models are linked
+  ("Optional: <model> on the machine →") instead of embedded. The 1.1
+  build-intro aside is removed. Later parts still embed their models.
+
+### Preservation map
+
+| Removed or changed | Unique value | Where it is now |
+|---|---|---|
+| 1.1 "How the browser builds this program" panel and `first-build` diagram | Build stages | 1.5 diagram "Source becomes a runnable program"; Chapter 9 build lessons; `#/architecture/build` |
+| 1.1 check on linking | none at this point (linking is not taught yet) | Replaced by a transfer check on a failed build (missing quote) |
+| 1.2 source-step model | Ordering of two calls | The actual run and the swap edit show it; walkthrough retained |
+| 1.2 sentence on printf's return value | Teaches printf's return value | 1.6 (its topic) |
+| 1.3 printf(3) SYNOPSIS / puts(3) sentences | Manual reading | 1.6 and its optional reading map; 1.3 extension still points to puts(3) |
+| 1.4 warning, linking and manual-section sentences | Linking and declarations | Chapter 9 (separate compilation), 1.6 |
+| 1.5 message edit and Export step | Editing (repeat of 1.1); Export | 1.1; Export is an optional step in 1.4 (chapter outcome kept) |
+| 1.5 Browser Linux / STANDARDS pitfall | Environment scope | Execution and setup guide; 1.6 |
+| 1.6 failure dropdown | Failure rule | One sentence in section 2 |
+| 1.6 section 5, ERRORS / errno / EBADF / EOVERFLOW (3 dropdowns, POSIX demo link) | Return value before errno | `larger-programs/5`, `files-bytes/1` (EBADF, saving errno); ERRORS still readable in the included manual; native demo unchanged in the chapter's Linux guide |
+| 1.6 section 6, ATTRIBUTES / MT-Safe (2 dropdowns) | Thread-safety marking | `threads/3`, `concurrent-storage/1,3`; manual note and `#/reference/manual-attributes` unchanged |
+| 1.6 section 7 numbering | — | Same content as an optional disclosure, "Optional: what the other manual sections are for" |
+| 2.1 range key point and two forward links | Minimum int range | 2.5 (ranges); Part 7 portable widths |
+| 2.1 0.1 → 0.5 change step | Floating-point approximation | Extend the example (optional); walkthrough unchanged |
+| 2.2 source-step model | Stored values per statement | Static table of the same four states |
+| 2.3 evaluation-order pitfall and Part 7 link | Undefined behaviour | Part 7 `c-guarantees` |
+| 2.4 float-to-int conversion pitfall | Range checks before conversion | Part 7 numeric boundaries |
+| 2.4 Restore starter between steps | none | Two consecutive edits |
+| 2.5 embedded `width` machine model (8-option dropdown, 16 checks) | Sign versus zero extension | `#/architecture/width`, linked from the lesson |
+| 2.5 4-bit table row 0 − 2 = 14 | Answered the change step in advance | Learner works it out in step 3 |
+| Check questions in 1.2, 2.2, 2.3, 2.4, 2.5 that repeated the example | — | Transfer questions with new values |
+
+### Measured after (Chromium, same method as above)
+
+| Lesson | Desktop before → after | Phone before → after | Words before → after |
+|---|---|---|---|
+| 1.1 | 3.6 → 3.3 | 5.0 → 4.6 | 370 → 333 |
+| 1.2 | 4.3 → 3.5 | 5.9 → 4.9 | 490 → 371 |
+| 1.3 | 3.5 → 3.4 | 5.0 → 4.8 | 405 → 338 |
+| 1.4 | 3.5 → 3.4 | 5.1 → 5.0 | 426 → 366 |
+| 1.5 | 3.8 → 3.6 | 5.7 → 5.3 | 457 → 381 |
+| 1.6 | 6.3 → 4.5 | 10.7 → 6.9 | 1094 → 595 |
+| 2.1 | 4.3 → 4.0 | 6.4 → 5.6 | 498 → 367 |
+| 2.2 | 4.3 → 3.7 | 6.1 → 5.7 | 457 → 378 |
+| 2.3 | 3.4 → 3.3 | 4.9 → 4.8 | 392 → 359 |
+| 2.4 | 3.7 → 3.7 | 5.3 → 5.1 | 407 → 357 |
+| 2.5 | 7.0 → 4.3 | 11.5 → 6.3 | 969 → 457 |
+
+Dropdowns in lesson content: 7 → 0 (the included manual's own section
+selector appears only after **Open printf(3)**). Step-through models in
+Chapters 1–2: 3 → 0. These are interface measurements, not evidence of
+learning effectiveness.
+
+### Ledgers and tests
+
+- `chapter-01.json` and `chapter-02.json` record every changed sentence as
+  rewrite, add or remove against the existing baseline. New and changed
+  items use the `learnerTax` rationale.
+- `shared-manual-navigation.json` was regenerated with
+  `tests/manual-navigation-audit.cjs --write`, which reproduces the previous
+  ledger exactly at `e9bc6d0`. The course-notes pages quote the changed
+  pitfalls.
+- `architecture-pilot.json` records the optional links on Part 1–2 lesson
+  routes in place of the embedded models (8,149 embedded-state rows removed,
+  24 link rows added). The new `architecture-learner-tax-delta.json` records
+  exactly those rows; `tests/architecture-navigation-delta.cjs` reverses it
+  before the existing chain, and the existing hash confirms the prior
+  inventory is restored exactly.
+- Regenerated with their own tools, each checked to be a no-op at
+  `e9bc6d0` first: `coverage.md` (`tools/report_course_audit.cjs --write`),
+  `native-runtime.json` (`tests/native-runtime-audit.cjs --write`), the
+  Chapter 1–2 native READMEs (`tools/sync_readings.cjs`) and the Browser
+  Linux bundle (`tools/build_browser_linux.py`).
+- Tests that exercised removed elements now assert their absence and keep
+  the remaining behaviour: the 1.2 trace, the 1.6 ERRORS/ATTRIBUTES quizzes
+  and the failure dropdown. The source-step mutation check moved from
+  Chapter 1 to Chapter 3.
+
+### Not changed
+
+- Lesson 1.5 is kept (Proposal A, merging it into 1.1, would change the
+  course structure).
+- The README's diagram counts already differed from the data before this
+  change and were left as they are.
+- The other 15 machine-model anchors were only checked for Parts 1–2
+  placement, not reviewed lesson by lesson.
