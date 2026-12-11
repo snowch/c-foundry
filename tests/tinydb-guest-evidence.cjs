@@ -37,6 +37,7 @@ const extendedClangFrames=Object.freeze({
  checkpoint15_starter_clang:['tinydb-journal','starter'],
  checkpoint15_edited_clang:['tinydb-journal','edited'],
  checkpoint15_reference_clang:['tinydb-journal','reference'],
+ checkpoint11_reference_clang:['tinydb-operators','reference'],
  checkpoint13_reference_clang:['tinydb-coordinator','reference'],
  journal_owner_edited_clang:['tinydb-journal-owner','edited'],
  journal_owner_reference_clang:['tinydb-journal-owner','reference'],
@@ -46,6 +47,7 @@ const extendedClangFrames=Object.freeze({
 });
 const extendedGccFrames=Object.freeze({
  checkpoint13_reference_gcc:['tinydb-coordinator','reference'],
+ checkpoint11_reference_gcc:['tinydb-operators','reference'],
  checkpoint16_starter_gcc:['tinydb-service','starter'],
  checkpoint16_edited_gcc:['tinydb-service','edited'],
  journal_owner_reference_gcc:['tinydb-journal-owner','reference'],
@@ -55,6 +57,11 @@ function guestFrameWait(label,timeout,fields){
  if(label==='checkpoint7_edited'){
   assert.equal(timeout,240000,'Unexpected original bounded recovery frame timeout');
   assert.deepEqual(fields,{project:'tinydb-recovery',phase:'edited'},'Unexpected combined recovery frame identity');
+  return 360000;
+ }
+ if(label==='restored_contract_tinydb-service'){
+  assert.equal(timeout,240000,'Unexpected original bounded restored service contract timeout');
+  assert.deepEqual(fields,{project:'tinydb-service',phase:'contract'},'Unexpected restored service contract identity');
   return 360000;
  }
  if(Object.hasOwn(extendedGccFrames,label)){
