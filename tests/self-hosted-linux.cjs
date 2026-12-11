@@ -168,10 +168,10 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    });
    await journey.run('os',async()=>{
    const osReport={stages:[],lastCompleted:null};
-   for(const cc of ['gcc','clang']){
+   for(const cc of mode==='os-gcc'?['gcc']:mode==='os-clang'?['clang']:['gcc','clang']){
     await verifyGuestOsChecks(send,frame,osReport,cc);
    }
-   console.log('PASS real guest GCC/Clang POSIX and loopback originals, edits and independent controls');
+   console.log('PASS real guest '+(mode==='os-gcc'?'GCC':mode==='os-clang'?'Clang':'GCC/Clang')+' POSIX and loopback originals, edits and independent controls');
    });
    await journey.run('architecture',async()=>{
    await send('cd /root/work/c-foundry && python3 tools/check_machine_build.py --compiler gcc && python3 tools/check_machine_build.py --compiler clang && echo __BUILD_ARTIFACTS_PASSED__');

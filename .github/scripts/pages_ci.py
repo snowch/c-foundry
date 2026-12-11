@@ -23,7 +23,9 @@ GUEST_SHARDS = {
     "guest-upload-checks": GUEST_LOCAL[0],
     "guest-simd-checks": GUEST_LOCAL[1] + ("simd",),
     "guest-performance-checks": GUEST_LOCAL[1] + ("performance",),
-    "guest-os-checks": GUEST_LOCAL[1] + ("os",),
+    # Each compiler's eleven POSIX/loopback commands run in their own guest.
+    "guest-os-gcc-checks": GUEST_LOCAL[1] + ("os-gcc",),
+    "guest-os-clang-checks": GUEST_LOCAL[1] + ("os-clang",),
     "guest-architecture-checks": GUEST_LOCAL[1] + ("machine",),
     "guest-checks": GUEST_LOCAL[1] + ("tinydb-learner",),
     "guest-reference-checks": GUEST_LOCAL[1] + ("tinydb-reference",),

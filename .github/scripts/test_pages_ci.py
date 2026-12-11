@@ -29,7 +29,8 @@ class PagesCI(unittest.TestCase):
             "guest-upload-checks": [["node", "tests/linux-upload-guest.cjs"]],
             "guest-simd-checks": [["node", "tests/self-hosted-linux.cjs", "c", "simd"]],
             "guest-performance-checks": [["node", "tests/self-hosted-linux.cjs", "c", "performance"]],
-            "guest-os-checks": [["node", "tests/self-hosted-linux.cjs", "c", "os"]],
+            "guest-os-gcc-checks": [["node", "tests/self-hosted-linux.cjs", "c", "os-gcc"]],
+            "guest-os-clang-checks": [["node", "tests/self-hosted-linux.cjs", "c", "os-clang"]],
             "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "machine"]],
             "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-learner"]],
             "guest-reference-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb-reference"]],
@@ -425,7 +426,7 @@ class PagesCI(unittest.TestCase):
         self.assertNotIn("npm run build",learner);self.assertNotIn("actions/cache@",learner)
         package_needs = ("static-checks", "browser-checks", "guest-checks", "guest-reference-checks",
                          "guest-upload-checks", "guest-simd-checks", "guest-performance-checks",
-                         "guest-os-checks", "guest-architecture-checks", "guest-help-checks")
+                         "guest-os-gcc-checks", "guest-os-clang-checks", "guest-architecture-checks", "guest-help-checks")
         self.assertCountEqual(package_needs, JOB_NAMES)
         package, steps = job("test-and-package", 5, package_needs, True)
         self.assertEqual(list(steps), ["Check out source", "Require every shard to succeed with identical tested site",
@@ -700,7 +701,7 @@ class PagesCI(unittest.TestCase):
         # Hosted learner dependencies are independently verified above.
         original_modes = [command[-1] for command in GUEST_SHARDS.values()
                         if command[:3] == GUEST_LOCAL[1]]
-        self.assertCountEqual(original_modes, ["simd", "performance", "os", "machine", "tinydb-learner", "tinydb-reference"])
+        self.assertCountEqual(original_modes, ["simd", "performance", "os-gcc", "os-clang", "machine", "tinydb-learner", "tinydb-reference"])
 
     def assert_independent_simd_application_watchdog(self, runner):
         block = runner.split("await journey.run('simd-foundations',async()=>{", 1)[1].split(
@@ -738,7 +739,9 @@ class PagesCI(unittest.TestCase):
         os = remainder.split("await journey.run('architecture',async()=>{", 1)[0]
         compiler_loop = "for(const cc of ['gcc','clang']){"
         self.assertEqual(perf.count(compiler_loop), 1)
-        self.assertEqual(os.count(compiler_loop), 1)
+        os_loop = "for(const cc of mode==='os-gcc'?['gcc']:mode==='os-clang'?['clang']:['gcc','clang']){"
+        self.assertEqual(os.count(os_loop), 1)
+        self.assertNotIn(compiler_loop, os)
         self.assertEqual(re.findall(
             r"runTinydbStage\(send,frame,perfReport,'([^']+)'(\+cc)?,'([^']+)'(\+cc)?,(\d+),([^\n]+)",
             perf), [
@@ -754,7 +757,7 @@ class PagesCI(unittest.TestCase):
         self.assertIn("\n   }\n   await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls'", perf)
         self.assertNotIn("tools/check_os_", runner)  # all delegated to one checked helper
         self.assertNotIn("verifyGuestOsChecks(", perf)
-        self.assertIn(compiler_loop + "\n    await verifyGuestOsChecks(send,frame,osReport,cc);\n   }", os)
+        self.assertIn(os_loop + "\n    await verifyGuestOsChecks(send,frame,osReport,cc);\n   }", os)
         self.assertEqual(runner.count("verifyGuestOsChecks("), 1)
         self.assertNotIn("runTinydbStage(", os)
 
@@ -768,7 +771,12 @@ class PagesCI(unittest.TestCase):
             runner.replace("await verifyGuestOsChecks(send,frame,osReport,cc);",
                            "await verifyGuestOsChecks(send,frame,osReport,cc);\n    await verifyGuestOsChecks(send,frame,osReport,cc);"),
             runner.replace("tools/check_performance_d2.py", "tools/check_os_fd_io.py"),
+            # Each hosted OS compiler job must run exactly its own compiler.
+            runner.replace("mode==='os-clang'?['clang']", "mode==='os-clang'?['gcc']"),
+            runner.replace("mode==='os-gcc'?['gcc']", "mode==='os-gcc'?['gcc','clang']"),
+            runner.replace(":['gcc','clang']){\n    await verifyGuestOsChecks", ":['gcc']){\n    await verifyGuestOsChecks"),
         ):
+            self.assertNotEqual(changed, runner)
             with self.assertRaises(AssertionError):
                 self.assert_independent_performance_os_mapping(changed)
 
@@ -812,15 +820,15 @@ class PagesCI(unittest.TestCase):
             self.assertIn("site: ${{ steps.verified-site.outputs.site }}", section)
             self.assertIn("EXPECTED_SITE: ${{ steps.original-site.outputs.site }}", section)
             self.assertIn("name: " + name + "-evidence", section)
-        for name in ("guest-performance-checks", "guest-os-checks"):
+        for name in ("guest-performance-checks", "guest-os-gcc-checks", "guest-os-clang-checks"):
             section = sections[name]
             self.assertIn("timeout-minutes: 90", section)
             # OS and performance are peers, not sequential needs or an
             # optional/matrix-filtered job. Their test step itself is mandatory.
             self.assertNotRegex(section, r"(?m)^    (needs|strategy):")
             self.assertRegex(section, r"(?m)^      - name: Verify real [^\n]+\n        run: python3 \.github/scripts/pages_ci\.py run " + name + "$")
-        self.assertEqual(len(JOB_NAMES), 10)
-        self.assertEqual(len(SITE_JOBS), 9)
+        self.assertEqual(len(JOB_NAMES), 11)
+        self.assertEqual(len(SITE_JOBS), 10)
         gate = sections["test-and-package"]
         needs = re.search(r"^    needs: \[([^]]+)\]", gate, re.M)
         self.assertIsNotNone(needs)
@@ -836,17 +844,19 @@ class PagesCI(unittest.TestCase):
         self.assert_workflow_shards_and_gate(workflow)
         # A successful command on the wrong shard or two performance jobs
         # is not complete coverage, even if site fingerprints are identical.
-        swapped = workflow.replace("pages_ci.py run guest-os-checks", "pages_ci.py run SWAPPED_OS")
-        swapped = swapped.replace("pages_ci.py run guest-performance-checks", "pages_ci.py run guest-os-checks")
-        swapped = swapped.replace("pages_ci.py run SWAPPED_OS", "pages_ci.py run guest-performance-checks")
+        swapped = workflow.replace("pages_ci.py run guest-os-gcc-checks", "pages_ci.py run SWAPPED_OS")
+        swapped = swapped.replace("pages_ci.py run guest-os-clang-checks", "pages_ci.py run guest-os-gcc-checks")
+        swapped = swapped.replace("pages_ci.py run SWAPPED_OS", "pages_ci.py run guest-os-clang-checks")
         for changed in (
             swapped,
-            workflow.replace("pages_ci.py run guest-os-checks", "pages_ci.py run guest-performance-checks"),
-            workflow.replace("guest-performance-checks, guest-os-checks,", "guest-performance-checks,"),
-            workflow.replace("  guest-os-checks:\n", "  guest-os-checks:\n    if: false\n"),
-            workflow.replace("        run: python3 .github/scripts/pages_ci.py run guest-os-checks",
-                             "        if: false\n        run: python3 .github/scripts/pages_ci.py run guest-os-checks"),
-            workflow.replace("name: guest-os-checks-evidence", "name: guest-performance-checks-evidence"),
+            workflow.replace("pages_ci.py run guest-os-clang-checks", "pages_ci.py run guest-os-gcc-checks"),
+            workflow.replace("pages_ci.py run guest-os-gcc-checks", "pages_ci.py run guest-performance-checks"),
+            workflow.replace("guest-os-gcc-checks, guest-os-clang-checks,", "guest-os-gcc-checks,"),
+            workflow.replace("guest-os-gcc-checks, guest-os-clang-checks,", "guest-os-clang-checks,"),
+            workflow.replace("  guest-os-clang-checks:\n", "  guest-os-clang-checks:\n    if: false\n"),
+            workflow.replace("        run: python3 .github/scripts/pages_ci.py run guest-os-gcc-checks",
+                             "        if: false\n        run: python3 .github/scripts/pages_ci.py run guest-os-gcc-checks"),
+            workflow.replace("name: guest-os-clang-checks-evidence", "name: guest-os-gcc-checks-evidence"),
         ):
             with self.assertRaises(AssertionError):
                 self.assert_workflow_shards_and_gate(changed)

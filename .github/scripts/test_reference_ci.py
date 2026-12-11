@@ -245,7 +245,7 @@ class PackageLineageTests(unittest.TestCase):
         changed["guest-checks"]["result"]="skipped"
         with self.assertRaises(ValueError):self.verify(changed)
         changed=copy.deepcopy(self.needs)
-        changed["guest-os-checks"]["outputs"]["site"]="0"*64
+        changed["guest-os-gcc-checks"]["outputs"]["site"]="0"*64
         with self.assertRaises(ValueError):self.verify(changed)
         changed=copy.deepcopy(self.needs);del changed["static-checks"]
         with self.assertRaises(ValueError):self.verify(changed)

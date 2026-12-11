@@ -131,3 +131,24 @@ sizes. Do not claim the 25–45 minute goal until evidence supports it.
   controls remain mandatory. No heavy guest build or new hosted run was
   started on this preview. The whole local browser/guest matrix, independent
   review and exact integrated hosted success remain pending.
+
+## December 2026: one OS job per compiler
+
+`guest-os-checks` ran all 11 POSIX/loopback commands with GCC, then the same 11 with Clang, in one guest. Over the observed main and PR runs it took 40–55 minutes, second only to learner-continuity. On main run 47963291933 the GCC half took about 19 minutes and the Clang half about 20. On run 48816546757 they took 26 and 27.
+
+It is now two required peer jobs:
+
+| Job | Command | Commands run |
+|---|---|---|
+| `guest-os-gcc-checks` | `node tests/self-hosted-linux.cjs c os-gcc` | the 11 `os_*_gcc` frames |
+| `guest-os-clang-checks` | `node tests/self-hosted-linux.cjs c os-clang` | the 11 `os_*_clang` frames |
+
+Each job repeats the bootstrap in its own fresh guest, as every other shard already does. Labels, commands, per-frame waits, marker assertions and evidence files are unchanged. The OS compiler loop selects exactly one compiler for `os-gcc`/`os-clang` and both for the local `os`, `architecture` and `all` modes. `test-and-package` requires both jobs, with identical site bytes. Policy tests reject:
+- a missing or swapped job;
+- a job that runs the wrong compiler or both compilers;
+- a disabled test step;
+- a shared evidence name.
+
+The `self-hosted-linux.cjs` edit keeps its line count, because the learner runners extract fixed line ranges from it. Its helper hash pins are updated in the learner and reference plans.
+
+Expected effect: about 20–27 minutes per OS job, plus about 2 minutes of repeated setup. This takes the OS journeys off the critical path. It does not by itself shorten the whole run, because learner-continuity (46–58 minutes) is still the longest job.
