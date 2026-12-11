@@ -54,7 +54,7 @@ function verifyBootstrap(report,nonces){
 }
 function restoredPlan(){
  const edit=modules().map(([project])=>entry('restored_edit_'+project,30000,{project,phase:'edit'}));
- const contracts=range.lanePlans.flatMap(range.projects).map(project=>entry('restored_contract_'+project,240000,{project,phase:'contract'}));
+ const contracts=range.lanePlans.flatMap(range.projects).map(project=>entry('restored_contract_'+project,project==='tinydb-service'?360000:240000,{project,phase:'contract'}));
  return [...edit,...contracts];
 }
 function verifyRestoredFrames(report,nonces){

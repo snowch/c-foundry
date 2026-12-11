@@ -8,7 +8,8 @@ const extendedWaitLabels=new Set([
  'checkpoint16_starter_gcc','checkpoint16_edited_gcc',
  'checkpoint13_starter_clang','checkpoint13_edited_clang','checkpoint13_reference_clang','checkpoint13_reference_gcc',
  'journal_owner_edited_clang','journal_owner_reference_clang',
- 'checkpoint15_reference_clang','journal_owner_reference_gcc','checkpoint16_reference_gcc'
+ 'checkpoint15_reference_clang','journal_owner_reference_gcc','checkpoint16_reference_gcc',
+ 'checkpoint11_reference_gcc','checkpoint11_reference_clang'
 ]);
 const serviceClangLabels=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang','checkpoint16_reference_clang']);
 const expectedWait=(label,oldMs)=>serviceClangLabels.has(label)?480000:extendedWaitLabels.has(label)?360000:oldMs;
@@ -282,7 +283,7 @@ console.log('PASS exact local service frames, capacity, acknowledgement and jour
    async waitForFunction(fn,markers,options){
     const want=wanted[index++];
     assert.ok(want);
-    assert.equal(options.timeout,want.phase==='edit'?30000:240000);
+    assert.equal(options.timeout,want.phase==='edit'?30000:want.project==='tinydb-service'?360000:240000);
     if(want.phase==='edit'){
      assert.equal(opened,false);
      assert.ok(command.includes(want.digest));
@@ -498,6 +499,16 @@ assert.throws(()=>assertEarlyReference('unknown',[]),/Unknown early/);
   assert.equal(artifact.lastCompleted,null);assert.equal(artifact.stages[0].exitCode,1);
   assert.equal(artifact.stages[0].transcriptTail,raw);assert.match(artifact.stages[0].failure,/did not pass/);
   console.log('PASS failed restored contract retains raw evidence and does not advance lastCompleted');
+  // Only the measured restored service contract gains margin, and only with its exact identity and original bound.
+  const sent=[];
+  for(const [timeout,fields] of [[360000,{project:'tinydb-service',phase:'contract'}],[240000,{project:'tinydb-journal',phase:'contract'}],[240000,{project:'tinydb-service',phase:'contract',compiler:'gcc'}]])
+   await assert.rejects(runTinydbStage(async c=>sent.push(c),fake,{stages:[],lastCompleted:null},'restored_contract_tinydb-service','true',timeout,fields,path.join(tmp,'wrong-'+sent.length+'.json')),/restored service contract/);
+  assert.equal(sent.length,0);
+  let waited;
+  const timed={...fake,async waitForFunction(fn,markers,options){waited=options.timeout;return fake.waitForFunction(fn,markers,options);}};
+  await assert.rejects(runTinydbStage(async()=>{},timed,{stages:[],lastCompleted:null},'restored_contract_tinydb-service','false',240000,{project:'tinydb-service',phase:'contract'},path.join(tmp,'service.json')),/did not pass/);
+  assert.equal(waited,360000);
+  console.log('PASS restored service contract wait is 360s only for its exact identity and original 240s bound');
  }finally{await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(error=>{console.error(error);process.exitCode=1});
 

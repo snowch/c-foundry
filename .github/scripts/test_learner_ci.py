@@ -88,6 +88,7 @@ a.deepEqual(plans.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint7_edi
 a.deepEqual(selected.filter(x=>x[1]===360000).map(x=>x[0]).sort(),['checkpoint11_edited_clang','checkpoint13_edited_clang','checkpoint14_edited_clang','checkpoint15_edited_clang','journal_owner_edited_clang'].sort());
 a.deepEqual(plans.filter(x=>x[1]===480000).map(x=>x[0]).sort(),['checkpoint16_edited_clang','checkpoint16_starter_clang']);
 a.deepEqual(selected.filter(x=>x[1]===480000).map(x=>x[0]),['checkpoint16_edited_clang']);
+a.deepEqual(raw.restoredPlan().filter(x=>x.timeout!==30000&&x.timeout!==240000).map(x=>[x.label,x.timeout,x.fields]),[['restored_contract_tinydb-service',360000,{project:'tinydb-service',phase:'contract'}]]);
 const wanted=(rows,label,t,continuity=false)=>{const row=rows.find(x=>x[0]===label);a.equal(row[1],t);return raw.entry(label,row[1],raw.lateFields(label,continuity));};
 const combined=wanted(plans,'checkpoint7_edited',360000),single=wanted(selected,'checkpoint7_edited',240000,true);
 a.deepEqual(combined.fields,{project:'tinydb-recovery',phase:'edited'});a.deepEqual(single.fields,{project:'tinydb-recovery',phase:'edited',compiler:'clang'});

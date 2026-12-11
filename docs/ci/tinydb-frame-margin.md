@@ -9,3 +9,17 @@ Observed actual runs on the prior accepted source:
 - Additional actual successful late Clang frames approached the old four-minute boundary: CP13 starter 212.722 seconds, CP13 reference 227.007 seconds, journal owner edited 213.127 seconds; CP16 starter 199.079, edited 234.527, reference 208.886 seconds. These are observed hosted frame times, not extrapolated acceptance or causal speedup.
 
 Use a finite six-minute (360000 ms) host frame wait only for eight exact named Clang project roles: checkpoint 13 starter/edited/reference, journal owner edited/reference, checkpoint 16 starter/edited/reference. The label, project, phase, compiler and original 240000 ms bound must agree. Every other existing host frame timeout remains unchanged, as do the guest project's 15-second executable test timeout and required learner 160-minute/reference 90-minute job caps. A missing, nonzero, contradictory, duplicate or incorrect completed result is still a failure; no automatic retry or test-result/object cache is introduced. All original commands, independent correctness assertions, cumulative archive and fresh restore role contracts, required contexts and actual exact integrated-head gate remain mandatory. Focused fixture tests check both recorded and actual supplied wait values and fail-closed output/exit/role behavior; they are synthetic controls, not actual guest execution evidence.
+
+## December 2026 near-limit review
+
+Source: the `TinyDB <label>: exit=… elapsed=… ms` lines from 217 guest job logs (learner ranges, learner continuity and reference shards) in 28 runs from 2026-12-07 to 2026-12-11. Ratios compare the slowest *successful* frame with its current host wait.
+
+| Frame | Role | Passing runs | Slowest pass | Median | Old wait | Timeouts seen |
+|---|---|---|---|---|---|---|
+| `restored_contract_tinydb-service` | continuity fresh restore | 11 | 230.0 s (0.96) | 161.0 s | 240 s | 1 (run 48816546757, attempt 1) |
+| `checkpoint11_reference_clang` | reference query | 20 | 225.5 s (0.94) | 147.0 s | 240 s | 1 (run 48811434571, attempt 1) |
+| `checkpoint11_reference_gcc` | reference query | 21 | 219.6 s (0.91) | 127.5 s | 240 s | 0 |
+
+These three frames now wait 360 s (360000 ms). The change is in `tests/tinydb-guest-evidence.cjs`. Each frame must still arrive with its exact label, project, phase and compiler, and with the original 240 s bound. All other frames keep their waits. The next closest is `checkpoint10_edited_clang` in continuity, at 0.89. All of these stay the same: commands, result assertions, the guest's 15 s test timeout, job caps and the fail-closed raw-frame checks (`raw-integrity.cjs`, `reference_plan.json`).
+
+Not widened: `checkpoint13_reference_gcc` timed out twice as the first frame of the coordination shard. Once was at its old 240 s wait (run 47907128366) and once at its current 360 s (run 48811434571). Its successful median is 128 s. A run that does not finish even at about three times its median looks like a stalled guest, not a slow compile, so a longer wait is unlikely to help. It needs its own investigation, for example capturing the guest transcript at the timeout.

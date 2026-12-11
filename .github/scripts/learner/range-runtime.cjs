@@ -95,7 +95,7 @@ const EXTENDED_LEARNER_FRAMES=new Set(['checkpoint7_edited','checkpoint11_edited
 const EXTENDED_SERVICE_CLANG_FRAMES=new Set(['checkpoint16_starter_clang','checkpoint16_edited_clang']);
 function currentTimeout(label,originalTimeout){
  const digest=sha(fss.readFileSync(local('tests/tinydb-guest-evidence.cjs')));
- assert.equal(digest,'ae69e3080db563f3732905c18f6f0514d43f5339d872eaa3f9291aaa93e4ade5');
+ assert.equal(digest,'d67491dee3ae20c499162d0564138c24f9f39fb1a8fd8213546a26ec837feba2');
  return EXTENDED_SERVICE_CLANG_FRAMES.has(label)?480000:EXTENDED_LEARNER_FRAMES.has(label)?360000:originalTimeout;
 }
 function laterFramePlans(p){
@@ -389,7 +389,7 @@ function restoredFrames(report){
  const late={ 'tinydb-app':e.assertAppJourney,'tinydb-column':e.assertColumnJourney,'tinydb-analytics':e.assertAnalyticsJourney,'tinydb-operators':e.assertOperatorsJourney,'tinydb-transaction':e.assertTransactionJourney,'tinydb-coordinator':e.assertCoordinatorJourney,'tinydb-versions':e.assertVersionsJourney,'tinydb-journal':e.assertJournalJourney,'tinydb-journal-owner':e.assertJournalOwnerJourney,'tinydb-service':e.assertServiceJourney };
  const want=modules().map(([project,file])=>['restored_edit_'+project,30000,lines=>assert.deepEqual(lines.filter(x=>x.endsWith(': OK')),['native/projects/tinydb/'+file+': OK'])]);
  const ps=lanePlans.flatMap(projects);
- for(const project of ps)want.push(['restored_contract_'+project,240000,late[project]||(()=>{})]);
+ for(const project of ps)want.push(['restored_contract_'+project,project==='tinydb-service'?360000:240000,late[project]||(()=>{})]);
  assert.equal(report.stages.length,want.length);
  const nonces=new Set();
  for(const [i,[label,timeout,verify]] of want.entries()){
