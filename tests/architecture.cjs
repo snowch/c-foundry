@@ -80,7 +80,7 @@ for(const [id,cases] of Object.entries(fixtures)){
  const form=host.querySelector('form');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);
  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:[['signed','-1'],['unsigned','255']])form.elements[name].value=value;
  form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);
- const [chapter,topic]=m.slices[id].anchor.split('/');assert.match(m.embedded({id:chapter},{id:topic}),/How the machine executes this/);
+ const [chapter,topic]=m.slices[id].anchor.split('/');assert.match(m.embedded({id:chapter},{id:topic}),chapter==='values'||chapter==='first-program'?new RegExp('class="machine-optional-link"><a href="#/architecture/'+id+'"'):/How the machine executes this/);
  assert.equal(m.embedded({id:chapter},{id:'999'}),'');
 }
 assert.match(m.render(),/4 \/ 16 machine transfer checks passed/);

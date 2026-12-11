@@ -17,10 +17,6 @@ A type tells C what kind of value an object can hold and which operations are av
 
 `int` holds whole numbers. `double` holds floating-point numbers, which can represent or approximate fractions. `char` is an integer type used for character-sized storage. Use single quotes for a character constant such as `'A'`. In C17, `<stdbool.h>` provides `bool`, `true` and `false`.
 
-**Read a type’s range as its smallest and largest possible values**
-
-C17 requires `int` to represent at least −32767 through 32767. A C byte is the size of `char` and contains at least 8 bits. [Chapter 10 shows exact-width types and their formats](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). [Part 7 distinguishes integer width from storage size](https://snowch.github.io/c-foundry/#/chapter/portable-c/2).
-
 ### main.c
 
 ```c
@@ -50,7 +46,7 @@ rounded: 0.1
 more digits: 0.10000000000000001
 ```
 
-The first line displays count, distance, letter and ready in that order. The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. [Part 7 explores floating-point rounding](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/8).
+The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. [Part 7 explores floating-point rounding](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/8).
 
 **How the first printf displays each field**
 
@@ -75,9 +71,11 @@ The first line displays count, distance, letter and ready in that order. The boo
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/1). In main.c, start with the original program and choose Run code. Change ready from true to false. Predict which of the four first-line fields will change, then run and inspect that field in Console. Next change tenth from 0.1 to 0.5. Predict the rounded: and more digits: lines, then run. Use those lines to explain why extra printed digits can expose an approximation.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/1). In main.c, change ready from true to false.
+Predict which of the four first-line fields will change, then choose Run code.
+Check that field in Console.
 
-**Extend the example:** Keep ready false. Set count to 9, distance to 4.0 and letter to B in single quotes. Predict the four first-line fields. Choose Run code and check the order, letter and decimal precision.
+**Extend the example:** Change tenth from 0.1 to 0.5. Predict the rounded: and more digits: lines, then choose Run code. Use those lines to explain why extra printed digits can expose an approximation. Then keep ready false, set count to 9, distance to 4.0 and letter to B in single quotes. Predict the four first-line fields, run, and check the order, letter and decimal precision.
 
 ### References and help
 
@@ -139,26 +137,31 @@ Output:
 
 total is calculated when its initializer runs. It stores 21; it is not a formula that automatically tracks quantity. Assigning 4 to quantity changes that object only. The later printf therefore prints the old calculated total and the new quantity. To update total, evaluate the multiplication and assign again.
 
-### Follow the stored values
+**Stored values after each statement in the original main.c**
 
-- Line 6. Multiply 7 by 3 and initialize total to 21. The initializer stores the result of the calculation at this point. (unit_price = 7, quantity = 3, total = 21)
-- Line 7. Assign 4 to quantity. The assignment writes to quantity only. The earlier result stays in total. (unit_price = 7, quantity = 4, total = 21)
-- Line 8. Print the two current values. The two arguments are read from the objects as they are when printf runs. (unit_price = 7, quantity = 4, total = 21)
+| Statement | unit_price | quantity | total |
+| --- | --- | --- | --- |
+| const int unit_price = 7; | 7 | — | — |
+| int quantity = 3; | 7 | 3 | — |
+| int total = unit_price * quantity; | 7 | 3 | 21 |
+| quantity = 4; | 7 | 4 | 21 |
 
 **Watch for:** Use = to assign and == to compare. The statement total = quantity; copies the current value of quantity into total. A later assignment to quantity leaves total unchanged.
 
-**Check:** If total was initialized using quantity = 3, does assigning quantity = 4 alone recompute total?
+**Check:** After int a = 2; int b = a; a = 5; what value does b hold?
 
-1. Yes
-2. No
+1. 2
+2. 5
 
 <details><summary>Answer</summary>
 
-No. An initializer is evaluated once at that point in execution. C does not maintain spreadsheet-like dependencies.
+2. b received a copy of the value 2 when it was initialized. The later assignment changes only a.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/2). In main.c, add total = unit_price * quantity; immediately after quantity = 4;. Predict both numbers before choosing Run code. Compare the two numbers in Console with your prediction. Which statement recalculates total?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/2). In main.c, add total = unit_price * quantity; on the line after quantity = 4;.
+Predict both numbers, then choose Run code.
+Compare Console with your prediction. Which statement recalculated total?
 
 **Extend the example:** After restoring the starter, add unit_price = 8; immediately before printf. Choose Run code and find the const assignment error in Compiler and execution messages. Remove that line, run again and check for the original output.
 
@@ -211,21 +214,23 @@ Output:
 
 The first line gives the quotient and remainder when 7 is divided by 2. On the second line, 2 + 3 * 4 groups as 2 + (3 * 4), giving 14. In (2 + 3) * 4, the grouped sum is 5, giving 20. The next lesson shows how to keep the fractional part of a quotient.
 
-**Watch for:** Precedence determines grouping. C can leave the evaluation order of separate expressions unspecified. Use separate statements for separate updates to a variable. [Part 7 explains what happens when C leaves behavior undefined](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/3).
+**Watch for:** With two int operands, / discards the fraction: 7 / 2 is 3, not 3.5. The next lesson shows how to keep the fractional part.
 
-**Check:** What is the value of (2 + 3) * 4?
+**Check:** What does printf("%d %d\n", 2 + 12 / 5, 17 % 5); print?
 
-1. 14
-2. 20
-3. 24
+1. 4 2
+2. 2 2
+3. 4.4 3
 
 <details><summary>Answer</summary>
 
-20. Parentheses group the addition, producing 5 before the multiplication produces 20.
+4 2. Division groups before addition, and integer division gives 12 / 5 = 2, so 2 + 2 is 4. Because 17 = 3 × 5 + 2, 17 % 5 is 2.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/3). In main.c, change 7 / 2 to 9 / 4 and 7 % 2 to 9 % 4. Predict the quotient and remainder before choosing Run code. Read the first Console line. Multiply the quotient by 4 and add the remainder to check whether you recover 9.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/3). In main.c, change 7 / 2 to 9 / 4 and 7 % 2 to 9 % 4.
+Predict the quotient and remainder, then choose Run code.
+Read the first Console line. Multiply the quotient by 4 and add the remainder: do you get 9?
 
 **Extend the example:** In the first printf, change the two 9 operands to -9. Predict the quotient and remainder, then run. Check that quotient × 4 + remainder reconstructs -9 even when the quotient is truncated toward zero.
 
@@ -274,7 +279,7 @@ Output:
 3.5 3.0
 ```
 
-fractional receives 3.5 because conversion happens before division. truncated receives the double value 3.0 because the integer expression has already produced 3. Changing the receiving variable’s type does not change how the right-hand expression was evaluated. Cast at a specific, justified boundary rather than scattering casts to suppress warnings.
+fractional receives 3.5 because the cast converts 7 to double before the division. truncated receives 3.0 because integer division has already produced 3; converting that result cannot bring back the fraction.
 
 **When the quotient acquires its type**
 
@@ -284,20 +289,23 @@ fractional receives 3.5 because conversion happens before division. truncated re
 | (double)(7 / 2) | int 3 | 3.0 |
 | 7 / 2 | int 3 | 3.0 |
 
-**Watch for:** A cast requests a conversion. Before converting a floating-point value to an integer type, check that the value is finite and that its integer part fits in the destination type.
+**Watch for:** Changing the type of the receiving variable does not help: double half = 7 / 2; stores 3.0, because the right-hand side is evaluated as int division first.
 
-**Check:** Which expression preserves the fractional part of seven divided by two?
+**Check:** Given int total = 7, count = 2;, which expression gives 3.5?
 
-1. (double)(7 / 2)
-2. (double)7 / 2
+1. (double)(total / count)
+2. (double)total / count
+3. total / count * 1.0
 
 <details><summary>Answer</summary>
 
-(double)7 / 2. The second expression converts an operand before division; the first converts an already truncated quotient.
+(double)total / count. Converting total before dividing makes the division use double, so the fraction is kept. The other two divide two ints first, which gives 3.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/4). In main.c, replace the initializer of fractional with (double)(7 / 2). Predict both numbers, then choose Run code and check Console. Open Editor tools and choose Restore starter. Try 7.0 / 2 as the initializer of fractional and run again. For each version, identify the type of the operands before division.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/4). In main.c, replace the initializer of fractional with (double)(7 / 2). Predict both numbers, then choose Run code.
+Replace that initializer with 7.0 / 2. Predict, then choose Run code.
+For each version, name the type of the operands at the moment of division.
 
 **Extend the example:** In main.c, add int a = 3; and int b = 4; before printf. Set fractional = ((double)a + b) / 2; immediately before printf. Predict the first field and run. Explain how changing an operand before division preserves the fraction.
 
@@ -362,22 +370,23 @@ value starts at unsigned zero. Subtracting one produces UINT_MAX. The comparison
 | Start | Subtract | Wrapped value |
 | --- | --- | --- |
 | 0 | 1 | 15 |
-| 0 | 2 | 14 |
 
-**Watch for:** Do not use an observed wraparound result from signed overflow as evidence of a language rule. Optimizers can assume undefined signed overflow does not occur. Later portability chapters revisit these guarantees in depth.
+**Watch for:** Unsigned wrap is defined but can still be a bug: a count or index computed as 0u - 1 becomes UINT_MAX, a huge value, not -1. Check before subtracting from an unsigned value that might be zero.
 
-**Check:** Is overflowing a signed int guaranteed to wrap?
+**Check:** On one machine, the int calculation INT_MAX + 1 printed -2147483648. What does that show?
 
-1. Yes, on every C implementation
-2. No; signed overflow has undefined behavior
+1. Signed int always wraps to INT_MIN
+2. Nothing guaranteed: the behavior is undefined, so another build may differ
 
 <details><summary>Answer</summary>
 
-No; signed overflow has undefined behavior. Unsigned arithmetic has defined modular behavior. Ordinary signed overflow does not.
+Nothing guaranteed: the behavior is undefined, so another build may differ. An observed result of undefined behavior is not a language rule. A different compiler or optimization level may produce something else.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/5). In main.c, change value -= 1; to value -= 2;. Predict whether value == UINT_MAX is true, then choose Run code. Change the comparison to value == UINT_MAX - 1. Predict and run again. Explain both results in Console.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/values/5). In main.c, change value -= 1; to value -= 2;. Predict whether value == UINT_MAX is still true, then choose Run code.
+Change the comparison to value == UINT_MAX - 1. Predict, then choose Run code.
+Use the 4-bit table: what would 0 − 2 give there, and how does that explain both Console results?
 
 **Extend the example:** Add printf("%u %u\n", value, UINT_MAX); before return 0; to compare the actual unsigned values. Then add printf("int bytes=%zu bits per byte=%d max=%d\n", sizeof(int), CHAR_BIT, INT_MAX);. Run and identify the storage size in C bytes, the bits per C byte and the largest int on this target.
 

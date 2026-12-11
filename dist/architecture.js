@@ -802,7 +802,10 @@
   }
   function embedded(chapter,topic){
     const keys=Object.keys(slices).filter(id=>slices[id].anchor===chapter.id+'/'+topic.id);
-    return keys.length?keys.map(key=>model(key,true)).join(''):chapter.id==='first-program'&&topic.id==='1'?'<aside class="machine-path-card" data-build-intro><h3>What happens when C is built?</h3><p>Run the greeting first. Later, after learning separate functions and files, inspect the actual compiler and linker artifacts.</p><a href="#/architecture/build">Follow a complete native C build</a></aside>':'';
+    // Chapters 1 and 2 are first contact with C. Their lessons link to the
+    // machine model as optional further exploration instead of embedding it.
+    if(chapter.id==='first-program'||chapter.id==='values')return keys.map(key=>'<p class="machine-optional-link"><a href="#/architecture/'+key+'">Optional: '+esc(slices[key].title)+' on the machine →</a></p>').join('');
+    return keys.map(key=>model(key,true)).join('');
   }
   function update(host,index){
     const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;

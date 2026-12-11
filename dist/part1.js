@@ -17,67 +17,42 @@ window.PART_ONE = {
         "expected": "Hello, C!",
         "walkthrough": "<code>stdio.h</code> is a header that declares <code>printf</code>. A declaration tells the compiler how a function can be called. The call to <code>printf</code> writes the greeting and then a newline. The final statement, <code>return 0;</code>, reports successful completion to the runner.",
         "pitfall": "If the build fails, the new program never starts. A runtime error occurs after a successful build. Read the diagnostic in Console to see which happened.",
-        "question": "Which stage connects your program to the library code for printf?",
+        "question": "You change Hello, C! to Hi! and accidentally delete the closing quotation mark. What happens when you choose Run code?",
         "choices": [
-          "Editing",
-          "Linking",
-          "Running"
+          "Console shows Hi!",
+          "The build fails, so the edited program never runs"
         ],
         "answer": 1,
-        "why": "The linker connects the translated program with the library code it needs.",
-        "tryit": "In main.c, change Hello, C! inside the quotes to Hello, Ada! Leave the quotes and the \\n that starts a new line. Predict the new greeting. Choose Run code and find Hello, Ada! in Console. Which part of the source controls the greeting?",
+        "why": "Without the closing quotation mark the source is not valid C. The build stops with a diagnostic in Console, and the edited program never starts.",
+        "tryit": "In main.c, change Hello, C! inside the quotes to Hello, Ada!. Keep the quotes and the \\n that starts a new line.\nPredict the new greeting, then choose Run code.\nFind the greeting in Console. Which part of the source controls it?",
         "input": "",
-        "prediction": "What greeting will appear in Console?",
-        "afterRun": "Your source is text. Preprocessing handles instructions such as <code>#include</code>. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. <a href=\"#/chapter/larger-programs\">Chapter 9 covers these build steps in more detail</a>. The header declares printf, and the library supplies its implementation. In the usual Linux C compiler-driver workflow, libc is linked by default. <a href=\"#/chapter/first-program/6\">Lesson 6 shows where the manual lists both pieces</a>."
+        "prediction": "What greeting will appear in Console?"
       },
       "2": {
         "intro": "Your code starts in main in the programs you run here. How does changing the order of two calls change the output?",
         "explanation": "<code>int main(void)</code> defines a function, a named group of instructions. Here <code>main</code> takes no arguments and returns an integer status. The braces surround its body. A call such as <code>printf(...);</code> is a statement, an instruction that ends with a semicolon in this case. A <code>//</code> comment extends to the end of the line. A <code>/* ... */</code> comment can span several lines and ends at <code>*/</code>. Comments explain the code to a reader. <a href=\"#/chapter/functions\">Chapter 4 explains functions and return values in more depth</a>.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    // Print two messages, in order.\n    printf(\"First\\n\");\n    printf(\"Second\\n\");\n    return 0;\n}\n",
         "expected": "First\nSecond",
-        "walkthrough": "The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero. A function can also return a value to its caller. The program’s exit status from main and the result returned by printf are two separate contracts. <a href=\"#/chapter/first-program/6\">Read printf’s result in Lesson 6</a>.",
+        "walkthrough": "The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.",
         "pitfall": "Braces group statements. Many statements end in a semicolon. A missing semicolon can cause an error on the following line. <a href=\"#/chapter/first-program/4\">Lesson 4 shows how to find and fix that error</a>.",
-        "question": "Does return 0 print a zero in the console?",
+        "question": "A program has three printf calls that print A, B and C on separate lines. You put // at the start of the line that prints B. What does Console show?",
         "choices": [
-          "Yes",
-          "No"
+          "A, B and C on three lines",
+          "A and C on two lines",
+          "Only A"
         ],
         "answer": 1,
-        "why": "Returning a status and writing output are separate operations.",
-        "tryit": "In main.c, move the line that prints Second above the line that prints First. Move the entire line, including its semicolon. Predict the two lines before choosing Run code. Compare Console with your prediction. Did return 0 add a third output line?",
+        "why": "// makes the rest of its line a comment, so the second call is not part of the program. The other two calls run in order.",
+        "tryit": "In main.c, move the whole line that prints Second, including its semicolon, above the line that prints First.\nPredict the two Console lines, then choose Run code.\nCompare Console with your prediction. Did return 0 add a third line?",
         "input": "",
-        "prediction": "Which two lines will Console show, and will returning zero add a line?",
-        "sourceTrace": {
-          "title": "Follow the original main.c",
-          "scope": "This model shows the original file. To test your edits, choose Run code in the editor above.",
-          "steps": [
-            {
-              "line": 5,
-              "what": "The first printf writes First and a newline.",
-              "why": "The next message starts on a new line.",
-              "output": "First"
-            },
-            {
-              "line": 6,
-              "what": "The second printf writes Second and a newline.",
-              "why": "The order of these calls determines the order of the two messages.",
-              "output": "First\nSecond"
-            },
-            {
-              "line": 7,
-              "what": "main returns the success status 0.",
-              "why": "The runner receives that status, and the printed lines stay the same.",
-              "output": "First\nSecond"
-            }
-          ]
-        }
+        "prediction": "Which two lines will Console show, and will returning zero add a line?"
       },
       "3": {
         "intro": "How can one printf call print a number and another print a percent sign? Both write to standard output, the program’s normal output stream shown in Console.",
         "explanation": "A string literal is text enclosed in double quotes. Inside those quotes, escapes such as <code>\\n</code> (newline), <code>\\t</code> (tab), <code>\\\\</code> (backslash) and <code>\\\"</code> (double quote) represent individual characters.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Count: %d\\n\", 3);\n    printf(\"Progress: 100%%\\n\");\n    return 0;\n}\n",
         "expected": "Count: 3\nProgress: 100%",
-        "walkthrough": "The first argument to <code>printf</code> is the format string. Its ordinary text is copied to the output. In the first call, <code>%d</code> uses the <code>int</code> argument <code>3</code> and prints its decimal digits. In the second call, <code>%%</code> writes one percent sign without using an additional argument. Both calls specify a newline with <code>\\n</code>. <a href=\"#/chapter/values/1\">Chapter 2 introduces more types and formats</a>. In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument. The format determines which additional arguments are needed and their types. Compare the single-argument declaration and behavior of <a href=\"#/manual/puts.3\">puts(3)</a> in the transfer exercise.",
+        "walkthrough": "The first argument to <code>printf</code> is the format string. Its ordinary text is copied to the output. In the first call, <code>%d</code> uses the <code>int</code> argument <code>3</code> and prints its decimal digits. In the second call, <code>%%</code> writes one percent sign without using an additional argument. Both calls specify a newline with <code>\\n</code>. <a href=\"#/chapter/values/1\">Chapter 2 introduces more types and formats</a>. The extension uses <a href=\"#/manual/puts.3\">puts(3)</a>, which prints one string and then a newline.",
         "pitfall": "Write <code>\\n</code> with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as <code>printf(\"%s\", text)</code> so percent signs in that text are printed as data.",
         "question": "What does printf(\"%d%%\", 25) print?",
         "choices": [
@@ -87,13 +62,13 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "The %d consumes 25; %% contributes one literal percent sign.",
-        "tryit": "In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?",
+        "tryit": "In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string.\nPredict both Console lines, then choose Run code.\nCompare both lines with your prediction. How many arguments after the format string does each call use?",
         "input": "",
-        "extension": "Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts(\"Progress: 100%%\");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf."
+        "extension": "Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open the included puts(3) manual page and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts(\"Progress: 100%%\");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf."
       },
       "4": {
         "intro": "A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.",
-        "explanation": "The starter is valid. Removing the semicolon after <code>printf(\"Hello\\n\")</code> makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking. For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference. <a href=\"#/chapter/first-program/6\">Lesson 6 shows these sections</a>. A missing declaration and a missing definition require different fixes.",
+        "explanation": "The starter is valid. Removing the semicolon after <code>printf(\"Hello\\n\")</code> makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. Fix the first error first: later errors are often caused by it.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    return 0;\n}\n",
         "expected": "Hello",
         "walkthrough": "The original program prints <code>Hello</code>. After removing the semicolon, open <strong>Compiler and execution messages</strong> in Console if it is collapsed. Find the file, line and column near the first error. The exact wording and location can vary with the compiler. After this failure, Console keeps any previous successful output and labels it as earlier output.",
@@ -106,7 +81,7 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "Start at the preceding statement. The compiler can discover that a statement is incomplete after the place where the semicolon belongs.",
-        "tryit": "Choose Run code with the unchanged main.c and find Hello in Console. Remove only the semicolon after printf(\"Hello\\n\"); and run again. Find the first error in Compiler and execution messages and note where it points. Restore the semicolon, run again and confirm that the successful output is Hello.",
+        "tryit": "Choose Run code with the unchanged main.c and find Hello in Console.\nRemove only the semicolon after printf(\"Hello\\n\").\nPredict which line the first error will name, then choose Run code. Find that error in Compiler and execution messages.\nRestore the semicolon and run again. Confirm that Console shows Hello.\nOptional: to keep a copy of main.c, open Editor tools and choose Export.",
         "input": "",
         "extension": "Remove the semicolon after return 0, then choose Run code. Locate the first error in Compiler and execution messages and repair it. Run again to confirm that Hello appears and the diagnostic clears."
       },
@@ -116,7 +91,7 @@ window.PART_ONE = {
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"This program runs in the browser.\\n\");\n    return 0;\n}\n",
         "expected": "This program runs in the browser.",
         "walkthrough": "This program writes a message with <code>printf</code>. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. <a href=\"#/chapter/control-flow/5\">Try a program that reads input in Chapter 3</a>.",
-        "pitfall": "The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the <a href=\"#/setup\">execution and setup guide</a> for the two environments. A Linux manual describes the named interfaces on its documented system. Check STANDARDS for C17, and check the actual course runtime before using an extension. <a href=\"#/chapter/first-program/6\">Lesson 6 introduces the reading map</a>.",
+        "pitfall": "Text in Input only matters to a program that reads it. This program calls printf but never reads input, so it prints the same message whatever Input contains. Supply input before you choose Run code; the browser runner does not wait for typing during a run.",
         "question": "When should you supply input for the current browser runner?",
         "choices": [
           "Before pressing Run code",
@@ -124,7 +99,7 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "The runner passes the Input text at the start. It does not offer an interactive stdin prompt.",
-        "tryit": "Keep main.c unchanged. Open Input and clear any text. Choose Run code and look for the program’s message in Console. Open Input again, type sample and choose Run code. Compare the two outputs. Then replace only the message in the printf string with I changed this message. Run again and check the new line in Console. To save the edited main.c outside your browser, open Editor tools and choose Export.",
+        "tryit": "Keep main.c unchanged. Open Input, clear any text and choose Run code.\nOpen Input again and type sample. Predict whether the output will change, then choose Run code.\nCompare the two outputs. Does this program read Input?",
         "input": ""
       },
       "6": {
@@ -204,7 +179,7 @@ window.PART_ONE = {
         "explanation": "<code>int</code> holds whole numbers. <code>double</code> holds floating-point numbers, which can represent or approximate fractions. <code>char</code> is an integer type used for character-sized storage. Use single quotes for a character constant such as <code>'A'</code>. In C17, <code>&lt;stdbool.h&gt;</code> provides <code>bool</code>, <code>true</code> and <code>false</code>.",
         "code": "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n    int count = 7;\n    double distance = 2.5;\n    char letter = 'A';\n    bool ready = true;\n    printf(\"%d %.1f %c %d\\n\", count, distance, letter, ready);\n    double tenth = 0.1;\n    printf(\"rounded: %.1f\\n\", tenth);\n    printf(\"more digits: %.17f\\n\", tenth);\n    return 0;\n}\n",
         "expected": "7 2.5 A 1\nrounded: 0.1\nmore digits: 0.10000000000000001",
-        "walkthrough": "The first line displays count, distance, letter and ready in that order. The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. <a href=\"#/chapter/c-guarantees/8\">Part 7 explores floating-point rounding</a>.",
+        "walkthrough": "The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. <a href=\"#/chapter/c-guarantees/8\">Part 7 explores floating-point rounding</a>.",
         "pitfall": "The format string does not convert an incorrectly typed argument into the expected type. For example, passing a double to %d is not a safe shortcut.",
         "question": "Which format is appropriate for printing a double with one decimal place?",
         "choices": [
@@ -214,12 +189,8 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "The f conversion expects a double; .1 requests one digit after the decimal point.",
-        "tryit": "In main.c, start with the original program and choose Run code. Change ready from true to false. Predict which of the four first-line fields will change, then run and inspect that field in Console. Next change tenth from 0.1 to 0.5. Predict the rounded: and more digits: lines, then run. Use those lines to explain why extra printed digits can expose an approximation.",
+        "tryit": "In main.c, change ready from true to false.\nPredict which of the four first-line fields will change, then choose Run code.\nCheck that field in Console.",
         "input": "",
-        "keyPoint": {
-          "title": "Read a type’s range as its smallest and largest possible values",
-          "body": "C17 requires <code>int</code> to represent at least −32767 through 32767. A C byte is the size of <code>char</code> and contains at least 8 bits. <a href=\"#/chapter/files-bytes/2\">Chapter 10 shows exact-width types and their formats</a>. <a href=\"#/chapter/portable-c/2\">Part 7 distinguishes integer width from storage size</a>."
-        },
         "exampleTable": {
           "caption": "How the first printf displays each field",
           "headings": [
@@ -251,7 +222,7 @@ window.PART_ONE = {
           ]
         },
         "prediction": "Which value will each format display on the first line?",
-        "extension": "Keep ready false. Set count to 9, distance to 4.0 and letter to B in single quotes. Predict the four first-line fields. Choose Run code and check the order, letter and decimal precision."
+        "extension": "Change tenth from 0.1 to 0.5. Predict the rounded: and more digits: lines, then choose Run code. Use those lines to explain why extra printed digits can expose an approximation. Then keep ready false, set count to 9, distance to 4.0 and letter to B in single quotes. Predict the four first-line fields, run, and check the order, letter and decimal precision."
       },
       "2": {
         "intro": "A variable is a name you use to access a stored value. Initialization gives an object its starting value at its declaration. Assignment changes the value of an object that can be modified.",
@@ -260,59 +231,50 @@ window.PART_ONE = {
         "expected": "21 4",
         "walkthrough": "total is calculated when its initializer runs. It stores 21; it is not a formula that automatically tracks quantity. Assigning 4 to quantity changes that object only. The later printf therefore prints the old calculated total and the new quantity. To update total, evaluate the multiplication and assign again.",
         "pitfall": "Use = to assign and == to compare. The statement total = quantity; copies the current value of quantity into total. A later assignment to quantity leaves total unchanged.",
-        "question": "If total was initialized using quantity = 3, does assigning quantity = 4 alone recompute total?",
+        "question": "After int a = 2; int b = a; a = 5; what value does b hold?",
         "choices": [
-          "Yes",
-          "No"
+          "2",
+          "5"
         ],
-        "answer": 1,
-        "why": "An initializer is evaluated once at that point in execution. C does not maintain spreadsheet-like dependencies.",
-        "tryit": "In main.c, add total = unit_price * quantity; immediately after quantity = 4;. Predict both numbers before choosing Run code. Compare the two numbers in Console with your prediction. Which statement recalculates total?",
+        "answer": 0,
+        "why": "b received a copy of the value 2 when it was initialized. The later assignment changes only a.",
+        "tryit": "In main.c, add total = unit_price * quantity; on the line after quantity = 4;.\nPredict both numbers, then choose Run code.\nCompare Console with your prediction. Which statement recalculated total?",
         "input": "",
         "prediction": "What will the original program print for total and quantity?",
         "extension": "After restoring the starter, add unit_price = 8; immediately before printf. Choose Run code and find the const assignment error in Compiler and execution messages. Remove that line, run again and check for the original output.",
-        "sourceTrace": {
-          "title": "Follow the stored values",
-          "scope": "This model follows the original main.c. Use Run code to test a new assignment.",
-          "stateLabels": [
+        "exampleTable": {
+          "caption": "Stored values after each statement in the original main.c",
+          "headings": [
+            "Statement",
             "unit_price",
             "quantity",
             "total"
           ],
-          "steps": [
-            {
-              "line": 6,
-              "what": "Multiply 7 by 3 and initialize total to 21.",
-              "why": "The initializer stores the result of the calculation at this point.",
-              "output": "",
-              "values": [
-                "7",
-                "3",
-                "21"
-              ]
-            },
-            {
-              "line": 7,
-              "what": "Assign 4 to quantity.",
-              "why": "The assignment writes to quantity only. The earlier result stays in total.",
-              "output": "",
-              "values": [
-                "7",
-                "4",
-                "21"
-              ]
-            },
-            {
-              "line": 8,
-              "what": "Print the two current values.",
-              "why": "The two arguments are read from the objects as they are when printf runs.",
-              "output": "21 4",
-              "values": [
-                "7",
-                "4",
-                "21"
-              ]
-            }
+          "rows": [
+            [
+              "const int unit_price = 7;",
+              "7",
+              "—",
+              "—"
+            ],
+            [
+              "int quantity = 3;",
+              "7",
+              "3",
+              "—"
+            ],
+            [
+              "int total = unit_price * quantity;",
+              "7",
+              "3",
+              "21"
+            ],
+            [
+              "quantity = 4;",
+              "7",
+              "4",
+              "21"
+            ]
           ]
         }
       },
@@ -322,16 +284,16 @@ window.PART_ONE = {
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d\\n\", 7 / 2, 7 % 2);\n    printf(\"%d %d\\n\", 2 + 3 * 4, (2 + 3) * 4);\n    return 0;\n}\n",
         "expected": "3 1\n14 20",
         "walkthrough": "The first line gives the quotient and remainder when 7 is divided by 2. On the second line, 2 + 3 * 4 groups as 2 + (3 * 4), giving 14. In (2 + 3) * 4, the grouped sum is 5, giving 20. The next lesson shows how to keep the fractional part of a quotient.",
-        "pitfall": "Precedence determines grouping. C can leave the evaluation order of separate expressions unspecified. Use separate statements for separate updates to a variable. <a href=\"#/chapter/c-guarantees/3\">Part 7 explains what happens when C leaves behavior undefined</a>.",
-        "question": "What is the value of (2 + 3) * 4?",
+        "pitfall": "With two int operands, / discards the fraction: 7 / 2 is 3, not 3.5. The next lesson shows how to keep the fractional part.",
+        "question": "What does printf(\"%d %d\\n\", 2 + 12 / 5, 17 % 5); print?",
         "choices": [
-          "14",
-          "20",
-          "24"
+          "4 2",
+          "2 2",
+          "4.4 3"
         ],
-        "answer": 1,
-        "why": "Parentheses group the addition, producing 5 before the multiplication produces 20.",
-        "tryit": "In main.c, change 7 / 2 to 9 / 4 and 7 % 2 to 9 % 4. Predict the quotient and remainder before choosing Run code. Read the first Console line. Multiply the quotient by 4 and add the remainder to check whether you recover 9.",
+        "answer": 0,
+        "why": "Division groups before addition, and integer division gives 12 / 5 = 2, so 2 + 2 is 4. Because 17 = 3 × 5 + 2, 17 % 5 is 2.",
+        "tryit": "In main.c, change 7 / 2 to 9 / 4 and 7 % 2 to 9 % 4.\nPredict the quotient and remainder, then choose Run code.\nRead the first Console line. Multiply the quotient by 4 and add the remainder: do you get 9?",
         "input": "",
         "prediction": "What quotient and remainder do 7 / 2 and 7 % 2 give? What does each grouping on the second line give?",
         "extension": "In the first printf, change the two 9 operands to -9. Predict the quotient and remainder, then run. Check that quotient × 4 + remainder reconstructs -9 even when the quotient is truncated toward zero."
@@ -341,16 +303,17 @@ window.PART_ONE = {
         "explanation": "When arithmetic mixes an int and a double, C converts the int to double before the calculation. A cast explicitly requests a conversion. In (double)7 / 2, the conversion applies to the first operand. In (double)(7 / 2), it applies to the result of the integer division. <a href=\"#/chapter/c-guarantees/4\">Part 7 covers integer promotions and mixed signedness</a>.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    double fractional = (double)7 / 2;\n    double truncated = 7 / 2;\n    printf(\"%.1f %.1f\\n\", fractional, truncated);\n    return 0;\n}\n",
         "expected": "3.5 3.0",
-        "walkthrough": "fractional receives 3.5 because conversion happens before division. truncated receives the double value 3.0 because the integer expression has already produced 3. Changing the receiving variable’s type does not change how the right-hand expression was evaluated. Cast at a specific, justified boundary rather than scattering casts to suppress warnings.",
-        "pitfall": "A cast requests a conversion. Before converting a floating-point value to an integer type, check that the value is finite and that its integer part fits in the destination type.",
-        "question": "Which expression preserves the fractional part of seven divided by two?",
+        "walkthrough": "fractional receives 3.5 because the cast converts 7 to double before the division. truncated receives 3.0 because integer division has already produced 3; converting that result cannot bring back the fraction.",
+        "pitfall": "Changing the type of the receiving variable does not help: double half = 7 / 2; stores 3.0, because the right-hand side is evaluated as int division first.",
+        "question": "Given int total = 7, count = 2;, which expression gives 3.5?",
         "choices": [
-          "(double)(7 / 2)",
-          "(double)7 / 2"
+          "(double)(total / count)",
+          "(double)total / count",
+          "total / count * 1.0"
         ],
         "answer": 1,
-        "why": "The second expression converts an operand before division; the first converts an already truncated quotient.",
-        "tryit": "In main.c, replace the initializer of fractional with (double)(7 / 2). Predict both numbers, then choose Run code and check Console. Open Editor tools and choose Restore starter. Try 7.0 / 2 as the initializer of fractional and run again. For each version, identify the type of the operands before division.",
+        "why": "Converting total before dividing makes the division use double, so the fraction is kept. The other two divide two ints first, which gives 3.",
+        "tryit": "In main.c, replace the initializer of fractional with (double)(7 / 2). Predict both numbers, then choose Run code.\nReplace that initializer with 7.0 / 2. Predict, then choose Run code.\nFor each version, name the type of the operands at the moment of division.",
         "input": "",
         "exampleTable": {
           "caption": "When the quotient acquires its type",
@@ -386,15 +349,15 @@ window.PART_ONE = {
         "code": "#include <stdio.h>\n#include <limits.h>\n\nint main(void) {\n    unsigned int value = 0;\n    value -= 1;\n    printf(\"%d\\n\", value == UINT_MAX);\n    return 0;\n}\n",
         "expected": "1",
         "walkthrough": "value starts at unsigned zero. Subtracting one produces UINT_MAX. The comparison is true, so printf displays 1. C guarantees that result for unsigned int arithmetic. Undefined signed overflow provides no guaranteed result to check.",
-        "pitfall": "Do not use an observed wraparound result from signed overflow as evidence of a language rule. Optimizers can assume undefined signed overflow does not occur. Later portability chapters revisit these guarantees in depth.",
-        "question": "Is overflowing a signed int guaranteed to wrap?",
+        "pitfall": "Unsigned wrap is defined but can still be a bug: a count or index computed as 0u - 1 becomes UINT_MAX, a huge value, not -1. Check before subtracting from an unsigned value that might be zero.",
+        "question": "On one machine, the int calculation INT_MAX + 1 printed -2147483648. What does that show?",
         "choices": [
-          "Yes, on every C implementation",
-          "No; signed overflow has undefined behavior"
+          "Signed int always wraps to INT_MIN",
+          "Nothing guaranteed: the behavior is undefined, so another build may differ"
         ],
         "answer": 1,
-        "why": "Unsigned arithmetic has defined modular behavior. Ordinary signed overflow does not.",
-        "tryit": "In main.c, change value -= 1; to value -= 2;. Predict whether value == UINT_MAX is true, then choose Run code. Change the comparison to value == UINT_MAX - 1. Predict and run again. Explain both results in Console.",
+        "why": "An observed result of undefined behavior is not a language rule. A different compiler or optimization level may produce something else.",
+        "tryit": "In main.c, change value -= 1; to value -= 2;. Predict whether value == UINT_MAX is still true, then choose Run code.\nChange the comparison to value == UINT_MAX - 1. Predict, then choose Run code.\nUse the 4-bit table: what would 0 − 2 give there, and how does that explain both Console results?",
         "input": "",
         "extension": "Add printf(\"%u %u\\n\", value, UINT_MAX); before return 0; to compare the actual unsigned values. Then add printf(\"int bytes=%zu bits per byte=%d max=%d\\n\", sizeof(int), CHAR_BIT, INT_MAX);. Run and identify the storage size in C bytes, the bits per C byte and the largest int on this target.",
         "exampleTable": {
@@ -409,11 +372,6 @@ window.PART_ONE = {
               "0",
               "1",
               "15"
-            ],
-            [
-              "0",
-              "2",
-              "14"
             ]
           ]
         },

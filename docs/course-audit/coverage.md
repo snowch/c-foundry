@@ -4,7 +4,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 
 | Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |
 |---|---:|---:|---:|---:|
-| 1. Learn the language | 5 | 26 | 37 | 2550 |
+| 1. Learn the language | 5 | 26 | 37 | 2275 |
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
@@ -15,14 +15,14 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 5070 |
-| **Total** | **79** | **320** | **488** | **30617** |
+| **Total** | **79** | **320** | **488** | **30342** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
 | Chapter | Routes in ledger | Current items |
 |---|---:|---:|
-| [1. Your first C program](chapter-01.json) | 8 | 713 |
-| [2. Values, types, and expressions](chapter-02.json) | 7 | 326 |
+| [1. Your first C program](chapter-01.json) | 8 | 466 |
+| [2. Values, types, and expressions](chapter-02.json) | 7 | 298 |
 | [3. Decisions and repetition](chapter-03.json) | 7 | 378 |
 | [4. Functions and program structure](chapter-04.json) | 8 | 458 |
 | [5. Arrays and strings](chapter-05.json) | 7 | 675 |
@@ -119,8 +119,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [SIMD applications](../simd-applications-coverage.md): current chapters 53–55, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
 - [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 59–61; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
 - [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 56–58, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
-- [Machine execution path](architecture-pilot.json): 38039 current items across 40 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 8128 current items across 195 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Machine execution path](architecture-pilot.json): 37487 current items across 39 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
+- [Manual and reference navigation](shared-manual-navigation.json): 8114 current items across 195 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
 - [Landing and part hubs](shared-course-hubs.json): 3390 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 

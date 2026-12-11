@@ -686,12 +686,10 @@ function collect(chapterId, revision, overrides = {}) {
       }
       get('help-close-manual').click();
     }
-    for (const [name, count, failure] of [
-      ['empty', '', ''], ['nullByte', 5, 'negative'], ['zero', 0, 'zero'],
-      ['chooseFailure', 4, 'zero'], ['correct', 4, 'negative']
+    for (const [name, count] of [
+      ['empty', ''], ['nullByte', 5], ['zero', 0], ['correct', 4]
     ]) {
       get('help-prediction').value = count;
-      get('help-failure').value = failure;
       get('help-check-contract').click();
       readManual('feedback.lookup.' + name, get('help-contract-feedback').textContent);
     }
@@ -935,16 +933,17 @@ if (mode === '--library-inventory' || mode === '--e24-inventory' || mode === '--
   const readings = fs.readFileSync('dist/readings.js', 'utf8');
   const part = fs.readFileSync('dist/part1.js', 'utf8');
   const manualErrorsSource=fs.readFileSync('dist/manuals.js','utf8');
-  assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('The invalid descriptor is EBADF','Unreviewed error feedback')}),/errors.feedback.correct/);
   assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('CAVEATS warns about formatting into an output buffer that overlaps an input object.','Unreviewed caveat.')}),/reading-map/);
-  assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('MT-Safe locale is the documented conditional thread-safety marking','Unreviewed attribute feedback')}),/attributes.feedback.correct/);
   const mutate = (source, from, to) => {
     assert.ok(source.includes(from), 'Mutation anchor missing: ' + from);
     return source.replace(from, () => to);
   };
-  assert.throws(() => reconcileMutation({
+  // Chapter 1 no longer has a source-step model; check the same collector
+  // path on Chapter 3, whose lessons still render one.
+  const traceAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-03.json', 'utf8'));
+  assert.throws(() => reconcile(collect('control-flow', undefined, {
     'dist/readings.js': mutate(readings, 'class="source-step-position">Step ', 'class="source-step-position">Position ')
-  }), /sourceTrace\.position/);
+  }), 'control-flow', traceAudit), /sourceTrace\.position/);
   for (const comment of [' /* Unreviewed block. */', ' /* First line.\nSecond line. */', ' // Unreviewed trailing comment.']) {
     // Insert into the authored JSON string, not into JavaScript outside the C source.
     const encoded = JSON.stringify(comment).slice(1, -1);

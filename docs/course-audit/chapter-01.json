@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 713,
+  "reviewedItems": 466,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -12,14 +12,14 @@
       "prerequisites": [
         "open the lesson route"
       ],
-      "reviewedItems": 68
+      "reviewedItems": 35
     },
     "#/chapter/first-program/2": {
       "prerequisites": [
         "run a complete C program",
         "read Console"
       ],
-      "reviewedItems": 63
+      "reviewedItems": 41
     },
     "#/chapter/first-program/3": {
       "prerequisites": [
@@ -27,28 +27,28 @@
         "recognize a quoted string",
         "recognize a statement"
       ],
-      "reviewedItems": 45
+      "reviewedItems": 43
     },
     "#/chapter/first-program/4": {
       "prerequisites": [
         "run C",
         "identify the semicolon at the end of a call"
       ],
-      "reviewedItems": 37
+      "reviewedItems": 36
     },
     "#/chapter/first-program/5": {
       "prerequisites": [
         "run a starter",
         "edit main.c"
       ],
-      "reviewedItems": 56
+      "reviewedItems": 51
     },
     "#/chapter/first-program/6": {
       "prerequisites": [
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 418
+      "reviewedItems": 234
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -73,7 +73,8 @@
     "practice": "Separate baseline, edited run and practice check while preserving the exercise and its grading case.",
     "manual-errors": "Teach documented failure indicators first, conditional errno meaning, precise POSIX EBADF/EOVERFLOW, safe bounded reasoning and actual separate native/guest example.",
     "manual-attributes": "Teach the actual ATTRIBUTES marking, conditional implementation-specific meaning and distinction from shared buffers, atomic multi-call operations and concurrent locale changes; reconcile moved labels and contextual link/feedback.",
-    "manual-literacy": "Review every Chapter 1 lesson for its contribution to reading NAME, LIBRARY, SYNOPSIS, DESCRIPTION, RETURN VALUE, documented limits and version context. Connect the actual puts reference to the literal-format transfer, keeping later prerequisites deferred and the existing error/attribute exercises intact."
+    "manual-literacy": "Review every Chapter 1 lesson for its contribution to reading NAME, LIBRARY, SYNOPSIS, DESCRIPTION, RETURN VALUE, documented limits and version context. Connect the actual puts reference to the literal-format transfer, keeping later prerequisites deferred and the existing error/attribute exercises intact.",
+    "learnerTax": "Reduce learner tax: keep one concept, a linear predict-run-change path, numbered steps and a transfer check; remove repeated, premature or operating-only material."
   },
   "evidence": {
     "navigation": "Course index and route walkthrough. The overview links to all six readings and the existing greeting practice. Native index parity is checked by tests/execution.cjs.",
@@ -87,7 +88,8 @@
     "references": "Compared the authored notes with the linked course notes or bundled manual sections. tests/references.cjs and tests/manuals.cjs check catalogue and link integrity.",
     "posix-errors": "Included printf(3) ERRORS/RETURN VALUE/STANDARDS, write(2), native/demos/manual-errors.c, actual original and edited checker, browser controls and feedback.",
     "attributes-guide": "Actual bundled printf(3) row, separately authored offline attributes(7) explanation from verified upstream source, native chapter guide, actual lookup/feedback/storage navigation.",
-    "manual-literacy": "Actual browser manual section selection, related puts entry, closed prediction disclosure and draft preservation in tests/help-practice-browser.cjs. The native mirror and tools/check_manual_literacy.py check the original printf and two puts edits; tests/first-program-browser.cjs exercises all six Chapter 1 lessons and the literal puts transfer with the real browser runner."
+    "manual-literacy": "Actual browser manual section selection, related puts entry, closed prediction disclosure and draft preservation in tests/help-practice-browser.cjs. The native mirror and tools/check_manual_literacy.py check the original printf and two puts edits; tests/first-program-browser.cjs exercises all six Chapter 1 lessons and the literal puts transfer with the real browser runner.",
+    "learnerTaxReview": "docs/course-audit/chapters-1-2-learner-tax-review.md records the before/after measurements and preservation map; tests/course-audit.cjs reconciles the current text."
   },
   "fields": [
     {
@@ -430,9 +432,15 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Which stage connects your program to the library code for printf?",
-          "Which stage connects your program to the library code for printf?"
+          "You change Hello, C! to Hi! and accidentally delete the closing quotation mark."
+        ],
+        [
+          "a1",
+          "add",
+          null,
+          "What happens when you choose Run code?"
         ]
       ]
     },
@@ -446,9 +454,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Editing",
-          "Editing"
+          "Console shows Hi!"
         ]
       ]
     },
@@ -462,9 +470,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Linking",
-          "Linking"
+          "The build fails, so the edited program never runs"
         ]
       ]
     },
@@ -478,9 +486,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Running",
-          "Running"
+          null
         ]
       ]
     },
@@ -494,9 +502,15 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "The linker connects the translated program with the library code it needs.",
-          "The linker connects the translated program with the library code it needs."
+          "Without the closing quotation mark the source is not valid C."
+        ],
+        [
+          "a1",
+          "add",
+          null,
+          "The build stops with a diagnostic in Console, and the edited program never starts."
         ]
       ]
     },
@@ -512,31 +526,31 @@
           "s1",
           "rewrite",
           "In main.c, replace Hello, C! with Hello, Ada! inside the printf string.",
-          "In main.c, change Hello, C! inside the quotes to Hello, Ada!"
+          "In main.c, change Hello, C! inside the quotes to Hello, Ada!."
         ],
         [
           "s2",
           "rewrite",
           "Leave the newline escape in place.",
-          "Leave the quotes and the \\n that starts a new line."
+          "Keep the quotes and the \\n that starts a new line."
         ],
         [
           "s3",
           "rewrite",
           "Choose Run code again and find Hello, Ada! in Console.",
-          "Predict the new greeting."
+          "Predict the new greeting, then choose Run code."
         ],
         [
           "s4",
           "rewrite",
           "The new run replaces the earlier output.",
-          "Choose Run code and find Hello, Ada! in Console."
+          "Find the greeting in Console."
         ],
         [
           "s5",
           "rewrite",
           "Which characters changed from the original greeting?",
-          "Which part of the source controls the greeting?"
+          "Which part of the source controls it?"
         ]
       ]
     },
@@ -553,404 +567,6 @@
           "add",
           null,
           "What greeting will appear in Console?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/part1.js",
-      "field": "topics.1.afterRun",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Your source is text."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Preprocessing handles instructions such as #include."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Compilation translates the prepared C for a target."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Linking connects that translation to library routines, which are reusable pieces of code."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "The browser runner builds a WebAssembly program that it can run on your device."
-        ],
-        [
-          "a6",
-          "add",
-          null,
-          "Chapter 9 covers these build steps in more detail."
-        ],
-        [
-          "a7",
-          "add",
-          null,
-          "The header declares printf, and the library supplies its implementation."
-        ],
-        [
-          "a8",
-          "add",
-          null,
-          "In the usual Linux C compiler-driver workflow, libc is linked by default."
-        ],
-        [
-          "a9",
-          "add",
-          null,
-          "Lesson 6 shows where the manual lists both pieces."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.title",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "From main.c to Console"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.caption",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Build prepares the program."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Execution produces its output."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.description",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The preprocessor follows the include instruction in main.c and supplies the header declarations."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The compiler translates the resulting C."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "The linker combines the translated code with the needed library code to produce a WebAssembly program."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Running that program sends the greeting to Console."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.note",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "This diagram describes the stages."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Console shows the result of your actual run."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.0.label",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Source"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.0.value",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "main.c"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.0.detail",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C text"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.1.label",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Preprocess"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.1.value",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Prepared C"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.1.detail",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Includes header declarations"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.2.label",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Compile"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.2.value",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Translated code"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.2.detail",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Prepared for the target"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.3.label",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Link"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.3.value",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "WebAssembly program"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.3.detail",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Combines code and library routines"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.4.label",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Run"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.4.value",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Console output"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/concepts.js",
-      "field": "first-build.data.4.detail",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Shows the greeting"
         ]
       ]
     },
@@ -1053,22 +669,6 @@
     {
       "route": "#/chapter/first-program/1",
       "source": "dist/readings.js",
-      "field": "afterRun.summary.0",
-      "severity": "moderate",
-      "rationale": "firstRun",
-      "evidence": "build",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "How the browser builds this program"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/1",
-      "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "moderate",
       "rationale": "firstRun",
@@ -1076,9 +676,9 @@
       "items": [
         [
           "s1",
-          "rewrite",
+          "pass",
           "Check your understanding",
-          "Check the build steps (optional)"
+          "Check your understanding"
         ]
       ]
     },
@@ -1241,24 +841,6 @@
           "pass",
           "It is a status, not a request to print the number zero.",
           "It is a status, not a request to print the number zero."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "A function can also return a value to its caller."
-        ],
-        [
-          "a6",
-          "add",
-          null,
-          "The program’s exit status from main and the result returned by printf are two separate contracts."
-        ],
-        [
-          "a7",
-          "add",
-          null,
-          "Read printf’s result in Lesson 6."
         ]
       ]
     },
@@ -1306,9 +888,21 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Does return 0 print a zero in the console?",
-          "Does return 0 print a zero in the console?"
+          "A program has three printf calls that print A, B and C on separate lines."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "You put // at the start of the line that prints B."
+        ],
+        [
+          "a1",
+          "add",
+          null,
+          "What does Console show?"
         ]
       ]
     },
@@ -1322,9 +916,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Yes",
-          "Yes"
+          "A, B and C on three lines"
         ]
       ]
     },
@@ -1338,9 +932,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "No",
-          "No"
+          "A and C on two lines"
         ]
       ]
     },
@@ -1354,9 +948,15 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Returning a status and writing output are separate operations.",
-          "Returning a status and writing output are separate operations."
+          "// makes the rest of its line a comment, so the second call is not part of the program."
+        ],
+        [
+          "a1",
+          "add",
+          null,
+          "The other two calls run in order."
         ]
       ]
     },
@@ -1372,19 +972,13 @@
           "s1",
           "rewrite",
           "In main.c, move the printf line for Second above the line for First.",
-          "In main.c, move the line that prints Second above the line that prints First."
+          "In main.c, move the whole line that prints Second, including its semicolon, above the line that prints First."
         ],
         [
           "s2",
           "rewrite",
           "Choose Run code.",
-          "Move the entire line, including its semicolon."
-        ],
-        [
-          "s3",
-          "rewrite",
-          "Does Console now print Second before First, and does return 0 add a line?",
-          "Predict the two lines before choosing Run code."
+          "Predict the two Console lines, then choose Run code."
         ],
         [
           "a4",
@@ -1393,10 +987,10 @@
           "Compare Console with your prediction."
         ],
         [
-          "a5",
-          "add",
-          null,
-          "Did return 0 add a third output line?"
+          "s3",
+          "rewrite",
+          "Does Console now print Second before First, and does return 0 add a line?",
+          "Did return 0 add a third line?"
         ]
       ]
     },
@@ -1413,188 +1007,6 @@
           "add",
           null,
           "Which two lines will Console show, and will returning zero add a line?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.title",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Follow the original main.c"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.scope",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "This model shows the original file."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "To test your edits, choose Run code in the editor above."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.0.what",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The first printf writes First and a newline."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.0.why",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The next message starts on a new line."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.0.output",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "First"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.1.what",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The second printf writes Second and a newline."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.1.why",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The order of these calls determines the order of the two messages."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.1.output",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "First\nSecond"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.2.what",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "main returns the success status 0."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.2.why",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The runner receives that status, and the printed lines stay the same."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/part1.js",
-      "field": "topics.2.sourceTrace.steps.2.output",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "First\nSecond"
         ]
       ]
     },
@@ -1707,118 +1119,6 @@
           "pass",
           "Check your understanding",
           "Check your understanding"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.sourceLabel.0",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Original main.c"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.controlsLabel.0",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Source steps"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.0",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Previous step"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.1",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Next step"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.0",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "What"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.1",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Why"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.outputLabel.0",
-      "severity": "minor",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Modeled output"
         ]
       ]
     },
@@ -1964,19 +1264,7 @@
           "a7",
           "add",
           null,
-          "In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument."
-        ],
-        [
-          "a8",
-          "add",
-          null,
-          "The format determines which additional arguments are needed and their types."
-        ],
-        [
-          "a9",
-          "add",
-          null,
-          "Compare the single-argument declaration and behavior of puts(3) in the transfer exercise."
+          "The extension uses puts(3), which prints one string and then a newline."
         ]
       ]
     },
@@ -2112,13 +1400,13 @@
           "s2",
           "rewrite",
           "Choose Run code.",
-          "Predict both lines before choosing Run code."
+          "Predict both Console lines, then choose Run code."
         ],
         [
           "s3",
           "rewrite",
           "Find Count: 7 and Progress: 75% in Console.",
-          "Compare Count: 7 and Progress: 75% in Console with your prediction."
+          "Compare both lines with your prediction."
         ],
         [
           "s4",
@@ -2155,10 +1443,10 @@
           "Choose Run code and check the third line in Console."
         ],
         [
-          "a4",
+          "a10",
           "add",
           null,
-          "Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION."
+          "Restore the starter, then open the included puts(3) manual page and read SYNOPSIS and DESCRIPTION."
         ],
         [
           "a5",
@@ -2358,31 +1646,19 @@
           "s4",
           "rewrite",
           "Warnings describe suspicious constructs that a compiler may still translate.",
-          "A warning draws attention to suspicious code that may still build."
+          "Fix the first error first: later errors are often caused by it."
         ],
         [
           "s5",
-          "rewrite",
+          "remove",
           "Keep warnings visible: a successful build does not establish correct behavior.",
-          "A missing function definition can cause an error during linking."
+          null
         ],
         [
           "s6",
-          "rewrite",
+          "remove",
           "Linking failures, such as an undefined function reference, belong to a later stage.",
-          "For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference."
-        ],
-        [
-          "a7",
-          "add",
-          null,
-          "Lesson 6 shows these sections."
-        ],
-        [
-          "a8",
-          "add",
-          null,
-          "A missing declaration and a missing definition require different fixes."
+          null
         ]
       ]
     },
@@ -2574,25 +1850,37 @@
           "s2",
           "rewrite",
           "Choose Run code and read the first compiler diagnostic in Console.",
-          "Remove only the semicolon after printf(\"Hello\\n\"); and run again."
+          "Remove only the semicolon after printf(\"Hello\\n\")."
         ],
         [
           "s3",
           "rewrite",
           "Put the semicolon back and run again.",
-          "Find the first error in Compiler and execution messages and note where it points."
+          "Predict which line the first error will name, then choose Run code."
         ],
         [
           "s4",
           "rewrite",
           "Which source line does the first diagnostic identify?",
-          "Restore the semicolon, run again and confirm that the successful output is Hello."
+          "Find that error in Compiler and execution messages."
         ],
         [
           "s5",
-          "remove",
+          "rewrite",
           "Why can the compiler report the line after the missing semicolon?",
-          null
+          "Restore the semicolon and run again."
+        ],
+        [
+          "a1",
+          "add",
+          null,
+          "Confirm that Console shows Hello."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Optional: to keep a copy of main.c, open Editor tools and choose Export."
         ]
       ]
     },
@@ -2816,37 +2104,19 @@
           "s1",
           "rewrite",
           "The inline runner supplies no Linux processes, sockets, or threads.",
-          "The inline runner supports a small set of services."
+          "Text in Input only matters to a program that reads it."
         ],
         [
           "s2",
           "rewrite",
           "Lessons that need them provide an Open Browser Linux button; that terminal also runs in your browser.",
-          "For lessons using Linux processes, sockets or threads, choose Open Browser Linux."
+          "This program calls printf but never reads input, so it prints the same message whatever Input contains."
         ],
         [
-          "a3",
+          "a7",
           "add",
           null,
-          "See the execution and setup guide for the two environments."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "A Linux manual describes the named interfaces on its documented system."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "Check STANDARDS for C17, and check the actual course runtime before using an extension."
-        ],
-        [
-          "a6",
-          "add",
-          null,
-          "Lesson 6 introduces the reading map."
+          "Supply input before you choose Run code; the browser runner does not wait for typing during a run."
         ]
       ]
     },
@@ -2938,19 +2208,19 @@
           "s2",
           "rewrite",
           "Leave the newline escape at the end of the string and the surrounding quotation marks unchanged.",
-          "Open Input and clear any text."
+          "Open Input, clear any text and choose Run code."
         ],
         [
           "s3",
           "rewrite",
           "Choose Run code, then confirm Console shows the new line.",
-          "Choose Run code and look for the program’s message in Console."
+          "Open Input again and type sample."
         ],
         [
           "s4",
           "rewrite",
           "In Editor tools, choose Export to save the edited main.c.",
-          "Open Input again, type sample and choose Run code."
+          "Predict whether the output will change, then choose Run code."
         ],
         [
           "s5",
@@ -2959,22 +2229,10 @@
           "Compare the two outputs."
         ],
         [
-          "a6",
+          "a9",
           "add",
           null,
-          "Then replace only the message in the printf string with I changed this message."
-        ],
-        [
-          "a7",
-          "add",
-          null,
-          "Run again and check the new line in Console."
-        ],
-        [
-          "a8",
-          "add",
-          null,
-          "To save the edited main.c outside your browser, open Editor tools and choose Export."
+          "Does this program read Input?"
         ]
       ]
     },
@@ -4622,9 +3880,9 @@
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Enter a character count and choose a failure result first.",
-          "Enter a character count and choose a failure result first."
+          "Enter a character count first."
         ],
         [
           "s2",
@@ -4671,16 +3929,16 @@
           "printf reports transmitted characters on success; it does not always return zero."
         ],
         [
-          "s2",
-          "pass",
-          "Read the failure rule in RETURN VALUE too.",
-          "Read the failure rule in RETURN VALUE too."
-        ],
-        [
           "s3",
           "pass",
           "Revise your prediction, then check again.",
           "Revise your prediction, then check again."
+        ],
+        [
+          "s2",
+          "remove",
+          "Read the failure rule in RETURN VALUE too.",
+          null
         ]
       ]
     },
@@ -4694,21 +3952,21 @@
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Count H, i, ! and the newline.",
-          "Count H, i, ! and the newline."
+          null
         ],
         [
           "s2",
-          "pass",
+          "remove",
           "Read the failure rule in RETURN VALUE too.",
-          "Read the failure rule in RETURN VALUE too."
+          null
         ],
         [
           "s3",
-          "pass",
+          "remove",
           "Revise your prediction, then check again.",
-          "Revise your prediction, then check again."
+          null
         ]
       ]
     },
@@ -4733,16 +3991,16 @@
           "The string’s terminating null byte is not printed."
         ],
         [
-          "s3",
-          "pass",
-          "Output or encoding failure returns a negative value.",
-          "Output or encoding failure returns a negative value."
-        ],
-        [
           "s4",
           "pass",
           "Now test the prediction with Run code below.",
           "Now test the prediction with Run code below."
+        ],
+        [
+          "s3",
+          "remove",
+          "Output or encoding failure returns a negative value.",
+          null
         ]
       ]
     },
@@ -5223,54 +4481,6 @@
       ]
     },
     {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.0",
-      "severity": "major",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 1 of 3 · line 5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.1",
-      "severity": "major",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 2 of 3 · line 6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.2",
-      "severity": "major",
-      "rationale": "order",
-      "evidence": "sequence",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 3 of 3 · line 7"
-        ]
-      ]
-    },
-    {
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "feedback.run.formattedTransfer",
@@ -5510,1660 +4720,6 @@
     },
     {
       "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root@aria-labelledby",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-errors-goal"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/h2[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Read ERRORS and decide what to do"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Use the"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/a[1]@href",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/manual/printf.3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/a[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "included printf(3) manual"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/#text[2]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "NAME identifies the interfaces; SYNOPSIS gives the declarations and headers."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Read RETURN VALUE first, then ERRORS to find documented reasons for failure, and STANDARDS to see which runtime contracts apply."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "In ERRORS, follow"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/a[3]@href",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/manual/write.2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/a[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "write(2)"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[1]/#text[4]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "for related Linux I/O failures."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "ISO C17 printf reports a negative value on an output or encoding error. errno (from ) is an error indicator whose meaning depends on the documented call; do not assume every failure sets it under ISO C."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "INT_MAX (from ) is the largest representable int."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "POSIX documents EOVERFLOW if the value to return exceeds INT_MAX, and EBADF is its invalid-file-descriptor error symbol for dprintf."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "POSIX dprintf writes to a file descriptor (an integer handle), not a FILE pointer; -1 is not valid. dprintf is not an ISO C17 function."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check the documented return value before inspecting errno."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "A successful call may leave a previous nonzero errno or change it; its origin cannot be inferred from a successful result."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "A nonzero errno alone does not mean failure."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "For a failure whose POSIX contract sets errno, save it immediately if later reporting or cleanup might change it."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "Decide what to report or recover from the actual error, rather than retrying blindly."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]@for",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-error-descriptor"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "POSIX dprintf(-1, ...) reports what?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose an error"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[1]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "bad"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Negative; EBADF"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[2]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "overflow"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Negative, EOVERFLOW"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[3]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[0]/select[1]/option[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Success; zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]@for",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-error-overflow"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A POSIX printf would need to return a count mathematically greater than INT_MAX."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "What documented error applies?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose an error"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[1]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "bad"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "EBADF"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[2]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "overflow"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "EOVERFLOW"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[3]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "wrap"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[1]/select[1]/option[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Wrapped success"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]@for",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-error-stale"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A POSIX formatted-output call returns 4 but errno is nonzero."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "What do you conclude?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose the rule"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[1]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "failure"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Failure: nonzero errno"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[2]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "success"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Success; ignore errno"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[3]@value",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "retry"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/div[4]/label[2]/select[1]/option[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Retry until zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/button[5]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check error contracts"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[6]@role",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "status"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/p[7]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Reason about EOVERFLOW without generating huge output or evaluating an overflowing C int expression."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "This is a documented limit, not a runnable huge-output example."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/summary[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Try the real POSIX success and failure in Browser Linux"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The inline browser runner targets C17/WebAssembly, not a guaranteed POSIX dprintf environment."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Run this separate complete program in a supported POSIX environment such as Browser Linux (emulated Linux), or native Linux."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "The first call writes four characters despite the preset errno."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Before the second call, the demo clears errno only to distinguish a newly recorded error from the earlier preset value."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "That reset is not required for dprintf."
-        ],
-        [
-          "a6",
-          "add",
-          null,
-          "The second checks the negative result, saves errno, reports the error and verifies EBADF."
-        ],
-        [
-          "a7",
-          "add",
-          null,
-          "Diagnostic wording from strerror can vary; the symbol is checked by the actual program."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.1",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#define _POSIX_C_SOURCE 200809L"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.2",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#include <errno.h>"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.3",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#include <stdio.h>"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.4",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#include <string.h>"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.5",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#include <unistd.h>"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.7",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "int main(void)"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.8",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "{"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.9",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    errno = EBADF; /* Pretend a previous call left an error. */"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.10",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    int written = dprintf(STDOUT_FILENO, \"Hi!\\n\");"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.11",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    if (written < 0) {"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.12",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "        perror(\"dprintf stdout\");"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.13",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "        return 1;"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.14",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    }"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.15",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    printf(\"success=%d\\n\", written); /* Do not inspect errno on success. */"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.17",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    errno = 0; /* Only isolate this demonstration; dprintf does not require it. */"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.18",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    written = dprintf(-1, \"Hi!\\n\");"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.19",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    if (written >= 0) {"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.20",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "        fprintf(stderr, \"Expected invalid descriptor to fail\\n\");"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.21",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "        return 1;"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.22",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    }"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.23",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    int saved_error = errno; /* Save before reporting or cleanup. */"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.24",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    fprintf(stderr, \"dprintf failed: %s\\n\", strerror(saved_error));"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.25",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    if (saved_error != EBADF) {"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.26",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "        return 1;"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.27",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    }"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.28",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    puts(\"failure=EBADF\");"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.29",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "    return 0;"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "From the course root, run:"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/pre[4]/code[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "python3 tools/check_manual_errors.py --compiler gcc"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[5]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The checker runs the original program and an isolated source edit changing the first output to C% followed by a newline."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict the edited successful count and the unchanged failure symbol before running."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "It never creates enormous output or replaces your saved files."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.feedback.empty",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose all three answers."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Read RETURN VALUE, ERRORS and STANDARDS in printf(3)."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.feedback.descriptor",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not yet."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "For dprintf, -1 is an invalid file descriptor."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Read the EBADF entry and the negative failure indicator."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.feedback.overflow",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not yet."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "EOVERFLOW means the mathematical return count exceeds INT_MAX."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Do not try to produce that output."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.feedback.stale",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not yet."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "A nonnegative successful result is not a failure merely because errno is nonzero."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "You cannot infer where the errno value came from."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Consult it after a documented failure that sets it."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.feedback.correct",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Correct."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The invalid descriptor is EBADF, an unrepresentable POSIX return count is EOVERFLOW, and success is determined by the return value; ignore errno because its origin cannot be inferred."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.source.line.30",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "}"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/details[6]/summary[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Compare your edit prediction"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/details[6]/p[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Expected: success=3, failure=EBADF."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[7]/a[0]@href",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/linux/first-program/man%203%20printf"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[7]/a[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Open Browser Linux documentation practice"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[7]/#text[1]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "If a manual is open, close it, then enter the checker command above in Command and choose Run."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Return to this lesson to check your answer."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Continue later with"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/a[1]@href",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/chapter/larger-programs/5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/a[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "interfaces and error reporting"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/#text[2]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "and"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/a[3]@href",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/chapter/portable-c/9"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/a[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "stream errors and EOF"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "errors.root/details[8]/p[8]/#text[4]",
-      "severity": "none",
-      "rationale": "manual-errors",
-      "evidence": "posix-errors",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
       "source": "dist/part1.js",
       "field": "topics.6.guide.5.title",
       "severity": "none",
@@ -7253,748 +4809,6 @@
           "add",
           null,
           "For the meaning of this table, read attributes(7) — offline course explanation."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.option.39",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose from the manual"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.option.40",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Always zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root@aria-labelledby",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-attributes-goal"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/h2[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "6."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Read ATTRIBUTES"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Open printf(3) above and choose ATTRIBUTES in Manual section."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Find the row that includes printf."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Read the Attribute and Value columns: the table describes documented library safety properties, not the C17 language rules."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A thread is a flow of execution inside a program."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "For now, identify the value in the table;"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/a[1]@href",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/reference/manual-attributes"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/a[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "attributes(7) — offline course explanation"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/#text[2]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "explains the marking and its locale condition."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "We return to thread safety in"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/a[3]@href",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/chapter/threads/3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/a[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Part 8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[2]/#text[4]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]@for",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-attribute-value"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Which value does printf have in this table?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose a value"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[1]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "safe"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "MT-Safe locale"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[2]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "unsafe"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "MT-Unsafe"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[3]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "signal"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[0]/select[1]/option[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "AS-Safe"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]@for",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "help-attribute-claim"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Which conclusion is justified by MT-Safe locale?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[0]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose a claim"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[1]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "call"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Conditional safe call"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[2]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "atomic"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[2]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Two calls are atomic"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[3]@value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "all"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/div[3]/label[1]/select[1]/option[3]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Every C library"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/button[4]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check attributes"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[5]@role",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "status"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.root/p[6]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Do not change the shared global locale during concurrent locale-dependent calls, or assume that an MT-Safe call protects a shared caller buffer or makes a sequence of calls indivisible."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Learn the synchronization rules before writing threaded code."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "For the meaning of this table, read"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link/a[1]@href",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "#/reference/manual-attributes"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link/a[1]/#text[0]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "attributes(7) — offline course explanation"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link/#text[2]",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link.ATTRIBUTES",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "visible"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.contextual-link.RETURN_VALUE",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "hidden"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.feedback.empty",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Choose both answers using ATTRIBUTES and the offline explanation."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.feedback.wrong-value",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not yet."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Find the printf row under Thread safety and read the entire Value, including locale."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.feedback.wrong-claim",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not yet."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "This is the documented library call contract with its conditions, not a universal C guarantee or a promise that multiple calls execute atomically."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "attributes.feedback.correct",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Correct."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "MT-Safe locale is the documented conditional thread-safety marking; it is not a guarantee of atomic multi-call operations or concurrent locale changes."
         ]
       ]
     },
@@ -8273,6 +5087,12 @@
           "add",
           null,
           "Include the newline in your reasoning."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "(On an output or encoding error, printf returns a negative value instead.)"
         ]
       ]
     },
@@ -8295,168 +5115,16 @@
     {
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
-      "field": "lookup.label.38",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On output or encoding failure"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.option.41",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A negative value"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.option.42",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The requested character count"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.h2.46",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4. Apply the rule to a new string"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.label.48",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Predicted return value for the changed first call"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.summary.50",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Use man in the Linux terminal"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.p.51",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Practise the same lookup with man 3 printf."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The terminal has visible page buttons, a search field and Close manual · q."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "After closing the manual, run man -k printf to search the available names and descriptions."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Return here to use the contract in your code."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.a.52",
-      "severity": "moderate",
-      "rationale": "manual-literacy",
-      "evidence": "manual-literacy",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Practise man in Linux →"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
       "field": "reading-map.root/summary[0]/#text[0]",
       "severity": "moderate",
       "rationale": "manual-literacy",
       "evidence": "manual-literacy",
       "items": [
         [
-          "a1",
+          "a3",
           "add",
           null,
-          "7."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Read a manual from declaration to caveats"
+          "Optional: what the other manual sections are for"
         ]
       ]
     },
@@ -8657,10 +5325,10 @@
           "Find the documented failure conditions and the library’s safety conditions."
         ],
         [
-          "a2",
+          "a3",
           "add",
           null,
-          "Use the exercises above."
+          "Later lessons use ERRORS when handling failures and ATTRIBUTES when writing threaded code."
         ]
       ]
     },
@@ -9305,6 +5973,120 @@
           "add",
           null,
           "hidden"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/2",
+      "source": "dist/part1.js",
+      "field": "topics.2.choices.2",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Only A"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.h2.41",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4. Apply the rule to a new string"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.43",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicted return value for the changed first call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.summary.45",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use man in the Linux terminal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.46",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise the same lookup with man 3 printf."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The terminal has visible page buttons, a search field and Close manual · q."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "After closing the manual, run man -k printf to search the available names and descriptions."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Return here to use the contract in your code."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.a.47",
+      "severity": "minor",
+      "rationale": "learnerTax",
+      "evidence": "learnerTaxReview",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise man in Linux →"
         ]
       ]
     }

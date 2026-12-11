@@ -40,33 +40,22 @@ Hello, C!
 
 `stdio.h` is a header that declares `printf`. A declaration tells the compiler how a function can be called. The call to `printf` writes the greeting and then a newline. The final statement, `return 0;`, reports successful completion to the runner.
 
-### How the browser builds this program
-
-Your source is text. Preprocessing handles instructions such as `#include`. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. [Chapter 9 covers these build steps in more detail](https://snowch.github.io/c-foundry/#/chapter/larger-programs). The header declares printf, and the library supplies its implementation. In the usual Linux C compiler-driver workflow, libc is linked by default. [Lesson 6 shows where the manual lists both pieces](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
-
-### From main.c to Console
-
-Build prepares the program. Execution produces its output.
-
-The preprocessor follows the include instruction in main.c and supplies the header declarations. The compiler translates the resulting C. The linker combines the translated code with the needed library code to produce a WebAssembly program. Running that program sends the greeting to Console.
-
-This diagram describes the stages. Console shows the result of your actual run.
-
 **Watch for:** If the build fails, the new program never starts. A runtime error occurs after a successful build. Read the diagnostic in Console to see which happened.
 
-**Check:** Which stage connects your program to the library code for printf?
+**Check:** You change Hello, C! to Hi! and accidentally delete the closing quotation mark. What happens when you choose Run code?
 
-1. Editing
-2. Linking
-3. Running
+1. Console shows Hi!
+2. The build fails, so the edited program never runs
 
 <details><summary>Answer</summary>
 
-Linking. The linker connects the translated program with the library code it needs.
+The build fails, so the edited program never runs. Without the closing quotation mark the source is not valid C. The build stops with a diagnostic in Console, and the edited program never starts.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/1). In main.c, change Hello, C! inside the quotes to Hello, Ada! Leave the quotes and the \n that starts a new line. Predict the new greeting. Choose Run code and find Hello, Ada! in Console. Which part of the source controls the greeting?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/1). In main.c, change Hello, C! inside the quotes to Hello, Ada!. Keep the quotes and the \n that starts a new line.
+Predict the new greeting, then choose Run code.
+Find the greeting in Console. Which part of the source controls it?
 
 ### References and help
 
@@ -116,28 +105,25 @@ First
 Second
 ```
 
-The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero. A function can also return a value to its caller. The program’s exit status from main and the result returned by printf are two separate contracts. [Read printf’s result in Lesson 6](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
-
-### Follow the original main.c
-
-- Line 5. The first printf writes First and a newline. The next message starts on a new line.
-- Line 6. The second printf writes Second and a newline. The order of these calls determines the order of the two messages.
-- Line 7. main returns the success status 0. The runner receives that status, and the printed lines stay the same.
+The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.
 
 **Watch for:** Braces group statements. Many statements end in a semicolon. A missing semicolon can cause an error on the following line. [Lesson 4 shows how to find and fix that error](https://snowch.github.io/c-foundry/#/chapter/first-program/4).
 
-**Check:** Does return 0 print a zero in the console?
+**Check:** A program has three printf calls that print A, B and C on separate lines. You put // at the start of the line that prints B. What does Console show?
 
-1. Yes
-2. No
+1. A, B and C on three lines
+2. A and C on two lines
+3. Only A
 
 <details><summary>Answer</summary>
 
-No. Returning a status and writing output are separate operations.
+A and C on two lines. // makes the rest of its line a comment, so the second call is not part of the program. The other two calls run in order.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/2). In main.c, move the line that prints Second above the line that prints First. Move the entire line, including its semicolon. Predict the two lines before choosing Run code. Compare Console with your prediction. Did return 0 add a third output line?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/2). In main.c, move the whole line that prints Second, including its semicolon, above the line that prints First.
+Predict the two Console lines, then choose Run code.
+Compare Console with your prediction. Did return 0 add a third line?
 
 ### References and help
 
@@ -184,7 +170,7 @@ Count: 3
 Progress: 100%
 ```
 
-The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1). In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument. The format determines which additional arguments are needed and their types. Compare the single-argument declaration and behavior of [puts(3)](https://snowch.github.io/c-foundry/#/manual/puts.3) in the transfer exercise.
+The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1). The extension uses [puts(3)](https://snowch.github.io/c-foundry/#/manual/puts.3), which prints one string and then a newline.
 
 **Watch for:** Write `\n` with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as `printf("%s", text)` so percent signs in that text are printed as data.
 
@@ -200,9 +186,11 @@ The first argument to `printf` is the format string. Its ordinary text is copied
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/3). In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/3). In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string.
+Predict both Console lines, then choose Run code.
+Compare both lines with your prediction. How many arguments after the format string does each call use?
 
-**Extend the example:** Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts("Progress: 100%%");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf.
+**Extend the example:** Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open the included puts(3) manual page and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts("Progress: 100%%");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf.
 
 ### References and help
 
@@ -230,7 +218,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.
 
-The starter is valid. Removing the semicolon after `printf("Hello\n")` makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking. For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference. [Lesson 6 shows these sections](https://snowch.github.io/c-foundry/#/chapter/first-program/6). A missing declaration and a missing definition require different fixes.
+The starter is valid. Removing the semicolon after `printf("Hello\n")` makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. Fix the first error first: later errors are often caused by it.
 
 ### main.c
 
@@ -265,7 +253,11 @@ The preceding printf statement. Start at the preceding statement. The compiler c
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/4). Choose Run code with the unchanged main.c and find Hello in Console. Remove only the semicolon after printf("Hello\n"); and run again. Find the first error in Compiler and execution messages and note where it points. Restore the semicolon, run again and confirm that the successful output is Hello.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/4). Choose Run code with the unchanged main.c and find Hello in Console.
+Remove only the semicolon after printf("Hello\n").
+Predict which line the first error will name, then choose Run code. Find that error in Compiler and execution messages.
+Restore the semicolon and run again. Confirm that Console shows Hello.
+Optional: to keep a copy of main.c, open Editor tools and choose Export.
 
 **Extend the example:** Remove the semicolon after return 0, then choose Run code. Locate the first error in Compiler and execution messages and repair it. Run again to confirm that Hello appears and the diagnostic clears.
 
@@ -320,7 +312,7 @@ This program runs in the browser.
 
 This program writes a message with `printf`. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. [Try a program that reads input in Chapter 3](https://snowch.github.io/c-foundry/#/chapter/control-flow/5).
 
-**Watch for:** The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the [execution and setup guide](https://snowch.github.io/c-foundry/#/setup) for the two environments. A Linux manual describes the named interfaces on its documented system. Check STANDARDS for C17, and check the actual course runtime before using an extension. [Lesson 6 introduces the reading map](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
+**Watch for:** Text in Input only matters to a program that reads it. This program calls printf but never reads input, so it prints the same message whatever Input contains. Supply input before you choose Run code; the browser runner does not wait for typing during a run.
 
 **Check:** When should you supply input for the current browser runner?
 
@@ -333,7 +325,9 @@ Before pressing Run code. The runner passes the Input text at the start. It does
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/5). Keep main.c unchanged. Open Input and clear any text. Choose Run code and look for the program’s message in Console. Open Input again, type sample and choose Run code. Compare the two outputs. Then replace only the message in the printf string with I changed this message. Run again and check the new line in Console. To save the edited main.c outside your browser, open Editor tools and choose Export.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/5). Keep main.c unchanged. Open Input, clear any text and choose Run code.
+Open Input again and type sample. Predict whether the output will change, then choose Run code.
+Compare the two outputs. Does this program read Input?
 
 ### References and help
 

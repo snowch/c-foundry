@@ -86,7 +86,11 @@ const checkpoints=[
   await open();await expect(arch.locator('[data-path-destination][href="#/architecture/multicore"]')).toHaveText(await page.locator('#preview-content h1').textContent());await page.keyboard.press('Escape');
   for(const [id,anchor,title] of machine){
    await go('#/chapter/'+anchor);
-   await expect(page.locator('#preview-content [data-machine-model="'+id+'"]')).toBeVisible();
+   // Chapters 1-2 link to the machine path; later chapters embed the model.
+   if(/^(first-program|values)\//.test(anchor)){
+    await expect(page.locator('#preview-content [data-machine-model]')).toHaveCount(0);
+    await expect(page.locator('#preview-content .machine-optional-link a[href="#/architecture/'+id+'"]')).toBeVisible();
+   }else await expect(page.locator('#preview-content [data-machine-model="'+id+'"]')).toBeVisible();
    await open();const chapter=drawer.locator('[data-outline-chapter="'+anchor.split('/')[0]+'"]');
    await expect(chapter.locator('.chapter-model-links a[href="#/architecture/'+id+'"]')).toContainText(title);
    await page.keyboard.press('Escape');

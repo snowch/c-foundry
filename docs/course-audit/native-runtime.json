@@ -36,7 +36,7 @@
         "path": "dist/readings.js",
         "start": "    const tryChange =",
         "end": "    const diagram =",
-        "sha256": "2c512c49ed3a0102c04500760db6512c352d84d479fc7e589dc70f8804913074"
+        "sha256": "11edef25d211a257d4dcc9c0af2da4267ae27c4b5955fb9a6ebe502635ed4249"
       },
       {
         "scope": "native-pilot",
@@ -401,8 +401,8 @@
       {
         "scope": "native-rollout",
         "path": "dist/readings.js",
-        "field": "line 276",
-        "value": "const tryChange = `<h3>Try a change</h3><p${tryAfterRun ? ' data-code-task' : ''}>${escape(rolloutPrompts[chapter.id+'-'+topic.id]||t.tryit)}</p>`;"
+        "field": "line 280",
+        "value": "const tryChange = `<h3>Try a change</h3>${trySteps.length>1?`<ol class=\"try-steps\" data-code-task>${trySteps.map(step=>`<li>${escape(step)}</li>`).join('')}</ol>`:`<p data-code-task>${escape(tryText)}</p>`}`;"
       },
       {
         "scope": "native-pilot",

@@ -42,17 +42,16 @@ const { start } = require('./server.cjs');
     await page.goto(url + '#/chapter/first-program');
     assert.equal(await find('.practice-list a').getAttribute('href'), '#/lesson/hello');
     await openLesson(1);
-    assert.equal(await find('.lesson-after-run').getAttribute('open'), null);
+    // Lesson 1 stays focused on the first run: no build-stage panel or diagram.
+    assert.equal(await find('.lesson-after-run').count(), 0);
+    assert.equal(await find('[data-concept]').count(), 0);
+    assert.equal(await find('.try-steps li').count(), 3);
     assert.equal(await find('label[for="course-prediction"]').textContent(), 'What greeting will appear in Console? (optional)');
     await find('#course-prediction').fill('Hello, C!');
     await find('#run-button').tap();
     await find('#runner-intro').waitFor();
     await find('#runner-intro').getByRole('button', { name: 'Continue run' }).tap();
     await output('Hello, C!');
-    await find('.lesson-after-run summary').first().click();
-    assert.equal(await find('[data-concept="first-build"]').isVisible(), true);
-    assert.equal(await find('[data-concept="first-build"] .concept-node-label').allTextContents().then(labels => labels.join(', ')),
-      'Source, Preprocess, Compile, Link, Run');
     await change('Hello, C!', 'Hello, Ada!');
     await run('Hello, Ada!');
     await find('#editor-tools summary').click();
@@ -70,29 +69,8 @@ const { start } = require('./server.cjs');
 
     await openLesson(2);
     const original = await editor.inputValue();
-    const trace = find('.source-trace');
-    const next = trace.getByRole('button', { name: 'Next step' });
-    const previous = trace.getByRole('button', { name: 'Previous step' });
-    const readTrace = async (line, expectedLine, expectedOutput) => {
-      assert.match(await read('.source-step-position'), new RegExp('line ' + line + '$'));
-      assert.equal(await read('.source-trace-code [aria-current="step"] code'), expectedLine);
-      assert.equal(await read('.source-trace-state pre'), expectedOutput);
-    };
-    assert.deepEqual(await trace.locator('.source-trace-code code').allTextContents(),
-      original.trimEnd().split('\n').map(line => line || ' '));
-    assert.equal(await previous.getAttribute('aria-disabled'), 'true');
-    await readTrace(5, '    printf("First\\n");', 'First');
-    await next.focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await next.evaluate(node => node === document.activeElement), true);
-    await readTrace(6, '    printf("Second\\n");', 'First\nSecond');
-    await next.tap();
-    await readTrace(7, '    return 0;', 'First\nSecond');
-    assert.equal(await next.getAttribute('aria-disabled'), 'true');
-    await page.keyboard.press('Enter');
-    await readTrace(7, '    return 0;', 'First\nSecond');
-    await previous.tap();
-    await readTrace(6, '    printf("Second\\n");', 'First\nSecond');
+    // The two-call program is explained by its run, not a step-through model.
+    assert.equal(await find('.source-trace').count(), 0);
     await run('First\nSecond');
     await change('    printf("Second\\n");\n', '');
     await run('First');
@@ -100,15 +78,13 @@ const { start } = require('./server.cjs');
     await change('printf("First\\n");\n    printf("Second\\n");',
       'printf("Second\\n");\n    printf("First\\n");');
     await run('Second\nFirst');
-    await readTrace(6, '    printf("Second\\n");', 'First\nSecond');
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const theme of ['light', 'dark']) {
         if (await find('html').getAttribute('data-theme') !== theme) await find('#theme').click();
-        assert.ok(await trace.evaluate(node => node.scrollWidth <= node.clientWidth));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         if (width === 390 || width === 1280) {
-          await page.screenshot({ path: `test-results/chapter-1-trace-${width}-${theme}.png`, fullPage: true });
+          await page.screenshot({ path: `test-results/chapter-1-order-${width}-${theme}.png`, fullPage: true });
         }
       }
     }
@@ -192,7 +168,6 @@ const { start } = require('./server.cjs');
     await find('#help-close-manual').tap();
     assert.equal(await find('#help-open-manual').evaluate(el => el === document.activeElement), true);
     await find('#help-prediction').fill('4');
-    await find('#help-failure').selectOption('negative');
     await find('#help-check-contract').click();
     assert.match(await read('#help-contract-feedback'), /Correct/);
     await run('Hi!\ncount=4');

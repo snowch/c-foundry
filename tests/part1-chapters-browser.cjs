@@ -567,17 +567,12 @@ const chapters = {
       ]
     },
     starters: ['7 2.5 A 1\nrounded: 0.1\nmore digits: 0.10000000000000001', '21 4', '3 1\n14 20', '3.5 3.0', '1'],
-    models: {
-      2: [
-        [6, ['7', '3', '21'], ''],
-        [7, ['7', '4', '21'], ''],
-        [8, ['7', '4', '21'], '21 4']
-      ]
-    },
+    // 2.2 shows stored values as a table instead of a stepped source trace.
     tables: {
       1: ['int count = 7', 'double distance = 2.5', "char letter = 'A'", 'bool ready = true'],
+      2: ['const int unit_price = 7;', 'int quantity = 3;', 'int total = unit_price * quantity;', 'quantity = 4;'],
       4: ['(double)7 / 2', '(double)(7 / 2)', '7 / 2'],
-      5: ['0', '0']
+      5: ['0']
     }
   },
   'control-flow': {

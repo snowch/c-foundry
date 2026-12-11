@@ -35,8 +35,9 @@ for(const id of ['starter','edited','missing']){
  assert.equal(host.dataset.step,String(rows.length-1));
  for(let i=0;i<rows.length;i++)prev.click();assert.equal(host.dataset.step,'0');
 }
-assert.match(m.embedded({id:'larger-programs'},{id:'1'}),/How these C files become a program/);
-assert.match(m.embedded({id:'first-program'},{id:'1'}),/Follow a complete native C build/);
+// Later chapters embed the build model; lesson 1.1 no longer has a build aside.
+assert.match(m.embedded({id:'larger-programs',part:1},{id:'1'}),/How these C files become a program/);
+assert.equal(m.embedded({id:'first-program',part:0},{id:'1'}),'');
 for(const id of ['pointer','branch','stride','width'])w.localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');
 const form=host.querySelector('form');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);
 form.elements.provider.value='rows.o';form.elements.result.value='12';form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
