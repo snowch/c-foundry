@@ -253,7 +253,7 @@ the lesson), so lesson counts, routes and saved progress keys are unchanged.
 | 1.1 check on linking | none at this point (linking is not taught yet) | Replaced by a transfer check on a failed build (missing quote) |
 | 1.2 source-step model | Ordering of two calls | The actual run and the swap edit show it; walkthrough retained |
 | 1.2 sentence on printf's return value | Teaches printf's return value | 1.6 (its topic) |
-| 1.3 printf(3) SYNOPSIS / puts(3) sentences | Manual reading | 1.6 and its optional reading map; 1.3 extension still points to puts(3) |
+| 1.3 printf(3) SYNOPSIS / puts(3) sentences | Manual reading | 1.6 and its optional reading map; the 1.3 walkthrough keeps one sentence linking puts(3), which the extension uses |
 | 1.4 warning, linking and manual-section sentences | Linking and declarations | Chapter 9 (separate compilation), 1.6 |
 | 1.5 message edit and Export step | Editing (repeat of 1.1); Export | 1.1; Export is an optional step in 1.4 (chapter outcome kept) |
 | 1.5 Browser Linux / STANDARDS pitfall | Environment scope | Execution and setup guide; 1.6 |

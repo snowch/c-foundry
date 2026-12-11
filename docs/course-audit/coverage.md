@@ -4,7 +4,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 
 | Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |
 |---|---:|---:|---:|---:|
-| 1. Learn the language | 5 | 26 | 37 | 2274 |
+| 1. Learn the language | 5 | 26 | 37 | 2275 |
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
@@ -15,13 +15,13 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 18 | 54 | 90 | 5070 |
-| **Total** | **79** | **320** | **488** | **30341** |
+| **Total** | **79** | **320** | **488** | **30342** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
 | Chapter | Routes in ledger | Current items |
 |---|---:|---:|
-| [1. Your first C program](chapter-01.json) | 8 | 465 |
+| [1. Your first C program](chapter-01.json) | 8 | 466 |
 | [2. Values, types, and expressions](chapter-02.json) | 7 | 298 |
 | [3. Decisions and repetition](chapter-03.json) | 7 | 378 |
 | [4. Functions and program structure](chapter-04.json) | 8 | 458 |

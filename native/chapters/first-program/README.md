@@ -170,7 +170,7 @@ Count: 3
 Progress: 100%
 ```
 
-The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1).
+The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1). The extension uses [puts(3)](https://snowch.github.io/c-foundry/#/manual/puts.3), which prints one string and then a newline.
 
 **Watch for:** Write `\n` with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as `printf("%s", text)` so percent signs in that text are printed as data.
 

@@ -28,6 +28,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  // ERRORS remains readable in the included manual; the exercise itself moved to the Part 2 error lessons.
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('ERRORS');assert.match(await page.locator('#help-manual-content').innerText(),/EOVERFLOW[\s\S]+EBADF/);await page.locator('#help-close-manual').tap();
  assert.equal(await page.locator('.help-errors, .help-attributes, #help-failure').count(),0);
+ const errorsDraft=await page.locator('#editor').inputValue();
  for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.locator('.help-practice').screenshot({path:`test-results/manual-practice-${width}.png`});}
  await page.reload();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');await page.screenshot({path:'test-results/help-practice-tablet.png',fullPage:true});await page.locator('#help-close-manual').tap();

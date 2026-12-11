@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 465,
+  "reviewedItems": 466,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -27,7 +27,7 @@
         "recognize a quoted string",
         "recognize a statement"
       ],
-      "reviewedItems": 42
+      "reviewedItems": 43
     },
     "#/chapter/first-program/4": {
       "prerequisites": [
@@ -1259,6 +1259,12 @@
           "add",
           null,
           "Chapter 2 introduces more types and formats."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "The extension uses puts(3), which prints one string and then a newline."
         ]
       ]
     },
