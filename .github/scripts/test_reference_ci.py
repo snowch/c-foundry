@@ -25,7 +25,7 @@ class PlanTests(unittest.TestCase):
         stages = [s for g in LOCK["groups"].values() for s in g["stages"]]
         self.assertEqual(len({s["label"] for s in stages}), 34)
         self.assertEqual([s["label"] for s in stages if s["timeout"] == 360000],
-                         ["checkpoint13_reference_gcc", "checkpoint13_reference_clang", "checkpoint15_reference_clang", "journal_owner_reference_gcc", "journal_owner_reference_clang", "checkpoint16_reference_gcc"])
+                         ["checkpoint11_reference_gcc", "checkpoint11_reference_clang", "checkpoint13_reference_gcc", "checkpoint13_reference_clang", "checkpoint15_reference_clang", "journal_owner_reference_gcc", "journal_owner_reference_clang", "checkpoint16_reference_gcc"])
         self.assertEqual([s["label"] for s in stages if s["timeout"] == 480000], ["checkpoint16_reference_clang"])
         self.assertTrue(all(s["phase"] == "reference" for s in stages))
         self.assertEqual(len({r.coverage(LOCK, g) for g in r.GROUPS}), 4)

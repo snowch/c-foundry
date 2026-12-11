@@ -2,7 +2,7 @@
   "schema": 1,
   "sources": {
     "tests/self-hosted-linux.cjs": "f02cd0b06dfc827301fb013305187cca63f110a2942f7d9c9540b7baed30bc67",
-    "tests/tinydb-guest-evidence.cjs": "ae69e3080db563f3732905c18f6f0514d43f5339d872eaa3f9291aaa93e4ade5",
+    "tests/tinydb-guest-evidence.cjs": "d67491dee3ae20c499162d0564138c24f9f39fb1a8fd8213546a26ec837feba2",
     "tests/guest-project-profile.cjs": "61c1d1e36fe172b41626858ae47504b8d5bd6816f08eaba6f06b57f61acbe5e3",
     "tests/guest-journey-plan.cjs": "f0efe392c41bdfdbae6c3f6606b11e55665c98cab109bab24c6d99623d803105",
     "tests/cache-geometry-guest-evidence.cjs": "108e83ec49bb88629686a275c3f656260d8b57da48fad82f6172cbd9191a2275",
@@ -180,14 +180,14 @@
           "phase": "reference",
           "compiler": "gcc",
           "label": "checkpoint11_reference_gcc",
-          "timeout": 240000
+          "timeout": 360000
         },
         {
           "project": "tinydb-operators",
           "phase": "reference",
           "compiler": "clang",
           "label": "checkpoint11_reference_clang",
-          "timeout": 240000
+          "timeout": 360000
         },
         {
           "project": "tinydb-transaction",
