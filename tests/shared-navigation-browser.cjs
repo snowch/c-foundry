@@ -64,9 +64,11 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(firstHeading).toBeInViewport();
   await expect(locationBar).not.toContainText('Run your first C program');
   await expect(page.locator('[data-code-task] + .jump-to-code')).toBeVisible();
+  // Try a change now always follows the editor, so every lesson task gets the jump link.
   await page.goto(url+'#/chapter/values/4');
   await expect(page.locator('#editor')).toBeVisible();
-  await expect(page.locator('.jump-to-code')).toHaveCount(0);
+  await expect(page.locator('.jump-to-code')).toHaveCount(1);
+  await expect(page.locator('[data-code-task] + .jump-to-code')).toBeVisible();
   await page.setViewportSize({width:820,height:900});
   await page.goto(url+'#/chapter/first-program/6');
   const draft='// retained navigation draft\nint main(void){return 0;}';
