@@ -864,7 +864,11 @@ class PagesCI(unittest.TestCase):
         self.assertIn("  using: composite\n", text)
         self.assertEqual(re.findall(r"(?m)^    - name: (.+)$", text), [
             "Identify runner image for the package cache", "Restore cached Ubuntu packages for Chromium",
-            "Seed apt download cache", "Install Chromium and its system packages", "Keep downloaded packages for the cache"])
+            "Seed apt download cache", "Set aside the Microsoft apt source Chromium does not use",
+            "Install Chromium and its system packages", "Keep downloaded packages for the cache"])
+        # Only sources naming packages.microsoft.com are renamed, never removed.
+        self.assertIn("if grep -q 'packages\\.microsoft\\.com' \"$f\"; then sudo mv \"$f\" \"$f.disabled\"", text)
+        self.assertNotIn("rm ", text)
         self.assertEqual(re.findall(r"(?m)^      uses: (.+)$", text), ["actions/cache@v4"])
         self.assertEqual(re.findall(r"(?m)^        path: (.+)$", text), ["~/.cache/c-foundry-chromium-debs"])
         self.assertIn("        key: ${{ steps.image.outputs.key }}-${{ hashFiles('package-lock.json') }}\n", text)

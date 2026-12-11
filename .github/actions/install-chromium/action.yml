@@ -28,6 +28,17 @@ runs:
         debs=("$dir"/*.deb)
         if (( ${#debs[@]} )); then sudo cp -n "${debs[@]}" /var/cache/apt/archives/; fi
         echo "Seeded ${#debs[@]} cached package files"
+    - name: Set aside the Microsoft apt source Chromium does not use
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The runner image's packages.microsoft.com source sometimes answers
+        # 403 and fails the whole apt-get update. Chromium needs nothing from
+        # it. Rename (apt ignores other suffixes) on this disposable runner.
+        shopt -s nullglob
+        for f in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+          if grep -q 'packages\.microsoft\.com' "$f"; then sudo mv "$f" "$f.disabled"; echo "Set aside $f"; fi
+        done
     - name: Install Chromium and its system packages
       shell: bash
       run: npx playwright install --with-deps chromium

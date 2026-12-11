@@ -14,6 +14,9 @@ All 20 install steps in `pages.yml` now use the local action `.github/actions/in
 3. **Install:** runs the unchanged command. apt checks each cached package's size and hash against the signed package index and downloads again on any mismatch, so a stale or altered file is never installed.
 4. **Save:** on a cache miss, copies the downloaded `.deb` files back for the cache to save.
 
+## Microsoft apt source
+The runner image also lists `packages.microsoft.com` as an apt source. It sometimes answers 403, and the install's own `apt-get update` then fails the job ("The repository … is no longer signed"). That happened on #170's first run and on this branch's first run. Chromium needs nothing from that source, so before installing, the action renames any source file that names it to `<file>.disabled`, which apt ignores. Nothing is deleted, and only this disposable runner is affected.
+
 ## What is not cached
 Only host package downloads are cached, the same kind of input as the existing locked-Linux-inputs cache. The Chromium build, the guest image, compiled objects, the site and test results are not cached. The browser under test is still Playwright's pinned Chromium; the runner's preinstalled Chrome is not used. `quick-feedback.yml` is unchanged.
 
