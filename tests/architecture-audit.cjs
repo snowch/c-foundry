@@ -27,8 +27,8 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
   const s=machine.slices[id],[chapter,topic]=s.anchor.split('/');
   const c=w.COURSE.chapters.find(c=>c.id===chapter),t=c.topics.find(t=>t.id===topic);
   routes.push({id,route:'/architecture/'+id,source:'dist/architecture.js',render:()=>machine.render(id),embedded:false});
-  // Parts 1 and 2 link to the machine model as optional exploration; later parts embed it.
-  if(c.part<2)optionalLinks.push({id,route:'/chapter/'+s.anchor,c,t});
+  // Chapters 1 and 2 link to the machine model as optional exploration; later chapters embed it.
+  if(c.id==='first-program'||c.id==='values')optionalLinks.push({id,route:'/chapter/'+s.anchor,c,t});
   else routes.push({id,route:'/chapter/'+s.anchor,source:id==='tlb'?'dist/architecture.js (embedded TLB)':id==='cache-geometry'?'dist/architecture.js (embedded cache geometry)':'dist/architecture.js (embedded)',render:()=>w.authoredLessons.render(c,t),embedded:true});
  }
  for(const link of optionalLinks){

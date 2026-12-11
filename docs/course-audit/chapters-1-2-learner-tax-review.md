@@ -241,9 +241,14 @@ the lesson), so lesson counts, routes and saved progress keys are unchanged.
 - **S3** `dist/readings.js`: line breaks in an authored `tryit` render as a
   numbered `<ol class="try-steps">`. Existing single-paragraph tasks in other
   chapters render as before.
-- **S7** `dist/architecture.js`: in Parts 1–2, machine models are linked
-  ("Optional: <model> on the machine →") instead of embedded. The 1.1
-  build-intro aside is removed. Later parts still embed their models.
+- **S7** `dist/architecture.js`: in Chapters 1–2, machine models are linked
+  ("Optional: <model> on the machine →") instead of embedded. The only such
+  model is the integer-width model on 2.5. The 1.1 build-intro aside is
+  removed. All later chapters still embed their models. A first version
+  applied this to all of Parts 1–2, which also unembedded 10 lessons in
+  Chapters 3 and later. It was narrowed to the scope of this review because
+  those lessons were not reviewed one by one, and their browser tests depend
+  on the embedded model.
 
 ### Preservation map
 
@@ -301,9 +306,9 @@ learning effectiveness.
   `tests/manual-navigation-audit.cjs --write`, which reproduces the previous
   ledger exactly at `e9bc6d0`. The course-notes pages quote the changed
   pitfalls.
-- `architecture-pilot.json` records the optional links on Part 1–2 lesson
-  routes in place of the embedded models (8,149 embedded-state rows removed,
-  24 link rows added). The new `architecture-learner-tax-delta.json` records
+- `architecture-pilot.json` records the optional link on lesson 2.5 in place
+  of its embedded model, and the removal of the 1.1 build aside (554 rows
+  removed, 2 link rows added; 38,039 → 37,487). The new `architecture-learner-tax-delta.json` records
   exactly those rows; `tests/architecture-navigation-delta.cjs` reverses it
   before the existing chain, and the existing hash confirms the prior
   inventory is restored exactly.
@@ -323,5 +328,5 @@ learning effectiveness.
   course structure).
 - The README's diagram counts already differed from the data before this
   change and were left as they are.
-- The other 15 machine-model anchors were only checked for Parts 1–2
-  placement, not reviewed lesson by lesson.
+- The machine models anchored in Chapters 3 and later are still embedded.
+  Whether to link them instead is a separate review.

@@ -51,9 +51,16 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    await form.getByRole('button',{name:'Check transfer'}).click();assert.match(await host.locator('.machine-feedback').textContent(),/Correct/);
    await page.goto(url+'#/chapter/'+anchor);
    const editor=page.locator('#editor'),starter=await editor.inputValue(),draft=starter+'\n// retained machine path draft';
-   // Every anchor here is in Parts 1-2, which link to the machine path instead of embedding the model.
-   await editor.fill(draft);assert.equal(await page.locator('[data-machine-model]').count(),0);
-   await page.locator('.machine-optional-link a[href="#/architecture/'+id+'"]').click();await page.locator('[data-machine-model]').waitFor();await page.goBack();
+   if(anchor==='values/5'){
+    // Chapters 1-2 link to the machine path instead of embedding the model.
+    await editor.fill(draft);assert.equal(await page.locator('[data-machine-model]').count(),0);
+    await page.locator('.machine-optional-link a[href="#/architecture/width"]').click();await page.locator('[data-machine-model]').waitFor();await page.goBack();
+    assert.equal(await editor.inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+    await editor.fill(starter);continue;
+   }
+   await editor.fill(draft);await page.locator('[data-machine-model] [data-machine-move="1"]').click();
+   assert.equal(await editor.inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+   await page.getByRole('link',{name:'Follow this machine lesson'}).click();await page.goBack();
    assert.equal(await editor.inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
    await editor.fill(starter);
   }
@@ -67,7 +74,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   // Two already-open tabs must not overwrite the independent learner checks.
   for(const order of [['pointer','branch'],['branch','pointer']]){
    const shared=await browser.newContext({serviceWorkers:'block'}),tabs={};
-   for(const id of order){tabs[id]=await shared.newPage();const route='#/architecture/'+id;await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 16/);}
+   for(const id of order){tabs[id]=await shared.newPage();const route=id===order[0]?'#/architecture/'+id:'#/chapter/'+(id==='pointer'?'pointers/1':'control-flow/1');await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 16/);}
    async function correct(id){
     const form=tabs[id].locator('[data-machine-transfer]');
     if(id==='pointer'){await form.locator('[name=cell]').fill('-1');await form.locator('[name=result]').fill('-1');}

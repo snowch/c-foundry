@@ -38,8 +38,8 @@ function beforeLearnerTax(current){
  for(const r of delta.items){
   const id=key(r);assert.ok(!seen.has(id),id);seen.add(id);
   assert.notEqual(r.original,r.replacement);assert.equal(r.disposition,disposition(r));assert.equal(r.rationale,learnerTaxRationale);
-  // Only Part 1-2 lesson routes change; standalone and later routes are untouched.
-  assert.match(r.route,/^\/chapter\/(first-program|values|control-flow|functions|arrays-strings|pointers|allocation|structured-data|larger-programs|files-bytes)\//,id);
+  // Only Chapter 1-2 lesson routes change; standalone and later routes are untouched.
+  assert.match(r.route,/^\/chapter\/(first-program|values)\//,id);
   assert.equal(current.get(id)??null,r.replacement,id);
   if(r.original===null)current.delete(id);else current.set(id,r.original);
  }
