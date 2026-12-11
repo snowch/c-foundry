@@ -1,0 +1,43 @@
+name: Install Chromium for course journeys
+description: >-
+  Run the pinned Playwright Chromium install with its Ubuntu system packages.
+  Only the downloaded .deb files are cached, as host inputs. apt checks each
+  cached file against the signed package index and downloads again on any
+  mismatch. No browser, guest, build or test state is cached.
+runs:
+  using: composite
+  steps:
+    - name: Identify runner image for the package cache
+      id: image
+      shell: bash
+      run: echo "key=chromium-debs-v1-${RUNNER_OS}-${RUNNER_ARCH}-${ImageOS:-unknown}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+    - name: Restore cached Ubuntu packages for Chromium
+      id: debs
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/c-foundry-chromium-debs
+        key: ${{ steps.image.outputs.key }}-${{ hashFiles('package-lock.json') }}
+        restore-keys: ${{ steps.image.outputs.key }}-
+    - name: Seed apt download cache
+      shell: bash
+      run: |
+        set -euo pipefail
+        dir="$HOME/.cache/c-foundry-chromium-debs"
+        mkdir -p "$dir"
+        shopt -s nullglob
+        debs=("$dir"/*.deb)
+        if (( ${#debs[@]} )); then sudo cp -n "${debs[@]}" /var/cache/apt/archives/; fi
+        echo "Seeded ${#debs[@]} cached package files"
+    - name: Install Chromium and its system packages
+      shell: bash
+      run: npx playwright install --with-deps chromium
+    - name: Keep downloaded packages for the cache
+      if: steps.debs.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        dir="$HOME/.cache/c-foundry-chromium-debs"
+        shopt -s nullglob
+        debs=(/var/cache/apt/archives/*.deb)
+        if (( ${#debs[@]} )); then cp -f "${debs[@]}" "$dir"/; fi
+        echo "Kept ${#debs[@]} package files ($(du -sh "$dir" | cut -f1))"
