@@ -5,7 +5,9 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/chapter/first-program/1');const draft='// build-path draft\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
-  await page.getByRole('link',{name:'Follow a complete native C build'}).click();
+  // Lesson 1.1 no longer carries the build aside; the build path is opened from its own route.
+  await expect(page.getByRole('link',{name:'Follow a complete native C build'})).toHaveCount(0);await expect(page.locator('[data-machine-model]')).toHaveCount(0);
+  await page.goto(url+'#/architecture/build');
   const model=page.locator('[data-machine-model="build"]');await expect(model).toBeVisible();
   await expect(model.getByRole('heading',{name:'Complete C files and header'})).toBeVisible();
   const prev=model.locator('[data-machine-move="-1"]'),next=model.locator('[data-machine-move="1"]');
