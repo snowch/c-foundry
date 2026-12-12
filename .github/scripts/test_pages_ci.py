@@ -229,7 +229,7 @@ class PagesCI(unittest.TestCase):
             conditions(steps, {"Save part verification screenshots and logs": "always()"})
             setup(steps)
             outputs(section, "checked", OUTPUT_FIELDS | {"coverage"})
-            self.assertEqual(steps["Install Chromium for course journeys"].strip(), "run: npx playwright install --with-deps chromium")
+            self.assertEqual(steps["Install Chromium for course journeys"].strip(), "uses: ./.github/actions/install-chromium")
             download = steps["Download exact producer site artifact"]
             self.assertIn("uses: actions/download-artifact@v4", download)
             self.assertIn("name: ${{ needs.site-build.outputs.artifact }}", download)
@@ -305,7 +305,7 @@ class PagesCI(unittest.TestCase):
             setup(steps)
             outputs(section, "checked", OUTPUT_FIELDS | {"coverage", "evidence"})
             self.assertEqual(steps["Install Chromium for course journeys"].strip(),
-                             "run: npx playwright install --with-deps chromium")
+                             "uses: ./.github/actions/install-chromium")
             download = steps["Download exact producer site artifact"]
             self.assertEqual(download.strip(), "uses: actions/download-artifact@v4\n        with:\n"
                 "          name: ${{ needs.site-build.outputs.artifact }}\n          path: ${{ runner.temp }}/required-part-site")
@@ -362,7 +362,7 @@ class PagesCI(unittest.TestCase):
             conditions(steps, {"Save raw learner failure diagnostics": "${{ always() && !success() }}"})
             setup(steps)
             outputs(section, "checked", OUTPUT_FIELDS | {"coverage","evidence"})
-            exact_run(steps["Install Chromium for course journeys"], "npx playwright install --with-deps chromium")
+            self.assertEqual(steps["Install Chromium for course journeys"].strip(), "uses: ./.github/actions/install-chromium")
             self.assertEqual(steps["Download exact producer site artifact"].strip(),
                 "uses: actions/download-artifact@v4\n        with:\n"
                 "          name: ${{ needs.site-build.outputs.artifact }}\n          path: ${{ runner.temp }}/required-part-site")
@@ -850,6 +850,35 @@ class PagesCI(unittest.TestCase):
         ):
             with self.assertRaises(AssertionError):
                 self.assert_workflow_shards_and_gate(changed)
+
+    def test_chromium_install_caches_only_apt_package_inputs(self):
+        # Every job installs the same pinned Playwright Chromium through one
+        # local action. The action may cache only downloaded Ubuntu .deb files
+        # (apt re-verifies them against the signed index); no browser, guest,
+        # build, site or test state, and the install command is unchanged.
+        workflow = Path(".github/workflows/pages.yml").read_text()
+        self.assertNotIn("playwright install", workflow)
+        self.assertEqual(workflow.count("      - name: Install Chromium for course journeys\n"
+                                        "        uses: ./.github/actions/install-chromium\n"), 20)
+        text = Path(".github/actions/install-chromium/action.yml").read_text()
+        self.assertIn("  using: composite\n", text)
+        self.assertEqual(re.findall(r"(?m)^    - name: (.+)$", text), [
+            "Identify runner image for the package cache", "Restore cached Ubuntu packages for Chromium",
+            "Seed apt download cache", "Set aside the Microsoft apt source Chromium does not use",
+            "Install Chromium and its system packages", "Keep downloaded packages for the cache"])
+        # Only sources naming packages.microsoft.com are renamed, never removed.
+        self.assertIn("if grep -q 'packages\\.microsoft\\.com' \"$f\"; then sudo mv \"$f\" \"$f.disabled\"", text)
+        self.assertNotIn("rm ", text)
+        self.assertEqual(re.findall(r"(?m)^      uses: (.+)$", text), ["actions/cache@v4"])
+        self.assertEqual(re.findall(r"(?m)^        path: (.+)$", text), ["~/.cache/c-foundry-chromium-debs"])
+        self.assertIn("        key: ${{ steps.image.outputs.key }}-${{ hashFiles('package-lock.json') }}\n", text)
+        self.assertIn("      run: npx playwright install --with-deps chromium\n", text)
+        self.assertEqual(text.count("playwright install"), 1)
+        self.assertIn("sudo cp -n \"${debs[@]}\" /var/cache/apt/archives/", text)
+        self.assertIn("debs=(/var/cache/apt/archives/*.deb)", text)
+        self.assertIn("      if: steps.debs.outputs.cache-hit != 'true'\n", text)
+        self.assertNotIn("continue-on-error", text)
+        self.assertNotIn("ms-playwright", text)
 
     def test_stops_on_failure(self):
         calls = []
