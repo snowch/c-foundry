@@ -52,32 +52,37 @@ function verifyBootstrap(report,nonces){
  range.bootstrapEvidence(report);
  return verifyReport(report,[entry('input_libraries',90000,{phase:'bootstrap'})],nonces);
 }
-function restoredPlan(){
+function restoredPlan(selected=range.lanePlans.flatMap(range.projects)){
+ // Every restored shard re-checks all sixteen restored sources, then runs only its own contracts.
+ const all=range.lanePlans.flatMap(range.projects);
+ a.ok(Array.isArray(selected)&&selected.length&&new Set(selected).size===selected.length);
+ a.deepEqual(all.filter(x=>selected.includes(x)),selected,'Restored shard projects must keep the original contract order');
  const edit=modules().map(([project])=>entry('restored_edit_'+project,30000,{project,phase:'edit'}));
- const contracts=range.lanePlans.flatMap(range.projects).map(project=>entry('restored_contract_'+project,project==='tinydb-service'?360000:240000,{project,phase:'contract'}));
+ const contracts=selected.map(project=>entry('restored_contract_'+project,project==='tinydb-service'?360000:240000,{project,phase:'contract'}));
  return [...edit,...contracts];
 }
-function verifyRestoredFrames(report,nonces){
- range.restoredFrames(report);
- return verifyReport(report,restoredPlan(),nonces);
+function verifyRestoredFrames(report,nonces,selected){
+ range.restoredFrames(report,selected);
+ return verifyReport(report,restoredPlan(selected),nonces);
 }
 async function readRestoredProfile(file){return profileSchema.strictParse(await fs.readFile(file,'utf8'));}
-function verifyRestoredProfile(report){
+function verifyRestoredProfile(report,selected){
  a.equal(report.phase,'restored','Wrong retained restored profile phase');
  profileSchema.verifyRecords(report.records,'restored');
  const scope=report.totals.objectReuse.scope;
  a.match(scope,/^foundry-restored-objects-[0-9a-f]{32}$/);
  const raw=report.records.map(JSON.stringify).join('\n')+'\n';
- const recomputed=original().verifyProfile(raw,modules(),'restored',{expectedScope:scope});
+ const subset=require(local('tests/local-restored-profile.generated.cjs'));
+ const recomputed=subset.verifyProfile(raw,modules(),'restored',{expectedScope:scope,projects:selected});
  a.deepEqual(report,recomputed,'Contradictory complete retained restored profile report');
- const totals=range.restoredProfile(report); // exact original site/source digest binding
+ const totals=range.restoredProfile(report,selected); // exact original site/source digest binding
  a.deepEqual(totals,recomputed.totals);
  return totals;
 }
 function rangeControlPlan(p){
  const base=[['clean_bootstrap',90000],['initial_starter',180000]];
  if(p===null){
-  for(let i=1;i<=13;i++){base.push(['edit_'+i,90000]);if([3,8,13].includes(i))base.push(['state_export_'+i,180000]);}
+  for(let i=1;i<=15;i++){base.push(['edit_'+i,90000]);if([3,8,11,13,15].includes(i))base.push(['state_export_'+i,180000]);}
  }else{
   if(p.start)base.push(['uploaded_archive',90000],['actual_restored_predecessor',180000]);
   base.push(['clean_after_actual_contracts',90000],['state_export_'+p.end,180000]);
@@ -92,7 +97,7 @@ async function verifyRangeRaw(rangeOut,nonces=new Set()){
   for(const {file,expected} of rangeControlPlan(p))verifyReport(await read(path.join(dir,file)),expected,nonces);
   if(p)for(const {file,stages} of range.laterFramePlans(p))verifyReport(await read(path.join(dir,file)),stages.map(([label,timeout])=>entry(label,timeout,lateFields(label))),nonces);
  }
- a.equal(nonces.size-before,95,'Wrong exact current preparation + range raw frame inventory');
- return 95;
+ a.equal(nonces.size-before,113,'Wrong exact current preparation + range raw frame inventory');
+ return 113;
 }
 module.exports={entry,lateFields,verifyFrame,verifyReport,verifyBootstrap,restoredPlan,verifyRestoredFrames,verifyRestoredProfile,readRestoredProfile,rangeControlPlan,verifyRangeRaw};

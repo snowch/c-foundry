@@ -31,9 +31,22 @@ class LearnerCI(unittest.TestCase):
 
     def test_exact_reviewed_source_inventory_and_plan(self):
         self.assertEqual(self.value["full"],ci.FULL)
-        self.assertEqual(len(set(ci.ROLES)),6)
-        self.assertEqual(sum(self.value["roles"][r]["links"] for r in ci.ROLES[1:5]),60)
-        self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ci.ROLES[1:5]),605)
+        self.assertEqual(len(set(ci.ROLES)),11)
+        self.assertEqual(ci.ROLES[7:],("continuity","restored1","restored2","restored3"))
+        self.assertEqual(ci.PREDECESSOR,{**{r:"prepare" for r in ("part6","part11a","part11b","part11c","part11d")},
+                                         **{r:"continuity" for r in ("restored1","restored2","restored3")}})
+        shards=json.loads(subprocess.check_output(["node","-e","const c=require('./.github/scripts/learner/continuity-runtime.cjs');c.verifyShards();console.log(JSON.stringify(c.restoredShards))"],cwd=self.repo))
+        self.assertEqual([(s["name"],s["projects"]) for s in shards],[(r,self.value["roles"][r]["projects"]) for r in ("restored1","restored2","restored3")])
+        self.assertEqual(sum(self.value["roles"][r]["links"] for r in ("restored1","restored2","restored3")),17)
+        self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ("restored1","restored2","restored3")),166)
+        self.assertEqual(ci.ROLES[1:7],("part5","part6","part11a","part11b","part11c","part11d"))
+        self.assertEqual(sum(self.value["roles"][r]["links"] for r in ci.ROLES[1:7]),60)
+        self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ci.ROLES[1:7]),605)
+        lanes=[self.value["roles"][r] for r in ci.ROLES[1:7]]
+        self.assertEqual([(x["start"],x["end"]) for x in lanes],[(0,3),(3,8),(8,11),(11,13),(13,15),(15,16)])
+        self.assertEqual(self.value["roles"]["prepare"]["prefixes"],[x["start"] for x in lanes[1:]])
+        owner="part11c/tinydb-journal-owner-framed-guest.json"
+        self.assertEqual([r for r in ci.ROLES[1:7] if owner.replace("part11c",r) in ci.role_files(r,self.value)],["part11c"])
         with patch.object(ci,"LOCK_SHA256","0"*64),self.assertRaises(ValueError):ci.lock(self.repo)
         original=ci.file_sha
         with patch.object(ci,"file_sha",side_effect=lambda p:"0"*64 if str(p).endswith("tests/self-hosted-linux.cjs") else original(p)):

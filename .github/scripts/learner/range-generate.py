@@ -10,13 +10,20 @@ for file,sha in pins.items():
 def lines(a,b):return ''.join((T/'self-hosted-linux.cjs').read_text().splitlines(keepends=True)[a-1:b])
 # Source blocks contiguous and unmodified, including actual early starter failure,
 # persistence byte oracle, later independent framed checks, and every download.
-# Part11 is split for critical-path balance, so split CP12/13 vs CP14/15 shared loop:
-# duplicate *syntax*, not cases. Both loop bodies unchanged.
-block_a=lines(359,382)+lines(383,391).replace("['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13],['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]","['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13]")
-block_b=lines(383,401).replace("['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13],['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]","['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]")
-assert block_a.count('for(const [module,verify]')==block_b.count('for(const [module,verify]')==1
-assert "['versions',verifyCheckpoint14]" not in block_a and "['transaction',verifyCheckpoint12]" not in block_b
-blocks=[lines(266,305),lines(306,358),block_a,block_b]
+# Part11 is split four ways for critical-path balance: CP9-11, CP12-13,
+# CP14-15 plus the same-guest journal owner, and CP16. The CP12-15 shared loop
+# is split by duplicating its *syntax*, not its cases; both loop bodies are unchanged.
+LOOP="['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13],['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]"
+block_a=lines(359,382)
+block_b=lines(383,391).replace(LOOP,"['transaction',verifyCheckpoint12],['coordinator',verifyCheckpoint13]")
+block_c=lines(383,394).replace(LOOP,"['versions',verifyCheckpoint14],['journal',verifyCheckpoint15]")
+block_d=lines(395,401)
+assert LOOP not in block_a+block_b+block_c+block_d and lines(383,383).count(LOOP)==1
+assert block_b.count('for(const [module,verify]')==block_c.count('for(const [module,verify]')==1
+assert "['versions',verifyCheckpoint14]" not in block_b and "['transaction',verifyCheckpoint12]" not in block_c
+assert 'verifyCheckpoint11(' in block_a and 'verifyJournalOwner(' in block_c and 'verifyCheckpoint16(' in block_d
+assert 'verifyJournalOwner(' not in block_a+block_b+block_d and 'verifyCheckpoint16(' not in block_a+block_b+block_c
+blocks=[lines(266,305),lines(306,358),block_a,block_b,block_c,block_d]
 src=lines(1,108)
 # Require site/checkout preflight before any browser construction.
 src=src.replace('(async()=>{', '(async()=>{\n const started=Date.now(); const preflightIdentity=require('+repr(str(PILOT/'range-runtime.cjs'))+').siteIdentity();',1)

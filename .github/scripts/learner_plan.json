@@ -18,13 +18,13 @@
     "tools/local-linux/assets.json": "ebfaad8e21e05c33cd79469a5f0dbd80ca70ca8865be8b25b7790933a4cfbc4e",
     "dist/browser-linux.js": "81b446ee6e7e65185e2c9189ebbf14185a6bfcc370b9e81f0057dde70da71ace",
     ".github/scripts/learner/archive.py": "ac811e5dbc2bc85a890a75632f666f72706ad8e225e83219161a18617e20b183",
-    ".github/scripts/learner/continuity-generate.py": "cf8cf4c0a04fd38a709e1a2d3a410e77a72960ab3a9a619973ddd8df93207f3d",
-    ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",
+    ".github/scripts/learner/continuity-generate.py": "cd504bcac882ed11ddea214b5de022d03fba48f81bd1bb1a94c4f87a73746740",
+    ".github/scripts/learner/continuity-runtime.cjs": "76665088f09cf66634627bf44d88b44987d5733cb71ae3861abca8a7a32f608a",
     ".github/scripts/learner/full_archive.py": "387b313aeefd7362ac5e5c2deb567e5bd2889fd229ad1a4a727383bdda5adc23",
-    ".github/scripts/learner/range-generate.py": "4e190c9357e83b6ff9fc8710c237711072d65059b01bd8825b65f07772600326",
-    ".github/scripts/learner/range-runtime.cjs": "df3c2a049630f34a67ad76beeb794e1c1fb93d6e39aed8eddd5870e92778c739",
-    ".github/scripts/learner/raw-integrity.cjs": "3a8bc875d9b50a4c279b43b5b56d8357331670c66095ed51172942c4390385f0",
-    ".github/scripts/learner/verify.cjs": "0d5a3fabe99ec0df2244041f0c7bae940158ed0ee3d9886a3a4ee223bdf64025",
+    ".github/scripts/learner/range-generate.py": "7bf15e4dcc5e76f6a843c454a6b2efa6ed27f7b53dc978ab647377ed283e3b6b",
+    ".github/scripts/learner/range-runtime.cjs": "19c1c5e0fb5e8b3390c7ca4426819bffb07e6d3ce41b74f84fb3a1767ff6b216",
+    ".github/scripts/learner/raw-integrity.cjs": "77077c249f25b462147ad30342a12302c67e38c3198c2ffbbaa590c7f9429196",
+    ".github/scripts/learner/verify.cjs": "295fd011a9143853c85d474044634a41560cf8d8f71ae7736d3e788786facb5f",
     ".github/scripts/learner/profile-schema.cjs": "28527c0ce671404b0ee4d03a10a9b7e34dbbe1eb85a646e34f55d37cfcfdb3b1",
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
@@ -37,7 +37,9 @@
       "prefixes": [
         3,
         8,
-        13
+        11,
+        13,
+        15
       ]
     },
     "part5": {
@@ -54,21 +56,68 @@
     },
     "part11a": {
       "start": 8,
-      "end": 13,
-      "links": 20,
-      "tus": 240
+      "end": 11,
+      "links": 12,
+      "tus": 132
     },
     "part11b": {
+      "start": 11,
+      "end": 13,
+      "links": 8,
+      "tus": 108
+    },
+    "part11c": {
       "start": 13,
+      "end": 15,
+      "links": 10,
+      "tus": 148
+    },
+    "part11d": {
+      "start": 15,
       "end": 16,
-      "links": 14,
-      "tus": 216
+      "links": 4,
+      "tus": 68
     },
     "continuity": {
       "links": 17,
       "tus": 166,
       "restored_links": 17,
       "restored_tus": 166
+    },
+    "restored1": {
+      "projects": [
+        "tinydb",
+        "tinydb-query",
+        "tinydb-persistence",
+        "tinydb-pager",
+        "tinydb-index",
+        "tinydb-planner",
+        "tinydb-recovery",
+        "tinydb-app",
+        "tinydb-column",
+        "tinydb-analytics"
+      ],
+      "links": 10,
+      "tus": 65
+    },
+    "restored2": {
+      "projects": [
+        "tinydb-operators",
+        "tinydb-transaction",
+        "tinydb-coordinator",
+        "tinydb-versions"
+      ],
+      "links": 4,
+      "tus": 53
+    },
+    "restored3": {
+      "projects": [
+        "tinydb-journal",
+        "tinydb-journal-owner",
+        "tinydb-service"
+      ],
+      "links": 3,
+      "tus": 48
     }
   },
   "full": {
@@ -83,7 +132,7 @@
     "restored_headers": 408,
     "links": 94,
     "tus": 937,
-    "raw_nonces": 154
+    "raw_nonces": 213
   },
   "modules": [
     "table",
