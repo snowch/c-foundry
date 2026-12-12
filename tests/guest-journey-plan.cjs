@@ -15,6 +15,9 @@ const plans=Object.freeze({
   simd:Object.freeze(['bootstrap','simd-foundations']),
   performance:Object.freeze(['bootstrap','performance']),
   os:Object.freeze(['bootstrap','os']),
+  // Hosted CI runs each compiler's eleven POSIX commands in its own guest.
+  'os-gcc':Object.freeze(['bootstrap','os']),
+  'os-clang':Object.freeze(['bootstrap','os']),
   machine:Object.freeze(['bootstrap','architecture','manual'])
  }),
  go:Object.freeze({all:Object.freeze(['bootstrap','archive'])})

@@ -10,13 +10,14 @@ const path=require('node:path');
  assert.deepEqual(tinydb.expected,['bootstrap','tinydb','archive']);
  // Every full journey stage remains required. The bootstrap is deliberately
  // repeated, all other stages execute exactly once across the hosted modes.
- const hostedModes=['simd','performance','os','machine','tinydb-learner','tinydb-reference'];
+ const hostedModes=['simd','performance','os-gcc','os-clang','machine','tinydb-learner','tinydb-reference'];
  const hosted=hostedModes.map(mode=>createGuestJourney('c',mode).expected);
- assert.deepEqual(hosted,[['bootstrap','simd-foundations'],['bootstrap','performance'],['bootstrap','os'],
+ assert.deepEqual(hosted,[['bootstrap','simd-foundations'],['bootstrap','performance'],['bootstrap','os'],['bootstrap','os'],
   ['bootstrap','architecture','manual'],['bootstrap','tinydb','archive'],['bootstrap','tinydb-reference']]);
  const covered=[...full.expected,'tinydb-reference'];
  const counts=Object.fromEntries(covered.map(stage=>[stage,hosted.flat().filter(s=>s===stage).length]));
- assert.deepEqual(counts,{bootstrap:6,'simd-foundations':1,performance:1,os:1,architecture:1,tinydb:1,'tinydb-reference':1,manual:1,archive:1});
+ // The os stage runs once per compiler job; each runs only its own compiler (checked below).
+ assert.deepEqual(counts,{bootstrap:7,'simd-foundations':1,performance:1,os:2,architecture:1,tinydb:1,'tinydb-reference':1,manual:1,archive:1});
  assert.deepEqual([...new Set(hosted.flat())].sort(),covered.sort());
  assert.deepEqual(createGuestJourney('go').expected,['bootstrap','archive']);
  for(const args of [['c','smoke'],['go','tinydb'],['go','os'],['invalid','all'],['c','constructor']])assert.throws(()=>createGuestJourney(...args),/Unknown guest journey/);
@@ -39,7 +40,7 @@ const path=require('node:path');
  const end=runner.indexOf("await journey.run('architecture',async()=>{",start);
  assert.ok(start>=0&&end>start);
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
- const runSelected=new AsyncFunction('journey','send','frame','runTinydbStage','verifyGuestOsChecks','console',runner.slice(start,end));
+ const runSelected=new AsyncFunction('journey','mode','send','frame','runTinydbStage','verifyGuestOsChecks','console',runner.slice(start,end));
  const performanceLabels=['performance_gcc','performance_d2_gcc','advanced_c_gcc',
   'performance_clang','performance_d2_clang','advanced_c_clang','restored_object_pilot_controls'];
  const osLabels=['gcc','clang'].flatMap(cc=>[
@@ -54,15 +55,15 @@ const path=require('node:path');
    dispatched.push([label,file]);
   };
   for(const stage of stages.slice(0,2))await journey.run(stage,async()=>{});
-  await runSelected(journey,null,null,record,
+  await runSelected(journey,mode,null,null,record,
    (send,frame,report,cc)=>verifyGuestOsChecks(send,frame,report,cc,undefined,record),{log(){}});
   for(const stage of stages.slice(4))await journey.run(stage,async()=>{});
   journey.verify();
   const perf=['all','architecture','performance'].includes(mode);
-  const os=['all','architecture','os'].includes(mode);
+  const osCompilers=['all','architecture','os'].includes(mode)?['gcc','clang']:mode==='os-gcc'?['gcc']:mode==='os-clang'?['clang']:[];
   assert.deepEqual(dispatched,[
    ...(perf?performanceLabels.map(label=>[label,'test-results/performance-guest.json']):[]),
-   ...(os?osLabels.map(label=>[label,'test-results/os-guest.json']):[])
+   ...osLabels.filter(label=>osCompilers.includes(label.split('_').at(-1))).map(label=>[label,'test-results/os-guest.json'])
   ]);
  }
  // Each individual hosted shard rejects incomplete or failed actual callbacks.
