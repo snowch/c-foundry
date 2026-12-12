@@ -477,7 +477,8 @@ class PagesCI(unittest.TestCase):
         mutate("learner_ci.py seal ","learner_ci.py package-lineage ")
         mutate("run: python3 .github/scripts/learner_ci.py package-lineage","run: true")
         mutate("site: ${{ steps.checked-learner.outputs.site }}","site: ${{ steps.checked-learner.outputs.receipt }}")
-        mutate("learner-range-part11b, learner-continuity]","learner-range-part11b]")
+        mutate("learner-range-part11d, learner-continuity]","learner-range-part11d]")
+        mutate("learner-range-part11c, learner-range-part11d,","learner-range-part11c,")
         mutate("      - name: Require complete actual learner ranges and genuine whole-work continuity restore\n","      - name: Require complete actual learner ranges and genuine whole-work continuity restore\n        if: false\n")
 
     def test_required_reference_controls(self):
@@ -869,7 +870,7 @@ class PagesCI(unittest.TestCase):
         workflow = Path(".github/workflows/pages.yml").read_text()
         self.assertNotIn("playwright install", workflow)
         self.assertEqual(workflow.count("      - name: Install Chromium for course journeys\n"
-                                        "        uses: ./.github/actions/install-chromium\n"), 21)
+                                        "        uses: ./.github/actions/install-chromium\n"), 23)
         text = Path(".github/actions/install-chromium/action.yml").read_text()
         self.assertIn("  using: composite\n", text)
         self.assertEqual(re.findall(r"(?m)^    - name: (.+)$", text), [

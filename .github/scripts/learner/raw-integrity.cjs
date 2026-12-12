@@ -77,7 +77,7 @@ function verifyRestoredProfile(report){
 function rangeControlPlan(p){
  const base=[['clean_bootstrap',90000],['initial_starter',180000]];
  if(p===null){
-  for(let i=1;i<=13;i++){base.push(['edit_'+i,90000]);if([3,8,13].includes(i))base.push(['state_export_'+i,180000]);}
+  for(let i=1;i<=15;i++){base.push(['edit_'+i,90000]);if([3,8,11,13,15].includes(i))base.push(['state_export_'+i,180000]);}
  }else{
   if(p.start)base.push(['uploaded_archive',90000],['actual_restored_predecessor',180000]);
   base.push(['clean_after_actual_contracts',90000],['state_export_'+p.end,180000]);
@@ -92,7 +92,7 @@ async function verifyRangeRaw(rangeOut,nonces=new Set()){
   for(const {file,expected} of rangeControlPlan(p))verifyReport(await read(path.join(dir,file)),expected,nonces);
   if(p)for(const {file,stages} of range.laterFramePlans(p))verifyReport(await read(path.join(dir,file)),stages.map(([label,timeout])=>entry(label,timeout,lateFields(label))),nonces);
  }
- a.equal(nonces.size-before,95,'Wrong exact current preparation + range raw frame inventory');
- return 95;
+ a.equal(nonces.size-before,113,'Wrong exact current preparation + range raw frame inventory');
+ return 113;
 }
 module.exports={entry,lateFields,verifyFrame,verifyReport,verifyBootstrap,restoredPlan,verifyRestoredFrames,verifyRestoredProfile,readRestoredProfile,rangeControlPlan,verifyRangeRaw};

@@ -21,10 +21,10 @@
     ".github/scripts/learner/continuity-generate.py": "cf8cf4c0a04fd38a709e1a2d3a410e77a72960ab3a9a619973ddd8df93207f3d",
     ".github/scripts/learner/continuity-runtime.cjs": "f3092286bbea0101e07f1f28b766f6fa215a646ff1ed2e32f54b6ee1e8be5ea3",
     ".github/scripts/learner/full_archive.py": "387b313aeefd7362ac5e5c2deb567e5bd2889fd229ad1a4a727383bdda5adc23",
-    ".github/scripts/learner/range-generate.py": "4e190c9357e83b6ff9fc8710c237711072d65059b01bd8825b65f07772600326",
-    ".github/scripts/learner/range-runtime.cjs": "df3c2a049630f34a67ad76beeb794e1c1fb93d6e39aed8eddd5870e92778c739",
-    ".github/scripts/learner/raw-integrity.cjs": "3a8bc875d9b50a4c279b43b5b56d8357331670c66095ed51172942c4390385f0",
-    ".github/scripts/learner/verify.cjs": "0d5a3fabe99ec0df2244041f0c7bae940158ed0ee3d9886a3a4ee223bdf64025",
+    ".github/scripts/learner/range-generate.py": "7bf15e4dcc5e76f6a843c454a6b2efa6ed27f7b53dc978ab647377ed283e3b6b",
+    ".github/scripts/learner/range-runtime.cjs": "157618c1f60eabe01c04b6823c746b7af30dbcc856dc4940b807e0369ef581f7",
+    ".github/scripts/learner/raw-integrity.cjs": "36da019a1af7c452e11cefbb1762426b6ae46ce124cfd6e68df20e2edeaaa77d",
+    ".github/scripts/learner/verify.cjs": "d130aa15201a69183a346cd434769c9b0579949745505a3d02adee2355467e30",
     ".github/scripts/learner/profile-schema.cjs": "28527c0ce671404b0ee4d03a10a9b7e34dbbe1eb85a646e34f55d37cfcfdb3b1",
     ".github/scripts/learner/profile-schema-test.cjs": "4a3263480d7dd0d72ddadaa59ca893370ed9caca1c08e2f3376639ab60b02fcb"
   },
@@ -37,7 +37,9 @@
       "prefixes": [
         3,
         8,
-        13
+        11,
+        13,
+        15
       ]
     },
     "part5": {
@@ -54,15 +56,27 @@
     },
     "part11a": {
       "start": 8,
-      "end": 13,
-      "links": 20,
-      "tus": 240
+      "end": 11,
+      "links": 12,
+      "tus": 132
     },
     "part11b": {
+      "start": 11,
+      "end": 13,
+      "links": 8,
+      "tus": 108
+    },
+    "part11c": {
       "start": 13,
+      "end": 15,
+      "links": 10,
+      "tus": 148
+    },
+    "part11d": {
+      "start": 15,
       "end": 16,
-      "links": 14,
-      "tus": 216
+      "links": 4,
+      "tus": 68
     },
     "continuity": {
       "links": 17,
@@ -83,7 +97,7 @@
     "restored_headers": 408,
     "links": 94,
     "tus": 937,
-    "raw_nonces": 154
+    "raw_nonces": 172
   },
   "modules": [
     "table",

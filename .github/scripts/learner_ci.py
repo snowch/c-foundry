@@ -16,28 +16,29 @@ from part_ci import (BUILDER, OUTPUT_FIELDS, artifact_name, context, digest_json
                      validate_builder_outputs, write_json)
 from pages_ci import JOB_NAMES, file_sha, require, verify_gate
 
-ROLES=("prepare","part5","part6","part11a","part11b","continuity")
+ROLES=("prepare","part5","part6","part11a","part11b","part11c","part11d","continuity")
 JOBS={"prepare":"learner-prefix-prepare","part5":"learner-range-part5","part6":"learner-range-part6",
-      "part11a":"learner-range-part11a","part11b":"learner-range-part11b","continuity":"learner-continuity"}
-LATER={"part6","part11a","part11b"}
-CAPS={"prepare":45,"part5":90,"part6":120,"part11a":120,"part11b":120,"continuity":160}
+      "part11a":"learner-range-part11a","part11b":"learner-range-part11b","part11c":"learner-range-part11c",
+      "part11d":"learner-range-part11d","continuity":"learner-continuity"}
+LATER={"part6","part11a","part11b","part11c","part11d"}
+CAPS={"prepare":45,"part5":90,"part6":120,"part11a":120,"part11b":120,"part11c":120,"part11d":120,"continuity":160}
 PLAN=Path(__file__).resolve().with_name("learner_plan.json")
-LOCK_SHA256="ccfb3f900670f17d745705eeb114e92a94ef5487279d11363940ba050fa6fed8"
+LOCK_SHA256="28f969d1b06ad954e60c904e5e6d4a106c41da04c26f27e2ae79c1e4c9f14ad7"
 HELPERS=Path(__file__).resolve().with_name("learner")
 GENERATED=("local-learner-range.generated.cjs","local-learner-range-profile.generated.cjs",
            "local-continuity.generated.cjs","local-continuity-evidence.generated.cjs","local-continuity-profile.generated.cjs")
 SOURCE_ARCHIVE="dist/assets/c-foundry-browser.tar.gz"
 RECEIPT="role-receipt.json"
 FULL={"learner_links":60,"learner_tus":605,"learner_headers":1440,"continuity_links":17,"continuity_tus":166,
-      "continuity_headers":408,"restored_links":17,"restored_tus":166,"restored_headers":408,"links":94,"tus":937,"raw_nonces":154}
+      "continuity_headers":408,"restored_links":17,"restored_tus":166,"restored_headers":408,"links":94,"tus":937,"raw_nonces":172}
 
 def lock(repo):
     require(file_sha(PLAN)==LOCK_SHA256,"Learner command/source inventory changed: independent review required")
     value=json.loads(PLAN.read_text())
     require(set(value)=={"schema","sources","inventory","roles","full","modules"} and value["schema"]==1
             and tuple(value["roles"])==ROLES and value["full"]==FULL and len(value["modules"])==16,"Wrong reviewed learner plan")
-    require(sum(value["roles"][r]["links"] for r in ROLES[1:5])==60 and
-            sum(value["roles"][r]["tus"] for r in ROLES[1:5])==605,"Incomplete exact learner range union")
+    require(sum(value["roles"][r]["links"] for r in ROLES[1:7])==60 and
+            sum(value["roles"][r]["tus"] for r in ROLES[1:7])==605,"Incomplete exact learner range union")
     for name,digest in value["sources"].items():
         require(file_sha(repo/name)==digest,"Reviewed learner helper changed: "+name)
     bundle=repo/SOURCE_ARCHIVE
@@ -109,8 +110,8 @@ def role_files(role,value):
     """Exact independent raw inventory, never artifact-defined by result."""
     common={"receipt.json","guest-input-libraries.json"}
     if role=="prepare":
-        files=common|{"clean_bootstrap.json","initial_starter.json"}|{f"edit_{n}.json" for n in range(1,14)}
-        files|={f"state_export_{n}.json" for n in (3,8,13)}|{f"prefix-{n}.tar.gz" for n in (3,8,13)}
+        files=common|{"clean_bootstrap.json","initial_starter.json"}|{f"edit_{n}.json" for n in range(1,16)}
+        files|={f"state_export_{n}.json" for n in (3,8,11,13,15)}|{f"prefix-{n}.tar.gz" for n in (3,8,11,13,15)}
     elif role=="continuity":
         files=common|{"c-work.tar.gz","continuity-profile.jsonl","continuity-early.txt","continuity-offline.json",
             "restored-frames.json","restored-profile.json"}|{x+".json" for x in ("continuity_initial","continuity_before_export",
@@ -124,7 +125,7 @@ def role_files(role,value):
         if start:files|={"uploaded_archive.json","actual_restored_predecessor.json"}
         if start<6:files.add("learner-transcript.txt")
         files|={f"tinydb-checkpoint{n}-framed-guest.json" for n in range(max(7,start+1),end+1)}
-        if end==16:files.add("tinydb-journal-owner-framed-guest.json")
+        if start<15<=end:files.add("tinydb-journal-owner-framed-guest.json")
         files|={"module-downloads/"+m+".c" for m in value["modules"][start:end]}
     return {role+"/"+x for x in files}|{"build.json","learner.json","runner.log"}
 
@@ -245,7 +246,7 @@ def gate(repo,commit,run_id,attempt,needs,root,archive,receipt,sealed,work,evide
     result=json.loads(raw)
     require(result["identity"]==identity and result["coverage"]=={"learnerLinks":60,"learnerTUs":605,
         "continuityLinks":17,"continuityTUs":166,"restoredLinks":17,"restoredTUs":166,
-        "links":94,"translationUnits":937,"headerSnapshots":2256,"rawBareNonces":154},"Wrong complete current learner oracle coverage")
+        "links":94,"translationUnits":937,"headerSnapshots":2256,"rawBareNonces":172},"Wrong complete current learner oracle coverage")
     require(context(repo,commit)[0]==source_identity,"Source changed during required learner union")
     require(fingerprint(repo/".build/site",commit)==outputs["site"],"Site changed during required learner union")
     write_json(evidence,result)
