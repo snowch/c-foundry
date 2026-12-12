@@ -129,7 +129,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -176,7 +176,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -223,7 +223,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -270,7 +270,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -392,7 +392,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -452,7 +452,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -512,7 +512,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -579,7 +579,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -646,7 +646,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -713,7 +713,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -830,7 +830,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -878,7 +878,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -926,7 +926,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -974,7 +974,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Download exact producer site artifact
         uses: actions/download-artifact@v4
         with:
@@ -1080,7 +1080,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
@@ -1136,7 +1136,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
@@ -1192,7 +1192,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
@@ -1248,7 +1248,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
@@ -1360,7 +1360,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
@@ -1416,7 +1416,7 @@ jobs:
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
-        run: npx playwright install --with-deps chromium
+        uses: ./.github/actions/install-chromium
       - name: Build exact checkout
         run: npm run build
       - name: Verify site before testing
