@@ -8,7 +8,7 @@ Every browser and guest job runs `npx playwright install --with-deps chromium`. 
 The browser download itself took about 9 s and was not the problem.
 
 ## Change
-All 23 install steps in `pages.yml` now use the local action `.github/actions/install-chromium`. It runs the same command, `npx playwright install --with-deps chromium`, with four additions:
+All 26 install steps in `pages.yml` now use the local action `.github/actions/install-chromium`. It runs the same command, `npx playwright install --with-deps chromium`, with four additions:
 1. **Restore:** restores `~/.cache/c-foundry-chromium-debs`, keyed on runner OS, architecture, image (`ImageOS`/`ImageVersion`) and `package-lock.json`.
 2. **Seed:** copies the cached `.deb` files into `/var/cache/apt/archives`.
 3. **Install:** runs the unchanged command. apt checks each cached package's size and hash against the signed package index and downloads again on any mismatch, so a stale or altered file is never installed.
@@ -21,7 +21,7 @@ The runner image also lists `packages.microsoft.com` as an apt source. It someti
 Only host package downloads are cached, the same kind of input as the existing locked-Linux-inputs cache. The Chromium build, the guest image, compiled objects, the site and test results are not cached. The browser under test is still Playwright's pinned Chromium; the runner's preinstalled Chrome is not used. `quick-feedback.yml` is unchanged.
 
 `test_pages_ci.py` (`test_chromium_install_caches_only_apt_package_inputs`) pins:
-- all 23 uses of the action;
+- all 26 uses of the action;
 - the single install command;
 - the single cache path;
 - the copy into apt's download cache;

@@ -89,22 +89,61 @@ function continuityControls(m){
   ['continuity_after_restore',180000,full]
  ];
 }
-async function continuityRaw(out,m,nonces=new Set()){
- // One global BARE nonce set across actual current continuity guest bootstrap,
- // every late/control frame, and the separate fresh restored guest frames.
- const before=nonces.size;
- strict.verifyBootstrap(await read(path.join(out,'guest-input-libraries.json')),nonces);
- await lateFrames(out,nonces);
- for(const [label,t,marker] of continuityControls(m)){
+const learnerControls=m=>continuityControls(m).slice(0,2),restoreControls=m=>continuityControls(m).slice(2);
+// The 17 restored contracts are split into contiguous shards by measured time.
+// Each shard restores the same exported whole-work archive in its own fresh
+// offline guest, re-checks all sixteen restored sources, and runs its contracts
+// with its own fresh private object scope.
+const restoredShards=Object.freeze([
+ {name:'restored1',projects:['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column','tinydb-analytics']},
+ {name:'restored2',projects:['tinydb-operators','tinydb-transaction','tinydb-coordinator','tinydb-versions']},
+ {name:'restored3',projects:['tinydb-journal','tinydb-journal-owner','tinydb-service']}
+]);
+function verifyShards(){
+ a.deepEqual(restoredShards.flatMap(x=>x.projects),range.lanePlans.flatMap(range.projects),'Restored shards must cover every contract exactly once, in order');
+ a.deepEqual(restoredShards.flatMap(x=>x.projects),original().expectedRecords(modules(),'restored').map(r=>r.project));
+}
+function shard(name){verifyShards();const s=restoredShards.find(x=>x.name===name);a.ok(s,'Unknown restored shard '+name);return s;}
+async function controlsRaw(out,controls,nonces){
+ for(const [label,t,marker] of controls){
   const d=await read(path.join(out,label+'.json'));
   const [lines]=strict.verifyReport(d,[strict.entry(label,t,{phase:'continuity'})],nonces);
   verifyContinuityMarker(label,lines,marker);
   if(label==='continuity_uploaded_archive')a.equal(lines.filter(x=>x==='/root/c-foundry-work.tar.gz: OK').length,1);
  }
- strict.verifyRestoredFrames(await read(path.join(out,'restored-frames.json')),nonces);
- strict.verifyRestoredProfile(await strict.readRestoredProfile(path.join(out,'restored-profile.json')));
- a.equal(nonces.size-before,59,'Wrong exact current continuity raw frame inventory');
- return 59;
+}
+async function continuityRaw(out,m,nonces=new Set()){
+ // One global BARE nonce set across the actual current continuity guest
+ // bootstrap, every late frame and both learner-guest controls.
+ const before=nonces.size;
+ strict.verifyBootstrap(await read(path.join(out,'guest-input-libraries.json')),nonces);
+ await lateFrames(out,nonces);
+ await controlsRaw(out,learnerControls(m),nonces);
+ a.equal(nonces.size-before,23,'Wrong exact current continuity raw frame inventory');
+ return 23;
+}
+async function restoredRaw(out,m,s,nonces=new Set()){
+ // The same global set also spans each separate fresh restored shard guest.
+ const before=nonces.size,want=20+s.projects.length;
+ strict.verifyBootstrap(await read(path.join(out,'guest-input-libraries.json')),nonces);
+ await controlsRaw(out,restoreControls(m),nonces);
+ strict.verifyRestoredFrames(await read(path.join(out,'restored-frames.json')),nonces,s.projects);
+ strict.verifyRestoredProfile(await strict.readRestoredProfile(path.join(out,'restored-profile.json')),s.projects);
+ a.equal(nonces.size-before,want,'Wrong exact current restored shard raw frame inventory '+s.name);
+ return want;
+}
+async function beginRestored(argv){
+ const [out,name,run,...extra]=argv;a.equal(extra.length,0);a.ok(path.isAbsolute(out));a.match(run,/^[a-f0-9]{32}$/);
+ const s=shard(name);a.equal(path.basename(out),s.name);
+ const {commit,site}=range.siteIdentity();a.equal(run,JSON.parse(process.env.LEARNER_IDENTITY_JSON).nonce);
+ // The actual current continuity proof was already verified by the host before this guest starts.
+ const source=path.join(path.dirname(out),'continuity'),r=await read(path.join(source,'receipt.json'));
+ for(const [k,v] of Object.entries({commit,site,run}))a.equal(r[k],v,'Wrong continuity identity '+k);
+ a.equal(r.scope,'continuity-whole-work');
+ const backup=path.join(source,'c-work.tar.gz');a.deepEqual(manifest(backup),r.archive,'Continuity archive differs from its receipt');
+ await fs.mkdir(out);
+ return {out,identity:{commit,site,run},frames:[],shard:s,archive:r.archive,backup,
+  expected:{state:r.archive.fullState,files:r.archive.sourceFiles+r.archive.generatedFiles,dirs:r.archive.directoryCount}};
 }
 async function begin(argv){
  const [out,run,...extra]=argv;a.equal(extra.length,0);a.ok(path.isAbsolute(out));a.match(run,/^[a-f0-9]{32}$/);
@@ -166,28 +205,39 @@ async function uploaded(input,send,frame){
   a.equal(lines.filter(x=>x===m.archive+'  /root/c-foundry-work.tar.gz').length,1);
  },90000);
 }
-async function finish(input,started,archiveStarted,bootstrap,offline,output,blocked,failed,errors,restoredTinydb){
+async function finish(input,started,archiveStarted,bootstrap,blocked,failed,errors){
  a.deepEqual(blocked,[]);a.deepEqual(failed,[]);a.deepEqual(errors,[]);
  a.deepEqual(range.siteIdentity(),{commit:input.identity.commit,site:input.identity.site});
- range.offlineProof(offline,output);range.restoredFrames(restoredTinydb);
- const rp=await strict.readRestoredProfile(local('test-results/tinydb-project-profile-restored.json')),restored=strict.verifyRestoredProfile(rp);
  await fs.copyFile(local('test-results/guest-input-libraries.json'),path.join(input.out,'guest-input-libraries.json'),fss.constants.COPYFILE_EXCL);
  range.bootstrapEvidence(await read(path.join(input.out,'guest-input-libraries.json')));
- await write(path.join(input.out,'continuity-offline.json'),{offline,output,blocked,failed,errors});
- await write(path.join(input.out,'restored-frames.json'),restoredTinydb);await write(path.join(input.out,'restored-profile.json'),rp);
  const rawFrameNonces=await continuityRaw(input.out,input.archive);
  const completedAt=Date.now();
  const files={};for(const f of await fs.readdir(input.out))if(f!=='module-downloads')files[f]=sha(await fs.readFile(path.join(input.out,f)));
- await write(path.join(input.out,'receipt.json'),{...input.identity,scope:'continuity-whole-work',archive:input.archive,downloads:input.downloads,profile:input.profile,restored,frames:input.frames,rawFrameNonces,bootstrap,startedAt:started,completedAt,wallMs:completedAt-started,archiveRestoreMs:completedAt-archiveStarted,files});
+ await write(path.join(input.out,'receipt.json'),{...input.identity,scope:'continuity-whole-work',archive:input.archive,downloads:input.downloads,profile:input.profile,frames:input.frames,rawFrameNonces,bootstrap,startedAt:started,completedAt,wallMs:completedAt-started,archiveExportMs:completedAt-archiveStarted,files});
+}
+async function finishRestored(input,started,archiveStarted,bootstrap,offline,output,blocked,failed,errors,restoredTinydb){
+ a.deepEqual(blocked,[]);a.deepEqual(failed,[]);a.deepEqual(errors,[]);
+ a.deepEqual(range.siteIdentity(),{commit:input.identity.commit,site:input.identity.site});
+ const s=input.shard;
+ range.offlineProof(offline,output);range.restoredFrames(restoredTinydb,s.projects);
+ const rp=await strict.readRestoredProfile(local('test-results/tinydb-project-profile-restored.json')),restored=strict.verifyRestoredProfile(rp,s.projects);
+ await fs.copyFile(local('test-results/guest-input-libraries.json'),path.join(input.out,'guest-input-libraries.json'),fss.constants.COPYFILE_EXCL);
+ range.bootstrapEvidence(await read(path.join(input.out,'guest-input-libraries.json')));
+ await write(path.join(input.out,'restored-offline.json'),{offline,output,blocked,failed,errors});
+ await write(path.join(input.out,'restored-frames.json'),restoredTinydb);await write(path.join(input.out,'restored-profile.json'),rp);
+ const rawFrameNonces=await restoredRaw(input.out,input.archive,s);
+ const completedAt=Date.now();
+ const files={};for(const f of await fs.readdir(input.out))files[f]=sha(await fs.readFile(path.join(input.out,f)));
+ await write(path.join(input.out,'receipt.json'),{...input.identity,scope:'continuity-restored-shard',shard:s.name,projects:s.projects,archive:input.archive,restored,frames:input.frames,rawFrameNonces,bootstrap,startedAt:started,completedAt,wallMs:completedAt-started,archiveRestoreMs:completedAt-archiveStarted,files});
 }
 async function verifyContinuity(out,identity,nonces=new Set()){
  const r=await read(path.join(out,'receipt.json'));for(const k of ['commit','site','run'])a.equal(r[k],identity[k]);
  a.equal(r.scope,'continuity-whole-work');
  a.deepEqual([r.bootstrap.name,r.bootstrap.status],['bootstrap','success']);
  a.equal(r.wallMs,r.completedAt-r.startedAt);
- for(const v of [r.wallMs,r.archiveRestoreMs,r.profile.learnerMs,r.bootstrap.elapsedMs])a.ok(Number.isFinite(v)&&v>=0);
- a.ok(r.wallMs>=r.archiveRestoreMs+r.profile.learnerMs+r.bootstrap.elapsedMs);
- const expectedFiles=['c-work.tar.gz','continuity-profile.jsonl','continuity-early.txt','guest-input-libraries.json','continuity-offline.json','restored-frames.json','restored-profile.json',...plans().map(x=>x.file),...['continuity_initial','continuity_before_export','continuity_fresh_pristine','continuity_uploaded_archive','continuity_after_restore'].map(x=>x+'.json')];
+ for(const v of [r.wallMs,r.archiveExportMs,r.profile.learnerMs,r.bootstrap.elapsedMs])a.ok(Number.isFinite(v)&&v>=0);
+ a.ok(r.wallMs>=r.archiveExportMs+r.profile.learnerMs+r.bootstrap.elapsedMs);
+ const expectedFiles=['c-work.tar.gz','continuity-profile.jsonl','continuity-early.txt','guest-input-libraries.json',...plans().map(x=>x.file),...['continuity_initial','continuity_before_export'].map(x=>x+'.json')];
  a.deepEqual(Object.keys(r.files).sort(),expectedFiles.sort());
  a.deepEqual((await fs.readdir(out)).sort(),['receipt.json','module-downloads',...Object.keys(r.files)].sort());
  for(const [name,digest] of Object.entries(r.files))a.equal(digest,sha(await fs.readFile(path.join(out,name))));
@@ -197,11 +247,29 @@ async function verifyContinuity(out,identity,nonces=new Set()){
  const profile=verifyProfile(raw);a.deepEqual(profile.totals,r.profile.totals);
  earlyEvidence(await fs.readFile(path.join(out,'continuity-early.txt'),'utf8'));await lateFrames(out);
  range.bootstrapEvidence(await read(path.join(out,'guest-input-libraries.json')));
- const o=await read(path.join(out,'continuity-offline.json'));a.deepEqual(o.blocked,[]);a.deepEqual(o.failed,[]);a.deepEqual(o.errors,[]);range.offlineProof(o.offline,o.output);
- a.deepEqual(strict.verifyRestoredProfile(await strict.readRestoredProfile(path.join(out,'restored-profile.json'))),r.restored);
- a.deepEqual(r.frames,continuityControls(r.archive).map(x=>x[0]));
+ a.deepEqual(r.frames,learnerControls(r.archive).map(x=>x[0]));
  a.equal(r.rawFrameNonces,await continuityRaw(out,r.archive,nonces),'Wrong complete current continuity bare nonce count');
  return {receipt:r,records:profile.records};
 }
+async function verifyRestored(out,identity,name,continuityReceipt,nonces=new Set()){
+ const s=shard(name),r=await read(path.join(out,'receipt.json'));for(const k of ['commit','site','run'])a.equal(r[k],identity[k]);
+ a.equal(r.scope,'continuity-restored-shard');a.equal(r.shard,s.name);a.deepEqual(r.projects,s.projects);
+ a.deepEqual(r.archive,continuityReceipt.archive,'Restored shard did not restore the exact current continuity archive');
+ a.deepEqual([r.bootstrap.name,r.bootstrap.status],['bootstrap','success']);
+ a.equal(r.wallMs,r.completedAt-r.startedAt);
+ for(const v of [r.wallMs,r.archiveRestoreMs,r.bootstrap.elapsedMs])a.ok(Number.isFinite(v)&&v>=0);
+ a.ok(r.wallMs>=r.archiveRestoreMs+r.bootstrap.elapsedMs);
+ a.ok(r.startedAt>=continuityReceipt.completedAt,'Restored shard started before the continuity export completed');
+ const expectedFiles=['guest-input-libraries.json','restored-offline.json','restored-frames.json','restored-profile.json',...restoreControls(r.archive).map(x=>x[0]+'.json')];
+ a.deepEqual(Object.keys(r.files).sort(),expectedFiles.sort());
+ a.deepEqual((await fs.readdir(out)).sort(),['receipt.json',...expectedFiles].sort());
+ for(const [file,digest] of Object.entries(r.files))a.equal(digest,sha(await fs.readFile(path.join(out,file))));
+ range.bootstrapEvidence(await read(path.join(out,'guest-input-libraries.json')));
+ const o=await read(path.join(out,'restored-offline.json'));a.deepEqual(o.blocked,[]);a.deepEqual(o.failed,[]);a.deepEqual(o.errors,[]);range.offlineProof(o.offline,o.output);
+ a.deepEqual(strict.verifyRestoredProfile(await strict.readRestoredProfile(path.join(out,'restored-profile.json')),s.projects),r.restored);
+ a.deepEqual(r.frames,restoreControls(r.archive).map(x=>x[0]));
+ a.equal(r.rawFrameNonces,await restoredRaw(out,r.archive,s,nonces),'Wrong complete current restored shard bare nonce count');
+ return r.restored;
+}
 
-module.exports={begin,initial,watchDownloads,early,learnerProfile,fullState,exported,pristine,uploaded,finish,verifyContinuity,verifyProfile,bindProfiles,selectedRecords,earlyEvidence,plans,lateFrames,fullPython,initialPython,manifest,verifyArchiveAgainstSnapshot,continuityRaw,continuityControls,expectedFullShape,verifyFullState,verifyContinuityMarker};
+module.exports={restoredShards,verifyShards,shard,beginRestored,finishRestored,verifyRestored,restoredRaw,learnerControls,restoreControls,begin,initial,watchDownloads,early,learnerProfile,fullState,exported,pristine,uploaded,finish,verifyContinuity,verifyProfile,bindProfiles,selectedRecords,earlyEvidence,plans,lateFrames,fullPython,initialPython,manifest,verifyArchiveAgainstSnapshot,continuityRaw,continuityControls,expectedFullShape,verifyFullState,verifyContinuityMarker};

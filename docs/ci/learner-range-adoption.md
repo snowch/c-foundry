@@ -57,3 +57,20 @@ The old `part11a` (CP9–13, 41–58 min) and `part11b` (CP14–16, 29–38 min)
 - **Source blocks.** The generator still extracts the unchanged original runner. CP9–11 is lines 359–382. The shared CP12–15 loop is duplicated as syntax for CP12–13 and CP14–15, with unchanged bodies. The journal owner journey stays with CP14–15, because it reuses the CP15 guest state. CP16 is lines 395–401.
 - **Frame files.** The journal owner frame file now belongs to the lane that ends at module 15. The flat order of all later frame plans is unchanged, so the continuity selection is unchanged.
 - **Totals.** The 60 links / 605 TUs union is unchanged. The raw frame inventory grows from 95 to 113 range nonces (two more exports, two more edits, and two more lanes each with seven control frames), so the whole learner union grows from 154 to 172.
+
+## December 2026: restored contracts in three shard jobs
+
+`learner-continuity` used to run the whole-work learner phase (≈ 40 min), then restore the export in a fresh offline guest and run all 17 restored contracts in series (≈ 23 min). The restore half now runs in three jobs, `learner-restored-1`, `-2` and `-3`, which start when the continuity export is ready.
+
+- **Continuity** ends after the genuine UI whole-work export and its full-state check (`continuity_initial`, `continuity_before_export`). Its receipt now records `archiveExportMs` instead of `archiveRestoreMs`.
+- **Each shard** verifies the actual current continuity proof on the host, then runs the original sequence in its own fresh guest: the original bootstrap, the offline app update and origin disconnect, the oversized and renamed upload controls, the exact-name upload and UI restore, the full path/type/mode/owner/size/content check against the continuity export (`continuity_fresh_pristine`, `continuity_uploaded_archive`, `continuity_after_restore`), all sixteen restored source checks, and then only its own contracts with a fresh private object scope.
+
+| Shard | Contracts | Links / TUs | Measured serial time |
+|---|---|---|---|
+| `restored1` | tinydb … tinydb-analytics | 10 / 65 | ≈ 8.7 min |
+| `restored2` | operators, transaction, coordinator, versions | 4 / 53 | ≈ 6.8 min + cold cache |
+| `restored3` | journal, journal owner, service | 3 / 48 | ≈ 7.6 min + cold cache |
+
+- **Unchanged checks.** Commands, bounds and result oracles are the original ones. The generated shard helper only skips contracts outside the shard. The restored profile is the original verifier over the shard's projects.
+- **Gate.** `guest-checks` requires all three shards. It checks that each restored the exact continuity archive, that the shards cover all 17 contracts in order with distinct object scopes, and that the restored union is still 17 links / 166 TUs / 408 header snapshots / 17 fresh links. Each shard repeats the 3 restore controls and 16 source checks, so the raw nonce total grows from 172 to 213.
+- **Cost.** A shard loses the object reuse from earlier contracts in the same guest, so `restored2` and `restored3` compile their first contract cold.

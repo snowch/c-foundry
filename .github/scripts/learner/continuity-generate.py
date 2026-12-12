@@ -78,16 +78,55 @@ late=late.replace("learnerOnly?'learner':'all'","'continuity'")
 # Informational logs of omitted starter/reference roles would be misleading.
 late='\n'.join(x for x in late.split('\n') if 'console.log(' not in x)
 src+=late+"\n await captures.finish(); await pilot.learnerProfile(input,page,send,cumulativeProfile,Date.now()-learnerStarted); const archiveStarted=Date.now(); const before=await pilot.fullState(input,send,frame,'continuity_before_export');\n"
-# Original genuine save and entire offline whole-work recovery commands.
+# Original genuine save. The continuity guest ends at the export; the offline
+# fresh-guest restore and the restored contracts run in separate restored shards.
 src+=lines(455,457)+"\n await pilot.exported(input,backup,before);\n"
-src+=lines(458,475)
-src+="\n await new Promise((resolve,reject)=>{const req=http.get(base+'__offline-host-pilot-probe',res=>{res.resume();reject(Error('Origin served while offline'));});req.once('error',resolve);req.setTimeout(8000,()=>req.destroy(Error('Origin probe timeout')));});assert.ok(offline.requestsRejected.includes('/__offline-host-pilot-probe'));\n"
-src+=lines(476,483)
-src+="\n const sendFresh=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);await pilot.pristine(input,sendFresh,fresh);\n"
-src+=lines(484,520)+"\n await pilot.uploaded(input,sendFresh,fresh);\n"
-src+=lines(521,521)+"\n await pilot.fullState(input,sendFresh,fresh,'continuity_after_restore',before);\n"
-src+=lines(522,543)
-src+="\n await pilot.finish(input,started,archiveStarted,journey.report().stages[0],offline,await fresh.evaluate(()=>foundryLinux.getTranscript()),blocked,failed,errors,restoredTinydb);\n"
+src+="\n await pilot.finish(input,started,archiveStarted,journey.report().stages[0],blocked,failed,errors);\n"
 src+=lines(548,576).replace('  failure = error;',"  failure = error; await fs.mkdir('test-results',{recursive:true}); await fs.writeFile('test-results/continuity-guest-failure.json',JSON.stringify({failure:String(error.stack||error),output:continuityFrame?await continuityFrame.evaluate(()=>foundryLinux.getTranscript()).catch(()=>null):null,blocked,failed,errors},null,2));").replace("kind+'-'+mode+'-journey.json'","'continuity-bootstrap-diagnostic.json'").replace("kind+'-self-hosted.json'","'continuity-offline-diagnostic.json'")
 write('local-continuity.generated.cjs',src)
+
+# Restored shard helper: the original restored sequence with an explicit contract
+# subset. All sixteen restored source checks, commands, bounds and oracles are unchanged.
+restored=(T/'tinydb-guest-evidence.cjs').read_text()
+sig="async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {"
+loop=" for (const [project] of restoredModules) {\n  await runTinydbStage(send,frame,report,'restored_contract_'+project,"
+owner="  if(project==='tinydb-journal')await runTinydbStage(send,frame,report,'restored_contract_tinydb-journal-owner',"
+assert restored.count(sig)==restored.count(loop)==restored.count(owner)==1
+restored=restored.replace(sig,sig.replace("beforeContracts=null) {","beforeContracts=null,selected) {\n assert.ok(Array.isArray(selected)&&selected.length&&new Set(selected).size===selected.length,'Restored shard contract subset required');"),1)
+restored=restored.replace(loop," for (const [project] of restoredModules) {\n  if(selected.includes(project))await runTinydbStage(send,frame,report,'restored_contract_'+project,",1)
+restored=restored.replace(owner,"  if(project==='tinydb-journal'&&selected.includes('tinydb-journal-owner'))await runTinydbStage(send,frame,report,'restored_contract_tinydb-journal-owner',",1)
+write('local-restored-evidence.generated.cjs',restored)
+# Restored shard profile helper: the original restored verifier over one shard's projects.
+rprof=(T/'guest-project-profile.cjs').read_text()
+a='function verifyProfile(raw,modules,phase,{expectedScope=null}={})'
+b='function verifyProfile(raw,modules,phase,{expectedScope=null,projects}={})'
+c='const expected=expectedRecords(modules,phase);'
+d="assert.equal(phase,'restored'); assert.ok(Array.isArray(projects)&&projects.length&&new Set(projects).size===projects.length); const expected=expectedRecords(modules,phase).filter(r=>projects.includes(r.project)); assert.deepEqual([...new Set(expected.map(r=>r.project))],projects);"
+assert rprof.count(a)==rprof.count(c)==1
+write('local-restored-profile.generated.cjs',rprof.replace(a,b).replace(c,d))
+# Restored shard runner: original bootstrap, then the original offline transition,
+# upload controls, whole-work restore and restored contracts, verbatim except for
+# the explicit shard subset.
+rs=lines(1,108).replace('(async()=>{','(async()=>{\n const started=Date.now(),pilot=require('+repr(str(HERE/'continuity-runtime.cjs'))+'); const input=await pilot.beginRestored(process.argv.slice(2)); const rt=require("./local-restored-evidence.generated.cjs"),rp=require("./local-restored-profile.generated.cjs");',1)
+rs=rs.replace("const kind=process.argv[2],mode=process.argv[3]||'all'","const kind='c',mode='tinydb-learner'")
+rs=rs.replace(' let failure;',' let failure,continuityFrame;').replace('  const output=()=>frame.evaluate','  continuityFrame=frame; const output=()=>frame.evaluate')
+rs+="\n const backup=input.backup,archiveStarted=Date.now();\n"
+rs+=lines(458,475)
+rs+="\n await new Promise((resolve,reject)=>{const req=http.get(base+'__offline-host-pilot-probe',res=>{res.resume();reject(Error('Origin served while offline'));});req.once('error',resolve);req.setTimeout(8000,()=>req.destroy(Error('Origin probe timeout')));});assert.ok(offline.requestsRejected.includes('/__offline-host-pilot-probe'));\n"
+rs+=lines(476,483)
+rs+="\n const sendFresh=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);await pilot.pristine(input,sendFresh,fresh);\n"
+rs+=lines(484,520)+"\n await pilot.uploaded(input,sendFresh,fresh);\n"
+rs+=lines(521,521)+"\n await pilot.fullState(input,sendFresh,fresh,'continuity_after_restore',input.expected);\n"
+contracts=lines(522,543)
+call="   await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb, undefined, async()=>{\n    restoredCache=await startProjectObjectCache(sendRestored,fresh);\n   });\n"
+collect="await collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored',undefined,{expectedScope:restoredCache});"
+assert contracts.count(call)==contracts.count(collect)==1
+contracts=contracts.replace(call,call.replace('await verifyRestoredTinydb(','await rt.verifyRestoredTinydb(').replace('\n   });\n','\n   },input.shard.projects);\n'))
+contracts=contracts.replace(collect,"await rp.collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored',undefined,{expectedScope:restoredCache,projects:input.shard.projects});")
+# The original summary claims every module; a shard runs only its own contracts.
+contracts='\n'.join(x for x in contracts.split('\n') if 'console.log(`PASS fresh offline guest restored' not in x)
+rs+=contracts
+rs+="\n await pilot.finishRestored(input,started,archiveStarted,journey.report().stages[0],offline,await fresh.evaluate(()=>foundryLinux.getTranscript()),blocked,failed,errors,restoredTinydb);\n"
+rs+=lines(548,576).replace('  failure = error;',"  failure = error; await fs.mkdir('test-results',{recursive:true}); await fs.writeFile('test-results/restored-guest-failure.json',JSON.stringify({failure:String(error.stack||error),output:continuityFrame?await continuityFrame.evaluate(()=>foundryLinux.getTranscript()).catch(()=>null):null,blocked,failed,errors},null,2));").replace("kind+'-'+mode+'-journey.json'","'restored-bootstrap-diagnostic.json'").replace("kind+'-self-hosted.json'","'restored-offline-diagnostic.json'")
+write('local-restored.generated.cjs',rs)
 print('PASS exact current source extraction; original required files untouched')

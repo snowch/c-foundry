@@ -12,7 +12,9 @@ from pages_ci import (GUEST_LOCAL, GUEST_SHARDS, JOB_NAMES, SITE_JOBS, asset_pat
                       command_plan, isolate_locked_inputs, run_checks, site_identity, verify_gate)
 from part_ci import BUILDER, LANES, OUTPUT_FIELDS, POLICY
 from reference_ci import JOBS as REF_JOBS
-from learner_ci import JOBS as LEARNER_JOBS, LATER as LEARNER_LATER, CAPS as LEARNER_CAPS
+from learner_ci import JOBS as LEARNER_JOBS, LATER as LEARNER_LATER, CAPS as LEARNER_CAPS, PREDECESSOR as LEARNER_PREDECESSOR
+LEARNER_DOWNLOAD = {"prepare": "Download exact current preparation source and proof",
+                    "continuity": "Download exact current continuity whole-work export and proof"}
 
 
 class PagesCI(unittest.TestCase):
@@ -352,11 +354,12 @@ class PagesCI(unittest.TestCase):
         # Exact current learner graph; each role is required via the stable
         # guest-checks aggregate. Continuity and Part5 cannot wait for prep.
         for role, name in LEARNER_JOBS.items():
-            deps = [BUILDER, LEARNER_JOBS["prepare"]] if role in LEARNER_LATER else [BUILDER]
+            before = LEARNER_PREDECESSOR.get(role)
+            deps = [BUILDER, LEARNER_JOBS[before]] if before else [BUILDER]
             section, steps = job(name, LEARNER_CAPS[role], deps)
             names = ["Check out source", "Set up Node", "Install test dependencies",
                 "Install Chromium for course journeys", "Download exact producer site artifact"]
-            if role in LEARNER_LATER: names.append("Download exact current preparation source and proof")
+            if before: names.append(LEARNER_DOWNLOAD[before])
             names += ["Verify immutable site and execute real learner role",
                       "Upload successful actual learner role proof", "Save raw learner failure diagnostics"]
             self.assertEqual(list(steps), names)
@@ -367,15 +370,15 @@ class PagesCI(unittest.TestCase):
             self.assertEqual(steps["Download exact producer site artifact"].strip(),
                 "uses: actions/download-artifact@v4\n        with:\n"
                 "          name: ${{ needs.site-build.outputs.artifact }}\n          path: ${{ runner.temp }}/required-part-site")
-            if role in LEARNER_LATER:
-                self.assertEqual(steps["Download exact current preparation source and proof"].strip(),
+            if before:
+                self.assertEqual(steps[LEARNER_DOWNLOAD[before]].strip(),
                     "uses: actions/download-artifact@v4\n        with:\n"
-                    "          name: required-learner-prepare-${{ github.run_id }}-${{ github.run_attempt }}\n"
+                    "          name: required-learner-"+before+"-${{ github.run_id }}-${{ github.run_attempt }}\n"
                     "          path: ${{ runner.temp }}/learner-predecessor")
             run=steps["Verify immutable site and execute real learner role"]
             self.assertIn("id: checked",run)
             self.assertIn("BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}",run)
-            if role in LEARNER_LATER:self.assertIn("PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-prefix-prepare.outputs) }}",run)
+            if before:self.assertIn("PREP_OUTPUTS_JSON: ${{ toJSON(needs."+LEARNER_JOBS[before]+".outputs) }}",run)
             else:self.assertNotIn("PREP_OUTPUTS_JSON",run)
             self.assertIn("shell: bash",run)
             lines=["set -euo pipefail","mkdir -p test-results",
@@ -384,7 +387,7 @@ class PagesCI(unittest.TestCase):
                 '  --receipt "$RUNNER_TEMP/required-part-site/build.json" '+chr(92),
                 '  --sealed "$RUNNER_TEMP/required-part-site/learner.json" '+chr(92),
                 '  --work "$RUNNER_TEMP/learner-work" '+chr(92)]
-            if role in LEARNER_LATER:lines+=['  --proof "$RUNNER_TEMP/learner-proof" '+chr(92),
+            if before:lines+=['  --proof "$RUNNER_TEMP/learner-proof" '+chr(92),
                 '  --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log']
             else:lines+=['  --proof "$RUNNER_TEMP/learner-proof" 2>&1 | tee test-results/learner-role.log']
             shell_lines(run,lines)
@@ -462,7 +465,7 @@ class PagesCI(unittest.TestCase):
         for role,name in LEARNER_JOBS.items():
             mutate("  "+name+":\n","  "+name+":\n    if: false\n")
             mutate("  "+name+":\n","  "+name+":\n    continue-on-error: true\n")
-            deps="site-build, learner-prefix-prepare" if role in LEARNER_LATER else "site-build"
+            deps="site-build, "+LEARNER_JOBS[LEARNER_PREDECESSOR[role]] if role in LEARNER_PREDECESSOR else "site-build"
             mutate("  "+name+":\n    needs: ["+deps+"]","  "+name+":\n    needs: []")
             mutate("learner_ci.py run "+role+" ","learner_ci.py run "+("part5" if role!="part5" else "continuity")+" ")
             mutate("name: required-learner-"+role+"-","name: stale-learner-")
@@ -477,7 +480,10 @@ class PagesCI(unittest.TestCase):
         mutate("learner_ci.py seal ","learner_ci.py package-lineage ")
         mutate("run: python3 .github/scripts/learner_ci.py package-lineage","run: true")
         mutate("site: ${{ steps.checked-learner.outputs.site }}","site: ${{ steps.checked-learner.outputs.receipt }}")
-        mutate("learner-range-part11d, learner-continuity]","learner-range-part11d]")
+        mutate("learner-continuity, learner-restored-1, learner-restored-2, learner-restored-3]","learner-continuity]")
+        mutate("learner-restored-2, learner-restored-3]","learner-restored-2]")
+        mutate("  learner-restored-1:\n    needs: [site-build, learner-continuity]","  learner-restored-1:\n    needs: [site-build, learner-prefix-prepare]")
+        mutate("name: required-learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/learner-predecessor","name: required-learner-continuity-${{ github.run_id }}-1\n          path: ${{ runner.temp }}/learner-predecessor")
         mutate("learner-range-part11c, learner-range-part11d,","learner-range-part11c,")
         mutate("      - name: Require complete actual learner ranges and genuine whole-work continuity restore\n","      - name: Require complete actual learner ranges and genuine whole-work continuity restore\n        if: false\n")
 
@@ -870,7 +876,7 @@ class PagesCI(unittest.TestCase):
         workflow = Path(".github/workflows/pages.yml").read_text()
         self.assertNotIn("playwright install", workflow)
         self.assertEqual(workflow.count("      - name: Install Chromium for course journeys\n"
-                                        "        uses: ./.github/actions/install-chromium\n"), 23)
+                                        "        uses: ./.github/actions/install-chromium\n"), 26)
         text = Path(".github/actions/install-chromium/action.yml").read_text()
         self.assertIn("  using: composite\n", text)
         self.assertEqual(re.findall(r"(?m)^    - name: (.+)$", text), [

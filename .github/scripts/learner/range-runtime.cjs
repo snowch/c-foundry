@@ -387,27 +387,32 @@ async function union(out,identity){
  const observedGuestWallMs=Math.max(prep.completedAt,...results.map(r=>r.completedAt))-Math.min(prep.startedAt,...results.map(r=>r.startedAt));
  return {...identity,scope:'learner-range-union',final:{prefix:16,state:lastState,archive:finalArchive},note:'Actual current learner range coverage; complete independent whole-work continuity and restored binding required. External setup and actual runner queue are separate.',prepareMs:prep.wallMs,prepareBootstrapMs:prep.bootstrap.elapsedMs,preparedArchiveExportMs:prep.archives.map(x=>[x.prefix,x.elapsedMs]),observedGuestWallMs,sumGuestRunnerMs:prep.wallMs+results.reduce((n,r)=>n+r.wallMs,0),results,totals:full.totals};
 }
-function restoredFrames(report){
+function restoredFrames(report,selected){
  const e=require(local('tests/tinydb-guest-evidence.cjs'));
  const late={ 'tinydb-app':e.assertAppJourney,'tinydb-column':e.assertColumnJourney,'tinydb-analytics':e.assertAnalyticsJourney,'tinydb-operators':e.assertOperatorsJourney,'tinydb-transaction':e.assertTransactionJourney,'tinydb-coordinator':e.assertCoordinatorJourney,'tinydb-versions':e.assertVersionsJourney,'tinydb-journal':e.assertJournalJourney,'tinydb-journal-owner':e.assertJournalOwnerJourney,'tinydb-service':e.assertServiceJourney };
  const want=modules().map(([project,file])=>['restored_edit_'+project,30000,lines=>assert.deepEqual(lines.filter(x=>x.endsWith(': OK')),['native/projects/tinydb/'+file+': OK'])]);
- const ps=lanePlans.flatMap(projects);
- for(const project of ps)want.push(['restored_contract_'+project,project==='tinydb-service'?360000:240000,late[project]||(()=>{})]);
+ const all=lanePlans.flatMap(projects);
+ assert.ok(Array.isArray(selected)&&selected.length&&new Set(selected).size===selected.length);
+ assert.deepEqual(all.filter(x=>selected.includes(x)),selected,'Restored shard projects must keep the original contract order');
+ for(const project of selected)want.push(['restored_contract_'+project,project==='tinydb-service'?360000:240000,late[project]||(()=>{})]);
  assert.equal(report.stages.length,want.length);
  const nonces=new Set();
  for(const [i,[label,timeout,verify]] of want.entries()){
   const s=report.stages[i];verify(validateFrame(s,label,timeout));
   assert.ok(!nonces.has(s.begin));nonces.add(s.begin);
  }
- assert.equal(report.lastCompleted.label,'restored_contract_tinydb-service');
+ assert.equal(report.lastCompleted.label,'restored_contract_'+selected.at(-1));
 }
-function restoredProfile(report){
+function restoredProfile(report,selected){
  profileSchema.verifyRecords(report.records,'restored');
- const restored=original().verifyProfile(report.records.map(JSON.stringify).join('\n')+'\n',modules(),'restored',{expectedScope:report.totals.objectReuse.scope});
+ // Each restored shard has its own fresh private object scope and only its own contracts.
+ const {verifyProfile}=require(local('tests/local-restored-profile.generated.cjs'));
+ const restored=verifyProfile(report.records.map(JSON.stringify).join('\n')+'\n',modules(),'restored',{expectedScope:report.totals.objectReuse.scope,projects:selected});
+ const want=original().expectedRecords(modules(),'restored').filter(r=>selected.includes(r.project));
  assert.deepEqual(restored.totals,report.totals);
- assert.equal(restored.totals.linkedInvocations,17);
- assert.equal(restored.totals.translationUnits,166);
- assert.equal(restored.totals.objectReuse.freshLinks,17);
+ assert.equal(restored.totals.linkedInvocations,want.length);
+ assert.equal(restored.totals.translationUnits,want.reduce((n,r)=>n+r.inputs.length,0));
+ assert.equal(restored.totals.objectReuse.freshLinks,want.length);
  const files=archiveManifest(16).files;
  for(const r of restored.records){
   for(const [name,digest] of Object.entries({...r.input_sha256,...r.project_header_sha256}))assert.equal(digest,files[name],'Wrong actual restored source digest '+name);

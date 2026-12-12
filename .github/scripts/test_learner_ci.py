@@ -31,7 +31,14 @@ class LearnerCI(unittest.TestCase):
 
     def test_exact_reviewed_source_inventory_and_plan(self):
         self.assertEqual(self.value["full"],ci.FULL)
-        self.assertEqual(len(set(ci.ROLES)),8)
+        self.assertEqual(len(set(ci.ROLES)),11)
+        self.assertEqual(ci.ROLES[7:],("continuity","restored1","restored2","restored3"))
+        self.assertEqual(ci.PREDECESSOR,{**{r:"prepare" for r in ("part6","part11a","part11b","part11c","part11d")},
+                                         **{r:"continuity" for r in ("restored1","restored2","restored3")}})
+        shards=json.loads(subprocess.check_output(["node","-e","const c=require('./.github/scripts/learner/continuity-runtime.cjs');c.verifyShards();console.log(JSON.stringify(c.restoredShards))"],cwd=self.repo))
+        self.assertEqual([(s["name"],s["projects"]) for s in shards],[(r,self.value["roles"][r]["projects"]) for r in ("restored1","restored2","restored3")])
+        self.assertEqual(sum(self.value["roles"][r]["links"] for r in ("restored1","restored2","restored3")),17)
+        self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ("restored1","restored2","restored3")),166)
         self.assertEqual(ci.ROLES[1:7],("part5","part6","part11a","part11b","part11c","part11d"))
         self.assertEqual(sum(self.value["roles"][r]["links"] for r in ci.ROLES[1:7]),60)
         self.assertEqual(sum(self.value["roles"][r]["tus"] for r in ci.ROLES[1:7]),605)

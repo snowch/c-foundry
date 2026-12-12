@@ -884,10 +884,211 @@ jobs:
             ${{ runner.temp }}/learner-proof/
           if-no-files-found: ignore
 
+  learner-restored-1:
+    needs: [site-build, learner-continuity]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        uses: ./.github/actions/install-chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current continuity whole-work export and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-continuity.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run restored1 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-restored1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-restored1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/restored1/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-restored-2:
+    needs: [site-build, learner-continuity]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        uses: ./.github/actions/install-chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current continuity whole-work export and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-continuity.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run restored2 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-restored2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-restored2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/restored2/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
+  learner-restored-3:
+    needs: [site-build, learner-continuity]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.checked.outputs.site }}
+      receipt: ${{ steps.checked.outputs.receipt }}
+      plan: ${{ steps.checked.outputs.plan }}
+      commit: ${{ steps.checked.outputs.commit }}
+      artifact: ${{ steps.checked.outputs.artifact }}
+      coverage: ${{ steps.checked.outputs.coverage }}
+      evidence: ${{ steps.checked.outputs.evidence }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium for course journeys
+        uses: ./.github/actions/install-chromium
+      - name: Download exact producer site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.site-build.outputs.artifact }}
+          path: ${{ runner.temp }}/required-part-site
+      - name: Download exact current continuity whole-work export and proof
+        uses: actions/download-artifact@v4
+        with:
+          name: required-learner-continuity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-predecessor
+      - name: Verify immutable site and execute real learner role
+        id: checked
+        env:
+          BUILD_OUTPUTS_JSON: ${{ toJSON(needs.site-build.outputs) }}
+          PREP_OUTPUTS_JSON: ${{ toJSON(needs.learner-continuity.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          python3 .github/scripts/learner_ci.py run restored3 \
+            --archive "$RUNNER_TEMP/required-part-site/site.tar" \
+            --receipt "$RUNNER_TEMP/required-part-site/build.json" \
+            --sealed "$RUNNER_TEMP/required-part-site/learner.json" \
+            --work "$RUNNER_TEMP/learner-work" \
+            --proof "$RUNNER_TEMP/learner-proof" \
+            --prep "$RUNNER_TEMP/learner-predecessor" 2>&1 | tee test-results/learner-role.log
+      - name: Upload successful actual learner role proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: required-learner-restored3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learner-proof/
+          if-no-files-found: error
+      - name: Save raw learner failure diagnostics
+        if: ${{ always() && !success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: learner-diagnostic-restored3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/
+            ${{ runner.temp }}/learner-work/restored3/
+            ${{ runner.temp }}/learner-proof/
+          if-no-files-found: ignore
+
   guest-checks:
     # Stable required learner context; all current actual roles and whole-work binding.
     if: ${{ always() }}
-    needs: [site-build, learner-prefix-prepare, learner-range-part5, learner-range-part6, learner-range-part11a, learner-range-part11b, learner-range-part11c, learner-range-part11d, learner-continuity]
+    needs: [site-build, learner-prefix-prepare, learner-range-part5, learner-range-part6, learner-range-part11a, learner-range-part11b, learner-range-part11c, learner-range-part11d, learner-continuity, learner-restored-1, learner-restored-2, learner-restored-3]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:

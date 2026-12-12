@@ -16,27 +16,35 @@ from part_ci import (BUILDER, OUTPUT_FIELDS, artifact_name, context, digest_json
                      validate_builder_outputs, write_json)
 from pages_ci import JOB_NAMES, file_sha, require, verify_gate
 
-ROLES=("prepare","part5","part6","part11a","part11b","part11c","part11d","continuity")
+ROLES=("prepare","part5","part6","part11a","part11b","part11c","part11d","continuity","restored1","restored2","restored3")
 JOBS={"prepare":"learner-prefix-prepare","part5":"learner-range-part5","part6":"learner-range-part6",
       "part11a":"learner-range-part11a","part11b":"learner-range-part11b","part11c":"learner-range-part11c",
-      "part11d":"learner-range-part11d","continuity":"learner-continuity"}
+      "part11d":"learner-range-part11d","continuity":"learner-continuity","restored1":"learner-restored-1",
+      "restored2":"learner-restored-2","restored3":"learner-restored-3"}
 LATER={"part6","part11a","part11b","part11c","part11d"}
-CAPS={"prepare":45,"part5":90,"part6":120,"part11a":120,"part11b":120,"part11c":120,"part11d":120,"continuity":160}
+# Restored shards restore the actual current continuity export in fresh guests.
+RESTORED={"restored1","restored2","restored3"}
+PREDECESSOR={**{r:"prepare" for r in LATER},**{r:"continuity" for r in RESTORED}}
+CAPS={"prepare":45,"part5":90,"part6":120,"part11a":120,"part11b":120,"part11c":120,"part11d":120,"continuity":160,"restored1":90,"restored2":90,"restored3":90}
 PLAN=Path(__file__).resolve().with_name("learner_plan.json")
-LOCK_SHA256="28f969d1b06ad954e60c904e5e6d4a106c41da04c26f27e2ae79c1e4c9f14ad7"
+LOCK_SHA256="cfb186164364151f0dcdc3f7ec1389e1e4d6890faaee90508fa78fd78ca9c64a"
 HELPERS=Path(__file__).resolve().with_name("learner")
 GENERATED=("local-learner-range.generated.cjs","local-learner-range-profile.generated.cjs",
-           "local-continuity.generated.cjs","local-continuity-evidence.generated.cjs","local-continuity-profile.generated.cjs")
+           "local-continuity.generated.cjs","local-continuity-evidence.generated.cjs","local-continuity-profile.generated.cjs",
+           "local-restored.generated.cjs","local-restored-evidence.generated.cjs","local-restored-profile.generated.cjs")
 SOURCE_ARCHIVE="dist/assets/c-foundry-browser.tar.gz"
 RECEIPT="role-receipt.json"
 FULL={"learner_links":60,"learner_tus":605,"learner_headers":1440,"continuity_links":17,"continuity_tus":166,
-      "continuity_headers":408,"restored_links":17,"restored_tus":166,"restored_headers":408,"links":94,"tus":937,"raw_nonces":172}
+      "continuity_headers":408,"restored_links":17,"restored_tus":166,"restored_headers":408,"links":94,"tus":937,"raw_nonces":213}
 
 def lock(repo):
     require(file_sha(PLAN)==LOCK_SHA256,"Learner command/source inventory changed: independent review required")
     value=json.loads(PLAN.read_text())
     require(set(value)=={"schema","sources","inventory","roles","full","modules"} and value["schema"]==1
             and tuple(value["roles"])==ROLES and value["full"]==FULL and len(value["modules"])==16,"Wrong reviewed learner plan")
+    shards=[value["roles"][r] for r in sorted(RESTORED)]
+    require(sum(s["links"] for s in shards)==FULL["restored_links"] and sum(s["tus"] for s in shards)==FULL["restored_tus"]
+            and len({p for s in shards for p in s["projects"]})==sum(len(s["projects"]) for s in shards)==17,"Incomplete exact restored shard union")
     require(sum(value["roles"][r]["links"] for r in ROLES[1:7])==60 and
             sum(value["roles"][r]["tus"] for r in ROLES[1:7])==605,"Incomplete exact learner range union")
     for name,digest in value["sources"].items():
@@ -113,11 +121,12 @@ def role_files(role,value):
         files=common|{"clean_bootstrap.json","initial_starter.json"}|{f"edit_{n}.json" for n in range(1,16)}
         files|={f"state_export_{n}.json" for n in (3,8,11,13,15)}|{f"prefix-{n}.tar.gz" for n in (3,8,11,13,15)}
     elif role=="continuity":
-        files=common|{"c-work.tar.gz","continuity-profile.jsonl","continuity-early.txt","continuity-offline.json",
-            "restored-frames.json","restored-profile.json"}|{x+".json" for x in ("continuity_initial","continuity_before_export",
-            "continuity_fresh_pristine","continuity_uploaded_archive","continuity_after_restore")}
+        files=common|{"c-work.tar.gz","continuity-profile.jsonl","continuity-early.txt"}|{x+".json" for x in ("continuity_initial","continuity_before_export")}
         files|={f"tinydb-checkpoint{n}-framed-guest.json" for n in range(7,17)}|{"tinydb-journal-owner-framed-guest.json"}
         files|={"module-downloads/"+m+".c" for m in value["modules"]}
+    elif role in RESTORED:
+        files=common|{"restored-offline.json","restored-frames.json","restored-profile.json"}|{x+".json" for x in (
+            "continuity_fresh_pristine","continuity_uploaded_archive","continuity_after_restore")}
     else:
         r=value["roles"][role];start,end=r["start"],r["end"]
         files=common|{"clean_bootstrap.json","initial_starter.json","clean_after_actual_contracts.json",
@@ -192,6 +201,7 @@ def runner(repo,role,work,identity,log):
     range_script="tests/local-learner-range.generated.cjs"
     argv=[range_script,"prepare",str(work),identity["nonce"]] if role=="prepare" else (
         ["tests/local-continuity.generated.cjs",str(work/role),identity["nonce"]] if role=="continuity" else
+        ["tests/local-restored.generated.cjs",str(work/role),role,identity["nonce"]] if role in RESTORED else
         [range_script,"lane",role,str(work),identity["nonce"]])
     with generated(repo,env):
         with log.open("xb") as out:
@@ -205,10 +215,11 @@ def run_role(repo,commit,run_id,attempt,role,archive,receipt,sealed,outputs,work
     require(role in ROLES,"Unknown required learner role")
     source_identity,value,identity=restore_current(repo,commit,run_id,attempt,archive,receipt,sealed,outputs)
     fresh_dir(work);fresh_dir(proof)
-    if role in LATER:
-        require(prep is not None and prep_outputs is not None,"Missing actual current preparation dependency")
-        verify_role(prep,"prepare",value,identity,outputs,prep_outputs,source_identity,run_id,attempt)
-        shutil.copytree(prep/"prepare",work/"prepare")
+    if role in PREDECESSOR:
+        before=PREDECESSOR[role]
+        require(prep is not None and prep_outputs is not None,"Missing actual current "+before+" dependency")
+        verify_role(prep,before,value,identity,outputs,prep_outputs,source_identity,run_id,attempt)
+        shutil.copytree(prep/before,work/before)
     else:require(prep is None and prep_outputs is None,"Unexpected preparation input to pristine learner role")
     shutil.copyfile(receipt,proof/"build.json");shutil.copyfile(sealed,proof/"learner.json")
     runner(repo,role,work,identity,proof/"runner.log")
@@ -236,17 +247,17 @@ def gate(repo,commit,run_id,attempt,needs,root,archive,receipt,sealed,work,evide
     require(root.is_dir() and not root.is_symlink() and not any(p.is_symlink() for p in root.parents),"Missing/linked raw learner root")
     dirs={r:root/evidence_name(r,run_id,attempt) for r in ROLES}
     require({p.name for p in root.iterdir()}=={p.name for p in dirs.values()},"Missing/extra raw current learner artifacts")
-    fresh_dir(work);(work/"ranges").mkdir()
+    fresh_dir(work);(work/"ranges").mkdir();(work/"restored").mkdir()
     for role,directory in dirs.items():
         verify_role(directory,role,value,identity,outputs,needs[JOBS[role]].get("outputs",{}),source_identity,run_id,attempt)
-        shutil.copytree(directory/role,work/("continuity" if role=="continuity" else "ranges/"+role))
+        shutil.copytree(directory/role,work/("continuity" if role=="continuity" else "restored/"+role if role in RESTORED else "ranges/"+role))
     env=environment(repo,identity)
     with generated(repo,env):
         raw=subprocess.check_output(["node",str(HELPERS/"verify.cjs"),str(work)],cwd=repo,env=env)
     result=json.loads(raw)
     require(result["identity"]==identity and result["coverage"]=={"learnerLinks":60,"learnerTUs":605,
         "continuityLinks":17,"continuityTUs":166,"restoredLinks":17,"restoredTUs":166,
-        "links":94,"translationUnits":937,"headerSnapshots":2256,"rawBareNonces":172},"Wrong complete current learner oracle coverage")
+        "links":94,"translationUnits":937,"headerSnapshots":2256,"rawBareNonces":213},"Wrong complete current learner oracle coverage")
     require(context(repo,commit)[0]==source_identity,"Source changed during required learner union")
     require(fingerprint(repo/".build/site",commit)==outputs["site"],"Site changed during required learner union")
     write_json(evidence,result)
