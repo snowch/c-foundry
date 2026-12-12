@@ -869,7 +869,7 @@ class PagesCI(unittest.TestCase):
         workflow = Path(".github/workflows/pages.yml").read_text()
         self.assertNotIn("playwright install", workflow)
         self.assertEqual(workflow.count("      - name: Install Chromium for course journeys\n"
-                                        "        uses: ./.github/actions/install-chromium\n"), 20)
+                                        "        uses: ./.github/actions/install-chromium\n"), 21)
         text = Path(".github/actions/install-chromium/action.yml").read_text()
         self.assertIn("  using: composite\n", text)
         self.assertEqual(re.findall(r"(?m)^    - name: (.+)$", text), [
